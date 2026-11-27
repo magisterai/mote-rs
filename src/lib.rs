@@ -56,7 +56,17 @@ pub fn compile_with_options(
     evaluation::evaluate_with_options(&tree, options)
 }
 
+/// The named sources share declarations and document state, in their supplied order.
+/// A repeated source is evaluated again; diagnostics retain each source's identity.
+pub fn compile_sources_with_options(
+    sources: &[source::SourceFile],
+    options: evaluation::EvaluationOptions<'_>,
+) -> Result<model::Document, diagnostics::Diagnostic> {
+    evaluation::evaluate_sources_with_options(sources, options)
+}
+
 pub mod pptx;
+
 mod presentation;
 
 mod math;

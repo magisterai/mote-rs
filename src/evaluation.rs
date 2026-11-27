@@ -117,14 +117,29 @@ fn evaluate_at(
     let assets = options
         .asset_resolver
         .map(crate::source::CachingAssetResolver::new);
-    let mut state = EvaluationState::default();
-    state.assets = assets
-        .as_ref()
-        .map(|resolver| resolver as &dyn crate::source::AssetResolver);
+    let mut state = evaluation_state(
+        options,
+        assets
+            .as_ref()
+            .map(|resolver| resolver as &dyn crate::source::AssetResolver),
+        time,
+    )?;
     state.source = std::sync::Arc::new(crate::source::SourceFile {
         name: options.source_name.unwrap_or_default().to_owned(),
         text: tree.source.clone(),
     });
+    let mut document = evaluate_with_state(tree, state)?;
+    document.time = time;
+    Ok(document)
+}
+
+fn evaluation_state<'resolver>(
+    options: &EvaluationOptions<'_>,
+    assets: Option<&'resolver dyn crate::source::AssetResolver>,
+    time: Option<f64>,
+) -> Result<EvaluationState<'resolver>, Diagnostic> {
+    let mut state = EvaluationState::default();
+    state.assets = assets;
     state.enable_lua = options.enable_lua;
     state.lua_timeout = options.lua_timeout;
     state.import_paths = options
@@ -159,9 +174,7 @@ fn evaluate_at(
         }
     };
     state.bindings.set("today".into(), today);
-    let mut document = evaluate_with_state(tree, state)?;
-    document.time = time;
-    Ok(document)
+    Ok(state)
 }
 
 fn evaluate_with_state(
@@ -169,15 +182,80 @@ fn evaluate_with_state(
     mut document: EvaluationState<'_>,
 ) -> Result<Document, Diagnostic> {
     notes::collect_definitions(&tree.nodes, &mut document);
-    document.content = evaluate_nodes(
+    append_source(tree, &mut document)?;
+    finish_document(document)
+}
+
+/// The sources are evaluated in order in one scope; repeated sources are evaluated again.
+pub fn evaluate_sources_with_options(
+    sources: &[crate::source::SourceFile],
+    options: EvaluationOptions<'_>,
+) -> Result<Document, Diagnostic> {
+    let mut document = evaluate_sources_at(sources, &options, options.time)?;
+    if options.time.is_none()
+        && let Some(Value::Number(time)) = document.presentation.properties.get("render_at")
+    {
+        let time = *time;
+        if time != 0.0 {
+            document = evaluate_sources_at(sources, &options, Some(time))?;
+        }
+        document.time = Some(time);
+    }
+    Ok(document)
+}
+
+fn evaluate_sources_at(
+    sources: &[crate::source::SourceFile],
+    options: &EvaluationOptions<'_>,
+    time: Option<f64>,
+) -> Result<Document, Diagnostic> {
+    let assets = options
+        .asset_resolver
+        .map(crate::source::CachingAssetResolver::new);
+    let mut document = evaluation_state(
+        options,
+        assets
+            .as_ref()
+            .map(|resolver| resolver as &dyn crate::source::AssetResolver),
+        time,
+    )?;
+    let mut parsed_sources = Vec::with_capacity(sources.len());
+    for source in sources {
+        document.source = std::sync::Arc::new(source.clone());
+        let tree = if options.enable_lua {
+            crate::syntax::parse_with_lua(&source.text)
+        } else {
+            crate::syntax::parse(&source.text)
+        }
+        .map_err(|error| document.locate(error))?;
+        notes::collect_definitions(&tree.nodes, &mut document);
+        parsed_sources.push((document.source.clone(), tree));
+    }
+    for (source, tree) in parsed_sources {
+        document.source = source;
+        append_source(&tree, &mut document)?;
+    }
+    let mut document = finish_document(document)?;
+    document.time = time;
+    Ok(document)
+}
+
+fn append_source(tree: &SyntaxTree, document: &mut EvaluationState<'_>) -> Result<(), Diagnostic> {
+    let content = evaluate_nodes(
         &tree.nodes,
         ContentMode::Document,
         EvaluationContext {
             source: &tree.source,
             preserve_space: false,
         },
-        &mut document,
-    )?;
+        document,
+    )
+    .map_err(|error| document.locate(error))?;
+    document.content.extend(content);
+    Ok(())
+}
+
+fn finish_document(mut document: EvaluationState<'_>) -> Result<Document, Diagnostic> {
     for style in document.styles.values() {
         let parent = style
             .properties
@@ -201,7 +279,7 @@ fn evaluate_with_state(
         Diagnostic::new(
             Span {
                 start: 0,
-                end: tree.source.len(),
+                end: document.source.text.len(),
             },
             message,
         )

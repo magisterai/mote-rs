@@ -94,6 +94,17 @@ review in the authoritative Office application.
 
 ## Source loading
 
+The `compile_sources_with_options` entry point evaluates ordered named sources
+in one scope. The declarations and document state persist between sources,
+repeated sources are evaluated again, and diagnostics retain their source identities.
+The Markdown note definitions are collected across all sources before evaluation.
+The date binding and import search paths follow the same evaluation options as
+a single source.
+The rendering time is shared across the sources; a later deck declaration of
+`render_at` causes every source to be evaluated again at that time unless an
+explicit time was supplied.
+The tests in `tests/multiple_sources.rs` cover these guarantees.
+
 `source::load_source` loads a single named input through an `AssetResolver` and
 returns a `SourceFile` containing its logical name and validated UTF-8 text.
 Callers pass that text to `mote::compile`; `compile(source)` remains independent

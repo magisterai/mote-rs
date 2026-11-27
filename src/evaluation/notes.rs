@@ -8,6 +8,7 @@ use crate::{
 #[derive(Clone)]
 pub(super) struct Definition {
     body: Vec<crate::syntax::Node>,
+    source: std::sync::Arc<crate::source::SourceFile>,
     content: Option<Vec<Content>>,
     evaluating: bool,
 }
@@ -20,6 +21,7 @@ pub(super) fn collect_definitions(nodes: &[crate::syntax::Node], state: &mut Eva
                     name.clone(),
                     Definition {
                         body: body.clone(),
+                        source: state.source.clone(),
                         content: None,
                         evaluating: false,
                     },
@@ -76,7 +78,18 @@ pub(super) fn markdown_reference(
             content
         } else {
             state.markdown_notes.get_mut(name).unwrap().evaluating = true;
-            let result = evaluate_body(&definition.body, ContentMode::Block, context, state);
+            let caller_source = std::mem::replace(&mut state.source, definition.source.clone());
+            let result = evaluate_body(
+                &definition.body,
+                ContentMode::Block,
+                EvaluationContext {
+                    source: &definition.source.text,
+                    ..context
+                },
+                state,
+            )
+            .map_err(|error| state.locate(error));
+            state.source = caller_source;
             let definition = state.markdown_notes.get_mut(name).unwrap();
             definition.evaluating = false;
             let content = result?;
