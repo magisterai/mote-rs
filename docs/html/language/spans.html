@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spans · Mote</title>
+<meta name="description" content="General inline formatting, normalization, and nested intent.">
+<link rel="alternate" type="text/markdown" href="spans.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html" class="active" aria-current="page"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Text and formatting</p>
+<div class="title-row">
+<h1>Spans</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="spans.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/spans.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">General inline formatting, normalization, and nested intent.</p>
+</header>
+<article class="prose">
+<p>A <strong>span</strong> is an inline group with optional text formatting. It introduces no
+bold or italic intent by itself. <code>span</code> takes exactly one inline body, which may
+be empty, and no positional arguments. It can nest inside paragraphs, headings,
+other spans, strong text, emphasis, and evaluated code. Block children are invalid.
+At document level it belongs to an implicit paragraph. It adds no spaces or text
+of its own and follows the existing flow and preserved-whitespace rules.</p>
+<h2 id="attributes">Attributes<a class="anchor" href="#attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The shared values and <code>properties</code> precedence from the preceding chapter apply.
+Outer <code>style</code> and <code>font</code> arguments require strings. Values supplied through
+<code>properties</code> bypass those outer checks and remain unchanged; size, colors, and
+booleans still normalize after merging. Extra attributes remain in the model
+without implying formatting support.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning and value</th></tr></thead><tbody>
+<tr><td><code>style</code></td><td>Character-style reference string.</td></tr>
+<tr><td><code>font</code></td><td>Typeface name or font alias string.</td></tr>
+<tr><td><code>size</code></td><td>Non-negative length; unit-bearing strings normalize to typed lengths.</td></tr>
+<tr><td><code>color</code></td><td>Text color; normalize a hexadecimal string or typed color.</td></tr>
+<tr><td><code>highlight</code></td><td>Background color behind text; the same color rules.</td></tr>
+<tr><td><code>bold</code>, <code>italic</code></td><td>Boolean requests for the corresponding text appearance.</td></tr>
+<tr><td><code>underline</code></td><td>Boolean request for an underline.</td></tr>
+<tr><td><code>small_caps</code></td><td>Boolean request to display lowercase letters as small capitals.</td></tr>
+<tr><td><code>strike</code>, <code>double_strike</code></td><td>Boolean requests for single and double strikethrough.</td></tr>
+<tr><td><code>properties</code></td><td>Attribute object whose entries override outer arguments.</td></tr>
+</tbody></table>
+</div>
+<p>Boolean strings normalize under the shared rules. Omission is unspecified;
+explicit false requests that formatting be disabled. Font size and colors
+normalize on <code>span</code>; this differs from the authored-value retention on <code>strong</code>,
+<code>emphasis</code>, and <code>code</code>. Each directive retains its documented value contract.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Amount: <span class="token-directive">#span</span>(<span class="token-property">size</span> = <span class="token-string">&quot;12pt&quot;</span>, <span class="token-property">color</span> = <span class="token-string">&quot;#369&quot;</span>, <span class="token-property">bold</span> = <span class="token-constant">true</span>)[42].]</code></pre></div>
+<p>The paragraph contains “Amount: 42.” Its span records a 12-point size, the color
+<code>#336699</code>, and explicit bold formatting. No formatting is copied into the text
+node or surrounding content during evaluation.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>[]</code></pre></div>
+<p>This creates an empty span inside an implicit paragraph, with no attributes.</p>
+<p><code>preserve_space</code> retains its supplied value. Boolean true or text equal to <code>true</code>
+after trimming surrounding whitespace preserves DOCX line-edge whitespace.
+It does not expand span tabs or change native layout.</p>
+<h2 id="nesting-and-precedence">Nesting and precedence<a class="anchor" href="#nesting-and-precedence" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Evaluation retains each span's own attributes and child structure. Resolving
+formatting later starts with inherited text properties, applies a named style,
+then applies direct span attributes. An inner explicit false overrides an
+inherited true; an omitted value inherits. A child's overrides do not affect its
+siblings. The next chapter defines named declarations and this resolution step.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>(<span class="token-property">bold</span> = <span class="token-constant">true</span>)[First <span class="token-directive">#span</span>(<span class="token-property">bold</span> = <span class="token-constant">false</span>, <span class="token-property">italic</span> = <span class="token-constant">true</span>)[second] third]</code></pre></div>
+<p>The inner span requests italic text with bold disabled. “First” and “third” keep
+the outer bold request. The evaluated model retains two spans rather than
+flattening them into separately styled text nodes.</p>
+<h2 id="invalid-uses">Invalid uses<a class="anchor" href="#invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A span requires a content body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>(<span class="token-property">color</span> = <span class="token-string">&quot;#369&quot;</span>)</code></pre></div>
+<p>Its body cannot contain blocks:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>[<span class="token-directive">#paragraph</span>[Block]]</code></pre></div>
+<p>Its underline control is a boolean; named underline styles belong to a separate
+directive:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>(<span class="token-property">underline</span> = <span class="token-string">&quot;wave&quot;</span>)[Text]</code></pre></div>
+<p>Continue with <a href="styles-and-fonts.html">Styles and fonts</a>. Output support is tracked
+separately in the <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/span.md">span checklist</a>.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="formatting-attributes.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Formatting attributes</span></a><a class="pager-next" href="styles-and-fonts.html"><span class="pager-label">Next</span><span class="pager-title">Styles and fonts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/spans.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#attributes">Attributes</a></li><li class="toc-level-2"><a href="#nesting-and-precedence">Nesting and precedence</a></li><li class="toc-level-2"><a href="#invalid-uses">Invalid uses</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Spans
+
+> General inline formatting, normalization, and nested intent.
+
+A **span** is an inline group with optional text formatting. It introduces no
+bold or italic intent by itself. `span` takes exactly one inline body, which may
+be empty, and no positional arguments. It can nest inside paragraphs, headings,
+other spans, strong text, emphasis, and evaluated code. Block children are invalid.
+At document level it belongs to an implicit paragraph. It adds no spaces or text
+of its own and follows the existing flow and preserved-whitespace rules.
+
+## Attributes
+
+The shared values and `properties` precedence from the preceding chapter apply.
+Outer `style` and `font` arguments require strings. Values supplied through
+`properties` bypass those outer checks and remain unchanged; size, colors, and
+booleans still normalize after merging. Extra attributes remain in the model
+without implying formatting support.
+
+| Attribute | Meaning and value |
+| --- | --- |
+| `style` | Character-style reference string. |
+| `font` | Typeface name or font alias string. |
+| `size` | Non-negative length; unit-bearing strings normalize to typed lengths. |
+| `color` | Text color; normalize a hexadecimal string or typed color. |
+| `highlight` | Background color behind text; the same color rules. |
+| `bold`, `italic` | Boolean requests for the corresponding text appearance. |
+| `underline` | Boolean request for an underline. |
+| `small_caps` | Boolean request to display lowercase letters as small capitals. |
+| `strike`, `double_strike` | Boolean requests for single and double strikethrough. |
+| `properties` | Attribute object whose entries override outer arguments. |
+
+Boolean strings normalize under the shared rules. Omission is unspecified;
+explicit false requests that formatting be disabled. Font size and colors
+normalize on `span`; this differs from the authored-value retention on `strong`,
+`emphasis`, and `code`. Each directive retains its documented value contract.
+
+```mote
+#paragraph[Amount: #span(size = "12pt", color = "#369", bold = true)[42].]
+```
+
+The paragraph contains “Amount: 42.” Its span records a 12-point size, the color
+`#336699`, and explicit bold formatting. No formatting is copied into the text
+node or surrounding content during evaluation.
+
+```mote
+#span[]
+```
+
+This creates an empty span inside an implicit paragraph, with no attributes.
+
+`preserve_space` retains its supplied value. Boolean true or text equal to `true`
+after trimming surrounding whitespace preserves DOCX line-edge whitespace.
+It does not expand span tabs or change native layout.
+
+## Nesting and precedence
+
+Evaluation retains each span's own attributes and child structure. Resolving
+formatting later starts with inherited text properties, applies a named style,
+then applies direct span attributes. An inner explicit false overrides an
+inherited true; an omitted value inherits. A child's overrides do not affect its
+siblings. The next chapter defines named declarations and this resolution step.
+
+```mote
+#span(bold = true)[First #span(bold = false, italic = true)[second] third]
+```
+
+The inner span requests italic text with bold disabled. “First” and “third” keep
+the outer bold request. The evaluated model retains two spans rather than
+flattening them into separately styled text nodes.
+
+## Invalid uses
+
+A span requires a content body:
+
+```mote
+#span(color = "#369")
+```
+
+Its body cannot contain blocks:
+
+```mote
+#span[#paragraph[Block]]
+```
+
+Its underline control is a boolean; named underline styles belong to a separate
+directive:
+
+```mote
+#span(underline = "wave")[Text]
+```
+
+Continue with [Styles and fonts](styles-and-fonts.md). Output support is tracked
+separately in the [span checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/span.md).
+
+---
+
+Previous: [Formatting attributes](formatting-attributes.md) · Next: [Styles and fonts](styles-and-fonts.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

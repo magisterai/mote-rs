@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic content · Mote</title>
+<meta name="description" content="Paragraphs, headings, strong text, body rules, omitted attributes, length helpers, alignment and spacing.">
+<link rel="alternate" type="text/markdown" href="basic-content.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html" class="active" aria-current="page"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Foundations</p>
+<div class="title-row">
+<h1>Basic content</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="basic-content.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/basic-content.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Paragraphs, headings, strong text, body rules, omitted attributes, length helpers, alignment and spacing.</p>
+</header>
+<article class="prose">
+<p>Status: initial draft. Read the fundamentals and syntax chapters first. This
+chapter defines paragraphs, headings, strong text, and their basic alignment and
+spacing attributes. Additional attributes and rendering rules will be specified
+separately; the rules here describe evaluated content and formatting intent.</p>
+<h2 id="1-shared-content-rules">1. Shared content rules<a class="anchor" href="#1-shared-content-rules" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Paragraphs and headings are blocks. Text and strong spans are inline content.
+All three directives take exactly one square-bracketed body. The body may be
+empty, but it must be present. Their bodies accept inline content, including
+nested strong spans; they cannot contain paragraph or heading blocks.</p>
+<p>A single source line ending inside flowing text supplies a space. At document
+level, a blank line ends an implicit paragraph. A block directive also ends any
+preceding implicit paragraph. Leading and trailing spaces, tabs, and line
+endings at the edges of an implicit paragraph are discarded.</p>
+<p>An explicit body preserves content spaces within a line. A line ending absorbs
+the indentation around it and supplies one space, or nothing at the edge of the
+body, as defined in the syntax chapter; a body may therefore be indented freely
+in the source. A blank line
+inside that body contributes two line-feed characters to its text; it does not
+create a nested paragraph. Use separate paragraph directives for separate
+paragraph blocks. <a href="inline-text.html">Inline text</a> defines hard line-break syntax.</p>
+<p>An <strong>omitted attribute</strong> is unspecified: no explicit value for that property is
+added to the element. In particular, omitted spacing is distinct from an
+explicit zero. The basic document model does not insert font choices, alignment,
+or spacing defaults. Later formatting rules determine how unspecified
+properties are rendered.</p>
+<h2 id="2-paragraphs">2. Paragraphs<a class="anchor" href="#2-paragraphs" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>paragraph</code> produces one paragraph block. It accepts no positional arguments.
+The named attributes covered here are <code>alignment</code> and <code>spacing</code>, defined in
+section 6. Neither is required. An empty argument list may be omitted.</p>
+<p>Ordinary Markdown text produces implicit paragraphs. For example, the single
+line ending below joins two lines of text, while the blank line starts a second
+paragraph:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">First line
+second line.
+
+Another paragraph.</code></pre></div>
+<p>The result has two paragraphs containing “First line second line.” and “Another
+paragraph.” These explicit directives produce the same content:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[First line second line.]
+
+<span class="token-directive">#paragraph</span>[Another paragraph.]</code></pre></div>
+<p>An explicit empty body still creates a paragraph block with no inline children:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[]</code></pre></div>
+<h2 id="3-headings">3. Headings<a class="anchor" href="#3-headings" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>heading</code> produces one heading block. A level expresses position in a hierarchy:
+1 is the top level, 2 is subordinate to 1, and so on. A supplied level must be a
+positive integer. The document model does not impose an output format's
+heading-level limit.</p>
+<p>The optional <code>level</code> argument can be supplied by name or as the sole positional
+argument. The positional form takes a number. The named form also accepts a
+positive integer written as a string and converts it to a number. Supplying a
+level both ways is an error. <code>alignment</code> and <code>spacing</code> have the same meaning as
+on paragraphs.</p>
+<p>This creates a level-two heading:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">2</span>)[Results]</code></pre></div>
+<p>The positional form has the same result:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-number">2</span>)[Results]</code></pre></div>
+<p>For the Markdown form, the number of leading hashes determines the level. A
+space or tab separates those hashes from the content, which extends to the line
+ending. Thus the Markdown equivalent is:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-heading">## Results</span></code></pre></div>
+<p>The Markdown form also retains <code>marker = "#"</code> in the inspection model; the
+numeric <code>level</code> records the number of hashes. The explicit directive does not
+add that source marker. Adjacent text fragments remain separate in the model,
+including line breaks and helper results; joining their text gives visible text.</p>
+<p>If <code>level</code> is omitted, the evaluated heading leaves it unspecified. That is
+distinct from authoring <code>level = 1</code>; examples that need a particular hierarchy
+state their level. This example creates a heading without an explicit level:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>[Results]</code></pre></div>
+<p>Heading content can be empty. Neither its level nor its spelling determines a
+font size at this stage.</p>
+<h2 id="4-strong-text">4. Strong text<a class="anchor" href="#4-strong-text" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>strong</code> produces an inline span requesting bold text. It takes no positional
+arguments. No named attributes are defined for it in this chapter. Its body
+follows the shared inline-content rules and may be empty.</p>
+<p>The <code>**content**</code> Markdown form has the same strong-text meaning. Within a
+paragraph, surrounding text keeps its own formatting:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Read <span class="token-directive">#strong</span>[this] carefully.]</code></pre></div>
+<p>The paragraph contains “Read this carefully.”, with only “this” marked strong.
+A strong span written directly at document level becomes part of an implicit
+paragraph. It does not become a block itself.</p>
+<h2 id="5-length-helpers">5. Length helpers<a class="anchor" href="#5-length-helpers" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A length carries a magnitude and a physical unit. Each helper below accepts
+exactly one positional argument: a finite number or a string containing such a
+number. There are no named arguments and no content body. A numeric string
+supplies only the magnitude; the helper supplies the unit.</p>
+<div class="table-wrap"><table><thead><tr><th>Helper name</th><th>Result unit</th><th>Unit definition</th></tr></thead><tbody>
+<tr><td><code>pt</code></td><td><code>pt</code></td><td>One point is 1/72 inch.</td></tr>
+<tr><td><code>in</code>, <code>inch</code></td><td><code>in</code></td><td>One inch is 72 points. Both names construct the same unit.</td></tr>
+<tr><td><code>cm</code></td><td><code>cm</code></td><td>One centimetre is 1/2.54 inch.</td></tr>
+<tr><td><code>mm</code></td><td><code>mm</code></td><td>One millimetre is 1/25.4 inch.</td></tr>
+<tr><td><code>twip</code></td><td><code>twip</code></td><td>One twip is 1/20 point.</td></tr>
+</tbody></table>
+</div>
+<p>Zero and negative magnitudes can be constructed. The receiving attribute decides
+whether a negative length is allowed; paragraph spacing does not allow it.
+Evaluation retains the chosen unit rather than converting every length to a
+common unit. These helpers require no scripting engine.</p>
+<p>Inside content, a length becomes its magnitude followed immediately by its unit:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Lengths: <span class="token-directive">#pt</span>(<span class="token-number">12</span>), <span class="token-directive">#inch</span>(<span class="token-number">1</span>), <span class="token-directive">#cm</span>(<span class="token-number">2.54</span>), <span class="token-directive">#mm</span>(<span class="token-number">25.4</span>), <span class="token-directive">#twip</span>(<span class="token-number">20</span>).]</code></pre></div>
+<p>The text is “Lengths: 12pt, 1in, 2.54cm, 25.4mm, 20twip.”</p>
+<h2 id="6-alignment-and-spacing">6. Alignment and spacing<a class="anchor" href="#6-alignment-and-spacing" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The following optional attributes apply to both <code>paragraph</code> and <code>heading</code>.
+Alignment uses one of these exact, case-sensitive string values:</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Intended horizontal alignment</th></tr></thead><tbody>
+<tr><td><code>"left"</code></td><td>Lines align to the left edge.</td></tr>
+<tr><td><code>"center"</code></td><td>Lines are centred between the edges.</td></tr>
+<tr><td><code>"right"</code></td><td>Lines align to the right edge.</td></tr>
+<tr><td><code>"justify"</code></td><td>Spaces between words adjust to align lines to both edges.</td></tr>
+</tbody></table>
+</div>
+<p>Spaces inside the string are part of the value; they are not ignored.</p>
+<p><code>spacing</code> is a property object with <code>before</code>, <code>after</code>, or both. Each field
+specifies a non-negative distance outside the block. Use a length helper or a
+quoted magnitude followed by a supported unit, such as <code>"12pt"</code>. A quoted length
+with a unit is normalized to a length value. This chapter specifies these
+unit-bearing forms; the interpretation of unitless spacing is outside its scope.</p>
+<p>An omitted field remains unspecified. Setting it to zero explicitly requests
+zero spacing. The following paragraph requests centre alignment, six points
+before it, and twelve points after it:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
+  alignment = &quot;center&quot;,
+  spacing = { before = pt(<span class="token-number">6</span>), after = pt(<span class="token-number">12</span>) }
+)[Quarterly report]</code></pre></div>
+<p>The equivalent quoted-length forms are:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
+  alignment = &quot;center&quot;,
+  spacing = { before = &quot;6pt&quot;, after = &quot;12pt&quot; }
+)[Quarterly report]</code></pre></div>
+<p>Evaluation records the same attribute values for both. How neighbouring blocks'
+spacing interacts is a layout rule and is not defined by adding these numbers
+together here.</p>
+<h2 id="7-invalid-uses">7. Invalid uses<a class="anchor" href="#7-invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>These examples intentionally fail evaluation. They use the definitions above to
+show where otherwise valid call syntax violates a content or value rule.</p>
+<p>A paragraph requires a body, even when that body is empty:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>()</code></pre></div>
+<p>A heading cannot receive its level both positionally and by name:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-number">2</span>, <span class="token-property">level</span> = <span class="token-number">3</span>)[Results]</code></pre></div>
+<p>A paragraph body cannot contain a heading block:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Title]]</code></pre></div>
+<p>Alignment values are case-sensitive, so this spelling is invalid:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;Center&quot;</span>)[Text]</code></pre></div>
+<p>A length helper can construct a negative value, but paragraph spacing rejects it:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">spacing</span> = { <span class="token-property">after</span> = pt(-<span class="token-number">1</span>) })[Text]</code></pre></div>
+<p>The boolean <code>true</code> is not a numeric magnitude:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#pt</span>(<span class="token-constant">true</span>)</code></pre></div>
+<p>Each failure must report a diagnostic. Exact wording and internal model
+serialization are separate from these language rules.</p>
+<p>Continue with <a href="inline-text.html">Inline text</a> for emphasis, code, and line breaks.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="syntax-and-values.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Syntax and values</span></a><a class="pager-next" href="inline-text.html"><span class="pager-label">Next</span><span class="pager-title">Inline text<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/basic-content.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-shared-content-rules">1. Shared content rules</a></li><li class="toc-level-2"><a href="#2-paragraphs">2. Paragraphs</a></li><li class="toc-level-2"><a href="#3-headings">3. Headings</a></li><li class="toc-level-2"><a href="#4-strong-text">4. Strong text</a></li><li class="toc-level-2"><a href="#5-length-helpers">5. Length helpers</a></li><li class="toc-level-2"><a href="#6-alignment-and-spacing">6. Alignment and spacing</a></li><li class="toc-level-2"><a href="#7-invalid-uses">7. Invalid uses</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Basic content
+
+> Paragraphs, headings, strong text, body rules, omitted attributes, length helpers, alignment and spacing.
+
+Status: initial draft. Read the fundamentals and syntax chapters first. This
+chapter defines paragraphs, headings, strong text, and their basic alignment and
+spacing attributes. Additional attributes and rendering rules will be specified
+separately; the rules here describe evaluated content and formatting intent.
+
+## 1. Shared content rules
+
+Paragraphs and headings are blocks. Text and strong spans are inline content.
+All three directives take exactly one square-bracketed body. The body may be
+empty, but it must be present. Their bodies accept inline content, including
+nested strong spans; they cannot contain paragraph or heading blocks.
+
+A single source line ending inside flowing text supplies a space. At document
+level, a blank line ends an implicit paragraph. A block directive also ends any
+preceding implicit paragraph. Leading and trailing spaces, tabs, and line
+endings at the edges of an implicit paragraph are discarded.
+
+An explicit body preserves content spaces within a line. A line ending absorbs
+the indentation around it and supplies one space, or nothing at the edge of the
+body, as defined in the syntax chapter; a body may therefore be indented freely
+in the source. A blank line
+inside that body contributes two line-feed characters to its text; it does not
+create a nested paragraph. Use separate paragraph directives for separate
+paragraph blocks. [Inline text](inline-text.md) defines hard line-break syntax.
+
+An **omitted attribute** is unspecified: no explicit value for that property is
+added to the element. In particular, omitted spacing is distinct from an
+explicit zero. The basic document model does not insert font choices, alignment,
+or spacing defaults. Later formatting rules determine how unspecified
+properties are rendered.
+
+## 2. Paragraphs
+
+`paragraph` produces one paragraph block. It accepts no positional arguments.
+The named attributes covered here are `alignment` and `spacing`, defined in
+section 6. Neither is required. An empty argument list may be omitted.
+
+Ordinary Markdown text produces implicit paragraphs. For example, the single
+line ending below joins two lines of text, while the blank line starts a second
+paragraph:
+
+```mote
+First line
+second line.
+
+Another paragraph.
+```
+
+The result has two paragraphs containing “First line second line.” and “Another
+paragraph.” These explicit directives produce the same content:
+
+```mote
+#paragraph[First line second line.]
+
+#paragraph[Another paragraph.]
+```
+
+An explicit empty body still creates a paragraph block with no inline children:
+
+```mote
+#paragraph[]
+```
+
+## 3. Headings
+
+`heading` produces one heading block. A level expresses position in a hierarchy:
+1 is the top level, 2 is subordinate to 1, and so on. A supplied level must be a
+positive integer. The document model does not impose an output format's
+heading-level limit.
+
+The optional `level` argument can be supplied by name or as the sole positional
+argument. The positional form takes a number. The named form also accepts a
+positive integer written as a string and converts it to a number. Supplying a
+level both ways is an error. `alignment` and `spacing` have the same meaning as
+on paragraphs.
+
+This creates a level-two heading:
+
+```mote
+#heading(level = 2)[Results]
+```
+
+The positional form has the same result:
+
+```mote
+#heading(2)[Results]
+```
+
+For the Markdown form, the number of leading hashes determines the level. A
+space or tab separates those hashes from the content, which extends to the line
+ending. Thus the Markdown equivalent is:
+
+```mote
+## Results
+```
+
+The Markdown form also retains `marker = "#"` in the inspection model; the
+numeric `level` records the number of hashes. The explicit directive does not
+add that source marker. Adjacent text fragments remain separate in the model,
+including line breaks and helper results; joining their text gives visible text.
+
+If `level` is omitted, the evaluated heading leaves it unspecified. That is
+distinct from authoring `level = 1`; examples that need a particular hierarchy
+state their level. This example creates a heading without an explicit level:
+
+```mote
+#heading[Results]
+```
+
+Heading content can be empty. Neither its level nor its spelling determines a
+font size at this stage.
+
+## 4. Strong text
+
+`strong` produces an inline span requesting bold text. It takes no positional
+arguments. No named attributes are defined for it in this chapter. Its body
+follows the shared inline-content rules and may be empty.
+
+The `**content**` Markdown form has the same strong-text meaning. Within a
+paragraph, surrounding text keeps its own formatting:
+
+```mote
+#paragraph[Read #strong[this] carefully.]
+```
+
+The paragraph contains “Read this carefully.”, with only “this” marked strong.
+A strong span written directly at document level becomes part of an implicit
+paragraph. It does not become a block itself.
+
+## 5. Length helpers
+
+A length carries a magnitude and a physical unit. Each helper below accepts
+exactly one positional argument: a finite number or a string containing such a
+number. There are no named arguments and no content body. A numeric string
+supplies only the magnitude; the helper supplies the unit.
+
+| Helper name | Result unit | Unit definition |
+| --- | --- | --- |
+| `pt` | `pt` | One point is 1/72 inch. |
+| `in`, `inch` | `in` | One inch is 72 points. Both names construct the same unit. |
+| `cm` | `cm` | One centimetre is 1/2.54 inch. |
+| `mm` | `mm` | One millimetre is 1/25.4 inch. |
+| `twip` | `twip` | One twip is 1/20 point. |
+
+Zero and negative magnitudes can be constructed. The receiving attribute decides
+whether a negative length is allowed; paragraph spacing does not allow it.
+Evaluation retains the chosen unit rather than converting every length to a
+common unit. These helpers require no scripting engine.
+
+Inside content, a length becomes its magnitude followed immediately by its unit:
+
+```mote
+#paragraph[Lengths: #pt(12), #inch(1), #cm(2.54), #mm(25.4), #twip(20).]
+```
+
+The text is “Lengths: 12pt, 1in, 2.54cm, 25.4mm, 20twip.”
+
+## 6. Alignment and spacing
+
+The following optional attributes apply to both `paragraph` and `heading`.
+Alignment uses one of these exact, case-sensitive string values:
+
+| Value | Intended horizontal alignment |
+| --- | --- |
+| `"left"` | Lines align to the left edge. |
+| `"center"` | Lines are centred between the edges. |
+| `"right"` | Lines align to the right edge. |
+| `"justify"` | Spaces between words adjust to align lines to both edges. |
+
+Spaces inside the string are part of the value; they are not ignored.
+
+`spacing` is a property object with `before`, `after`, or both. Each field
+specifies a non-negative distance outside the block. Use a length helper or a
+quoted magnitude followed by a supported unit, such as `"12pt"`. A quoted length
+with a unit is normalized to a length value. This chapter specifies these
+unit-bearing forms; the interpretation of unitless spacing is outside its scope.
+
+An omitted field remains unspecified. Setting it to zero explicitly requests
+zero spacing. The following paragraph requests centre alignment, six points
+before it, and twelve points after it:
+
+```mote
+#paragraph(
+  alignment = "center",
+  spacing = { before = pt(6), after = pt(12) }
+)[Quarterly report]
+```
+
+The equivalent quoted-length forms are:
+
+```mote
+#paragraph(
+  alignment = "center",
+  spacing = { before = "6pt", after = "12pt" }
+)[Quarterly report]
+```
+
+Evaluation records the same attribute values for both. How neighbouring blocks'
+spacing interacts is a layout rule and is not defined by adding these numbers
+together here.
+
+## 7. Invalid uses
+
+These examples intentionally fail evaluation. They use the definitions above to
+show where otherwise valid call syntax violates a content or value rule.
+
+A paragraph requires a body, even when that body is empty:
+
+```mote
+#paragraph()
+```
+
+A heading cannot receive its level both positionally and by name:
+
+```mote
+#heading(2, level = 3)[Results]
+```
+
+A paragraph body cannot contain a heading block:
+
+```mote
+#paragraph[#heading(level = 1)[Title]]
+```
+
+Alignment values are case-sensitive, so this spelling is invalid:
+
+```mote
+#paragraph(alignment = "Center")[Text]
+```
+
+A length helper can construct a negative value, but paragraph spacing rejects it:
+
+```mote
+#paragraph(spacing = { after = pt(-1) })[Text]
+```
+
+The boolean `true` is not a numeric magnitude:
+
+```mote
+#pt(true)
+```
+
+Each failure must report a diagnostic. Exact wording and internal model
+serialization are separate from these language rules.
+
+Continue with [Inline text](inline-text.md) for emphasis, code, and line breaks.
+
+---
+
+Previous: [Syntax and values](syntax-and-values.md) · Next: [Inline text](inline-text.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

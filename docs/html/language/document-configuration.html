@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document configuration · Mote</title>
+<meta name="description" content="Document-wide page geometry, margins, equal-width columns, text defaults and model inspection.">
+<link rel="alternate" type="text/markdown" href="document-configuration.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html" class="active" aria-current="page"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Document structure</p>
+<div class="title-row">
+<h1>Document configuration</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="document-configuration.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/document-configuration.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Document-wide page geometry, margins, equal-width columns, text defaults and model inspection.</p>
+</header>
+<article class="prose">
+<h2 id="a-declaration-without-content">A declaration without content<a class="anchor" href="#a-declaration-without-content" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>document</code> sets document-wide properties. It accepts named arguments and no body,
+returns no visible content, and does not split the content into sections. Put it
+near the start so the page setup is easy to find. It also takes effect when called
+later or inside an evaluated body, as with font and style declarations.</p>
+<p><code>page</code> and <code>margin</code> are property objects. Omitted values remain omitted in the
+model. Repeated declarations merge their fields: a later field replaces the same
+field, while other earlier fields survive. This does not change earlier text.</p>
+<h2 id="page-size-and-orientation">Page size and orientation<a class="anchor" href="#page-size-and-orientation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>page.size</code> names a paper size. The supported names are <code>letter</code> (also
+<code>us_letter</code>), <code>legal</code> (<code>us_legal</code>), <code>tabloid</code> (<code>ledger</code>), <code>a3</code>, <code>a4</code>, and <code>a5</code>.
+Size names are case-insensitive when selecting paper. The original value remains
+in the model. An omitted or unrecognized size uses Letter dimensions unless
+explicit dimensions are supplied.</p>
+<p><code>page.width</code> and <code>page.height</code> accept the non-negative length forms already
+defined in <a href="formatting-attributes.html">Formatting attributes</a>. Either overrides
+the corresponding dimension of the named size. <code>page.orientation</code> is exactly
+<code>"portrait"</code> or <code>"landscape"</code>. Landscape swaps the dimensions when height exceeds
+width; portrait does not swap explicit dimensions.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;a4&quot;</span>, <span class="token-property">orientation</span> = <span class="token-string">&quot;landscape&quot;</span> })
+
+<span class="token-directive">#paragraph</span>[A landscape page.]</code></pre></div>
+<h2 id="margins">Margins<a class="anchor" href="#margins" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>margin.top</code>, <code>right</code>, <code>bottom</code>, and <code>left</code> give the body margins.
+<code>margin.header</code> and <code>margin.footer</code> give distances from the page edges to the
+header and footer areas; they do not create header or footer content.
+<code>margin.gutter</code> reserves a binding margin. Each accepts a non-negative length,
+including zero. For page and margin geometry, unitless values mean twips.
+Use length helpers when a physical unit is intended.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">6</span>), <span class="token-property">height</span> = inch(<span class="token-number">9</span>) }, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">1</span>), <span class="token-property">bottom</span> = inch(<span class="token-number">1</span>), <span class="token-property">left</span> = cm(<span class="token-number">2</span>), <span class="token-property">right</span> = cm(<span class="token-number">2</span>) })
+<span class="token-directive">#document</span>(<span class="token-property">margin</span> = { <span class="token-property">left</span> = cm(<span class="token-number">3</span>), <span class="token-property">gutter</span> = pt(<span class="token-number">6</span>) })
+
+<span class="token-directive">#paragraph</span>[The later declaration changes the left margin and adds a gutter.]</code></pre></div>
+<p>The model retains authored arguments under <code>document</code>. A repeated argument
+replaces its previous authored value there. The normalized <code>page</code> and <code>margin</code>
+objects contain merged geometry; length strings normalize there, while the raw
+argument remains unchanged. The implicit section uses that merged geometry.</p>
+<p>Extra page fields and document arguments remain metadata, without an implied
+formatting effect. Extra margin fields must still be valid lengths. A declaration's
+<code>properties</code> argument is retained as an ordinary argument, not flattened.
+Arguments named <code>default_*</code> or <code>language</code> are additionally retained in <code>defaults</code>;
+only the defaults defined below have an effective formatting mapping. DOCX passes over a
+property without a Word mapping and reports a warning that names the property.</p>
+<h2 id="invalid-uses">Invalid uses<a class="anchor" href="#invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A body is invalid because <code>document</code> configures the document rather than creating
+content:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>()[Text]</code></pre></div>
+<p>Flat geometry aliases are invalid; use the nested property objects:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page_size</span> = <span class="token-string">&quot;a4&quot;</span>)</code></pre></div>
+<p>Unknown orientation values are invalid:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">orientation</span> = <span class="token-string">&quot;sideways&quot;</span> })</code></pre></div>
+<p>Negative margins are invalid:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">margin</span> = { <span class="token-property">top</span> = -<span class="token-number">1</span> })</code></pre></div>
+<p>Explicit sections and header/footer content will be defined separately. These declarations establish geometry, not pagination or a
+claim of visual conformance.</p>
+<h2 id="equal-width-columns">Equal-width columns<a class="anchor" href="#equal-width-columns" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>columns</code> is a document property object. <code>count</code> is a positive integer or an
+integer string within the signed 64-bit range. Integer strings retain their exact
+count without passing through floating-point conversion. <code>gap</code> is a non-negative length between columns, using twips when
+unitless. <code>separator</code> is a boolean requesting a vertical line between columns.
+<code>equal_width</code> is a boolean requesting equal or unequal column widths. Booleans
+use the normalization rules in Formatting attributes.</p>
+<p>Repeated calls merge column fields just like page and margin fields. The model
+retains the authored count in <code>columns.properties</code> and exposes its parsed number
+as <code>columns.count</code>. JSON omits the derived <code>separator</code> when false, but preserves
+an explicit false in the properties. <code>equal_width</code> preserves explicit false in
+both places. Omitted fields stay omitted.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">columns</span> = { <span class="token-property">count</span> = <span class="token-number">2</span>, <span class="token-property">gap</span> = pt(<span class="token-number">18</span>), <span class="token-property">separator</span> = <span class="token-constant">true</span>, <span class="token-property">equal_width</span> = <span class="token-constant">true</span> })
+
+<span class="token-directive">#paragraph</span>[Text flows through two equal-width columns.]</code></pre></div>
+<p>DOCX emits columns only when <code>count</code> is present. With no count, gap and separator
+remain model configuration without a column layout. An omitted gap leaves the
+Word default intact. An omitted <code>equal_width</code> selects equal widths. Setting it to
+false is retained in the model, but DOCX rejects it because individual column
+widths are not implemented. Explicit column breaks will be introduced separately;
+column configuration itself introduces no break or section boundary.</p>
+<h2 id="document-text-defaults">Document text defaults<a class="anchor" href="#document-text-defaults" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>default_font</code>, <code>default_size</code>, and <code>language</code> provide inherited text defaults.
+They are document-wide, and later declarations replace the same argument. They
+remain in both the authored <code>document</code> object and the <code>defaults</code> object. Unlike
+page geometry, these arguments are retained without value normalization.</p>
+<p><code>default_font</code> is a literal typeface string or a declared font alias, using the
+font rules from <a href="styles-and-fonts.html">Styles and fonts</a>. Omission or an empty
+string selects Helvetica. A declared alias supplies its script mappings; when
+it has no Latin mapping, the document default adds Helvetica for Latin while
+retaining its other script mappings. The implicit <code>mono</code> alias selects Courier
+New unless explicitly declared.</p>
+<p><code>default_size</code> accepts a number in points, a numeric string, a point string such
+as <code>"12pt"</code>, or a typed length from the length helpers. Omission selects 11 points.
+Output rounds to half-points; the result must be positive. Typed point lengths
+round directly to half-points. Point strings and other typed lengths first round
+to twips, then half-points. Other unit strings are not accepted for DOCX default
+sizes; use the corresponding helper. Invalid values remain inspectable in JSON
+but fail DOCX emission.</p>
+<p><code>language</code> is a string language tag for the default text, such as <code>"en-GB"</code>.
+Omission or an empty string leaves it unset. It does not translate text or select
+font files. Language tags are retained rather than validated against a registry.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#font</span>(<span class="token-property">name</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">latin</span> = <span class="token-string">&quot;Aptos&quot;</span>, <span class="token-property">east_asian</span> = <span class="token-string">&quot;Yu Gothic&quot;</span>, <span class="token-property">complex_script</span> = <span class="token-string">&quot;Arial&quot;</span>)
+<span class="token-directive">#document</span>(<span class="token-property">default_font</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">default_size</span> = pt(<span class="token-number">12</span>), <span class="token-property">language</span> = <span class="token-string">&quot;en-GB&quot;</span>)
+
+<span class="token-directive">#paragraph</span>[Default text and <span class="token-directive">#span</span>(<span class="token-property">size</span> = pt(<span class="token-number">14</span>))[a direct size override].]</code></pre></div>
+<p>Defaults are not copied into each content node. Explicit styles and direct
+formatting keep their own properties, which override inherited defaults in Word.
+Built-in headings, code, and quotes retain the sizes and other properties supplied
+by their styles. The explicit <code>StyleResolver</code> API still resolves authored styles;
+it does not synthesize document or output defaults. Font measurement and native
+layout remain separate capabilities.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="styles-and-fonts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Styles and fonts</span></a><a class="pager-next" href="flow-breaks.html"><span class="pager-label">Next</span><span class="pager-title">Flow breaks<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/document-configuration.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-declaration-without-content">A declaration without content</a></li><li class="toc-level-2"><a href="#page-size-and-orientation">Page size and orientation</a></li><li class="toc-level-2"><a href="#margins">Margins</a></li><li class="toc-level-2"><a href="#invalid-uses">Invalid uses</a></li><li class="toc-level-2"><a href="#equal-width-columns">Equal-width columns</a></li><li class="toc-level-2"><a href="#document-text-defaults">Document text defaults</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Document configuration
+
+> Document-wide page geometry, margins, equal-width columns, text defaults and model inspection.
+
+## A declaration without content
+
+`document` sets document-wide properties. It accepts named arguments and no body,
+returns no visible content, and does not split the content into sections. Put it
+near the start so the page setup is easy to find. It also takes effect when called
+later or inside an evaluated body, as with font and style declarations.
+
+`page` and `margin` are property objects. Omitted values remain omitted in the
+model. Repeated declarations merge their fields: a later field replaces the same
+field, while other earlier fields survive. This does not change earlier text.
+
+## Page size and orientation
+
+`page.size` names a paper size. The supported names are `letter` (also
+`us_letter`), `legal` (`us_legal`), `tabloid` (`ledger`), `a3`, `a4`, and `a5`.
+Size names are case-insensitive when selecting paper. The original value remains
+in the model. An omitted or unrecognized size uses Letter dimensions unless
+explicit dimensions are supplied.
+
+`page.width` and `page.height` accept the non-negative length forms already
+defined in [Formatting attributes](formatting-attributes.md). Either overrides
+the corresponding dimension of the named size. `page.orientation` is exactly
+`"portrait"` or `"landscape"`. Landscape swaps the dimensions when height exceeds
+width; portrait does not swap explicit dimensions.
+
+```mote
+#document(page = { size = "a4", orientation = "landscape" })
+
+#paragraph[A landscape page.]
+```
+
+## Margins
+
+`margin.top`, `right`, `bottom`, and `left` give the body margins.
+`margin.header` and `margin.footer` give distances from the page edges to the
+header and footer areas; they do not create header or footer content.
+`margin.gutter` reserves a binding margin. Each accepts a non-negative length,
+including zero. For page and margin geometry, unitless values mean twips.
+Use length helpers when a physical unit is intended.
+
+```mote
+#document(page = { width = inch(6), height = inch(9) }, margin = { top = inch(1), bottom = inch(1), left = cm(2), right = cm(2) })
+#document(margin = { left = cm(3), gutter = pt(6) })
+
+#paragraph[The later declaration changes the left margin and adds a gutter.]
+```
+
+The model retains authored arguments under `document`. A repeated argument
+replaces its previous authored value there. The normalized `page` and `margin`
+objects contain merged geometry; length strings normalize there, while the raw
+argument remains unchanged. The implicit section uses that merged geometry.
+
+Extra page fields and document arguments remain metadata, without an implied
+formatting effect. Extra margin fields must still be valid lengths. A declaration's
+`properties` argument is retained as an ordinary argument, not flattened.
+Arguments named `default_*` or `language` are additionally retained in `defaults`;
+only the defaults defined below have an effective formatting mapping. DOCX passes over a
+property without a Word mapping and reports a warning that names the property.
+
+## Invalid uses
+
+A body is invalid because `document` configures the document rather than creating
+content:
+
+```mote
+#document()[Text]
+```
+
+Flat geometry aliases are invalid; use the nested property objects:
+
+```mote
+#document(page_size = "a4")
+```
+
+Unknown orientation values are invalid:
+
+```mote
+#document(page = { orientation = "sideways" })
+```
+
+Negative margins are invalid:
+
+```mote
+#document(margin = { top = -1 })
+```
+
+Explicit sections and header/footer content will be defined separately. These declarations establish geometry, not pagination or a
+claim of visual conformance.
+
+## Equal-width columns
+
+`columns` is a document property object. `count` is a positive integer or an
+integer string within the signed 64-bit range. Integer strings retain their exact
+count without passing through floating-point conversion. `gap` is a non-negative length between columns, using twips when
+unitless. `separator` is a boolean requesting a vertical line between columns.
+`equal_width` is a boolean requesting equal or unequal column widths. Booleans
+use the normalization rules in Formatting attributes.
+
+Repeated calls merge column fields just like page and margin fields. The model
+retains the authored count in `columns.properties` and exposes its parsed number
+as `columns.count`. JSON omits the derived `separator` when false, but preserves
+an explicit false in the properties. `equal_width` preserves explicit false in
+both places. Omitted fields stay omitted.
+
+```mote
+#document(columns = { count = 2, gap = pt(18), separator = true, equal_width = true })
+
+#paragraph[Text flows through two equal-width columns.]
+```
+
+DOCX emits columns only when `count` is present. With no count, gap and separator
+remain model configuration without a column layout. An omitted gap leaves the
+Word default intact. An omitted `equal_width` selects equal widths. Setting it to
+false is retained in the model, but DOCX rejects it because individual column
+widths are not implemented. Explicit column breaks will be introduced separately;
+column configuration itself introduces no break or section boundary.
+
+## Document text defaults
+
+`default_font`, `default_size`, and `language` provide inherited text defaults.
+They are document-wide, and later declarations replace the same argument. They
+remain in both the authored `document` object and the `defaults` object. Unlike
+page geometry, these arguments are retained without value normalization.
+
+`default_font` is a literal typeface string or a declared font alias, using the
+font rules from [Styles and fonts](styles-and-fonts.md). Omission or an empty
+string selects Helvetica. A declared alias supplies its script mappings; when
+it has no Latin mapping, the document default adds Helvetica for Latin while
+retaining its other script mappings. The implicit `mono` alias selects Courier
+New unless explicitly declared.
+
+`default_size` accepts a number in points, a numeric string, a point string such
+as `"12pt"`, or a typed length from the length helpers. Omission selects 11 points.
+Output rounds to half-points; the result must be positive. Typed point lengths
+round directly to half-points. Point strings and other typed lengths first round
+to twips, then half-points. Other unit strings are not accepted for DOCX default
+sizes; use the corresponding helper. Invalid values remain inspectable in JSON
+but fail DOCX emission.
+
+`language` is a string language tag for the default text, such as `"en-GB"`.
+Omission or an empty string leaves it unset. It does not translate text or select
+font files. Language tags are retained rather than validated against a registry.
+
+```mote
+#font(name = "body", latin = "Aptos", east_asian = "Yu Gothic", complex_script = "Arial")
+#document(default_font = "body", default_size = pt(12), language = "en-GB")
+
+#paragraph[Default text and #span(size = pt(14))[a direct size override].]
+```
+
+Defaults are not copied into each content node. Explicit styles and direct
+formatting keep their own properties, which override inherited defaults in Word.
+Built-in headings, code, and quotes retain the sizes and other properties supplied
+by their styles. The explicit `StyleResolver` API still resolves authored styles;
+it does not synthesize document or output defaults. Font measurement and native
+layout remain separate capabilities.
+
+---
+
+Previous: [Styles and fonts](styles-and-fonts.md) · Next: [Flow breaks](flow-breaks.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

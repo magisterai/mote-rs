@@ -1,4 +1,4 @@
-//! Repository tasks: the review catalogue, README generation, package validation, fixture verification,
+//! Repository tasks: the review catalogue, README generation, the documentation site, package validation, fixture verification,
 //! output and Office comparison, the specification attribute inventory and the verification of a change.
 mod allowance;
 mod arguments;
@@ -20,6 +20,7 @@ mod package;
 mod parity;
 mod readme;
 mod review;
+mod site;
 #[cfg(test)]
 mod testing;
 mod validate;
@@ -37,6 +38,7 @@ Commands:
   verify                 Run the formatting check, the lints and every test.
   review                 Render the review catalogue to target/review/.
   readme                 Regenerate the README examples and their previews.
+  site [--check]         Generate the documentation site in docs/html/.
   validate PACKAGE...    Validate DOCX and PPTX parts against ECMA-376.
   inventory [--write]    Check or refresh the attribute inventory.
   verify-layout          Verify the frozen native layout captures.
@@ -65,6 +67,7 @@ fn main() -> ExitCode {
     let outcome = match arguments.next().as_deref() {
         Some("readme") => readme::run(arguments),
         Some("review") => review::run(arguments),
+        Some("site") => site::run(arguments),
         Some("validate") => validate::run(arguments),
         Some("inventory") => inventory::run(arguments),
         Some("verify-layout") => layout_fixtures::run(arguments),

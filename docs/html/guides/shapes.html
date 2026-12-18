@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes and diagrams · Mote</title>
+<meta name="description" content="Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.">
+<link rel="alternate" type="text/markdown" href="shapes.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" class="active">Guides</a><a href="../agents/index.html">Agents</a><a href="../language/index.html">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Get started</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Introduction</span></a></li><li><a href="../quickstart.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>Quickstart</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Fundamentals</p><ul><li><a href="../fundamentals/sources.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg><span>Writing a source</span></a></li><li><a href="../fundamentals/markdown.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span>Markdown and directives</span></a></li><li><a href="../fundamentals/values.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg><span>Values</span></a></li><li><a href="../fundamentals/styles.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Styles and defaults</span></a></li><li><a href="../fundamentals/outputs.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Outputs and review</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents by example</p><ul><li><a href="text.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg><span>Text and paragraphs</span></a></li><li><a href="blocks.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span>Quotations, code and definitions</span></a></li><li><a href="lists-and-tables.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></svg><span>Lists and tables</span></a></li><li><a href="images-and-figures.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>Images and figures</span></a></li><li><a href="pages.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg><span>Pages, headers and footers</span></a></li><li><a href="notes-and-references.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Notes and references</span></a></li><li><a href="charts.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Charts</span></a></li><li><a href="slides.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span>Slide decks</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Going further</p><ul><li><a href="data.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Data, loops and conditions</span></a></li><li><a href="lua.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Lua and functions</span></a></li><li><a href="shapes.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg><span>Shapes and diagrams</span></a></li><li><a href="animation.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg><span>Animation and video</span></a></li><li><a href="mathematics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg><span>Mathematics</span></a></li><li><a href="fields-and-comments.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Metadata, fields and comments</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Tools</p><ul><li><a href="../tools/cli.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Command line</span></a></li><li><a href="../tools/library.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Rust library</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Going further</p>
+<div class="title-row">
+<h1>Shapes and diagrams</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="shapes.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/shapes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.</p>
+</header>
+<article class="prose">
+<p>A <strong>shape</strong> is editable geometry, with optional text, in a document or on a
+slide. A <strong>line</strong> connects two points or two shapes, and a <strong>group</strong> gathers
+shapes and lines into one drawing that Word and PowerPoint move as a unit.</p>
+<h2 id="a-shape">A shape<a class="anchor" href="#a-shape" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(
+  position = { width = inch(<span class="token-number">3</span>), height = inch(<span class="token-number">1.1</span>) },
+  kind = &quot;round_rect&quot;,
+  fill = &quot;<span class="token-directive">#dcfce7</span>&quot;,
+  border = { color = &quot;#15803d&quot;, width = pt(<span class="token-number">1</span>) },
+  text = { size = pt(<span class="token-number">10</span>), color = &quot;#14532d&quot;, alignment = &quot;center&quot;, vertical_alignment = &quot;center&quot; }
+)[Key finding: retention rose for the third quarter running.]</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-1-1.png" srcset="../assets/examples/guides-shapes-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li><code>position</code> gives <code>width</code> and <code>height</code>, and optionally <code>x</code> and <code>y</code>.</li>
+<li><code>kind</code> is <code>rectangle</code>, the default, or one of some sixty kinds: basic
+geometry such as <code>ellipse</code> and <code>hexagon</code>, flowchart symbols, arrows,
+callouts, braces, stars and rings.</li>
+<li><code>fill</code>, <code>border</code>, <code>opacity</code>, <code>rotation</code> and <code>shadow</code> set its appearance.</li>
+<li>The body holds its text, and <code>text.fit</code> is <code>clip</code>, <code>shrink</code> or <code>resize_shape</code>.</li>
+</ul>
+<h2 id="in-a-document">In a document<a class="anchor" href="#in-a-document" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A shape <strong>without</strong> <code>x</code> and <code>y</code> sits in the text flow between the surrounding paragraphs and moves with them. A shape <strong>with</strong> <code>x</code> and <code>y</code> is fixed on the page and
+takes no room; the text does not wrap around it.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">The plan has two stages.
+
+<span class="token-directive">#group</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>)[
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0</span>), <span class="token-property">y</span> = inch(<span class="token-number">0</span>), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = pt(<span class="token-number">20</span>) },
+    fill = &quot;#2563eb&quot;, text = { size = pt(<span class="token-number">9</span>), color = &quot;<span class="token-directive">#ffffff</span>&quot; })[Design]
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1.5</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = pt(<span class="token-number">20</span>) },
+    fill = &quot;#059669&quot;, text = { size = pt(<span class="token-number">9</span>), color = &quot;<span class="token-directive">#ffffff</span>&quot; })[Build]
+  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.9</span>) }, <span class="token-property">to</span> = { <span class="token-property">x</span> = inch(<span class="token-number">4.5</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.9</span>) },
+    border = { width = pt(<span class="token-number">1</span>), color = &quot;#6b7280&quot; }, arrow = &quot;triangle&quot;)
+]
+
+Both stages are funded.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-2-1.png" srcset="../assets/examples/guides-shapes-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The objects of a group are measured from the corner of the group.</p>
+<h2 id="connected-diagrams">Connected diagrams<a class="anchor" href="#connected-diagrams" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An end of a line can name a shape and a side instead of a point. The line then
+meets the outline of the shape, and PowerPoint keeps it attached when the shape
+is moved.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.6</span>) })
+<span class="token-directive">#set</span> shape(<span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>, <span class="token-property">border</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span>, <span class="token-property">width</span> = pt(<span class="token-number">1</span>) },
+           text = { size = pt(<span class="token-number">14</span>), alignment = &quot;center&quot;, vertical_alignment = &quot;center&quot; })
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;parallelogram&quot;</span>,
+    position = { x = inch(<span class="token-number">0.8</span>), y = inch(<span class="token-number">0.8</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1</span>) })[Input]
+  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;diamond&quot;</span>,
+    position = { x = inch(<span class="token-number">4</span>), y = inch(<span class="token-number">0.6</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1.4</span>) })[Valid?]
+  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;cylinder&quot;</span>,
+    position = { x = inch(<span class="token-number">7.4</span>), y = inch(<span class="token-number">0.7</span>), width = inch(<span class="token-number">1.6</span>), height = inch(<span class="token-number">1.2</span>) })[Store]
+  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
+    border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)
+  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
+    border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-3-1.png" srcset="../assets/examples/guides-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The <code>arrow</code> is <code>triangle</code>, <code>stealth</code>, <code>diamond</code>, <code>oval</code> or <code>none</code>, or an object
+<code>{ start = "oval", end = "triangle" }</code> that gives both ends.</p>
+<h2 id="gantt-charts">Gantt charts<a class="anchor" href="#gantt-charts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The library that Mote carries includes a Gantt component, written in Lua. It
+draws dated rows as bars and milestones in a group of shapes, which remains
+editable.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#import</span>(<span class="token-string">&quot;components/gantt&quot;</span>)
+<span class="token-directive">#let</span>(<span class="token-property">tasks</span> = {
+  { task = &quot;Discovery&quot;, start = &quot;2026-01-05&quot;, [&quot;end&quot;] = &quot;2026-01-23&quot; },
+  { task = &quot;Design&quot;, start = &quot;2026-01-19&quot;, [&quot;end&quot;] = &quot;2026-02-20&quot;, color = &quot;#7c3aed&quot; },
+  { task = &quot;Design sign-off&quot;, start = &quot;2026-02-20&quot; },
+  { task = &quot;Build&quot;, start = &quot;2026-02-16&quot;, [&quot;end&quot;] = &quot;2026-04-24&quot;, color = &quot;#059669&quot; }
+})
+
+<span class="token-directive">#gantt</span>(tasks, <span class="token-property">width</span> = inch(<span class="token-number">6.5</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>), <span class="token-property">today</span> = <span class="token-string">&quot;2026-03-10&quot;</span>)</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-4-1.png" srcset="../assets/examples/guides-shapes-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>A row without an end is a milestone, drawn as a diamond on its day.</p>
+<h2 id="a-gallery-of-kinds">A gallery of kinds<a class="anchor" href="#a-gallery-of-kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.2</span>) })
+<span class="token-directive">#set</span> shape(<span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>, <span class="token-property">border</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span>, <span class="token-property">width</span> = pt(<span class="token-number">1</span>) }, <span class="token-property">text</span> = { <span class="token-property">size</span> = pt(<span class="token-number">11</span>), <span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>, <span class="token-property">vertical_alignment</span> = <span class="token-string">&quot;center&quot;</span> })
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#for</span> entry in { { kind = &quot;rectangle&quot;, x = 0.4, y = 0.4 }, { kind = &quot;round_rect&quot;, x = 2.8, y = 0.4 },
+                  { kind = &quot;ellipse&quot;, x = 5.2, y = 0.4 }, { kind = &quot;diamond&quot;, x = 7.6, y = 0.4 },
+                  { kind = &quot;hexagon&quot;, x = 0.4, y = 1.6 }, { kind = &quot;cylinder&quot;, x = 2.8, y = 1.6 },
+                  { kind = &quot;right_arrow&quot;, x = 5.2, y = 1.6 }, { kind = &quot;chevron&quot;, x = 7.6, y = 1.6 },
+                  { kind = &quot;terminator&quot;, x = 0.4, y = 2.8 }, { kind = &quot;document&quot;, x = 2.8, y = 2.8 },
+                  { kind = &quot;star5&quot;, x = 5.2, y = 2.8 }, { kind = &quot;cloud&quot;, x = 7.6, y = 2.8 } } {
+    <span class="token-directive">#shape</span>(<span class="token-property">kind</span> = entry.kind, <span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.x), <span class="token-property">y</span> = inch(entry.y), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[<span class="token-directive">#entry.kind</span>]
+  }
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-5-1.png" srcset="../assets/examples/guides-shapes-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The <a href="../agents/references/shapes.html#kinds">shapes reference</a> lists
+every kind, with the arguments <code>tail</code>, <code>angles</code> and <code>thickness</code> that adjust
+callouts, arcs and rings.</p>
+<h2 id="appearance">Appearance<a class="anchor" href="#appearance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>) })
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+         fill = &quot;<span class="token-directive">#fef3c7</span>&quot;, border = { color = &quot;<span class="token-directive">#b45309</span>&quot;, width = pt(<span class="token-number">2</span>), style = &quot;dashed&quot; })[Dashed border]
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">3.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+         fill = &quot;<span class="token-directive">#dcfce7</span>&quot;, shadow = { color = &quot;#000000&quot;, blur = pt(<span class="token-number">8</span>), distance = pt(<span class="token-number">4</span>), angle = 45, opacity = 35 })[Shadow]
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+         fill = &quot;#2563eb&quot;, opacity = 50, rotation = 6, text = { color = &quot;<span class="token-directive">#ffffff</span>&quot; })[Turned, half opaque]
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-6-1.png" srcset="../assets/examples/guides-shapes-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="../agents/references/shapes.html">Shapes</a> and
+<a href="../agents/references/gantt.html">Gantt charts</a> in the agent skill.</li>
+<li><a href="../language/drawings.html">Shapes and lines</a> in the language reference.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="lua.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Lua and functions</span></a><a class="pager-next" href="animation.html"><span class="pager-label">Next</span><span class="pager-title">Animation and video<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/shapes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-shape">A shape</a></li><li class="toc-level-2"><a href="#in-a-document">In a document</a></li><li class="toc-level-2"><a href="#connected-diagrams">Connected diagrams</a></li><li class="toc-level-2"><a href="#gantt-charts">Gantt charts</a></li><li class="toc-level-2"><a href="#a-gallery-of-kinds">A gallery of kinds</a></li><li class="toc-level-2"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Shapes and diagrams
+
+> Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+
+A **shape** is editable geometry, with optional text, in a document or on a
+slide. A **line** connects two points or two shapes, and a **group** gathers
+shapes and lines into one drawing that Word and PowerPoint move as a unit.
+
+## A shape
+
+```mote
+#shape(
+  position = { width = inch(3), height = inch(1.1) },
+  kind = "round_rect",
+  fill = "#dcfce7",
+  border = { color = "#15803d", width = pt(1) },
+  text = { size = pt(10), color = "#14532d", alignment = "center", vertical_alignment = "center" }
+)[Key finding: retention rose for the third quarter running.]
+```
+
+- `position` gives `width` and `height`, and optionally `x` and `y`.
+- `kind` is `rectangle`, the default, or one of some sixty kinds: basic
+  geometry such as `ellipse` and `hexagon`, flowchart symbols, arrows,
+  callouts, braces, stars and rings.
+- `fill`, `border`, `opacity`, `rotation` and `shadow` set its appearance.
+- The body holds its text, and `text.fit` is `clip`, `shrink` or `resize_shape`.
+
+## In a document
+
+A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
+takes no room; the text does not wrap around it.
+
+```mote
+The plan has two stages.
+
+#group(alignment = "center")[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(2), height = pt(20) },
+    fill = "#2563eb", text = { size = pt(9), color = "#ffffff" })[Design]
+  #shape(position = { x = inch(1.5), y = inch(0.4), width = inch(3), height = pt(20) },
+    fill = "#059669", text = { size = pt(9), color = "#ffffff" })[Build]
+  #line(from = { x = inch(0), y = inch(0.9) }, to = { x = inch(4.5), y = inch(0.9) },
+    border = { width = pt(1), color = "#6b7280" }, arrow = "triangle")
+]
+
+Both stages are funded.
+```
+
+The objects of a group are measured from the corner of the group.
+
+## Connected diagrams
+
+An end of a line can name a shape and a side instead of a point. The line then
+meets the outline of the shape, and PowerPoint keeps it attached when the shape
+is moved.
+
+```mote
+#presentation(size = { width = inch(10), height = inch(2.6) })
+#set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) },
+           text = { size = pt(14), alignment = "center", vertical_alignment = "center" })
+#slide[
+  #shape(name = "receive", kind = "parallelogram",
+    position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
+  #shape(name = "check", kind = "diamond",
+    position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
+  #shape(name = "store", kind = "cylinder",
+    position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
+  #line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
+    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+  #line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
+    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+]
+```
+
+The `arrow` is `triangle`, `stealth`, `diamond`, `oval` or `none`, or an object
+`{ start = "oval", end = "triangle" }` that gives both ends.
+
+## Gantt charts
+
+The library that Mote carries includes a Gantt component, written in Lua. It
+draws dated rows as bars and milestones in a group of shapes, which remains
+editable.
+
+```mote lua
+#import("components/gantt")
+#let(tasks = {
+  { task = "Discovery", start = "2026-01-05", ["end"] = "2026-01-23" },
+  { task = "Design", start = "2026-01-19", ["end"] = "2026-02-20", color = "#7c3aed" },
+  { task = "Design sign-off", start = "2026-02-20" },
+  { task = "Build", start = "2026-02-16", ["end"] = "2026-04-24", color = "#059669" }
+})
+
+#gantt(tasks, width = inch(6.5), height = inch(2.2), today = "2026-03-10")
+```
+
+A row without an end is a milestone, drawn as a diamond on its day.
+
+## A gallery of kinds
+
+```mote
+#presentation(size = { width = inch(10), height = inch(4.2) })
+#set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) }, text = { size = pt(11), alignment = "center", vertical_alignment = "center" })
+#slide[
+  #for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
+                  { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
+                  { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
+                  { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
+                  { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
+                  { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
+    #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
+  }
+]
+```
+
+The [shapes reference](../agents/references/shapes.md#kinds) lists
+every kind, with the arguments `tail`, `angles` and `thickness` that adjust
+callouts, arcs and rings.
+
+## Appearance
+
+```mote
+#presentation(size = { width = inch(10), height = inch(2.2) })
+#slide[
+  #shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
+  #shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
+  #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
+]
+```
+
+## Reference
+
+- [Shapes](../agents/references/shapes.md) and
+  [Gantt charts](../agents/references/gantt.md) in the agent skill.
+- [Shapes and lines](../language/drawings.md) in the language reference.
+
+---
+
+Previous: [Lua and functions](lua.md) · Next: [Animation and video](animation.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

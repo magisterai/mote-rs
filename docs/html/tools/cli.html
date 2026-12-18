@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line · Mote</title>
+<meta name="description" content="Every option of the mote command, with examples of each output.">
+<link rel="alternate" type="text/markdown" href="cli.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html" class="active">Guides</a><a href="../agents/index.html">Agents</a><a href="../language/index.html">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Get started</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Introduction</span></a></li><li><a href="../quickstart.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>Quickstart</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Fundamentals</p><ul><li><a href="../fundamentals/sources.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg><span>Writing a source</span></a></li><li><a href="../fundamentals/markdown.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span>Markdown and directives</span></a></li><li><a href="../fundamentals/values.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg><span>Values</span></a></li><li><a href="../fundamentals/styles.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Styles and defaults</span></a></li><li><a href="../fundamentals/outputs.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Outputs and review</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents by example</p><ul><li><a href="../guides/text.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg><span>Text and paragraphs</span></a></li><li><a href="../guides/blocks.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span>Quotations, code and definitions</span></a></li><li><a href="../guides/lists-and-tables.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></svg><span>Lists and tables</span></a></li><li><a href="../guides/images-and-figures.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>Images and figures</span></a></li><li><a href="../guides/pages.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg><span>Pages, headers and footers</span></a></li><li><a href="../guides/notes-and-references.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Notes and references</span></a></li><li><a href="../guides/charts.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Charts</span></a></li><li><a href="../guides/slides.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span>Slide decks</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Going further</p><ul><li><a href="../guides/data.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Data, loops and conditions</span></a></li><li><a href="../guides/lua.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Lua and functions</span></a></li><li><a href="../guides/shapes.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg><span>Shapes and diagrams</span></a></li><li><a href="../guides/animation.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg><span>Animation and video</span></a></li><li><a href="../guides/mathematics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg><span>Mathematics</span></a></li><li><a href="../guides/fields-and-comments.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Metadata, fields and comments</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Tools</p><ul><li><a href="cli.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Command line</span></a></li><li><a href="library.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Rust library</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Tools</p>
+<div class="title-row">
+<h1>Command line</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="cli.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/tools/cli.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Every option of the mote command, with examples of each output.</p>
+</header>
+<article class="prose">
+<p>A single invocation of <code>mote</code> compiles one source:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Text</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-text">mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [OPTIONS] [SOURCE|-]</code></pre></div>
+<p>Mote reads the source from the named file, or from standard input when the name
+is <code>-</code> or absent. Imports, data files, images and font files resolve relative to
+the source file.</p>
+<h2 id="options">Options<a class="anchor" href="#options" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--format FORMAT</code></td><td><code>json</code>, the default, <code>docx</code>, <code>pptx</code>, <code>pdf</code> or <code>png</code>.</td></tr>
+<tr><td><code>-o</code>, <code>--output PATH</code></td><td>The output file. Required for every format except JSON, which is written to standard output when no path is given.</td></tr>
+<tr><td><code>--dpi N</code></td><td>The PNG resolution, from 1 to 9600; the default is 72.</td></tr>
+<tr><td><code>--layout document|presentation</code></td><td>The layout of PDF and PNG output. Without it, a source that declares <code>#presentation</code> is laid out as slides and any other as pages.</td></tr>
+<tr><td><code>--lua</code></td><td>Enables Lua expressions and <code>#function</code> definitions, which are otherwise rejected.</td></tr>
+<tr><td><code>--lua-timeout DURATION</code></td><td>The time that all Lua of one run can take, such as <code>500ms</code>, <code>10s</code> or <code>2m</code>. The default is <code>10s</code>; a negative value removes the limit.</td></tr>
+<tr><td><code>--today DATE</code></td><td>The date that the binding <code>today</code> holds, as <code>YYYY-MM-DD</code>. Without it, the local date.</td></tr>
+<tr><td><code>--time SECONDS</code></td><td>Renders at a time: the binding <code>time</code> holds it, and the effects of slide objects are drawn as they stand then.</td></tr>
+<tr><td><code>--frames RATE</code></td><td>Writes PNG frames at <code>RATE</code> frames a second. PNG only, and not with <code>--time</code>.</td></tr>
+<tr><td><code>--from SECONDS</code>, <code>--to SECONDS</code></td><td>The first and last times of <code>--frames</code>.</td></tr>
+<tr><td><code>--import-path DIRECTORY</code></td><td>A directory searched for an import not found beside its source. The option can be repeated.</td></tr>
+<tr><td><code>--</code></td><td>Treats every later argument as a file name.</td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Prints the usage summary.</td></tr>
+</tbody></table>
+</div>
+<h2 id="examples">Examples<a class="anchor" href="#examples" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">mote</span> report.mote                                         <span class="token-comment"> # the document model as JSON</span>
+<span class="token-function">mote</span> <span class="token-property">--format</span> docx <span class="token-property">-o</span> report.docx report.mote            <span class="token-comment"> # an editable Word document</span>
+<span class="token-function">mote</span> <span class="token-property">--format</span> pptx <span class="token-property">-o</span> deck.pptx deck.mote                <span class="token-comment"> # an editable PowerPoint deck</span>
+<span class="token-function">mote</span> <span class="token-property">--format</span> pdf <span class="token-property">-o</span> report.pdf report.mote              <span class="token-comment"> # PDF laid out by Mote</span>
+<span class="token-function">mote</span> <span class="token-property">--format</span> png <span class="token-property">--dpi</span> 144 <span class="token-property">-o</span> pages/deck deck.mote      <span class="token-comment"> # pages/deck-1.png, ...</span>
+<span class="token-function">mote</span> <span class="token-property">--format</span> png <span class="token-property">--layout</span> presentation <span class="token-property">-o</span> slides/ notes.md
+<span class="token-function">cat</span> defaults.mote notes.md <span class="token-keyword">|</span> <span class="token-function">mote</span> <span class="token-property">--format</span> docx <span class="token-property">-o</span> notes.docx <span class="token-property">-</span>
+<span class="token-function">mote</span> <span class="token-property">--lua</span> <span class="token-property">--lua-timeout</span> 2s <span class="token-property">--format</span> docx <span class="token-property">-o</span> summary.docx summary.mote</code></pre></div>
+<h2 id="png-file-names">PNG file names<a class="anchor" href="#png-file-names" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>PNG output writes one image for each page or slide. The path <code>-o pages/note</code>
+produces <code>pages/note-1.png</code>, <code>pages/note-2.png</code> and so on, and a directory path
+produces <code>page-1.png</code> within it. With <code>--frames</code>, the number of the frame comes
+first: <code>frame-0001.png</code>, or <code>frame-0001-2.png</code> for the second slide of a deck.</p>
+<h2 id="exit-status-and-messages">Exit status and messages<a class="anchor" href="#exit-status-and-messages" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An error is written to standard error as <code>file:line:column: message</code>; Mote then
+exits with status 1 and writes no output file. A warning is written as
+<code>file:line:column: warning: message</code>, and the output is still written.</p>
+<div class="callout callout-warning"><div class="callout-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><div class="callout-body"><p class="callout-title">Warning</p>
+<p>The command trusts its source: a path in the source, relative or absolute, is
+read wherever it leads. A service that compiles a source it does not trust
+uses the <a href="library.html">library</a>, whose file resolver is confined to a root
+directory.</p>
+</div></div>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="../guides/fields-and-comments.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Metadata, fields and comments</span></a><a class="pager-next" href="library.html"><span class="pager-label">Next</span><span class="pager-title">Rust library<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/tools/cli.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#options">Options</a></li><li class="toc-level-2"><a href="#examples">Examples</a></li><li class="toc-level-2"><a href="#png-file-names">PNG file names</a></li><li class="toc-level-2"><a href="#exit-status-and-messages">Exit status and messages</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Command line
+
+> Every option of the mote command, with examples of each output.
+
+A single invocation of `mote` compiles one source:
+
+```text
+mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [OPTIONS] [SOURCE|-]
+```
+
+Mote reads the source from the named file, or from standard input when the name
+is `-` or absent. Imports, data files, images and font files resolve relative to
+the source file.
+
+## Options
+
+| Option | Effect |
+| --- | --- |
+| `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
+| `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
+| `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
+| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides and any other as pages. |
+| `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
+| `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
+| `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
+| `--time SECONDS` | Renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then. |
+| `--frames RATE` | Writes PNG frames at `RATE` frames a second. PNG only, and not with `--time`. |
+| `--from SECONDS`, `--to SECONDS` | The first and last times of `--frames`. |
+| `--import-path DIRECTORY` | A directory searched for an import not found beside its source. The option can be repeated. |
+| `--` | Treats every later argument as a file name. |
+| `-h`, `--help` | Prints the usage summary. |
+
+## Examples
+
+```sh
+mote report.mote                                          # the document model as JSON
+mote --format docx -o report.docx report.mote             # an editable Word document
+mote --format pptx -o deck.pptx deck.mote                 # an editable PowerPoint deck
+mote --format pdf -o report.pdf report.mote               # PDF laid out by Mote
+mote --format png --dpi 144 -o pages/deck deck.mote       # pages/deck-1.png, ...
+mote --format png --layout presentation -o slides/ notes.md
+cat defaults.mote notes.md | mote --format docx -o notes.docx -
+mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
+```
+
+## PNG file names
+
+PNG output writes one image for each page or slide. The path `-o pages/note`
+produces `pages/note-1.png`, `pages/note-2.png` and so on, and a directory path
+produces `page-1.png` within it. With `--frames`, the number of the frame comes
+first: `frame-0001.png`, or `frame-0001-2.png` for the second slide of a deck.
+
+## Exit status and messages
+
+An error is written to standard error as `file:line:column: message`; Mote then
+exits with status 1 and writes no output file. A warning is written as
+`file:line:column: warning: message`, and the output is still written.
+
+> [!WARNING]
+> The command trusts its source: a path in the source, relative or absolute, is
+> read wherever it leads. A service that compiles a source it does not trust
+> uses the [library](library.md), whose file resolver is confined to a root
+> directory.
+
+---
+
+Previous: [Metadata, fields and comments](../guides/fields-and-comments.md) · Next: [Rust library](library.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow breaks · Mote</title>
+<meta name="description" content="Explicit page, column and block line breaks.">
+<link rel="alternate" type="text/markdown" href="flow-breaks.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html" class="active" aria-current="page"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Document structure</p>
+<div class="title-row">
+<h1>Flow breaks</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="flow-breaks.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/flow-breaks.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Explicit page, column and block line breaks.</p>
+</header>
+<article class="prose">
+<p><code>break</code> is a block directive with named arguments and no body or positional
+arguments. It interrupts block flow and creates a <code>break</code> element in the model.
+Its <code>type</code> is <code>"page"</code>, <code>"column"</code>, or <code>"line"</code>; omission explicitly stores
+<code>"page"</code>. A page break requests a new page. A column break requests the next
+column in the configured column layout. A block line break creates an empty
+paragraph, while the earlier <code>line_break</code> directive stays inside its
+paragraph. Neither kind estimates where content would otherwise paginate. The
+block that a page break sets at the head of a page lies there without the space
+before it.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Before the page break.]
+<span class="token-directive">#break</span>()
+<span class="token-directive">#paragraph</span>[After the page break.]</code></pre></div>
+<p>The <code>columns</code> configuration is defined in Document configuration. A break does not
+create columns or change document geometry:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">columns</span> = { <span class="token-property">count</span> = <span class="token-number">2</span>, <span class="token-property">gap</span> = pt(<span class="token-number">18</span>) })
+
+<span class="token-directive">#paragraph</span>[First column.]
+<span class="token-directive">#break</span>(<span class="token-property">type</span> = <span class="token-string">&quot;column&quot;</span>)
+<span class="token-directive">#paragraph</span>[Next column.]</code></pre></div>
+<p>A block line break introduces an empty paragraph, which has the height and the
+spacing of a paragraph without text:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Before.]
+<span class="token-directive">#break</span>(<span class="token-property">type</span> = <span class="token-string">&quot;line&quot;</span>)
+<span class="token-directive">#paragraph</span>[After.]</code></pre></div>
+<p>Named metadata and the shared <code>properties</code> object follow the usual merge rules.
+The outer <code>type</code> must be a string even when properties override it. The merged
+value must be one of the three defined types. DOCX ignores an extra attribute
+and reports a warning.</p>
+<p>A break is invalid inside inline content:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Before<span class="token-directive">#break</span>()After]</code></pre></div>
+<p>A body is invalid:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#break</span>()[Text]</code></pre></div>
+<p>DOCX supports top-level block breaks. Nested breaks can be represented in a
+quote or list-item body, but their output is not yet supported and fails
+explicitly. Section-related break types will be introduced with explicit
+sections; they are not aliases for these three types.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="document-configuration.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Document configuration</span></a><a class="pager-next" href="links.html"><span class="pager-label">Next</span><span class="pager-title">Links<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/flow-breaks.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Flow breaks
+
+> Explicit page, column and block line breaks.
+
+`break` is a block directive with named arguments and no body or positional
+arguments. It interrupts block flow and creates a `break` element in the model.
+Its `type` is `"page"`, `"column"`, or `"line"`; omission explicitly stores
+`"page"`. A page break requests a new page. A column break requests the next
+column in the configured column layout. A block line break creates an empty
+paragraph, while the earlier `line_break` directive stays inside its
+paragraph. Neither kind estimates where content would otherwise paginate. The
+block that a page break sets at the head of a page lies there without the space
+before it.
+
+```mote
+#paragraph[Before the page break.]
+#break()
+#paragraph[After the page break.]
+```
+
+The `columns` configuration is defined in Document configuration. A break does not
+create columns or change document geometry:
+
+```mote
+#document(columns = { count = 2, gap = pt(18) })
+
+#paragraph[First column.]
+#break(type = "column")
+#paragraph[Next column.]
+```
+
+A block line break introduces an empty paragraph, which has the height and the
+spacing of a paragraph without text:
+
+```mote
+#paragraph[Before.]
+#break(type = "line")
+#paragraph[After.]
+```
+
+Named metadata and the shared `properties` object follow the usual merge rules.
+The outer `type` must be a string even when properties override it. The merged
+value must be one of the three defined types. DOCX ignores an extra attribute
+and reports a warning.
+
+A break is invalid inside inline content:
+
+```mote
+#paragraph[Before#break()After]
+```
+
+A body is invalid:
+
+```mote
+#break()[Text]
+```
+
+DOCX supports top-level block breaks. Nested breaks can be represented in a
+quote or list-item body, but their output is not yet supported and fails
+explicitly. Section-related break types will be introduced with explicit
+sections; they are not aliases for these three types.
+
+---
+
+Previous: [Document configuration](document-configuration.md) · Next: [Links](links.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

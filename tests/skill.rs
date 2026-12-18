@@ -1,6 +1,8 @@
 //! The agent skill must stay correct: a model copies its examples literally.
 
-use mote::{evaluation::EvaluationOptions, render, source::FileAssetResolver};
+#[path = "support/examples.rs"]
+mod examples;
+
 use std::{
     fs,
     path::{Path, PathBuf},
@@ -78,57 +80,5 @@ fn the_index_lists_every_page_and_every_link_resolves() {
 
 #[test]
 fn every_example_compiles_and_renders_without_warnings() {
-    let resolver =
-        FileAssetResolver::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/skill"))
-            .unwrap();
-    let mut count = 0;
-    for page in pages() {
-        let text = fs::read_to_string(&page).unwrap();
-        let name = page.file_name().unwrap().to_string_lossy().into_owned();
-        for (index, block) in text.split("```mote").skip(1).enumerate() {
-            let (info, rest) = block.split_once('\n').unwrap();
-            let (source, _) = rest.split_once("\n```").unwrap();
-            let label = format!("{name} example {}", index + 1);
-            let document = mote::compile_with_options(
-                source,
-                EvaluationOptions {
-                    enable_lua: info.trim() == "lua",
-                    asset_resolver: Some(&resolver),
-                    ..Default::default()
-                },
-            )
-            .unwrap_or_else(|error| panic!("{label}: {error}"));
-            assert!(
-                document.warnings.is_empty(),
-                "{label}: {:?}",
-                document.warnings
-            );
-            let planned = render::plan(&document, &resolver, None)
-                .unwrap_or_else(|error| panic!("{label}: {error}"));
-            assert!(
-                planned.warnings.is_empty(),
-                "{label}: {:?}",
-                planned.warnings
-            );
-            let painted = render::paint_png(&planned.output, &Default::default())
-                .unwrap_or_else(|error| panic!("{label}: {error}"));
-            assert!(
-                painted.warnings.is_empty(),
-                "{label}: {:?}",
-                painted.warnings
-            );
-            let warnings = if source.contains("#presentation") {
-                mote::pptx::emit_with_assets(&document, &resolver, None)
-                    .unwrap_or_else(|error| panic!("{label}: {error}"))
-                    .warnings
-            } else {
-                mote::docx::emit_with_assets(&document, &resolver, None)
-                    .unwrap_or_else(|error| panic!("{label}: {error}"))
-                    .warnings
-            };
-            assert!(warnings.is_empty(), "{label}: {warnings:?}");
-            count += 1;
-        }
-    }
-    assert!(count > 0);
+    assert!(examples::check_examples(&pages()) > 0);
 }

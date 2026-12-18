@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mote for agents · Mote</title>
+<meta name="description" content="How a language model writes Mote, checks its own output, and reads this documentation.">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="index.html" class="active">Agents</a><a href="../language/index.html">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="references/text.html"><span>Text and paragraphs</span></a></li><li><a href="references/styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="references/page-setup.html"><span>Page setup and sections</span></a></li><li><a href="references/headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="references/lists.html"><span>Lists</span></a></li><li><a href="references/tables.html"><span>Tables</span></a></li><li><a href="references/images.html"><span>Images and figures</span></a></li><li><a href="references/notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="references/charts.html"><span>Charts</span></a></li><li><a href="references/shapes.html"><span>Shapes</span></a></li><li><a href="references/gantt.html"><span>Gantt charts</span></a></li><li><a href="references/slides.html"><span>Slides</span></a></li><li><a href="references/animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="references/data.html"><span>Data, conditions and loops</span></a></li><li><a href="references/lua.html"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Overview</p>
+<div class="title-row">
+<h1>Mote for agents</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="index.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/agents/index.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">How a language model writes Mote, checks its own output, and reads this documentation.</p>
+</header>
+<article class="prose">
+<p>Mote is designed to be written by language models. A model already writes
+Markdown well; Mote asks it to add a directive only where Markdown is not enough, and lets it see the result without an office suite.</p>
+<h2 id="why-a-model-writes-mote-well">Why a model writes Mote well<a class="anchor" href="#why-a-model-writes-mote-well" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><strong>The source is short.</strong> A report is a few dozen lines of Markdown and
+directives rather than a program of hundreds.</li>
+<li><strong>An edit is a patch.</strong> The source is plain text, so a model revises it with
+the tools it already uses on code: a search, and the replacement of a few
+lines. A changed figure, a new row or a moved slide costs only the tokens of that change. A generated program would have to be rewritten, and an Office file unpacked.</li>
+<li><strong>Nothing runs but the compiler.</strong> There is no environment to prepare, no
+library to install and no program that fails at run time.</li>
+<li><strong>A mistake is located.</strong> An invalid source produces one error with its file,
+line and column, and no partial output.</li>
+<li><strong>The result can be seen.</strong> Mote paints PNG pages itself, in a fraction of a
+second and without an office suite, laid out as Word and PowerPoint lay them
+out. After every change, a model with vision can look at the same pages the recipient will open.</li>
+</ul>
+<h2 id="the-loop">The loop<a class="anchor" href="#the-loop" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An agent that produces a document works in a loop:</p>
+<ol>
+<li>Write the source.</li>
+<li>Compile it to PNG: <code>mote --format png -o pages/report report.mote</code>.</li>
+<li>Read every warning printed to standard error, and resolve each one.</li>
+<li>Look at every page for overflow, overlap, empty space and wrong breaks.</li>
+<li>Correct the source and repeat; then compile the requested format.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">mote</span> <span class="token-property">--format</span> png <span class="token-property">--dpi</span> 96 <span class="token-property">-o</span> review/page report.mote &amp;&amp; ls review/
+<span class="token-function">mote</span> <span class="token-property">--format</span> docx <span class="token-property">-o</span> report.docx report.mote</code></pre></div>
+<div class="callout callout-important"><div class="callout-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div><div class="callout-body"><p class="callout-title">Important</p>
+<p>An attribute that Mote does not know is kept without effect, and the only sign
+is a warning. So read the warnings after every change to attributes. A source is finished
+only when it compiles without any.</p>
+</div></div>
+<h2 id="the-agent-skill">The agent skill<a class="anchor" href="#the-agent-skill" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The repository holds an agent skill at <code>skills/mote</code>, in the open Agent Skills
+layout that Claude Code, Codex and other agents read: a short entry page and a
+flat set of reference pages, each self-contained. Every example in the skill is
+compiled and rendered by the test suite, and must produce no warning.</p>
+<p>To make the skill available to Claude Code in every project, link it into the
+skills directory of the user:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">ln</span> <span class="token-property">-s</span> &quot;$PWD/skills/mote&quot; ~/.claude/skills/mote</code></pre></div>
+<p>The skill is published on this site as well, beginning with
+<a href="skill.html">the Mote skill</a>.</p>
+<h2 id="reading-this-site">Reading this site<a class="anchor" href="#reading-this-site" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Every page of this site exists twice, at the same path: as HTML for a person and
+as Markdown for a model. The Markdown of a page is reached by replacing <code>.html</code>
+with <code>.md</code>, and its links lead to the Markdown of other pages.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>llms.txt</code></td><td>An index of every page, with a one-line description of each.</td></tr>
+<tr><td><code>llms-full.txt</code></td><td>Every page in one file.</td></tr>
+<tr><td><code>PAGE.md</code></td><td>One page as Markdown.</td></tr>
+</tbody></table>
+</div>
+<p>A model that needs one feature reads <code>llms.txt</code>, then the Markdown of the guide
+or reference page that covers it. The <strong>Copy page</strong> button at the top of each
+page copies its Markdown, to paste into a conversation.</p>
+<h2 id="inspecting-the-model">Inspecting the model<a class="anchor" href="#inspecting-the-model" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>When the output is not what was meant, the document model shows how the source
+was understood: which style a paragraph received, which defaults applied, and
+what a loop produced.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">mote</span> report.mote <span class="token-keyword">&gt;</span> <span class="token-function">model.json</span></code></pre></div>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="../tools/library.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Rust library</span></a><a class="pager-next" href="skill.html"><span class="pager-label">Next</span><span class="pager-title">The Mote skill<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/agents/index.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#why-a-model-writes-mote-well">Why a model writes Mote well</a></li><li class="toc-level-2"><a href="#the-loop">The loop</a></li><li class="toc-level-2"><a href="#the-agent-skill">The agent skill</a></li><li class="toc-level-2"><a href="#reading-this-site">Reading this site</a></li><li class="toc-level-2"><a href="#inspecting-the-model">Inspecting the model</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Mote for agents
+
+> How a language model writes Mote, checks its own output, and reads this documentation.
+
+Mote is designed to be written by language models. A model already writes
+Markdown well; Mote asks it to add a directive only where Markdown is not enough, and lets it see the result without an office suite.
+
+## Why a model writes Mote well
+
+- **The source is short.** A report is a few dozen lines of Markdown and
+  directives rather than a program of hundreds.
+- **An edit is a patch.** The source is plain text, so a model revises it with
+  the tools it already uses on code: a search, and the replacement of a few
+  lines. A changed figure, a new row or a moved slide costs only the tokens of that change. A generated program would have to be rewritten, and an Office file unpacked.
+- **Nothing runs but the compiler.** There is no environment to prepare, no
+  library to install and no program that fails at run time.
+- **A mistake is located.** An invalid source produces one error with its file,
+  line and column, and no partial output.
+- **The result can be seen.** Mote paints PNG pages itself, in a fraction of a
+  second and without an office suite, laid out as Word and PowerPoint lay them
+  out. After every change, a model with vision can look at the same pages the recipient will open.
+
+## The loop
+
+An agent that produces a document works in a loop:
+
+1. Write the source.
+2. Compile it to PNG: `mote --format png -o pages/report report.mote`.
+3. Read every warning printed to standard error, and resolve each one.
+4. Look at every page for overflow, overlap, empty space and wrong breaks.
+5. Correct the source and repeat; then compile the requested format.
+
+```sh
+mote --format png --dpi 96 -o review/page report.mote && ls review/
+mote --format docx -o report.docx report.mote
+```
+
+> [!IMPORTANT]
+> An attribute that Mote does not know is kept without effect, and the only sign
+> is a warning. So read the warnings after every change to attributes. A source is finished
+> only when it compiles without any.
+
+## The agent skill
+
+The repository holds an agent skill at `skills/mote`, in the open Agent Skills
+layout that Claude Code, Codex and other agents read: a short entry page and a
+flat set of reference pages, each self-contained. Every example in the skill is
+compiled and rendered by the test suite, and must produce no warning.
+
+To make the skill available to Claude Code in every project, link it into the
+skills directory of the user:
+
+```sh
+ln -s "$PWD/skills/mote" ~/.claude/skills/mote
+```
+
+The skill is published on this site as well, beginning with
+[the Mote skill](skill.md).
+
+## Reading this site
+
+Every page of this site exists twice, at the same path: as HTML for a person and
+as Markdown for a model. The Markdown of a page is reached by replacing `.html`
+with `.md`, and its links lead to the Markdown of other pages.
+
+| File | Contents |
+| --- | --- |
+| `llms.txt` | An index of every page, with a one-line description of each. |
+| `llms-full.txt` | Every page in one file. |
+| `PAGE.md` | One page as Markdown. |
+
+A model that needs one feature reads `llms.txt`, then the Markdown of the guide
+or reference page that covers it. The **Copy page** button at the top of each
+page copies its Markdown, to paste into a conversation.
+
+## Inspecting the model
+
+When the output is not what was meant, the document model shows how the source
+was understood: which style a paragraph received, which defaults applied, and
+what a loop produced.
+
+```sh
+mote report.mote > model.json
+```
+
+---
+
+Previous: [Rust library](../tools/library.md) · Next: [The Mote skill](skill.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

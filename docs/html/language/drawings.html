@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes and lines · Mote</title>
+<meta name="description" content="Positioned geometry, appearance, shape text, and connector markers.">
+<link rel="alternate" type="text/markdown" href="drawings.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html" class="active" aria-current="page"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Shapes and lines</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="drawings.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/drawings.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Positioned geometry, appearance, shape text, and connector markers.</p>
+</header>
+<article class="prose">
+<p>Shapes and lines describe positioned drawing objects. Their attributes and
+children are retained as typed model values. Output support is tracked separately
+in the <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/shape.md">shape</a> and <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/line.md">line</a> checklists.</p>
+<h2 id="shapes">Shapes<a class="anchor" href="#shapes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>shape</code> takes named arguments and an optional block body. Its required <code>position</code>
+object contains <code>width</code> and <code>height</code>, and may contain <code>x</code> and <code>y</code>. These four
+fields use the existing nonnegative length rules. Plain text in a source body
+becomes a paragraph.</p>
+<p>The <strong>place</strong> of an object is the pair <code>x</code> and <code>y</code> of its position. A position
+that states one of them takes zero inches for the other; a position that states
+neither keeps neither. On a slide, and within a group, an object without a place
+stands at the origin of its container. In a document, the place decides how the
+object stands:</p>
+<ul>
+<li>an object with a place is <strong>fixed</strong>: its coordinates are measured from the
+origin of the page on which it falls, and it takes no room in the text;</li>
+<li>an object without a place is <strong>set in the text</strong>: it stands between the blocks
+before and after it and takes the room of its frame.</li>
+</ul>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       kind = &quot;rounded&quot;, fill = &quot;<span class="token-directive">#e6f2ed</span>&quot;,
+       border = {width = pt(<span class="token-number">1</span>), color = &quot;#28734f&quot;})[
+  A positioned drawing with editable text.
+]</code></pre></div>
+<p><code>kind</code> names one of the preset shapes of DrawingML, each of which the table
+gives beside the preset that defines it. The aliases <code>rect</code>, <code>rounded</code>, and
+<code>oval</code> normalize to <code>rectangle</code>, <code>round_rect</code>, and <code>ellipse</code>. An omitted kind
+remains omitted in the model and uses rectangle geometry in output. Optional
+<code>name</code> accepts a string or number and becomes text.</p>
+<div class="table-wrap"><table><thead><tr><th>Family</th><th>Kinds, each with its preset where the names differ</th></tr></thead><tbody>
+<tr><td>Basic</td><td><code>rectangle</code> (rect), <code>round_rect</code> (roundRect), <code>ellipse</code>, <code>triangle</code>, <code>right_triangle</code> (rtTriangle), <code>diamond</code>, <code>parallelogram</code>, <code>trapezoid</code>, <code>pentagon</code>, <code>hexagon</code>, <code>octagon</code>, <code>plus</code>, <code>cloud</code></td></tr>
+<tr><td>Flowchart</td><td><code>terminator</code>, <code>document</code>, <code>predefined_process</code>, <code>manual_input</code>, <code>preparation</code>, <code>delay</code>, <code>off_page_connector</code> and <code>stored_data</code> (flowChartOnlineStorage); the others are the presets <code>flowChart</code> with the name of the kind</td></tr>
+<tr><td>Solids</td><td><code>cylinder</code> (can), <code>cube</code></td></tr>
+<tr><td>Arrows</td><td><code>right_arrow</code>, <code>left_arrow</code>, <code>up_arrow</code>, <code>down_arrow</code>, <code>left_right_arrow</code>, <code>notched_right_arrow</code>, <code>chevron</code>, <code>home_plate</code>, <code>circular_arrow</code></td></tr>
+<tr><td>Callouts</td><td><code>rect_callout</code> (wedgeRectCallout), <code>round_rect_callout</code> (wedgeRoundRectCallout), <code>ellipse_callout</code> (wedgeEllipseCallout)</td></tr>
+<tr><td>Rectangle variants</td><td><code>snip_rect</code> (snip1Rect), <code>round_top_rect</code> (round2SameRect), <code>folded_corner</code>, <code>frame</code></td></tr>
+<tr><td>Arcs and rings</td><td><code>pie</code>, <code>donut</code>, <code>block_arc</code></td></tr>
+<tr><td>Braces</td><td><code>left_brace</code>, <code>right_brace</code></td></tr>
+<tr><td>Symbols</td><td><code>star4</code>, <code>star5</code>, <code>heart</code>, <code>lightning_bolt</code></td></tr>
+</tbody></table>
+</div>
+<p>Four arguments adjust the preset of a kind. On a shape of another kind each is
+retained without effect, and output reports a warning.</p>
+<p><code>corner_radius</code> is a nonnegative length: the radius of each corner of a
+<code>round_rect</code> shape. The radius is at most half the shorter side of the shape,
+and a greater length is drawn as that half. If <code>corner_radius</code> is omitted, the
+radius is one sixth of the shorter side, so that the corner grows with the
+shape.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>)}, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+       corner_radius = pt(<span class="token-number">6</span>), fill = &quot;<span class="token-directive">#dcfce7</span>&quot;)[A card]
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">y</span> = inch(<span class="token-number">2.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.3</span>)},
+       kind = &quot;round_rect&quot;, corner_radius = pt(<span class="token-number">6</span>), fill = &quot;<span class="token-directive">#dcfce7</span>&quot;)[A tag]</code></pre></div>
+<p><code>tail</code> is a table of the lengths <code>x</code> and <code>y</code>: the point at which the tail of a
+<code>rect_callout</code>, a <code>round_rect_callout</code> or an <code>ellipse_callout</code> ends, measured
+from the origin from which the <code>x</code> and <code>y</code> of the position of the shape are
+measured. A coordinate that is omitted keeps the default of the preset, whose
+tail ends below the left half of the frame. The tail turns and flips with the
+shape.</p>
+<p><code>angles</code> is a table of the numbers <code>start</code> and <code>end</code>, in degrees clockwise from
+the right, each of which may be text with a <code>deg</code> suffix. A <code>pie</code> is the sector
+from <code>start</code> clockwise to <code>end</code>, a <code>block_arc</code> the arc so bounded, and a
+<code>circular_arrow</code> runs from <code>start</code> clockwise to its head at <code>end</code>. An angle that
+is omitted keeps the default of the preset.</p>
+<p><code>thickness</code> is a nonnegative length, at most half the shorter side of the
+shape: the width of the ring of a <code>donut</code>, of the band of a <code>frame</code>, or of the
+arc of a <code>block_arc</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       kind = &quot;rect_callout&quot;, tail = {x = inch(<span class="token-number">3.5</span>), y = inch(<span class="token-number">2.5</span>)})[Note]
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">4</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       kind = &quot;pie&quot;, angles = {start = 270, end = 180}, fill = &quot;#28734f&quot;)
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       kind = &quot;donut&quot;, thickness = pt(<span class="token-number">8</span>), fill = &quot;#28734f&quot;)</code></pre></div>
+<p><code>fill</code> is a color. <code>border</code> uses the image-border fields <code>width</code>, <code>color</code>, <code>style</code>,
+and <code>opacity</code>. Styles are <code>single</code>, <code>solid</code>, <code>dashed</code>, <code>dotted</code>, or <code>none</code>.
+<code>rotation</code> accepts a number or string with an optional <code>deg</code> suffix, removed in
+the model. <code>flip_horizontal</code> and <code>flip_vertical</code> use the boolean rules.
+<code>opacity</code> is retained as text after removing an optional percent suffix.</p>
+<p><code>shadow</code> contains <code>color</code>, <code>blur</code>, <code>distance</code>, <code>opacity</code>, and <code>angle</code>. Blur and
+distance are lengths; angle follows the rotation rule, and the editable formats
+write the direction as the equivalent angle from 0 up to 360 degrees. Unknown nested properties
+are retained as metadata without implied output behavior.</p>
+<h2 id="shape-text">Shape text<a class="anchor" href="#shape-text" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The optional <code>text</code> object supplies text defaults. It supports <code>font</code>, <code>size</code>,
+<code>color</code>, <code>highlight</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>small_caps</code>, <code>strike</code>, and
+<code>double_strike</code>, using the existing span rules. A numeric nested font name becomes
+a string. <code>alignment</code> accepts left, center, right, or justify;
+<code>vertical_alignment</code> accepts top, center, or bottom (<code>middle</code> means center).
+<code>margin</code> is a map of lengths, normally left, right, top, and bottom.</p>
+<p><code>fit</code> is <code>clip</code>, <code>shrink</code>, or <code>resize_shape</code>. The aliases <code>none</code>, <code>autofit</code>, and
+<code>resize</code> normalize respectively to those values. A shape whose text falls
+below its text area, because <code>fit</code> is <code>clip</code> or absent or because shrinking has
+reached its least size, gives a warning that names the shape. <code>text.paragraph</code>
+uses the paragraph-style property family. Text and <code>text.list</code> also accept the
+established <code>spacing</code>, <code>spacing_before</code>, <code>spacing_after</code>, <code>line_spacing</code>, and
+<code>indent</code> fields.
+The text of a shape is set at single line spacing, with no space before or after
+a paragraph, unless these fields or a paragraph style state otherwise.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       text = {size = pt(<span class="token-number">16</span>), color = &quot;#123456&quot;, alignment = &quot;center&quot;,
+               vertical_alignment = &quot;middle&quot;, fit = &quot;autofit&quot;,
+               margin = {left = pt(<span class="token-number">4</span>), right = pt(<span class="token-number">4</span>)}})[Status]</code></pre></div>
+<p>Direct shape attributes also retain text defaults: font, size, color, highlight,
+the boolean formatting fields, alignment, vertical alignment, and margin.
+Nested <code>text</code> values take precedence when output resolves them. Direct highlight
+and font metadata remain as authored; use the nested text fields for their
+normalized forms. The usual <code>properties</code> override rules apply before normalization.</p>
+<h2 id="lines-and-connector-ends">Lines and connector ends<a class="anchor" href="#lines-and-connector-ends" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>line</code> takes named arguments and no body. Required <code>from</code> and <code>to</code> objects each
+contain required <code>x</code> and <code>y</code> lengths. <code>name</code>, <code>border</code>, and <code>opacity</code> follow the
+shape rules. <code>cap</code> accepts <code>flat</code>, <code>round</code>, or <code>square</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#line</span>(<span class="token-property">from</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>)},
+      to = {x = inch(<span class="token-number">3</span>), y = inch(<span class="token-number">2</span>)},
+      border = {width = pt(<span class="token-number">2</span>), color = &quot;#28734f&quot;},
+      arrow = &quot;triangle&quot;, cap = &quot;round&quot;)</code></pre></div>
+<p>An end may instead name a shape of the same slide or group with <code>shape</code>, and a
+<code>side</code> of it, <code>top</code>, <code>bottom</code>, <code>left</code> or <code>right</code>, or a <code>site</code> number. The end
+then lies at a connection site of the shape: one of the points that the
+DrawingML definition of its kind gives, at which a connector meets the
+outline. A <code>side</code> takes the site nearest the middle of that side of the frame
+among those that face within an eighth of a turn of that way, or among all the
+sites where none faces so; a <code>site</code> counts the sites from zero in the order of
+the definition. The site turns and flips with the shape. Normalization replaces the
+end with the <code>x</code> and <code>y</code> of the site and records the number of the site
+beside <code>shape</code>, so that an editable connector stays attached to the shape. The
+name must belong to one shape alone of the slide, or of the outermost group of
+a document; a name that no shape of the slide or group of the line bears, an
+end with both <code>shape</code> and <code>x</code> or <code>y</code>, and a site that does not exist are errors.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#slide</span>[
+  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;parallelogram&quot;</span>,
+         position = {x = inch(<span class="token-number">1</span>), y = inch(<span class="token-number">2</span>), width = inch(<span class="token-number">1.8</span>), height = inch(<span class="token-number">0.8</span>)})
+  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;validate&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;chevron&quot;</span>,
+         position = {x = inch(<span class="token-number">4</span>), y = inch(<span class="token-number">2</span>), width = inch(<span class="token-number">1.8</span>), height = inch(<span class="token-number">0.8</span>)})
+  <span class="token-directive">#line</span>(<span class="token-property">from</span> = {<span class="token-property">shape</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span>},
+        to = {shape = &quot;validate&quot;, side = &quot;left&quot;}, arrow = &quot;triangle&quot;)
+]</code></pre></div>
+<p><code>arrow</code> may be a string selecting the end marker, or an object containing
+<code>start</code> and <code>end</code>. Marker kinds are <code>none</code>, <code>triangle</code>, <code>stealth</code>, <code>diamond</code>, and
+<code>oval</code>; <code>arrow</code> is an alias for <code>triangle</code>. Object fields <code>from</code> and <code>to</code> are
+aliases for <code>start</code> and <code>end</code>; an explicit canonical field wins over its alias.</p>
+<p>Shared <code>size</code> and <code>length</code> fields apply to markers. <code>start_size</code>, <code>start_length</code>,
+<code>end_size</code>, and <code>end_length</code> supply individual values. Their <code>from_</code> and <code>to_</code>
+aliases normalize to <code>start_</code> and <code>end_</code>. Values <code>small</code>, <code>medium</code>, and <code>large</code>
+normalize to <code>sm</code>, <code>med</code>, and <code>lg</code>; the short forms are also accepted.</p>
+<p>A line belongs to a slide, or to a <a href="presentations.html#groups">group</a>; a document
+draws a line as an object of a group alone. Lua provides <code>document.shape</code> and <code>document.line</code> with
+the same argument and normalization rules. As with other Lua block constructors,
+explicitly construct paragraphs when the shape body requires paragraph structure.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="document-constructors.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Document constructors in Lua</span></a><a class="pager-next" href="charts.html"><span class="pager-label">Next</span><span class="pager-title">Charts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/drawings.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#shapes">Shapes</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-connector-ends">Lines and connector ends</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Shapes and lines
+
+> Positioned geometry, appearance, shape text, and connector markers.
+
+Shapes and lines describe positioned drawing objects. Their attributes and
+children are retained as typed model values. Output support is tracked separately
+in the [shape](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/shape.md) and [line](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/line.md) checklists.
+
+## Shapes
+
+`shape` takes named arguments and an optional block body. Its required `position`
+object contains `width` and `height`, and may contain `x` and `y`. These four
+fields use the existing nonnegative length rules. Plain text in a source body
+becomes a paragraph.
+
+The **place** of an object is the pair `x` and `y` of its position. A position
+that states one of them takes zero inches for the other; a position that states
+neither keeps neither. On a slide, and within a group, an object without a place
+stands at the origin of its container. In a document, the place decides how the
+object stands:
+
+- an object with a place is **fixed**: its coordinates are measured from the
+  origin of the page on which it falls, and it takes no room in the text;
+- an object without a place is **set in the text**: it stands between the blocks
+  before and after it and takes the room of its frame.
+
+```mote
+#shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},
+       kind = "rounded", fill = "#e6f2ed",
+       border = {width = pt(1), color = "#28734f"})[
+  A positioned drawing with editable text.
+]
+```
+
+`kind` names one of the preset shapes of DrawingML, each of which the table
+gives beside the preset that defines it. The aliases `rect`, `rounded`, and
+`oval` normalize to `rectangle`, `round_rect`, and `ellipse`. An omitted kind
+remains omitted in the model and uses rectangle geometry in output. Optional
+`name` accepts a string or number and becomes text.
+
+| Family | Kinds, each with its preset where the names differ |
+| --- | --- |
+| Basic | `rectangle` (rect), `round_rect` (roundRect), `ellipse`, `triangle`, `right_triangle` (rtTriangle), `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`, `plus`, `cloud` |
+| Flowchart | `terminator`, `document`, `predefined_process`, `manual_input`, `preparation`, `delay`, `off_page_connector` and `stored_data` (flowChartOnlineStorage); the others are the presets `flowChart` with the name of the kind |
+| Solids | `cylinder` (can), `cube` |
+| Arrows | `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`, `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate`, `circular_arrow` |
+| Callouts | `rect_callout` (wedgeRectCallout), `round_rect_callout` (wedgeRoundRectCallout), `ellipse_callout` (wedgeEllipseCallout) |
+| Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
+| Arcs and rings | `pie`, `donut`, `block_arc` |
+| Braces | `left_brace`, `right_brace` |
+| Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
+
+Four arguments adjust the preset of a kind. On a shape of another kind each is
+retained without effect, and output reports a warning.
+
+`corner_radius` is a nonnegative length: the radius of each corner of a
+`round_rect` shape. The radius is at most half the shorter side of the shape,
+and a greater length is drawn as that half. If `corner_radius` is omitted, the
+radius is one sixth of the shorter side, so that the corner grows with the
+shape.
+
+```mote
+#shape(position = {width = inch(3), height = inch(2)}, kind = "round_rect",
+       corner_radius = pt(6), fill = "#dcfce7")[A card]
+#shape(position = {y = inch(2.5), width = inch(1), height = inch(0.3)},
+       kind = "round_rect", corner_radius = pt(6), fill = "#dcfce7")[A tag]
+```
+
+`tail` is a table of the lengths `x` and `y`: the point at which the tail of a
+`rect_callout`, a `round_rect_callout` or an `ellipse_callout` ends, measured
+from the origin from which the `x` and `y` of the position of the shape are
+measured. A coordinate that is omitted keeps the default of the preset, whose
+tail ends below the left half of the frame. The tail turns and flips with the
+shape.
+
+`angles` is a table of the numbers `start` and `end`, in degrees clockwise from
+the right, each of which may be text with a `deg` suffix. A `pie` is the sector
+from `start` clockwise to `end`, a `block_arc` the arc so bounded, and a
+`circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
+is omitted keeps the default of the preset.
+
+`thickness` is a nonnegative length, at most half the shorter side of the
+shape: the width of the ring of a `donut`, of the band of a `frame`, or of the
+arc of a `block_arc`.
+
+```mote
+#shape(position = {x = inch(1), y = inch(1), width = inch(2), height = inch(1)},
+       kind = "rect_callout", tail = {x = inch(3.5), y = inch(2.5)})[Note]
+#shape(position = {x = inch(4), y = inch(1), width = inch(1), height = inch(1)},
+       kind = "pie", angles = {start = 270, end = 180}, fill = "#28734f")
+#shape(position = {x = inch(6), y = inch(1), width = inch(1), height = inch(1)},
+       kind = "donut", thickness = pt(8), fill = "#28734f")
+```
+
+`fill` is a color. `border` uses the image-border fields `width`, `color`, `style`,
+and `opacity`. Styles are `single`, `solid`, `dashed`, `dotted`, or `none`.
+`rotation` accepts a number or string with an optional `deg` suffix, removed in
+the model. `flip_horizontal` and `flip_vertical` use the boolean rules.
+`opacity` is retained as text after removing an optional percent suffix.
+
+`shadow` contains `color`, `blur`, `distance`, `opacity`, and `angle`. Blur and
+distance are lengths; angle follows the rotation rule, and the editable formats
+write the direction as the equivalent angle from 0 up to 360 degrees. Unknown nested properties
+are retained as metadata without implied output behavior.
+
+## Shape text
+
+The optional `text` object supplies text defaults. It supports `font`, `size`,
+`color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`, and
+`double_strike`, using the existing span rules. A numeric nested font name becomes
+a string. `alignment` accepts left, center, right, or justify;
+`vertical_alignment` accepts top, center, or bottom (`middle` means center).
+`margin` is a map of lengths, normally left, right, top, and bottom.
+
+`fit` is `clip`, `shrink`, or `resize_shape`. The aliases `none`, `autofit`, and
+`resize` normalize respectively to those values. A shape whose text falls
+below its text area, because `fit` is `clip` or absent or because shrinking has
+reached its least size, gives a warning that names the shape. `text.paragraph`
+uses the paragraph-style property family. Text and `text.list` also accept the
+established `spacing`, `spacing_before`, `spacing_after`, `line_spacing`, and
+`indent` fields.
+The text of a shape is set at single line spacing, with no space before or after
+a paragraph, unless these fields or a paragraph style state otherwise.
+
+```mote
+#shape(position = {width = inch(2), height = inch(1)},
+       text = {size = pt(16), color = "#123456", alignment = "center",
+               vertical_alignment = "middle", fit = "autofit",
+               margin = {left = pt(4), right = pt(4)}})[Status]
+```
+
+Direct shape attributes also retain text defaults: font, size, color, highlight,
+the boolean formatting fields, alignment, vertical alignment, and margin.
+Nested `text` values take precedence when output resolves them. Direct highlight
+and font metadata remain as authored; use the nested text fields for their
+normalized forms. The usual `properties` override rules apply before normalization.
+
+## Lines and connector ends
+
+`line` takes named arguments and no body. Required `from` and `to` objects each
+contain required `x` and `y` lengths. `name`, `border`, and `opacity` follow the
+shape rules. `cap` accepts `flat`, `round`, or `square`.
+
+```mote
+#line(from = {x = inch(1), y = inch(1)},
+      to = {x = inch(3), y = inch(2)},
+      border = {width = pt(2), color = "#28734f"},
+      arrow = "triangle", cap = "round")
+```
+
+An end may instead name a shape of the same slide or group with `shape`, and a
+`side` of it, `top`, `bottom`, `left` or `right`, or a `site` number. The end
+then lies at a connection site of the shape: one of the points that the
+DrawingML definition of its kind gives, at which a connector meets the
+outline. A `side` takes the site nearest the middle of that side of the frame
+among those that face within an eighth of a turn of that way, or among all the
+sites where none faces so; a `site` counts the sites from zero in the order of
+the definition. The site turns and flips with the shape. Normalization replaces the
+end with the `x` and `y` of the site and records the number of the site
+beside `shape`, so that an editable connector stays attached to the shape. The
+name must belong to one shape alone of the slide, or of the outermost group of
+a document; a name that no shape of the slide or group of the line bears, an
+end with both `shape` and `x` or `y`, and a site that does not exist are errors.
+
+```mote
+#slide[
+  #shape(name = "receive", kind = "parallelogram",
+         position = {x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8)})
+  #shape(name = "validate", kind = "chevron",
+         position = {x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8)})
+  #line(from = {shape = "receive", side = "right"},
+        to = {shape = "validate", side = "left"}, arrow = "triangle")
+]
+```
+
+`arrow` may be a string selecting the end marker, or an object containing
+`start` and `end`. Marker kinds are `none`, `triangle`, `stealth`, `diamond`, and
+`oval`; `arrow` is an alias for `triangle`. Object fields `from` and `to` are
+aliases for `start` and `end`; an explicit canonical field wins over its alias.
+
+Shared `size` and `length` fields apply to markers. `start_size`, `start_length`,
+`end_size`, and `end_length` supply individual values. Their `from_` and `to_`
+aliases normalize to `start_` and `end_`. Values `small`, `medium`, and `large`
+normalize to `sm`, `med`, and `lg`; the short forms are also accepted.
+
+A line belongs to a slide, or to a [group](presentations.md#groups); a document
+draws a line as an object of a group alone. Lua provides `document.shape` and `document.line` with
+the same argument and normalization rules. As with other Lua block constructors,
+explicitly construct paragraphs when the shape body requires paragraph structure.
+
+---
+
+Previous: [Document constructors in Lua](document-constructors.md) · Next: [Charts](charts.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

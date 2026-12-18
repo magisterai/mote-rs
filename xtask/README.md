@@ -2,7 +2,8 @@
 
 The repository tasks are a Rust crate in this directory, run as
 `cargo xtask COMMAND`; `cargo xtask --help` lists the commands. The crate
-depends on the Mote library and on no library that Mote does not already use.
+depends on the Mote library and on no library that Mote does not already use,
+except `pulldown-cmark`, which renders the Markdown of the documentation site.
 
 ## Verification
 
@@ -51,6 +52,13 @@ The task calls the Mote library directly, so no separately built executable is
 required. The outputs are saved under `readme/downloads/` and
 `readme/images/`. The [example guide](../readme/examples/README.md) explains
 the composition of the sources and their review.
+
+## Documentation site
+
+`cargo xtask site`, or `cargo site`, generates the documentation site in
+`docs/html/` from the navigation in `docs/site/navigation.json`, and
+`cargo site --check` reports the files that differ without writing them. The
+[site guide](../docs/site/README.md) describes the sources and their links.
 
 ## Package validation
 

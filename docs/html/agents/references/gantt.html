@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gantt charts · Mote</title>
+<meta name="description" content="Dated tasks drawn as bars and milestones along a time axis, in a document or on a slide.">
+<link rel="alternate" type="text/markdown" href="gantt.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../../index.html">Guides</a><a href="../index.html" class="active">Agents</a><a href="../../language/index.html">Language reference</a><a href="../../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="../skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="text.html"><span>Text and paragraphs</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="page-setup.html"><span>Page setup and sections</span></a></li><li><a href="headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="lists.html"><span>Lists</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="images.html"><span>Images and figures</span></a></li><li><a href="notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="charts.html"><span>Charts</span></a></li><li><a href="shapes.html"><span>Shapes</span></a></li><li><a href="gantt.html" class="active" aria-current="page"><span>Gantt charts</span></a></li><li><a href="slides.html"><span>Slides</span></a></li><li><a href="animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="data.html"><span>Data, conditions and loops</span></a></li><li><a href="lua.html"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Gantt charts</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="gantt.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/gantt.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Dated tasks drawn as bars and milestones along a time axis, in a document or on a slide.</p>
+</header>
+<article class="prose">
+<p>A <strong>Gantt chart</strong> draws dated tasks as bars along a time axis. The <code>gantt</code>
+component of the library that Mote carries draws one from rows, as a group of
+shapes that stays editable in Word and PowerPoint. The component is Lua, so a
+source that uses it is compiled with <code>--lua</code>.</p>
+<h2 id="in-a-document">In a document<a class="anchor" href="#in-a-document" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#import</span>(<span class="token-string">&quot;components/gantt&quot;</span>)
+<span class="token-directive">#let</span>(<span class="token-property">tasks</span> = {
+  { task = &quot;Discovery&quot;, start = &quot;2026-01-05&quot;, [&quot;end&quot;] = &quot;2026-01-23&quot; },
+  { task = &quot;Design&quot;, start = &quot;2026-01-19&quot;, [&quot;end&quot;] = &quot;2026-02-20&quot;, color = &quot;#7c3aed&quot; },
+  { task = &quot;Design sign-off&quot;, start = &quot;2026-02-20&quot; },
+  { task = &quot;Build&quot;, start = &quot;2026-02-16&quot;, [&quot;end&quot;] = &quot;2026-04-24&quot;, color = &quot;#059669&quot; }
+})
+
+The programme has three stages and one decision.
+
+<span class="token-directive">#gantt</span>(tasks, <span class="token-property">width</span> = inch(<span class="token-number">6.5</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>), <span class="token-property">today</span> = <span class="token-string">&quot;2026-03-10&quot;</span>)
+
+Build is the longest stage.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-gantt-1-1.png" srcset="../../assets/examples/agents-references-gantt-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The chart stands in the text between the two paragraphs and takes the stated
+size.</p>
+<h2 id="rows">Rows<a class="anchor" href="#rows" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The first argument is an array of rows. A row is an object with these fields:</p>
+<ul>
+<li><code>task</code>, or <code>name</code>: the label of the row.</li>
+<li><code>start</code>: a date or a <code>YYYY-MM-DD</code> string; required.</li>
+<li><code>end</code>, or <code>finish</code>: the last day of the task. A row without one is a
+<strong>milestone</strong>, drawn as a diamond on its day.</li>
+<li><code>color</code>: the color of the bar or diamond.</li>
+</ul>
+<p>The rows may come from data, as <code>#gantt(json("tasks.json"))</code> or
+<code>#gantt(csv("tasks.csv"))</code>, where the fields are the keys or the column names.
+In a Lua table the field <code>end</code> is written <code>["end"]</code>, since <code>end</code> is a word of
+Lua; <code>finish</code> needs no brackets.</p>
+<h2 id="arguments">Arguments<a class="anchor" href="#arguments" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><code>width</code> and <code>height</code> are the size of the chart. The default width is 6.5
+inches, and the default height gives each row 24 points.</li>
+<li><code>x</code> and <code>y</code> place the chart: they are required on a slide, and in a document
+they fix the chart on the page in place of setting it in the text.</li>
+<li><code>alignment</code> is <code>left</code>, <code>center</code> or <code>right</code>, for a chart in the text.</li>
+<li><code>today</code> is a date, at which a red line is drawn; the binding <code>today</code> holds
+the date of the compilation.</li>
+<li><code>color</code> is the color of every bar that states none.</li>
+<li><code>label_width</code> is the width of the column of labels, by default about a
+quarter of the chart, and <code>text_size</code> the size of the text.</li>
+</ul>
+<p>The axis is divided into days, weeks, months, quarters or years, by the span of
+the rows, and the text, the rows and the bars are sized to the chart.</p>
+<h2 id="on-a-slide">On a slide<a class="anchor" href="#on-a-slide" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#import</span>(<span class="token-string">&quot;components/gantt&quot;</span>)
+<span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.9</span>) })[# Delivery plan]
+  <span class="token-directive">#gantt</span>({
+    { task = &quot;Pilot&quot;, start = &quot;2026-03-02&quot;, finish = &quot;2026-04-10&quot; },
+    { task = &quot;Review&quot;, start = &quot;2026-04-13&quot; },
+    { task = &quot;Rollout&quot;, start = &quot;2026-04-13&quot;, finish = &quot;2026-06-26&quot; }
+  }, x = inch(<span class="token-number">0.7</span>), y = inch(<span class="token-number">1.6</span>), width = inch(<span class="token-number">12</span>), height = inch(<span class="token-number">4.5</span>))
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-gantt-2-1.png" srcset="../../assets/examples/agents-references-gantt-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>A row has one bar: the component draws no dependency, progress or grouping.</li>
+<li>A chart is not divided between pages.</li>
+<li>A long label is reduced to fit its column in PDF and PNG; Word and PowerPoint
+may let it pass the column, so a wider <code>label_width</code> serves a long label.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="shapes.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Shapes</span></a><a class="pager-next" href="slides.html"><span class="pager-label">Next</span><span class="pager-title">Slides<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/gantt.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#in-a-document">In a document</a></li><li class="toc-level-2"><a href="#rows">Rows</a></li><li class="toc-level-2"><a href="#arguments">Arguments</a></li><li class="toc-level-2"><a href="#on-a-slide">On a slide</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Gantt charts
+
+> Dated tasks drawn as bars and milestones along a time axis, in a document or on a slide.
+
+A **Gantt chart** draws dated tasks as bars along a time axis. The `gantt`
+component of the library that Mote carries draws one from rows, as a group of
+shapes that stays editable in Word and PowerPoint. The component is Lua, so a
+source that uses it is compiled with `--lua`.
+
+## In a document
+
+```mote lua
+#import("components/gantt")
+#let(tasks = {
+  { task = "Discovery", start = "2026-01-05", ["end"] = "2026-01-23" },
+  { task = "Design", start = "2026-01-19", ["end"] = "2026-02-20", color = "#7c3aed" },
+  { task = "Design sign-off", start = "2026-02-20" },
+  { task = "Build", start = "2026-02-16", ["end"] = "2026-04-24", color = "#059669" }
+})
+
+The programme has three stages and one decision.
+
+#gantt(tasks, width = inch(6.5), height = inch(2.2), today = "2026-03-10")
+
+Build is the longest stage.
+```
+
+The chart stands in the text between the two paragraphs and takes the stated
+size.
+
+## Rows
+
+The first argument is an array of rows. A row is an object with these fields:
+
+- `task`, or `name`: the label of the row.
+- `start`: a date or a `YYYY-MM-DD` string; required.
+- `end`, or `finish`: the last day of the task. A row without one is a
+  **milestone**, drawn as a diamond on its day.
+- `color`: the color of the bar or diamond.
+
+The rows may come from data, as `#gantt(json("tasks.json"))` or
+`#gantt(csv("tasks.csv"))`, where the fields are the keys or the column names.
+In a Lua table the field `end` is written `["end"]`, since `end` is a word of
+Lua; `finish` needs no brackets.
+
+## Arguments
+
+- `width` and `height` are the size of the chart. The default width is 6.5
+  inches, and the default height gives each row 24 points.
+- `x` and `y` place the chart: they are required on a slide, and in a document
+  they fix the chart on the page in place of setting it in the text.
+- `alignment` is `left`, `center` or `right`, for a chart in the text.
+- `today` is a date, at which a red line is drawn; the binding `today` holds
+  the date of the compilation.
+- `color` is the color of every bar that states none.
+- `label_width` is the width of the column of labels, by default about a
+  quarter of the chart, and `text_size` the size of the text.
+
+The axis is divided into days, weeks, months, quarters or years, by the span of
+the rows, and the text, the rows and the bars are sized to the chart.
+
+## On a slide
+
+```mote lua
+#import("components/gantt")
+#presentation(size = "wide")
+#slide[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(0.9) })[# Delivery plan]
+  #gantt({
+    { task = "Pilot", start = "2026-03-02", finish = "2026-04-10" },
+    { task = "Review", start = "2026-04-13" },
+    { task = "Rollout", start = "2026-04-13", finish = "2026-06-26" }
+  }, x = inch(0.7), y = inch(1.6), width = inch(12), height = inch(4.5))
+]
+```
+
+## Limits
+
+- A row has one bar: the component draws no dependency, progress or grouping.
+- A chart is not divided between pages.
+- A long label is reduced to fit its column in PDF and PNG; Word and PowerPoint
+  may let it pass the column, so a wider `label_width` serves a long label.
+
+---
+
+Previous: [Shapes](shapes.md) · Next: [Slides](slides.md) · Index of every page: [llms.txt](../../llms.txt)
+</script>
+</body>
+</html>

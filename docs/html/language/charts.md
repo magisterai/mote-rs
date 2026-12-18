@@ -1,0 +1,252 @@
+# Charts
+
+> Chart data, kinds, dimensions, appearance, legends and labels.
+
+A **chart** is a block element that associates categories and numeric series with
+a chart kind and appearance properties. `chart` takes named arguments, requires
+a `data` property table, and accepts no content body or positional arguments.
+The evaluated model retains chart data and normalized formatting attributes.
+Output support is recorded separately in the [chart checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md).
+
+## Data and chart kinds
+
+A **category** labels a position in a series. A **series** has a name and an ordered
+array of values. The conventional data form uses `categories` for the category
+array and `series` for an array of property tables; each series table contains
+`name` and `values`. Values can come from the bindings, JSON resources, or Lua
+constructors defined in earlier chapters.
+
+```mote
+#chart(kind = "column", title = "Quarterly revenue", data = {
+  categories = {"Q1", "Q2"},
+  series = {{name = "Revenue", values = {10, 12}}}
+})
+```
+
+This produces one chart element with no children. Its data retains both labels
+and the named values array. Data contents are not normalized during evaluation:
+strings remain strings, array lengths remain unchanged, and extra data fields are
+retained. Model acceptance alone does not validate that data can be plotted.
+
+The kinds are `column`, `bar`, `line`, `pie`, `doughnut`, `stacked_column`,
+`stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
+`stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+An omitted kind remains absent in the evaluated model and selects `column` when
+resolved for output. Data interpretation is separate from argument normalization.
+
+## Resolving data
+
+`data.categories` supplies category labels; `data.labels` is used when categories
+is not an array. Category values become text without trimming. When the selected
+array is empty or absent, labels `1`, `2`, and so on cover the longest series.
+
+`data.series` supplies ordered series tables. Entries without a `values` array are
+skipped. Series names are trimmed; an empty or absent name becomes `Series N`,
+where N is the entry's original one-based position. If `series` is not an array,
+`data.values` supplies one series named by `data.name`, defaulting to `Series 1`.
+An existing series array takes precedence over this shorthand, even when empty.
+
+Numeric values remain numeric; numeric text is parsed after trimming. Other
+unparseable values become zero. Non-finite values are rejected during output.
+
+A chart that loses data by these rules is still drawn, and every output reports
+the loss by a warning: a `categories` or `labels` member where neither is an
+array, a `series` entry that is not a table with a `values` array, a `series` or
+`values` member that leaves the chart without a series because it is not an
+array, and a value that is not numeric.
+Arrays retain their different lengths. Editable workbook columns preserve exactly
+the supplied category and series entries, matching their chart caches; missing
+cells stay absent. Native Cartesian plots use zero for a missing category value
+and ignore values beyond the category labels.
+
+## Dimensions and appearance
+
+`title` accepts a string or number and normalizes it to text. A title object
+instead supplies `text` together with optional formatting: `size` (a length),
+`bold` and `italic` (booleans), `color` (a hex color), and `font` (a typeface
+name). An omitted field keeps the default title formatting.
+
+Chart text defaults to the body typeface and the text colour: Aptos and black in
+a Word document, and the theme's body font and dark text colour on a slide. The
+default sizes are those of the chart style that Office gives a new chart: 14
+points for the chart title, 10 points for an axis title and 9 points for a
+label. Editable output writes the typeface, the colour and the size into the
+chart's text properties and into every title run, since Office otherwise draws a
+title run at 18 points in its own default typeface.
+
+A **label** of a chart is an axis tick label, a category label, a legend entry
+or a data label. `text` accepts a property table whose only member is `size`, a
+positive length with a unit, as in `text = {size = pt(14)}`; the size replaces
+the default of 9 points for every label. The chart title and the axis titles
+are not labels and keep their own sizes. Any other member of the table is
+retained without effect, and output reports it in a warning; a value that is
+not a property table is a type error.
+
+```mote
+#chart(kind = "column",
+       title = {text = "Live coral cover", size = pt(13), bold = true, color = "#0b3b4f"},
+       data = {categories = {"North", "South"}, series = {{name = "2026", values = {26, 27}}}})
+```
+
+A chart without a title has no title area: editable output marks the automatic
+title as deleted, and native output gives the space to the plot. `width` and `height`
+use the established non-negative length rules; explicit units avoid ambiguity
+between output coordinate systems. Chart dimensions default to 6 inches by 3.5
+inches; unitless drawing dimensions use EMUs (914,400 per inch).
+`background` accepts a hex color.
+
+`colors` accepts an array of colors or a property table of colors. Every member
+is normalized, including additional property-table keys. `axis` accepts a property
+table and retains its contents unchanged, apart from the range of the value axis
+defined below. `style` accepts a string and is retained;
+its presence does not establish a formatting effect. Arrays choose colors in
+order. Property tables use consecutive `series1`, `series2`, and so on, stopping
+at the first missing entry. Remaining colors use the repeating palette `#2563EB`,
+`#059669`, `#D97706`, `#DC2626`, `#7C3AED`, `#0891B2`. Pie and doughnut colors
+apply to points in the first series. Axis tables use `category.title` and
+`value.title`, with `name` as a fallback for an empty title. An axis title
+accepts a string or a title object with the members and rules of the chart
+`title`, as in `axis = {value = {title = {text = "Tonnes", size = pt(12), bold =
+true}}}`; an omitted `size` is 10 points.
+
+The value axis has an automatic range, chosen from the data. The automatic
+range starts at zero and extends beyond the value farthest from zero. If the
+values all have one sign, are not all equal, and differ by no more than a sixth
+of the magnitude of the value farthest from zero, the range instead starts
+beyond the value nearest zero by half that difference, moved outward to a whole
+number of steps, as in Office. A stacked kind is judged by the running totals of
+each category in place of its values, and a percentage-stacked kind is exempt. A
+stated minimum of zero restores the start at zero. A stated range
+replaces the automatic one: `axis.value.minimum` and `axis.value.maximum` each accept a finite
+number, or a string that is one, and normalize to a number. Either may be given
+alone, and the other bound then remains automatic. If both are given, the
+minimum must be less than the maximum. A value that is not a finite number, or a
+minimum not less than the maximum, is an error. The step between labelled values
+is automatic and is chosen for the range in force, unless `axis.value.step`
+states it. The step is a positive finite number, or a string that is one; any
+other value is an error. The step is the distance between labelled values and
+between major gridlines, and may be stated with or without a bound. The first
+labelled value is the minimum, and the last is the greatest that does not exceed
+the maximum. An unstated bound beside a stated step is the automatic bound moved
+outward to a whole number of steps. A stated step may divide the range in force
+into no more than 100 intervals: a finer step is an error when both bounds are
+stated, and otherwise an error of PDF and PNG output, where the range follows
+from the data.
+The category axis crosses the value axis at zero, or at the bound nearer zero if
+the range excludes zero.
+
+A stated range may exclude data. A bar, line or area is then drawn only where it
+lies within the range, and ends at the edge of the plot. A line marker or data
+label belongs to a value within the range; the data label of a bar is drawn if
+any part of the bar lies within the range, and is placed inside the end of a bar
+that reaches a stated bound. A stated range does not change with the data, so
+that charts with different data share one scale.
+
+The percentage-stacked kinds have a fixed percentage scale, and the pie and
+doughnut kinds have no value axis. A range or step stated for one of these kinds is
+retained in the model, has no effect on output, and is reported by a warning in
+PPTX, PDF and PNG output.
+
+PDF and PNG output reduces a category label, a value axis label, a legend entry
+or a data label that does not fit its place, so that the label is smaller than
+the label size of its chart. One warning for each chart names the chart and the
+kinds of label that were reduced. A shorter label, a wider chart or a smaller
+`text.size` removes the reduction.
+
+`border` accepts a boolean, color, or property table. Its table form normalizes
+`enabled` as a boolean, `color` as a color, and `width` as a length. `plot_area`
+accepts a boolean or property table; its table normalizes `background`, `fill`,
+and `color` as colors, and `border` by the same border rules. Chart and plot areas default to no fill
+and no border. An enabled border defaults to one point and `#D1D5DB`. In a plot
+area table, the first nonempty background/fill/color supplies its fill. A boolean
+plot area has no appearance effect.
+
+`gridlines` accepts a boolean or property table. Its table normalizes `major` and
+`minor` as booleans, `color` as a color, and `width` as a length. `gap_width` and
+`overlap` accept signed integers or integer strings and normalize to numbers;
+evaluation does not apply an output-specific percentage range. Editable bar and
+column charts confine the gap to the range from 0 to 500 and the overlap to the
+range from -100 to 100, which are the ranges of the chart format; stacked
+variants default to 100% overlap. Omitted gridlines enable major lines and disable
+minor lines; a boolean controls major lines.
+
+```mote
+#chart(data = {categories = {"A", "B"}, series = {{values = {4, 7}}}},
+       width = inch(6), height = inch(3),
+       colors = {"#2563eb", "#059669"}, background = "#fff",
+       border = {color = "#cbd5e1", width = pt(1)},
+       plot_area = {fill = "#f8fafc", border = false},
+       gridlines = {major = true, minor = false}, gap_width = "75", overlap = -25)
+```
+
+The model retains typed dimensions, normalized colors, the nested property tables,
+and numeric gap/overlap values. Additional nested metadata is retained without an
+implied formatting effect.
+
+The lines of a chart follow the default style of an Office chart. A gridline
+without an authored color or width is drawn in `#D9D9D9` at three quarters of a
+point; an authored color or width replaces the corresponding default. The
+category axis is a line of the same color and width, the value axis has no line,
+and neither axis has tick marks. An axis label takes the chart's text color with
+its luminance scaled to 65% and raised by 35%, which is `#595959` for black text;
+a document chart uses black text, and a slide chart uses the deck's `text` theme
+color.
+
+## Legend and labels
+
+`legend` accepts a boolean, the strings `true` or `false`, a position string, or a
+property table. Input positions are `right`, `left`, `top`, and `bottom`; they
+normalize to `r`, `l`, `t`, and `b`. The shortened forms are model values and are
+not accepted as legend input positions. Without a legend attribute, pie and
+doughnut charts show a legend, and other charts show one when more than one series
+exists. Line and area kinds place it at the top; others use the bottom. A legend
+table defaults to enabled and normalizes `enabled` as a
+boolean and `position` by the same position rules.
+
+`data_labels` accepts a boolean or property table. Its table normalizes `enabled`,
+`value`, `category`, `series`, `percent`, and `percentage` as booleans. Both percentage
+keys remain distinct in the model and either can enable percentages. A true
+boolean enables value labels. A property table defaults to enabled; when it
+selects no value/category/series/percentage component, value labels are enabled.
+Position names normalize as follows; each
+normalized value is also accepted as label input.
+
+| Label position | Normalized value |
+| --- | --- |
+| `center` | `ctr` |
+| `inside_base` | `inBase` |
+| `inside_end` | `inEnd` |
+| `outside_end` | `outEnd` |
+| `best_fit` | `bestFit` |
+| `left`, `right`, `top`, `bottom` | `l`, `r`, `t`, `b` |
+
+```mote
+#chart(data = {series = {{name = "Total", values = {4, 7}}}},
+       legend = {enabled = true, position = "bottom"},
+       data_labels = {value = true, category = true, position = "outside_end"})
+```
+
+The legend position becomes `b` and label position becomes `outEnd`. These are
+normalized authoring intentions; output support does not follow from storing them.
+
+Native output sets a pie's labels just inside the circle on each sector's middle
+ray, and a doughnut's within its ring. A label may cross into a neighbouring
+sector, as Office's best fit allows. If two labels would overlap, or a pie label
+would leave the circle, the labels move into columns beside the chart with leader
+lines.
+
+## Overrides and constructors
+
+As with other content directives, named arguments are type-checked before
+`properties` overrides are merged. The resulting designated formatting fields
+are then normalized. `data` must be supplied as a named argument even when a
+`properties` table also contains it. Data contents, and axis contents other than the range of
+the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.
+
+With Lua enabled, `document.chart` constructs the same element from a property
+table. It accepts no body arguments. Its data can use previously loaded JSON
+objects without a second parsing or conversion rule.
+
+---
+
+Previous: [Shapes and lines](drawings.md) · Next: [Presentations and positioned boxes](presentations.md) · Index of every page: [llms.txt](../llms.txt)

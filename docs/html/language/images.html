@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images · Mote</title>
+<meta name="description" content="Block media, dimensions, transforms, and asset resolution.">
+<link rel="alternate" type="text/markdown" href="images.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html" class="active" aria-current="page"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Document structure</p>
+<div class="title-row">
+<h1>Images</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="images.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/images.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Block media, dimensions, transforms, and asset resolution.</p>
+</header>
+<article class="prose">
+<p><a href="index.html">Specification</a> · <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/image.md">Checklist</a></p>
+<p>An image is a block containing external raster media. <code>#image("diagram.png")</code>
+produces an <code>image</code> element with <code>src = "diagram.png"</code> and no children. Unlike
+inline text, an image starts its own flow block. <code>src</code> is a required nonempty
+string, positional or named; supplying both is invalid. The directive accepts
+no content body. A positional source overrides <code>properties.src</code>.</p>
+<p><code>![Diagram](diagram.png "Overview")</code> produces an image with <code>src</code>, <code>alt = "Diagram"</code>, and <code>title = "Overview"</code>. The alternative text is the evaluated
+inline label flattened to text. File paths resolve relative to the source file;
+custom asset resolvers can supply named bytes without filesystem access. The
+filesystem resolver does not fetch network URLs, and the confined filesystem
+resolver of the library refuses a path outside its root, as the
+<a href="json-data.html">JSON chapter</a> defines. PNG, JPEG and GIF are supported;
+GIF uses its first frame for native rendering.</p>
+<p><code>width</code> and <code>height</code> accept nonnegative lengths. With neither, the natural size
+is the pixel size at 96 DPI. With one positive dimension, the other follows the
+source aspect ratio. With both, the image stretches into that frame. Use explicit
+units: <code>#image("diagram.png", width = pt(144))</code> produces an image with a
+144-point width. The asset is resolved during output, not language evaluation.</p>
+<p><code>alignment</code> is left, center, right, or justify. <code>spacing = { before = pt(4), after = pt(8) }</code> sets block spacing. <code>placement.width</code>/<code>height</code> are fallbacks for
+omitted direct dimensions; direct alignment wins over <code>placement.align</code>, then
+<code>placement.horizontal.alignment</code>. Native document images fit proportionally to
+the column width. Placement metadata does not create floating layout.</p>
+<p><code>placement</code> also accepts lengths <code>x</code>, <code>y</code>, and <code>margin</code> fields; <code>type</code> (inline,
+anchor, floating), <code>float</code> (none, top, bottom), <code>wrap</code> (inline, square, tight,
+through, top_bottom, behind, in_front), <code>anchor</code> (page, margin, paragraph,
+character), booleans <code>allow_overlap</code>, <code>behind_text</code>, <code>layout_in_cell</code>, <code>locked</code>,
+and nonnegative integer <code>relative_height</code>. Its horizontal/vertical objects accept
+<code>offset</code>, <code>alignment</code> (left, center, right, top, bottom, inside, outside), and
+<code>relative_to</code>. Horizontal references are margin, page, column, character;
+vertical references are margin, page, paragraph, line. Unsupported positioning
+retains its metadata and reports that ordinary flow is used.</p>
+<p><code>crop</code> has left, top, right and bottom percentages. Cropping fills the original
+frame; it does not change the frame's aspect ratio. <code>rotation</code> is a number or a
+string with optional <code>deg</code>. <code>flip_horizontal</code> and <code>flip_vertical</code> are booleans.
+The transform order is crop, flips, effects and opacity, then rotation. Native rotation
+expands the raster around the frame but clips vertically to its authored band.</p>
+<p><code>effects</code> accepts <code>brightness</code>, <code>contrast</code> and <code>transparency</code> percentages and
+<code>grayscale</code>. Native effects clamp brightness/contrast to -100..100 and
+transparency/crop to 0..100. Percentage strings may end in <code>%</code>.</p>
+<p><code>opacity</code> states how much of an image shows over whatever lies beneath it. The
+value is a number from 0 to 1, or a percentage: a number above 1 or a string
+ending in <code>%</code>. An image with <code>opacity = 0.4</code> and one with <code>opacity = "40%"</code> are
+drawn alike, at two fifths of their own strength, in DOCX, PPTX, PDF and PNG. If
+<code>effects.transparency</code> is also stated, the image keeps the product of its
+opacity and the complement of that transparency.</p>
+<p><code>border</code> accepts a length <code>width</code>, hex <code>color</code>, <code>opacity</code> from 0 to 1 or a
+percentage (a number above 1 or a string ending in <code>%</code>), and <code>style</code>: single, solid, dashed, dotted, or none. DOCX
+retains border style/opacity; native document borders paint a solid opaque line.</p>
+<p><code>name</code>, <code>alt</code>, <code>description</code>, <code>title</code>, <code>style</code>, and <code>link</code> are strings. The Word
+object name prefers name, then title, then its generated media filename. Its
+description prefers description, alt, title, then src. <code>link</code> makes the image
+clickable in DOCX/PDF; PNG has no interactive destination. <code>style</code> is retained
+metadata for images. <code>properties</code> follows the established override rules.</p>
+<p>Missing or unsupported assets produce a warning and visible placeholder text.
+In quote or list text, native output uses the alternative text in square brackets
+and reports that fallback; DOCX retains the editable image. Image allocation limits and output-format
+mechanics are documented alongside implementation tests.</p>
+<p>A zero dimension remains authored metadata in DOCX; native sizing treats it as
+unspecified. Prefer positive dimensions when sizing an image.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="links.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Links</span></a><a class="pager-next" href="tables.html"><span class="pager-label">Next</span><span class="pager-title">Tables<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/images.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Images
+
+> Block media, dimensions, transforms, and asset resolution.
+
+[Specification](index.md) · [Checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/image.md)
+
+An image is a block containing external raster media. `#image("diagram.png")`
+produces an `image` element with `src = "diagram.png"` and no children. Unlike
+inline text, an image starts its own flow block. `src` is a required nonempty
+string, positional or named; supplying both is invalid. The directive accepts
+no content body. A positional source overrides `properties.src`.
+
+`![Diagram](diagram.png "Overview")` produces an image with `src`, `alt =
+"Diagram"`, and `title = "Overview"`. The alternative text is the evaluated
+inline label flattened to text. File paths resolve relative to the source file;
+custom asset resolvers can supply named bytes without filesystem access. The
+filesystem resolver does not fetch network URLs, and the confined filesystem
+resolver of the library refuses a path outside its root, as the
+[JSON chapter](json-data.md) defines. PNG, JPEG and GIF are supported;
+GIF uses its first frame for native rendering.
+
+`width` and `height` accept nonnegative lengths. With neither, the natural size
+is the pixel size at 96 DPI. With one positive dimension, the other follows the
+source aspect ratio. With both, the image stretches into that frame. Use explicit
+units: `#image("diagram.png", width = pt(144))` produces an image with a
+144-point width. The asset is resolved during output, not language evaluation.
+
+`alignment` is left, center, right, or justify. `spacing = { before = pt(4),
+after = pt(8) }` sets block spacing. `placement.width`/`height` are fallbacks for
+omitted direct dimensions; direct alignment wins over `placement.align`, then
+`placement.horizontal.alignment`. Native document images fit proportionally to
+the column width. Placement metadata does not create floating layout.
+
+`placement` also accepts lengths `x`, `y`, and `margin` fields; `type` (inline,
+anchor, floating), `float` (none, top, bottom), `wrap` (inline, square, tight,
+through, top_bottom, behind, in_front), `anchor` (page, margin, paragraph,
+character), booleans `allow_overlap`, `behind_text`, `layout_in_cell`, `locked`,
+and nonnegative integer `relative_height`. Its horizontal/vertical objects accept
+`offset`, `alignment` (left, center, right, top, bottom, inside, outside), and
+`relative_to`. Horizontal references are margin, page, column, character;
+vertical references are margin, page, paragraph, line. Unsupported positioning
+retains its metadata and reports that ordinary flow is used.
+
+`crop` has left, top, right and bottom percentages. Cropping fills the original
+frame; it does not change the frame's aspect ratio. `rotation` is a number or a
+string with optional `deg`. `flip_horizontal` and `flip_vertical` are booleans.
+The transform order is crop, flips, effects and opacity, then rotation. Native rotation
+expands the raster around the frame but clips vertically to its authored band.
+
+`effects` accepts `brightness`, `contrast` and `transparency` percentages and
+`grayscale`. Native effects clamp brightness/contrast to -100..100 and
+transparency/crop to 0..100. Percentage strings may end in `%`.
+
+`opacity` states how much of an image shows over whatever lies beneath it. The
+value is a number from 0 to 1, or a percentage: a number above 1 or a string
+ending in `%`. An image with `opacity = 0.4` and one with `opacity = "40%"` are
+drawn alike, at two fifths of their own strength, in DOCX, PPTX, PDF and PNG. If
+`effects.transparency` is also stated, the image keeps the product of its
+opacity and the complement of that transparency.
+
+`border` accepts a length `width`, hex `color`, `opacity` from 0 to 1 or a
+percentage (a number above 1 or a string ending in `%`), and `style`: single, solid, dashed, dotted, or none. DOCX
+retains border style/opacity; native document borders paint a solid opaque line.
+
+`name`, `alt`, `description`, `title`, `style`, and `link` are strings. The Word
+object name prefers name, then title, then its generated media filename. Its
+description prefers description, alt, title, then src. `link` makes the image
+clickable in DOCX/PDF; PNG has no interactive destination. `style` is retained
+metadata for images. `properties` follows the established override rules.
+
+Missing or unsupported assets produce a warning and visible placeholder text.
+In quote or list text, native output uses the alternative text in square brackets
+and reports that fallback; DOCX retains the editable image. Image allocation limits and output-format
+mechanics are documented alongside implementation tests.
+
+A zero dimension remains authored metadata in DOCX; native sizing treats it as
+unspecified. Prefer positive dimensions when sizing an image.
+
+---
+
+Previous: [Links](links.md) · Next: [Tables](tables.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

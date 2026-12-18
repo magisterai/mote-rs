@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, conditions and loops · Mote</title>
+<meta name="description" content="Bindings, JSON and CSV files, imports, conditions, loops, and number, money and date formatting.">
+<link rel="alternate" type="text/markdown" href="data.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../../index.html">Guides</a><a href="../index.html" class="active">Agents</a><a href="../../language/index.html">Language reference</a><a href="../../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="../skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="text.html"><span>Text and paragraphs</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="page-setup.html"><span>Page setup and sections</span></a></li><li><a href="headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="lists.html"><span>Lists</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="images.html"><span>Images and figures</span></a></li><li><a href="notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="charts.html"><span>Charts</span></a></li><li><a href="shapes.html"><span>Shapes</span></a></li><li><a href="gantt.html"><span>Gantt charts</span></a></li><li><a href="slides.html"><span>Slides</span></a></li><li><a href="animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="data.html" class="active" aria-current="page"><span>Data, conditions and loops</span></a></li><li><a href="lua.html"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Data</p>
+<div class="title-row">
+<h1>Data, conditions and loops</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="data.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/data.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Bindings, JSON and CSV files, imports, conditions, loops, and number, money and date formatting.</p>
+</header>
+<article class="prose">
+<p>A <strong>binding</strong> gives a name to a value. A value is a string, number, boolean,
+length, color, array or object, and may be read from a JSON or CSV file. A
+<strong>condition</strong> includes content when a value is true, and a <strong>loop</strong> repeats
+content for each member of an array or object. None of these requires Lua.</p>
+<h2 id="bindings">Bindings<a class="anchor" href="#bindings" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">client</span> = <span class="token-string">&quot;Acme&quot;</span>, <span class="token-property">total</span> = <span class="token-number">1234.5</span>, <span class="token-property">accent</span> = color(<span class="token-string">&quot;#2563eb&quot;</span>), <span class="token-property">report</span> = { <span class="token-property">quarter</span> = <span class="token-string">&quot;Q3&quot;</span>, <span class="token-property">totals</span> = { <span class="token-number">10</span>, <span class="token-number">20</span> } })
+<span class="token-directive">#let</span>(<span class="token-property">second</span> = report.totals.<span class="token-number">1</span>)
+
+<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Report for <span class="token-directive">#client</span>]
+
+The <span class="token-directive">#report.quarter</span> total is <span class="token-directive">#span</span>(<span class="token-property">color</span> = accent)[<span class="token-directive">#format_money</span>(total)], and the second figure is <span class="token-directive">#second</span>.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-data-1-1.png" srcset="../../assets/examples/agents-references-data-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The form <code>#name</code> inserts a value, and <code>#name.field</code> a field of an object.</li>
+<li>An array index in a path counts from zero, and is written in an expression,
+as in <code>report.totals.1</code>; the inserted form <code>#name.0</code> is not an index.</li>
+<li>A binding made inside a directive body is local to that body.</li>
+</ul>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">sales</span> = json(<span class="token-string">&quot;sales.json&quot;</span>), <span class="token-property">rows</span> = csv(<span class="token-string">&quot;sales.csv&quot;</span>))
+
+<span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;line&quot;</span>, <span class="token-property">title</span> = sales.title, <span class="token-property">data</span> = sales.chart)
+
+<span class="token-directive">#table</span>[
+  <span class="token-directive">#row</span>(<span class="token-property">repeat_header</span> = <span class="token-constant">true</span>)[<span class="token-directive">#cell</span>[**Region**] <span class="token-directive">#cell</span>[**Revenue**]]
+  <span class="token-directive">#for</span> region in sales.regions {<span class="token-directive">#row</span>[<span class="token-directive">#cell</span>[<span class="token-directive">#region.name</span>] <span class="token-directive">#cell</span>[<span class="token-directive">#region.revenue</span>]]}
+]
+
+<span class="token-directive">#for</span> row in rows {<span class="token-directive">#paragraph</span>[<span class="token-directive">#row.region</span>: <span class="token-directive">#row.revenue</span> million, up <span class="token-directive">#row.change</span>%.]}</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-data-2-1.png" srcset="../../assets/examples/agents-references-data-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The function <code>json(path)</code> reads a JSON file, and <code>csv(path)</code> reads a CSV file
+as an array of objects, one for each record, keyed by the header row; every
+CSV value is a string. A path is relative to the source file.</li>
+<li>The function <code>#import("shared.mote")</code> evaluates another source and makes its
+bindings, defaults, styles and fonts available, without inserting its text.
+The <code>.mote</code> extension may be omitted.</li>
+</ul>
+<h2 id="conditions-and-loops">Conditions and loops<a class="anchor" href="#conditions-and-loops" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">sales</span> = json(<span class="token-string">&quot;sales.json&quot;</span>))
+
+<span class="token-directive">#for</span> region in sales.regions {
+  <span class="token-directive">#paragraph</span>[<span class="token-directive">#region.name</span>: <span class="token-directive">#if</span>(region.paid)[paid] else [awaiting payment].]
+}</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-data-3-1.png" srcset="../../assets/examples/agents-references-data-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The form <code>#if(value)[content] else [other content]</code> includes one branch. The
+values <code>nil</code>, <code>false</code>, zero, an empty string, an empty array or object and a
+zero length are false; every other value, including the string <code>"false"</code>, is
+true.</li>
+<li>The form <code>#for name in value {content}</code> repeats its content, which is Mote
+markup, for each member. A loop may generate rows, cells, list items and
+paragraphs where the enclosing directive accepts them.</li>
+</ul>
+<h2 id="value-helpers">Value helpers<a class="anchor" href="#value-helpers" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><code>upper(text)</code> and <code>lower(text)</code> change case.</li>
+<li><code>format_number(value, decimals)</code> rounds a number, as in
+<code>format_number(1234.5, 1, grouping = true)</code>, which gives <code>1,234.5</code>; grouping is
+off by default.</li>
+<li><code>format_money(amount, currency)</code> gives <code>$1,234.50</code>, or <code>EUR 1,234.50</code> for
+another currency.</li>
+<li><code>date("2026-11-04")</code> is a date, and <code>length(12, "pt")</code> a length.</li>
+</ul>
+<h2 id="dates">Dates<a class="anchor" href="#dates" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A date helper takes a date or a <code>YYYY-MM-DD</code> string. The binding <code>today</code> holds
+the date of the compilation, as in <code>#days_between(today, finish)</code>; a document
+that must not change from day to day states its own date instead.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">start</span> = date(<span class="token-string">&quot;2026-01-31&quot;</span>), <span class="token-property">finish</span> = <span class="token-string">&quot;2026-03-14&quot;</span>)
+
+The work runs from <span class="token-directive">#format_date</span>(start) to <span class="token-directive">#format_date</span>(finish, <span class="token-string">&quot;ddd D MMM&quot;</span>):
+<span class="token-directive">#days_between</span>(start, finish) days, reviewed on <span class="token-directive">#add_days</span>(start, <span class="token-number">14</span>) and again on
+<span class="token-directive">#add_months</span>(start, <span class="token-number">1</span>), in week <span class="token-directive">#date_part</span>(finish, <span class="token-string">&quot;week&quot;</span>).</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-data-4-1.png" srcset="../../assets/examples/agents-references-data-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li><code>days_between(start, end)</code> is a whole number, negative if <code>end</code> is earlier.</li>
+<li><code>add_days(date, count)</code> and <code>add_months(date, count)</code> give a date; a month
+without the day gives its last day, so the second review above is <code>2026-02-28</code>.</li>
+<li><code>date_part(date, part)</code> gives a number; the part is <code>year</code>, <code>month</code>, <code>day</code>,
+<code>weekday</code> (1 for Monday to 7 for Sunday), <code>day_of_year</code> or <code>week</code>.</li>
+<li><code>format_date(date, pattern)</code> gives text, by default <code>31 January 2026</code>. The
+tokens are <code>YYYY</code>, <code>YY</code>, <code>MMMM</code> (January), <code>MMM</code> (Jan), <code>MM</code>, <code>M</code>, <code>DD</code>, <code>D</code>,
+<code>dddd</code> (Saturday) and <code>ddd</code> (Sat); text in square brackets stands as written.</li>
+</ul>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Arithmetic and comparison, such as <code>total * 1.2</code> or <code>count &gt; 3</code>, require Lua,
+described in <a href="lua.html">Lua</a>.</li>
+<li>A <code>#section</code> generated inside a condition or loop also repeats its body as
+ordinary content; sections belong at the top level.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="animation.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Animation</span></a><a class="pager-next" href="lua.html"><span class="pager-label">Next</span><span class="pager-title">Lua<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/data.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#bindings">Bindings</a></li><li class="toc-level-2"><a href="#files">Files</a></li><li class="toc-level-2"><a href="#conditions-and-loops">Conditions and loops</a></li><li class="toc-level-2"><a href="#value-helpers">Value helpers</a></li><li class="toc-level-2"><a href="#dates">Dates</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Data, conditions and loops
+
+> Bindings, JSON and CSV files, imports, conditions, loops, and number, money and date formatting.
+
+A **binding** gives a name to a value. A value is a string, number, boolean,
+length, color, array or object, and may be read from a JSON or CSV file. A
+**condition** includes content when a value is true, and a **loop** repeats
+content for each member of an array or object. None of these requires Lua.
+
+## Bindings
+
+```mote
+#let(client = "Acme", total = 1234.5, accent = color("#2563eb"), report = { quarter = "Q3", totals = { 10, 20 } })
+#let(second = report.totals.1)
+
+#heading(level = 1)[Report for #client]
+
+The #report.quarter total is #span(color = accent)[#format_money(total)], and the second figure is #second.
+```
+
+- The form `#name` inserts a value, and `#name.field` a field of an object.
+- An array index in a path counts from zero, and is written in an expression,
+  as in `report.totals.1`; the inserted form `#name.0` is not an index.
+- A binding made inside a directive body is local to that body.
+
+## Files
+
+```mote
+#let(sales = json("sales.json"), rows = csv("sales.csv"))
+
+#chart(kind = "line", title = sales.title, data = sales.chart)
+
+#table[
+  #row(repeat_header = true)[#cell[**Region**] #cell[**Revenue**]]
+  #for region in sales.regions {#row[#cell[#region.name] #cell[#region.revenue]]}
+]
+
+#for row in rows {#paragraph[#row.region: #row.revenue million, up #row.change%.]}
+```
+
+- The function `json(path)` reads a JSON file, and `csv(path)` reads a CSV file
+  as an array of objects, one for each record, keyed by the header row; every
+  CSV value is a string. A path is relative to the source file.
+- The function `#import("shared.mote")` evaluates another source and makes its
+  bindings, defaults, styles and fonts available, without inserting its text.
+  The `.mote` extension may be omitted.
+
+## Conditions and loops
+
+```mote
+#let(sales = json("sales.json"))
+
+#for region in sales.regions {
+  #paragraph[#region.name: #if(region.paid)[paid] else [awaiting payment].]
+}
+```
+
+- The form `#if(value)[content] else [other content]` includes one branch. The
+  values `nil`, `false`, zero, an empty string, an empty array or object and a
+  zero length are false; every other value, including the string `"false"`, is
+  true.
+- The form `#for name in value {content}` repeats its content, which is Mote
+  markup, for each member. A loop may generate rows, cells, list items and
+  paragraphs where the enclosing directive accepts them.
+
+## Value helpers
+
+- `upper(text)` and `lower(text)` change case.
+- `format_number(value, decimals)` rounds a number, as in
+  `format_number(1234.5, 1, grouping = true)`, which gives `1,234.5`; grouping is
+  off by default.
+- `format_money(amount, currency)` gives `$1,234.50`, or `EUR 1,234.50` for
+  another currency.
+- `date("2026-11-04")` is a date, and `length(12, "pt")` a length.
+
+## Dates
+
+A date helper takes a date or a `YYYY-MM-DD` string. The binding `today` holds
+the date of the compilation, as in `#days_between(today, finish)`; a document
+that must not change from day to day states its own date instead.
+
+```mote
+#let(start = date("2026-01-31"), finish = "2026-03-14")
+
+The work runs from #format_date(start) to #format_date(finish, "ddd D MMM"):
+#days_between(start, finish) days, reviewed on #add_days(start, 14) and again on
+#add_months(start, 1), in week #date_part(finish, "week").
+```
+
+- `days_between(start, end)` is a whole number, negative if `end` is earlier.
+- `add_days(date, count)` and `add_months(date, count)` give a date; a month
+  without the day gives its last day, so the second review above is `2026-02-28`.
+- `date_part(date, part)` gives a number; the part is `year`, `month`, `day`,
+  `weekday` (1 for Monday to 7 for Sunday), `day_of_year` or `week`.
+- `format_date(date, pattern)` gives text, by default `31 January 2026`. The
+  tokens are `YYYY`, `YY`, `MMMM` (January), `MMM` (Jan), `MM`, `M`, `DD`, `D`,
+  `dddd` (Saturday) and `ddd` (Sat); text in square brackets stands as written.
+
+## Limits
+
+- Arithmetic and comparison, such as `total * 1.2` or `count > 3`, require Lua,
+  described in [Lua](lua.md).
+- A `#section` generated inside a condition or loop also repeats its body as
+  ordinary content; sections belong at the top level.
+
+---
+
+Previous: [Animation](animation.md) · Next: [Lua](lua.md) · Index of every page: [llms.txt](../../llms.txt)
+</script>
+</body>
+</html>

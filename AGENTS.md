@@ -146,6 +146,15 @@ language or output change updates the pages it affects in the same commit. A
 Mote example in the skill must compile and render without warnings, as
 [the skill test](tests/skill.rs) checks.
 
+## Documentation site
+
+The [documentation site](docs/site/README.md) is generated into `docs/html/` by
+`cargo site` from its guides, the specification, the skill and the project
+documents. A change to any of them regenerates the site in the same commit, as
+the tests of the `xtask` crate check. A guide is progressive: a concept is
+introduced in the fundamentals before a worked example uses it, and every `mote`
+example of a guide compiles and renders without warnings.
+
 ## Rendering review files
 
 The command `cargo review` generates the native review catalogue, and

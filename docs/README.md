@@ -1,5 +1,8 @@
 # Documentation
 
+- [Documentation site](html/index.html): the guides, the agent skill and the
+  specification as HTML pages with Markdown beside them; see the
+  [site guide](site/README.md).
 - [Example downloads](../readme/downloads/README.md): progressive Markdown and Mote
   examples with editable Word/PowerPoint files and native previews.
 - [Mote specification](specification/README.md): the source language, document

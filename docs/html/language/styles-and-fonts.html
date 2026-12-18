@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styles and fonts · Mote</title>
+<meta name="description" content="Declarations, quoted style applications, registration, inheritance, direct precedence and font aliases.">
+<link rel="alternate" type="text/markdown" href="styles-and-fonts.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html" class="active" aria-current="page"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Text and formatting</p>
+<div class="title-row">
+<h1>Styles and fonts</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="styles-and-fonts.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/styles-and-fonts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Declarations, quoted style applications, registration, inheritance, direct precedence and font aliases.</p>
+</header>
+<article class="prose">
+<p>A <strong>declaration</strong> registers a named resource in the document. It produces no
+content node. Font declarations name typefaces; style declarations name reusable
+formatting. A <strong>run</strong> is a portion of text sharing character formatting, so a
+style's <code>run</code> object describes character properties while its <code>paragraph</code> object
+describes paragraph properties.</p>
+<p>Evaluation retains declarations and authored element attributes separately.
+<strong>Resolution</strong> looks up declarations and combines their formatting. It does not
+lay out text, select installed font files, or render output.</p>
+<h2 id="1-font-declarations">1. Font declarations<a class="anchor" href="#1-font-declarations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>font</code> takes named arguments and no body. Its required <code>name</code> is a nonempty
+string or a number converted to a string. Whitespace-only names are invalid.
+Names retain their spelling and are case-sensitive. Numeric names produce a
+warning identifying the conversion. Warnings are available in <code>Document.warnings</code>
+and printed to standard error by the CLI; they do not enter JSON output.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>latin</code></td><td>Typeface for Latin text.</td></tr>
+<tr><td><code>east_asian</code></td><td>Typeface for East Asian text.</td></tr>
+<tr><td><code>complex_script</code></td><td>Typeface for complex-script text.</td></tr>
+<tr><td><code>word_line_height</code></td><td>Positive finite number describing Word line-height calibration metadata.</td></tr>
+<tr><td><code>files</code></td><td>Optional object mapping <code>regular</code>, <code>bold</code>, <code>italic</code>, and <code>bold_italic</code> to font asset references for native measurement.</td></tr>
+</tbody></table>
+</div>
+<p>Typeface values are nonempty strings. All four fields are optional and omitted
+fields stay absent. <code>word_line_height</code> requires a number, not a numeric string;
+it records metadata without measuring or changing line height during evaluation.
+In native Word layout, a font without <code>word_line_height</code> sets a single line at
+the ascender, descender and line gap of its file's horizontal header, as Word
+does. Aptos keeps the 1.2131 times its size that Word gives it, and a core PDF
+font, which has no file, keeps 1.2036 times its size.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#font</span>(<span class="token-property">name</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">latin</span> = <span class="token-string">&quot;Aptos&quot;</span>, <span class="token-property">east_asian</span> = <span class="token-string">&quot;Yu Gothic&quot;</span>, <span class="token-property">complex_script</span> = <span class="token-string">&quot;Arial&quot;</span>, <span class="token-property">word_line_height</span> = <span class="token-number">1.25</span>)
+<span class="token-directive">#paragraph</span>[<span class="token-directive">#span</span>(<span class="token-property">font</span> = <span class="token-string">&quot;body&quot;</span>)[Hello]]</code></pre></div>
+<p>The document registers <code>body</code>, and its span retains the reference <code>body</code>.
+Resolving that reference returns the declared mappings and metadata. It does not
+assert that any of the typefaces is installed. An undeclared font reference is
+retained as a direct Latin typeface name. Declared aliases use exact matching and
+do not recursively resolve typeface strings as further aliases. Missing script
+fields in an alias remain unspecified; they are not silently filled from <code>latin</code>.</p>
+<p>For native measurement, <code>files</code> selects the exact requested bold/italic variant.
+For example, <code>files = { regular = "fonts/body.ttf" }</code> supplies only the regular
+face. References resolve relative to the source through the selected asset
+resolver, which may provide filesystem, memory or virtual assets. Variant values
+are interpreted as text. Missing or empty variants do not synthesize a face or
+fall through to <code>latin</code>; they select Helvetica metrics with an explicit
+substitution reason. A non-object <code>files</code> value remains metadata and does not
+select file loading. Without a files object, a declared <code>latin</code> mapping supplies
+the physical family name.</p>
+<p>Native measurement accepts static TrueType and OpenType/CFF files with a <code>?</code>
+replacement glyph and embedding permissions suitable for editable native output.
+Unavailable, invalid or restricted files use an explicitly reported fallback.
+Requests are snapshotted for the measurer's lifetime, including failures; two
+assets with one logical name must have identical bytes. The selected bytes are
+retained for painting without a second file lookup. Native render entry points
+can use an installed-font resolver and embed the selected font bytes; measurement callers can omit that resolver for deterministic
+asset-only behavior. Complex script shaping remains deferred. DOCX references
+the declared typeface names and ignores <code>files</code>; it does not embed these assets.</p>
+<h2 id="2-style-declarations">2. Style declarations<a class="anchor" href="#2-style-declarations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>style</code> registers a name and reusable formatting, with no content body. The name
+can follow the directive as a quoted string. An optional <code>extends</code> clause names
+the parent style whose formatting is inherited:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Text</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-text">#style &quot;Name&quot; (properties)
+#style &quot;Name&quot; extends &quot;Parent&quot; (properties)</code></pre></div>
+<p>Here <code>properties</code> stands for comma-separated named arguments. The parentheses
+are required, even when empty. The name starts on the same line as <code>#style</code>;
+spaces and tabs may separate them. After that name, spaces, tabs, and line endings
+may separate the optional <code>extends</code> clause and the property list. Names use the
+single- or double-quoted string and escape rules in
+<a href="syntax-and-values.html#3-literal-values">Syntax and values</a>. Header names are
+literal strings, including when Lua expressions are enabled for properties.</p>
+<p>The function-call form remains supported: <code>#style(name = "Name", ...)</code> and
+<code>#style(name = "Name", based_on = "Parent", ...)</code> have the same behavior as these
+headers. The header name becomes <code>name</code>; <code>extends</code> becomes <code>based_on</code> in the
+stored declaration and JSON inspection. Both forms can be mixed in a document.
+A header name cannot also appear as a <code>name</code> argument. With <code>extends</code>, a
+<code>based_on</code> argument is also invalid because it would specify the parent twice.
+Without <code>extends</code>, a named header may still use a <code>based_on</code> argument.</p>
+<p>The function-call form also accepts numeric names, with the same conversion
+warning as fonts. Style names retain whitespace, including whitespace-only
+identities. An empty identity without a nonempty parent fails the self-inheritance
+rule below. Both forms accept these fields:</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td><code>paragraph</code>, <code>character</code>, or <code>table</code>; omission means paragraph.</td></tr>
+<tr><td><code>based_on</code></td><td>String naming the parent whose formatting is inherited.</td></tr>
+<tr><td><code>next</code></td><td>String naming the following paragraph style; retained relationship metadata.</td></tr>
+<tr><td><code>link</code></td><td>String naming a linked style; retained relationship metadata.</td></tr>
+<tr><td><code>font</code></td><td>Font reference, available as flat run formatting.</td></tr>
+<tr><td><code>paragraph</code></td><td>Property object containing paragraph formatting.</td></tr>
+<tr><td><code>run</code></td><td>Property object containing character formatting.</td></tr>
+<tr><td><code>table</code></td><td>Property object recording table-style declarations; see the storage contract below.</td></tr>
+</tbody></table>
+</div>
+<p><code>next</code> and <code>link</code> do not contribute inherited properties, create content, or
+change subsequent source paragraphs. Style types describe intended use; the
+resolver does not enforce type restrictions on a reference or a parent chain.
+Inheritance does not infer the declaration's type: an omitted <code>type</code> always means
+paragraph, even when the parent is a character or table style.
+Applying table styles to content and resolving conditional regions will be
+defined with the table model. Declaration storage does not provide table layout.</p>
+<p>The <code>paragraph</code> object accepts the paragraph attributes already defined:
+<code>alignment</code>, <code>spacing</code>, <code>spacing_before</code>, <code>spacing_after</code>, <code>line_spacing</code>,
+<code>indent</code>, <code>border</code>, <code>fill</code>, <code>tabs</code>, <code>keep_with_next</code>, <code>keep_together</code>,
+<code>page_break_before</code>, <code>widow_control</code>, and <code>outline_level</code>. It also accepts
+<code>background</code>, a normalized shading color retained for output-specific handling.
+Extra fields, including <code>style</code> and <code>properties</code>, are retained without
+normalization. Border and tab contents are also retained as supplied.</p>
+<p>The <code>run</code> object accepts <code>style</code>, <code>font</code>, <code>size</code>, <code>color</code>, <code>highlight</code>, <code>bold</code>,
+<code>italic</code>, <code>underline</code>, <code>small_caps</code>, <code>strike</code>, and <code>double_strike</code>, with the span
+normalization rules for size, colors, and booleans. Nested font/style values and
+extra fields remain as supplied. It also accepts <code>fill</code> and <code>background</code> as
+normalized colors.
+Its <code>style</code> is retained relationship metadata; only <code>based_on</code> creates an
+inheritance edge. These shading fields remain distinct in the property model;
+output mappings and their visual interaction require separate specification.</p>
+<p>Flat paragraph and run properties are also accepted. Flat size, spacing lengths,
+colors, bold, italic, underline, small caps, and pagination booleans normalize.
+Other flat fields, including strike controls, remain as supplied; place strike
+controls inside <code>run</code> to normalize them.
+The additional flat <code>first_line_indent</code> and <code>hanging_indent</code> accept non-negative
+lengths and indent the first line as <code>paragraph.indent.first_line</code> and
+<code>paragraph.indent.hanging</code> do. A declaration states an indent in one of the two
+forms, since a flat field beside the same field of <code>paragraph.indent</code> is an
+error in DOCX output.
+Extra declaration fields are retained. On both <code>font</code> and <code>style</code>, a field named
+<code>properties</code> remains an ordinary property; declarations do not flatten it.
+Accepted metadata does not imply a formatting effect or output support.</p>
+<p>Within one declaration, a field in <code>paragraph</code> or <code>run</code> overrides its flat
+counterpart in that group. An object-valued field replaces that flat field as a
+whole at this step. Both authored forms remain stored. Colors, booleans, and
+standalone unit-bearing lengths normalize; unitless values retain the shared
+value rules. Flat <code>spacing</code>/<code>indent</code> objects and flat <code>outline_level</code> retain their
+authored value forms without additional validation. Their counterparts inside <code>paragraph</code>
+normalize under the paragraph rules.</p>
+<h3 id="applying-a-named-style">Applying a named style<a class="anchor" href="#applying-a-named-style" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>A content directive that accepts a named style can put the quoted style name
+after the directive. This supplies its existing <code>style</code> argument:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Text</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-text">#directive &quot;Style&quot;[content]
+#directive &quot;Style&quot; (arguments)[content]</code></pre></div>
+<p>The directive, complete quoted name, and first <code>(</code> or <code>[</code> must be on the same
+line; spaces and tabs may separate them. Arguments and content may then span
+lines normally. Single and double quotes use the string rules above. The name
+is a literal in both static and Lua modes. Expressions that select a style use
+the ordinary <code>style = expression</code> argument instead.</p>
+<p>The shorthand supports <code>paragraph</code>, <code>heading</code>, <code>blockquote</code>, <code>list</code>,
+<code>ordered_list</code>, <code>span</code>, <code>strong</code>, <code>emphasis</code>, and <code>code</code>. It also applies to
+named-style references on <a href="tables.html">tables and cells</a>,
+<a href="block-content.html">raw blocks, terms, and definitions</a>, and the
+<a href="semantic-formatting.html">semantic text directives</a> <code>strike</code>, <code>highlight</code>,
+<code>small_caps</code>, <code>subscript</code>, and <code>superscript</code>. Each directive retains its own
+style meaning and output limits. Other directives do not gain this shorthand:
+for example, <code>underline.style</code> selects a line pattern, while <code>figure.style</code>
+retains metadata.</p>
+<p>Other arguments keep their ordinary meanings, including a heading's positional
+level and code's positional text. Existing body requirements also apply: when an
+argument list is present, the content body immediately follows its closing <code>)</code>.
+An explicit <code>style</code> argument alongside a quoted style header is invalid.
+The shared <code>properties</code> override rules still apply, including <code>properties.style</code>.
+Named-style lookup, inheritance, and direct-formatting precedence do not change.</p>
+<p>The following declarations and applications use both quoted forms:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Body&quot;</span> (<span class="token-property">font</span> = <span class="token-string">&quot;Aptos&quot;</span>, <span class="token-property">size</span> = pt(<span class="token-number">11</span>), <span class="token-property">paragraph</span> = { <span class="token-property">spacing</span> = { <span class="token-property">after</span> = pt(<span class="token-number">6</span>) } })
+<span class="token-directive">#style</span> <span class="token-string">&quot;Accent&quot;</span> (<span class="token-property">type</span> = <span class="token-string">&quot;character&quot;</span>, <span class="token-property">run</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#369&quot;</span>, <span class="token-property">bold</span> = <span class="token-constant">true</span> })
+<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Body&quot;</span>[Read <span class="token-directive">#span</span> <span class="token-string">&quot;Accent&quot;</span>[this].]</code></pre></div>
+<p>The paragraph resolves to 11-point Aptos text with six points after it. The span
+inherits that font and size, then adds the Accent color and bold request. The
+model still contains style references and declarations, without copying resolved
+properties into the paragraph's or span's authored attributes.</p>
+<p>The ordinary calls <code>#paragraph(style = "Body")[...]</code> and
+<code>#span(style = "Accent")[...]</code> remain equivalent and can be mixed with shorthand.</p>
+<p>Without a complete quoted name followed by <code>(</code> or <code>[</code> on the same line, parsing
+keeps the existing bare-reference and literal-text rules. A complete shorthand
+spelling takes precedence over a same-named variable: <code>#paragraph "Body"[Text]</code>
+is a directive even if a variable is named <code>paragraph</code>. This reserves that
+spelling, which could previously have meant a variable reference followed by
+quoted and bracketed prose. Custom names and directives outside the list above
+keep their existing parsing rules.
+Eligibility follows the directive's spelling. A function that shadows an eligible
+name receives the same <code>style</code> argument as an ordinary call, under the existing
+<a href="functions.html">function resolution rules</a>.</p>
+<h3 id="table-declaration-storage">Table declaration storage<a class="anchor" href="#table-declaration-storage" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>A table arranges content in rows, columns, and cells. A table-style declaration
+can record properties for that whole structure and for named regions. This
+increment validates and stores the declaration; table content, application of
+conditional styles, and layout remain later work.</p>
+<p>The <code>table</code> object normalizes <code>width</code>, <code>indent</code>, and <code>cell_spacing</code> as lengths;
+<code>alignment</code> uses the paragraph alignment values. <code>layout</code> accepts <code>auto</code>,
+<code>autofit</code>, or <code>fixed</code>. The obsolete <code>cell_padding</code> field is invalid; cell padding
+intent is recorded as <code>cell.margin</code>.</p>
+<p><code>cell</code> is a property object for shared cell formatting. It normalizes every
+<code>margin</code> entry as a length, <code>fill</code> as a color, and <code>no_wrap</code> as a boolean.
+<code>alignment</code> uses paragraph values. <code>vertical_alignment</code> accepts <code>top</code>, <code>center</code>,
+<code>middle</code>, or <code>bottom</code>, with <code>middle</code> normalized to <code>center</code>. <code>text_direction</code>
+accepts <code>ltr</code>, <code>rtl</code>, <code>tb_rl</code>, or <code>bt_lr</code>, representing left-to-right,
+right-to-left, top-to-bottom/right-to-left, or bottom-to-top/left-to-right flow.
+Extra cell fields remain unchanged.</p>
+<p>At table level, <code>paragraph</code> and <code>text</code> objects use the paragraph and run
+normalizers above. <code>first_row</code>, <code>last_row</code>, <code>first_column</code>, and <code>last_column</code>
+are region objects: each accepts the same normalized formatting fields as
+<code>cell</code>, plus nested <code>cell</code>, <code>paragraph</code>, and <code>text</code> objects. <code>banding</code> is an
+object whose <code>rows</code> and <code>columns</code> booleans request alternating regions; <code>odd</code>,
+<code>even</code>, <code>odd_column</code>, and <code>even_column</code> use the region-object rules. Extra fields
+remain unchanged throughout. These normalized values do not select a region or
+paint a table during evaluation.</p>
+<h2 id="3-availability-and-replacement">3. Availability and replacement<a class="anchor" href="#3-availability-and-replacement" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Declarations register when their calls are evaluated, including inside evaluated
+content bodies. They are document-wide, not local to those bodies. A declaration
+inside literal backtick content or a positional string is only text. An evaluated
+code body still registers declarations even when positional code text replaces
+that body's visible result.</p>
+<p>A later declaration with exactly the same name replaces the entire earlier
+declaration; it does not merge fields. Font and style names have separate
+registries. Repeated argument names use the last value, while all supplied
+expressions are evaluated; the header-name and parent conflicts described above
+are invalid instead. Declaration calls add no whitespace. In block content, one immediately
+following whitespace-only text, line-break, or paragraph-break node is skipped.
+Inline bodies retain surrounding whitespace under their ordinary content rules.</p>
+<p>Resolution uses the completed document registry. References may precede their
+declarations, and a replacement also affects earlier references when resolved.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>(<span class="token-property">style</span> = <span class="token-string">&quot;Accent&quot;</span>)[Ready]
+<span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Accent&quot;</span>, <span class="token-property">type</span> = <span class="token-string">&quot;character&quot;</span>, <span class="token-property">bold</span> = <span class="token-constant">true</span>)
+<span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Accent&quot;</span>, <span class="token-property">type</span> = <span class="token-string">&quot;character&quot;</span>, <span class="token-property">italic</span> = <span class="token-constant">true</span>)</code></pre></div>
+<p>Only the final Accent declaration remains, so the span resolves italic with no
+bold value supplied by that style.</p>
+<h2 id="4-inheritance-and-lookup">4. Inheritance and lookup<a class="anchor" href="#4-inheritance-and-lookup" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Style lookup tries the exact name first. If absent, it lowercases the name and
+retains only ASCII letters and digits for a fallback comparison. Thus spaces,
+hyphens, underscores, punctuation, and non-ASCII characters are omitted in that
+comparison. Exact non-ASCII names still work. An empty normalized name has no
+fallback match. If several declaration names match, use the first in lexical
+key order. Font aliases do not use this fallback.</p>
+<p>Follow <code>based_on</code> from the requested style towards its ancestors, then apply the
+discovered declarations from base to derived. Run fields replace same-named
+fields. Paragraph property objects merge recursively between declarations, so
+overriding <code>spacing.after</code> preserves an inherited <code>spacing.before</code> or <code>spacing.line</code>.
+An explicit false or zero replaces an inherited value; absence does not erase it.</p>
+<p>Flat and nested spacing aliases require special handling across inheritance:
+a derived flat spacing field removes the inherited nested spellings of that
+field, and a derived nested spacing field removes the inherited flat spelling.
+Other inherited spacing fields remain. Within a property map, the nested fields
+and their primary names retain the precedence defined in Formatting attributes.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Base&quot;</span> (<span class="token-property">paragraph</span> = { <span class="token-property">spacing</span> = { <span class="token-property">before</span> = pt(<span class="token-number">2</span>), <span class="token-property">after</span> = pt(<span class="token-number">6</span>) }, <span class="token-property">keep_with_next</span> = <span class="token-constant">true</span> }, <span class="token-property">run</span> = { <span class="token-property">bold</span> = <span class="token-constant">true</span>, <span class="token-property">color</span> = <span class="token-string">&quot;#369&quot;</span> })
+<span class="token-directive">#style</span> <span class="token-string">&quot;Body&quot;</span> extends <span class="token-string">&quot;Base&quot;</span> (<span class="token-property">paragraph</span> = { <span class="token-property">spacing</span> = { <span class="token-property">after</span> = pt(<span class="token-number">0</span>) }, <span class="token-property">keep_with_next</span> = <span class="token-constant">false</span> }, <span class="token-property">run</span> = { <span class="token-property">bold</span> = <span class="token-constant">false</span> })
+<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Body&quot;</span> (<span class="token-property">spacing_before</span> = pt(<span class="token-number">4</span>))[Text]</code></pre></div>
+<p>Body inherits the color, overrides bold and keep-with-next with false, and changes
+after-spacing to zero. The paragraph's direct before-spacing overrides the
+inherited two points with four. Resolution preserves length units and property
+objects; physical conversion and pagination remain layout work.</p>
+<p>A style whose <code>based_on</code> exactly equals its own name is invalid after evaluating
+the final declaration registry. An earlier self-reference replaced by a later
+valid declaration does not cause an error.</p>
+<p>A missing ancestor stops traversal. A longer cycle, or a cycle reached through
+normalized name matching, stops at the first repeated
+declaration identity. Both retain the properties discovered before stopping,
+and resolution reports the missing name or repeated identity. A wholly missing
+style supplies no properties and reports a missing-style issue; inherited and
+direct formatting still apply. These are resolution issues, not compile errors.</p>
+<p>A paragraph, heading, span, or table whose <code>style</code> names no declaration produces a
+warning at that element, such as <code>style "Leed" is not declared</code>. The check runs
+after the final declaration registry is known, so a style declared later in the
+source is not reported. Names compare as style lookup compares them, and the
+styles that every Word package supplies, such as <code>Normal</code>, <code>Heading1</code> to
+<code>Heading6</code>, <code>Caption</code>, <code>Header</code>, and <code>Footer</code>, count as declared.</p>
+<h2 id="5-direct-formatting-and-the-inspection-api">5. Direct formatting and the inspection API<a class="anchor" href="#5-direct-formatting-and-the-inspection-api" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The public <code>formatting::StyleResolver</code> operates on an evaluated document:</p>
+<ul>
+<li><code>resolve_style(name)</code> returns inherited paragraph/run property maps, the
+resolved run font if present, and any resolution issues.</li>
+<li><code>resolve_paragraph(attributes)</code> applies the explicit named style, then direct
+paragraph properties. It uses the same nested merge and spacing-alias rules.</li>
+<li><code>resolve_inline(element, inherited)</code> starts with the supplied parent run map,
+adds the element's semantic formatting intent, applies its named
+style, then its direct run attributes. An explicit style value can therefore
+override that initial intent. Pass the returned run map to nested inline
+children; resolve each sibling from its parent's map.</li>
+<li><code>resolve_font(name)</code> returns an exact alias's mappings or the direct typeface
+reference described above.</li>
+</ul>
+<p>Resolution returns new maps and does not modify the source model. It follows
+explicit references only: implicit Normal/Heading/Code selection, document
+defaults, list/container defaults, built-in font substitutions, and measured
+layout remain later work. No output-format conformance is implied by resolution.</p>
+<p>JSON inspection adds <code>fonts</code> and <code>styles</code> arrays only when declarations exist,
+sorted by name. Entries record <code>name</code> and nonempty authored <code>properties</code>. Font
+entries also expose nonempty script mappings. Styles expose their effective
+<code>type</code>, including the paragraph default, plus nonempty <code>based_on</code>, <code>next</code>, <code>link</code>,
+<code>font</code>, <code>paragraph</code>, <code>run</code>, and <code>table</code> fields. Empty optional fields are omitted. The CLI continues to show this authored model,
+not a resolved or laid-out document.</p>
+<h2 id="6-invalid-uses">6. Invalid uses<a class="anchor" href="#6-invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A font requires a name:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#font</span>(<span class="token-property">latin</span> = <span class="token-string">&quot;Aptos&quot;</span>)</code></pre></div>
+<p>A declaration cannot have a body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Body&quot;</span>)[Text]</code></pre></div>
+<p>The declared type must be in this chapter's scope:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Body&quot;</span>, <span class="token-property">type</span> = <span class="token-string">&quot;section&quot;</span>)</code></pre></div>
+<p>Run formatting uses the same boolean rules as spans:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Accent&quot;</span>, <span class="token-property">run</span> = { <span class="token-property">bold</span> = <span class="token-number">1</span> })</code></pre></div>
+<p>A style cannot be based directly on itself:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Body&quot;</span>, <span class="token-property">based_on</span> = <span class="token-string">&quot;Body&quot;</span>)</code></pre></div>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/style.md">style</a> and <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/font.md">font</a> checklists
+separate these language contracts from later output work.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="spans.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Spans</span></a><a class="pager-next" href="document-configuration.html"><span class="pager-label">Next</span><span class="pager-title">Document configuration<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/styles-and-fonts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-font-declarations">1. Font declarations</a></li><li class="toc-level-2"><a href="#2-style-declarations">2. Style declarations</a></li><li class="toc-level-3"><a href="#applying-a-named-style">Applying a named style</a></li><li class="toc-level-3"><a href="#table-declaration-storage">Table declaration storage</a></li><li class="toc-level-2"><a href="#3-availability-and-replacement">3. Availability and replacement</a></li><li class="toc-level-2"><a href="#4-inheritance-and-lookup">4. Inheritance and lookup</a></li><li class="toc-level-2"><a href="#5-direct-formatting-and-the-inspection-api">5. Direct formatting and the inspection API</a></li><li class="toc-level-2"><a href="#6-invalid-uses">6. Invalid uses</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Styles and fonts
+
+> Declarations, quoted style applications, registration, inheritance, direct precedence and font aliases.
+
+A **declaration** registers a named resource in the document. It produces no
+content node. Font declarations name typefaces; style declarations name reusable
+formatting. A **run** is a portion of text sharing character formatting, so a
+style's `run` object describes character properties while its `paragraph` object
+describes paragraph properties.
+
+Evaluation retains declarations and authored element attributes separately.
+**Resolution** looks up declarations and combines their formatting. It does not
+lay out text, select installed font files, or render output.
+
+## 1. Font declarations
+
+`font` takes named arguments and no body. Its required `name` is a nonempty
+string or a number converted to a string. Whitespace-only names are invalid.
+Names retain their spelling and are case-sensitive. Numeric names produce a
+warning identifying the conversion. Warnings are available in `Document.warnings`
+and printed to standard error by the CLI; they do not enter JSON output.
+
+| Attribute | Meaning |
+| --- | --- |
+| `latin` | Typeface for Latin text. |
+| `east_asian` | Typeface for East Asian text. |
+| `complex_script` | Typeface for complex-script text. |
+| `word_line_height` | Positive finite number describing Word line-height calibration metadata. |
+| `files` | Optional object mapping `regular`, `bold`, `italic`, and `bold_italic` to font asset references for native measurement. |
+
+Typeface values are nonempty strings. All four fields are optional and omitted
+fields stay absent. `word_line_height` requires a number, not a numeric string;
+it records metadata without measuring or changing line height during evaluation.
+In native Word layout, a font without `word_line_height` sets a single line at
+the ascender, descender and line gap of its file's horizontal header, as Word
+does. Aptos keeps the 1.2131 times its size that Word gives it, and a core PDF
+font, which has no file, keeps 1.2036 times its size.
+
+```mote
+#font(name = "body", latin = "Aptos", east_asian = "Yu Gothic", complex_script = "Arial", word_line_height = 1.25)
+#paragraph[#span(font = "body")[Hello]]
+```
+
+The document registers `body`, and its span retains the reference `body`.
+Resolving that reference returns the declared mappings and metadata. It does not
+assert that any of the typefaces is installed. An undeclared font reference is
+retained as a direct Latin typeface name. Declared aliases use exact matching and
+do not recursively resolve typeface strings as further aliases. Missing script
+fields in an alias remain unspecified; they are not silently filled from `latin`.
+
+For native measurement, `files` selects the exact requested bold/italic variant.
+For example, `files = { regular = "fonts/body.ttf" }` supplies only the regular
+face. References resolve relative to the source through the selected asset
+resolver, which may provide filesystem, memory or virtual assets. Variant values
+are interpreted as text. Missing or empty variants do not synthesize a face or
+fall through to `latin`; they select Helvetica metrics with an explicit
+substitution reason. A non-object `files` value remains metadata and does not
+select file loading. Without a files object, a declared `latin` mapping supplies
+the physical family name.
+
+Native measurement accepts static TrueType and OpenType/CFF files with a `?`
+replacement glyph and embedding permissions suitable for editable native output.
+Unavailable, invalid or restricted files use an explicitly reported fallback.
+Requests are snapshotted for the measurer's lifetime, including failures; two
+assets with one logical name must have identical bytes. The selected bytes are
+retained for painting without a second file lookup. Native render entry points
+can use an installed-font resolver and embed the selected font bytes; measurement callers can omit that resolver for deterministic
+asset-only behavior. Complex script shaping remains deferred. DOCX references
+the declared typeface names and ignores `files`; it does not embed these assets.
+
+## 2. Style declarations
+
+`style` registers a name and reusable formatting, with no content body. The name
+can follow the directive as a quoted string. An optional `extends` clause names
+the parent style whose formatting is inherited:
+
+```text
+#style "Name" (properties)
+#style "Name" extends "Parent" (properties)
+```
+
+Here `properties` stands for comma-separated named arguments. The parentheses
+are required, even when empty. The name starts on the same line as `#style`;
+spaces and tabs may separate them. After that name, spaces, tabs, and line endings
+may separate the optional `extends` clause and the property list. Names use the
+single- or double-quoted string and escape rules in
+[Syntax and values](syntax-and-values.md#3-literal-values). Header names are
+literal strings, including when Lua expressions are enabled for properties.
+
+The function-call form remains supported: `#style(name = "Name", ...)` and
+`#style(name = "Name", based_on = "Parent", ...)` have the same behavior as these
+headers. The header name becomes `name`; `extends` becomes `based_on` in the
+stored declaration and JSON inspection. Both forms can be mixed in a document.
+A header name cannot also appear as a `name` argument. With `extends`, a
+`based_on` argument is also invalid because it would specify the parent twice.
+Without `extends`, a named header may still use a `based_on` argument.
+
+The function-call form also accepts numeric names, with the same conversion
+warning as fonts. Style names retain whitespace, including whitespace-only
+identities. An empty identity without a nonempty parent fails the self-inheritance
+rule below. Both forms accept these fields:
+
+| Attribute | Meaning |
+| --- | --- |
+| `type` | `paragraph`, `character`, or `table`; omission means paragraph. |
+| `based_on` | String naming the parent whose formatting is inherited. |
+| `next` | String naming the following paragraph style; retained relationship metadata. |
+| `link` | String naming a linked style; retained relationship metadata. |
+| `font` | Font reference, available as flat run formatting. |
+| `paragraph` | Property object containing paragraph formatting. |
+| `run` | Property object containing character formatting. |
+| `table` | Property object recording table-style declarations; see the storage contract below. |
+
+`next` and `link` do not contribute inherited properties, create content, or
+change subsequent source paragraphs. Style types describe intended use; the
+resolver does not enforce type restrictions on a reference or a parent chain.
+Inheritance does not infer the declaration's type: an omitted `type` always means
+paragraph, even when the parent is a character or table style.
+Applying table styles to content and resolving conditional regions will be
+defined with the table model. Declaration storage does not provide table layout.
+
+The `paragraph` object accepts the paragraph attributes already defined:
+`alignment`, `spacing`, `spacing_before`, `spacing_after`, `line_spacing`,
+`indent`, `border`, `fill`, `tabs`, `keep_with_next`, `keep_together`,
+`page_break_before`, `widow_control`, and `outline_level`. It also accepts
+`background`, a normalized shading color retained for output-specific handling.
+Extra fields, including `style` and `properties`, are retained without
+normalization. Border and tab contents are also retained as supplied.
+
+The `run` object accepts `style`, `font`, `size`, `color`, `highlight`, `bold`,
+`italic`, `underline`, `small_caps`, `strike`, and `double_strike`, with the span
+normalization rules for size, colors, and booleans. Nested font/style values and
+extra fields remain as supplied. It also accepts `fill` and `background` as
+normalized colors.
+Its `style` is retained relationship metadata; only `based_on` creates an
+inheritance edge. These shading fields remain distinct in the property model;
+output mappings and their visual interaction require separate specification.
+
+Flat paragraph and run properties are also accepted. Flat size, spacing lengths,
+colors, bold, italic, underline, small caps, and pagination booleans normalize.
+Other flat fields, including strike controls, remain as supplied; place strike
+controls inside `run` to normalize them.
+The additional flat `first_line_indent` and `hanging_indent` accept non-negative
+lengths and indent the first line as `paragraph.indent.first_line` and
+`paragraph.indent.hanging` do. A declaration states an indent in one of the two
+forms, since a flat field beside the same field of `paragraph.indent` is an
+error in DOCX output.
+Extra declaration fields are retained. On both `font` and `style`, a field named
+`properties` remains an ordinary property; declarations do not flatten it.
+Accepted metadata does not imply a formatting effect or output support.
+
+Within one declaration, a field in `paragraph` or `run` overrides its flat
+counterpart in that group. An object-valued field replaces that flat field as a
+whole at this step. Both authored forms remain stored. Colors, booleans, and
+standalone unit-bearing lengths normalize; unitless values retain the shared
+value rules. Flat `spacing`/`indent` objects and flat `outline_level` retain their
+authored value forms without additional validation. Their counterparts inside `paragraph`
+normalize under the paragraph rules.
+
+### Applying a named style
+
+A content directive that accepts a named style can put the quoted style name
+after the directive. This supplies its existing `style` argument:
+
+```text
+#directive "Style"[content]
+#directive "Style" (arguments)[content]
+```
+
+The directive, complete quoted name, and first `(` or `[` must be on the same
+line; spaces and tabs may separate them. Arguments and content may then span
+lines normally. Single and double quotes use the string rules above. The name
+is a literal in both static and Lua modes. Expressions that select a style use
+the ordinary `style = expression` argument instead.
+
+The shorthand supports `paragraph`, `heading`, `blockquote`, `list`,
+`ordered_list`, `span`, `strong`, `emphasis`, and `code`. It also applies to
+named-style references on [tables and cells](tables.md),
+[raw blocks, terms, and definitions](block-content.md), and the
+[semantic text directives](semantic-formatting.md) `strike`, `highlight`,
+`small_caps`, `subscript`, and `superscript`. Each directive retains its own
+style meaning and output limits. Other directives do not gain this shorthand:
+for example, `underline.style` selects a line pattern, while `figure.style`
+retains metadata.
+
+Other arguments keep their ordinary meanings, including a heading's positional
+level and code's positional text. Existing body requirements also apply: when an
+argument list is present, the content body immediately follows its closing `)`.
+An explicit `style` argument alongside a quoted style header is invalid.
+The shared `properties` override rules still apply, including `properties.style`.
+Named-style lookup, inheritance, and direct-formatting precedence do not change.
+
+The following declarations and applications use both quoted forms:
+
+```mote
+#style "Body" (font = "Aptos", size = pt(11), paragraph = { spacing = { after = pt(6) } })
+#style "Accent" (type = "character", run = { color = "#369", bold = true })
+#paragraph "Body"[Read #span "Accent"[this].]
+```
+
+The paragraph resolves to 11-point Aptos text with six points after it. The span
+inherits that font and size, then adds the Accent color and bold request. The
+model still contains style references and declarations, without copying resolved
+properties into the paragraph's or span's authored attributes.
+
+The ordinary calls `#paragraph(style = "Body")[...]` and
+`#span(style = "Accent")[...]` remain equivalent and can be mixed with shorthand.
+
+Without a complete quoted name followed by `(` or `[` on the same line, parsing
+keeps the existing bare-reference and literal-text rules. A complete shorthand
+spelling takes precedence over a same-named variable: `#paragraph "Body"[Text]`
+is a directive even if a variable is named `paragraph`. This reserves that
+spelling, which could previously have meant a variable reference followed by
+quoted and bracketed prose. Custom names and directives outside the list above
+keep their existing parsing rules.
+Eligibility follows the directive's spelling. A function that shadows an eligible
+name receives the same `style` argument as an ordinary call, under the existing
+[function resolution rules](functions.md).
+
+### Table declaration storage
+
+A table arranges content in rows, columns, and cells. A table-style declaration
+can record properties for that whole structure and for named regions. This
+increment validates and stores the declaration; table content, application of
+conditional styles, and layout remain later work.
+
+The `table` object normalizes `width`, `indent`, and `cell_spacing` as lengths;
+`alignment` uses the paragraph alignment values. `layout` accepts `auto`,
+`autofit`, or `fixed`. The obsolete `cell_padding` field is invalid; cell padding
+intent is recorded as `cell.margin`.
+
+`cell` is a property object for shared cell formatting. It normalizes every
+`margin` entry as a length, `fill` as a color, and `no_wrap` as a boolean.
+`alignment` uses paragraph values. `vertical_alignment` accepts `top`, `center`,
+`middle`, or `bottom`, with `middle` normalized to `center`. `text_direction`
+accepts `ltr`, `rtl`, `tb_rl`, or `bt_lr`, representing left-to-right,
+right-to-left, top-to-bottom/right-to-left, or bottom-to-top/left-to-right flow.
+Extra cell fields remain unchanged.
+
+At table level, `paragraph` and `text` objects use the paragraph and run
+normalizers above. `first_row`, `last_row`, `first_column`, and `last_column`
+are region objects: each accepts the same normalized formatting fields as
+`cell`, plus nested `cell`, `paragraph`, and `text` objects. `banding` is an
+object whose `rows` and `columns` booleans request alternating regions; `odd`,
+`even`, `odd_column`, and `even_column` use the region-object rules. Extra fields
+remain unchanged throughout. These normalized values do not select a region or
+paint a table during evaluation.
+
+## 3. Availability and replacement
+
+Declarations register when their calls are evaluated, including inside evaluated
+content bodies. They are document-wide, not local to those bodies. A declaration
+inside literal backtick content or a positional string is only text. An evaluated
+code body still registers declarations even when positional code text replaces
+that body's visible result.
+
+A later declaration with exactly the same name replaces the entire earlier
+declaration; it does not merge fields. Font and style names have separate
+registries. Repeated argument names use the last value, while all supplied
+expressions are evaluated; the header-name and parent conflicts described above
+are invalid instead. Declaration calls add no whitespace. In block content, one immediately
+following whitespace-only text, line-break, or paragraph-break node is skipped.
+Inline bodies retain surrounding whitespace under their ordinary content rules.
+
+Resolution uses the completed document registry. References may precede their
+declarations, and a replacement also affects earlier references when resolved.
+
+```mote
+#span(style = "Accent")[Ready]
+#style(name = "Accent", type = "character", bold = true)
+#style(name = "Accent", type = "character", italic = true)
+```
+
+Only the final Accent declaration remains, so the span resolves italic with no
+bold value supplied by that style.
+
+## 4. Inheritance and lookup
+
+Style lookup tries the exact name first. If absent, it lowercases the name and
+retains only ASCII letters and digits for a fallback comparison. Thus spaces,
+hyphens, underscores, punctuation, and non-ASCII characters are omitted in that
+comparison. Exact non-ASCII names still work. An empty normalized name has no
+fallback match. If several declaration names match, use the first in lexical
+key order. Font aliases do not use this fallback.
+
+Follow `based_on` from the requested style towards its ancestors, then apply the
+discovered declarations from base to derived. Run fields replace same-named
+fields. Paragraph property objects merge recursively between declarations, so
+overriding `spacing.after` preserves an inherited `spacing.before` or `spacing.line`.
+An explicit false or zero replaces an inherited value; absence does not erase it.
+
+Flat and nested spacing aliases require special handling across inheritance:
+a derived flat spacing field removes the inherited nested spellings of that
+field, and a derived nested spacing field removes the inherited flat spelling.
+Other inherited spacing fields remain. Within a property map, the nested fields
+and their primary names retain the precedence defined in Formatting attributes.
+
+```mote
+#style "Base" (paragraph = { spacing = { before = pt(2), after = pt(6) }, keep_with_next = true }, run = { bold = true, color = "#369" })
+#style "Body" extends "Base" (paragraph = { spacing = { after = pt(0) }, keep_with_next = false }, run = { bold = false })
+#paragraph "Body" (spacing_before = pt(4))[Text]
+```
+
+Body inherits the color, overrides bold and keep-with-next with false, and changes
+after-spacing to zero. The paragraph's direct before-spacing overrides the
+inherited two points with four. Resolution preserves length units and property
+objects; physical conversion and pagination remain layout work.
+
+A style whose `based_on` exactly equals its own name is invalid after evaluating
+the final declaration registry. An earlier self-reference replaced by a later
+valid declaration does not cause an error.
+
+A missing ancestor stops traversal. A longer cycle, or a cycle reached through
+normalized name matching, stops at the first repeated
+declaration identity. Both retain the properties discovered before stopping,
+and resolution reports the missing name or repeated identity. A wholly missing
+style supplies no properties and reports a missing-style issue; inherited and
+direct formatting still apply. These are resolution issues, not compile errors.
+
+A paragraph, heading, span, or table whose `style` names no declaration produces a
+warning at that element, such as `style "Leed" is not declared`. The check runs
+after the final declaration registry is known, so a style declared later in the
+source is not reported. Names compare as style lookup compares them, and the
+styles that every Word package supplies, such as `Normal`, `Heading1` to
+`Heading6`, `Caption`, `Header`, and `Footer`, count as declared.
+
+## 5. Direct formatting and the inspection API
+
+The public `formatting::StyleResolver` operates on an evaluated document:
+
+- `resolve_style(name)` returns inherited paragraph/run property maps, the
+  resolved run font if present, and any resolution issues.
+- `resolve_paragraph(attributes)` applies the explicit named style, then direct
+  paragraph properties. It uses the same nested merge and spacing-alias rules.
+- `resolve_inline(element, inherited)` starts with the supplied parent run map,
+  adds the element's semantic formatting intent, applies its named
+  style, then its direct run attributes. An explicit style value can therefore
+  override that initial intent. Pass the returned run map to nested inline
+  children; resolve each sibling from its parent's map.
+- `resolve_font(name)` returns an exact alias's mappings or the direct typeface
+  reference described above.
+
+Resolution returns new maps and does not modify the source model. It follows
+explicit references only: implicit Normal/Heading/Code selection, document
+defaults, list/container defaults, built-in font substitutions, and measured
+layout remain later work. No output-format conformance is implied by resolution.
+
+JSON inspection adds `fonts` and `styles` arrays only when declarations exist,
+sorted by name. Entries record `name` and nonempty authored `properties`. Font
+entries also expose nonempty script mappings. Styles expose their effective
+`type`, including the paragraph default, plus nonempty `based_on`, `next`, `link`,
+`font`, `paragraph`, `run`, and `table` fields. Empty optional fields are omitted. The CLI continues to show this authored model,
+not a resolved or laid-out document.
+
+## 6. Invalid uses
+
+A font requires a name:
+
+```mote
+#font(latin = "Aptos")
+```
+
+A declaration cannot have a body:
+
+```mote
+#style(name = "Body")[Text]
+```
+
+The declared type must be in this chapter's scope:
+
+```mote
+#style(name = "Body", type = "section")
+```
+
+Run formatting uses the same boolean rules as spans:
+
+```mote
+#style(name = "Accent", run = { bold = 1 })
+```
+
+A style cannot be based directly on itself:
+
+```mote
+#style(name = "Body", based_on = "Body")
+```
+
+The [style](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/style.md) and [font](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/font.md) checklists
+separate these language contracts from later output work.
+
+---
+
+Previous: [Spans](spans.md) · Next: [Document configuration](document-configuration.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation · Mote</title>
+<meta name="description" content="The architecture of the crate, its coverage and its validation.">
+<link rel="alternate" type="text/markdown" href="implementation.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="../language/index.html">Language reference</a><a href="coverage.html" class="active">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Status</p><ul><li><a href="coverage.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>Rendering coverage</span></a></li><li><a href="implementation.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Implementation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Working on Mote</p><ul><li><a href="agent-guidance.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Agent guidance</span></a></li><li><a href="repository-tools.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Repository tools</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Status</p>
+<div class="title-row">
+<h1>Implementation</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="implementation.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/implementation.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">The architecture of the crate, its coverage and its validation.</p>
+</header>
+<article class="prose">
+<p>The Rust crate implements the language core, editable DOCX and PPTX, and native
+PDF/PNG output for the documented document and slide subsets. The
+<a href="../language/index.html">specification</a> describes the language; this page records
+what this crate currently implements.</p>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/README.md">directive checklists</a> track attribute-level work.
+Checked items have a specification, implementation, and tests. Partial model
+support is noted beside unchecked items; output verification is tracked separately.</p>
+<h2 id="code-organization">Code organization<a class="anchor" href="#code-organization" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The language core stays in one crate. Modules divide responsibilities within it;
+new capabilities should justify a separate crate through a substantial boundary.</p>
+<div class="table-wrap"><table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/diagnostics.rs">diagnostics</a></td><td>Shared source ranges and diagnostic locations.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/source.rs">source</a></td><td>Asset resolver interface and UTF-8 source loading, with filesystem lookup and logical-name handling in separate modules.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/syntax.rs">syntax</a></td><td>Syntax tree and parser entry points, with separate markup and expression parsers.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/evaluation.rs">evaluation</a></td><td>Content flow and directive bodies, with separate expression, attribute, declaration, configuration, and value-normalization modules.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/model.rs">model</a></td><td>Evaluated content, values, geometry, and declaration registries.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/formatting.rs">formatting</a></td><td>Style inheritance and font-alias resolution.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/references.rs">references</a></td><td>Document anchor metadata, caption associations and reference text selection.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/captions.rs">captions</a></td><td>Shared caption sequences and child alignment defaults, with counter formatting in <code>numbering</code>.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/measurement.rs">measurement</a></td><td>Core and static OpenType font metrics, with separate kerning and font-table modules.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/media.rs">media</a></td><td>Cached raster assets, bounded PNG/JPEG/GIF decoding and shared image transforms.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/layout.rs">layout</a></td><td>Shared native line and block geometry, paragraph flow, numbering, columns, and ordered painting operations.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/render.rs">render</a></td><td>Independent PDF and PNG painters, font embedding, rasterization and native support diagnostics.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/docx.rs">docx</a></td><td>Editable Word output, with separate document flow, list/numbering, properties, styles, fonts, XML and package modules.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/drawings.rs">drawings</a></td><td>Shared drawing text, shape/connector XML and physical unit conversion.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/charts.rs">charts</a></td><td>Resolved chart data and appearance, editable chart XML and embedded workbooks.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs">presentation</a></td><td>Deck dimensions, segmentation, automatic frames, named layout resolution, themes, backgrounds, slide metadata and shared object semantics.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs">pptx</a></td><td>Editable slide packages, masters, themes, positioned objects, chart workbooks, footer fields and speaker notes.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/json.rs">json</a></td><td>Deterministic model inspection.</td></tr>
+<tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/src/main.rs">main</a></td><td>Command-line arguments, input/output, and diagnostic reporting.</td></tr>
+</tbody></table>
+</div>
+<p>Parsing does not depend on evaluation. The model shares diagnostic types without
+depending on the parser; formatting and JSON inspection operate on the model.
+Named-argument evaluation retains each value with its source expression so type
+checks and conversion diagnostics keep the correct location.</p>
+<h3 id="data-flow-and-ownership">Data flow and ownership<a class="anchor" href="#data-flow-and-ownership" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="code-block"><div class="code-header"><span class="code-language">mermaid</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mermaid">flowchart LR
+    Source[Source text] --&gt; Syntax[Syntax tree]
+    Syntax --&gt; Model[Evaluated document]
+    Model --&gt; JSON[JSON inspection]
+    Model --&gt; DOCX[Editable DOCX]
+    Model --&gt; Slides[Resolved presentation]
+    Model --&gt; Flow[Document layout]
+    Slides --&gt; PPTX[Editable PPTX]
+    Slides --&gt; Placement[Slide layout]
+    Flow --&gt; Plan[Page plan]
+    Placement --&gt; Plan
+    Plan --&gt; PDF[PDF painter]
+    Plan --&gt; PNG[PNG painter]</code></pre></div>
+<p>The evaluated model retains authoring intent. Output preparation borrows it and
+owns any resolved copies; selecting an output must not change the model. Shared
+formatting, chart data, image transforms and text measurement supply the output
+paths. Editable packages retain their own serialization responsibilities.
+Presentation text fitting and automatic chart frames use the same measurements
+as native layout, so those decisions do not depend on the selected painter.</p>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/src/layout/page.rs">page module</a> owns painter-neutral plans and content
+composition. A prepared fragment has local text-line indices and ordered drawing
+operations. Appending it remaps those indices once; placing it also translates
+text, anchors, paths, image bounds, clips and rotation centers together. Page
+geometry, numbering and flow reservations belong to the receiving page. New
+operation variants must participate in the exhaustive translation and painter
+matches. PDF and PNG consume the completed plan without repaginating it.</p>
+<p>Chart measurement owns font measurement and text fitting; it has no page or
+drawing-operation buffer. Both automatic frame selection and chart planning use
+its measured plot, title and legend layout. The chart planner then emits ordered
+operations into a page fragment. This keeps fitting decisions independent of
+painting while preserving one set of geometry rules.</p>
+<p>Recursive property overlays use <code>properties::merge</code>: object fields merge,
+while scalar values and arrays replace their predecessors. Domain-specific
+precedence stays with its owner, including paragraph spacing aliases and a
+slide's whole-background override. Table styles and named layouts share the
+overlay mechanism without sharing those separate precedence rules.</p>
+<p>Keep these responsibilities in cohesive modules within the current crate.
+An independent crate should follow a stable interface and a concrete consumer,
+rather than a file-count target. Regression checks cover evaluated models,
+package parts, page geometry and raster output separately; none substitutes for
+review in the authoritative Office application.</p>
+<h2 id="source-loading">Source loading<a class="anchor" href="#source-loading" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>compile_sources_with_options</code> entry point evaluates ordered named sources
+in one scope. The declarations and document state persist between sources,
+repeated sources are evaluated again, and diagnostics retain their source identities.
+The Markdown note definitions are collected across all sources before evaluation.
+The date binding and import search paths follow the same evaluation options as
+a single source.
+The rendering time is shared across the sources; a later deck declaration of
+<code>render_at</code> causes every source to be evaluated again at that time unless an
+explicit time was supplied.
+The tests in <code>tests/multiple_sources.rs</code> cover these guarantees.</p>
+<p><code>source::load_source</code> loads a single named input through an <code>AssetResolver</code> and
+returns a <code>SourceFile</code> containing its logical name and validated UTF-8 text.
+Callers pass that text to <code>mote::compile</code>; <code>compile(source)</code> remains independent
+of filesystem access. Loading does not add output defaults. Evaluation retains resource source names
+separately from authored properties; JSON lists imports in first-encounter order.</p>
+<p>An <code>AssetRequest</code> contains the authored reference and an optional referring source
+name. A <code>ResolvedAsset</code> owns its bytes and its stable logical name. Custom
+resolvers can supply memory-backed or generated inputs and implement the trait
+directly or use a closure. Their returned names are preserved exactly, and their
+errors are returned without filesystem fallback. If the returned name is empty,
+<code>resolve_asset</code> derives a source-relative logical path or hierarchical URI without
+accessing the filesystem. URI resolution preserves encoded path segments, queries,
+and fragments; it removes only literal <code>.</code> and <code>..</code> segments. The <code>iri-string</code>
+dependency validates URI components and escapes Unicode names; it does not fetch
+resources. A relative reference from an opaque URI requires a resolver-supplied name.</p>
+<p><code>FileAssetResolver</code> captures an absolute working directory when constructed.
+Root relative references use that directory. Nested references use the directory
+of their referring source, with a relative source name anchored to the captured
+working directory. Absolute references retain their own location. Names are
+normalized lexically, including <code>.</code> and <code>..</code>; the name of an asset is never
+canonicalized.
+The filesystem resolver rejects URI references and relative references whose
+source name is a URI. Such references require a custom resolver.</p>
+<p><code>FileAssetResolver::new</code> is confined to its directory, the root. The path to be
+read is canonicalized, so that symbolic links are resolved, and is refused
+unless the result lies within the canonical root. A path that lies outside the
+root as written is refused before the filesystem is consulted, so that the
+error does not disclose whether a file outside the root exists. A confined
+resolver examines the kind of a file before it opens the file, reads regular
+files alone, and refuses a file larger than <code>DEFAULT_MAXIMUM_SIZE</code>, 64 MiB,
+unless <code>with_maximum_size</code> sets another limit. <code>FileAssetResolver::unconfined</code>
+omits the three checks and is used by the command line, which trusts its
+source. <code>docx::emit</code> and <code>pptx::emit</code> take no resolver and use one confined to
+the working directory of the process; a caller with untrusted source uses
+<code>emit_with_assets</code>. <a href="https://github.com/magisterai/mote-rs/blob/master/tests/source.rs">The resolver tests</a> cover traversal,
+absolute paths, symbolic links, size, named pipes, and the unconfined
+constructor.</p>
+<p>References and names use native OS strings to avoid losing filesystem filename
+bytes; source contents must be UTF-8. Loading failures retain the requested name,
+and decoding failures retain the resolved name. The CLI uses this loader for
+files and reports resolved names on parser/evaluator errors and warnings.
+Standard input remains labelled <code>&lt;stdin&gt;</code>.</p>
+<p><code>CachingAssetResolver</code> snapshots each source/reference request, including failures,
+and rejects conflicting bytes for one logical name. The font measurer owns a
+wrapper for its lifetime and retains selected font bytes for future painters.
+Images also cache resolved assets and transformed rasters for the duration of planning.
+JSON, CSV and imports share source-relative resolution and compilation snapshots.
+Imported local bindings, functions and defaults are exported; ordinary content is
+discarded. Native resource caches include both source and reference so identical
+filenames in different directories remain distinct. Lua element conversion retains
+the established source-metadata limitation described in the imports chapter. Tests in
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/asset_cache.rs">asset_cache.rs</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/source.rs">source.rs</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/cli.rs">cli.rs</a> cover custom sources, relative names, failure propagation,
+encoding, and CLI diagnostics.</p>
+<h2 id="document-configuration">Document configuration<a class="anchor" href="#document-configuration" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>document</code> declarations retain authored arguments and merge normalized page,
+margin and column fields. They produce no visible node, including when evaluated inside a
+body. JSON preserves both the last authored argument and the merged geometry,
+which also appears on the implicit section. DOCX maps named paper sizes, custom
+dimensions, orientation, all seven margin distances and equal-width columns to a
+resolved section snapshots. Columns support count, gap and separator; an omitted
+count emits
+no column property. Unequal-width columns are retained in JSON but rejected by
+DOCX until individual column geometry is implemented.
+Unitless geometry is measured in twips; conversion rounds to the nearest integer.
+DOCX rejects unsupported configuration fields; native output reports retained
+fields without a rendering effect. Explicit sections and running stories are
+described below.
+Document font, size and language defaults map to Word default run properties;
+explicit styles and direct attributes keep their existing precedence. Script-only
+default font aliases receive the physical Latin fallback. Default sizes use the
+existing half-point conversion; invalid or zero results fail explicitly.
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/configuration.rs">Configuration tests</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/docx_configuration.rs">output captures</a> cover this boundary.</p>
+<p>Top-level <code>break</code> elements support page, column and block line breaks. A pending
+column break prefixes the next paragraph, heading or quote where possible;
+consecutive/trailing breaks and breaks before lists remain separate paragraphs.
+Heading implicit before-spacing is suppressed at column starts, preserving
+explicit values. Section boundaries have their own geometry and start semantics.
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/breaks.rs">Break tests</a> compare models and frozen package parts.</p>
+<h2 id="parser">Parser<a class="anchor" href="#parser" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>mote::syntax::parse</code> returns a syntax tree with UTF-8 byte ranges or a diagnostic.
+It handles text, hash headings, strong and emphasis spans, literal backtick code,
+content escapes, paragraph and hard line breaks, Markdown list items with indented
+continuations, quote lines, directive calls with nested bodies, and core argument
+expressions. Expressions include strings, finite decimal numbers, booleans,
+<code>nil</code>, nonempty property objects, ordered arrays (including empty arrays), paths,
+and helper calls. Mixed named/unnamed collections are rejected. Names currently
+use ASCII identifiers. The syntax tree retains source text for exact preserved
+whitespace evaluation.</p>
+<p>Calls and paths are parsed without checking whether they are defined. Syntax
+success alone does not mean that a document can be evaluated or rendered.</p>
+<p>Named style headers lower directly to ordinary <code>style</code> calls: the quoted name
+supplies <code>name</code>, and an optional <code>extends</code> clause supplies <code>based_on</code>. Header
+strings retain their source ranges and stay literal in Lua mode; property
+arguments use the selected expression parser. Conflicting identity arguments
+are rejected before evaluation. Both spellings share the evaluator, style
+resolver, and output paths. <a href="https://github.com/magisterai/mote-rs/blob/master/tests/style_syntax.rs">Style syntax tests</a> compare
+their models, inheritance, canonical DOCX/PPTX parts, document and presentation
+page plans, and native PDF/PNG output.</p>
+<p>The same <a href="https://github.com/magisterai/mote-rs/blob/master/src/syntax/styles.rs">style-header parser</a> lowers quoted content
+style names to ordinary <code>style</code> arguments on directives with named-style
+references. It commits only after a complete quoted string and call delimiter
+on the same line, preserving bare references followed by prose otherwise.
+Pattern selectors and metadata-only style hints retain ordinary syntax.
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/style_application.rs">Application tests</a> cover every eligible directive,
+positional arguments, property overrides, nested content, and the reserved
+spelling when a variable shares a directive's name.</p>
+<p>The parser supports task lists, literal fenced blocks and Markdown dividers.
+Additional Markdown forms remain deferred. Lua-enabled argument parsing retains expression source. Unsupported
+recognized Markdown forms return diagnostics; this is not a general Markdown
+parser. Recursive nesting is limited
+to protect the parser from excessive input depth.</p>
+<h2 id="evaluation">Evaluation<a class="anchor" href="#evaluation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>mote::compile</code> parses and evaluates a source string into a document model.
+Markdown headings, strong spans, and emphasis share semantics with their
+directives. Bare inline content becomes paragraphs. Explicit <code>paragraph</code>,
+<code>heading</code>, <code>span</code>, <code>strong</code>, and <code>emphasis</code> bodies accept inline content and reject nested
+blocks. Code and raw blocks support literal scalar arguments and evaluated inline bodies;
+backtick spans retain literal text. Explicit <code>line_break</code> and <code>tab</code> calls retain inline
+elements, while Markdown hard breaks are line feeds in text.</p>
+<p>Lists support explicit <code>list</code>, <code>ordered_list</code>, and <code>item</code> calls, a positive
+<code>start</code> attribute on list containers, and string item markers. Explicit item
+bodies and <code>blockquote</code> bodies normalize ordinary text into paragraphs. List
+bodies accept only items and separating whitespace. Markdown items retain their
+markers and direct content, including indented continuations and nested lists.
+Adjacent items are grouped by kind during block-content normalization. Source
+indentation determines Markdown parentage and is not a physical length.
+Direct Markdown items in an explicit list body are limited to flat items; nested
+content uses an explicit item body or a nested list container.
+Each Markdown quote line creates a separate quote block.</p>
+<p>The evaluator implements the attribute contracts in
+<a href="../language/formatting-attributes.html">Formatting attributes</a> and
+<a href="../language/spans.html">Spans</a>: paragraph/heading geometry and pagination requests, borders,
+tab stops, heading numbering, inline font/style references, list layout and
+numbering metadata, item checkbox metadata, and quote formatting. Extra attributes
+and nested fields are retained without implying formatting support. Declared
+outer argument types are checked before merging <code>properties</code>; its entries take
+precedence, then designated fields normalize. Border/tab contents, strong/emphasis
+attributes, and most quote geometry remain unvalidated authored metadata.</p>
+<p><code>code(preserve_space = true)</code> preserves whitespace through nested inline bodies
+after removing syntactic indentation before directives and block markers, and
+normalizes CRLF/CR to LF. Tabs remain literal in the model. Language labels
+are metadata; syntax highlighting is not implemented. Style/font references are
+stored separately from declarations and resolved formatting. Pagination,
+numbering, indentation, and checkbox values record intent without rendering it.</p>
+<p>Length helpers are <code>pt</code>, <code>in</code>, <code>inch</code>, <code>cm</code>, <code>mm</code>, and <code>twip</code>; <code>color</code> constructs
+normalized typed hexadecimal colors. The <a href="../language/value-helpers.html">value helpers</a>
+add Unicode simple casing, currency formatting, general lengths and typed ISO
+dates. Static and Lua calls share validation and conversion. Values retain their
+documented types and physical units.</p>
+<p>Alignment values must match their defined spelling exactly. A heading rejects a
+level supplied both directly positionally and by name. Omitted attributes remain
+absent from the model, and an explicit empty body still creates its element.</p>
+<p><code>font</code> and <code>style</code> register document-wide declarations without creating content
+nodes. Later declarations replace earlier entries with the same exact name.
+Fonts record script-specific typefaces and line-height metadata. Styles support
+paragraph/character/table types, relationships, flat properties, and paragraph/run/
+table property objects. Table styles apply inherited cell and text defaults,
+with conditional-region output limits described below. Numeric
+font/style names produce source-located warnings in <code>Document.warnings</code>.</p>
+<p>Bindings preserve typed values and lexical child scopes for explicit directive
+bodies. Static expressions support dotted object paths and zero-based array
+segments. Markdown formatting shares its surrounding scope. Six frozen binding
+cases compare complete models and DOCX packages; see
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/bindings/README.md">the captures</a>.</p>
+<p><code>compile_with_assets</code> evaluates source with a selected <code>AssetResolver</code> and an
+optional logical source name. The <code>json</code> helper uses that resolver and snapshots
+requests for the compilation. Plain <code>compile</code> remains independent of external
+resources and reports an explicit resolver requirement for JSON. The CLI selects
+a filesystem resolver and shares its snapshot through source loading, evaluation,
+and output generation. <a href="https://github.com/magisterai/mote-rs/blob/master/tests/json_data.rs">JSON tests</a> cover custom resolver
+errors, logical identities, repeated requests, source-relative files, stdin,
+and complete model/package captures. No dependency is added for data loading.</p>
+<p>Conditions and iteration select or repeat ordinary content in lexical child
+scopes. Branches preserve surrounding flow; block loops normalize each iteration.
+Arrays preserve order and object iteration sorts keys. Seven frozen cases compare
+models, complete DOCX packages, native geometry and PNGs. Ten native PDF pages
+match the captured raster at 144 DPI; this is not Office visual review. The
+<a href="../language/control-flow.html">control-flow chapter</a> records the generated-section
+content duplication limit.</p>
+<p>Opt-in Lua expressions use bundled Lua 5.1 through <code>mlua</code>, with default features
+disabled and only <code>lua51</code>/<code>vendored</code> enabled. Explicit conversions retain Mote's
+value types; no generic serialization layer is added. The runtime opens the base
+library with the documented restricted globals, shares one deadline, and routes
+JSON through the selected resolver. The normal and build dependency graph was
+reviewed; asynchronous runtimes, macros and alternate VM features are disabled.
+Lexical functions capture definition-time values, validate named/positional calls,
+and convert typed results back to content. The <code>document</code> namespace constructs
+registered directives through the same validation as authored calls. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/functions/README.md">function</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/constructors/README.md">constructor captures</a> cover models,
+packages and native output.
+Model support does not demonstrate rendered behaviour or Office conformance.</p>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/docx/plain-paragraph/README.md">plain-paragraph reference fixture</a>
+contains source, expected JSON, and a captured DOCX package with comparison notes.
+Its source/model agreement and generated package parts are tested. The fixture
+remains unreviewed in Microsoft Word.</p>
+<h2 id="formatting-resolution">Formatting resolution<a class="anchor" href="#formatting-resolution" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>formatting::StyleResolver</code> provides explicit named-style, paragraph, inline, and
+font-alias resolution. It reads the completed declaration registry, allowing
+forward references, and follows <code>based_on</code> from base to derived. Paragraph
+properties merge recursively with spacing-alias precedence; explicit false and
+zero remain meaningful. Missing styles and cycles report resolution issues while
+retaining discovered properties. Direct formatting follows named-style values.</p>
+<p>Resolution returns new maps without modifying authored attributes. Callers pass
+a parent's resolved run properties into each inline child; siblings remain
+independent. Font resolution returns declared script mappings or a direct
+typeface name without looking up installed fonts. See
+<a href="../language/styles-and-fonts.html">Styles and fonts</a> for the exact contracts.</p>
+<p>The DOCX writer supplies supported implicit output styles separately. Native
+layout applies list and container defaults; measurement resolves font files, glyph
+coverage and line heights. Document font calibration stays separate from slide
+line spacing. The formatting resolver itself does not lay out or render documents.</p>
+<p>The <a href="coverage.html">rendering coverage map</a> connects directive attributes
+to editable and native output evidence, including current limits. Combined
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/rendering-audit/README.md">rendering fixtures</a> exercise page
+flow, formatted notes, table edges, transformed media and slide fitting.</p>
+<h2 id="json-inspection">JSON inspection<a class="anchor" href="#json-inspection" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Run the command-line tool with a source file, or omit the file to read standard
+input:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">cargo</span> run <span class="token-property">--</span> <span class="token-property">--format</span> json report.mote
+<span class="token-function">printf</span> '%s\n' '#heading(1)[Report]' <span class="token-keyword">|</span> <span class="token-function">cargo</span> run <span class="token-property">--</span> <span class="token-property">--format</span> json <span class="token-property">-</span></code></pre></div>
+<p>The tool writes the complete evaluated model to standard output. Errors go to
+standard error with a source name, line, and column, and return a nonzero exit
+status. It accepts one source file. <code>--help</code> describes the available options.</p>
+<p>JSON contains a root <code>content</code> array, configured <code>page</code> and <code>margin</code> objects, and
+a <code>columns</code> object. Ordinary nonempty content also appears in one implicit
+<code>sections</code> entry. Explicit section snapshots retain local geometry, numbering,
+header/footer properties and content; root content mirrors the section bodies.
+Empty documents omit <code>sections</code>, while explicit empty sections remain represented.
+Elements have <code>kind</code> and <code>category</code>; empty <code>children</code> and <code>attributes</code> are omitted.
+Text nodes have <code>kind = "text"</code> and omit <code>text</code> only when empty. Adjacent fragments
+remain distinct, including helper results, escaped characters, and line breaks.
+Markdown headings retain <code>marker = "#"</code> or <code>marker = "setext"</code> alongside their numeric level. Objects retain named fields; lengths carry <code>value</code>, <code>unit</code>, and a readable
+<code>text</code> representation. Arrays retain order; typed colors serialize as normalized
+hexadecimal strings. Documents with declarations also contain <code>fonts</code> and
+<code>styles</code> arrays sorted by name. Nonempty authored properties and structural
+fields are exposed as defined in <a href="../language/styles-and-fonts.html">Styles and fonts</a>.
+Empty registries are omitted. Conversion warnings go to standard error and stay
+out of JSON. This deterministic inspection format contains no computed layout
+geometry and is not yet a stable interchange schema. Nonempty presentation
+configuration and explicit slide/box content are retained in the same model.
+Custom layout declarations remain in the library model but are currently omitted
+from JSON inspection.</p>
+<h2 id="development">Development<a class="anchor" href="#development" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Use a Rust toolchain supporting edition 2024, and verify a change before it is
+pushed:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">cargo</span> verify</code></pre></div>
+<p>The command is the alias of
+<a href="repository-tools.html#verification"><code>cargo xtask verify</code></a>. It runs
+<code>cargo fmt --all --check</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code>
+and <code>cargo test --workspace --no-fail-fast</code>, and fails unless all three pass.
+The command <code>cargo test</code> alone omits the tests of the repository tasks, which
+hold the stored captures to their digests and the native layout to its Office
+and painter parity allowances.</p>
+<p>The conformance test reads the fenced Mote examples directly from the
+specification and checks their declared outcomes in
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/specification.json">tests/fixtures/specification.json</a>.
+Every successful example has an expected document model. Intentional invalid
+examples must fail for the documented rule; unsupported implementation is not an
+accepted substitute for a defined example. See the
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/README.md">fixture guide</a> when adding or changing examples.</p>
+<h2 id="docx-output">DOCX output<a class="anchor" href="#docx-output" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>docx::emit(&amp;document)</code> returns a complete Word package without modifying the
+model. <code>mote --format docx -o report.docx input.mote</code> writes it to a file. The
+writer supports paragraphs and headings with captured defaults, Unicode text,
+XML escaping, tabs, empty paragraphs, and hard line breaks. Ordinary whitespace
+at paragraph and explicit line edges is trimmed, including ordinary tab elements;
+interior whitespace is retained. Explicit tabs use Word tab elements and paragraph
+tab stops; preserved-code tabs survive edge trimming. Inline control metadata is
+validated before trimming so discarded whitespace cannot hide unsupported fields.
+Unsupported content, attributes, and declarations return explicit errors before
+the CLI opens its output file. JSON remains the default output format.</p>
+<p>The package uses ZIP with only DEFLATE enabled, XML generated from the model,
+and UTC creation/modification metadata. Paragraph formatting includes alignment,
+spacing, indentation, pagination flags, outline levels 0–9, shading, borders and
+tab stops. Inline output includes strong/emphasis intent, span formatting, and
+code. Nested formatting remains local to each child. Preserved code tabs expand
+to four spaces. Direct strong/emphasis attributes and direct code font, size and
+color have no DOCX mapping and fail explicitly.</p>
+<p>Paragraph and character styles preserve declarations, inheritance, next/link
+references, exact/normalized lookup and unique Word identifiers. A declared
+Normal style supplies implicit paragraph formatting; Code has a fallback unless
+declared. Named character styles clear only the inherited direct fields their declaration
+chain supplies, preserving other enclosing formatting. Implicit built-in parent
+formatting does not count as a declared property. A direct Code reference retains
+its documented fallback font and size. Font aliases map the three script
+groups without inventing missing mappings. The font table names physical
+script-specific typefaces. <code>word_line_height</code> remains metadata for later layout.</p>
+<p>Unknown nested properties, missing style references, cycles and unsupported
+output values fail explicitly. Declared style sizes must round to a positive
+half-point value. Table styles are emitted with conditional regions; font
+embedding in DOCX remains deferred. These are output limits; their language/model support is
+unchanged. Authored exact line heights are preserved without estimating clipping.</p>
+<p>Headings use built-in styles for levels one through six, with declared overrides
+and direct paragraph properties. Higher levels need a declared style; levels
+above nine map to nine. At the start of the document only implicit before-spacing
+is suppressed. Explicit empty style references differ from omitted references.
+Heading numbering emits hierarchical Word labels, formats, separators, sequence
+identity and restart/continuation. Disabled numbering emits no definition.
+Label/prefix metadata does not create text. Heading restart at one creates a new
+instance without a start override; list restart at one emits that override.</p>
+<p>Bullet and ordered lists emit reusable nine-level numbering definitions. Geometry and
+sequence identity determine reuse. List/item indentation, tight spacing, explicit
+after-spacing, nested lists and empty items are supported. Item left indentation
+is absolute. Item paragraphs flatten into one paragraph and nested lists follow
+its text; independent paragraph formatting remains deferred.
+Ordered lists preserve all five numeric formats, explicit starts and starts from
+source markers. Named instances continue by default; unnamed instances restart
+by default. Explicit restart replaces subsequent continuation, while a later start
+on a continued sequence is ignored. No new dependency is needed for list output.</p>
+<p>Task items use editable Word 2010 checkbox controls or legacy form fields.
+Authored item checked state wins over nested state; metadata alone leaves ordinary
+list numbering. Tasks do not consume numbered-list positions. Their geometry is
+written directly, and control identifiers remain unique across nested lists and
+both control kinds. Markdown task syntax supplies the same checked state.
+Standalone checkboxes share control allocation with task items.</p>
+<p>Block quotes emit one paragraph with the fallback BlockQuote style or a declared
+style, plus direct borders, shading and geometry. Nested blocks supply inline text
+without separate paragraphs or numbered markers. Nested block formatting remains
+unsupported and fails explicitly. Following paragraphs retain their own formatting.</p>
+<p>Font measurement is not required for DOCX emission; Word performs layout and
+pagination. Production dependencies add ZIP/DEFLATE and UTC metadata support;
+XML parsing validates raw Office Math and supports package comparisons. Font-table parsing uses
+<code>ttf-parser</code> with only <code>std</code> and <code>opentype-layout</code>; it adds no transitive crates.
+Shaping remains deferred. The resolved production graph has no duplicate crate
+versions.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/docx.rs">DOCX tests</a> compare evaluated models and every captured package
+part across <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/README.md">focused fixtures</a>. JSON numbers are
+compared numerically; XML names use namespace URIs. Generation timestamps and
+formatting whitespace outside text elements are ignored. Captured advisory
+pagination markers are counted separately and omitted; actual break settings
+remain compared. Real Word rendering remains <strong>unreviewed</strong>. Structural agreement
+does not establish layout conformance.</p>
+<p>Package integrity tests also resolve every style relationship, numbering instance,
+and internal package target across all captured cases. The writer emits referenced
+built-in style declarations even when they are used only as dependencies, and
+normalized style names resolve to the actual declared identifier. This prevents
+dangling references; reference captures with omitted declarations are not treated
+as structurally identical output.</p>
+<p>The <a href="repository-tools.html#output-comparison">output comparison command</a> can rerun
+JSON and DOCX comparisons against an explicitly selected reference executable.
+It retains source snapshots, both outputs and diagnostics, with input fingerprints
+and a machine-readable report. It reports known differences and unsupported cases
+separately from matches, and never claims a Word visual review.</p>
+<h2 id="native-layout-foundation">Native layout foundation<a class="anchor" href="#native-layout-foundation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/measurements/README.md">font measurement fixtures</a> retain
+960 frozen cases with bundled, licensed font files. They record text preparation,
+layout and painting advances, font extents, variants and rounding behavior.
+The <a href="repository-tools.html#font-measurement-comparison">measurement comparison tool</a>
+checks fixture integrity offline and compares independently generated result JSON
+without modifying the expectations. Its metric tolerance is too small to hide a
+different 1/64-point rounding policy.</p>
+<p>The measurement module implements core Helvetica, Times and Courier variants,
+plus borrowed static TrueType and OpenType/CFF faces. It prepares missing glyphs,
+measures layout and painting advances separately, and retains natural font extents.
+Its explicit 26.6 rounding and pair-positioning policy match all 960 captured
+cases. Supported pair positioning uses the default Latin/default script's <code>kern</code>
+features, first matching pair adjustment, or the first legacy horizontal format-0
+subtable. This is character measurement, not script shaping.</p>
+<p>The parser has a maintenance tradeoff: <a href="https://github.com/harfbuzz/ttf-parser">ttf-parser</a>
+prioritizes correctness fixes and directs new projects toward Fontations. It is
+used here behind a small internal boundary for the measured static-font subset,
+with no parser types exposed in the public interface. Both parser experiments
+matched the captured raw advances and extents; the selected feature set keeps
+the dependency graph compact. Broader shaping/variable-font work should reassess
+that choice rather than extending the current pair policy into a shaping engine.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/measurement.rs">Measurement tests</a> exercise the complete capture and
+invalid sizes, missing glyphs and malformed fonts. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/examples/measure_fonts.rs">candidate measurement example</a> emits result JSON
+for the offline comparison command without reading the expected measurements.
+<code>TextMeasurer</code> connects declared variant files to the source asset resolver and
+caches exact bytes, missing variants, invalid files and fallback decisions.
+Fallback families and substitution reasons remain visible in each result.
+It checks embedding eligibility before selecting native font data. Optional
+installed-face resolution supplies exact bytes through the same validation path;
+font embedding belongs to the PDF painter. DOCX accepts <code>files</code> while continuing
+to reference physical typeface names.
+The line planner wraps styled runs at Unicode break opportunities and uses
+extended grapheme clusters for emergency breaks. It handles preserved whitespace,
+small caps, hard breaks, code, tabs, four alignments, mixed font sizes and three
+line-spacing rules. Its <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/lines/README.md">342 line captures</a>
+compare every break and fragment position, including boundaries across runs.
+Four focused Unicode table libraries supply line breaks, grapheme boundaries,
+script properties and letter categories; each adds no runtime dependencies.
+Their Unicode data versions differ, so coverage remains explicitly fixture-scoped.</p>
+<p><code>LayoutStyleResolver</code> connects document defaults, implicit Normal/heading/Code
+styles, inheritance and direct attributes to native run and paragraph properties.
+Inline resolution merges adjacent equal runs before measuring so a style boundary
+that changes no formatting does not disrupt kerning. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/layout-styles/README.md">91 style captures</a> cover the source-to-style
+mapping. Paragraph-level planning retains pagination requests; the document planner
+resolves them and adds paragraph decoration. Authored custom tab stops remain
+unsupported. Native unitless font sizes currently resolve as twips, while DOCX uses points; explicit point lengths avoid this recorded
+output discrepancy. It remains a compatibility observation awaiting review.</p>
+<p><code>plan_paragraph_text</code> joins source style resolution, inline merging, indentation
+frames and line measurement. Its <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/paragraph-text/README.md">273 source-to-line captures</a>
+check the complete path at three widths, including hanging indents, minimum frame
+width and zero-size fallback. Lines remain relative to their paragraph; this API
+does not claim numbering, tab-stop or border placement.</p>
+<p><code>PageGeometry</code> resolves physical pages and equal-width columns against
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/page-geometry/README.md">23 geometry captures</a>.
+<code>plan_paragraph_flow</code> places measured lines through supplied page areas, with
+leading spacing, keep-together and widow/orphan decisions verified against
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/paragraph-flow/README.md">672 flow captures</a>. The planner returns
+explicit transitions and placements and rejects invalid or non-progressing areas.
+It does not independently resolve text or paint output.</p>
+<p><code>plan_document_text</code> assembles paragraphs, numbered headings, quotes, nested
+bullet/ordered/task lists, and explicit breaks. It collapses adjacent spacing,
+applies keep-with-next lookahead, and flows through equal-width columns. Ordered
+painting operations retain fill bridges, paragraph rules, marker slots, text,
+and column separators. Block preparation, numbering state, pagination and
+paragraph painting live in separate modules.</p>
+<p>The <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/document-text/README.md">document text captures</a> cover 47
+successful source plans and four expected invalid-height rejections.
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-blocks/README.md">38 block captures</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-columns/README.md">19 column captures</a> additionally verify
+complete ordered paint plans. Top-level list items reserve a following line of
+space when it fits; task items do not consume ordered numbers. Numbered headings
+advance to default half-inch tab stops. Quotes and list-item child paragraphs
+flatten to inline text, while nested lists retain their markers.</p>
+<p>Text lines also carry highlight rectangles and underline/strike strokes.
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/text-decorations/README.md">90 decoration captures</a> verify their
+position, extent, color, thickness, merging and operation order. A shared translation
+moves fragments and decorations together into paragraph and page coordinates.
+No painter remeasurement is needed for these operations.</p>
+<p>Script shaping remains outside the current native output scope. Continuous
+section flow and section-boundary column balancing are implemented. Numeric
+agreement remains
+separate from visual review in Word.</p>
+<h3 id="native-text-painters">Native text painters<a class="anchor" href="#native-text-painters" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>The <code>render</code> module consumes positioned document text without recomputing wrapping
+or pagination. <code>emit_pdf</code> writes searchable PDF with standard core fonts or subsets
+of declared static TrueType/CFF faces; Unicode mappings and actual text preserve
+text extraction. <code>emit_png</code> rasterizes outlines directly and encodes one image per
+page, with a 72-DPI default and an explicit per-page pixel limit. Both paint shared
+highlight and decoration geometry and report font substitutions and missing glyphs.</p>
+<p>PDF serialization uses <code>pdf-writer</code> and <code>subsetter</code> with variable-font features
+disabled. PNG uses <code>tiny-skia</code> and <code>png</code>; compression reuses <code>flate2</code>. No native
+runtime or document-conversion subprocess is required. Raster core fonts select
+platform outlines where available, then licensed bundled fallbacks. Declared fonts
+are the portable choice for image comparisons.</p>
+<p>See <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-output/README.md">native output captures</a> for validation
+and raster tolerances. Both painters cover the current shared document plan,
+including lists, quotes, numbered headings, fills, borders and columns. Native
+border painting uses <code>all.color</code> or <code>bottom.color</code> for a 0.35-point bottom rule per
+line; other border controls and custom tab stops produce support warnings.
+Native property warnings distinguish retained metadata from rendered behavior.
+These checks do not establish Microsoft Word or PowerPoint visual conformance.</p>
+<p>The command line accepts <code>--format pdf -o report.pdf</code> and
+<code>--format png -o report.png --dpi 144</code> (the single-dash forms are also accepted).
+PNG canvas dimensions round up to cover fractional page sizes. PNG writes
+<code>report-1.png</code>, <code>report-2.png</code>, and so on; an output directory uses
+<code>page</code> as the prefix. <code>--dpi</code> is valid only for PNG. Font paths resolve relative
+to the source file. Generation errors leave existing output untouched, and source
+paths cannot be used as output destinations, including generated PNG page names.</p>
+<h3 id="time-and-animation">Time and animation<a class="anchor" href="#time-and-animation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>A document carries the time at which it is rendered. The evaluator binds <code>time</code>
+to it before any source is read, and evaluates a deck a second time where the
+deck states a <code>render_at</code> and no time was given, since only an evaluation
+discovers that statement. Each frame of <code>--frames</code> is a complete evaluation and
+layout at its own time, so that a value computed from <code>time</code> changes with the
+effects.</p>
+<p>The appearance of an object at a time is an opacity, a displacement, a factor
+of enlargement and a turn, computed from its effects by one function for PDF
+and PNG. Slide layout applies a displacement to the
+page operations themselves. It encloses a faint, enlarged or turned object in
+a layer: PNG paints the layer on a surface of its own and composes it, and PDF
+writes a transparency group for a faint layer and a transformation otherwise.
+PPTX does not consult the time for its timing tree: it writes every effect,
+each starting with the slide after a delay equal to its start.</p>
+<h3 id="installed-face-discovery">Installed-face discovery<a class="anchor" href="#installed-face-discovery" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><code>FontResolver</code> supplies exact named font variants independently of source asset
+lookup. <code>SystemFontResolver</code> implements the narrow macOS catalogue for Aptos,
+Aptos Display, Arial and Courier New, checking Word resources before PowerPoint
+resources and system copies. Aptos Display uses the sorted Office cloud font
+cache. Font family and variant metadata must match; restricted embedding,
+collections and unsupported outlines are rejected before use. Proprietary fonts
+are read from the host and are not distributed with the crate.</p>
+<p><code>TextMeasurer::new</code> remains independent of installed fonts. Its optional resolver
+is enabled with <code>with_font_resolver</code>. <code>render::plan</code> enables system discovery;
+<code>render::plan_with_fonts</code> accepts a custom resolver or <code>None</code> for portable fixture
+measurement. Explicit font declarations take precedence. Each session retains
+immutable font bytes and rejects conflicting bytes under one logical name, so
+measurement and painters cannot accidentally use different faces. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/installed_fonts.rs">installed-font tests</a> exercise this through both PDF
+and PNG without requiring proprietary fonts on the test machine.</p>
+<h2 id="external-links">External links<a class="anchor" href="#external-links" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Inline <code>link</code> content and Markdown links share evaluation and retain their external
+URL, title, tooltip and target metadata. DOCX uses content-order relationships and
+the Hyperlink character style; PDF annotations use each positioned fragment's
+advance and full line height. PNG paints the same text and decorations. Metadata
+without an output effect remains documented separately. Fragment-only Markdown
+links lower to internal references, described below.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/links.rs">Link tests</a> compare three independently captured models and
+complete DOCX packages, validate argument/body rules, and check wrapped PDF link
+areas. Native PDF pixels and extracted destinations are checked independently;
+real Word rendering remains unreviewed.</p>
+<h2 id="images">Images<a class="anchor" href="#images" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>docx::emit_with_assets</code> accepts an asset resolver and referring source name,
+returning package bytes and warnings. <code>docx::emit</code> uses the current directory.
+Native planning freezes decoded/transformed pixels before either painter runs.
+PNG decoding reuses the existing library; JPEG and first-frame GIF decoding use
+narrow dependencies without unrelated format support. Input and transformed
+images have a 64-million-pixel allocation limit. Untransformed JPEG PDF resources
+preserve compressed source data and their grayscale, RGB or CMYK color space.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/images/README.md">Image captures</a> cover model/package equality,
+image geometry, transforms, links, fallbacks and separate native raster output.</p>
+<h2 id="tables">Tables<a class="anchor" href="#tables" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The table, row and cell model supports Markdown pipe tables and explicit
+structure. A shared logical grid records row/column spans; DOCX modules separately
+handle property emission, width hints, nested content and conditional styles.
+Physical borders and cell defaults retain their authored precedence.</p>
+<p>Native table modules separately resolve column widths, cell content, shared
+physical edges, safe row fragments and placement. They use the existing text
+measurement and line layout, and return the same ordered page operations to PDF
+and PNG. Repeated headers, row/column spans, nested tables, images, lists and links
+participate in that layout. Speculative width measurement clones numbering state
+so it cannot consume a real list or heading number. Cell clipping applies to both
+painters; the PNG painter reuses one mask through nested clips.</p>
+<p>Conditional row styles supply missing cell defaults. First/last-column regions,
+column banding, table indent/cell spacing/layout selection, row height/rules and
+cell text direction/no-wrap are retained for editable DOCX but have no native
+effect and produce warnings. Cell shading covers the physical cell; paragraph
+bands and paragraph borders inside a cell are omitted, while run highlights paint.
+Oversized unsplittable rows warn about clipping; oversized merged groups without
+a safe continuation warn and fall back to individual rows.</p>
+<p>See <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/tables/README.md">table captures</a> for frozen model/package,
+geometry and native raster evidence, including the blocked repeated-header case.
+Microsoft Word visual review remains unreviewed.</p>
+<h2 id="sections-and-running-stories">Sections and running stories<a class="anchor" href="#sections-and-running-stories" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Explicit sections inherit document geometry and retain local page, margin, column,
+start, numbering and vertical-alignment properties. Header/footer declarations
+provide defaults or local overrides, including empty resets. Inherited stories
+retain declaration identity so anchor metadata counts each declaration once.
+DOCX writes section properties and independently related header/footer parts.</p>
+<p>Native layout owns geometry and story selection per physical page. Continuous
+sections share a page where their page size permits it. As in Word, the paragraph
+that carries a continuous section break occupies no height, every column of the
+next section begins below that paragraph's spacing after, and a multi-column
+section balances its final area only where a continuous section break ends it.
+Document text in an exact line sits on a baseline at four fifths of the line
+height, as in Word; slide and drawing text keep their present placement. Current/total page fields and page references
+use bounded pagination passes; authored models remain unchanged. Running text uses
+full-width header/footer bands, and overflow removes complete trailing lines with
+a warning. Native fields currently use decimal text, section vertical alignment
+is ignored, and parity/next-column section starts advance to a page. Story media
+and tables use explicit text fallbacks.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/sections-stories/README.md">Section captures</a> cover 14 cases and
+41 pages, including mixed page sizes, section numbering restarts, column balancing,
+story inheritance, resets and overflow.</p>
+<h2 id="anchors-references-and-captions">Anchors, references and captions<a class="anchor" href="#anchors-references-and-captions" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Labels are unique across retained body and story declarations. References require
+a declared label and support forward targets, title/number/page/text selection,
+explicit fallback text and styled Markdown children. Replaced stories that were
+never used contribute no labels or references. Authored bookmarks occupy a separate
+Word namespace. Stable label names use SHA-256 suffixes; the focused <code>sha2</code>
+dependency supplies this hashing without default features.</p>
+<p>DOCX emits bookmark ranges, internal hyperlinks, editable REF/PAGEREF fields and
+caption SEQ fields. Native PDF emits internal GoTo actions at the placed body
+destination; PNG shares its text, styling and geometry. Page references use the
+displayed section page number. Unplaced targets retain visible text and warn
+without creating fabricated PDF links.</p>
+<p>Figures group existing blocks with one optional caption. Caption numbering shares
+counter formatting with headings and lists, supports independent sequences and
+restarts, and supplies inferred label title/number metadata. Native layout orders
+captions by position; DOCX retains authored order. Direct figure alignment applies
+to compatible children; <code>placement.align</code> is a DOCX-only fallback. Figure style
+and floating placement remain metadata. Native cells and running stories omit
+caption numbering even though those captions contribute to reference metadata;
+the resulting number mismatch is a documented, warned limitation.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/references/README.md">Reference captures</a> cover seven cases and
+13 pages. <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/captions/README.md">Caption captures</a> cover ten cases
+and 12 pages. Tests compare complete models/packages, native geometry and native
+PNGs. PDF rasters matched at 144 DPI with zero changed pixels, and link rectangles,
+destination heights and target pages were independently compared. All captured
+native PDF pages were visually inspected. Microsoft Word review remains unreviewed.</p>
+<h2 id="notes">Notes<a class="anchor" href="#notes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Footnotes and endnotes retain block bodies behind inline references. Markdown note
+definitions are collected before evaluation, evaluated lazily, cached, and checked
+for recursive use. DOCX writes independent note stories, automatic superscript
+reference markers, separator definitions, and per-story relationships. Nested notes
+and annotations in running stories retain visible text with warnings.</p>
+<p>Native note selection and measurement live in <code>layout::notes</code>, with separate flow
+and painting modules. Stable single-paragraph notes in one single-column section
+participate in body pagination. Footnote reservations reduce the available space
+for following text, images, and tables. Endnotes enter document flow and use distinct
+continuation separators. Note selection is recreated for each pagination pass;
+authored models remain unchanged. Unsupported contexts use visible, warned fallbacks.
+Oversized notes remain a warned limit. Endnote continuation may overlap footer text
+unless an explicit footer height is reserved.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/notes/README.md">Note captures</a> cover eleven cases and 19 pages,
+with full model/package comparisons, geometry, PNGs, and a recorded PDF raster
+exception for negative off-page coordinates. Word review remains unreviewed.</p>
+<h2 id="drawings-and-charts">Drawings and charts<a class="anchor" href="#drawings-and-charts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Positioned shapes emit editable Word DrawingML with text, preset geometry,
+transforms, fills, borders and shadows. Native shape paths and fitted text use
+shared measurement and the page painters. Line declarations retain connector
+geometry and markers in the model; document output does not paint them.
+See <a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/shape-text/README.md">shape captures</a> for output limits.</p>
+<p>Charts resolve data, defaults and appearance once. DOCX writes editable chart
+parts with embedded workbooks for twelve kinds. Native document charts cover
+column/bar, stacked and percentage variants, line, area, stacked/percentage area,
+pie and doughnut. The shared geometry includes titles, legends, axes, grids and
+supported labels. Chart labels, signed percentage stacks and mismatched data
+lengths retain the limits recorded in the <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md">chart checklist</a>.
+Native table-cell charts use a visible <code>[chart]</code> or <code>[chart: title]</code> fallback
+with a diagnostic. Positioned presentation charts use
+the same geometry with deck theme colors and fonts.</p>
+<h2 id="presentations">Presentations<a class="anchor" href="#presentations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>pptx::emit_with_assets</code> generates editable slides with positioned text, pictures,
+tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
+once in <code>presentation</code>; editable serializers and native layout consume that state.
+Shape XML, chart workbooks, image resources, font measurement and native painters
+reuse the document components. Text fitting computes shrink ratios and resized
+heights before serializing editable boxes. Source-relative font assets and image
+resources use the existing resolver and cache.</p>
+<p>Background images support contain, cover and stretch beneath foreground objects;
+a slide override replaces the entire deck background. Footer text, fixed or
+automatic dates and slide numbers occupy fixed footer frames and can be suppressed
+independently per slide. Automatic dates use the local calendar once per output,
+with a warning and UTC fallback if the local time zone is unavailable. PPTX keeps
+editable date/number fields and plain speaker notes; native slides paint the field
+values and omit notes. Notes use their own parts, relationships and master.</p>
+<p>The CLI accepts <code>--format pptx</code>. PDF/PNG selects slide layout for nonempty explicit
+presentation configuration, or with <code>--layout presentation</code>. <code>--layout document</code>
+selects document flow explicitly; ordinary Markdown remains document content.
+Presentation mode segments top-level headings/dividers and explicit slides,
+then resolves automatic content frames or built-in/custom named layouts. Slots
+materialize in layout order, followed by ordinary positioned objects. Layout
+inheritance resolves iteratively, with recursive property overrides, typed and
+required slots, removals and layout-level metadata. The authored model remains
+unchanged. <code>#slide[]</code> creates a blank slide. Text-box shadows use the shared
+DrawingML effect writer in PPTX. Native PDF/PNG preserves box geometry and text
+fitting while omitting the shadow with a diagnostic. Retained properties without
+an effect warn after inherited properties resolve.</p>
+<p>All eight built-ins adapt to slide dimensions. Custom declarations preserve their
+order, allow forward inheritance and replace repeated names in place. JSON values
+can declare slots; Lua can declare derived layouts and provide content. Empty Lua
+box round-trips currently prevent Lua slot declarations; the language chapter
+records this boundary. Source-relative images and fonts use the same resolver for
+inherited layouts and ordinary slides.</p>
+<p>Fixed captures compare complete models and canonical packages, including embedded
+chart workbooks, plus ordered native geometry and independent PNG output. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-text/README.md">text</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-images/README.md">picture</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-tables/README.md">table</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-shapes/README.md">drawing</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-charts/README.md">chart</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-backgrounds/README.md">background</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-fields/README.md">field/notes</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md">automatic layout</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-markdown/README.md">Markdown decks</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-layouts/README.md">built-in layouts</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-custom/README.md">custom layouts</a> capture guides record
+coverage, raster bounds and remaining output differences. The field cases also
+combine all supported positioned object kinds in one slide. These checks do not
+establish PowerPoint conformance; the new cases remain unreviewed in Office.</p>
+<h2 id="scoped-authoring-and-additional-text-forms">Scoped authoring and additional text forms<a class="anchor" href="#scoped-authoring-and-additional-text-forms" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Semantic inline directives retain underline patterns, strike kinds, highlight fills,
+small capitals and script intent. Editable outputs and native text use their own
+supported sizing and baseline mappings. Literal blocks, definition lists and document
+rules share existing paragraph flow; presentation dividers retain their existing
+slide-boundary or text-rule role.</p>
+<p>Element defaults are stored with lexical bindings, recursively merged before final
+normalization and captured by functions. Imports retain logical source identities
+for deferred data, fonts, backgrounds and diagnostics. CSV parsing uses a small
+strict parser within the data module and adds no dependency; header collisions,
+uneven records and string preservation are covered explicitly.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/semantic_formatting.rs">Semantic text</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/block_content.rs">block content</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/scoped_defaults.rs">defaults</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/imports.rs">imports</a> and
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/csv.rs">CSV</a> have frozen models, complete package parts and independent
+native rasters. These captures do not replace real Word or PowerPoint review.</p>
+<h2 id="equations-and-annotations">Equations and annotations<a class="anchor" href="#equations-and-annotations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The source parser lowers mathematical delimiters to the same <code>math</code> element as
+explicit calls and Lua constructors. Its normalized display property determines
+inline versus block content. <code>math</code> owns a bounded source parser, typed expression
+nodes and shared Office Math serialization; document and presentation writers
+supply their formatting context. Raw OMML is parsed and its root validated with
+<code>roxmltree</code>, reused from the existing dependency graph. Invalid XML stays visible
+with a diagnostic instead of entering an Office part. Native layout typesets the
+same expression nodes in <code>math::typesetting</code>, following the OpenType MATH table
+and TeX's atom spacing, into positioned glyphs and rules. A line treats the
+result as one unbreakable object, PDF output addresses the glyphs by number with
+a ToUnicode entry for each, and PNG output draws their outlines. Without a math
+font, native layout uses italic source text and warns.</p>
+<p>Standalone checkboxes reuse DOCX control allocation with task lists. General
+fields retain their instruction and cached name. Comments use an independent
+related story and package identities; running and annotation stories retain
+flattened comment text. Native document checkboxes use textual markers, general
+fields are omitted, and comments retain their body. Typed dates survive Lua and
+JSON projection. Metadata declarations merge document-wide values and map only
+the documented title/author fields.</p>
+<p><a href="https://github.com/magisterai/mote-rs/blob/master/tests/mathematics.rs">Equation</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/value_helpers.rs">helper</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/tests/annotations.rs">annotation</a> and <a href="https://github.com/magisterai/mote-rs/blob/master/tests/output_fallbacks.rs">fallback</a>
+regressions compare complete models and packages, immutable source hashes, font
+identities, every measured text fragment and native PNGs. Geometry uses a separate
+1e-8-point check. Chart cells and standalone document lines use documented visible
+fallbacks; supported output is generated with diagnostics instead of failing on
+those objects. Unicode closing-bracket/numeric-suffix context determines fragment
+boundaries before wrapping and pixel-origin rounding.</p>
+<h3 id="authored-content-and-output-diagnostics">Authored content and output diagnostics<a class="anchor" href="#authored-content-and-output-diagnostics" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Matched Markdown strikethrough lowers through the ordinary strike constructor;
+underlined headings retain their source marker while sharing the editable heading
+mapping. Numeric URL/path segments can break after a separator without splitting
+numeric sequences such as dates. Table-cell projections preserve quote and
+definition paragraph boundaries, and list-item before/after spacing remains
+independent of inherited cell defaults.</p>
+<p>Elements retain immutable source snapshots and byte spans for output diagnostics,
+separately from authored JSON and resource resolution. Tagged Lua elements preserve
+that provenance through content round-trips. DOCX collects warnings for known
+retained properties with no mapping, identifying the directive/property, source
+location and supported alternative. Existing fatal validation still rejects unknown
+properties, unresolved styles, invalid structure and unsupported values.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="coverage.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Rendering coverage</span></a><a class="pager-next" href="agent-guidance.html"><span class="pager-label">Next</span><span class="pager-title">Agent guidance<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/implementation.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#code-organization">Code organization</a></li><li class="toc-level-3"><a href="#data-flow-and-ownership">Data flow and ownership</a></li><li class="toc-level-2"><a href="#source-loading">Source loading</a></li><li class="toc-level-2"><a href="#document-configuration">Document configuration</a></li><li class="toc-level-2"><a href="#parser">Parser</a></li><li class="toc-level-2"><a href="#evaluation">Evaluation</a></li><li class="toc-level-2"><a href="#formatting-resolution">Formatting resolution</a></li><li class="toc-level-2"><a href="#json-inspection">JSON inspection</a></li><li class="toc-level-2"><a href="#development">Development</a></li><li class="toc-level-2"><a href="#docx-output">DOCX output</a></li><li class="toc-level-2"><a href="#native-layout-foundation">Native layout foundation</a></li><li class="toc-level-3"><a href="#native-text-painters">Native text painters</a></li><li class="toc-level-3"><a href="#time-and-animation">Time and animation</a></li><li class="toc-level-3"><a href="#installed-face-discovery">Installed-face discovery</a></li><li class="toc-level-2"><a href="#external-links">External links</a></li><li class="toc-level-2"><a href="#images">Images</a></li><li class="toc-level-2"><a href="#tables">Tables</a></li><li class="toc-level-2"><a href="#sections-and-running-stories">Sections and running stories</a></li><li class="toc-level-2"><a href="#anchors-references-and-captions">Anchors, references and captions</a></li><li class="toc-level-2"><a href="#notes">Notes</a></li><li class="toc-level-2"><a href="#drawings-and-charts">Drawings and charts</a></li><li class="toc-level-2"><a href="#presentations">Presentations</a></li><li class="toc-level-2"><a href="#scoped-authoring-and-additional-text-forms">Scoped authoring and additional text forms</a></li><li class="toc-level-2"><a href="#equations-and-annotations">Equations and annotations</a></li><li class="toc-level-3"><a href="#authored-content-and-output-diagnostics">Authored content and output diagnostics</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Implementation
+
+> The architecture of the crate, its coverage and its validation.
+
+The Rust crate implements the language core, editable DOCX and PPTX, and native
+PDF/PNG output for the documented document and slide subsets. The
+[specification](../language/index.md) describes the language; this page records
+what this crate currently implements.
+
+The [directive checklists](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/README.md) track attribute-level work.
+Checked items have a specification, implementation, and tests. Partial model
+support is noted beside unchecked items; output verification is tracked separately.
+
+## Code organization
+
+The language core stays in one crate. Modules divide responsibilities within it;
+new capabilities should justify a separate crate through a substantial boundary.
+
+| Module | Responsibility |
+| --- | --- |
+| [diagnostics](https://github.com/magisterai/mote-rs/blob/master/src/diagnostics.rs) | Shared source ranges and diagnostic locations. |
+| [source](https://github.com/magisterai/mote-rs/blob/master/src/source.rs) | Asset resolver interface and UTF-8 source loading, with filesystem lookup and logical-name handling in separate modules. |
+| [syntax](https://github.com/magisterai/mote-rs/blob/master/src/syntax.rs) | Syntax tree and parser entry points, with separate markup and expression parsers. |
+| [evaluation](https://github.com/magisterai/mote-rs/blob/master/src/evaluation.rs) | Content flow and directive bodies, with separate expression, attribute, declaration, configuration, and value-normalization modules. |
+| [model](https://github.com/magisterai/mote-rs/blob/master/src/model.rs) | Evaluated content, values, geometry, and declaration registries. |
+| [formatting](https://github.com/magisterai/mote-rs/blob/master/src/formatting.rs) | Style inheritance and font-alias resolution. |
+| [references](https://github.com/magisterai/mote-rs/blob/master/src/references.rs) | Document anchor metadata, caption associations and reference text selection. |
+| [captions](https://github.com/magisterai/mote-rs/blob/master/src/captions.rs) | Shared caption sequences and child alignment defaults, with counter formatting in `numbering`. |
+| [measurement](https://github.com/magisterai/mote-rs/blob/master/src/measurement.rs) | Core and static OpenType font metrics, with separate kerning and font-table modules. |
+| [media](https://github.com/magisterai/mote-rs/blob/master/src/media.rs) | Cached raster assets, bounded PNG/JPEG/GIF decoding and shared image transforms. |
+| [layout](https://github.com/magisterai/mote-rs/blob/master/src/layout.rs) | Shared native line and block geometry, paragraph flow, numbering, columns, and ordered painting operations. |
+| [render](https://github.com/magisterai/mote-rs/blob/master/src/render.rs) | Independent PDF and PNG painters, font embedding, rasterization and native support diagnostics. |
+| [docx](https://github.com/magisterai/mote-rs/blob/master/src/docx.rs) | Editable Word output, with separate document flow, list/numbering, properties, styles, fonts, XML and package modules. |
+| [drawings](https://github.com/magisterai/mote-rs/blob/master/src/drawings.rs) | Shared drawing text, shape/connector XML and physical unit conversion. |
+| [charts](https://github.com/magisterai/mote-rs/blob/master/src/charts.rs) | Resolved chart data and appearance, editable chart XML and embedded workbooks. |
+| [presentation](https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs) | Deck dimensions, segmentation, automatic frames, named layout resolution, themes, backgrounds, slide metadata and shared object semantics. |
+| [pptx](https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs) | Editable slide packages, masters, themes, positioned objects, chart workbooks, footer fields and speaker notes. |
+| [json](https://github.com/magisterai/mote-rs/blob/master/src/json.rs) | Deterministic model inspection. |
+| [main](https://github.com/magisterai/mote-rs/blob/master/src/main.rs) | Command-line arguments, input/output, and diagnostic reporting. |
+
+Parsing does not depend on evaluation. The model shares diagnostic types without
+depending on the parser; formatting and JSON inspection operate on the model.
+Named-argument evaluation retains each value with its source expression so type
+checks and conversion diagnostics keep the correct location.
+
+### Data flow and ownership
+
+```mermaid
+flowchart LR
+    Source[Source text] --> Syntax[Syntax tree]
+    Syntax --> Model[Evaluated document]
+    Model --> JSON[JSON inspection]
+    Model --> DOCX[Editable DOCX]
+    Model --> Slides[Resolved presentation]
+    Model --> Flow[Document layout]
+    Slides --> PPTX[Editable PPTX]
+    Slides --> Placement[Slide layout]
+    Flow --> Plan[Page plan]
+    Placement --> Plan
+    Plan --> PDF[PDF painter]
+    Plan --> PNG[PNG painter]
+```
+
+The evaluated model retains authoring intent. Output preparation borrows it and
+owns any resolved copies; selecting an output must not change the model. Shared
+formatting, chart data, image transforms and text measurement supply the output
+paths. Editable packages retain their own serialization responsibilities.
+Presentation text fitting and automatic chart frames use the same measurements
+as native layout, so those decisions do not depend on the selected painter.
+
+The [page module](https://github.com/magisterai/mote-rs/blob/master/src/layout/page.rs) owns painter-neutral plans and content
+composition. A prepared fragment has local text-line indices and ordered drawing
+operations. Appending it remaps those indices once; placing it also translates
+text, anchors, paths, image bounds, clips and rotation centers together. Page
+geometry, numbering and flow reservations belong to the receiving page. New
+operation variants must participate in the exhaustive translation and painter
+matches. PDF and PNG consume the completed plan without repaginating it.
+
+Chart measurement owns font measurement and text fitting; it has no page or
+drawing-operation buffer. Both automatic frame selection and chart planning use
+its measured plot, title and legend layout. The chart planner then emits ordered
+operations into a page fragment. This keeps fitting decisions independent of
+painting while preserving one set of geometry rules.
+
+Recursive property overlays use `properties::merge`: object fields merge,
+while scalar values and arrays replace their predecessors. Domain-specific
+precedence stays with its owner, including paragraph spacing aliases and a
+slide's whole-background override. Table styles and named layouts share the
+overlay mechanism without sharing those separate precedence rules.
+
+Keep these responsibilities in cohesive modules within the current crate.
+An independent crate should follow a stable interface and a concrete consumer,
+rather than a file-count target. Regression checks cover evaluated models,
+package parts, page geometry and raster output separately; none substitutes for
+review in the authoritative Office application.
+
+## Source loading
+
+The `compile_sources_with_options` entry point evaluates ordered named sources
+in one scope. The declarations and document state persist between sources,
+repeated sources are evaluated again, and diagnostics retain their source identities.
+The Markdown note definitions are collected across all sources before evaluation.
+The date binding and import search paths follow the same evaluation options as
+a single source.
+The rendering time is shared across the sources; a later deck declaration of
+`render_at` causes every source to be evaluated again at that time unless an
+explicit time was supplied.
+The tests in `tests/multiple_sources.rs` cover these guarantees.
+
+`source::load_source` loads a single named input through an `AssetResolver` and
+returns a `SourceFile` containing its logical name and validated UTF-8 text.
+Callers pass that text to `mote::compile`; `compile(source)` remains independent
+of filesystem access. Loading does not add output defaults. Evaluation retains resource source names
+separately from authored properties; JSON lists imports in first-encounter order.
+
+An `AssetRequest` contains the authored reference and an optional referring source
+name. A `ResolvedAsset` owns its bytes and its stable logical name. Custom
+resolvers can supply memory-backed or generated inputs and implement the trait
+directly or use a closure. Their returned names are preserved exactly, and their
+errors are returned without filesystem fallback. If the returned name is empty,
+`resolve_asset` derives a source-relative logical path or hierarchical URI without
+accessing the filesystem. URI resolution preserves encoded path segments, queries,
+and fragments; it removes only literal `.` and `..` segments. The `iri-string`
+dependency validates URI components and escapes Unicode names; it does not fetch
+resources. A relative reference from an opaque URI requires a resolver-supplied name.
+
+`FileAssetResolver` captures an absolute working directory when constructed.
+Root relative references use that directory. Nested references use the directory
+of their referring source, with a relative source name anchored to the captured
+working directory. Absolute references retain their own location. Names are
+normalized lexically, including `.` and `..`; the name of an asset is never
+canonicalized.
+The filesystem resolver rejects URI references and relative references whose
+source name is a URI. Such references require a custom resolver.
+
+`FileAssetResolver::new` is confined to its directory, the root. The path to be
+read is canonicalized, so that symbolic links are resolved, and is refused
+unless the result lies within the canonical root. A path that lies outside the
+root as written is refused before the filesystem is consulted, so that the
+error does not disclose whether a file outside the root exists. A confined
+resolver examines the kind of a file before it opens the file, reads regular
+files alone, and refuses a file larger than `DEFAULT_MAXIMUM_SIZE`, 64 MiB,
+unless `with_maximum_size` sets another limit. `FileAssetResolver::unconfined`
+omits the three checks and is used by the command line, which trusts its
+source. `docx::emit` and `pptx::emit` take no resolver and use one confined to
+the working directory of the process; a caller with untrusted source uses
+`emit_with_assets`. [The resolver tests](https://github.com/magisterai/mote-rs/blob/master/tests/source.rs) cover traversal,
+absolute paths, symbolic links, size, named pipes, and the unconfined
+constructor.
+
+References and names use native OS strings to avoid losing filesystem filename
+bytes; source contents must be UTF-8. Loading failures retain the requested name,
+and decoding failures retain the resolved name. The CLI uses this loader for
+files and reports resolved names on parser/evaluator errors and warnings.
+Standard input remains labelled `<stdin>`.
+
+`CachingAssetResolver` snapshots each source/reference request, including failures,
+and rejects conflicting bytes for one logical name. The font measurer owns a
+wrapper for its lifetime and retains selected font bytes for future painters.
+Images also cache resolved assets and transformed rasters for the duration of planning.
+JSON, CSV and imports share source-relative resolution and compilation snapshots.
+Imported local bindings, functions and defaults are exported; ordinary content is
+discarded. Native resource caches include both source and reference so identical
+filenames in different directories remain distinct. Lua element conversion retains
+the established source-metadata limitation described in the imports chapter. Tests in
+[asset_cache.rs](https://github.com/magisterai/mote-rs/blob/master/tests/asset_cache.rs), [source.rs](https://github.com/magisterai/mote-rs/blob/master/tests/source.rs) and
+[cli.rs](https://github.com/magisterai/mote-rs/blob/master/tests/cli.rs) cover custom sources, relative names, failure propagation,
+encoding, and CLI diagnostics.
+
+## Document configuration
+
+`document` declarations retain authored arguments and merge normalized page,
+margin and column fields. They produce no visible node, including when evaluated inside a
+body. JSON preserves both the last authored argument and the merged geometry,
+which also appears on the implicit section. DOCX maps named paper sizes, custom
+dimensions, orientation, all seven margin distances and equal-width columns to a
+resolved section snapshots. Columns support count, gap and separator; an omitted
+count emits
+no column property. Unequal-width columns are retained in JSON but rejected by
+DOCX until individual column geometry is implemented.
+Unitless geometry is measured in twips; conversion rounds to the nearest integer.
+DOCX rejects unsupported configuration fields; native output reports retained
+fields without a rendering effect. Explicit sections and running stories are
+described below.
+Document font, size and language defaults map to Word default run properties;
+explicit styles and direct attributes keep their existing precedence. Script-only
+default font aliases receive the physical Latin fallback. Default sizes use the
+existing half-point conversion; invalid or zero results fail explicitly.
+[Configuration tests](https://github.com/magisterai/mote-rs/blob/master/tests/configuration.rs) and
+[output captures](https://github.com/magisterai/mote-rs/blob/master/tests/docx_configuration.rs) cover this boundary.
+
+Top-level `break` elements support page, column and block line breaks. A pending
+column break prefixes the next paragraph, heading or quote where possible;
+consecutive/trailing breaks and breaks before lists remain separate paragraphs.
+Heading implicit before-spacing is suppressed at column starts, preserving
+explicit values. Section boundaries have their own geometry and start semantics.
+[Break tests](https://github.com/magisterai/mote-rs/blob/master/tests/breaks.rs) compare models and frozen package parts.
+
+## Parser
+
+`mote::syntax::parse` returns a syntax tree with UTF-8 byte ranges or a diagnostic.
+It handles text, hash headings, strong and emphasis spans, literal backtick code,
+content escapes, paragraph and hard line breaks, Markdown list items with indented
+continuations, quote lines, directive calls with nested bodies, and core argument
+expressions. Expressions include strings, finite decimal numbers, booleans,
+`nil`, nonempty property objects, ordered arrays (including empty arrays), paths,
+and helper calls. Mixed named/unnamed collections are rejected. Names currently
+use ASCII identifiers. The syntax tree retains source text for exact preserved
+whitespace evaluation.
+
+Calls and paths are parsed without checking whether they are defined. Syntax
+success alone does not mean that a document can be evaluated or rendered.
+
+Named style headers lower directly to ordinary `style` calls: the quoted name
+supplies `name`, and an optional `extends` clause supplies `based_on`. Header
+strings retain their source ranges and stay literal in Lua mode; property
+arguments use the selected expression parser. Conflicting identity arguments
+are rejected before evaluation. Both spellings share the evaluator, style
+resolver, and output paths. [Style syntax tests](https://github.com/magisterai/mote-rs/blob/master/tests/style_syntax.rs) compare
+their models, inheritance, canonical DOCX/PPTX parts, document and presentation
+page plans, and native PDF/PNG output.
+
+The same [style-header parser](https://github.com/magisterai/mote-rs/blob/master/src/syntax/styles.rs) lowers quoted content
+style names to ordinary `style` arguments on directives with named-style
+references. It commits only after a complete quoted string and call delimiter
+on the same line, preserving bare references followed by prose otherwise.
+Pattern selectors and metadata-only style hints retain ordinary syntax.
+[Application tests](https://github.com/magisterai/mote-rs/blob/master/tests/style_application.rs) cover every eligible directive,
+positional arguments, property overrides, nested content, and the reserved
+spelling when a variable shares a directive's name.
+
+The parser supports task lists, literal fenced blocks and Markdown dividers.
+Additional Markdown forms remain deferred. Lua-enabled argument parsing retains expression source. Unsupported
+recognized Markdown forms return diagnostics; this is not a general Markdown
+parser. Recursive nesting is limited
+to protect the parser from excessive input depth.
+
+## Evaluation
+
+`mote::compile` parses and evaluates a source string into a document model.
+Markdown headings, strong spans, and emphasis share semantics with their
+directives. Bare inline content becomes paragraphs. Explicit `paragraph`,
+`heading`, `span`, `strong`, and `emphasis` bodies accept inline content and reject nested
+blocks. Code and raw blocks support literal scalar arguments and evaluated inline bodies;
+backtick spans retain literal text. Explicit `line_break` and `tab` calls retain inline
+elements, while Markdown hard breaks are line feeds in text.
+
+Lists support explicit `list`, `ordered_list`, and `item` calls, a positive
+`start` attribute on list containers, and string item markers. Explicit item
+bodies and `blockquote` bodies normalize ordinary text into paragraphs. List
+bodies accept only items and separating whitespace. Markdown items retain their
+markers and direct content, including indented continuations and nested lists.
+Adjacent items are grouped by kind during block-content normalization. Source
+indentation determines Markdown parentage and is not a physical length.
+Direct Markdown items in an explicit list body are limited to flat items; nested
+content uses an explicit item body or a nested list container.
+Each Markdown quote line creates a separate quote block.
+
+The evaluator implements the attribute contracts in
+[Formatting attributes](../language/formatting-attributes.md) and
+[Spans](../language/spans.md): paragraph/heading geometry and pagination requests, borders,
+tab stops, heading numbering, inline font/style references, list layout and
+numbering metadata, item checkbox metadata, and quote formatting. Extra attributes
+and nested fields are retained without implying formatting support. Declared
+outer argument types are checked before merging `properties`; its entries take
+precedence, then designated fields normalize. Border/tab contents, strong/emphasis
+attributes, and most quote geometry remain unvalidated authored metadata.
+
+`code(preserve_space = true)` preserves whitespace through nested inline bodies
+after removing syntactic indentation before directives and block markers, and
+normalizes CRLF/CR to LF. Tabs remain literal in the model. Language labels
+are metadata; syntax highlighting is not implemented. Style/font references are
+stored separately from declarations and resolved formatting. Pagination,
+numbering, indentation, and checkbox values record intent without rendering it.
+
+Length helpers are `pt`, `in`, `inch`, `cm`, `mm`, and `twip`; `color` constructs
+normalized typed hexadecimal colors. The [value helpers](../language/value-helpers.md)
+add Unicode simple casing, currency formatting, general lengths and typed ISO
+dates. Static and Lua calls share validation and conversion. Values retain their
+documented types and physical units.
+
+Alignment values must match their defined spelling exactly. A heading rejects a
+level supplied both directly positionally and by name. Omitted attributes remain
+absent from the model, and an explicit empty body still creates its element.
+
+`font` and `style` register document-wide declarations without creating content
+nodes. Later declarations replace earlier entries with the same exact name.
+Fonts record script-specific typefaces and line-height metadata. Styles support
+paragraph/character/table types, relationships, flat properties, and paragraph/run/
+table property objects. Table styles apply inherited cell and text defaults,
+with conditional-region output limits described below. Numeric
+font/style names produce source-located warnings in `Document.warnings`.
+
+Bindings preserve typed values and lexical child scopes for explicit directive
+bodies. Static expressions support dotted object paths and zero-based array
+segments. Markdown formatting shares its surrounding scope. Six frozen binding
+cases compare complete models and DOCX packages; see
+[the captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/bindings/README.md).
+
+`compile_with_assets` evaluates source with a selected `AssetResolver` and an
+optional logical source name. The `json` helper uses that resolver and snapshots
+requests for the compilation. Plain `compile` remains independent of external
+resources and reports an explicit resolver requirement for JSON. The CLI selects
+a filesystem resolver and shares its snapshot through source loading, evaluation,
+and output generation. [JSON tests](https://github.com/magisterai/mote-rs/blob/master/tests/json_data.rs) cover custom resolver
+errors, logical identities, repeated requests, source-relative files, stdin,
+and complete model/package captures. No dependency is added for data loading.
+
+Conditions and iteration select or repeat ordinary content in lexical child
+scopes. Branches preserve surrounding flow; block loops normalize each iteration.
+Arrays preserve order and object iteration sorts keys. Seven frozen cases compare
+models, complete DOCX packages, native geometry and PNGs. Ten native PDF pages
+match the captured raster at 144 DPI; this is not Office visual review. The
+[control-flow chapter](../language/control-flow.md) records the generated-section
+content duplication limit.
+
+Opt-in Lua expressions use bundled Lua 5.1 through `mlua`, with default features
+disabled and only `lua51`/`vendored` enabled. Explicit conversions retain Mote's
+value types; no generic serialization layer is added. The runtime opens the base
+library with the documented restricted globals, shares one deadline, and routes
+JSON through the selected resolver. The normal and build dependency graph was
+reviewed; asynchronous runtimes, macros and alternate VM features are disabled.
+Lexical functions capture definition-time values, validate named/positional calls,
+and convert typed results back to content. The `document` namespace constructs
+registered directives through the same validation as authored calls. The
+[function](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/functions/README.md) and
+[constructor captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/constructors/README.md) cover models,
+packages and native output.
+Model support does not demonstrate rendered behaviour or Office conformance.
+
+The [plain-paragraph reference fixture](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/docx/plain-paragraph/README.md)
+contains source, expected JSON, and a captured DOCX package with comparison notes.
+Its source/model agreement and generated package parts are tested. The fixture
+remains unreviewed in Microsoft Word.
+
+## Formatting resolution
+
+`formatting::StyleResolver` provides explicit named-style, paragraph, inline, and
+font-alias resolution. It reads the completed declaration registry, allowing
+forward references, and follows `based_on` from base to derived. Paragraph
+properties merge recursively with spacing-alias precedence; explicit false and
+zero remain meaningful. Missing styles and cycles report resolution issues while
+retaining discovered properties. Direct formatting follows named-style values.
+
+Resolution returns new maps without modifying authored attributes. Callers pass
+a parent's resolved run properties into each inline child; siblings remain
+independent. Font resolution returns declared script mappings or a direct
+typeface name without looking up installed fonts. See
+[Styles and fonts](../language/styles-and-fonts.md) for the exact contracts.
+
+The DOCX writer supplies supported implicit output styles separately. Native
+layout applies list and container defaults; measurement resolves font files, glyph
+coverage and line heights. Document font calibration stays separate from slide
+line spacing. The formatting resolver itself does not lay out or render documents.
+
+The [rendering coverage map](coverage.md) connects directive attributes
+to editable and native output evidence, including current limits. Combined
+[rendering fixtures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/rendering-audit/README.md) exercise page
+flow, formatted notes, table edges, transformed media and slide fitting.
+
+## JSON inspection
+
+Run the command-line tool with a source file, or omit the file to read standard
+input:
+
+```sh
+cargo run -- --format json report.mote
+printf '%s\n' '#heading(1)[Report]' | cargo run -- --format json -
+```
+
+The tool writes the complete evaluated model to standard output. Errors go to
+standard error with a source name, line, and column, and return a nonzero exit
+status. It accepts one source file. `--help` describes the available options.
+
+JSON contains a root `content` array, configured `page` and `margin` objects, and
+a `columns` object. Ordinary nonempty content also appears in one implicit
+`sections` entry. Explicit section snapshots retain local geometry, numbering,
+header/footer properties and content; root content mirrors the section bodies.
+Empty documents omit `sections`, while explicit empty sections remain represented.
+Elements have `kind` and `category`; empty `children` and `attributes` are omitted.
+Text nodes have `kind = "text"` and omit `text` only when empty. Adjacent fragments
+remain distinct, including helper results, escaped characters, and line breaks.
+Markdown headings retain `marker = "#"` or `marker = "setext"` alongside their numeric level. Objects retain named fields; lengths carry `value`, `unit`, and a readable
+`text` representation. Arrays retain order; typed colors serialize as normalized
+hexadecimal strings. Documents with declarations also contain `fonts` and
+`styles` arrays sorted by name. Nonempty authored properties and structural
+fields are exposed as defined in [Styles and fonts](../language/styles-and-fonts.md).
+Empty registries are omitted. Conversion warnings go to standard error and stay
+out of JSON. This deterministic inspection format contains no computed layout
+geometry and is not yet a stable interchange schema. Nonempty presentation
+configuration and explicit slide/box content are retained in the same model.
+Custom layout declarations remain in the library model but are currently omitted
+from JSON inspection.
+
+## Development
+
+Use a Rust toolchain supporting edition 2024, and verify a change before it is
+pushed:
+
+```sh
+cargo verify
+```
+
+The command is the alias of
+[`cargo xtask verify`](repository-tools.md#verification). It runs
+`cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`
+and `cargo test --workspace --no-fail-fast`, and fails unless all three pass.
+The command `cargo test` alone omits the tests of the repository tasks, which
+hold the stored captures to their digests and the native layout to its Office
+and painter parity allowances.
+
+The conformance test reads the fenced Mote examples directly from the
+specification and checks their declared outcomes in
+[tests/fixtures/specification.json](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/specification.json).
+Every successful example has an expected document model. Intentional invalid
+examples must fail for the documented rule; unsupported implementation is not an
+accepted substitute for a defined example. See the
+[fixture guide](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/README.md) when adding or changing examples.
+
+## DOCX output
+
+`docx::emit(&document)` returns a complete Word package without modifying the
+model. `mote --format docx -o report.docx input.mote` writes it to a file. The
+writer supports paragraphs and headings with captured defaults, Unicode text,
+XML escaping, tabs, empty paragraphs, and hard line breaks. Ordinary whitespace
+at paragraph and explicit line edges is trimmed, including ordinary tab elements;
+interior whitespace is retained. Explicit tabs use Word tab elements and paragraph
+tab stops; preserved-code tabs survive edge trimming. Inline control metadata is
+validated before trimming so discarded whitespace cannot hide unsupported fields.
+Unsupported content, attributes, and declarations return explicit errors before
+the CLI opens its output file. JSON remains the default output format.
+
+The package uses ZIP with only DEFLATE enabled, XML generated from the model,
+and UTC creation/modification metadata. Paragraph formatting includes alignment,
+spacing, indentation, pagination flags, outline levels 0–9, shading, borders and
+tab stops. Inline output includes strong/emphasis intent, span formatting, and
+code. Nested formatting remains local to each child. Preserved code tabs expand
+to four spaces. Direct strong/emphasis attributes and direct code font, size and
+color have no DOCX mapping and fail explicitly.
+
+Paragraph and character styles preserve declarations, inheritance, next/link
+references, exact/normalized lookup and unique Word identifiers. A declared
+Normal style supplies implicit paragraph formatting; Code has a fallback unless
+declared. Named character styles clear only the inherited direct fields their declaration
+chain supplies, preserving other enclosing formatting. Implicit built-in parent
+formatting does not count as a declared property. A direct Code reference retains
+its documented fallback font and size. Font aliases map the three script
+groups without inventing missing mappings. The font table names physical
+script-specific typefaces. `word_line_height` remains metadata for later layout.
+
+Unknown nested properties, missing style references, cycles and unsupported
+output values fail explicitly. Declared style sizes must round to a positive
+half-point value. Table styles are emitted with conditional regions; font
+embedding in DOCX remains deferred. These are output limits; their language/model support is
+unchanged. Authored exact line heights are preserved without estimating clipping.
+
+Headings use built-in styles for levels one through six, with declared overrides
+and direct paragraph properties. Higher levels need a declared style; levels
+above nine map to nine. At the start of the document only implicit before-spacing
+is suppressed. Explicit empty style references differ from omitted references.
+Heading numbering emits hierarchical Word labels, formats, separators, sequence
+identity and restart/continuation. Disabled numbering emits no definition.
+Label/prefix metadata does not create text. Heading restart at one creates a new
+instance without a start override; list restart at one emits that override.
+
+Bullet and ordered lists emit reusable nine-level numbering definitions. Geometry and
+sequence identity determine reuse. List/item indentation, tight spacing, explicit
+after-spacing, nested lists and empty items are supported. Item left indentation
+is absolute. Item paragraphs flatten into one paragraph and nested lists follow
+its text; independent paragraph formatting remains deferred.
+Ordered lists preserve all five numeric formats, explicit starts and starts from
+source markers. Named instances continue by default; unnamed instances restart
+by default. Explicit restart replaces subsequent continuation, while a later start
+on a continued sequence is ignored. No new dependency is needed for list output.
+
+Task items use editable Word 2010 checkbox controls or legacy form fields.
+Authored item checked state wins over nested state; metadata alone leaves ordinary
+list numbering. Tasks do not consume numbered-list positions. Their geometry is
+written directly, and control identifiers remain unique across nested lists and
+both control kinds. Markdown task syntax supplies the same checked state.
+Standalone checkboxes share control allocation with task items.
+
+Block quotes emit one paragraph with the fallback BlockQuote style or a declared
+style, plus direct borders, shading and geometry. Nested blocks supply inline text
+without separate paragraphs or numbered markers. Nested block formatting remains
+unsupported and fails explicitly. Following paragraphs retain their own formatting.
+
+Font measurement is not required for DOCX emission; Word performs layout and
+pagination. Production dependencies add ZIP/DEFLATE and UTC metadata support;
+XML parsing validates raw Office Math and supports package comparisons. Font-table parsing uses
+`ttf-parser` with only `std` and `opentype-layout`; it adds no transitive crates.
+Shaping remains deferred. The resolved production graph has no duplicate crate
+versions.
+
+[DOCX tests](https://github.com/magisterai/mote-rs/blob/master/tests/docx.rs) compare evaluated models and every captured package
+part across [focused fixtures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/README.md). JSON numbers are
+compared numerically; XML names use namespace URIs. Generation timestamps and
+formatting whitespace outside text elements are ignored. Captured advisory
+pagination markers are counted separately and omitted; actual break settings
+remain compared. Real Word rendering remains **unreviewed**. Structural agreement
+does not establish layout conformance.
+
+Package integrity tests also resolve every style relationship, numbering instance,
+and internal package target across all captured cases. The writer emits referenced
+built-in style declarations even when they are used only as dependencies, and
+normalized style names resolve to the actual declared identifier. This prevents
+dangling references; reference captures with omitted declarations are not treated
+as structurally identical output.
+
+The [output comparison command](repository-tools.md#output-comparison) can rerun
+JSON and DOCX comparisons against an explicitly selected reference executable.
+It retains source snapshots, both outputs and diagnostics, with input fingerprints
+and a machine-readable report. It reports known differences and unsupported cases
+separately from matches, and never claims a Word visual review.
+
+## Native layout foundation
+
+The [font measurement fixtures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/measurements/README.md) retain
+960 frozen cases with bundled, licensed font files. They record text preparation,
+layout and painting advances, font extents, variants and rounding behavior.
+The [measurement comparison tool](repository-tools.md#font-measurement-comparison)
+checks fixture integrity offline and compares independently generated result JSON
+without modifying the expectations. Its metric tolerance is too small to hide a
+different 1/64-point rounding policy.
+
+The measurement module implements core Helvetica, Times and Courier variants,
+plus borrowed static TrueType and OpenType/CFF faces. It prepares missing glyphs,
+measures layout and painting advances separately, and retains natural font extents.
+Its explicit 26.6 rounding and pair-positioning policy match all 960 captured
+cases. Supported pair positioning uses the default Latin/default script's `kern`
+features, first matching pair adjustment, or the first legacy horizontal format-0
+subtable. This is character measurement, not script shaping.
+
+The parser has a maintenance tradeoff: [ttf-parser](https://github.com/harfbuzz/ttf-parser)
+prioritizes correctness fixes and directs new projects toward Fontations. It is
+used here behind a small internal boundary for the measured static-font subset,
+with no parser types exposed in the public interface. Both parser experiments
+matched the captured raw advances and extents; the selected feature set keeps
+the dependency graph compact. Broader shaping/variable-font work should reassess
+that choice rather than extending the current pair policy into a shaping engine.
+
+[Measurement tests](https://github.com/magisterai/mote-rs/blob/master/tests/measurement.rs) exercise the complete capture and
+invalid sizes, missing glyphs and malformed fonts. The
+[candidate measurement example](https://github.com/magisterai/mote-rs/blob/master/examples/measure_fonts.rs) emits result JSON
+for the offline comparison command without reading the expected measurements.
+`TextMeasurer` connects declared variant files to the source asset resolver and
+caches exact bytes, missing variants, invalid files and fallback decisions.
+Fallback families and substitution reasons remain visible in each result.
+It checks embedding eligibility before selecting native font data. Optional
+installed-face resolution supplies exact bytes through the same validation path;
+font embedding belongs to the PDF painter. DOCX accepts `files` while continuing
+to reference physical typeface names.
+The line planner wraps styled runs at Unicode break opportunities and uses
+extended grapheme clusters for emergency breaks. It handles preserved whitespace,
+small caps, hard breaks, code, tabs, four alignments, mixed font sizes and three
+line-spacing rules. Its [342 line captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/lines/README.md)
+compare every break and fragment position, including boundaries across runs.
+Four focused Unicode table libraries supply line breaks, grapheme boundaries,
+script properties and letter categories; each adds no runtime dependencies.
+Their Unicode data versions differ, so coverage remains explicitly fixture-scoped.
+
+`LayoutStyleResolver` connects document defaults, implicit Normal/heading/Code
+styles, inheritance and direct attributes to native run and paragraph properties.
+Inline resolution merges adjacent equal runs before measuring so a style boundary
+that changes no formatting does not disrupt kerning. The
+[91 style captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/layout-styles/README.md) cover the source-to-style
+mapping. Paragraph-level planning retains pagination requests; the document planner
+resolves them and adds paragraph decoration. Authored custom tab stops remain
+unsupported. Native unitless font sizes currently resolve as twips, while DOCX uses points; explicit point lengths avoid this recorded
+output discrepancy. It remains a compatibility observation awaiting review.
+
+`plan_paragraph_text` joins source style resolution, inline merging, indentation
+frames and line measurement. Its [273 source-to-line captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/paragraph-text/README.md)
+check the complete path at three widths, including hanging indents, minimum frame
+width and zero-size fallback. Lines remain relative to their paragraph; this API
+does not claim numbering, tab-stop or border placement.
+
+`PageGeometry` resolves physical pages and equal-width columns against
+[23 geometry captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/page-geometry/README.md).
+`plan_paragraph_flow` places measured lines through supplied page areas, with
+leading spacing, keep-together and widow/orphan decisions verified against
+[672 flow captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/paragraph-flow/README.md). The planner returns
+explicit transitions and placements and rejects invalid or non-progressing areas.
+It does not independently resolve text or paint output.
+
+`plan_document_text` assembles paragraphs, numbered headings, quotes, nested
+bullet/ordered/task lists, and explicit breaks. It collapses adjacent spacing,
+applies keep-with-next lookahead, and flows through equal-width columns. Ordered
+painting operations retain fill bridges, paragraph rules, marker slots, text,
+and column separators. Block preparation, numbering state, pagination and
+paragraph painting live in separate modules.
+
+The [document text captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/document-text/README.md) cover 47
+successful source plans and four expected invalid-height rejections.
+[38 block captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-blocks/README.md) and
+[19 column captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-columns/README.md) additionally verify
+complete ordered paint plans. Top-level list items reserve a following line of
+space when it fits; task items do not consume ordered numbers. Numbered headings
+advance to default half-inch tab stops. Quotes and list-item child paragraphs
+flatten to inline text, while nested lists retain their markers.
+
+Text lines also carry highlight rectangles and underline/strike strokes.
+[90 decoration captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/text-decorations/README.md) verify their
+position, extent, color, thickness, merging and operation order. A shared translation
+moves fragments and decorations together into paragraph and page coordinates.
+No painter remeasurement is needed for these operations.
+
+Script shaping remains outside the current native output scope. Continuous
+section flow and section-boundary column balancing are implemented. Numeric
+agreement remains
+separate from visual review in Word.
+
+### Native text painters
+
+The `render` module consumes positioned document text without recomputing wrapping
+or pagination. `emit_pdf` writes searchable PDF with standard core fonts or subsets
+of declared static TrueType/CFF faces; Unicode mappings and actual text preserve
+text extraction. `emit_png` rasterizes outlines directly and encodes one image per
+page, with a 72-DPI default and an explicit per-page pixel limit. Both paint shared
+highlight and decoration geometry and report font substitutions and missing glyphs.
+
+PDF serialization uses `pdf-writer` and `subsetter` with variable-font features
+disabled. PNG uses `tiny-skia` and `png`; compression reuses `flate2`. No native
+runtime or document-conversion subprocess is required. Raster core fonts select
+platform outlines where available, then licensed bundled fallbacks. Declared fonts
+are the portable choice for image comparisons.
+
+See [native output captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/native-output/README.md) for validation
+and raster tolerances. Both painters cover the current shared document plan,
+including lists, quotes, numbered headings, fills, borders and columns. Native
+border painting uses `all.color` or `bottom.color` for a 0.35-point bottom rule per
+line; other border controls and custom tab stops produce support warnings.
+Native property warnings distinguish retained metadata from rendered behavior.
+These checks do not establish Microsoft Word or PowerPoint visual conformance.
+
+The command line accepts `--format pdf -o report.pdf` and
+`--format png -o report.png --dpi 144` (the single-dash forms are also accepted).
+PNG canvas dimensions round up to cover fractional page sizes. PNG writes
+`report-1.png`, `report-2.png`, and so on; an output directory uses
+`page` as the prefix. `--dpi` is valid only for PNG. Font paths resolve relative
+to the source file. Generation errors leave existing output untouched, and source
+paths cannot be used as output destinations, including generated PNG page names.
+
+### Time and animation
+
+A document carries the time at which it is rendered. The evaluator binds `time`
+to it before any source is read, and evaluates a deck a second time where the
+deck states a `render_at` and no time was given, since only an evaluation
+discovers that statement. Each frame of `--frames` is a complete evaluation and
+layout at its own time, so that a value computed from `time` changes with the
+effects.
+
+The appearance of an object at a time is an opacity, a displacement, a factor
+of enlargement and a turn, computed from its effects by one function for PDF
+and PNG. Slide layout applies a displacement to the
+page operations themselves. It encloses a faint, enlarged or turned object in
+a layer: PNG paints the layer on a surface of its own and composes it, and PDF
+writes a transparency group for a faint layer and a transformation otherwise.
+PPTX does not consult the time for its timing tree: it writes every effect,
+each starting with the slide after a delay equal to its start.
+
+### Installed-face discovery
+
+`FontResolver` supplies exact named font variants independently of source asset
+lookup. `SystemFontResolver` implements the narrow macOS catalogue for Aptos,
+Aptos Display, Arial and Courier New, checking Word resources before PowerPoint
+resources and system copies. Aptos Display uses the sorted Office cloud font
+cache. Font family and variant metadata must match; restricted embedding,
+collections and unsupported outlines are rejected before use. Proprietary fonts
+are read from the host and are not distributed with the crate.
+
+`TextMeasurer::new` remains independent of installed fonts. Its optional resolver
+is enabled with `with_font_resolver`. `render::plan` enables system discovery;
+`render::plan_with_fonts` accepts a custom resolver or `None` for portable fixture
+measurement. Explicit font declarations take precedence. Each session retains
+immutable font bytes and rejects conflicting bytes under one logical name, so
+measurement and painters cannot accidentally use different faces. The
+[installed-font tests](https://github.com/magisterai/mote-rs/blob/master/tests/installed_fonts.rs) exercise this through both PDF
+and PNG without requiring proprietary fonts on the test machine.
+
+## External links
+
+Inline `link` content and Markdown links share evaluation and retain their external
+URL, title, tooltip and target metadata. DOCX uses content-order relationships and
+the Hyperlink character style; PDF annotations use each positioned fragment's
+advance and full line height. PNG paints the same text and decorations. Metadata
+without an output effect remains documented separately. Fragment-only Markdown
+links lower to internal references, described below.
+
+[Link tests](https://github.com/magisterai/mote-rs/blob/master/tests/links.rs) compare three independently captured models and
+complete DOCX packages, validate argument/body rules, and check wrapped PDF link
+areas. Native PDF pixels and extracted destinations are checked independently;
+real Word rendering remains unreviewed.
+
+## Images
+
+`docx::emit_with_assets` accepts an asset resolver and referring source name,
+returning package bytes and warnings. `docx::emit` uses the current directory.
+Native planning freezes decoded/transformed pixels before either painter runs.
+PNG decoding reuses the existing library; JPEG and first-frame GIF decoding use
+narrow dependencies without unrelated format support. Input and transformed
+images have a 64-million-pixel allocation limit. Untransformed JPEG PDF resources
+preserve compressed source data and their grayscale, RGB or CMYK color space.
+
+[Image captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/images/README.md) cover model/package equality,
+image geometry, transforms, links, fallbacks and separate native raster output.
+
+## Tables
+
+The table, row and cell model supports Markdown pipe tables and explicit
+structure. A shared logical grid records row/column spans; DOCX modules separately
+handle property emission, width hints, nested content and conditional styles.
+Physical borders and cell defaults retain their authored precedence.
+
+Native table modules separately resolve column widths, cell content, shared
+physical edges, safe row fragments and placement. They use the existing text
+measurement and line layout, and return the same ordered page operations to PDF
+and PNG. Repeated headers, row/column spans, nested tables, images, lists and links
+participate in that layout. Speculative width measurement clones numbering state
+so it cannot consume a real list or heading number. Cell clipping applies to both
+painters; the PNG painter reuses one mask through nested clips.
+
+Conditional row styles supply missing cell defaults. First/last-column regions,
+column banding, table indent/cell spacing/layout selection, row height/rules and
+cell text direction/no-wrap are retained for editable DOCX but have no native
+effect and produce warnings. Cell shading covers the physical cell; paragraph
+bands and paragraph borders inside a cell are omitted, while run highlights paint.
+Oversized unsplittable rows warn about clipping; oversized merged groups without
+a safe continuation warn and fall back to individual rows.
+
+See [table captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/tables/README.md) for frozen model/package,
+geometry and native raster evidence, including the blocked repeated-header case.
+Microsoft Word visual review remains unreviewed.
+
+## Sections and running stories
+
+Explicit sections inherit document geometry and retain local page, margin, column,
+start, numbering and vertical-alignment properties. Header/footer declarations
+provide defaults or local overrides, including empty resets. Inherited stories
+retain declaration identity so anchor metadata counts each declaration once.
+DOCX writes section properties and independently related header/footer parts.
+
+Native layout owns geometry and story selection per physical page. Continuous
+sections share a page where their page size permits it. As in Word, the paragraph
+that carries a continuous section break occupies no height, every column of the
+next section begins below that paragraph's spacing after, and a multi-column
+section balances its final area only where a continuous section break ends it.
+Document text in an exact line sits on a baseline at four fifths of the line
+height, as in Word; slide and drawing text keep their present placement. Current/total page fields and page references
+use bounded pagination passes; authored models remain unchanged. Running text uses
+full-width header/footer bands, and overflow removes complete trailing lines with
+a warning. Native fields currently use decimal text, section vertical alignment
+is ignored, and parity/next-column section starts advance to a page. Story media
+and tables use explicit text fallbacks.
+
+[Section captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/sections-stories/README.md) cover 14 cases and
+41 pages, including mixed page sizes, section numbering restarts, column balancing,
+story inheritance, resets and overflow.
+
+## Anchors, references and captions
+
+Labels are unique across retained body and story declarations. References require
+a declared label and support forward targets, title/number/page/text selection,
+explicit fallback text and styled Markdown children. Replaced stories that were
+never used contribute no labels or references. Authored bookmarks occupy a separate
+Word namespace. Stable label names use SHA-256 suffixes; the focused `sha2`
+dependency supplies this hashing without default features.
+
+DOCX emits bookmark ranges, internal hyperlinks, editable REF/PAGEREF fields and
+caption SEQ fields. Native PDF emits internal GoTo actions at the placed body
+destination; PNG shares its text, styling and geometry. Page references use the
+displayed section page number. Unplaced targets retain visible text and warn
+without creating fabricated PDF links.
+
+Figures group existing blocks with one optional caption. Caption numbering shares
+counter formatting with headings and lists, supports independent sequences and
+restarts, and supplies inferred label title/number metadata. Native layout orders
+captions by position; DOCX retains authored order. Direct figure alignment applies
+to compatible children; `placement.align` is a DOCX-only fallback. Figure style
+and floating placement remain metadata. Native cells and running stories omit
+caption numbering even though those captions contribute to reference metadata;
+the resulting number mismatch is a documented, warned limitation.
+
+[Reference captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/references/README.md) cover seven cases and
+13 pages. [Caption captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/captions/README.md) cover ten cases
+and 12 pages. Tests compare complete models/packages, native geometry and native
+PNGs. PDF rasters matched at 144 DPI with zero changed pixels, and link rectangles,
+destination heights and target pages were independently compared. All captured
+native PDF pages were visually inspected. Microsoft Word review remains unreviewed.
+
+
+## Notes
+
+Footnotes and endnotes retain block bodies behind inline references. Markdown note
+definitions are collected before evaluation, evaluated lazily, cached, and checked
+for recursive use. DOCX writes independent note stories, automatic superscript
+reference markers, separator definitions, and per-story relationships. Nested notes
+and annotations in running stories retain visible text with warnings.
+
+Native note selection and measurement live in `layout::notes`, with separate flow
+and painting modules. Stable single-paragraph notes in one single-column section
+participate in body pagination. Footnote reservations reduce the available space
+for following text, images, and tables. Endnotes enter document flow and use distinct
+continuation separators. Note selection is recreated for each pagination pass;
+authored models remain unchanged. Unsupported contexts use visible, warned fallbacks.
+Oversized notes remain a warned limit. Endnote continuation may overlap footer text
+unless an explicit footer height is reserved.
+
+[Note captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/notes/README.md) cover eleven cases and 19 pages,
+with full model/package comparisons, geometry, PNGs, and a recorded PDF raster
+exception for negative off-page coordinates. Word review remains unreviewed.
+
+## Drawings and charts
+
+Positioned shapes emit editable Word DrawingML with text, preset geometry,
+transforms, fills, borders and shadows. Native shape paths and fitted text use
+shared measurement and the page painters. Line declarations retain connector
+geometry and markers in the model; document output does not paint them.
+See [shape captures](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/shape-text/README.md) for output limits.
+
+Charts resolve data, defaults and appearance once. DOCX writes editable chart
+parts with embedded workbooks for twelve kinds. Native document charts cover
+column/bar, stacked and percentage variants, line, area, stacked/percentage area,
+pie and doughnut. The shared geometry includes titles, legends, axes, grids and
+supported labels. Chart labels, signed percentage stacks and mismatched data
+lengths retain the limits recorded in the [chart checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md).
+Native table-cell charts use a visible `[chart]` or `[chart: title]` fallback
+with a diagnostic. Positioned presentation charts use
+the same geometry with deck theme colors and fonts.
+
+## Presentations
+
+`pptx::emit_with_assets` generates editable slides with positioned text, pictures,
+tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
+once in `presentation`; editable serializers and native layout consume that state.
+Shape XML, chart workbooks, image resources, font measurement and native painters
+reuse the document components. Text fitting computes shrink ratios and resized
+heights before serializing editable boxes. Source-relative font assets and image
+resources use the existing resolver and cache.
+
+Background images support contain, cover and stretch beneath foreground objects;
+a slide override replaces the entire deck background. Footer text, fixed or
+automatic dates and slide numbers occupy fixed footer frames and can be suppressed
+independently per slide. Automatic dates use the local calendar once per output,
+with a warning and UTC fallback if the local time zone is unavailable. PPTX keeps
+editable date/number fields and plain speaker notes; native slides paint the field
+values and omit notes. Notes use their own parts, relationships and master.
+
+The CLI accepts `--format pptx`. PDF/PNG selects slide layout for nonempty explicit
+presentation configuration, or with `--layout presentation`. `--layout document`
+selects document flow explicitly; ordinary Markdown remains document content.
+Presentation mode segments top-level headings/dividers and explicit slides,
+then resolves automatic content frames or built-in/custom named layouts. Slots
+materialize in layout order, followed by ordinary positioned objects. Layout
+inheritance resolves iteratively, with recursive property overrides, typed and
+required slots, removals and layout-level metadata. The authored model remains
+unchanged. `#slide[]` creates a blank slide. Text-box shadows use the shared
+DrawingML effect writer in PPTX. Native PDF/PNG preserves box geometry and text
+fitting while omitting the shadow with a diagnostic. Retained properties without
+an effect warn after inherited properties resolve.
+
+All eight built-ins adapt to slide dimensions. Custom declarations preserve their
+order, allow forward inheritance and replace repeated names in place. JSON values
+can declare slots; Lua can declare derived layouts and provide content. Empty Lua
+box round-trips currently prevent Lua slot declarations; the language chapter
+records this boundary. Source-relative images and fonts use the same resolver for
+inherited layouts and ordinary slides.
+
+Fixed captures compare complete models and canonical packages, including embedded
+chart workbooks, plus ordered native geometry and independent PNG output. The
+[text](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-text/README.md),
+[picture](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-images/README.md),
+[table](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-tables/README.md),
+[drawing](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-shapes/README.md),
+[chart](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-charts/README.md),
+[background](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-backgrounds/README.md) and
+[field/notes](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-fields/README.md),
+[automatic layout](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md),
+[Markdown decks](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-markdown/README.md),
+[built-in layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-layouts/README.md) and
+[custom layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-custom/README.md) capture guides record
+coverage, raster bounds and remaining output differences. The field cases also
+combine all supported positioned object kinds in one slide. These checks do not
+establish PowerPoint conformance; the new cases remain unreviewed in Office.
+
+
+## Scoped authoring and additional text forms
+
+Semantic inline directives retain underline patterns, strike kinds, highlight fills,
+small capitals and script intent. Editable outputs and native text use their own
+supported sizing and baseline mappings. Literal blocks, definition lists and document
+rules share existing paragraph flow; presentation dividers retain their existing
+slide-boundary or text-rule role.
+
+Element defaults are stored with lexical bindings, recursively merged before final
+normalization and captured by functions. Imports retain logical source identities
+for deferred data, fonts, backgrounds and diagnostics. CSV parsing uses a small
+strict parser within the data module and adds no dependency; header collisions,
+uneven records and string preservation are covered explicitly.
+
+[Semantic text](https://github.com/magisterai/mote-rs/blob/master/tests/semantic_formatting.rs), [block content](https://github.com/magisterai/mote-rs/blob/master/tests/block_content.rs),
+[defaults](https://github.com/magisterai/mote-rs/blob/master/tests/scoped_defaults.rs), [imports](https://github.com/magisterai/mote-rs/blob/master/tests/imports.rs) and
+[CSV](https://github.com/magisterai/mote-rs/blob/master/tests/csv.rs) have frozen models, complete package parts and independent
+native rasters. These captures do not replace real Word or PowerPoint review.
+## Equations and annotations
+
+The source parser lowers mathematical delimiters to the same `math` element as
+explicit calls and Lua constructors. Its normalized display property determines
+inline versus block content. `math` owns a bounded source parser, typed expression
+nodes and shared Office Math serialization; document and presentation writers
+supply their formatting context. Raw OMML is parsed and its root validated with
+`roxmltree`, reused from the existing dependency graph. Invalid XML stays visible
+with a diagnostic instead of entering an Office part. Native layout typesets the
+same expression nodes in `math::typesetting`, following the OpenType MATH table
+and TeX's atom spacing, into positioned glyphs and rules. A line treats the
+result as one unbreakable object, PDF output addresses the glyphs by number with
+a ToUnicode entry for each, and PNG output draws their outlines. Without a math
+font, native layout uses italic source text and warns.
+
+Standalone checkboxes reuse DOCX control allocation with task lists. General
+fields retain their instruction and cached name. Comments use an independent
+related story and package identities; running and annotation stories retain
+flattened comment text. Native document checkboxes use textual markers, general
+fields are omitted, and comments retain their body. Typed dates survive Lua and
+JSON projection. Metadata declarations merge document-wide values and map only
+the documented title/author fields.
+
+[Equation](https://github.com/magisterai/mote-rs/blob/master/tests/mathematics.rs), [helper](https://github.com/magisterai/mote-rs/blob/master/tests/value_helpers.rs),
+[annotation](https://github.com/magisterai/mote-rs/blob/master/tests/annotations.rs) and [fallback](https://github.com/magisterai/mote-rs/blob/master/tests/output_fallbacks.rs)
+regressions compare complete models and packages, immutable source hashes, font
+identities, every measured text fragment and native PNGs. Geometry uses a separate
+1e-8-point check. Chart cells and standalone document lines use documented visible
+fallbacks; supported output is generated with diagnostics instead of failing on
+those objects. Unicode closing-bracket/numeric-suffix context determines fragment
+boundaries before wrapping and pixel-origin rounding.
+
+### Authored content and output diagnostics
+
+Matched Markdown strikethrough lowers through the ordinary strike constructor;
+underlined headings retain their source marker while sharing the editable heading
+mapping. Numeric URL/path segments can break after a separator without splitting
+numeric sequences such as dates. Table-cell projections preserve quote and
+definition paragraph boundaries, and list-item before/after spacing remains
+independent of inherited cell defaults.
+
+Elements retain immutable source snapshots and byte spans for output diagnostics,
+separately from authored JSON and resource resolution. Tagged Lua elements preserve
+that provenance through content round-trips. DOCX collects warnings for known
+retained properties with no mapping, identifying the directive/property, source
+location and supported alternative. Existing fatal validation still rejects unknown
+properties, unresolved styles, invalid structure and unsupported values.
+
+---
+
+Previous: [Rendering coverage](coverage.md) · Next: [Agent guidance](agent-guidance.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

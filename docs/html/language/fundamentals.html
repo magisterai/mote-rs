@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentals · Mote</title>
+<meta name="description" content="Content, directives, arguments, attributes, nesting, Markdown equivalents, and a first length helper.">
+<link rel="alternate" type="text/markdown" href="fundamentals.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html" class="active" aria-current="page"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Foundations</p>
+<div class="title-row">
+<h1>Fundamentals</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="fundamentals.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/fundamentals.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Content, directives, arguments, attributes, nesting, Markdown equivalents, and a first length helper.</p>
+</header>
+<article class="prose">
+<p>Status: initial draft.</p>
+<p>Mote is a document language for describing content, structure, and formatting.
+<strong>Evaluation</strong> reads source and produces a <strong>document model</strong>: a structured
+representation of that content and its properties. Layout and output use this
+model later.</p>
+<h2 id="1-content-and-directives">1. Content and directives<a class="anchor" href="#1-content-and-directives" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <strong>block</strong> is a separate unit of document content. A paragraph is a block whose
+text flows together. <strong>Inline content</strong> occurs within a block: ordinary text is
+inline content, and formatting can apply to a smaller portion of that text.</p>
+<p>A <strong>directive</strong> is an explicit Mote instruction. Write <code>#</code> immediately followed
+by its name. A <strong>content body</strong> follows in square brackets. The <code>paragraph</code>
+directive creates a paragraph from one inline content body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Revenue increased.]</code></pre></div>
+<p>The paragraph contains “Revenue increased.” The brackets mark its body and are
+not part of the text.</p>
+<h2 id="2-arguments-and-attributes">2. Arguments and attributes<a class="anchor" href="#2-arguments-and-attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An <strong>argument</strong> is a value supplied to a directive inside parentheses. An
+<strong>attribute</strong> is a named property of the resulting element. Supply an attribute
+as a named argument using <code>name = value</code>. Names are unquoted; separate multiple
+arguments with commas. The general form is:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Text</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-text">#name(arguments)[content]</code></pre></div>
+<p>A <strong>heading</strong> is a block that identifies a part of a document. Its <code>level</code>
+attribute is a positive integer: level 1 is the top level, and level 2 is a
+subordinate level. An integer is written without quotes. The <code>heading</code> directive
+creates a heading from one inline content body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Quarterly report]</code></pre></div>
+<p>Here <code>level = 1</code> supplies the attribute and <code>[Quarterly report]</code> supplies the
+heading's text. Parentheses carry arguments; square brackets carry content.</p>
+<h2 id="3-nested-content">3. Nested content<a class="anchor" href="#3-nested-content" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>strong</code> directive creates an inline span requesting bold text. It takes one
+inline content body and needs no arguments. It can occur inside a paragraph:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Revenue increased by <span class="token-directive">#strong</span>[12%].]</code></pre></div>
+<p>The paragraph contains “Revenue increased by 12%.” Only “12%” belongs to the
+strong span. The inner closing bracket ends that span; the outer closing bracket
+ends the paragraph.</p>
+<h2 id="4-markdown-equivalents">4. Markdown equivalents<a class="anchor" href="#4-markdown-equivalents" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Markdown provides shorter forms for these same elements:</p>
+<ul>
+<li>A line beginning with <code>#</code> and a space creates a level-one heading. Additional
+hashes increase the level.</li>
+<li>Ordinary text becomes a paragraph. A blank line separates paragraphs.</li>
+<li>Text enclosed in <code>**</code> becomes strong inline content.</li>
+</ul>
+<p>With those rules, this source describes the heading and paragraph above:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-heading"># Quarterly report</span>
+
+Revenue increased by **12%**.</code></pre></div>
+<p>Markdown and directives share meaning and can be mixed. The space in
+<code># Quarterly report</code> distinguishes a Markdown heading from a directive name
+immediately following <code>#</code>.</p>
+<h2 id="5-property-objects-and-helpers">5. Property objects and helpers<a class="anchor" href="#5-property-objects-and-helpers" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Paragraphs have an <code>alignment</code> attribute specifying horizontal text alignment.
+The value <code>"center"</code> requests centred text. Quotes delimit a <strong>string</strong>, which is
+text used as a value; those quotes are not part of the value.</p>
+<p>The <code>spacing</code> attribute groups distances outside the paragraph. Its <code>before</code>
+field specifies space before the paragraph, and <code>after</code> specifies space after
+it. A <strong>property object</strong> groups such named fields inside braces, using
+comma-separated <code>name = value</code> entries.</p>
+<p>A <strong>helper</strong> is a function that returns a value. The <code>pt</code> helper takes one
+positional magnitude and constructs a length in points. A point is 1/72 of an
+inch. In <code>pt(12)</code>, the argument <code>12</code> supplies the magnitude by its position rather
+than by a name. Spacing requires non-negative lengths.</p>
+<p>When supplying an argument value, call a helper directly. In content, prefix it
+with <code>#</code> to insert its result as text. A length is written as its magnitude
+followed by its unit, so inserting <code>pt(12)</code> produces <code>12pt</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
+  alignment = &quot;center&quot;,
+  spacing = { after = pt(<span class="token-number">12</span>) }
+)[Spacing value: <span class="token-directive">#pt</span>(<span class="token-number">12</span>).]</code></pre></div>
+<p>This paragraph contains “Spacing value: 12pt.”, requests centre alignment, and
+records 12 points of space after it. Line breaks inside the argument list do not
+add text to its content body.</p>
+<p>Continue with <a href="syntax-and-values.html">Syntax and values</a> for the spelling of
+values, calls, and escapes, then <a href="basic-content.html">Basic content</a> for the
+contracts of these directives, attributes, and length helpers.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="index.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>The specification</span></a><a class="pager-next" href="syntax-and-values.html"><span class="pager-label">Next</span><span class="pager-title">Syntax and values<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/fundamentals.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-content-and-directives">1. Content and directives</a></li><li class="toc-level-2"><a href="#2-arguments-and-attributes">2. Arguments and attributes</a></li><li class="toc-level-2"><a href="#3-nested-content">3. Nested content</a></li><li class="toc-level-2"><a href="#4-markdown-equivalents">4. Markdown equivalents</a></li><li class="toc-level-2"><a href="#5-property-objects-and-helpers">5. Property objects and helpers</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Fundamentals
+
+> Content, directives, arguments, attributes, nesting, Markdown equivalents, and a first length helper.
+
+Status: initial draft.
+
+Mote is a document language for describing content, structure, and formatting.
+**Evaluation** reads source and produces a **document model**: a structured
+representation of that content and its properties. Layout and output use this
+model later.
+
+## 1. Content and directives
+
+A **block** is a separate unit of document content. A paragraph is a block whose
+text flows together. **Inline content** occurs within a block: ordinary text is
+inline content, and formatting can apply to a smaller portion of that text.
+
+A **directive** is an explicit Mote instruction. Write `#` immediately followed
+by its name. A **content body** follows in square brackets. The `paragraph`
+directive creates a paragraph from one inline content body:
+
+```mote
+#paragraph[Revenue increased.]
+```
+
+The paragraph contains “Revenue increased.” The brackets mark its body and are
+not part of the text.
+
+## 2. Arguments and attributes
+
+An **argument** is a value supplied to a directive inside parentheses. An
+**attribute** is a named property of the resulting element. Supply an attribute
+as a named argument using `name = value`. Names are unquoted; separate multiple
+arguments with commas. The general form is:
+
+```text
+#name(arguments)[content]
+```
+
+A **heading** is a block that identifies a part of a document. Its `level`
+attribute is a positive integer: level 1 is the top level, and level 2 is a
+subordinate level. An integer is written without quotes. The `heading` directive
+creates a heading from one inline content body:
+
+```mote
+#heading(level = 1)[Quarterly report]
+```
+
+Here `level = 1` supplies the attribute and `[Quarterly report]` supplies the
+heading's text. Parentheses carry arguments; square brackets carry content.
+
+## 3. Nested content
+
+The `strong` directive creates an inline span requesting bold text. It takes one
+inline content body and needs no arguments. It can occur inside a paragraph:
+
+```mote
+#paragraph[Revenue increased by #strong[12%].]
+```
+
+The paragraph contains “Revenue increased by 12%.” Only “12%” belongs to the
+strong span. The inner closing bracket ends that span; the outer closing bracket
+ends the paragraph.
+
+## 4. Markdown equivalents
+
+Markdown provides shorter forms for these same elements:
+
+- A line beginning with `#` and a space creates a level-one heading. Additional
+  hashes increase the level.
+- Ordinary text becomes a paragraph. A blank line separates paragraphs.
+- Text enclosed in `**` becomes strong inline content.
+
+With those rules, this source describes the heading and paragraph above:
+
+```mote
+# Quarterly report
+
+Revenue increased by **12%**.
+```
+
+Markdown and directives share meaning and can be mixed. The space in
+`# Quarterly report` distinguishes a Markdown heading from a directive name
+immediately following `#`.
+
+## 5. Property objects and helpers
+
+Paragraphs have an `alignment` attribute specifying horizontal text alignment.
+The value `"center"` requests centred text. Quotes delimit a **string**, which is
+text used as a value; those quotes are not part of the value.
+
+The `spacing` attribute groups distances outside the paragraph. Its `before`
+field specifies space before the paragraph, and `after` specifies space after
+it. A **property object** groups such named fields inside braces, using
+comma-separated `name = value` entries.
+
+A **helper** is a function that returns a value. The `pt` helper takes one
+positional magnitude and constructs a length in points. A point is 1/72 of an
+inch. In `pt(12)`, the argument `12` supplies the magnitude by its position rather
+than by a name. Spacing requires non-negative lengths.
+
+When supplying an argument value, call a helper directly. In content, prefix it
+with `#` to insert its result as text. A length is written as its magnitude
+followed by its unit, so inserting `pt(12)` produces `12pt`:
+
+```mote
+#paragraph(
+  alignment = "center",
+  spacing = { after = pt(12) }
+)[Spacing value: #pt(12).]
+```
+
+This paragraph contains “Spacing value: 12pt.”, requests centre alignment, and
+records 12 points of space after it. Line breaks inside the argument list do not
+add text to its content body.
+
+Continue with [Syntax and values](syntax-and-values.md) for the spelling of
+values, calls, and escapes, then [Basic content](basic-content.md) for the
+contracts of these directives, attributes, and length helpers.
+
+---
+
+Previous: [The specification](index.md) · Next: [Syntax and values](syntax-and-values.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

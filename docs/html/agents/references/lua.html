@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua · Mote</title>
+<meta name="description" content="Arithmetic, comparisons, string formatting and functions, with the --lua option.">
+<link rel="alternate" type="text/markdown" href="lua.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../../index.html">Guides</a><a href="../index.html" class="active">Agents</a><a href="../../language/index.html">Language reference</a><a href="../../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="../skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="text.html"><span>Text and paragraphs</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="page-setup.html"><span>Page setup and sections</span></a></li><li><a href="headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="lists.html"><span>Lists</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="images.html"><span>Images and figures</span></a></li><li><a href="notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="charts.html"><span>Charts</span></a></li><li><a href="shapes.html"><span>Shapes</span></a></li><li><a href="gantt.html"><span>Gantt charts</span></a></li><li><a href="slides.html"><span>Slides</span></a></li><li><a href="animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="data.html"><span>Data, conditions and loops</span></a></li><li><a href="lua.html" class="active" aria-current="page"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Data</p>
+<div class="title-row">
+<h1>Lua</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="lua.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/lua.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Arithmetic, comparisons, string formatting and functions, with the --lua option.</p>
+</header>
+<article class="prose">
+<p>The Lua 5.1 language supplies arithmetic, comparison, string formatting and
+functions. Lua is disabled unless the <code>--lua</code> option, or <code>enable_lua</code> in the
+library, enables it; a source that uses Lua fails to compile without it.</p>
+<h2 id="expressions">Expressions<a class="anchor" href="#expressions" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>With Lua enabled, an argument or binding value may be a Lua expression.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">sales</span> = json(<span class="token-string">&quot;sales.json&quot;</span>), <span class="token-property">north</span> = sales.regions[<span class="token-number">1</span>].revenue, <span class="token-property">south</span> = sales.regions[<span class="token-number">2</span>].revenue)
+<span class="token-directive">#let</span>(<span class="token-property">total</span> = north + south, <span class="token-property">share</span> = string.format(<span class="token-string">&quot;%.1f&quot;</span>, north / total * <span class="token-number">100</span>))
+
+Total revenue was <span class="token-directive">#total</span> million, of which North earned <span class="token-directive">#share</span>%.
+<span class="token-directive">#if</span>(north &gt; south)[North earned the larger part.]</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-lua-1-1.png" srcset="../../assets/examples/agents-references-lua-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>..</code> (concatenation), <code>==</code>, <code>~=</code>, <code>&lt;</code>,
+<code>&gt;</code>, <code>and</code>, <code>or</code> and <code>not</code>.</li>
+<li>An index in square brackets counts from one, as in <code>sales.regions[1]</code>; a
+dotted Mote path directly after a name, such as <code>sales.regions.0</code>, counts from
+zero.</li>
+<li>Every binding in scope is visible to Lua, and the value helpers, such as
+<code>format_number</code>, <code>upper</code> and the date helpers <code>days_between</code> and <code>add_days</code>,
+are Lua functions.</li>
+<li>An expression is not written inline in text: its value is bound with <code>#let</code> and
+the binding inserted.</li>
+</ul>
+<h2 id="functions">Functions<a class="anchor" href="#functions" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <code>#function</code> definition holds Lua statements and ends with <code>end</code>. Its result is
+inserted where the function is called; a final parameter named <code>body</code> receives
+the bracketed content of the call.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#function</span> percent(part, whole)
+  <span class="token-keyword">return</span> string.<span class="token-function">format</span>(<span class="token-string">&quot;%.1f%%&quot;</span>, part / whole * <span class="token-number">100</span>)
+<span class="token-keyword">end</span>
+<span class="token-directive">#function</span> callout(title, body)
+  <span class="token-keyword">return</span> {document.<span class="token-function">strong</span>(title), <span class="token-string">&quot;: &quot;</span>, body}
+<span class="token-keyword">end</span>
+
+North earned <span class="token-directive">#percent</span>(<span class="token-number">62</span>, <span class="token-number">109</span>) of revenue.
+
+<span class="token-directive">#paragraph</span>[<span class="token-directive">#callout</span>(<span class="token-string">&quot;Note&quot;</span>)[Figures are unaudited.]]</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-lua-2-1.png" srcset="../../assets/examples/agents-references-lua-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>A call accepts positional or named arguments: <code>#percent(whole = 109, part = 62)</code>.</li>
+<li>A function may return text, a number, a value, or content built with the
+<code>document</code> constructors, such as <code>document.paragraph</code>, <code>document.strong</code> or
+<code>document.table</code>; an array of content is inserted in order.</li>
+</ul>
+<h2 id="data-from-functions">Data from functions<a class="anchor" href="#data-from-functions" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A function may return an array or object of data. A binding holds the result
+for a loop, a table or a chart.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#function</span> column(rows, name)
+  <span class="token-keyword">local</span> values = {}
+  <span class="token-keyword">for</span> index, row <span class="token-keyword">in</span> <span class="token-function">ipairs</span>(rows) <span class="token-keyword">do</span> values[index] = row[name] <span class="token-keyword">end</span>
+  <span class="token-keyword">return</span> values
+<span class="token-keyword">end</span>
+<span class="token-directive">#let</span>(<span class="token-property">rows</span> = csv(<span class="token-string">&quot;sales.csv&quot;</span>))
+<span class="token-directive">#let</span>(<span class="token-property">regions</span> = column(rows, <span class="token-string">&quot;region&quot;</span>), <span class="token-property">revenue</span> = column(rows, <span class="token-string">&quot;revenue&quot;</span>))
+
+<span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;bar&quot;</span>, <span class="token-property">title</span> = <span class="token-string">&quot;Revenue&quot;</span>, <span class="token-property">data</span> = { <span class="token-property">categories</span> = regions, <span class="token-property">values</span> = revenue })</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-lua-3-1.png" srcset="../../assets/examples/agents-references-lua-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>A function call may stand inside a larger expression, such as
+<code>{ categories = column(rows, "region"), values = revenue }</code>: the bindings
+visible at the expression remain visible after the call.</li>
+<li>A function body sees the bindings made before its definition, and sees them
+still after it calls another function.</li>
+</ul>
+<h2 id="libraries">Libraries<a class="anchor" href="#libraries" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>The <code>string</code> functions are <code>format</code>, <code>len</code>, <code>sub</code>, <code>upper</code>, <code>lower</code>, <code>rep</code>,
+<code>reverse</code>, <code>byte</code> and <code>char</code>, also available as methods: <code>("x"):upper()</code>. The
+function <code>string.format</code> supports <code>%d</code>, <code>%i</code>, <code>%x</code>, <code>%X</code>, <code>%e</code>, <code>%E</code>, <code>%f</code>,
+<code>%g</code>, <code>%G</code>, <code>%s</code> and <code>%%</code>, with the flags <code>-</code>, <code>0</code>, <code>+</code> and space and widths of
+up to two digits.</li>
+<li>The <code>math</code> library is complete except for <code>random</code> and <code>randomseed</code>.</li>
+<li>The base functions <code>type</code>, <code>tostring</code>, <code>tonumber</code>, <code>pairs</code>, <code>ipairs</code>, <code>pcall</code>,
+<code>select</code>, <code>unpack</code> and <code>error</code> are available.</li>
+</ul>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>The pattern functions <code>string.find</code>, <code>string.match</code>, <code>string.gmatch</code> and
+<code>string.gsub</code> are not available, nor are the <code>table</code>, <code>os</code>, <code>io</code>, <code>debug</code> and
+<code>coroutine</code> libraries, <code>require</code>, <code>load</code> or <code>print</code>.</li>
+<li>A compilation may spend ten seconds in Lua, adjustable with <code>--lua-timeout</code>,
+and allocate 256 MiB. A <code>pcall</code> does not catch the error of that limit.</li>
+<li>A Lua table that is not a contiguous array becomes an object, and an empty
+table an empty object.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="data.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Data, conditions and loops</span></a><a class="pager-next" href="../../language/index.html"><span class="pager-label">Next</span><span class="pager-title">The specification<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/lua.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#expressions">Expressions</a></li><li class="toc-level-2"><a href="#functions">Functions</a></li><li class="toc-level-2"><a href="#data-from-functions">Data from functions</a></li><li class="toc-level-2"><a href="#libraries">Libraries</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Lua
+
+> Arithmetic, comparisons, string formatting and functions, with the --lua option.
+
+The Lua 5.1 language supplies arithmetic, comparison, string formatting and
+functions. Lua is disabled unless the `--lua` option, or `enable_lua` in the
+library, enables it; a source that uses Lua fails to compile without it.
+
+## Expressions
+
+With Lua enabled, an argument or binding value may be a Lua expression.
+
+```mote lua
+#let(sales = json("sales.json"), north = sales.regions[1].revenue, south = sales.regions[2].revenue)
+#let(total = north + south, share = string.format("%.1f", north / total * 100))
+
+Total revenue was #total million, of which North earned #share%.
+#if(north > south)[North earned the larger part.]
+```
+
+- The operators are `+`, `-`, `*`, `/`, `..` (concatenation), `==`, `~=`, `<`,
+  `>`, `and`, `or` and `not`.
+- An index in square brackets counts from one, as in `sales.regions[1]`; a
+  dotted Mote path directly after a name, such as `sales.regions.0`, counts from
+  zero.
+- Every binding in scope is visible to Lua, and the value helpers, such as
+  `format_number`, `upper` and the date helpers `days_between` and `add_days`,
+  are Lua functions.
+- An expression is not written inline in text: its value is bound with `#let` and
+  the binding inserted.
+
+## Functions
+
+A `#function` definition holds Lua statements and ends with `end`. Its result is
+inserted where the function is called; a final parameter named `body` receives
+the bracketed content of the call.
+
+```mote lua
+#function percent(part, whole)
+  return string.format("%.1f%%", part / whole * 100)
+end
+#function callout(title, body)
+  return {document.strong(title), ": ", body}
+end
+
+North earned #percent(62, 109) of revenue.
+
+#paragraph[#callout("Note")[Figures are unaudited.]]
+```
+
+- A call accepts positional or named arguments: `#percent(whole = 109, part = 62)`.
+- A function may return text, a number, a value, or content built with the
+  `document` constructors, such as `document.paragraph`, `document.strong` or
+  `document.table`; an array of content is inserted in order.
+
+## Data from functions
+
+A function may return an array or object of data. A binding holds the result
+for a loop, a table or a chart.
+
+```mote lua
+#function column(rows, name)
+  local values = {}
+  for index, row in ipairs(rows) do values[index] = row[name] end
+  return values
+end
+#let(rows = csv("sales.csv"))
+#let(regions = column(rows, "region"), revenue = column(rows, "revenue"))
+
+#chart(kind = "bar", title = "Revenue", data = { categories = regions, values = revenue })
+```
+
+- A function call may stand inside a larger expression, such as
+  `{ categories = column(rows, "region"), values = revenue }`: the bindings
+  visible at the expression remain visible after the call.
+- A function body sees the bindings made before its definition, and sees them
+  still after it calls another function.
+
+## Libraries
+
+- The `string` functions are `format`, `len`, `sub`, `upper`, `lower`, `rep`,
+  `reverse`, `byte` and `char`, also available as methods: `("x"):upper()`. The
+  function `string.format` supports `%d`, `%i`, `%x`, `%X`, `%e`, `%E`, `%f`,
+  `%g`, `%G`, `%s` and `%%`, with the flags `-`, `0`, `+` and space and widths of
+  up to two digits.
+- The `math` library is complete except for `random` and `randomseed`.
+- The base functions `type`, `tostring`, `tonumber`, `pairs`, `ipairs`, `pcall`,
+  `select`, `unpack` and `error` are available.
+
+## Limits
+
+- The pattern functions `string.find`, `string.match`, `string.gmatch` and
+  `string.gsub` are not available, nor are the `table`, `os`, `io`, `debug` and
+  `coroutine` libraries, `require`, `load` or `print`.
+- A compilation may spend ten seconds in Lua, adjustable with `--lua-timeout`,
+  and allocate 256 MiB. A `pcall` does not catch the error of that limit.
+- A Lua table that is not a contiguous array becomes an object, and an empty
+  table an empty object.
+
+---
+
+Previous: [Data, conditions and loops](data.md) · Next: [The specification](../../language/index.md) · Index of every page: [llms.txt](../../llms.txt)
+</script>
+</body>
+</html>

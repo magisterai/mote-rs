@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts · Mote</title>
+<meta name="description" content="Chart data, kinds, dimensions, appearance, legends and labels.">
+<link rel="alternate" type="text/markdown" href="charts.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html" class="active" aria-current="page"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Charts</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="charts.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/charts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Chart data, kinds, dimensions, appearance, legends and labels.</p>
+</header>
+<article class="prose">
+<p>A <strong>chart</strong> is a block element that associates categories and numeric series with
+a chart kind and appearance properties. <code>chart</code> takes named arguments, requires
+a <code>data</code> property table, and accepts no content body or positional arguments.
+The evaluated model retains chart data and normalized formatting attributes.
+Output support is recorded separately in the <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md">chart checklist</a>.</p>
+<h2 id="data-and-chart-kinds">Data and chart kinds<a class="anchor" href="#data-and-chart-kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <strong>category</strong> labels a position in a series. A <strong>series</strong> has a name and an ordered
+array of values. The conventional data form uses <code>categories</code> for the category
+array and <code>series</code> for an array of property tables; each series table contains
+<code>name</code> and <code>values</code>. Values can come from the bindings, JSON resources, or Lua
+constructors defined in earlier chapters.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">title</span> = <span class="token-string">&quot;Quarterly revenue&quot;</span>, <span class="token-property">data</span> = {
+  categories = {&quot;Q1&quot;, &quot;Q2&quot;},
+  series = {{name = &quot;Revenue&quot;, values = {10, 12}}}
+})</code></pre></div>
+<p>This produces one chart element with no children. Its data retains both labels
+and the named values array. Data contents are not normalized during evaluation:
+strings remain strings, array lengths remain unchanged, and extra data fields are
+retained. Model acceptance alone does not validate that data can be plotted.</p>
+<p>The kinds are <code>column</code>, <code>bar</code>, <code>line</code>, <code>pie</code>, <code>doughnut</code>, <code>stacked_column</code>,
+<code>stacked_bar</code>, <code>percent_stacked_column</code>, <code>percent_stacked_bar</code>, <code>area</code>,
+<code>stacked_area</code>, and <code>percent_stacked_area</code>. Kind names are case-sensitive.
+An omitted kind remains absent in the evaluated model and selects <code>column</code> when
+resolved for output. Data interpretation is separate from argument normalization.</p>
+<h2 id="resolving-data">Resolving data<a class="anchor" href="#resolving-data" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>data.categories</code> supplies category labels; <code>data.labels</code> is used when categories
+is not an array. Category values become text without trimming. When the selected
+array is empty or absent, labels <code>1</code>, <code>2</code>, and so on cover the longest series.</p>
+<p><code>data.series</code> supplies ordered series tables. Entries without a <code>values</code> array are
+skipped. Series names are trimmed; an empty or absent name becomes <code>Series N</code>,
+where N is the entry's original one-based position. If <code>series</code> is not an array,
+<code>data.values</code> supplies one series named by <code>data.name</code>, defaulting to <code>Series 1</code>.
+An existing series array takes precedence over this shorthand, even when empty.</p>
+<p>Numeric values remain numeric; numeric text is parsed after trimming. Other
+unparseable values become zero. Non-finite values are rejected during output.</p>
+<p>A chart that loses data by these rules is still drawn, and every output reports
+the loss by a warning: a <code>categories</code> or <code>labels</code> member where neither is an
+array, a <code>series</code> entry that is not a table with a <code>values</code> array, a <code>series</code> or
+<code>values</code> member that leaves the chart without a series because it is not an
+array, and a value that is not numeric.
+Arrays retain their different lengths. Editable workbook columns preserve exactly
+the supplied category and series entries, matching their chart caches; missing
+cells stay absent. Native Cartesian plots use zero for a missing category value
+and ignore values beyond the category labels.</p>
+<h2 id="dimensions-and-appearance">Dimensions and appearance<a class="anchor" href="#dimensions-and-appearance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>title</code> accepts a string or number and normalizes it to text. A title object
+instead supplies <code>text</code> together with optional formatting: <code>size</code> (a length),
+<code>bold</code> and <code>italic</code> (booleans), <code>color</code> (a hex color), and <code>font</code> (a typeface
+name). An omitted field keeps the default title formatting.</p>
+<p>Chart text defaults to the body typeface and the text colour: Aptos and black in
+a Word document, and the theme's body font and dark text colour on a slide. The
+default sizes are those of the chart style that Office gives a new chart: 14
+points for the chart title, 10 points for an axis title and 9 points for a
+label. Editable output writes the typeface, the colour and the size into the
+chart's text properties and into every title run, since Office otherwise draws a
+title run at 18 points in its own default typeface.</p>
+<p>A <strong>label</strong> of a chart is an axis tick label, a category label, a legend entry
+or a data label. <code>text</code> accepts a property table whose only member is <code>size</code>, a
+positive length with a unit, as in <code>text = {size = pt(14)}</code>; the size replaces
+the default of 9 points for every label. The chart title and the axis titles
+are not labels and keep their own sizes. Any other member of the table is
+retained without effect, and output reports it in a warning; a value that is
+not a property table is a type error.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>,
+       title = {text = &quot;Live coral cover&quot;, size = pt(<span class="token-number">13</span>), bold = true, color = &quot;#0b3b4f&quot;},
+       data = {categories = {&quot;North&quot;, &quot;South&quot;}, series = {{name = &quot;2026&quot;, values = {26, 27}}}})</code></pre></div>
+<p>A chart without a title has no title area: editable output marks the automatic
+title as deleted, and native output gives the space to the plot. <code>width</code> and <code>height</code>
+use the established non-negative length rules; explicit units avoid ambiguity
+between output coordinate systems. Chart dimensions default to 6 inches by 3.5
+inches; unitless drawing dimensions use EMUs (914,400 per inch).
+<code>background</code> accepts a hex color.</p>
+<p><code>colors</code> accepts an array of colors or a property table of colors. Every member
+is normalized, including additional property-table keys. <code>axis</code> accepts a property
+table and retains its contents unchanged, apart from the range of the value axis
+defined below. <code>style</code> accepts a string and is retained;
+its presence does not establish a formatting effect. Arrays choose colors in
+order. Property tables use consecutive <code>series1</code>, <code>series2</code>, and so on, stopping
+at the first missing entry. Remaining colors use the repeating palette <code>#2563EB</code>,
+<code>#059669</code>, <code>#D97706</code>, <code>#DC2626</code>, <code>#7C3AED</code>, <code>#0891B2</code>. Pie and doughnut colors
+apply to points in the first series. Axis tables use <code>category.title</code> and
+<code>value.title</code>, with <code>name</code> as a fallback for an empty title. An axis title
+accepts a string or a title object with the members and rules of the chart
+<code>title</code>, as in <code>axis = {value = {title = {text = "Tonnes", size = pt(12), bold = true}}}</code>; an omitted <code>size</code> is 10 points.</p>
+<p>The value axis has an automatic range, chosen from the data. The automatic
+range starts at zero and extends beyond the value farthest from zero. If the
+values all have one sign, are not all equal, and differ by no more than a sixth
+of the magnitude of the value farthest from zero, the range instead starts
+beyond the value nearest zero by half that difference, moved outward to a whole
+number of steps, as in Office. A stacked kind is judged by the running totals of
+each category in place of its values, and a percentage-stacked kind is exempt. A
+stated minimum of zero restores the start at zero. A stated range
+replaces the automatic one: <code>axis.value.minimum</code> and <code>axis.value.maximum</code> each accept a finite
+number, or a string that is one, and normalize to a number. Either may be given
+alone, and the other bound then remains automatic. If both are given, the
+minimum must be less than the maximum. A value that is not a finite number, or a
+minimum not less than the maximum, is an error. The step between labelled values
+is automatic and is chosen for the range in force, unless <code>axis.value.step</code>
+states it. The step is a positive finite number, or a string that is one; any
+other value is an error. The step is the distance between labelled values and
+between major gridlines, and may be stated with or without a bound. The first
+labelled value is the minimum, and the last is the greatest that does not exceed
+the maximum. An unstated bound beside a stated step is the automatic bound moved
+outward to a whole number of steps. A stated step may divide the range in force
+into no more than 100 intervals: a finer step is an error when both bounds are
+stated, and otherwise an error of PDF and PNG output, where the range follows
+from the data.
+The category axis crosses the value axis at zero, or at the bound nearer zero if
+the range excludes zero.</p>
+<p>A stated range may exclude data. A bar, line or area is then drawn only where it
+lies within the range, and ends at the edge of the plot. A line marker or data
+label belongs to a value within the range; the data label of a bar is drawn if
+any part of the bar lies within the range, and is placed inside the end of a bar
+that reaches a stated bound. A stated range does not change with the data, so
+that charts with different data share one scale.</p>
+<p>The percentage-stacked kinds have a fixed percentage scale, and the pie and
+doughnut kinds have no value axis. A range or step stated for one of these kinds is
+retained in the model, has no effect on output, and is reported by a warning in
+PPTX, PDF and PNG output.</p>
+<p>PDF and PNG output reduces a category label, a value axis label, a legend entry
+or a data label that does not fit its place, so that the label is smaller than
+the label size of its chart. One warning for each chart names the chart and the
+kinds of label that were reduced. A shorter label, a wider chart or a smaller
+<code>text.size</code> removes the reduction.</p>
+<p><code>border</code> accepts a boolean, color, or property table. Its table form normalizes
+<code>enabled</code> as a boolean, <code>color</code> as a color, and <code>width</code> as a length. <code>plot_area</code>
+accepts a boolean or property table; its table normalizes <code>background</code>, <code>fill</code>,
+and <code>color</code> as colors, and <code>border</code> by the same border rules. Chart and plot areas default to no fill
+and no border. An enabled border defaults to one point and <code>#D1D5DB</code>. In a plot
+area table, the first nonempty background/fill/color supplies its fill. A boolean
+plot area has no appearance effect.</p>
+<p><code>gridlines</code> accepts a boolean or property table. Its table normalizes <code>major</code> and
+<code>minor</code> as booleans, <code>color</code> as a color, and <code>width</code> as a length. <code>gap_width</code> and
+<code>overlap</code> accept signed integers or integer strings and normalize to numbers;
+evaluation does not apply an output-specific percentage range. Editable bar and
+column charts confine the gap to the range from 0 to 500 and the overlap to the
+range from -100 to 100, which are the ranges of the chart format; stacked
+variants default to 100% overlap. Omitted gridlines enable major lines and disable
+minor lines; a boolean controls major lines.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">data</span> = {<span class="token-property">categories</span> = {<span class="token-string">&quot;A&quot;</span>, <span class="token-string">&quot;B&quot;</span>}, <span class="token-property">series</span> = {{<span class="token-property">values</span> = {<span class="token-number">4</span>, <span class="token-number">7</span>}}}},
+       width = inch(<span class="token-number">6</span>), height = inch(<span class="token-number">3</span>),
+       colors = {&quot;#2563eb&quot;, &quot;#059669&quot;}, background = &quot;<span class="token-directive">#fff</span>&quot;,
+       border = {color = &quot;<span class="token-directive">#cbd5e1</span>&quot;, width = pt(<span class="token-number">1</span>)},
+       plot_area = {fill = &quot;<span class="token-directive">#f8fafc</span>&quot;, border = false},
+       gridlines = {major = true, minor = false}, gap_width = &quot;75&quot;, overlap = -25)</code></pre></div>
+<p>The model retains typed dimensions, normalized colors, the nested property tables,
+and numeric gap/overlap values. Additional nested metadata is retained without an
+implied formatting effect.</p>
+<p>The lines of a chart follow the default style of an Office chart. A gridline
+without an authored color or width is drawn in <code>#D9D9D9</code> at three quarters of a
+point; an authored color or width replaces the corresponding default. The
+category axis is a line of the same color and width, the value axis has no line,
+and neither axis has tick marks. An axis label takes the chart's text color with
+its luminance scaled to 65% and raised by 35%, which is <code>#595959</code> for black text;
+a document chart uses black text, and a slide chart uses the deck's <code>text</code> theme
+color.</p>
+<h2 id="legend-and-labels">Legend and labels<a class="anchor" href="#legend-and-labels" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>legend</code> accepts a boolean, the strings <code>true</code> or <code>false</code>, a position string, or a
+property table. Input positions are <code>right</code>, <code>left</code>, <code>top</code>, and <code>bottom</code>; they
+normalize to <code>r</code>, <code>l</code>, <code>t</code>, and <code>b</code>. The shortened forms are model values and are
+not accepted as legend input positions. Without a legend attribute, pie and
+doughnut charts show a legend, and other charts show one when more than one series
+exists. Line and area kinds place it at the top; others use the bottom. A legend
+table defaults to enabled and normalizes <code>enabled</code> as a
+boolean and <code>position</code> by the same position rules.</p>
+<p><code>data_labels</code> accepts a boolean or property table. Its table normalizes <code>enabled</code>,
+<code>value</code>, <code>category</code>, <code>series</code>, <code>percent</code>, and <code>percentage</code> as booleans. Both percentage
+keys remain distinct in the model and either can enable percentages. A true
+boolean enables value labels. A property table defaults to enabled; when it
+selects no value/category/series/percentage component, value labels are enabled.
+Position names normalize as follows; each
+normalized value is also accepted as label input.</p>
+<div class="table-wrap"><table><thead><tr><th>Label position</th><th>Normalized value</th></tr></thead><tbody>
+<tr><td><code>center</code></td><td><code>ctr</code></td></tr>
+<tr><td><code>inside_base</code></td><td><code>inBase</code></td></tr>
+<tr><td><code>inside_end</code></td><td><code>inEnd</code></td></tr>
+<tr><td><code>outside_end</code></td><td><code>outEnd</code></td></tr>
+<tr><td><code>best_fit</code></td><td><code>bestFit</code></td></tr>
+<tr><td><code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td><td><code>l</code>, <code>r</code>, <code>t</code>, <code>b</code></td></tr>
+</tbody></table>
+</div>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">data</span> = {<span class="token-property">series</span> = {{<span class="token-property">name</span> = <span class="token-string">&quot;Total&quot;</span>, <span class="token-property">values</span> = {<span class="token-number">4</span>, <span class="token-number">7</span>}}}},
+       legend = {enabled = true, position = &quot;bottom&quot;},
+       data_labels = {value = true, category = true, position = &quot;outside_end&quot;})</code></pre></div>
+<p>The legend position becomes <code>b</code> and label position becomes <code>outEnd</code>. These are
+normalized authoring intentions; output support does not follow from storing them.</p>
+<p>Native output sets a pie's labels just inside the circle on each sector's middle
+ray, and a doughnut's within its ring. A label may cross into a neighbouring
+sector, as Office's best fit allows. If two labels would overlap, or a pie label
+would leave the circle, the labels move into columns beside the chart with leader
+lines.</p>
+<h2 id="overrides-and-constructors">Overrides and constructors<a class="anchor" href="#overrides-and-constructors" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>As with other content directives, named arguments are type-checked before
+<code>properties</code> overrides are merged. The resulting designated formatting fields
+are then normalized. <code>data</code> must be supplied as a named argument even when a
+<code>properties</code> table also contains it. Data contents, and axis contents other than the range of
+the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.</p>
+<p>With Lua enabled, <code>document.chart</code> constructs the same element from a property
+table. It accepts no body arguments. Its data can use previously loaded JSON
+objects without a second parsing or conversion rule.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="drawings.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Shapes and lines</span></a><a class="pager-next" href="presentations.html"><span class="pager-label">Next</span><span class="pager-title">Presentations and positioned boxes<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/charts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#data-and-chart-kinds">Data and chart kinds</a></li><li class="toc-level-2"><a href="#resolving-data">Resolving data</a></li><li class="toc-level-2"><a href="#dimensions-and-appearance">Dimensions and appearance</a></li><li class="toc-level-2"><a href="#legend-and-labels">Legend and labels</a></li><li class="toc-level-2"><a href="#overrides-and-constructors">Overrides and constructors</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Charts
+
+> Chart data, kinds, dimensions, appearance, legends and labels.
+
+A **chart** is a block element that associates categories and numeric series with
+a chart kind and appearance properties. `chart` takes named arguments, requires
+a `data` property table, and accepts no content body or positional arguments.
+The evaluated model retains chart data and normalized formatting attributes.
+Output support is recorded separately in the [chart checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md).
+
+## Data and chart kinds
+
+A **category** labels a position in a series. A **series** has a name and an ordered
+array of values. The conventional data form uses `categories` for the category
+array and `series` for an array of property tables; each series table contains
+`name` and `values`. Values can come from the bindings, JSON resources, or Lua
+constructors defined in earlier chapters.
+
+```mote
+#chart(kind = "column", title = "Quarterly revenue", data = {
+  categories = {"Q1", "Q2"},
+  series = {{name = "Revenue", values = {10, 12}}}
+})
+```
+
+This produces one chart element with no children. Its data retains both labels
+and the named values array. Data contents are not normalized during evaluation:
+strings remain strings, array lengths remain unchanged, and extra data fields are
+retained. Model acceptance alone does not validate that data can be plotted.
+
+The kinds are `column`, `bar`, `line`, `pie`, `doughnut`, `stacked_column`,
+`stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
+`stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+An omitted kind remains absent in the evaluated model and selects `column` when
+resolved for output. Data interpretation is separate from argument normalization.
+
+## Resolving data
+
+`data.categories` supplies category labels; `data.labels` is used when categories
+is not an array. Category values become text without trimming. When the selected
+array is empty or absent, labels `1`, `2`, and so on cover the longest series.
+
+`data.series` supplies ordered series tables. Entries without a `values` array are
+skipped. Series names are trimmed; an empty or absent name becomes `Series N`,
+where N is the entry's original one-based position. If `series` is not an array,
+`data.values` supplies one series named by `data.name`, defaulting to `Series 1`.
+An existing series array takes precedence over this shorthand, even when empty.
+
+Numeric values remain numeric; numeric text is parsed after trimming. Other
+unparseable values become zero. Non-finite values are rejected during output.
+
+A chart that loses data by these rules is still drawn, and every output reports
+the loss by a warning: a `categories` or `labels` member where neither is an
+array, a `series` entry that is not a table with a `values` array, a `series` or
+`values` member that leaves the chart without a series because it is not an
+array, and a value that is not numeric.
+Arrays retain their different lengths. Editable workbook columns preserve exactly
+the supplied category and series entries, matching their chart caches; missing
+cells stay absent. Native Cartesian plots use zero for a missing category value
+and ignore values beyond the category labels.
+
+## Dimensions and appearance
+
+`title` accepts a string or number and normalizes it to text. A title object
+instead supplies `text` together with optional formatting: `size` (a length),
+`bold` and `italic` (booleans), `color` (a hex color), and `font` (a typeface
+name). An omitted field keeps the default title formatting.
+
+Chart text defaults to the body typeface and the text colour: Aptos and black in
+a Word document, and the theme's body font and dark text colour on a slide. The
+default sizes are those of the chart style that Office gives a new chart: 14
+points for the chart title, 10 points for an axis title and 9 points for a
+label. Editable output writes the typeface, the colour and the size into the
+chart's text properties and into every title run, since Office otherwise draws a
+title run at 18 points in its own default typeface.
+
+A **label** of a chart is an axis tick label, a category label, a legend entry
+or a data label. `text` accepts a property table whose only member is `size`, a
+positive length with a unit, as in `text = {size = pt(14)}`; the size replaces
+the default of 9 points for every label. The chart title and the axis titles
+are not labels and keep their own sizes. Any other member of the table is
+retained without effect, and output reports it in a warning; a value that is
+not a property table is a type error.
+
+```mote
+#chart(kind = "column",
+       title = {text = "Live coral cover", size = pt(13), bold = true, color = "#0b3b4f"},
+       data = {categories = {"North", "South"}, series = {{name = "2026", values = {26, 27}}}})
+```
+
+A chart without a title has no title area: editable output marks the automatic
+title as deleted, and native output gives the space to the plot. `width` and `height`
+use the established non-negative length rules; explicit units avoid ambiguity
+between output coordinate systems. Chart dimensions default to 6 inches by 3.5
+inches; unitless drawing dimensions use EMUs (914,400 per inch).
+`background` accepts a hex color.
+
+`colors` accepts an array of colors or a property table of colors. Every member
+is normalized, including additional property-table keys. `axis` accepts a property
+table and retains its contents unchanged, apart from the range of the value axis
+defined below. `style` accepts a string and is retained;
+its presence does not establish a formatting effect. Arrays choose colors in
+order. Property tables use consecutive `series1`, `series2`, and so on, stopping
+at the first missing entry. Remaining colors use the repeating palette `#2563EB`,
+`#059669`, `#D97706`, `#DC2626`, `#7C3AED`, `#0891B2`. Pie and doughnut colors
+apply to points in the first series. Axis tables use `category.title` and
+`value.title`, with `name` as a fallback for an empty title. An axis title
+accepts a string or a title object with the members and rules of the chart
+`title`, as in `axis = {value = {title = {text = "Tonnes", size = pt(12), bold =
+true}}}`; an omitted `size` is 10 points.
+
+The value axis has an automatic range, chosen from the data. The automatic
+range starts at zero and extends beyond the value farthest from zero. If the
+values all have one sign, are not all equal, and differ by no more than a sixth
+of the magnitude of the value farthest from zero, the range instead starts
+beyond the value nearest zero by half that difference, moved outward to a whole
+number of steps, as in Office. A stacked kind is judged by the running totals of
+each category in place of its values, and a percentage-stacked kind is exempt. A
+stated minimum of zero restores the start at zero. A stated range
+replaces the automatic one: `axis.value.minimum` and `axis.value.maximum` each accept a finite
+number, or a string that is one, and normalize to a number. Either may be given
+alone, and the other bound then remains automatic. If both are given, the
+minimum must be less than the maximum. A value that is not a finite number, or a
+minimum not less than the maximum, is an error. The step between labelled values
+is automatic and is chosen for the range in force, unless `axis.value.step`
+states it. The step is a positive finite number, or a string that is one; any
+other value is an error. The step is the distance between labelled values and
+between major gridlines, and may be stated with or without a bound. The first
+labelled value is the minimum, and the last is the greatest that does not exceed
+the maximum. An unstated bound beside a stated step is the automatic bound moved
+outward to a whole number of steps. A stated step may divide the range in force
+into no more than 100 intervals: a finer step is an error when both bounds are
+stated, and otherwise an error of PDF and PNG output, where the range follows
+from the data.
+The category axis crosses the value axis at zero, or at the bound nearer zero if
+the range excludes zero.
+
+A stated range may exclude data. A bar, line or area is then drawn only where it
+lies within the range, and ends at the edge of the plot. A line marker or data
+label belongs to a value within the range; the data label of a bar is drawn if
+any part of the bar lies within the range, and is placed inside the end of a bar
+that reaches a stated bound. A stated range does not change with the data, so
+that charts with different data share one scale.
+
+The percentage-stacked kinds have a fixed percentage scale, and the pie and
+doughnut kinds have no value axis. A range or step stated for one of these kinds is
+retained in the model, has no effect on output, and is reported by a warning in
+PPTX, PDF and PNG output.
+
+PDF and PNG output reduces a category label, a value axis label, a legend entry
+or a data label that does not fit its place, so that the label is smaller than
+the label size of its chart. One warning for each chart names the chart and the
+kinds of label that were reduced. A shorter label, a wider chart or a smaller
+`text.size` removes the reduction.
+
+`border` accepts a boolean, color, or property table. Its table form normalizes
+`enabled` as a boolean, `color` as a color, and `width` as a length. `plot_area`
+accepts a boolean or property table; its table normalizes `background`, `fill`,
+and `color` as colors, and `border` by the same border rules. Chart and plot areas default to no fill
+and no border. An enabled border defaults to one point and `#D1D5DB`. In a plot
+area table, the first nonempty background/fill/color supplies its fill. A boolean
+plot area has no appearance effect.
+
+`gridlines` accepts a boolean or property table. Its table normalizes `major` and
+`minor` as booleans, `color` as a color, and `width` as a length. `gap_width` and
+`overlap` accept signed integers or integer strings and normalize to numbers;
+evaluation does not apply an output-specific percentage range. Editable bar and
+column charts confine the gap to the range from 0 to 500 and the overlap to the
+range from -100 to 100, which are the ranges of the chart format; stacked
+variants default to 100% overlap. Omitted gridlines enable major lines and disable
+minor lines; a boolean controls major lines.
+
+```mote
+#chart(data = {categories = {"A", "B"}, series = {{values = {4, 7}}}},
+       width = inch(6), height = inch(3),
+       colors = {"#2563eb", "#059669"}, background = "#fff",
+       border = {color = "#cbd5e1", width = pt(1)},
+       plot_area = {fill = "#f8fafc", border = false},
+       gridlines = {major = true, minor = false}, gap_width = "75", overlap = -25)
+```
+
+The model retains typed dimensions, normalized colors, the nested property tables,
+and numeric gap/overlap values. Additional nested metadata is retained without an
+implied formatting effect.
+
+The lines of a chart follow the default style of an Office chart. A gridline
+without an authored color or width is drawn in `#D9D9D9` at three quarters of a
+point; an authored color or width replaces the corresponding default. The
+category axis is a line of the same color and width, the value axis has no line,
+and neither axis has tick marks. An axis label takes the chart's text color with
+its luminance scaled to 65% and raised by 35%, which is `#595959` for black text;
+a document chart uses black text, and a slide chart uses the deck's `text` theme
+color.
+
+## Legend and labels
+
+`legend` accepts a boolean, the strings `true` or `false`, a position string, or a
+property table. Input positions are `right`, `left`, `top`, and `bottom`; they
+normalize to `r`, `l`, `t`, and `b`. The shortened forms are model values and are
+not accepted as legend input positions. Without a legend attribute, pie and
+doughnut charts show a legend, and other charts show one when more than one series
+exists. Line and area kinds place it at the top; others use the bottom. A legend
+table defaults to enabled and normalizes `enabled` as a
+boolean and `position` by the same position rules.
+
+`data_labels` accepts a boolean or property table. Its table normalizes `enabled`,
+`value`, `category`, `series`, `percent`, and `percentage` as booleans. Both percentage
+keys remain distinct in the model and either can enable percentages. A true
+boolean enables value labels. A property table defaults to enabled; when it
+selects no value/category/series/percentage component, value labels are enabled.
+Position names normalize as follows; each
+normalized value is also accepted as label input.
+
+| Label position | Normalized value |
+| --- | --- |
+| `center` | `ctr` |
+| `inside_base` | `inBase` |
+| `inside_end` | `inEnd` |
+| `outside_end` | `outEnd` |
+| `best_fit` | `bestFit` |
+| `left`, `right`, `top`, `bottom` | `l`, `r`, `t`, `b` |
+
+```mote
+#chart(data = {series = {{name = "Total", values = {4, 7}}}},
+       legend = {enabled = true, position = "bottom"},
+       data_labels = {value = true, category = true, position = "outside_end"})
+```
+
+The legend position becomes `b` and label position becomes `outEnd`. These are
+normalized authoring intentions; output support does not follow from storing them.
+
+Native output sets a pie's labels just inside the circle on each sector's middle
+ray, and a doughnut's within its ring. A label may cross into a neighbouring
+sector, as Office's best fit allows. If two labels would overlap, or a pie label
+would leave the circle, the labels move into columns beside the chart with leader
+lines.
+
+## Overrides and constructors
+
+As with other content directives, named arguments are type-checked before
+`properties` overrides are merged. The resulting designated formatting fields
+are then normalized. `data` must be supplied as a named argument even when a
+`properties` table also contains it. Data contents, and axis contents other than the range of
+the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.
+
+With Lua enabled, `document.chart` constructs the same element from a property
+table. It accepts no body arguments. Its data can use previously loaded JSON
+objects without a second parsing or conversion rule.
+
+---
+
+Previous: [Shapes and lines](drawings.md) · Next: [Presentations and positioned boxes](presentations.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

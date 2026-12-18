@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua expressions · Mote</title>
+<meta name="description" content="Opt-in expression evaluation, typed conversions, indexing, available helpers and the shared execution budget.">
+<link rel="alternate" type="text/markdown" href="lua-expressions.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html" class="active" aria-current="page"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Data and scripting</p>
+<div class="title-row">
+<h1>Lua expressions</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="lua-expressions.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/lua-expressions.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Opt-in expression evaluation, typed conversions, indexing, available helpers and the shared execution budget.</p>
+</header>
+<article class="prose">
+<p><a href="index.html">Specification</a> · <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/function.md">Scripting inventory</a></p>
+<p>Lua expression evaluation is opt-in. Enable it with the CLI's <code>--lua</code> option or
+<code>EvaluationOptions.enable_lua</code> in the library. Ordinary static evaluation remains
+the default. With Lua enabled, directive argument values, binding values,
+conditions, and iterable expressions can use Lua 5.1 expression syntax.</p>
+<p>Arithmetic (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>), comparisons (<code>==</code>, <code>~=</code>, <code>&lt;</code>, <code>&gt;</code>), logical
+operators (<code>and</code>, <code>or</code>, <code>not</code>), and string concatenation (<code>..</code>) are evaluated by
+Lua. Square-bracket array indexing is one-based.</p>
+<p>A zero-based static path from the bindings chapter keeps its meaning with Lua
+enabled, so that a source that compiles without Lua compiles with it. A numeric
+segment that directly follows a name or a named segment, as in <code>rows.0.name</code> or
+<code>inch(rows.0.width)</code>, selects by the rules of that chapter wherever a Lua
+expression is accepted: in a binding value, a directive or helper argument, a
+condition, an iterable, and an entry of a table constructor. No valid Lua
+expression contains a name followed by a period and a digit, so that the
+recognition changes no Lua expression. A segment that selects nothing is an
+error.</p>
+<p>A numeric segment that follows any other expression, as in <code>(rows).0</code> or
+<code>rows[1].0</code>, is not recognized, and neither is one within a function body. The
+error states that a zero-based static path is not Lua and suggests <code>rows[1]</code>. A
+numeric segment in content is text with Lua enabled as without it: <code>#rows.0</code>
+inserts <code>rows</code> followed by <code>.0</code>.</p>
+<p>This example requires Lua:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">items</span>={{<span class="token-property">name</span>=<span class="token-string">&quot;Analysis&quot;</span>,<span class="token-property">amount</span>=<span class="token-number">12</span>},{<span class="token-property">name</span>=<span class="token-string">&quot;Review&quot;</span>,<span class="token-property">amount</span>=<span class="token-number">8</span>}}, <span class="token-property">total</span>=items[<span class="token-number">1</span>].amount+items[<span class="token-number">2</span>].amount)
+<span class="token-directive">#paragraph</span>[Total: <span class="token-directive">#total</span>]
+<span class="token-directive">#if</span>(total &gt; <span class="token-number">10</span>)[<span class="token-directive">#paragraph</span>[Review required.]]</code></pre></div>
+<p>Lua's own logical expressions treat only false and nil as false. After an
+expression returns, Mote's <code>if</code> uses the truthiness rules from the previous
+chapter, including zero and empty collections being false. Keep that distinction
+in mind when combining <code>and</code> or <code>or</code> with a Mote condition.</p>
+<p>Bindings are copied into the Lua environment before evaluation. Values declared
+in a directive body disappear from that environment when their lexical scope
+ends. Lua table indices must be contiguous positive integers starting at one to
+become a Mote array; sparse or mixed tables become objects with string keys. An
+empty Lua table becomes an empty object. Nil entries are absent from Lua tables.
+Finite numbers, strings, and booleans retain their ordinary value kinds. Cyclic
+or excessively nested tables cannot become document values.</p>
+<p>The existing <code>json</code>, <code>upper</code>, <code>color</code>, <code>pt</code>, <code>inch</code>, <code>cm</code>, <code>mm</code>, and <code>twip</code> helpers
+are available in Lua. Length and color values retain their types through tagged
+Lua tables. JSON uses the same source-relative resolver and resource snapshot.
+Basic Lua functions such as <code>type</code>, <code>tostring</code>, <code>tonumber</code>, <code>pairs</code>, and <code>ipairs</code>
+are available. Additional formatting helpers are defined in <a href="value-helpers.html">value helpers</a>.</p>
+<p>A deterministic subset of the string and math libraries is available. The string
+functions are <code>byte</code>, <code>char</code>, <code>format</code>, <code>len</code>, <code>lower</code>, <code>rep</code>, <code>reverse</code>, <code>sub</code>, and
+<code>upper</code>, and strings accept them as methods, as in <code>("total"):upper()</code>. The
+pattern functions <code>find</code>, <code>match</code>, <code>gmatch</code>, and <code>gsub</code> are not exposed, since a
+pattern search cannot be interrupted by the time budget, and neither is
+<code>string.dump</code>. The math library is complete except for <code>random</code> and
+<code>randomseed</code>, so that a document evaluates alike on every run.</p>
+<p><code>string.format</code> supports the conversions <code>d</code>, <code>i</code>, <code>x</code>, <code>X</code>, <code>e</code>, <code>E</code>, <code>f</code>, <code>g</code>,
+<code>G</code>, <code>s</code>, and <code>%%</code>, with the flags <code>-</code>, <code>0</code>, <code>+</code>, and space, and widths and
+precisions of at most two digits. Its numbers match the C library on every
+platform; <code>%s</code> widths and precisions count characters rather than bytes. Other
+conversions are errors. <code>string.rep</code> refuses a result longer than 16 MiB.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">row</span>=string.format(<span class="token-string">&quot;%-10s %8.1f&quot;</span>, <span class="token-string">&quot;Revenue&quot;</span>, <span class="token-number">171.456</span>))
+<span class="token-directive">#paragraph</span>[<span class="token-directive">#row</span>]</code></pre></div>
+<p>The standard libraries <code>table</code>, <code>os</code>, <code>io</code>, <code>debug</code>, and <code>coroutine</code>, and the
+filesystem and module loaders, are not exposed. A compilation's Lua state may
+allocate at most 256 MiB.</p>
+<p>A bare content reference can resolve a Lua base global when no Mote binding
+matches. An unknown Lua name evaluates to nil and produces no content. With
+static evaluation, an unknown binding remains an error.</p>
+<p>The CLI gives a compilation a shared ten-second wall-clock budget beginning at
+its first Lua evaluation. <code>--lua-timeout</code> accepts durations in <code>ms</code>, <code>s</code>, <code>m</code>, or
+<code>h</code>; a negative duration disables the budget and zero selects the default. The
+library uses <code>EvaluationOptions.lua_timeout</code>, where <code>None</code> disables the budget.
+The clock is shared across expressions, including time spent in resource helpers.
+A script cannot outrun the budget by catching its error: once the budget is
+spent, <code>pcall</code> and <code>xpcall</code> raise the error again when the protected call
+returns. The handler of <code>xpcall</code> is called after the protected call has
+returned, with the error as its argument.
+A blocking custom resolver remains responsible for its own I/O deadline.</p>
+<p>Errors identify the containing source expression. Parsing Lua-enabled source is
+available separately through <code>syntax::parse_with_lua</code>; parsing alone does not
+execute it. Library callers can use <code>compile_with_options</code> to select both the
+parser and evaluator settings together.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="control-flow.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Conditions and iteration</span></a><a class="pager-next" href="functions.html"><span class="pager-label">Next</span><span class="pager-title">Functions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/lua-expressions.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Lua expressions
+
+> Opt-in expression evaluation, typed conversions, indexing, available helpers and the shared execution budget.
+
+[Specification](index.md) · [Scripting inventory](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/function.md)
+
+Lua expression evaluation is opt-in. Enable it with the CLI's `--lua` option or
+`EvaluationOptions.enable_lua` in the library. Ordinary static evaluation remains
+the default. With Lua enabled, directive argument values, binding values,
+conditions, and iterable expressions can use Lua 5.1 expression syntax.
+
+Arithmetic (`+`, `-`, `*`, `/`), comparisons (`==`, `~=`, `<`, `>`), logical
+operators (`and`, `or`, `not`), and string concatenation (`..`) are evaluated by
+Lua. Square-bracket array indexing is one-based.
+
+A zero-based static path from the bindings chapter keeps its meaning with Lua
+enabled, so that a source that compiles without Lua compiles with it. A numeric
+segment that directly follows a name or a named segment, as in `rows.0.name` or
+`inch(rows.0.width)`, selects by the rules of that chapter wherever a Lua
+expression is accepted: in a binding value, a directive or helper argument, a
+condition, an iterable, and an entry of a table constructor. No valid Lua
+expression contains a name followed by a period and a digit, so that the
+recognition changes no Lua expression. A segment that selects nothing is an
+error.
+
+A numeric segment that follows any other expression, as in `(rows).0` or
+`rows[1].0`, is not recognized, and neither is one within a function body. The
+error states that a zero-based static path is not Lua and suggests `rows[1]`. A
+numeric segment in content is text with Lua enabled as without it: `#rows.0`
+inserts `rows` followed by `.0`.
+
+This example requires Lua:
+
+```mote
+#let(items={{name="Analysis",amount=12},{name="Review",amount=8}}, total=items[1].amount+items[2].amount)
+#paragraph[Total: #total]
+#if(total > 10)[#paragraph[Review required.]]
+```
+
+Lua's own logical expressions treat only false and nil as false. After an
+expression returns, Mote's `if` uses the truthiness rules from the previous
+chapter, including zero and empty collections being false. Keep that distinction
+in mind when combining `and` or `or` with a Mote condition.
+
+Bindings are copied into the Lua environment before evaluation. Values declared
+in a directive body disappear from that environment when their lexical scope
+ends. Lua table indices must be contiguous positive integers starting at one to
+become a Mote array; sparse or mixed tables become objects with string keys. An
+empty Lua table becomes an empty object. Nil entries are absent from Lua tables.
+Finite numbers, strings, and booleans retain their ordinary value kinds. Cyclic
+or excessively nested tables cannot become document values.
+
+The existing `json`, `upper`, `color`, `pt`, `inch`, `cm`, `mm`, and `twip` helpers
+are available in Lua. Length and color values retain their types through tagged
+Lua tables. JSON uses the same source-relative resolver and resource snapshot.
+Basic Lua functions such as `type`, `tostring`, `tonumber`, `pairs`, and `ipairs`
+are available. Additional formatting helpers are defined in [value helpers](value-helpers.md).
+
+A deterministic subset of the string and math libraries is available. The string
+functions are `byte`, `char`, `format`, `len`, `lower`, `rep`, `reverse`, `sub`, and
+`upper`, and strings accept them as methods, as in `("total"):upper()`. The
+pattern functions `find`, `match`, `gmatch`, and `gsub` are not exposed, since a
+pattern search cannot be interrupted by the time budget, and neither is
+`string.dump`. The math library is complete except for `random` and
+`randomseed`, so that a document evaluates alike on every run.
+
+`string.format` supports the conversions `d`, `i`, `x`, `X`, `e`, `E`, `f`, `g`,
+`G`, `s`, and `%%`, with the flags `-`, `0`, `+`, and space, and widths and
+precisions of at most two digits. Its numbers match the C library on every
+platform; `%s` widths and precisions count characters rather than bytes. Other
+conversions are errors. `string.rep` refuses a result longer than 16 MiB.
+
+```mote
+#let(row=string.format("%-10s %8.1f", "Revenue", 171.456))
+#paragraph[#row]
+```
+
+The standard libraries `table`, `os`, `io`, `debug`, and `coroutine`, and the
+filesystem and module loaders, are not exposed. A compilation's Lua state may
+allocate at most 256 MiB.
+
+A bare content reference can resolve a Lua base global when no Mote binding
+matches. An unknown Lua name evaluates to nil and produces no content. With
+static evaluation, an unknown binding remains an error.
+
+The CLI gives a compilation a shared ten-second wall-clock budget beginning at
+its first Lua evaluation. `--lua-timeout` accepts durations in `ms`, `s`, `m`, or
+`h`; a negative duration disables the budget and zero selects the default. The
+library uses `EvaluationOptions.lua_timeout`, where `None` disables the budget.
+The clock is shared across expressions, including time spent in resource helpers.
+A script cannot outrun the budget by catching its error: once the budget is
+spent, `pcall` and `xpcall` raise the error again when the protected call
+returns. The handler of `xpcall` is called after the protected call has
+returned, with the error as its argument.
+A blocking custom resolver remains responsible for its own I/O deadline.
+
+Errors identify the containing source expression. Parsing Lua-enabled source is
+available separately through `syntax::parse_with_lua`; parsing alone does not
+execute it. Library callers can use `compile_with_options` to select both the
+parser and evaluator settings together.
+
+---
+
+Previous: [Conditions and iteration](control-flow.md) · Next: [Functions](functions.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline text · Mote</title>
+<meta name="description" content="Emphasis, literal and evaluated code content, nesting, whitespace, explicit line breaks, and tabs.">
+<link rel="alternate" type="text/markdown" href="inline-text.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html" class="active" aria-current="page"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Foundations</p>
+<div class="title-row">
+<h1>Inline text</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="inline-text.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/inline-text.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Emphasis, literal and evaluated code content, nesting, whitespace, explicit line breaks, and tabs.</p>
+</header>
+<article class="prose">
+<p>Status: initial draft. This chapter adds emphasis, inline code, and explicit line
+breaks to the paragraphs, headings, and strong spans already defined. All are
+inline content. At document level, they become part of an implicit paragraph.</p>
+<h2 id="1-emphasis">1. Emphasis<a class="anchor" href="#1-emphasis" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><strong>Emphasis</strong> requests italic text. The <code>emphasis</code> directive requires exactly one
+inline body, which may be empty. It accepts no positional arguments. This chapter
+defines no named attributes for it. Paragraph and heading blocks are not allowed
+inside its body.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Read <span class="token-directive">#emphasis</span>[this] carefully.]</code></pre></div>
+<p>Only “this” is emphasized. Enclosing text in single underscores is the Markdown
+form and produces the same content:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">Read _this_ carefully.</code></pre></div>
+<p>Use <code>\_</code> for a literal underscore. An opening emphasis delimiter requires a
+closing delimiter. Mote uses underscores for emphasis; a single asterisk pair
+requests strong text. Double asterisks and double underscores also request strong
+text. The examples use double asterisks for strong text consistently.</p>
+<p>Emphasis and strong text can be nested. The inner span retains the formatting
+request of the outer span, so the following word requests both bold and italic:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[<span class="token-directive">#strong</span>[<span class="token-directive">#emphasis</span>[Both]]]</code></pre></div>
+<p>The body may itself contain ordinary text and other inline elements. Nesting
+does not add spaces or create another paragraph. Surrounding spaces inside an
+explicit body remain content, as defined in the basic-content chapter.</p>
+<h2 id="2-literal-inline-code">2. Literal inline code<a class="anchor" href="#2-literal-inline-code" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><strong>Inline code</strong> marks a short piece of code or other literal text within a block.
+Its evaluated content records that intent; font selection belongs to later
+formatting rules.</p>
+<p>Enclose literal text in backticks. The enclosed text is not interpreted as
+Markdown or directives, and backslashes remain literal:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Write `<span class="token-directive">#strong</span>[text]` literally.]</code></pre></div>
+<p>The code span contains the characters <code>#strong[text]</code>. It contains no strong
+element. The <code>code</code> directive can also take one positional string argument. That
+string is evaluated as a string, including the string escapes already defined,
+and then becomes the code text:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Write <span class="token-directive">#code</span>(<span class="token-string">&quot;#strong[text]&quot;</span>) literally.]</code></pre></div>
+<p>These two examples have the same evaluated content.</p>
+<p>A pair of double backticks can enclose a single backtick. Longer opening runs
+use a closing run of the same length. If no matching closing run exists, the
+unmatched backticks remain ordinary text.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Code: ``a ` b``.]</code></pre></div>
+<p>Here the code text is “a ` b”. Backtick spans preserve line endings and internal
+spaces. If the text starts and ends with an ordinary space and contains a
+non-whitespace character, exactly one space is removed from each end. A span
+containing only whitespace retains all of it. This padding rule allows a
+backtick at the edge of the literal text to be separated from its delimiter.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Code: `  padded  `.]</code></pre></div>
+<p>The code text has one space before and one after “padded”.</p>
+<h2 id="3-code-directive-bodies">3. Code directive bodies<a class="anchor" href="#3-code-directive-bodies" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>code</code> directive may instead take one bracketed inline body. A body follows
+the normal content rules: directives and Markdown inside it are evaluated.
+Surrounding spaces are preserved, and a normal source line ending supplies a
+space. Use the string argument or backtick form when the text must be literal.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Code: <span class="token-directive">#code</span>[<span class="token-directive">#strong</span>[name]].]</code></pre></div>
+<p>This code element contains a strong span containing “name”.</p>
+<p><code>code</code> accepts at most one positional argument and at most one body. The
+positional value may be a string, a number, or a boolean; numbers and booleans
+become their textual values. If both an argument and a body are supplied, the
+argument supplies the code text; the body is still evaluated and validated.
+No named attributes are defined in this chapter.</p>
+<p>Neither an argument nor a body is required. An empty call creates an empty code
+element:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Before <span class="token-directive">#code</span>() after.]</code></pre></div>
+<h2 id="4-explicit-line-breaks">4. Explicit line breaks<a class="anchor" href="#4-explicit-line-breaks" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <strong>line break</strong> starts another line within the same paragraph or heading. It
+does not create a new paragraph. The <code>line_break</code> directive takes no positional arguments
+and no body; its empty parentheses make it a call:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[First line<span class="token-directive">#line_break</span>()Second line]</code></pre></div>
+<p>The paragraph contains text, a line-break element, and more text. The break
+does not contribute a space on either side.</p>
+<p>Markdown can request a hard line break with a backslash immediately followed by
+a source line ending. Two or more ordinary spaces immediately before a line
+ending also request a hard break; those spaces are consumed as syntax. A lone
+ordinary line ending remains a space, and a blank line separates paragraphs at
+document level.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">First line\
+Second line</code></pre></div>
+<p>This is one paragraph containing “First line”, a line feed, and “Second line”.
+The Markdown form records the break in text, while the directive retains an
+explicit <code>line_break</code> element. Both request a line break within the block.
+The quoted-string escape <code>\n</code> remains a string escape, not content syntax.</p>
+<h2 id="5-invalid-uses">5. Invalid uses<a class="anchor" href="#5-invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>These examples intentionally fail evaluation.</p>
+<p>Emphasis requires a body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#emphasis</span>()</code></pre></div>
+<p>Inline code bodies cannot contain paragraph blocks:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#code</span>[<span class="token-directive">#paragraph</span>[Block]]</code></pre></div>
+<p>The absence value <code>nil</code> is not a supported positional code value:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#code</span>(<span class="token-constant">nil</span>)</code></pre></div>
+<p>A line-break directive cannot take a body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#line_break</span>()[Text]</code></pre></div>
+<p>Continue with <a href="lists.html">Lists</a>, which introduces blocks that contain items.</p>
+<h2 id="explicit-tabs">Explicit tabs<a class="anchor" href="#explicit-tabs" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>tab</code> inserts an inline tab element without a content body or positional
+arguments. It remains inside the paragraph and adds no spaces to the evaluated
+model. Paragraph tab-stop definitions, introduced in Formatting attributes,
+control its position and alignment. The tab itself has no stop-position argument.
+Named attributes and the shared <code>properties</code> object are retained as metadata;
+DOCX ignores those attributes with a warning, because they have no output
+mapping.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Left<span class="token-directive">#tab</span>()Right]</code></pre></div>
+<p>DOCX trims ordinary tabs at paragraph and line edges, just like ordinary spaces.
+Interior tabs remain Word tab elements. Explicit tabs inside preserved code remain
+tabs, while literal tab characters in that code expand to spaces. These output
+rules do not remove tab elements from the evaluated model.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="basic-content.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Basic content</span></a><a class="pager-next" href="lists.html"><span class="pager-label">Next</span><span class="pager-title">Lists<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/inline-text.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-emphasis">1. Emphasis</a></li><li class="toc-level-2"><a href="#2-literal-inline-code">2. Literal inline code</a></li><li class="toc-level-2"><a href="#3-code-directive-bodies">3. Code directive bodies</a></li><li class="toc-level-2"><a href="#4-explicit-line-breaks">4. Explicit line breaks</a></li><li class="toc-level-2"><a href="#5-invalid-uses">5. Invalid uses</a></li><li class="toc-level-2"><a href="#explicit-tabs">Explicit tabs</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Inline text
+
+> Emphasis, literal and evaluated code content, nesting, whitespace, explicit line breaks, and tabs.
+
+Status: initial draft. This chapter adds emphasis, inline code, and explicit line
+breaks to the paragraphs, headings, and strong spans already defined. All are
+inline content. At document level, they become part of an implicit paragraph.
+
+## 1. Emphasis
+
+**Emphasis** requests italic text. The `emphasis` directive requires exactly one
+inline body, which may be empty. It accepts no positional arguments. This chapter
+defines no named attributes for it. Paragraph and heading blocks are not allowed
+inside its body.
+
+```mote
+#paragraph[Read #emphasis[this] carefully.]
+```
+
+Only “this” is emphasized. Enclosing text in single underscores is the Markdown
+form and produces the same content:
+
+```mote
+Read _this_ carefully.
+```
+
+Use `\_` for a literal underscore. An opening emphasis delimiter requires a
+closing delimiter. Mote uses underscores for emphasis; a single asterisk pair
+requests strong text. Double asterisks and double underscores also request strong
+text. The examples use double asterisks for strong text consistently.
+
+Emphasis and strong text can be nested. The inner span retains the formatting
+request of the outer span, so the following word requests both bold and italic:
+
+```mote
+#paragraph[#strong[#emphasis[Both]]]
+```
+
+The body may itself contain ordinary text and other inline elements. Nesting
+does not add spaces or create another paragraph. Surrounding spaces inside an
+explicit body remain content, as defined in the basic-content chapter.
+
+## 2. Literal inline code
+
+**Inline code** marks a short piece of code or other literal text within a block.
+Its evaluated content records that intent; font selection belongs to later
+formatting rules.
+
+Enclose literal text in backticks. The enclosed text is not interpreted as
+Markdown or directives, and backslashes remain literal:
+
+```mote
+#paragraph[Write `#strong[text]` literally.]
+```
+
+The code span contains the characters `#strong[text]`. It contains no strong
+element. The `code` directive can also take one positional string argument. That
+string is evaluated as a string, including the string escapes already defined,
+and then becomes the code text:
+
+```mote
+#paragraph[Write #code("#strong[text]") literally.]
+```
+
+These two examples have the same evaluated content.
+
+A pair of double backticks can enclose a single backtick. Longer opening runs
+use a closing run of the same length. If no matching closing run exists, the
+unmatched backticks remain ordinary text.
+
+```mote
+#paragraph[Code: ``a ` b``.]
+```
+
+Here the code text is “a ` b”. Backtick spans preserve line endings and internal
+spaces. If the text starts and ends with an ordinary space and contains a
+non-whitespace character, exactly one space is removed from each end. A span
+containing only whitespace retains all of it. This padding rule allows a
+backtick at the edge of the literal text to be separated from its delimiter.
+
+```mote
+#paragraph[Code: `  padded  `.]
+```
+
+The code text has one space before and one after “padded”.
+
+## 3. Code directive bodies
+
+The `code` directive may instead take one bracketed inline body. A body follows
+the normal content rules: directives and Markdown inside it are evaluated.
+Surrounding spaces are preserved, and a normal source line ending supplies a
+space. Use the string argument or backtick form when the text must be literal.
+
+```mote
+#paragraph[Code: #code[#strong[name]].]
+```
+
+This code element contains a strong span containing “name”.
+
+`code` accepts at most one positional argument and at most one body. The
+positional value may be a string, a number, or a boolean; numbers and booleans
+become their textual values. If both an argument and a body are supplied, the
+argument supplies the code text; the body is still evaluated and validated.
+No named attributes are defined in this chapter.
+
+Neither an argument nor a body is required. An empty call creates an empty code
+element:
+
+```mote
+#paragraph[Before #code() after.]
+```
+
+## 4. Explicit line breaks
+
+A **line break** starts another line within the same paragraph or heading. It
+does not create a new paragraph. The `line_break` directive takes no positional arguments
+and no body; its empty parentheses make it a call:
+
+```mote
+#paragraph[First line#line_break()Second line]
+```
+
+The paragraph contains text, a line-break element, and more text. The break
+does not contribute a space on either side.
+
+Markdown can request a hard line break with a backslash immediately followed by
+a source line ending. Two or more ordinary spaces immediately before a line
+ending also request a hard break; those spaces are consumed as syntax. A lone
+ordinary line ending remains a space, and a blank line separates paragraphs at
+document level.
+
+```mote
+First line\
+Second line
+```
+
+This is one paragraph containing “First line”, a line feed, and “Second line”.
+The Markdown form records the break in text, while the directive retains an
+explicit `line_break` element. Both request a line break within the block.
+The quoted-string escape `\n` remains a string escape, not content syntax.
+
+## 5. Invalid uses
+
+These examples intentionally fail evaluation.
+
+Emphasis requires a body:
+
+```mote
+#emphasis()
+```
+
+Inline code bodies cannot contain paragraph blocks:
+
+```mote
+#code[#paragraph[Block]]
+```
+
+The absence value `nil` is not a supported positional code value:
+
+```mote
+#code(nil)
+```
+
+A line-break directive cannot take a body:
+
+```mote
+#line_break()[Text]
+```
+
+Continue with [Lists](lists.md), which introduces blocks that contain items.
+
+## Explicit tabs
+
+`tab` inserts an inline tab element without a content body or positional
+arguments. It remains inside the paragraph and adds no spaces to the evaluated
+model. Paragraph tab-stop definitions, introduced in Formatting attributes,
+control its position and alignment. The tab itself has no stop-position argument.
+Named attributes and the shared `properties` object are retained as metadata;
+DOCX ignores those attributes with a warning, because they have no output
+mapping.
+
+```mote
+#paragraph[Left#tab()Right]
+```
+
+DOCX trims ordinary tabs at paragraph and line edges, just like ordinary spaces.
+Interior tabs remain Word tab elements. Explicit tabs inside preserved code remain
+tabs, while literal tab characters in that code expand to spaces. These output
+rules do not remove tab elements from the evaluated model.
+
+---
+
+Previous: [Basic content](basic-content.md) · Next: [Lists](lists.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

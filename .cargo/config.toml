@@ -1,4 +1,5 @@
 [alias]
 review = "run --quiet --package xtask -- review"
+site = "run --quiet --package xtask -- site"
 verify = "run --quiet --package xtask -- verify"
 xtask = "run --quiet --package xtask --"

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value helpers · Mote</title>
+<meta name="description" content="Unicode casing, amounts, lengths and dates.">
+<link rel="alternate" type="text/markdown" href="value-helpers.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html" class="active" aria-current="page"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Further topics</p>
+<div class="title-row">
+<h1>Value helpers</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="value-helpers.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/value-helpers.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Unicode casing, amounts, lengths and dates.</p>
+</header>
+<article class="prose">
+<p>Helpers return values that can be displayed, bound with <code>let</code>, or supplied to
+attributes. They do not create formatting elements.</p>
+<p><code>upper(value)</code> and <code>lower(value)</code> convert the textual value using Unicode simple
+case mappings. They preserve one character per input character and do not apply
+locale-specific rules or expand a character into several letters. For example,
+<code>upper("Straße")</code> is <code>STRAßE</code>, and <code>lower("İ")</code> is <code>i</code>.</p>
+<p><code>format_money(amount, currency)</code> accepts a finite number or numeric string. The
+currency defaults to <code>USD</code> and can instead be supplied as named <code>currency</code>.
+Supplying it both ways is invalid. The result uses two decimal places, comma
+thousands separators, and a leading minus sign for negative amounts. USD uses
+<code>$</code>; other currencies use their uppercase code followed by a space. This helper
+formats an amount; it does not convert currencies or use locale conventions.</p>
+<p><code>format_number(value, decimals)</code> accepts a finite number or numeric string and
+rounds it to <code>decimals</code> places, from 0 to 15, by default 0. The decimals can
+instead be supplied as named <code>decimals</code>; supplying them both ways is invalid.
+Named <code>grouping=true</code> separates thousands with commas; by default digits are not
+grouped, so that years and identifiers print as written. A negative value has a
+leading minus sign unless it rounds to zero. Rounding is exact for the stored
+binary value, so <code>format_number(1.005, 2)</code> is <code>1.00</code>.</p>
+<p><code>length(value, unit)</code> creates a typed length from a finite number or numeric
+string. The unit defaults to <code>pt</code>; the other units are <code>in</code>, <code>cm</code>, <code>mm</code>, and
+<code>twip</code>. This is the general form of the existing unit helpers. Numeric strings
+must not contain surrounding whitespace.</p>
+<p><code>date(value)</code> accepts a valid <code>YYYY-MM-DD</code> calendar date string or an existing
+date value. It trims surrounding whitespace and checks month lengths and leap
+years. The result retains its date type through bindings and Lua; displaying it
+or inspecting JSON produces the ISO string. A date has no time or timezone.</p>
+<p>The date helpers below accept a date value or a valid ISO date string wherever a
+date is required. None of them reads a clock; the present day is the
+<a href="bindings.html">binding <code>today</code></a>.</p>
+<p><code>days_between(start, end)</code> is the whole number of days from <code>start</code> to <code>end</code>,
+negative when <code>end</code> is the earlier date.</p>
+<p><code>add_days(date, days)</code> and <code>add_months(date, months)</code> return the date a whole
+number of days or calendar months later, or earlier for a negative number. A
+month that lacks the day of the original date gives its last day, so one month
+after <code>2026-01-31</code> is <code>2026-02-28</code>. A result outside the years 0000 to 9999 is an
+error.</p>
+<p><code>date_part(date, part)</code> returns one number of the date. The part is <code>year</code>,
+<code>month</code> (1 to 12), <code>day</code> (1 to 31), <code>weekday</code> (1 for Monday to 7 for Sunday),
+<code>day_of_year</code> (1 to 366) or <code>week</code>, the ISO 8601 week number.</p>
+<p><code>format_date(date, pattern)</code> returns text. The pattern, which may instead be
+supplied as named <code>pattern</code>, defaults to <code>D MMMM YYYY</code>. The tokens are <code>YYYY</code> and
+<code>YY</code> for the year in four or two digits; <code>MMMM</code> and <code>MMM</code> for the English month
+name in full or in three letters; <code>MM</code> and <code>M</code> for the month number with or
+without a leading zero; <code>DD</code> and <code>D</code> likewise for the day; and <code>dddd</code> and <code>ddd</code>
+for the English weekday name in full or in three letters. The longest token at
+each place is replaced. Text in square brackets and every other character stand
+as written, so <code>[Day] D</code> gives <code>Day 4</code>. An unclosed square bracket is an error.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">review_date</span>=date(<span class="token-string">&quot;2024-02-29&quot;</span>))
+<span class="token-directive">#paragraph</span>(<span class="token-property">spacing_after</span>=length(<span class="token-number">12</span>,<span class="token-string">&quot;pt&quot;</span>))[
+<span class="token-directive">#upper</span>(<span class="token-string">&quot;café&quot;</span>) costs <span class="token-directive">#format_money</span>(<span class="token-number">1234.5</span>,<span class="token-property">currency</span>=<span class="token-string">&quot;EUR&quot;</span>) for
+<span class="token-directive">#format_number</span>(<span class="token-number">1234.5</span>,<span class="token-number">1</span>,<span class="token-property">grouping</span>=<span class="token-constant">true</span>) units.
+Reviewed <span class="token-directive">#review_date</span>.
+]</code></pre></div>
+<p>Lua global helpers accept positional arguments. The same helpers are available
+under <code>document</code>; <code>document.format_money({currency="EUR"}, 1234.5)</code> accepts the
+named currency property table, and <code>document.format_number({grouping=true}, 1234.5, 1)</code> accepts named decimals and grouping likewise, as
+<code>document.format_date({pattern="D MMM"}, value)</code> accepts a named pattern. Global <code>format_money</code> does not interpret such a
+table as named arguments. Invalid argument counts, types, units and dates produce
+diagnostics.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="mathematics.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Mathematics</span></a><a class="pager-next" href="annotations.html"><span class="pager-label">Next</span><span class="pager-title">Controls, fields, comments and metadata<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/value-helpers.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Value helpers
+
+> Unicode casing, amounts, lengths and dates.
+
+Helpers return values that can be displayed, bound with `let`, or supplied to
+attributes. They do not create formatting elements.
+
+`upper(value)` and `lower(value)` convert the textual value using Unicode simple
+case mappings. They preserve one character per input character and do not apply
+locale-specific rules or expand a character into several letters. For example,
+`upper("Straße")` is `STRAßE`, and `lower("İ")` is `i`.
+
+`format_money(amount, currency)` accepts a finite number or numeric string. The
+currency defaults to `USD` and can instead be supplied as named `currency`.
+Supplying it both ways is invalid. The result uses two decimal places, comma
+thousands separators, and a leading minus sign for negative amounts. USD uses
+`$`; other currencies use their uppercase code followed by a space. This helper
+formats an amount; it does not convert currencies or use locale conventions.
+
+`format_number(value, decimals)` accepts a finite number or numeric string and
+rounds it to `decimals` places, from 0 to 15, by default 0. The decimals can
+instead be supplied as named `decimals`; supplying them both ways is invalid.
+Named `grouping=true` separates thousands with commas; by default digits are not
+grouped, so that years and identifiers print as written. A negative value has a
+leading minus sign unless it rounds to zero. Rounding is exact for the stored
+binary value, so `format_number(1.005, 2)` is `1.00`.
+
+`length(value, unit)` creates a typed length from a finite number or numeric
+string. The unit defaults to `pt`; the other units are `in`, `cm`, `mm`, and
+`twip`. This is the general form of the existing unit helpers. Numeric strings
+must not contain surrounding whitespace.
+
+`date(value)` accepts a valid `YYYY-MM-DD` calendar date string or an existing
+date value. It trims surrounding whitespace and checks month lengths and leap
+years. The result retains its date type through bindings and Lua; displaying it
+or inspecting JSON produces the ISO string. A date has no time or timezone.
+
+The date helpers below accept a date value or a valid ISO date string wherever a
+date is required. None of them reads a clock; the present day is the
+[binding `today`](bindings.md).
+
+`days_between(start, end)` is the whole number of days from `start` to `end`,
+negative when `end` is the earlier date.
+
+`add_days(date, days)` and `add_months(date, months)` return the date a whole
+number of days or calendar months later, or earlier for a negative number. A
+month that lacks the day of the original date gives its last day, so one month
+after `2026-01-31` is `2026-02-28`. A result outside the years 0000 to 9999 is an
+error.
+
+`date_part(date, part)` returns one number of the date. The part is `year`,
+`month` (1 to 12), `day` (1 to 31), `weekday` (1 for Monday to 7 for Sunday),
+`day_of_year` (1 to 366) or `week`, the ISO 8601 week number.
+
+`format_date(date, pattern)` returns text. The pattern, which may instead be
+supplied as named `pattern`, defaults to `D MMMM YYYY`. The tokens are `YYYY` and
+`YY` for the year in four or two digits; `MMMM` and `MMM` for the English month
+name in full or in three letters; `MM` and `M` for the month number with or
+without a leading zero; `DD` and `D` likewise for the day; and `dddd` and `ddd`
+for the English weekday name in full or in three letters. The longest token at
+each place is replaced. Text in square brackets and every other character stand
+as written, so `[Day] D` gives `Day 4`. An unclosed square bracket is an error.
+
+```mote
+#let(review_date=date("2024-02-29"))
+#paragraph(spacing_after=length(12,"pt"))[
+#upper("café") costs #format_money(1234.5,currency="EUR") for
+#format_number(1234.5,1,grouping=true) units.
+Reviewed #review_date.
+]
+```
+
+Lua global helpers accept positional arguments. The same helpers are available
+under `document`; `document.format_money({currency="EUR"}, 1234.5)` accepts the
+named currency property table, and `document.format_number({grouping=true},
+1234.5, 1)` accepts named decimals and grouping likewise, as
+`document.format_date({pattern="D MMM"}, value)` accepts a named pattern. Global `format_money` does not interpret such a
+table as named arguments. Invalid argument counts, types, units and dates produce
+diagnostics.
+
+---
+
+Previous: [Mathematics](mathematics.md) · Next: [Controls, fields, comments and metadata](annotations.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

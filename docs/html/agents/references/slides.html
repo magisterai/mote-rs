@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Mote</title>
+<meta name="description" content="Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.">
+<link rel="alternate" type="text/markdown" href="slides.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../../index.html">Guides</a><a href="../index.html" class="active">Agents</a><a href="../../language/index.html">Language reference</a><a href="../../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="../skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="text.html"><span>Text and paragraphs</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="page-setup.html"><span>Page setup and sections</span></a></li><li><a href="headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="lists.html"><span>Lists</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="images.html"><span>Images and figures</span></a></li><li><a href="notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="charts.html"><span>Charts</span></a></li><li><a href="shapes.html"><span>Shapes</span></a></li><li><a href="gantt.html"><span>Gantt charts</span></a></li><li><a href="slides.html" class="active" aria-current="page"><span>Slides</span></a></li><li><a href="animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="data.html"><span>Data, conditions and loops</span></a></li><li><a href="lua.html"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Slides</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="slides.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.</p>
+</header>
+<article class="prose">
+<p>A <strong>deck</strong> is a sequence of slides, declared by <code>#presentation</code>. A <strong>slide</strong> holds
+either loose content, which is laid out automatically, or positioned objects. A
+<strong>box</strong> is a positioned rectangle holding text, images, tables and charts, on a
+slide alone; a document accepts no box, and uses a <a href="shapes.html">shape</a> instead. A
+<strong>layout</strong> is a named arrangement of <strong>slots</strong>, boxes whose position is
+given once and filled on each slide.</p>
+<h2 id="the-deck">The deck<a class="anchor" href="#the-deck" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(
+  size = &quot;wide&quot;,
+  background = &quot;<span class="token-directive">#ffffff</span>&quot;,
+  theme = { colors = { accent1 = &quot;#2563eb&quot;, text = &quot;#1f2633&quot; }, fonts = { heading = &quot;Helvetica&quot;, body = &quot;Helvetica&quot; } },
+  footer = &quot;Meridian Transit Survey&quot;,
+  slide_number = true
+)
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Open with the headline number.&quot;</span>)[
+  <span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Quarterly review]
+
+  - Revenue rose by 12%.
+  - Two new markets.
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-1-1.png" srcset="../../assets/examples/agents-references-slides-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The <code>size</code> argument is <code>wide</code> (16:9), <code>standard</code> (4:3), or a table of <code>width</code>
+and <code>height</code>.</li>
+<li>The <code>background</code> argument is a color or a table with an image <code>src</code> and a <code>fit</code>
+of <code>stretch</code>, <code>cover</code> or <code>contain</code>.</li>
+<li>The <code>theme</code> table gives <code>colors</code> (<code>accent1</code> to <code>accent6</code>, <code>text</code>, <code>background</code>,
+<code>hyperlink</code>) and <code>fonts</code> (<code>heading</code>, <code>body</code>), which charts and text inherit.
+The <code>text</code> color is the color of all text in boxes, shapes and charts that
+sets none of its own, so a dark <code>background</code> requires a light <code>text</code>. The
+<code>heading</code> font is used by headings and the <code>body</code> font by all other text.</li>
+<li>The <code>footer</code>, <code>date</code> and <code>slide_number</code> arguments add those fields to every
+slide; a slide may override or disable each one.</li>
+<li>The <code>notes</code> argument of a slide gives the speaker notes, as plain text.</li>
+<li>The <code>duration</code> argument of a slide and the <code>animate</code> argument of its objects
+are described in <a href="animation.html">animation</a>.</li>
+</ul>
+<p>A deck may also be written as Markdown: in a source with <code>#presentation</code>, each
+level-one heading begins a slide, and a line of <code>---</code> between blank lines
+separates slides.</p>
+<h2 id="positioned-slides">Positioned slides<a class="anchor" href="#positioned-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[
+    <span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Results]
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) },
+       fill = &quot;<span class="token-directive">#f8fafc</span>&quot;, margin = { left = pt(<span class="token-number">12</span>), right = pt(<span class="token-number">12</span>) }, text = { size = pt(<span class="token-number">20</span>), fit = &quot;shrink&quot; })[
+    - Revenue rose by 12%.
+    - Retention improved.
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.8</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) })[
+    <span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data</span> = { <span class="token-property">categories</span> = { <span class="token-string">&quot;Q1&quot;</span>, <span class="token-string">&quot;Q2&quot;</span> }, <span class="token-property">series</span> = { { <span class="token-property">name</span> = <span class="token-string">&quot;Revenue&quot;</span>, <span class="token-property">values</span> = { <span class="token-number">10</span>, <span class="token-number">12</span> } } } })
+  ]
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-2-1.png" srcset="../../assets/examples/agents-references-slides-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>Coordinates are measured from the top-left corner of the slide; a wide slide
+is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.</li>
+<li>A box accepts the appearance and <code>text</code> arguments of a shape, described in
+<a href="shapes.html">shapes</a>, including <code>fit = "shrink"</code> for text that must fit.</li>
+<li>An image in a box is faded by the <code>opacity</code> of the image, as in
+<code>#image("logo.png", opacity = 0.4)</code>; the <code>opacity</code> of the box does not fade
+its picture.</li>
+<li>A box may mix text with images, tables and charts. The pieces are stacked
+down the box in their order: text takes the height of its lines, an image the
+height of its proportion, and tables and charts share what remains. PowerPoint
+receives the pieces as one group named after the box. A warning says when
+the pieces exceed the box.</li>
+<li>Shapes and lines may stand beside boxes on a positioned slide.</li>
+<li>A <code>#group(name = "Card")[ ... ]</code> gathers boxes, shapes, lines and other groups
+into one PowerPoint group, which is selected and moved as a unit there. The
+group without arguments moves nothing: each object keeps its own position on
+the slide, and PDF and PNG draw the objects exactly as they draw them
+ungrouped. A <code>position = { x = inch(4), y = inch(1) }</code> displaces every object
+of the group, and a <code>rotation = 15</code> turns the group clockwise about its
+centre, so that one arrangement may be placed many times.
+Text, headings and lists go in a box or a shape of the group, never loose in
+the group itself.</li>
+</ul>
+<h2 id="common-arrangements">Common arrangements<a class="anchor" href="#common-arrangements" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Each slide below is a complete arrangement for a wide slide. The positions are
+the part to reuse; colors and fonts are left at their defaults.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>, <span class="token-property">footer</span> = <span class="token-string">&quot;Survey 2026&quot;</span>, <span class="token-property">slide_number</span> = <span class="token-constant">true</span>,
+  field_text = { size = pt(<span class="token-number">11</span>), color = &quot;#475569&quot; })
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A title slide: a large title above a subtitle.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.5</span>) },
+       text = { size = pt(<span class="token-number">54</span>), bold = true, vertical_alignment = &quot;bottom&quot; })[The first flight]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">4</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.3</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.9</span>) },
+       text = { size = pt(<span class="token-number">26</span>) })[An evening talk]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A picture beside text, with a credit beneath the picture.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">40</span>), bold = true })[A picture beside text]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.6</span>) })[
+    <span class="token-directive">#image</span>(<span class="token-string">&quot;photo.png&quot;</span>, <span class="token-property">alt</span> = <span class="token-string">&quot;The rocket on its stand&quot;</span>)
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">6.35</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.4</span>) },
+       text = { size = pt(<span class="token-number">12</span>) })[Credit: the archive]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.7</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.6</span>) },
+       text = { size = pt(<span class="token-number">26</span>), vertical_alignment = &quot;middle&quot; })[
+    - The flight lasted 2.5 seconds.
+    - The rocket reached 12.5 metres.
+  ]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Two pictures side by side, each with a caption.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">40</span>), bold = true })[Two pictures]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">3.8</span>) }, <span class="token-property">fit</span> = <span class="token-string">&quot;cover&quot;</span>)[
+    <span class="token-directive">#image</span>(<span class="token-string">&quot;photo.png&quot;</span>, <span class="token-property">alt</span> = <span class="token-string">&quot;The first vehicle&quot;</span>)
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.8</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">3.8</span>) }, <span class="token-property">fit</span> = <span class="token-string">&quot;cover&quot;</span>)[
+    <span class="token-directive">#image</span>(<span class="token-string">&quot;photo.png&quot;</span>, <span class="token-property">alt</span> = <span class="token-string">&quot;The second vehicle&quot;</span>)
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">5.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">20</span>) })[The first vehicle, 1981.]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.8</span>), <span class="token-property">y</span> = inch(<span class="token-number">5.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">20</span>) })[The second vehicle, 2018.]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A chart across the whole slide.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">40</span>), bold = true })[A chart]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">5.1</span>) })[
+    <span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data_labels</span> = <span class="token-constant">true</span>,
+           data = { categories = { &quot;1957&quot;, &quot;1967&quot;, &quot;2018&quot; }, series = { { name = &quot;Tonnes&quot;, values = { 0.5, 140, 63.8 } } } })
+  ]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A table, its text sized by the box.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">40</span>), bold = true })[A table]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.8</span>), <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">3</span>) },
+       text = { size = pt(<span class="token-number">22</span>) })[
+    | Rocket | Year | Payload |
+    | :--- | :---: | ---: |
+    | Saturn V | 1967 | 140 |
+    | Falcon Heavy | 2018 | 63.8 |
+  ]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A timeline: a line, a marker for each date, and labels.&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
+       text = { size = pt(<span class="token-number">40</span>), bold = true })[A timeline]
+  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">3.8</span>) }, <span class="token-property">to</span> = { <span class="token-property">x</span> = inch(<span class="token-number">12.3</span>), <span class="token-property">y</span> = inch(<span class="token-number">3.8</span>) },
+        border = { color = &quot;#475569&quot;, width = pt(<span class="token-number">2</span>) })
+  <span class="token-directive">#for</span> entry in { { x = 2, left = 0.65, year = &quot;1926&quot;, event = &quot;First liquid-fuelled flight&quot; },
+                  { x = 6.2, left = 4.85, year = &quot;1957&quot;, event = &quot;First satellite&quot; },
+                  { x = 10.4, left = 9.05, year = &quot;1969&quot;, event = &quot;First Moon landing&quot; } } {
+    <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.x), <span class="token-property">y</span> = inch(<span class="token-number">3.65</span>), <span class="token-property">width</span> = inch(<span class="token-number">0.3</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.3</span>) },
+           kind = &quot;ellipse&quot;, fill = &quot;#2563eb&quot;)
+    <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.left), <span class="token-property">y</span> = inch(<span class="token-number">2.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.8</span>) },
+         text = { size = pt(<span class="token-number">26</span>), bold = true, alignment = &quot;center&quot; })[<span class="token-directive">#entry.year</span>]
+    <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.left), <span class="token-property">y</span> = inch(<span class="token-number">4.2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) },
+         text = { size = pt(<span class="token-number">18</span>), alignment = &quot;center&quot; })[<span class="token-directive">#entry.event</span>]
+  }
+]</code></pre></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-3-1.png" srcset="../../assets/examples/agents-references-slides-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-2.png" srcset="../../assets/examples/agents-references-slides-3-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-3.png" srcset="../../assets/examples/agents-references-slides-3-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-4.png" srcset="../../assets/examples/agents-references-slides-3-4.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-5.png" srcset="../../assets/examples/agents-references-slides-3-5.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-6.png" srcset="../../assets/examples/agents-references-slides-3-6.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>A picture keeps its proportion in its box and is centered there; <code>fit = "cover"</code> fills the box and crops the excess, and <code>fit = "stretch"</code> distorts
+the picture to the box. A <code>width</code> or <code>height</code> on the image itself has no
+effect in a box.</li>
+<li>The <code>text</code> argument of a box sets the size and color of its paragraphs and of
+a table within it. A box of text without <code>text.fit</code> neither shrinks nor grows:
+text that does not fit is cut off at the edge of the box, and a warning names
+the box. <code>text = { fit = "shrink" }</code> reduces the text of a box until it fits.
+The rows of a table share the height of its box; a row whose text needs more
+takes it from the others, and a warning is given only where the table cannot
+fit its box.</li>
+<li>A table on a slide has a pale fill
+and white borders by default. The declaration
+<code>#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })</code>
+before the slides gives every table that fill and those borders, which a
+dark deck requires.</li>
+<li>The <code>field_text</code> argument of the deck, or of one slide, sets the <code>size</code>,
+<code>color</code>, <code>font</code>, <code>bold</code> and <code>italic</code> of the footer, date and slide number.
+The footer stands at the bottom left and the slide number at the bottom
+right, so the lowest half inch of a slide is best left free.</li>
+<li>The declarations of a deck, <code>#presentation</code>, <code>#style</code>, <code>#layout</code> and
+<code>#function</code>, stand before the first slide. A <code>#style "Heading1" (...)</code>
+declaration formats every level-one heading of the deck.</li>
+<li>The previews are the check: each slide is rendered to PNG and looked at for
+overflow, overlap and empty areas.</li>
+</ul>
+<h2 id="layouts">Layouts<a class="anchor" href="#layouts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The built-in layouts are <code>title_slide</code> (<code>title</code>, <code>subtitle</code>), <code>title_and_content</code>
+(<code>title</code>, <code>content</code>), <code>section_header</code> (<code>title</code>, <code>subtitle</code>), <code>two_column</code>
+(<code>title</code>, <code>left</code>, <code>right</code>), <code>comparison</code> (<code>title</code>, <code>left_title</code>, <code>left</code>,
+<code>right_title</code>, <code>right</code>), <code>image_and_caption</code> (<code>title</code>, <code>image</code>, <code>caption</code>),
+<code>chart_and_caption</code> (<code>title</code>, <code>chart</code>, <code>caption</code>) and <code>blank</code>. A slide names its
+layout and fills slots with <code>#box(slot = "name")</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<span class="token-directive">#layout</span>(<span class="token-property">name</span> = <span class="token-string">&quot;report&quot;</span>, <span class="token-property">based_on</span> = <span class="token-string">&quot;title_and_content&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#eff6ff&quot;</span>, <span class="token-property">text</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span> })
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;two_column&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Two markets]]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;left&quot;</span>)[North grew by 12%.]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;right&quot;</span>)[South grew by 4%.]
+]
+
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;report&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Summary]]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;content&quot;</span>)[Both markets grew.]
+]</code></pre></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-4-1.png" srcset="../../assets/examples/agents-references-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-2.png" srcset="../../assets/examples/agents-references-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>A <code>#layout</code> declaration defines a custom layout: its body holds empty slot boxes
+with a <code>position</code>, a <code>kind</code> (<code>text</code>, <code>image</code>, <code>table</code>, <code>chart</code> or <code>content</code>) and
+default appearance, and <code>based_on</code> inherits the slots of another layout. A slot
+box on a slide may override any of the slot's properties.</p>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>A slide holds loose content or positioned objects, never both.</li>
+<li>Layouts become ordinary positioned objects in the PPTX, not PowerPoint
+placeholders or slide masters.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="gantt.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gantt charts</span></a><a class="pager-next" href="animation.html"><span class="pager-label">Next</span><span class="pager-title">Animation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#the-deck">The deck</a></li><li class="toc-level-2"><a href="#positioned-slides">Positioned slides</a></li><li class="toc-level-2"><a href="#common-arrangements">Common arrangements</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Slides
+
+> Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.
+
+A **deck** is a sequence of slides, declared by `#presentation`. A **slide** holds
+either loose content, which is laid out automatically, or positioned objects. A
+**box** is a positioned rectangle holding text, images, tables and charts, on a
+slide alone; a document accepts no box, and uses a [shape](shapes.md) instead. A
+**layout** is a named arrangement of **slots**, boxes whose position is
+given once and filled on each slide.
+
+## The deck
+
+```mote
+#presentation(
+  size = "wide",
+  background = "#ffffff",
+  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
+  footer = "Meridian Transit Survey",
+  slide_number = true
+)
+
+#slide(notes = "Open with the headline number.")[
+  #heading(level = 1)[Quarterly review]
+
+  - Revenue rose by 12%.
+  - Two new markets.
+]
+```
+
+- The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
+  and `height`.
+- The `background` argument is a color or a table with an image `src` and a `fit`
+  of `stretch`, `cover` or `contain`.
+- The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
+  `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
+  The `text` color is the color of all text in boxes, shapes and charts that
+  sets none of its own, so a dark `background` requires a light `text`. The
+  `heading` font is used by headings and the `body` font by all other text.
+- The `footer`, `date` and `slide_number` arguments add those fields to every
+  slide; a slide may override or disable each one.
+- The `notes` argument of a slide gives the speaker notes, as plain text.
+- The `duration` argument of a slide and the `animate` argument of its objects
+  are described in [animation](animation.md).
+
+A deck may also be written as Markdown: in a source with `#presentation`, each
+level-one heading begins a slide, and a line of `---` between blank lines
+separates slides.
+
+## Positioned slides
+
+```mote
+#presentation(size = "wide")
+#slide[
+  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+    #heading(level = 1)[Results]
+  ]
+  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+       fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
+    - Revenue rose by 12%.
+    - Retention improved.
+  ]
+  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
+  ]
+]
+```
+
+- Coordinates are measured from the top-left corner of the slide; a wide slide
+  is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.
+- A box accepts the appearance and `text` arguments of a shape, described in
+  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
+- An image in a box is faded by the `opacity` of the image, as in
+  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
+  its picture.
+- A box may mix text with images, tables and charts. The pieces are stacked
+  down the box in their order: text takes the height of its lines, an image the
+  height of its proportion, and tables and charts share what remains. PowerPoint
+  receives the pieces as one group named after the box. A warning says when
+  the pieces exceed the box.
+- Shapes and lines may stand beside boxes on a positioned slide.
+- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
+  into one PowerPoint group, which is selected and moved as a unit there. The
+  group without arguments moves nothing: each object keeps its own position on
+  the slide, and PDF and PNG draw the objects exactly as they draw them
+  ungrouped. A `position = { x = inch(4), y = inch(1) }` displaces every object
+  of the group, and a `rotation = 15` turns the group clockwise about its
+  centre, so that one arrangement may be placed many times.
+  Text, headings and lists go in a box or a shape of the group, never loose in
+  the group itself.
+
+## Common arrangements
+
+Each slide below is a complete arrangement for a wide slide. The positions are
+the part to reuse; colors and fonts are left at their defaults.
+
+```mote
+#presentation(size = "wide", footer = "Survey 2026", slide_number = true,
+  field_text = { size = pt(11), color = "#475569" })
+
+#slide(notes = "A title slide: a large title above a subtitle.")[
+  #box(position = { x = inch(1), y = inch(2.4), width = inch(11.3), height = inch(1.5) },
+       text = { size = pt(54), bold = true, vertical_alignment = "bottom" })[The first flight]
+  #box(position = { x = inch(1), y = inch(4), width = inch(11.3), height = inch(0.9) },
+       text = { size = pt(26) })[An evening talk]
+]
+
+#slide(notes = "A picture beside text, with a credit beneath the picture.")[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
+       text = { size = pt(40), bold = true })[A picture beside text]
+  #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(4.6) })[
+    #image("photo.png", alt = "The rocket on its stand")
+  ]
+  #box(position = { x = inch(0.7), y = inch(6.35), width = inch(5.8), height = inch(0.4) },
+       text = { size = pt(12) })[Credit: the archive]
+  #box(position = { x = inch(6.9), y = inch(1.7), width = inch(5.7), height = inch(4.6) },
+       text = { size = pt(26), vertical_alignment = "middle" })[
+    - The flight lasted 2.5 seconds.
+    - The rocket reached 12.5 metres.
+  ]
+]
+
+#slide(notes = "Two pictures side by side, each with a caption.")[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
+       text = { size = pt(40), bold = true })[Two pictures]
+  #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(3.8) }, fit = "cover")[
+    #image("photo.png", alt = "The first vehicle")
+  ]
+  #box(position = { x = inch(6.8), y = inch(1.7), width = inch(5.8), height = inch(3.8) }, fit = "cover")[
+    #image("photo.png", alt = "The second vehicle")
+  ]
+  #box(position = { x = inch(0.7), y = inch(5.6), width = inch(5.8), height = inch(1) },
+       text = { size = pt(20) })[The first vehicle, 1981.]
+  #box(position = { x = inch(6.8), y = inch(5.6), width = inch(5.8), height = inch(1) },
+       text = { size = pt(20) })[The second vehicle, 2018.]
+]
+
+#slide(notes = "A chart across the whole slide.")[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
+       text = { size = pt(40), bold = true })[A chart]
+  #box(position = { x = inch(0.7), y = inch(1.6), width = inch(12), height = inch(5.1) })[
+    #chart(kind = "column", data_labels = true,
+           data = { categories = { "1957", "1967", "2018" }, series = { { name = "Tonnes", values = { 0.5, 140, 63.8 } } } })
+  ]
+]
+
+#slide(notes = "A table, its text sized by the box.")[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
+       text = { size = pt(40), bold = true })[A table]
+  #box(position = { x = inch(1.7), y = inch(1.8), width = inch(10), height = inch(3) },
+       text = { size = pt(22) })[
+    | Rocket | Year | Payload |
+    | :--- | :---: | ---: |
+    | Saturn V | 1967 | 140 |
+    | Falcon Heavy | 2018 | 63.8 |
+  ]
+]
+
+#slide(notes = "A timeline: a line, a marker for each date, and labels.")[
+  #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
+       text = { size = pt(40), bold = true })[A timeline]
+  #line(from = { x = inch(1), y = inch(3.8) }, to = { x = inch(12.3), y = inch(3.8) },
+        border = { color = "#475569", width = pt(2) })
+  #for entry in { { x = 2, left = 0.65, year = "1926", event = "First liquid-fuelled flight" },
+                  { x = 6.2, left = 4.85, year = "1957", event = "First satellite" },
+                  { x = 10.4, left = 9.05, year = "1969", event = "First Moon landing" } } {
+    #shape(position = { x = inch(entry.x), y = inch(3.65), width = inch(0.3), height = inch(0.3) },
+           kind = "ellipse", fill = "#2563eb")
+    #box(position = { x = inch(entry.left), y = inch(2.7), width = inch(3), height = inch(0.8) },
+         text = { size = pt(26), bold = true, alignment = "center" })[#entry.year]
+    #box(position = { x = inch(entry.left), y = inch(4.2), width = inch(3), height = inch(1.2) },
+         text = { size = pt(18), alignment = "center" })[#entry.event]
+  }
+]
+```
+
+- A picture keeps its proportion in its box and is centered there; `fit =
+  "cover"` fills the box and crops the excess, and `fit = "stretch"` distorts
+  the picture to the box. A `width` or `height` on the image itself has no
+  effect in a box.
+- The `text` argument of a box sets the size and color of its paragraphs and of
+  a table within it. A box of text without `text.fit` neither shrinks nor grows:
+  text that does not fit is cut off at the edge of the box, and a warning names
+  the box. `text = { fit = "shrink" }` reduces the text of a box until it fits.
+  The rows of a table share the height of its box; a row whose text needs more
+  takes it from the others, and a warning is given only where the table cannot
+  fit its box.
+- A table on a slide has a pale fill
+  and white borders by default. The declaration
+  `#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })`
+  before the slides gives every table that fill and those borders, which a
+  dark deck requires.
+- The `field_text` argument of the deck, or of one slide, sets the `size`,
+  `color`, `font`, `bold` and `italic` of the footer, date and slide number.
+  The footer stands at the bottom left and the slide number at the bottom
+  right, so the lowest half inch of a slide is best left free.
+- The declarations of a deck, `#presentation`, `#style`, `#layout` and
+  `#function`, stand before the first slide. A `#style "Heading1" (...)`
+  declaration formats every level-one heading of the deck.
+- The previews are the check: each slide is rendered to PNG and looked at for
+  overflow, overlap and empty areas.
+
+## Layouts
+
+The built-in layouts are `title_slide` (`title`, `subtitle`), `title_and_content`
+(`title`, `content`), `section_header` (`title`, `subtitle`), `two_column`
+(`title`, `left`, `right`), `comparison` (`title`, `left_title`, `left`,
+`right_title`, `right`), `image_and_caption` (`title`, `image`, `caption`),
+`chart_and_caption` (`title`, `chart`, `caption`) and `blank`. A slide names its
+layout and fills slots with `#box(slot = "name")`.
+
+```mote
+#presentation(size = "wide")
+#layout(name = "report", based_on = "title_and_content")[
+  #box(slot = "title", fill = "#eff6ff", text = { color = "#2563eb" })
+]
+
+#slide(layout = "two_column")[
+  #box(slot = "title")[#heading(level = 1)[Two markets]]
+  #box(slot = "left")[North grew by 12%.]
+  #box(slot = "right")[South grew by 4%.]
+]
+
+#slide(layout = "report")[
+  #box(slot = "title")[#heading(level = 1)[Summary]]
+  #box(slot = "content")[Both markets grew.]
+]
+```
+
+A `#layout` declaration defines a custom layout: its body holds empty slot boxes
+with a `position`, a `kind` (`text`, `image`, `table`, `chart` or `content`) and
+default appearance, and `based_on` inherits the slots of another layout. A slot
+box on a slide may override any of the slot's properties.
+
+## Limits
+
+- A slide holds loose content or positioned objects, never both.
+- Layouts become ordinary positioned objects in the PPTX, not PowerPoint
+  placeholders or slide masters.
+
+---
+
+Previous: [Gantt charts](gantt.md) · Next: [Animation](animation.md) · Index of every page: [llms.txt](../../llms.txt)
+</script>
+</body>
+</html>

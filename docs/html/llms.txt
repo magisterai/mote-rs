@@ -1,0 +1,140 @@
+# Mote
+
+> Mote compiles Markdown extended by directives into editable Word and PowerPoint files, and lays out the same source as PDF and PNG pages without an office suite.
+
+Every page of this site is published as HTML and as Markdown at the same path: replace `.html` with `.md`. The file [llms-full.txt](llms-full.txt) holds every page in one file.
+
+## Guides · Get started
+
+- [Introduction](index.md): Mote turns Markdown, extended where needed by short directives, into editable Word and PowerPoint files and into PDF and PNG pages.
+- [Quickstart](quickstart.md): Build the executable, write a first source, render it to Word, PDF and PNG, and give it a house style.
+
+## Guides · Fundamentals
+
+- [Writing a source](fundamentals/sources.md): How Markdown and directives combine in one source, and what a directive is made of.
+- [Markdown and directives](fundamentals/markdown.md): Every Markdown form is lowered to a directive, so that the two spellings produce the same element and can be mixed freely.
+- [Values](fundamentals/values.md): Strings, numbers, lengths, colors, objects and arrays, and the helpers that construct them.
+- [Styles and defaults](fundamentals/styles.md): Named styles, their inheritance, and defaults that apply to every following element of a kind.
+- [Outputs and review](fundamentals/outputs.md): The five outputs of one source, the document model between them, and the loop of rendering and checking.
+
+## Guides · Documents by example
+
+- [Text and paragraphs](guides/text.md): Paragraph alignment and spacing, inline formatting, breaks and tabs, and the fonts that set the text.
+- [Quotations, code and definitions](guides/blocks.md): Block quotations, literal code blocks, dividers and definition lists.
+- [Lists and tables](guides/lists-and-tables.md): Bulleted, numbered and task lists, Markdown and directive tables, merged cells, borders and table defaults.
+- [Images and figures](guides/images-and-figures.md): Images and their size, crop and transforms, and figures with numbered captions.
+- [Pages, headers and footers](guides/pages.md): Page size and margins, columns, sections, and the running headers and footers with page numbers.
+- [Notes and references](guides/notes-and-references.md): Footnotes, endnotes, links, and cross-references to the titles, numbers and pages of labelled places.
+- [Charts](guides/charts.md): Editable column, bar, line, area, pie and doughnut charts, from inline data or a JSON file.
+- [Slide decks](guides/slides.md): Decks from Markdown or from positioned boxes and shapes, with themes, speaker notes and layouts.
+
+## Guides · Going further
+
+- [Data, loops and conditions](guides/data.md): Bindings, JSON and CSV files, loops that generate rows and paragraphs, conditions, imports, and number and date formatting.
+- [Lua and functions](guides/lua.md): Arithmetic, comparison and string formatting in Lua expressions, and functions that return text, data or content.
+- [Shapes and diagrams](guides/shapes.md): Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+- [Animation and video](guides/animation.md): Effects on slide objects that play in PowerPoint, stills at a given time, and frames for a video.
+- [Mathematics](guides/mathematics.md): Inline and display equations in a bounded LaTeX grammar, editable in Word and PowerPoint.
+- [Metadata, fields and comments](guides/fields-and-comments.md): Document properties, checkboxes, Word fields and review comments.
+
+## Guides · Tools
+
+- [Command line](tools/cli.md): Every option of the mote command, with examples of each output.
+- [Rust library](tools/library.md): Compiling a source from Rust, writing each output, and confining the files that a source can read.
+
+## Agents · Overview
+
+- [Mote for agents](agents/index.md): How a language model writes Mote, checks its own output, and reads this documentation.
+- [The Mote skill](agents/skill.md): The entry page of the agent skill: the syntax, a document, a deck, compilation and the common mistakes.
+
+## Agents · Documents
+
+- [Text and paragraphs](agents/references/text.md): Headings, paragraph spacing, indents, borders, inline formatting, line breaks, tabs and page breaks.
+- [Styles and fonts](agents/references/styles-and-fonts.md): Paragraph and character styles, inheritance, font declarations and font files.
+- [Page setup and sections](agents/references/page-setup.md): Page size, orientation, margins, columns, sections and breaks.
+- [Headers and footers](agents/references/headers-and-footers.md): Running text, page numbers, and sections that change them.
+- [Lists](agents/references/lists.md): Bulleted, numbered, nested and task lists.
+- [Tables](agents/references/tables.md): Markdown and directive tables, merged cells, borders, fills, repeated headers and table defaults.
+- [Images and figures](agents/references/images.md): Images, their size and transforms, figures with numbered captions.
+- [Notes, links and references](agents/references/notes-and-references.md): Footnotes, endnotes, hyperlinks, labels and cross-references to titles, numbers and pages.
+
+## Agents · Graphics and slides
+
+- [Charts](agents/references/charts.md): Column, bar, line, area, pie and doughnut charts, with their data, colors, legends, labels and axes.
+- [Shapes](agents/references/shapes.md): Rectangles, ellipses and other geometry with fills, borders and text, lines and arrows, and groups.
+- [Gantt charts](agents/references/gantt.md): Dated tasks drawn as bars and milestones along a time axis, in a document or on a slide.
+- [Slides](agents/references/slides.md): Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.
+- [Animation](agents/references/animation.md): Effects on slide objects, values computed from the time, stills at a time and frames for a video.
+
+## Agents · Data
+
+- [Data, conditions and loops](agents/references/data.md): Bindings, JSON and CSV files, imports, conditions, loops, and number, money and date formatting.
+- [Lua](agents/references/lua.md): Arithmetic, comparisons, string formatting and functions, with the --lua option.
+
+## Language reference · Overview
+
+- [The specification](language/index.md): The source language, the document model and their behaviour, defined chapter by chapter in reading order.
+
+## Language reference · Foundations
+
+- [Fundamentals](language/fundamentals.md): Content, directives, arguments, attributes, nesting, Markdown equivalents, and a first length helper.
+- [Syntax and values](language/syntax-and-values.md): Core call syntax, identifiers, literals, property objects, helper expressions, escapes, and errors.
+- [Basic content](language/basic-content.md): Paragraphs, headings, strong text, body rules, omitted attributes, length helpers, alignment and spacing.
+- [Inline text](language/inline-text.md): Emphasis, literal and evaluated code content, nesting, whitespace, explicit line breaks, and tabs.
+
+## Language reference · Text and formatting
+
+- [Lists](language/lists.md): List and item bodies, ordered lists, markers, continuation, nesting, and Markdown forms.
+- [Block quotes](language/block-quotes.md): Quoted block content, Markdown quote lines, and lists within quotes.
+- [Formatting attributes](language/formatting-attributes.md): Shared value rules, property overrides, paragraph geometry, borders, tabs, heading numbering and list metadata.
+- [Spans](language/spans.md): General inline formatting, normalization, and nested intent.
+- [Styles and fonts](language/styles-and-fonts.md): Declarations, quoted style applications, registration, inheritance, direct precedence and font aliases.
+
+## Language reference · Document structure
+
+- [Document configuration](language/document-configuration.md): Document-wide page geometry, margins, equal-width columns, text defaults and model inspection.
+- [Flow breaks](language/flow-breaks.md): Explicit page, column and block line breaks.
+- [Links](language/links.md): External destinations, Markdown forms, metadata, and inline bodies.
+- [Images](language/images.md): Block media, dimensions, transforms, and asset resolution.
+- [Tables](language/tables.md): Row and cell structure, sizing, merges, borders and Markdown tables.
+- [Sections, headers and footers](language/sections-and-stories.md): Section geometry, running stories and page-number fields.
+- [Anchors and references](language/anchors-and-references.md): Named ranges, invisible labels, internal links, forward references and displayed page references.
+- [Figures and captions](language/figures-and-captions.md): Grouped content, captions, shared numbering sequences and caption references.
+- [Footnotes and endnotes](language/notes.md): Inline note references, block note bodies, identifiers and Markdown definitions.
+
+## Language reference · Data and scripting
+
+- [Bindings and property access](language/bindings.md): Typed values, lexical scopes, content references and object and array paths.
+- [JSON data](language/json-data.md): Typed resources, source-relative paths and snapshots.
+- [Conditions and iteration](language/control-flow.md): Truthiness, selected branches, collection order, local scopes and generated content.
+- [Lua expressions](language/lua-expressions.md): Opt-in expression evaluation, typed conversions, indexing, available helpers and the shared execution budget.
+- [Functions](language/functions.md): Lexical definitions, arguments, content bodies, return conversions and current scope limits.
+- [Document constructors in Lua](language/document-constructors.md): Lua element values, property tables, content arguments, declarations and output semantics.
+
+## Language reference · Graphics and slides
+
+- [Shapes and lines](language/drawings.md): Positioned geometry, appearance, shape text, and connector markers.
+- [Charts](language/charts.md): Chart data, kinds, dimensions, appearance, legends and labels.
+- [Presentations and positioned boxes](language/presentations.md): Deck declarations, explicit slides, positioned content and text properties.
+- [Named presentation layouts](language/presentation-layouts.md): Typed slots, built-in geometry, custom declarations, inheritance and property overrides.
+
+## Language reference · Further topics
+
+- [Semantic text formatting](language/semantic-formatting.md): Underline patterns, strike, highlights, small capitals and script baselines.
+- [Literal blocks, dividers and definitions](language/block-content.md): Preserved block text, rule boundaries and term and definition containers.
+- [Scoped defaults](language/scoped-defaults.md): Progressive properties, recursive overrides and lexical scope.
+- [Imported declarations](language/imports.md): Reusable presets, exports, source identities and source-relative resources.
+- [CSV data](language/csv.md): String-valued records, headers, quoted fields and loading.
+- [Mathematics](language/mathematics.md): Equation sources, inline and display forms and the supported expression grammar.
+- [Value helpers](language/value-helpers.md): Unicode casing, amounts, lengths and dates.
+- [Controls, fields, comments and metadata](language/annotations.md): Standalone inline controls, annotations and document-wide values.
+
+## Project · Status
+
+- [Rendering coverage](project/coverage.md): The behaviour and the limits of each output format, by attribute family.
+- [Implementation](project/implementation.md): The architecture of the crate, its coverage and its validation.
+
+## Project · Working on Mote
+
+- [Agent guidance](project/agent-guidance.md): The writing style, naming, checklists, reference reading, verification and commits expected of an agent that changes Mote.
+- [Repository tools](project/repository-tools.md): The cargo xtask commands: verification, review, README examples, validation and the documentation site.

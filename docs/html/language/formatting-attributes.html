@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatting attributes · Mote</title>
+<meta name="description" content="Shared value rules, property overrides, paragraph geometry, borders, tabs, heading numbering and list metadata.">
+<link rel="alternate" type="text/markdown" href="formatting-attributes.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html" class="active" aria-current="page"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Text and formatting</p>
+<div class="title-row">
+<h1>Formatting attributes</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="formatting-attributes.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/formatting-attributes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Shared value rules, property overrides, paragraph geometry, borders, tabs, heading numbering and list metadata.</p>
+</header>
+<article class="prose">
+<p>This chapter extends the ten content directives already defined. It specifies
+attribute values, validation, and the evaluated model. Layout, effective style
+resolution, and Office/PDF/PNG output are separate stages. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/README.md">directive checklists</a> track those stages separately.</p>
+<h2 id="1-shared-values">1. Shared values<a class="anchor" href="#1-shared-values" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <strong>style reference</strong> is a string naming a paragraph or character style. A
+<strong>font reference</strong> is a string naming a typeface or font alias. Evaluation records
+these references without looking up declarations, substituting fonts, or copying
+effective properties into children. Omission remains distinct from an explicit
+value. <a href="styles-and-fonts.html">Styles and fonts</a> later defines declarations and
+explicit resolution without changing this authored model.</p>
+<p>A <strong>color</strong> uses <code>#</code> followed by three or six hexadecimal digits. The
+<code>color</code> helper accepts exactly one positional string, without a body or named
+arguments. It trims surrounding whitespace, expands three digits to six, and
+lowercases the result. <code>color("#AbC")</code> is the typed color <code>#aabbcc</code>; inserting it
+in content produces that text. JSON inspection writes a color as a string.
+Named colors and alpha channels are outside this value form.</p>
+<p>Boolean attributes accept booleans or the strings <code>true</code>, <code>True</code>, <code>TRUE</code>, <code>t</code>,
+<code>T</code>, <code>1</code>, <code>false</code>, <code>False</code>, <code>FALSE</code>, <code>f</code>, <code>F</code>, and <code>0</code>. They normalize to booleans.
+Numeric zero/one, whitespace-padded strings, and other spellings are invalid.
+Positive and non-negative integer attributes accept integer numbers or integer
+strings, normalizing to numbers within the supported signed 64-bit range.</p>
+<p>Length-valued attributes accept a typed length, a quoted magnitude plus <code>pt</code>,
+<code>in</code>, <code>cm</code>, <code>mm</code>, or <code>twip</code>, or a unitless number/numeric string. The magnitude
+must be finite and non-negative. Unit-bearing strings normalize to typed lengths
+where specified below; unitless numbers and strings retain their types. They do
+not acquire a unit in the model. Use explicit units when expressing a physical
+distance; output-specific interpretation of unitless values is separate.</p>
+<p>An <strong>array</strong> is an ordered collection written with unnamed comma-separated
+expressions inside braces. A trailing comma is allowed. For example, the value
+form <code>{ pt(12), pt(24) }</code> contains two lengths. A property object instead has named
+entries, as previously defined. Mixing named and unnamed entries is invalid.
+Empty braces <code>{}</code> mean an empty array, not an empty property object. Arrays and
+property objects cannot be inserted directly as text. This chapter uses arrays
+for tab stops; it does not introduce scripting or data-loading syntax.</p>
+<h2 id="2-attribute-objects-and-precedence">2. Attribute objects and precedence<a class="anchor" href="#2-attribute-objects-and-precedence" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Every directive in this chapter accepts <code>properties</code>, a
+nonempty property object. Its fields become ordinary attributes of the receiving
+element, and <code>properties</code> itself is not retained. A field in this object overrides
+a same-named outer argument regardless of argument order. Declared outer argument
+types are checked first; designated attributes normalize after merging. Thus an
+outer alignment string can be replaced before checking its spelling, but an
+outer numeric alignment is invalid even if overridden. Repeated names within an object or argument list use
+the last supplied value; all expressions are still evaluated.</p>
+<p>Extra attributes and nested fields are retained. Retention does not implement
+their formatting or establish an output mapping. Normalization applies only to
+the fields identified below; spacing and indent maps normalize every entry as
+a length, with the special line-spacing rules below. A nested <code>properties</code> key
+is discarded during flattening. <code>line_break</code> retains named attributes without
+normalization and still accepts no positional arguments or body.
+A positional heading level takes precedence over a <code>properties.level</code> field
+before value validation;
+direct positional and named <code>level</code> arguments still cannot be combined.</p>
+<p>The following paragraph records style <code>Body</code> and right alignment:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">style</span> = <span class="token-string">&quot;Body&quot;</span>, <span class="token-property">alignment</span> = <span class="token-string">&quot;left&quot;</span>, <span class="token-property">properties</span> = { <span class="token-property">alignment</span> = <span class="token-string">&quot;right&quot;</span> })[Text]</code></pre></div>
+<p>This example names a style reference; it does not declare or resolve a style.</p>
+<h2 id="3-inline-formatting-references">3. Inline formatting references<a class="anchor" href="#3-inline-formatting-references" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>strong</code>, <code>emphasis</code>, and <code>code</code> accept these optional attributes:</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>style</code></td><td>Character-style reference string.</td></tr>
+<tr><td><code>font</code></td><td>Font reference string.</td></tr>
+<tr><td><code>size</code></td><td>Non-negative text size, using a length value or unitless number/string.</td></tr>
+<tr><td><code>color</code></td><td>Hexadecimal string or typed color.</td></tr>
+</tbody></table>
+</div>
+<p>These are formatting conventions, not additional evaluator type restrictions.
+<code>strong</code> and <code>emphasis</code> retain all attribute values unchanged; <code>code</code> checks
+outer <code>style</code> and <code>language</code> strings and normalizes <code>preserve_space</code>. In particular, a
+quoted <code>size</code> remains a string and a quoted color retains its spelling; the
+typed <code>color</code> helper performs normalization explicitly. Formatting attributes
+remain on the authored element. Evaluation does not copy them into nested nodes.
+The strong and emphasis elements retain their respective bold and italic intent.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[<span class="token-directive">#strong</span>(<span class="token-property">font</span> = <span class="token-string">&quot;Aptos&quot;</span>, <span class="token-property">size</span> = pt(<span class="token-number">12</span>), <span class="token-property">color</span> = color(<span class="token-string">&quot;#AbC&quot;</span>))[Bold] <span class="token-directive">#emphasis</span>(<span class="token-property">style</span> = <span class="token-string">&quot;Accent&quot;</span>)[Italic]]</code></pre></div>
+<p>Direct inline overrides have native and presentation output scope. They do not
+establish a direct DOCX attribute mapping on <code>strong</code> or <code>emphasis</code>, or direct
+<code>font</code>/<code>size</code>/<code>color</code> mapping on <code>code</code>. Those DOCX cases use inherited formatting
+and styles; their output work remains tracked separately.</p>
+<h2 id="4-paragraph-and-heading-geometry">4. Paragraph and heading geometry<a class="anchor" href="#4-paragraph-and-heading-geometry" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Paragraphs and headings accept a <code>style</code> reference, the alignment values already
+defined, and the following spacing and indentation controls.</p>
+<p>A document paragraph or heading does not take run formatting. The attributes
+<code>font</code>, <code>size</code>, <code>color</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>,
+<code>double_strike</code>, <code>small_caps</code>, and <code>highlight</code> remain in the model, but
+document output ignores them and reports a warning. An inline span or a named
+style carries that formatting. The text of a slide does take these attributes
+from its paragraphs.</p>
+<p><code>spacing</code> accepts <code>before</code>, <code>after</code>, and <code>line</code>; <code>spacing_before</code>, <code>spacing_after</code>,
+and <code>line_spacing</code> are also accepted as field aliases within it. The flat
+attributes <code>spacing_before</code>, <code>spacing_after</code>, and <code>line_spacing</code> accept lengths.
+Both flat and nested values remain in the model; evaluation does not collapse
+them into one value. Within a later effective property lookup, nested spacing
+takes precedence over its flat counterpart, with <code>before</code>, <code>after</code>, and <code>line</code>
+preferred over the corresponding aliases inside <code>spacing</code>.</p>
+<p><code>spacing.line</code> can be a length or an object requiring <code>rule</code> and <code>value</code>;
+additional fields are retained:</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Value</th><th>Requested behaviour</th></tr></thead><tbody>
+<tr><td><code>multiple</code></td><td>Positive finite number or numeric string</td><td>A multiple of normal line height.</td></tr>
+<tr><td><code>exact</code></td><td>Non-negative length</td><td>A fixed line height.</td></tr>
+<tr><td><code>at_least</code></td><td>Non-negative length</td><td>A minimum line height.</td></tr>
+</tbody></table>
+</div>
+<p>A plain line-spacing length requests a fixed line height. A multiple normalizes
+to a number; exact/minimum values follow the length rules. Missing fields,
+unknown rules, and a length used as a multiple are errors.</p>
+<p><code>indent</code> accepts non-negative <code>left</code>, <code>right</code>, <code>first_line</code>, and <code>hanging</code>
+lengths. <code>first_line</code> requests an extra first-line inset; <code>hanging</code> requests the
+opposite offset relative to following lines. Evaluation preserves both if both
+are authored; resolution belongs to layout. Paragraph and heading spacing and
+indentation fields normalize unit-bearing strings to typed lengths.</p>
+<p>Both directives record four optional pagination booleans:</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Requested behaviour</th></tr></thead><tbody>
+<tr><td><code>keep_with_next</code></td><td>Keep this block on the page of the start of the next block: the first lines of a paragraph, the first row of a table, or the whole of a chart or an image.</td></tr>
+<tr><td><code>keep_together</code></td><td>Keep the block's lines together.</td></tr>
+<tr><td><code>page_break_before</code></td><td>Begin the block on a new page.</td></tr>
+<tr><td><code>widow_control</code></td><td>Avoid isolated first or last paragraph lines across pages.</td></tr>
+</tbody></table>
+</div>
+<p>A line lies on a page or in a column that holds the line less its trailing
+space, which is the space that a <code>multiple</code> above one adds beneath the line. The
+spacing before a paragraph must fit together with the first line, and the
+spacing after a paragraph need not fit. A table row must fit whole.</p>
+<p>These requests do not calculate breaks during evaluation. Both also normalize
+<code>outline_level</code>, a non-negative integer, and <code>fill</code>, a shading color
+normalized to a typed color. Heading hierarchy uses its existing <code>level</code> attribute.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
+  spacing = { before = pt(<span class="token-number">2</span>), after = pt(<span class="token-number">6</span>), line = { rule = &quot;exact&quot;, value = &quot;14pt&quot; } },
+  indent = { left = pt(<span class="token-number">12</span>), first_line = pt(<span class="token-number">6</span>) }, fill = &quot;<span class="token-directive">#eef</span>&quot;,
+  keep_with_next = &quot;true&quot;, keep_together = false, page_break_before = false,
+  widow_control = true, outline_level = 0
+)[Text]</code></pre></div>
+<h2 id="5-paragraph-borders-and-tab-stops">5. Paragraph borders and tab stops<a class="anchor" href="#5-paragraph-borders-and-tab-stops" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A paragraph <code>border</code> object accepts <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>, and <code>all</code>.
+Each side is a border-style string or a property object with these fields:</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>style</code>, <code>val</code></td><td>Border-style spelling; a nonempty <code>style</code> takes precedence over its alias <code>val</code>.</td></tr>
+<tr><td><code>size</code></td><td>Non-negative integer width in eighths of a point.</td></tr>
+<tr><td><code>width</code></td><td>Non-negative length; takes precedence over <code>size</code>; a bare number denotes points for this field.</td></tr>
+<tr><td><code>space</code></td><td>The distance of the border from the text: a length, or a bare number of points, from 0 to 31 points, kept as a whole number of points. Another value is invalid on a paragraph or a heading.</td></tr>
+<tr><td><code>color</code></td><td>Hexadecimal string or typed color.</td></tr>
+</tbody></table>
+</div>
+<p><code>all</code> supplies sides that are not authored individually. <code>single</code> requests a
+single stroke; <code>none</code> or <code>nil</code> as strings requests no visible border.
+The <strong>box</strong> of a paragraph extends from its first line or its later lines,
+whichever begin further left, to its right indent: a first-line indent leaves
+the box unchanged, and a hanging indent widens it. The side borders lie outside
+the box, the top and bottom borders span it, and the shading covers it on every
+line. Consecutive paragraphs whose borders are identical on every side, and
+whose boxes are equal, are joined: no border is drawn between them, and
+the side borders and the shading of the upper paragraph cross the space between
+them. The shading of a paragraph without borders crosses the space between it
+and a following shaded paragraph without borders whose box is equal. The same
+rules hold for the paragraphs of a table cell, as the
+<a href="tables.html">tables chapter</a> states. Evaluation
+checks that an outer <code>border</code> argument is an object, then retains its contents
+without validating individual sides or values. For DOCX, an empty style in a
+property object falls through to <code>val</code>, then to <code>single</code>; an empty color uses the
+default border color. An empty string or <code>nil</code> side produces no border for that
+side and still overrides <code>all</code>. A border supplied through
+<code>properties</code> is retained without that outer type check. Output support for individual border-style spellings must be
+verified separately; a stored string is not a conformance claim. DOCX writes the
+line styles that Word defines, and draws a single line, with a warning, for any
+other spelling.</p>
+<p><code>tabs</code> accepts one tab-stop object, an array of such objects, or <code>{}</code> for an empty
+array. For formatting, a tab stop uses a position length: <code>position</code> or its alias <code>pos</code>.
+<code>alignment</code> or <code>align</code> is an optional string; <code>leader</code> is an optional string for
+the repeated fill character. The usual alignment values are <code>left</code>, <code>center</code>,
+<code>right</code>, and <code>decimal</code>; <code>dot</code> requests a dotted leader. A single-entry object
+such as <code>{ right = pt(72) }</code> is alignment/position shorthand. Stops retain their
+order and authored fields; no sorting, merging, or tab insertion occurs.
+An empty alignment falls through to <code>align</code>, then to left alignment; an empty
+leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
+DOCX aligns a stop left where Word does not define its alignment, and omits a
+leader that Word does not define, each with a warning.
+A <code>tabs</code> value supplied through <code>properties</code> is retained as supplied.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
+  border = { bottom = { style = &quot;single&quot;, width = pt(<span class="token-number">1</span>), color = &quot;#123&quot; } },
+  tabs = { { position = inch(<span class="token-number">1</span>), alignment = &quot;right&quot;, leader = &quot;dot&quot; } }
+)[Text]</code></pre></div>
+<p>The model has one bottom border and an array containing one tab stop. A tab stop
+is a position setting; this example does not insert a tab character.</p>
+<h2 id="6-heading-numbering">6. Heading numbering<a class="anchor" href="#6-heading-numbering" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A heading's <code>numbering</code> object accepts <code>enabled</code> and <code>restart</code> booleans, an <code>id</code>
+for sequence identity, a <code>separator</code> string, a positive integer <code>start</code>, and
+<code>format</code>. Identifiers and separators convert any supplied value to its text
+representation. <code>label</code> and <code>prefix</code> are also retained as text metadata; they
+do not create heading labels during evaluation.
+The formats are <code>decimal</code>, <code>lower_alpha</code>, <code>upper_alpha</code>, <code>lower_roman</code>, and
+<code>upper_roman</code>. Extra fields remain unchanged.</p>
+<p><code>enabled</code> requests numbering, <code>start</code> supplies an initial counter, <code>restart</code>
+requests a fresh sequence, and <code>id</code> identifies shared sequence intent. The
+separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+neither advances counters nor inserts number text into heading children.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-number">2</span>, <span class="token-property">numbering</span> = { <span class="token-property">enabled</span> = <span class="token-constant">true</span>, <span class="token-property">id</span> = <span class="token-string">&quot;chapters&quot;</span>, <span class="token-property">format</span> = <span class="token-string">&quot;decimal&quot;</span>, <span class="token-property">separator</span> = <span class="token-string">&quot;.&quot;</span>, <span class="token-property">start</span> = <span class="token-number">1</span>, <span class="token-property">restart</span> = <span class="token-constant">false</span> })[Scope]</code></pre></div>
+<h2 id="7-list-and-item-attributes">7. List and item attributes<a class="anchor" href="#7-list-and-item-attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Both list containers accept <code>id</code>, <code>style</code>, <code>start</code>, <code>marker</code>, <code>format</code>, <code>restart</code>,
+<code>tight</code>, <code>level</code>, <code>indent</code>, and <code>spacing</code>, plus <code>properties</code>. <code>id</code> is a string or a
+number converted to a string; <code>style</code> and <code>marker</code> are strings. <code>start</code> and <code>level</code>
+are positive integers. <code>restart</code> and <code>tight</code> follow the boolean rules.</p>
+<p><code>format</code> accepts the five numbering formats above or <code>bullet</code>. The container's
+kind remains authoritative: storing numeric controls on <code>list</code> does not turn it
+into <code>ordered_list</code>. Unordered numeric controls and an ordered list's custom
+<code>marker</code> are retained intent, not new output capabilities. A custom unordered
+marker and list-level paragraph style have presentation-specific output scope.
+Sequence continuation also has output-specific scope.</p>
+<p>List <code>indent</code> accepts non-negative <code>left</code>, <code>hanging</code>, and <code>level</code> lengths. Here
+<code>indent.level</code> is additional distance per nesting level; the outer <code>level</code> is an
+integer nesting level. List spacing accepts the shared spacing fields. Paged
+list layout uses <code>after</code>; additional fields have presentation scope. <code>tight</code>
+requests zero after-spacing; an explicit <code>spacing.after</code> overrides that request.</p>
+<p>An <code>item</code> accepts <code>style</code>, <code>marker</code>, <code>level</code>, <code>tight</code>, <code>indent</code>, <code>spacing</code>,
+<code>checked</code>, <code>checkbox</code>, and <code>properties</code>. Item geometry overrides list defaults
+when layout resolves it; evaluation retains values on each element. A task item
+has an authored boolean <code>checked</code>: true means checked, false means unchecked,
+and omission means no explicit task state.</p>
+<p><code>checkbox</code> carries a boolean <code>checked</code>, a <code>kind</code> of <code>content_control</code> or
+<code>legacy_form_field</code>, and <code>name</code>/<code>title</code> values converted to text. Extra fields
+remain unchanged.
+The item's <code>checked</code> controls its marker; a conflicting nested value remains
+metadata and does not win. Nested state alone does not create a task item.
+<code>title</code> is content-control metadata, without a legacy-form-field mapping.
+Native output paints task marks; Word control metadata describes editable Word
+objects. No output is produced during evaluation.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#ordered_list</span>(<span class="token-property">id</span> = <span class="token-string">&quot;steps&quot;</span>, <span class="token-property">start</span> = <span class="token-number">3</span>, <span class="token-property">format</span> = <span class="token-string">&quot;upper_roman&quot;</span>, <span class="token-property">restart</span> = <span class="token-constant">false</span>, <span class="token-property">tight</span> = <span class="token-constant">true</span>, <span class="token-property">indent</span> = { <span class="token-property">left</span> = pt(<span class="token-number">36</span>), <span class="token-property">hanging</span> = pt(<span class="token-number">18</span>), <span class="token-property">level</span> = pt(<span class="token-number">18</span>) })[
+  <span class="token-directive">#item</span>(<span class="token-property">checked</span> = <span class="token-constant">false</span>, <span class="token-property">checkbox</span> = { <span class="token-property">kind</span> = <span class="token-string">&quot;content_control&quot;</span>, <span class="token-property">name</span> = <span class="token-string">&quot;review&quot;</span>, <span class="token-property">title</span> = <span class="token-string">&quot;Review&quot;</span> }, <span class="token-property">spacing</span> = { <span class="token-property">after</span> = pt(<span class="token-number">2</span>) })[Review]
+]</code></pre></div>
+<p>This defines explicit task-item attributes only. Markdown task markers remain
+outside the implemented Markdown subset.</p>
+<h2 id="8-code-metadata-and-whitespace">8. Code metadata and whitespace<a class="anchor" href="#8-code-metadata-and-whitespace" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>In addition to the inline attributes above, <code>code</code> accepts <code>language</code>, a string
+label, and <code>preserve_space</code>, a boolean. A language label does not enable syntax
+highlighting. The argument/body and literal-code rules from the inline chapter
+continue to apply.</p>
+<p>With <code>preserve_space = true</code>, body line endings become line feeds rather than
+flowing spaces. Leading/trailing spaces, blank-line indentation, and tabs remain
+text, except the syntactic indentation before directives and block markers
+defined in the syntax chapter. CRLF and CR become LF, including in positional
+strings and nested content.
+Preservation propagates through nested inline bodies; an inner false value does
+not cancel its enclosing preserved context. Directives and emphasis still
+evaluate normally. Without a preserved context, ordinary flow rules apply.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#code</span>(<span class="token-property">language</span> = <span class="token-string">&quot;text&quot;</span>, <span class="token-property">preserve_space</span> = <span class="token-constant">true</span>)[first
+  <span class="token-directive">#strong</span>[second
+ third]]</code></pre></div>
+<p>The code begins with <code>first</code> and a line feed; the two spaces before <code>#strong</code>
+are syntactic indentation. Its strong child contains <code>second</code>, a line feed, and
+one space before <code>third</code>. Tabs remain tabs in
+the model; fixed four-space expansion is an output concern. Exact whitespace
+preservation and any degraded presentation output need separate verification.</p>
+<h2 id="9-quoted-block-attributes">9. Quoted-block attributes<a class="anchor" href="#9-quoted-block-attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>blockquote</code> accepts <code>style</code>, <code>border</code>, <code>fill</code>, <code>alignment</code>, <code>spacing</code>, <code>indent</code>,
+the flat spacing aliases, and <code>properties</code>. The intended formatting shapes are
+the paragraph forms above. Only outer <code>style</code>, <code>border</code>, and <code>fill</code> types are
+checked; <code>fill</code> normalizes to a typed color after merging. Other geometry
+values remain in their authored form, including quoted lengths and line-spacing
+values. The model does not distribute them into the quote's child paragraphs.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#blockquote</span>(<span class="token-property">style</span> = <span class="token-string">&quot;Quote&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#eef&quot;</span>, <span class="token-property">indent</span> = { <span class="token-property">left</span> = pt(<span class="token-number">12</span>) })[Quoted]</code></pre></div>
+<p>DOCX quote attributes in this scope are <code>style</code>, <code>border</code>, and <code>fill</code>. The other
+controls have native/presentation scope; that does not add DOCX mappings or
+presentation border/fill support.</p>
+<h2 id="10-invalid-uses">10. Invalid uses<a class="anchor" href="#10-invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Each example below parses but fails evaluation for the stated rule.</p>
+<p>An array is not a <code>properties</code> object:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">properties</span> = {})[Text]</code></pre></div>
+<p>A line-height multiple must be positive:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">spacing</span> = { <span class="token-property">line</span> = { <span class="token-property">rule</span> = <span class="token-string">&quot;multiple&quot;</span>, <span class="token-property">value</span> = <span class="token-number">0</span> } })[Text]</code></pre></div>
+<p>An indentation length cannot be negative:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">indent</span> = { <span class="token-property">left</span> = pt(-<span class="token-number">1</span>) })[Text]</code></pre></div>
+<p>A normalized paragraph fill must be hexadecimal:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">fill</span> = <span class="token-string">&quot;red&quot;</span>)[Text]</code></pre></div>
+<p>The outer style argument on a paragraph requires a string:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">style</span> = <span class="token-number">1</span>)[Text]</code></pre></div>
+<p>Continue with <a href="spans.html">Spans</a> for general inline formatting.</p>
+<h2 id="markdown-task-markers">Markdown task markers<a class="anchor" href="#markdown-task-markers" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>After an unordered or ordered Markdown list marker, <code>[ ]</code> followed by whitespace
+sets the item's <code>checked</code> state to false. <code>[x]</code> and <code>[X]</code> set it to true. The
+marker is removed from the visible text; an ordinary item has no <code>checked</code>
+attribute. Nested items follow the same rule. These forms use the task formatting
+and output rules above.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">- [x] Read the report.
+- [ ] Check the totals.</code></pre></div>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="block-quotes.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Block quotes</span></a><a class="pager-next" href="spans.html"><span class="pager-label">Next</span><span class="pager-title">Spans<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/formatting-attributes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-shared-values">1. Shared values</a></li><li class="toc-level-2"><a href="#2-attribute-objects-and-precedence">2. Attribute objects and precedence</a></li><li class="toc-level-2"><a href="#3-inline-formatting-references">3. Inline formatting references</a></li><li class="toc-level-2"><a href="#4-paragraph-and-heading-geometry">4. Paragraph and heading geometry</a></li><li class="toc-level-2"><a href="#5-paragraph-borders-and-tab-stops">5. Paragraph borders and tab stops</a></li><li class="toc-level-2"><a href="#6-heading-numbering">6. Heading numbering</a></li><li class="toc-level-2"><a href="#7-list-and-item-attributes">7. List and item attributes</a></li><li class="toc-level-2"><a href="#8-code-metadata-and-whitespace">8. Code metadata and whitespace</a></li><li class="toc-level-2"><a href="#9-quoted-block-attributes">9. Quoted-block attributes</a></li><li class="toc-level-2"><a href="#10-invalid-uses">10. Invalid uses</a></li><li class="toc-level-2"><a href="#markdown-task-markers">Markdown task markers</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Formatting attributes
+
+> Shared value rules, property overrides, paragraph geometry, borders, tabs, heading numbering and list metadata.
+
+This chapter extends the ten content directives already defined. It specifies
+attribute values, validation, and the evaluated model. Layout, effective style
+resolution, and Office/PDF/PNG output are separate stages. The
+[directive checklists](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/README.md) track those stages separately.
+
+## 1. Shared values
+
+A **style reference** is a string naming a paragraph or character style. A
+**font reference** is a string naming a typeface or font alias. Evaluation records
+these references without looking up declarations, substituting fonts, or copying
+effective properties into children. Omission remains distinct from an explicit
+value. [Styles and fonts](styles-and-fonts.md) later defines declarations and
+explicit resolution without changing this authored model.
+
+A **color** uses `#` followed by three or six hexadecimal digits. The
+`color` helper accepts exactly one positional string, without a body or named
+arguments. It trims surrounding whitespace, expands three digits to six, and
+lowercases the result. `color("#AbC")` is the typed color `#aabbcc`; inserting it
+in content produces that text. JSON inspection writes a color as a string.
+Named colors and alpha channels are outside this value form.
+
+Boolean attributes accept booleans or the strings `true`, `True`, `TRUE`, `t`,
+`T`, `1`, `false`, `False`, `FALSE`, `f`, `F`, and `0`. They normalize to booleans.
+Numeric zero/one, whitespace-padded strings, and other spellings are invalid.
+Positive and non-negative integer attributes accept integer numbers or integer
+strings, normalizing to numbers within the supported signed 64-bit range.
+
+Length-valued attributes accept a typed length, a quoted magnitude plus `pt`,
+`in`, `cm`, `mm`, or `twip`, or a unitless number/numeric string. The magnitude
+must be finite and non-negative. Unit-bearing strings normalize to typed lengths
+where specified below; unitless numbers and strings retain their types. They do
+not acquire a unit in the model. Use explicit units when expressing a physical
+distance; output-specific interpretation of unitless values is separate.
+
+An **array** is an ordered collection written with unnamed comma-separated
+expressions inside braces. A trailing comma is allowed. For example, the value
+form `{ pt(12), pt(24) }` contains two lengths. A property object instead has named
+entries, as previously defined. Mixing named and unnamed entries is invalid.
+Empty braces `{}` mean an empty array, not an empty property object. Arrays and
+property objects cannot be inserted directly as text. This chapter uses arrays
+for tab stops; it does not introduce scripting or data-loading syntax.
+
+## 2. Attribute objects and precedence
+
+Every directive in this chapter accepts `properties`, a
+nonempty property object. Its fields become ordinary attributes of the receiving
+element, and `properties` itself is not retained. A field in this object overrides
+a same-named outer argument regardless of argument order. Declared outer argument
+types are checked first; designated attributes normalize after merging. Thus an
+outer alignment string can be replaced before checking its spelling, but an
+outer numeric alignment is invalid even if overridden. Repeated names within an object or argument list use
+the last supplied value; all expressions are still evaluated.
+
+Extra attributes and nested fields are retained. Retention does not implement
+their formatting or establish an output mapping. Normalization applies only to
+the fields identified below; spacing and indent maps normalize every entry as
+a length, with the special line-spacing rules below. A nested `properties` key
+is discarded during flattening. `line_break` retains named attributes without
+normalization and still accepts no positional arguments or body.
+A positional heading level takes precedence over a `properties.level` field
+before value validation;
+direct positional and named `level` arguments still cannot be combined.
+
+The following paragraph records style `Body` and right alignment:
+
+```mote
+#paragraph(style = "Body", alignment = "left", properties = { alignment = "right" })[Text]
+```
+
+This example names a style reference; it does not declare or resolve a style.
+
+## 3. Inline formatting references
+
+`strong`, `emphasis`, and `code` accept these optional attributes:
+
+| Attribute | Meaning |
+| --- | --- |
+| `style` | Character-style reference string. |
+| `font` | Font reference string. |
+| `size` | Non-negative text size, using a length value or unitless number/string. |
+| `color` | Hexadecimal string or typed color. |
+
+These are formatting conventions, not additional evaluator type restrictions.
+`strong` and `emphasis` retain all attribute values unchanged; `code` checks
+outer `style` and `language` strings and normalizes `preserve_space`. In particular, a
+quoted `size` remains a string and a quoted color retains its spelling; the
+typed `color` helper performs normalization explicitly. Formatting attributes
+remain on the authored element. Evaluation does not copy them into nested nodes.
+The strong and emphasis elements retain their respective bold and italic intent.
+
+```mote
+#paragraph[#strong(font = "Aptos", size = pt(12), color = color("#AbC"))[Bold] #emphasis(style = "Accent")[Italic]]
+```
+
+Direct inline overrides have native and presentation output scope. They do not
+establish a direct DOCX attribute mapping on `strong` or `emphasis`, or direct
+`font`/`size`/`color` mapping on `code`. Those DOCX cases use inherited formatting
+and styles; their output work remains tracked separately.
+
+## 4. Paragraph and heading geometry
+
+Paragraphs and headings accept a `style` reference, the alignment values already
+defined, and the following spacing and indentation controls.
+
+A document paragraph or heading does not take run formatting. The attributes
+`font`, `size`, `color`, `bold`, `italic`, `underline`, `strike`,
+`double_strike`, `small_caps`, and `highlight` remain in the model, but
+document output ignores them and reports a warning. An inline span or a named
+style carries that formatting. The text of a slide does take these attributes
+from its paragraphs.
+
+`spacing` accepts `before`, `after`, and `line`; `spacing_before`, `spacing_after`,
+and `line_spacing` are also accepted as field aliases within it. The flat
+attributes `spacing_before`, `spacing_after`, and `line_spacing` accept lengths.
+Both flat and nested values remain in the model; evaluation does not collapse
+them into one value. Within a later effective property lookup, nested spacing
+takes precedence over its flat counterpart, with `before`, `after`, and `line`
+preferred over the corresponding aliases inside `spacing`.
+
+`spacing.line` can be a length or an object requiring `rule` and `value`;
+additional fields are retained:
+
+| Rule | Value | Requested behaviour |
+| --- | --- | --- |
+| `multiple` | Positive finite number or numeric string | A multiple of normal line height. |
+| `exact` | Non-negative length | A fixed line height. |
+| `at_least` | Non-negative length | A minimum line height. |
+
+A plain line-spacing length requests a fixed line height. A multiple normalizes
+to a number; exact/minimum values follow the length rules. Missing fields,
+unknown rules, and a length used as a multiple are errors.
+
+`indent` accepts non-negative `left`, `right`, `first_line`, and `hanging`
+lengths. `first_line` requests an extra first-line inset; `hanging` requests the
+opposite offset relative to following lines. Evaluation preserves both if both
+are authored; resolution belongs to layout. Paragraph and heading spacing and
+indentation fields normalize unit-bearing strings to typed lengths.
+
+Both directives record four optional pagination booleans:
+
+| Attribute | Requested behaviour |
+| --- | --- |
+| `keep_with_next` | Keep this block on the page of the start of the next block: the first lines of a paragraph, the first row of a table, or the whole of a chart or an image. |
+| `keep_together` | Keep the block's lines together. |
+| `page_break_before` | Begin the block on a new page. |
+| `widow_control` | Avoid isolated first or last paragraph lines across pages. |
+
+A line lies on a page or in a column that holds the line less its trailing
+space, which is the space that a `multiple` above one adds beneath the line. The
+spacing before a paragraph must fit together with the first line, and the
+spacing after a paragraph need not fit. A table row must fit whole.
+
+These requests do not calculate breaks during evaluation. Both also normalize
+`outline_level`, a non-negative integer, and `fill`, a shading color
+normalized to a typed color. Heading hierarchy uses its existing `level` attribute.
+
+```mote
+#paragraph(
+  spacing = { before = pt(2), after = pt(6), line = { rule = "exact", value = "14pt" } },
+  indent = { left = pt(12), first_line = pt(6) }, fill = "#eef",
+  keep_with_next = "true", keep_together = false, page_break_before = false,
+  widow_control = true, outline_level = 0
+)[Text]
+```
+
+## 5. Paragraph borders and tab stops
+
+A paragraph `border` object accepts `top`, `right`, `bottom`, `left`, and `all`.
+Each side is a border-style string or a property object with these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `style`, `val` | Border-style spelling; a nonempty `style` takes precedence over its alias `val`. |
+| `size` | Non-negative integer width in eighths of a point. |
+| `width` | Non-negative length; takes precedence over `size`; a bare number denotes points for this field. |
+| `space` | The distance of the border from the text: a length, or a bare number of points, from 0 to 31 points, kept as a whole number of points. Another value is invalid on a paragraph or a heading. |
+| `color` | Hexadecimal string or typed color. |
+
+`all` supplies sides that are not authored individually. `single` requests a
+single stroke; `none` or `nil` as strings requests no visible border.
+The **box** of a paragraph extends from its first line or its later lines,
+whichever begin further left, to its right indent: a first-line indent leaves
+the box unchanged, and a hanging indent widens it. The side borders lie outside
+the box, the top and bottom borders span it, and the shading covers it on every
+line. Consecutive paragraphs whose borders are identical on every side, and
+whose boxes are equal, are joined: no border is drawn between them, and
+the side borders and the shading of the upper paragraph cross the space between
+them. The shading of a paragraph without borders crosses the space between it
+and a following shaded paragraph without borders whose box is equal. The same
+rules hold for the paragraphs of a table cell, as the
+[tables chapter](tables.md) states. Evaluation
+checks that an outer `border` argument is an object, then retains its contents
+without validating individual sides or values. For DOCX, an empty style in a
+property object falls through to `val`, then to `single`; an empty color uses the
+default border color. An empty string or `nil` side produces no border for that
+side and still overrides `all`. A border supplied through
+`properties` is retained without that outer type check. Output support for individual border-style spellings must be
+verified separately; a stored string is not a conformance claim. DOCX writes the
+line styles that Word defines, and draws a single line, with a warning, for any
+other spelling.
+
+`tabs` accepts one tab-stop object, an array of such objects, or `{}` for an empty
+array. For formatting, a tab stop uses a position length: `position` or its alias `pos`.
+`alignment` or `align` is an optional string; `leader` is an optional string for
+the repeated fill character. The usual alignment values are `left`, `center`,
+`right`, and `decimal`; `dot` requests a dotted leader. A single-entry object
+such as `{ right = pt(72) }` is alignment/position shorthand. Stops retain their
+order and authored fields; no sorting, merging, or tab insertion occurs.
+An empty alignment falls through to `align`, then to left alignment; an empty
+leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
+DOCX aligns a stop left where Word does not define its alignment, and omits a
+leader that Word does not define, each with a warning.
+A `tabs` value supplied through `properties` is retained as supplied.
+
+```mote
+#paragraph(
+  border = { bottom = { style = "single", width = pt(1), color = "#123" } },
+  tabs = { { position = inch(1), alignment = "right", leader = "dot" } }
+)[Text]
+```
+
+The model has one bottom border and an array containing one tab stop. A tab stop
+is a position setting; this example does not insert a tab character.
+
+## 6. Heading numbering
+
+A heading's `numbering` object accepts `enabled` and `restart` booleans, an `id`
+for sequence identity, a `separator` string, a positive integer `start`, and
+`format`. Identifiers and separators convert any supplied value to its text
+representation. `label` and `prefix` are also retained as text metadata; they
+do not create heading labels during evaluation.
+The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
+`upper_roman`. Extra fields remain unchanged.
+
+`enabled` requests numbering, `start` supplies an initial counter, `restart`
+requests a fresh sequence, and `id` identifies shared sequence intent. The
+separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+neither advances counters nor inserts number text into heading children.
+
+```mote
+#heading(2, numbering = { enabled = true, id = "chapters", format = "decimal", separator = ".", start = 1, restart = false })[Scope]
+```
+
+## 7. List and item attributes
+
+Both list containers accept `id`, `style`, `start`, `marker`, `format`, `restart`,
+`tight`, `level`, `indent`, and `spacing`, plus `properties`. `id` is a string or a
+number converted to a string; `style` and `marker` are strings. `start` and `level`
+are positive integers. `restart` and `tight` follow the boolean rules.
+
+`format` accepts the five numbering formats above or `bullet`. The container's
+kind remains authoritative: storing numeric controls on `list` does not turn it
+into `ordered_list`. Unordered numeric controls and an ordered list's custom
+`marker` are retained intent, not new output capabilities. A custom unordered
+marker and list-level paragraph style have presentation-specific output scope.
+Sequence continuation also has output-specific scope.
+
+List `indent` accepts non-negative `left`, `hanging`, and `level` lengths. Here
+`indent.level` is additional distance per nesting level; the outer `level` is an
+integer nesting level. List spacing accepts the shared spacing fields. Paged
+list layout uses `after`; additional fields have presentation scope. `tight`
+requests zero after-spacing; an explicit `spacing.after` overrides that request.
+
+An `item` accepts `style`, `marker`, `level`, `tight`, `indent`, `spacing`,
+`checked`, `checkbox`, and `properties`. Item geometry overrides list defaults
+when layout resolves it; evaluation retains values on each element. A task item
+has an authored boolean `checked`: true means checked, false means unchecked,
+and omission means no explicit task state.
+
+`checkbox` carries a boolean `checked`, a `kind` of `content_control` or
+`legacy_form_field`, and `name`/`title` values converted to text. Extra fields
+remain unchanged.
+The item's `checked` controls its marker; a conflicting nested value remains
+metadata and does not win. Nested state alone does not create a task item.
+`title` is content-control metadata, without a legacy-form-field mapping.
+Native output paints task marks; Word control metadata describes editable Word
+objects. No output is produced during evaluation.
+
+```mote
+#ordered_list(id = "steps", start = 3, format = "upper_roman", restart = false, tight = true, indent = { left = pt(36), hanging = pt(18), level = pt(18) })[
+  #item(checked = false, checkbox = { kind = "content_control", name = "review", title = "Review" }, spacing = { after = pt(2) })[Review]
+]
+```
+
+This defines explicit task-item attributes only. Markdown task markers remain
+outside the implemented Markdown subset.
+
+## 8. Code metadata and whitespace
+
+In addition to the inline attributes above, `code` accepts `language`, a string
+label, and `preserve_space`, a boolean. A language label does not enable syntax
+highlighting. The argument/body and literal-code rules from the inline chapter
+continue to apply.
+
+With `preserve_space = true`, body line endings become line feeds rather than
+flowing spaces. Leading/trailing spaces, blank-line indentation, and tabs remain
+text, except the syntactic indentation before directives and block markers
+defined in the syntax chapter. CRLF and CR become LF, including in positional
+strings and nested content.
+Preservation propagates through nested inline bodies; an inner false value does
+not cancel its enclosing preserved context. Directives and emphasis still
+evaluate normally. Without a preserved context, ordinary flow rules apply.
+
+```mote
+#code(language = "text", preserve_space = true)[first
+  #strong[second
+ third]]
+```
+
+The code begins with `first` and a line feed; the two spaces before `#strong`
+are syntactic indentation. Its strong child contains `second`, a line feed, and
+one space before `third`. Tabs remain tabs in
+the model; fixed four-space expansion is an output concern. Exact whitespace
+preservation and any degraded presentation output need separate verification.
+
+## 9. Quoted-block attributes
+
+`blockquote` accepts `style`, `border`, `fill`, `alignment`, `spacing`, `indent`,
+the flat spacing aliases, and `properties`. The intended formatting shapes are
+the paragraph forms above. Only outer `style`, `border`, and `fill` types are
+checked; `fill` normalizes to a typed color after merging. Other geometry
+values remain in their authored form, including quoted lengths and line-spacing
+values. The model does not distribute them into the quote's child paragraphs.
+
+```mote
+#blockquote(style = "Quote", fill = "#eef", indent = { left = pt(12) })[Quoted]
+```
+
+DOCX quote attributes in this scope are `style`, `border`, and `fill`. The other
+controls have native/presentation scope; that does not add DOCX mappings or
+presentation border/fill support.
+
+## 10. Invalid uses
+
+Each example below parses but fails evaluation for the stated rule.
+
+An array is not a `properties` object:
+
+```mote
+#paragraph(properties = {})[Text]
+```
+
+A line-height multiple must be positive:
+
+```mote
+#paragraph(spacing = { line = { rule = "multiple", value = 0 } })[Text]
+```
+
+An indentation length cannot be negative:
+
+```mote
+#paragraph(indent = { left = pt(-1) })[Text]
+```
+
+A normalized paragraph fill must be hexadecimal:
+
+```mote
+#paragraph(fill = "red")[Text]
+```
+
+The outer style argument on a paragraph requires a string:
+
+```mote
+#paragraph(style = 1)[Text]
+```
+
+Continue with [Spans](spans.md) for general inline formatting.
+
+## Markdown task markers
+
+After an unordered or ordered Markdown list marker, `[ ]` followed by whitespace
+sets the item's `checked` state to false. `[x]` and `[X]` set it to true. The
+marker is removed from the visible text; an ordinary item has no `checked`
+attribute. Nested items follow the same rule. These forms use the task formatting
+and output rules above.
+
+```mote
+- [x] Read the report.
+- [ ] Check the totals.
+```
+
+---
+
+Previous: [Block quotes](block-quotes.md) · Next: [Spans](spans.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

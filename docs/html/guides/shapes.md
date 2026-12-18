@@ -1,0 +1,140 @@
+# Shapes and diagrams
+
+> Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+
+A **shape** is editable geometry, with optional text, in a document or on a
+slide. A **line** connects two points or two shapes, and a **group** gathers
+shapes and lines into one drawing that Word and PowerPoint move as a unit.
+
+## A shape
+
+```mote
+#shape(
+  position = { width = inch(3), height = inch(1.1) },
+  kind = "round_rect",
+  fill = "#dcfce7",
+  border = { color = "#15803d", width = pt(1) },
+  text = { size = pt(10), color = "#14532d", alignment = "center", vertical_alignment = "center" }
+)[Key finding: retention rose for the third quarter running.]
+```
+
+- `position` gives `width` and `height`, and optionally `x` and `y`.
+- `kind` is `rectangle`, the default, or one of some sixty kinds: basic
+  geometry such as `ellipse` and `hexagon`, flowchart symbols, arrows,
+  callouts, braces, stars and rings.
+- `fill`, `border`, `opacity`, `rotation` and `shadow` set its appearance.
+- The body holds its text, and `text.fit` is `clip`, `shrink` or `resize_shape`.
+
+## In a document
+
+A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
+takes no room; the text does not wrap around it.
+
+```mote
+The plan has two stages.
+
+#group(alignment = "center")[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(2), height = pt(20) },
+    fill = "#2563eb", text = { size = pt(9), color = "#ffffff" })[Design]
+  #shape(position = { x = inch(1.5), y = inch(0.4), width = inch(3), height = pt(20) },
+    fill = "#059669", text = { size = pt(9), color = "#ffffff" })[Build]
+  #line(from = { x = inch(0), y = inch(0.9) }, to = { x = inch(4.5), y = inch(0.9) },
+    border = { width = pt(1), color = "#6b7280" }, arrow = "triangle")
+]
+
+Both stages are funded.
+```
+
+The objects of a group are measured from the corner of the group.
+
+## Connected diagrams
+
+An end of a line can name a shape and a side instead of a point. The line then
+meets the outline of the shape, and PowerPoint keeps it attached when the shape
+is moved.
+
+```mote
+#presentation(size = { width = inch(10), height = inch(2.6) })
+#set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) },
+           text = { size = pt(14), alignment = "center", vertical_alignment = "center" })
+#slide[
+  #shape(name = "receive", kind = "parallelogram",
+    position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
+  #shape(name = "check", kind = "diamond",
+    position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
+  #shape(name = "store", kind = "cylinder",
+    position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
+  #line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
+    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+  #line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
+    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+]
+```
+
+The `arrow` is `triangle`, `stealth`, `diamond`, `oval` or `none`, or an object
+`{ start = "oval", end = "triangle" }` that gives both ends.
+
+## Gantt charts
+
+The library that Mote carries includes a Gantt component, written in Lua. It
+draws dated rows as bars and milestones in a group of shapes, which remains
+editable.
+
+```mote lua
+#import("components/gantt")
+#let(tasks = {
+  { task = "Discovery", start = "2026-01-05", ["end"] = "2026-01-23" },
+  { task = "Design", start = "2026-01-19", ["end"] = "2026-02-20", color = "#7c3aed" },
+  { task = "Design sign-off", start = "2026-02-20" },
+  { task = "Build", start = "2026-02-16", ["end"] = "2026-04-24", color = "#059669" }
+})
+
+#gantt(tasks, width = inch(6.5), height = inch(2.2), today = "2026-03-10")
+```
+
+A row without an end is a milestone, drawn as a diamond on its day.
+
+## A gallery of kinds
+
+```mote
+#presentation(size = { width = inch(10), height = inch(4.2) })
+#set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) }, text = { size = pt(11), alignment = "center", vertical_alignment = "center" })
+#slide[
+  #for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
+                  { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
+                  { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
+                  { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
+                  { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
+                  { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
+    #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
+  }
+]
+```
+
+The [shapes reference](../agents/references/shapes.md#kinds) lists
+every kind, with the arguments `tail`, `angles` and `thickness` that adjust
+callouts, arcs and rings.
+
+## Appearance
+
+```mote
+#presentation(size = { width = inch(10), height = inch(2.2) })
+#slide[
+  #shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
+  #shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
+  #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+         fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
+]
+```
+
+## Reference
+
+- [Shapes](../agents/references/shapes.md) and
+  [Gantt charts](../agents/references/gantt.md) in the agent skill.
+- [Shapes and lines](../language/drawings.md) in the language reference.
+
+---
+
+Previous: [Lua and functions](lua.md) · Next: [Animation and video](animation.md) · Index of every page: [llms.txt](../llms.txt)

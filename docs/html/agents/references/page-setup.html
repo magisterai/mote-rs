@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page setup and sections · Mote</title>
+<meta name="description" content="Page size, orientation, margins, columns, sections and breaks.">
+<link rel="alternate" type="text/markdown" href="page-setup.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../../index.html">Guides</a><a href="../index.html" class="active">Agents</a><a href="../../language/index.html">Language reference</a><a href="../../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Mote for agents</span></a></li><li><a href="../skill.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Mote skill</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Documents</p><ul><li><a href="text.html"><span>Text and paragraphs</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li><li><a href="page-setup.html" class="active" aria-current="page"><span>Page setup and sections</span></a></li><li><a href="headers-and-footers.html"><span>Headers and footers</span></a></li><li><a href="lists.html"><span>Lists</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="images.html"><span>Images and figures</span></a></li><li><a href="notes-and-references.html"><span>Notes, links and references</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="charts.html"><span>Charts</span></a></li><li><a href="shapes.html"><span>Shapes</span></a></li><li><a href="gantt.html"><span>Gantt charts</span></a></li><li><a href="slides.html"><span>Slides</span></a></li><li><a href="animation.html"><span>Animation</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data</p><ul><li><a href="data.html"><span>Data, conditions and loops</span></a></li><li><a href="lua.html"><span>Lua</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Documents</p>
+<div class="title-row">
+<h1>Page setup and sections</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="page-setup.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/page-setup.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Page size, orientation, margins, columns, sections and breaks.</p>
+</header>
+<article class="prose">
+<p>The <code>#document</code> declaration sets the page size, margins and columns of a
+document. A <strong>section</strong> is a part of the document with its own page setup.</p>
+<h2 id="page-size-and-margins">Page size and margins<a class="anchor" href="#page-size-and-margins" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(
+  page = { size = &quot;a4&quot;, orientation = &quot;portrait&quot; },
+  margin = { top = cm(<span class="token-number">2.5</span>), bottom = cm(<span class="token-number">2.5</span>), left = cm(<span class="token-number">2</span>), right = cm(<span class="token-number">2</span>), header = cm(<span class="token-number">1.2</span>), footer = cm(<span class="token-number">1.2</span>) }
+)
+
+The page is A4 with two-centimetre side margins.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-page-setup-1-1.png" srcset="../../assets/examples/agents-references-page-setup-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The <code>page.size</code> value is <code>letter</code>, <code>legal</code>, <code>tabloid</code>, <code>a3</code>, <code>a4</code> or <code>a5</code>, and
+<code>page.orientation</code> is <code>portrait</code> or <code>landscape</code>. The fields <code>page.width</code> and
+<code>page.height</code> give any other size.</li>
+<li>The <code>margin</code> table gives <code>top</code>, <code>bottom</code>, <code>left</code> and <code>right</code>, the distances
+<code>header</code> and <code>footer</code> from the page edges to the running text, and <code>gutter</code>, a
+binding margin.</li>
+<li>The default page is Letter, portrait.</li>
+</ul>
+<h2 id="columns">Columns<a class="anchor" href="#columns" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">columns</span> = { <span class="token-property">count</span> = <span class="token-number">2</span>, <span class="token-property">gap</span> = pt(<span class="token-number">18</span>), <span class="token-property">separator</span> = <span class="token-constant">true</span> })
+
+Text flows down the first column and continues in the second.
+
+<span class="token-directive">#break</span>(<span class="token-property">type</span> = <span class="token-string">&quot;column&quot;</span>)
+
+The column break moves this paragraph to the second column.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-page-setup-2-1.png" srcset="../../assets/examples/agents-references-page-setup-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The <code>columns</code> table gives <code>count</code>, the <code>gap</code> between columns, and <code>separator</code>,
+which draws a rule between them. The columns are of equal width.</p>
+<h2 id="sections">Sections<a class="anchor" href="#sections" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-heading"># Report</span>
+
+Portrait text.
+
+<span class="token-directive">#section</span>(<span class="token-property">page</span> = { <span class="token-property">orientation</span> = <span class="token-string">&quot;landscape&quot;</span> }, <span class="token-property">columns</span> = { <span class="token-property">count</span> = <span class="token-number">1</span> })[
+<span class="token-heading">  ## Appendix</span>
+
+  A landscape page for a wide table.
+]
+
+Portrait text resumes on a new page.</code></pre></div>
+<div class="example-output example-pages example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-page-setup-3-1.png" srcset="../../assets/examples/agents-references-page-setup-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-page-setup-3-2.png" srcset="../../assets/examples/agents-references-page-setup-3-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-page-setup-3-3.png" srcset="../../assets/examples/agents-references-page-setup-3-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>A section takes <code>page</code>, <code>margin</code> and <code>columns</code> tables, which override the
+document's setup, and its own headers and footers, as described in
+<a href="headers-and-footers.html">headers and footers</a>.</li>
+<li>The <code>properties = { start = "continuous" }</code> argument begins a section on the
+same page rather than a new one; <code>next_page</code>, the default, <code>odd_page</code> and
+<code>even_page</code> are the other values.</li>
+<li>The <code>page_numbering = { restart = true, start = 1 }</code> argument restarts the page
+numbers.</li>
+</ul>
+<h2 id="breaks">Breaks<a class="anchor" href="#breaks" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The directive <code>#break()</code> begins a new page, and <code>#break(type = "column")</code> a new
+column. A paragraph or heading with <code>page_break_before = true</code> begins a page, and
+<code>keep_with_next = true</code> keeps a paragraph or heading on the page of the block
+after it, whether a paragraph, a table, a chart or an image. The block that
+begins a page after a page break lies at the head of the page without the space
+before it. The directive <code>#break(type = "line")</code> sets an empty paragraph
+between two blocks.</p>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Columns of unequal width are not available.</li>
+<li>In PDF and PNG output, an odd-page or even-page section start and a section's
+<code>vertical_alignment</code> produce a warning; the DOCX applies them.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="styles-and-fonts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Styles and fonts</span></a><a class="pager-next" href="headers-and-footers.html"><span class="pager-label">Next</span><span class="pager-title">Headers and footers<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/page-setup.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#page-size-and-margins">Page size and margins</a></li><li class="toc-level-2"><a href="#columns">Columns</a></li><li class="toc-level-2"><a href="#sections">Sections</a></li><li class="toc-level-2"><a href="#breaks">Breaks</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Page setup and sections
+
+> Page size, orientation, margins, columns, sections and breaks.
+
+The `#document` declaration sets the page size, margins and columns of a
+document. A **section** is a part of the document with its own page setup.
+
+## Page size and margins
+
+```mote
+#document(
+  page = { size = "a4", orientation = "portrait" },
+  margin = { top = cm(2.5), bottom = cm(2.5), left = cm(2), right = cm(2), header = cm(1.2), footer = cm(1.2) }
+)
+
+The page is A4 with two-centimetre side margins.
+```
+
+- The `page.size` value is `letter`, `legal`, `tabloid`, `a3`, `a4` or `a5`, and
+  `page.orientation` is `portrait` or `landscape`. The fields `page.width` and
+  `page.height` give any other size.
+- The `margin` table gives `top`, `bottom`, `left` and `right`, the distances
+  `header` and `footer` from the page edges to the running text, and `gutter`, a
+  binding margin.
+- The default page is Letter, portrait.
+
+## Columns
+
+```mote
+#document(columns = { count = 2, gap = pt(18), separator = true })
+
+Text flows down the first column and continues in the second.
+
+#break(type = "column")
+
+The column break moves this paragraph to the second column.
+```
+
+The `columns` table gives `count`, the `gap` between columns, and `separator`,
+which draws a rule between them. The columns are of equal width.
+
+## Sections
+
+```mote
+# Report
+
+Portrait text.
+
+#section(page = { orientation = "landscape" }, columns = { count = 1 })[
+  ## Appendix
+
+  A landscape page for a wide table.
+]
+
+Portrait text resumes on a new page.
+```
+
+- A section takes `page`, `margin` and `columns` tables, which override the
+  document's setup, and its own headers and footers, as described in
+  [headers and footers](headers-and-footers.md).
+- The `properties = { start = "continuous" }` argument begins a section on the
+  same page rather than a new one; `next_page`, the default, `odd_page` and
+  `even_page` are the other values.
+- The `page_numbering = { restart = true, start = 1 }` argument restarts the page
+  numbers.
+
+## Breaks
+
+The directive `#break()` begins a new page, and `#break(type = "column")` a new
+column. A paragraph or heading with `page_break_before = true` begins a page, and
+`keep_with_next = true` keeps a paragraph or heading on the page of the block
+after it, whether a paragraph, a table, a chart or an image. The block that
+begins a page after a page break lies at the head of the page without the space
+before it. The directive `#break(type = "line")` sets an empty paragraph
+between two blocks.
+
+## Limits
+
+- Columns of unequal width are not available.
+- In PDF and PNG output, an odd-page or even-page section start and a section's
+  `vertical_alignment` produce a warning; the DOCX applies them.
+
+---
+
+Previous: [Styles and fonts](styles-and-fonts.md) · Next: [Headers and footers](headers-and-footers.md) · Index of every page: [llms.txt](../../llms.txt)
+</script>
+</body>
+</html>

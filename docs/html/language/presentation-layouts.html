@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Named presentation layouts · Mote</title>
+<meta name="description" content="Typed slots, built-in geometry, custom declarations, inheritance and property overrides.">
+<link rel="alternate" type="text/markdown" href="presentation-layouts.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html" class="active" aria-current="page"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Named presentation layouts</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="presentation-layouts.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/presentation-layouts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Typed slots, built-in geometry, custom declarations, inheritance and property overrides.</p>
+</header>
+<article class="prose">
+<p>A named layout supplies reusable geometry for a slide. A <strong>slot</strong> is a named
+rectangle with a content type and default box properties. The slide supplies
+content using <code>box(slot="name")[...]</code>, without repeating its position.</p>
+<h2 id="built-in-layouts">Built-in layouts<a class="anchor" href="#built-in-layouts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Built-ins adapt to the deck's slide dimensions. Their slots use shrinking text
+fit by default. All built-in slots are optional: an omitted slot emits no object.</p>
+<div class="table-wrap"><table><thead><tr><th>Layout</th><th>Slots in output order</th></tr></thead><tbody>
+<tr><td><code>blank</code></td><td>None</td></tr>
+<tr><td><code>title_slide</code></td><td><code>title</code> (text), <code>subtitle</code> (text)</td></tr>
+<tr><td><code>title_and_content</code></td><td><code>title</code> (text), <code>content</code> (content)</td></tr>
+<tr><td><code>section_header</code></td><td><code>title</code> (text), <code>subtitle</code> (text)</td></tr>
+<tr><td><code>two_column</code></td><td><code>title</code> (text), <code>left</code> (content), <code>right</code> (content)</td></tr>
+<tr><td><code>comparison</code></td><td><code>title</code> (text), <code>left_title</code> (text), <code>left</code> (content), <code>right_title</code> (text), <code>right</code> (content)</td></tr>
+<tr><td><code>image_and_caption</code></td><td><code>title</code> (text), <code>image</code> (image), <code>caption</code> (text)</td></tr>
+<tr><td><code>chart_and_caption</code></td><td><code>title</code> (text), <code>chart</code> (chart), <code>caption</code> (text)</td></tr>
+</tbody></table>
+</div>
+<p>A text slot accepts the text flow already defined for boxes. An image, table or
+chart slot accepts exactly one element of that type. A content slot accepts any
+valid box body, and alone accepts a box of several pieces. An empty text or
+content assignment is valid; an empty typed-media assignment is not.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span>=<span class="token-string">&quot;wide&quot;</span>)
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;two_column&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Quarterly review]]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;left&quot;</span>)[Revenue increased by 12%.]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;right&quot;</span>)[Customer retention improved.]
+]</code></pre></div>
+<h2 id="assignment-and-overrides">Assignment and overrides<a class="anchor" href="#assignment-and-overrides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>slide.layout</code> is a trimmed text name. A slot name is nonempty trimmed text or a
+number converted to text. Slot boxes must be direct children of a slide using a
+named layout. Unknown layouts or slots, duplicate assignments and content-type
+mismatches are errors. Named-layout slides cannot contain loose content.</p>
+<p>An assignment inherits the slot's box properties. Its authored properties replace
+matching values; nested property tables merge recursively. Supplying a position
+uses the usual position contract, including required width/height and zero x/y
+defaults. Slot assignments may omit their body to supply an empty text/content
+slot. They may also use <code>properties</code> or the existing Lua <code>document.box</code> and
+<code>document.slide</code> constructors.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;title_and_content&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;content&quot;</span>, <span class="token-property">fill</span>=<span class="token-string">&quot;#eff6ff&quot;</span>, <span class="token-property">text</span>={<span class="token-property">size</span>=pt(<span class="token-number">22</span>)})[
+    A styled content frame.
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Summary]]
+]</code></pre></div>
+<p>The title renders before content even though its assignment occurs later in the
+source. Supplied slots follow layout order; ordinary positioned boxes, shapes and
+lines then follow in their authored order. The evaluated JSON retains the authored
+assignments and order. Resolution creates concrete geometry without mutating that
+model.</p>
+<p>Mote layouts are authoring constructs. Output materializes editable PPTX objects
+and shares their resolved geometry with native PDF/PNG. This does not establish
+PresentationML placeholder or slide-master inheritance support. The following sections define custom declarations.</p>
+<h2 id="custom-declarations-and-inheritance">Custom declarations and inheritance<a class="anchor" href="#custom-declarations-and-inheritance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>layout</code> declares a reusable layout and emits no visible content. <code>name</code> is
+required text or a number converted to text; whitespace is trimmed and the result
+must be nonempty. Built-in names are reserved. An optional <code>based_on</code> text name
+inherits a built-in or custom layout. Forward references are allowed; unknown
+parents and cycles are errors. A later declaration with the same name replaces
+it in its original declaration position.</p>
+<p>The optional body contains only empty <code>box</code> slot declarations. Each needs a
+nonempty <code>slot</code> name, unique within that declaration. A new slot needs a complete
+<code>position</code>. An inherited slot may omit its position and other properties.</p>
+<p><code>kind</code> declares the accepted content: <code>text</code>, <code>image</code>, <code>table</code>, <code>chart</code>, or
+<code>content</code> (also <code>any</code>). Omission inherits the parent's kind; a new slot defaults
+to content. <code>required=true</code> requires the slide to supply that slot. Omission
+inherits its required state; a new slot is optional. Explicit <code>required=false</code>
+makes an inherited required slot optional. These fields belong only to layout
+slot declarations, not slide assignments or ordinary boxes.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span>=<span class="token-string">&quot;standard&quot;</span>)
+<span class="token-directive">#layout</span>(<span class="token-property">name</span>=<span class="token-string">&quot;report&quot;</span>, <span class="token-property">based_on</span>=<span class="token-string">&quot;title_and_content&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>, <span class="token-property">kind</span>=<span class="token-string">&quot;text&quot;</span>, <span class="token-property">required</span>=<span class="token-constant">true</span>,
+       fill=&quot;<span class="token-directive">#eff6ff</span>&quot;, text={color=&quot;#2563eb&quot;})
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;content&quot;</span>, <span class="token-property">text</span>={<span class="token-property">size</span>=pt(<span class="token-number">22</span>)})
+]
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;report&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Quarterly report]]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;content&quot;</span>)[Revenue increased by 12%.]
+]</code></pre></div>
+<p>Inheritance merges property tables recursively. Replacing an existing slot
+retains its order; new slots append in declaration order. <code>remove=true</code> removes
+an inherited slot. A removal may contain only <code>slot</code> and <code>remove</code>: no kind,
+required flag, geometry, styling or content. Removing an unknown slot is an error.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#layout</span>(<span class="token-property">name</span>=<span class="token-string">&quot;opening&quot;</span>, <span class="token-property">based_on</span>=<span class="token-string">&quot;title_slide&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;subtitle&quot;</span>, <span class="token-property">remove</span>=<span class="token-constant">true</span>)
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>, <span class="token-property">text</span>={<span class="token-property">alignment</span>=<span class="token-string">&quot;center&quot;</span>})
+]
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;opening&quot;</span>)[<span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Annual review]]]</code></pre></div>
+<p>A layout may declare <code>background</code>, <code>footer</code>, <code>date</code> and <code>slide_number</code> defaults
+using the slide value rules. Layout-to-layout inheritance merges nested background
+fields. A slide's explicit background replaces the whole inherited value, so a
+color-only slide override suppresses an inherited image. Slide field overrides,
+including false, take precedence over layout defaults, which take precedence
+over deck defaults. Image and font resources use the caller's asset resolver and
+the authoring source, including values supplied through JSON.</p>
+<p><code>properties</code> overrides the layout's ordinary property arguments after outer type
+checks. Its <code>name</code> and <code>based_on</code> entries do not replace the declaration identity
+or parent; those come from their direct arguments.</p>
+<h2 id="lua-and-inspection-boundaries">Lua and inspection boundaries<a class="anchor" href="#lua-and-inspection-boundaries" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Typed JSON values can supply layout names, slot positions and formatting through
+the same directive arguments. <code>document.layout</code> creates a declaration and returns
+nil; it can derive a layout and set metadata. The following opt-in Lua example
+inherits all slots from a built-in layout:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">configured</span>=document.layout({<span class="token-property">name</span>=<span class="token-string">&quot;summary&quot;</span>,<span class="token-property">based_on</span>=<span class="token-string">&quot;title_and_content&quot;</span>,<span class="token-property">footer</span>=<span class="token-string">&quot;Internal&quot;</span>}))
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;summary&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Summary]]
+  <span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;content&quot;</span>)[A reusable layout declared through Lua.]
+]</code></pre></div>
+<p>Empty <code>document.box</code> values retain empty children through Lua and can declare
+slots in <code>document.layout</code>, including when an empty string body is supplied.</p>
+<p>The library model retains ordered layout declarations, slots and optional
+required flags. JSON inspection currently retains slide assignments but omits
+layout declarations. It is therefore not a complete layout-definition export.</p>
+<p>Mote's <code>based_on</code> is resolved before output. It does not represent a PresentationML
+layout-to-layout property: PPTX retains the established slide/layout/master package
+relationships and materializes the resolved objects.</p>
+<p>The following examples are intentionally invalid. A required slot must be supplied:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#layout</span>(<span class="token-property">name</span>=<span class="token-string">&quot;report&quot;</span>,<span class="token-property">based_on</span>=<span class="token-string">&quot;title_slide&quot;</span>)[<span class="token-directive">#box</span>(<span class="token-property">slot</span>=<span class="token-string">&quot;title&quot;</span>,<span class="token-property">required</span>=<span class="token-constant">true</span>)]
+<span class="token-directive">#slide</span>(<span class="token-property">layout</span>=<span class="token-string">&quot;report&quot;</span>)[]</code></pre></div>
+<p>Inheritance cannot contain a cycle:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#layout</span>(<span class="token-property">name</span>=<span class="token-string">&quot;first&quot;</span>,<span class="token-property">based_on</span>=<span class="token-string">&quot;second&quot;</span>)
+<span class="token-directive">#layout</span>(<span class="token-property">name</span>=<span class="token-string">&quot;second&quot;</span>,<span class="token-property">based_on</span>=<span class="token-string">&quot;first&quot;</span>)</code></pre></div>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="presentations.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Presentations and positioned boxes</span></a><a class="pager-next" href="semantic-formatting.html"><span class="pager-label">Next</span><span class="pager-title">Semantic text formatting<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/presentation-layouts.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#built-in-layouts">Built-in layouts</a></li><li class="toc-level-2"><a href="#assignment-and-overrides">Assignment and overrides</a></li><li class="toc-level-2"><a href="#custom-declarations-and-inheritance">Custom declarations and inheritance</a></li><li class="toc-level-2"><a href="#lua-and-inspection-boundaries">Lua and inspection boundaries</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Named presentation layouts
+
+> Typed slots, built-in geometry, custom declarations, inheritance and property overrides.
+
+A named layout supplies reusable geometry for a slide. A **slot** is a named
+rectangle with a content type and default box properties. The slide supplies
+content using `box(slot="name")[...]`, without repeating its position.
+
+## Built-in layouts
+
+Built-ins adapt to the deck's slide dimensions. Their slots use shrinking text
+fit by default. All built-in slots are optional: an omitted slot emits no object.
+
+| Layout | Slots in output order |
+| --- | --- |
+| `blank` | None |
+| `title_slide` | `title` (text), `subtitle` (text) |
+| `title_and_content` | `title` (text), `content` (content) |
+| `section_header` | `title` (text), `subtitle` (text) |
+| `two_column` | `title` (text), `left` (content), `right` (content) |
+| `comparison` | `title` (text), `left_title` (text), `left` (content), `right_title` (text), `right` (content) |
+| `image_and_caption` | `title` (text), `image` (image), `caption` (text) |
+| `chart_and_caption` | `title` (text), `chart` (chart), `caption` (text) |
+
+A text slot accepts the text flow already defined for boxes. An image, table or
+chart slot accepts exactly one element of that type. A content slot accepts any
+valid box body, and alone accepts a box of several pieces. An empty text or
+content assignment is valid; an empty typed-media assignment is not.
+
+```mote
+#presentation(size="wide")
+#slide(layout="two_column")[
+  #box(slot="title")[#heading(level=1)[Quarterly review]]
+  #box(slot="left")[Revenue increased by 12%.]
+  #box(slot="right")[Customer retention improved.]
+]
+```
+
+## Assignment and overrides
+
+`slide.layout` is a trimmed text name. A slot name is nonempty trimmed text or a
+number converted to text. Slot boxes must be direct children of a slide using a
+named layout. Unknown layouts or slots, duplicate assignments and content-type
+mismatches are errors. Named-layout slides cannot contain loose content.
+
+An assignment inherits the slot's box properties. Its authored properties replace
+matching values; nested property tables merge recursively. Supplying a position
+uses the usual position contract, including required width/height and zero x/y
+defaults. Slot assignments may omit their body to supply an empty text/content
+slot. They may also use `properties` or the existing Lua `document.box` and
+`document.slide` constructors.
+
+```mote
+#slide(layout="title_and_content")[
+  #box(slot="content", fill="#eff6ff", text={size=pt(22)})[
+    A styled content frame.
+  ]
+  #box(slot="title")[#heading(level=1)[Summary]]
+]
+```
+
+The title renders before content even though its assignment occurs later in the
+source. Supplied slots follow layout order; ordinary positioned boxes, shapes and
+lines then follow in their authored order. The evaluated JSON retains the authored
+assignments and order. Resolution creates concrete geometry without mutating that
+model.
+
+Mote layouts are authoring constructs. Output materializes editable PPTX objects
+and shares their resolved geometry with native PDF/PNG. This does not establish
+PresentationML placeholder or slide-master inheritance support. The following sections define custom declarations.
+
+## Custom declarations and inheritance
+
+`layout` declares a reusable layout and emits no visible content. `name` is
+required text or a number converted to text; whitespace is trimmed and the result
+must be nonempty. Built-in names are reserved. An optional `based_on` text name
+inherits a built-in or custom layout. Forward references are allowed; unknown
+parents and cycles are errors. A later declaration with the same name replaces
+it in its original declaration position.
+
+The optional body contains only empty `box` slot declarations. Each needs a
+nonempty `slot` name, unique within that declaration. A new slot needs a complete
+`position`. An inherited slot may omit its position and other properties.
+
+`kind` declares the accepted content: `text`, `image`, `table`, `chart`, or
+`content` (also `any`). Omission inherits the parent's kind; a new slot defaults
+to content. `required=true` requires the slide to supply that slot. Omission
+inherits its required state; a new slot is optional. Explicit `required=false`
+makes an inherited required slot optional. These fields belong only to layout
+slot declarations, not slide assignments or ordinary boxes.
+
+```mote
+#presentation(size="standard")
+#layout(name="report", based_on="title_and_content")[
+  #box(slot="title", kind="text", required=true,
+       fill="#eff6ff", text={color="#2563eb"})
+  #box(slot="content", text={size=pt(22)})
+]
+#slide(layout="report")[
+  #box(slot="title")[#heading(level=1)[Quarterly report]]
+  #box(slot="content")[Revenue increased by 12%.]
+]
+```
+
+Inheritance merges property tables recursively. Replacing an existing slot
+retains its order; new slots append in declaration order. `remove=true` removes
+an inherited slot. A removal may contain only `slot` and `remove`: no kind,
+required flag, geometry, styling or content. Removing an unknown slot is an error.
+
+```mote
+#layout(name="opening", based_on="title_slide")[
+  #box(slot="subtitle", remove=true)
+  #box(slot="title", text={alignment="center"})
+]
+#slide(layout="opening")[#box(slot="title")[#heading(level=1)[Annual review]]]
+```
+
+A layout may declare `background`, `footer`, `date` and `slide_number` defaults
+using the slide value rules. Layout-to-layout inheritance merges nested background
+fields. A slide's explicit background replaces the whole inherited value, so a
+color-only slide override suppresses an inherited image. Slide field overrides,
+including false, take precedence over layout defaults, which take precedence
+over deck defaults. Image and font resources use the caller's asset resolver and
+the authoring source, including values supplied through JSON.
+
+`properties` overrides the layout's ordinary property arguments after outer type
+checks. Its `name` and `based_on` entries do not replace the declaration identity
+or parent; those come from their direct arguments.
+
+## Lua and inspection boundaries
+
+Typed JSON values can supply layout names, slot positions and formatting through
+the same directive arguments. `document.layout` creates a declaration and returns
+nil; it can derive a layout and set metadata. The following opt-in Lua example
+inherits all slots from a built-in layout:
+
+```mote
+#let(configured=document.layout({name="summary",based_on="title_and_content",footer="Internal"}))
+#slide(layout="summary")[
+  #box(slot="title")[#heading(level=1)[Summary]]
+  #box(slot="content")[A reusable layout declared through Lua.]
+]
+```
+
+Empty `document.box` values retain empty children through Lua and can declare
+slots in `document.layout`, including when an empty string body is supplied.
+
+The library model retains ordered layout declarations, slots and optional
+required flags. JSON inspection currently retains slide assignments but omits
+layout declarations. It is therefore not a complete layout-definition export.
+
+Mote's `based_on` is resolved before output. It does not represent a PresentationML
+layout-to-layout property: PPTX retains the established slide/layout/master package
+relationships and materializes the resolved objects.
+
+The following examples are intentionally invalid. A required slot must be supplied:
+
+```mote
+#layout(name="report",based_on="title_slide")[#box(slot="title",required=true)]
+#slide(layout="report")[]
+```
+
+Inheritance cannot contain a cycle:
+
+```mote
+#layout(name="first",based_on="second")
+#layout(name="second",based_on="first")
+```
+
+---
+
+Previous: [Presentations and positioned boxes](presentations.md) · Next: [Semantic text formatting](semantic-formatting.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists · Mote</title>
+<meta name="description" content="List and item bodies, ordered lists, markers, continuation, nesting, and Markdown forms.">
+<link rel="alternate" type="text/markdown" href="lists.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html" class="active" aria-current="page"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Text and formatting</p>
+<div class="title-row">
+<h1>Lists</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="lists.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/lists.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">List and item bodies, ordered lists, markers, continuation, nesting, and Markdown forms.</p>
+</header>
+<article class="prose">
+<p>Status: initial draft. This chapter defines basic lists, their items, and nested
+list structure. It builds on blocks, inline content, and paragraph normalization.
+Numbering appearance, indentation distances, task lists, and list styling will
+be specified separately.</p>
+<h2 id="1-lists-and-items">1. Lists and items<a class="anchor" href="#1-lists-and-items" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A <strong>list</strong> is a block containing a sequence of <strong>items</strong>. An unordered list
+requests bullet-like markers; an ordered list requests numbering. An item is a
+block belonging to a list and can contain text and other blocks.</p>
+<p>The <code>list</code> directive creates an unordered list. Its body contains <code>item</code>
+directives, with optional whitespace between them. Each <code>item</code> body is evaluated
+as block content: ordinary text becomes paragraphs, blank lines separate those
+paragraphs, and explicit blocks remain blocks.</p>
+<p>Both directives require exactly one body, which may be empty. They accept no
+positional arguments. No named attributes are needed for the first example:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[
+  <span class="token-directive">#item</span>[Read the report.]
+  <span class="token-directive">#item</span>[Check the totals.]
+]</code></pre></div>
+<p>The result is one list with two items. Each item contains one paragraph.
+Indentation between the item directives separates their source and does not
+become list content.</p>
+<p>The list body accepts only items and separating whitespace. To include a
+paragraph, heading, or another list, put it inside an item. Text directly inside
+the list body is invalid.</p>
+<h2 id="2-ordered-lists">2. Ordered lists<a class="anchor" href="#2-ordered-lists" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>ordered_list</code> has the same body rules as <code>list</code> and requests numbered items.
+Its optional <code>start</code> attribute is the requested starting number: a positive
+integer, supplied as a number or an integer string. Omission leaves it
+unspecified in the model. The following list requests numbering starting at 3:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#ordered_list</span>(<span class="token-property">start</span> = <span class="token-number">3</span>)[
+  <span class="token-directive">#item</span>[Read the report.]
+  <span class="token-directive">#item</span>[Check the totals.]
+]</code></pre></div>
+<p><code>start</code> is an attribute of the list, not text inserted into its item bodies.
+This chapter does not prescribe the font, punctuation, or physical position of
+the rendered numbers.</p>
+<h2 id="3-item-content-and-nesting">3. Item content and nesting<a class="anchor" href="#3-item-content-and-nesting" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An item can contain multiple paragraphs. Inline formatting works within each
+paragraph using the forms already defined:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[
+  <span class="token-directive">#item</span>[<span class="token-directive">#paragraph</span>[Read <span class="token-directive">#emphasis</span>[carefully].]
+        <span class="token-directive">#paragraph</span>[Check <span class="token-directive">#strong</span>[every] total.]]
+]</code></pre></div>
+<p>A <strong>nested list</strong> belongs to an item of its enclosing list. Put the nested list
+inside that item's body, after any introductory text or blocks:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[
+  <span class="token-directive">#item</span>[Prepare the report.
+    <span class="token-directive">#ordered_list</span>[
+      <span class="token-directive">#item</span>[Check the totals.]
+      <span class="token-directive">#item</span>[Write the summary.]
+    ]
+  ]
+  <span class="token-directive">#item</span>[Share the report.]
+]</code></pre></div>
+<p>The outer list has two items. Its first item contains a paragraph followed by
+an ordered list with two items. Source indentation makes the nesting readable;
+the bracketed bodies determine the structure.</p>
+<h2 id="4-markdown-list-items">4. Markdown list items<a class="anchor" href="#4-markdown-list-items" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>At the beginning of a line, <code>-</code> or <code>+</code> followed by a space or tab starts an
+unordered item. A sequence of ASCII digits followed by <code>.</code> and a space or tab
+starts an ordered item. The marker is syntax and is not part of the item's text.
+This chapter uses hyphens for unordered Markdown items.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">- Read the report.
+- Check the totals.</code></pre></div>
+<p>These items are grouped into one unordered list. Markdown item content retains
+its inline children directly in the model; an explicit <code>item</code> body wraps bare
+text in paragraphs. Both forms describe the same item text and hierarchy.
+Explicit paragraph directives inside a Markdown item remain paragraph blocks.</p>
+<p>An item's source marker is retained in its <code>marker</code> attribute. For an ordered
+item, the digits and dot are retained exactly. Markdown does not synthesize a
+list-level <code>start</code> attribute from the first marker:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">3. Read the report.
+4. Check the totals.</code></pre></div>
+<p>The model records one ordered list with item markers <code>"3."</code> and <code>"4."</code>.
+Use the explicit <code>start</code> attribute when expressing a list-level starting number.</p>
+<p>Consecutive items at document level are grouped by unordered or ordered kind.
+Changing kind starts another list. Blank lines alone do not end the group;
+intervening document text or another block does.</p>
+<h3 id="continuation-and-indentation">Continuation and indentation<a class="anchor" href="#continuation-and-indentation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>A following nonblank line belongs to the current item when its first content
+character is farther right than that item's marker. Leading spaces and tabs
+establish this source position; they are not physical indentation values.
+Examples use spaces. A line at the marker's position or farther left ends the
+item. This rule also applies when blank lines intervene.</p>
+<p>An indented text continuation contributes a space between the text lines. A
+blank line in a continuation contributes a paragraph break in the item's text.
+An indented item marker introduces a nested item:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">- Prepare the report
+  carefully.
+  - Check the totals.
+- Share the report.</code></pre></div>
+<p>“carefully.” continues the first item. “Check the totals.” belongs to its nested
+list. “Share the report.” starts the next outer item. Explicit directives can
+express the same hierarchy without relying on indentation.</p>
+<p>Markdown items can also appear directly in an explicit list body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[
+- Read the report.
+- Check the totals.
+]</code></pre></div>
+<p>Here <code>list</code> supplies the container; its body contributes the two items directly.
+This direct Markdown form is limited to flat items in this chapter. For nested
+Markdown content inside an explicit list, place it inside an <code>item</code> body, where
+the block-content rules group the nested items. A nested explicit list container
+is also supported.</p>
+<h2 id="5-standalone-items-and-markers">5. Standalone items and markers<a class="anchor" href="#5-standalone-items-and-markers" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An <code>item</code> directive outside an explicit list is grouped with adjacent items by
+the surrounding block-content rules. Its optional <code>marker</code> attribute is a
+string. For grouping, an omitted marker or a marker beginning with a non-digit
+selects an unordered list; a marker beginning with an ASCII digit selects an
+ordered list.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#item</span>(<span class="token-property">marker</span> = <span class="token-string">&quot;-&quot;</span>)[Read the report.]
+<span class="token-directive">#item</span>(<span class="token-property">marker</span> = <span class="token-string">&quot;-&quot;</span>)[Check the totals.]</code></pre></div>
+<p>These become two items in one unordered list. Within an explicit <code>list</code> or
+<code>ordered_list</code>, the enclosing directive supplies the container kind.
+Marker values record authoring intent; marker layout remains a later concern.</p>
+<h2 id="6-empty-and-invalid-uses">6. Empty and invalid uses<a class="anchor" href="#6-empty-and-invalid-uses" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>An empty item is permitted, and remains an item with no content:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[<span class="token-directive">#item</span>[]]</code></pre></div>
+<p>An empty list body is also permitted. A missing body is an error.
+The following examples intentionally fail evaluation.</p>
+<p>A list cannot contain bare text directly:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[Read the report.]</code></pre></div>
+<p>A nested list must belong to an item, rather than occur directly in another
+list's item-only body:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#list</span>[<span class="token-directive">#list</span>[<span class="token-directive">#item</span>[Nested]]]</code></pre></div>
+<p>An explicit starting number must be positive:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#ordered_list</span>(<span class="token-property">start</span> = <span class="token-number">0</span>)[<span class="token-directive">#item</span>[Text]]</code></pre></div>
+<p>An inline paragraph body cannot contain a list block:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[<span class="token-directive">#list</span>[<span class="token-directive">#item</span>[Text]]]</code></pre></div>
+<p>Continue with <a href="block-quotes.html">Block quotes</a> for a container whose body follows
+ordinary block-content rules.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="inline-text.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Inline text</span></a><a class="pager-next" href="block-quotes.html"><span class="pager-label">Next</span><span class="pager-title">Block quotes<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/lists.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#1-lists-and-items">1. Lists and items</a></li><li class="toc-level-2"><a href="#2-ordered-lists">2. Ordered lists</a></li><li class="toc-level-2"><a href="#3-item-content-and-nesting">3. Item content and nesting</a></li><li class="toc-level-2"><a href="#4-markdown-list-items">4. Markdown list items</a></li><li class="toc-level-3"><a href="#continuation-and-indentation">Continuation and indentation</a></li><li class="toc-level-2"><a href="#5-standalone-items-and-markers">5. Standalone items and markers</a></li><li class="toc-level-2"><a href="#6-empty-and-invalid-uses">6. Empty and invalid uses</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Lists
+
+> List and item bodies, ordered lists, markers, continuation, nesting, and Markdown forms.
+
+Status: initial draft. This chapter defines basic lists, their items, and nested
+list structure. It builds on blocks, inline content, and paragraph normalization.
+Numbering appearance, indentation distances, task lists, and list styling will
+be specified separately.
+
+## 1. Lists and items
+
+A **list** is a block containing a sequence of **items**. An unordered list
+requests bullet-like markers; an ordered list requests numbering. An item is a
+block belonging to a list and can contain text and other blocks.
+
+The `list` directive creates an unordered list. Its body contains `item`
+directives, with optional whitespace between them. Each `item` body is evaluated
+as block content: ordinary text becomes paragraphs, blank lines separate those
+paragraphs, and explicit blocks remain blocks.
+
+Both directives require exactly one body, which may be empty. They accept no
+positional arguments. No named attributes are needed for the first example:
+
+```mote
+#list[
+  #item[Read the report.]
+  #item[Check the totals.]
+]
+```
+
+The result is one list with two items. Each item contains one paragraph.
+Indentation between the item directives separates their source and does not
+become list content.
+
+The list body accepts only items and separating whitespace. To include a
+paragraph, heading, or another list, put it inside an item. Text directly inside
+the list body is invalid.
+
+## 2. Ordered lists
+
+`ordered_list` has the same body rules as `list` and requests numbered items.
+Its optional `start` attribute is the requested starting number: a positive
+integer, supplied as a number or an integer string. Omission leaves it
+unspecified in the model. The following list requests numbering starting at 3:
+
+```mote
+#ordered_list(start = 3)[
+  #item[Read the report.]
+  #item[Check the totals.]
+]
+```
+
+`start` is an attribute of the list, not text inserted into its item bodies.
+This chapter does not prescribe the font, punctuation, or physical position of
+the rendered numbers.
+
+## 3. Item content and nesting
+
+An item can contain multiple paragraphs. Inline formatting works within each
+paragraph using the forms already defined:
+
+```mote
+#list[
+  #item[#paragraph[Read #emphasis[carefully].]
+        #paragraph[Check #strong[every] total.]]
+]
+```
+
+A **nested list** belongs to an item of its enclosing list. Put the nested list
+inside that item's body, after any introductory text or blocks:
+
+```mote
+#list[
+  #item[Prepare the report.
+    #ordered_list[
+      #item[Check the totals.]
+      #item[Write the summary.]
+    ]
+  ]
+  #item[Share the report.]
+]
+```
+
+The outer list has two items. Its first item contains a paragraph followed by
+an ordered list with two items. Source indentation makes the nesting readable;
+the bracketed bodies determine the structure.
+
+## 4. Markdown list items
+
+At the beginning of a line, `-` or `+` followed by a space or tab starts an
+unordered item. A sequence of ASCII digits followed by `.` and a space or tab
+starts an ordered item. The marker is syntax and is not part of the item's text.
+This chapter uses hyphens for unordered Markdown items.
+
+```mote
+- Read the report.
+- Check the totals.
+```
+
+These items are grouped into one unordered list. Markdown item content retains
+its inline children directly in the model; an explicit `item` body wraps bare
+text in paragraphs. Both forms describe the same item text and hierarchy.
+Explicit paragraph directives inside a Markdown item remain paragraph blocks.
+
+An item's source marker is retained in its `marker` attribute. For an ordered
+item, the digits and dot are retained exactly. Markdown does not synthesize a
+list-level `start` attribute from the first marker:
+
+```mote
+3. Read the report.
+4. Check the totals.
+```
+
+The model records one ordered list with item markers `"3."` and `"4."`.
+Use the explicit `start` attribute when expressing a list-level starting number.
+
+Consecutive items at document level are grouped by unordered or ordered kind.
+Changing kind starts another list. Blank lines alone do not end the group;
+intervening document text or another block does.
+
+### Continuation and indentation
+
+A following nonblank line belongs to the current item when its first content
+character is farther right than that item's marker. Leading spaces and tabs
+establish this source position; they are not physical indentation values.
+Examples use spaces. A line at the marker's position or farther left ends the
+item. This rule also applies when blank lines intervene.
+
+An indented text continuation contributes a space between the text lines. A
+blank line in a continuation contributes a paragraph break in the item's text.
+An indented item marker introduces a nested item:
+
+```mote
+- Prepare the report
+  carefully.
+  - Check the totals.
+- Share the report.
+```
+
+“carefully.” continues the first item. “Check the totals.” belongs to its nested
+list. “Share the report.” starts the next outer item. Explicit directives can
+express the same hierarchy without relying on indentation.
+
+Markdown items can also appear directly in an explicit list body:
+
+```mote
+#list[
+- Read the report.
+- Check the totals.
+]
+```
+
+Here `list` supplies the container; its body contributes the two items directly.
+This direct Markdown form is limited to flat items in this chapter. For nested
+Markdown content inside an explicit list, place it inside an `item` body, where
+the block-content rules group the nested items. A nested explicit list container
+is also supported.
+
+## 5. Standalone items and markers
+
+An `item` directive outside an explicit list is grouped with adjacent items by
+the surrounding block-content rules. Its optional `marker` attribute is a
+string. For grouping, an omitted marker or a marker beginning with a non-digit
+selects an unordered list; a marker beginning with an ASCII digit selects an
+ordered list.
+
+```mote
+#item(marker = "-")[Read the report.]
+#item(marker = "-")[Check the totals.]
+```
+
+These become two items in one unordered list. Within an explicit `list` or
+`ordered_list`, the enclosing directive supplies the container kind.
+Marker values record authoring intent; marker layout remains a later concern.
+
+## 6. Empty and invalid uses
+
+An empty item is permitted, and remains an item with no content:
+
+```mote
+#list[#item[]]
+```
+
+An empty list body is also permitted. A missing body is an error.
+The following examples intentionally fail evaluation.
+
+A list cannot contain bare text directly:
+
+```mote
+#list[Read the report.]
+```
+
+A nested list must belong to an item, rather than occur directly in another
+list's item-only body:
+
+```mote
+#list[#list[#item[Nested]]]
+```
+
+An explicit starting number must be positive:
+
+```mote
+#ordered_list(start = 0)[#item[Text]]
+```
+
+An inline paragraph body cannot contain a list block:
+
+```mote
+#paragraph[#list[#item[Text]]]
+```
+
+Continue with [Block quotes](block-quotes.md) for a container whose body follows
+ordinary block-content rules.
+
+---
+
+Previous: [Inline text](inline-text.md) · Next: [Block quotes](block-quotes.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

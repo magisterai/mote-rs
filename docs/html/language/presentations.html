@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentations and positioned boxes · Mote</title>
+<meta name="description" content="Deck declarations, explicit slides, positioned content and text properties.">
+<link rel="alternate" type="text/markdown" href="presentations.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html" class="active" aria-current="page"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Graphics and slides</p>
+<div class="title-row">
+<h1>Presentations and positioned boxes</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="presentations.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/presentations.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Deck declarations, explicit slides, positioned content and text properties.</p>
+</header>
+<article class="prose">
+<p>A presentation is a sequence of slides. Each slide has its own canvas and content.
+<code>presentation</code> declares deck defaults; <code>slide</code> creates an explicit slide; <code>box</code>
+places content in a rectangle. These declarations and elements are independent
+of document page margins and sections.</p>
+<h2 id="deck-declarations">Deck declarations<a class="anchor" href="#deck-declarations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>presentation</code> accepts named arguments and no body. It emits no content. Repeated
+calls replace matching properties while retaining other properties and previously
+authored dimensions. <code>properties</code> overrides direct arguments after their declared
+outer types have been checked.</p>
+<p><code>size</code> accepts <code>wide</code> (also <code>widescreen</code> or <code>16:9</code>), <code>standard</code> (also <code>4:3</code>), or a
+property table of lengths. Named values are trimmed and normalized to <code>wide</code> or
+<code>standard</code>. A size table normalizes every member as a non-negative length.
+Its <code>width</code> and <code>height</code> update the retained dimensions. Direct <code>width</code> and
+<code>height</code> take precedence within the same call. A later named size does not erase
+previously authored dimensions. Omitted physical defaults belong to output and
+are not inserted into the model.</p>
+<p><code>background</code> is a color or a table with <code>color</code>, <code>src</code> and <code>fit</code>. <code>src</code> names an
+image resource; <code>fit</code> is <code>stretch</code>, <code>cover</code> or <code>contain</code>, using the image fitting
+meanings defined earlier. Additional fields remain metadata. <code>footer</code> is text
+or a boolean; <code>date</code> is fixed text, true for an automatic date field, or false to
+suppress it. An automatic date uses the generation date with the full English
+month name, day and year. <code>slide_number</code> normalizes a boolean and displays the
+one-based slide index when enabled. <code>field_text</code> is a table that formats the
+footer, the date and the slide number: <code>size</code> is a length, <code>color</code> a color,
+<code>font</code> a font name, and <code>bold</code> and <code>italic</code> are booleans. Any other member is
+retained without effect, and output reports it in a warning. Where it is omitted the three are set in grey at 10 points. <code>render_at</code> is a number of seconds, not
+negative: the time at which the deck is rendered, as <a href="#animation">animation</a>
+defines it.</p>
+<p><code>theme</code> is a property table. Its <code>name</code> is retained metadata. <code>colors</code> normalizes
+background, text, dark1, light1, dark2, light2, accent1–accent6, hyperlink and
+followed_hyperlink. Background and text are aliases for the corresponding light
+and dark theme colors during output. <code>fonts</code> normalizes heading, body, major and
+minor font names, which may refer to the previously defined font declarations.
+Unknown theme members remain metadata; a non-table colors/fonts value is retained
+without becoming a resolved color or font mapping.</p>
+<p>In presentation output, an empty source produces one blank slide at its declared
+size, including inherited background and slide fields. An explicit empty
+<code>#slide[]</code> has the same blank-slide behavior.</p>
+<h2 id="explicit-slides">Explicit slides<a class="anchor" href="#explicit-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>slide</code> requires one block body and has no positional arguments. An empty body
+creates an empty slide and a warning. <code>name</code> accepts text or a number and becomes
+text. <code>notes</code> is speaker-note text. Background, footer, date and slide-number
+properties override deck defaults; an explicit slide background replaces the
+whole deck background, including an inherited image. False suppresses an inherited
+footer, date or slide number. <code>footer=true</code> uses the declared deck footer text;
+without deck text it produces no footer. A fixed footer or date string replaces
+the inherited text. Speaker notes are trimmed plain text, independent of the
+visible slide body; directive syntax inside a note string is not evaluated.
+<code>duration</code> is a number of seconds, not negative: the length of the animation
+of the slide, at which <code>--frames</code> ends. It does not move a presentation on.
+<code>advance_after</code> is a number of seconds, not negative, after which a
+presentation leaves the slide for the next without the act of a speaker.
+<code>field_text</code> replaces, member by member, the <code>field_text</code> of the deck.</p>
+<p>A slide contains either positioned boxes, shapes and lines, or loose content.
+Mixing positioned objects and loose content in one slide is invalid.</p>
+<p>Loose content receives automatic layout. A leading heading of any level occupies
+the title frame; the remaining consecutive text blocks share a content frame.
+Each image or table occupies a separate frame, with equal-height frames stacked
+vertically. These frames adapt to the declared slide size and use text shrinking
+to fit their available height. Explicitly positioned slides retain their authored
+geometry. Automatic layout supports the same text, image and table properties as
+positioned boxes.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span>=<span class="token-string">&quot;standard&quot;</span>)
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Quarterly review]
+  Revenue increased by <span class="token-directive">#span</span>(<span class="token-property">bold</span>=<span class="token-constant">true</span>)[12%].
+
+  - Expanded into two markets.
+  - Improved customer retention.
+]</code></pre></div>
+<h2 id="plain-markdown-decks">Plain Markdown decks<a class="anchor" href="#plain-markdown-decks" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Presentation mode collects top-level content into slides. A level-one heading
+starts a new slide when preceding content exists. A standalone line of at least
+three hyphens (<code>---</code>) separates slides. Blank segments create no slides. Content
+before the first heading forms a slide of its own. Lower-level headings stay on
+the current slide. Explicit <code>slide</code> bodies form independent slides, and their
+internal headings are not boundaries; implicit content may appear before or after
+them.</p>
+<p>Underlined Markdown headings use a nonempty text line followed immediately by a
+line of at least two <code>=</code> characters (level one) or <code>-</code> characters (level two).
+They retain <code>marker="setext"</code>. Underlined-heading recognition precedes divider
+recognition, so adjacent <code>---</code> lines form a level-two heading containing <code>---</code>.
+Put blank lines around separators to keep the boundary unambiguous.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-heading"># First slide</span>
+
+A short introduction.
+
+---
+
+<span class="token-heading">## Second slide</span>
+
+The divider started this slide.</code></pre></div>
+<p>PPTX always selects presentation mode. Native PDF/PNG selects it through an
+explicit presentation configuration or the caller's <code>presentation</code> layout mode.
+Bare Markdown in automatic or document mode stays an ordinary document; headings
+do not select a deck implicitly. A divider currently has no native document
+painting behavior and reports unsupported content in document mode.</p>
+<p>Continue with <a href="presentation-layouts.html">Named presentation layouts</a> for slots and reusable geometry.</p>
+<h2 id="positioned-boxes">Positioned boxes<a class="anchor" href="#positioned-boxes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>box</code> ordinarily requires a block body and a <code>position</code> table. Named slot
+assignments use the exceptions defined in the next chapter. <code>width</code> and <code>height</code> are
+required; omitted <code>x</code> and <code>y</code> become zero inches. All four values normalize
+non-negative lengths. The origin is the slide's upper-left corner, horizontal
+coordinates increase rightward and vertical coordinates increase downward.
+Unknown position fields remain metadata.</p>
+<p>A box contains text flow, images, tables and charts, in any order. Empty boxes
+are allowed and warn. Text may include the paragraphs, headings, spans, links,
+lists and block quotes defined earlier.</p>
+<p>A <strong>piece</strong> of a box is a run of consecutive text flow, or a single image, table
+or chart. A box of one piece is a single object. A box of several pieces is a
+stack: the pieces follow one another down the frame of the box in their order,
+each at the full width of the frame. A text piece takes the height of its lines.
+An image takes the height its proportion gives at the width of the frame, and
+no more than an equal share of the height the text leaves. The tables and charts
+divide equally the height that remains. The <code>fill</code>, <code>border</code> and <code>shadow</code> of
+the box apply to the frame, the text arguments to every text piece, and <code>fit</code>
+to every image, where the default is <code>contain</code>. A stack ignores <code>text.fit</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span>=<span class="token-string">&quot;wide&quot;</span>, <span class="token-property">background</span>=<span class="token-string">&quot;#ffffff&quot;</span>)
+<span class="token-directive">#slide</span>(<span class="token-property">name</span>=<span class="token-string">&quot;Opening&quot;</span>)[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span>={<span class="token-property">x</span>=inch(<span class="token-number">1</span>), <span class="token-property">y</span>=inch(<span class="token-number">1</span>), <span class="token-property">width</span>=inch(<span class="token-number">8</span>), <span class="token-property">height</span>=inch(<span class="token-number">1</span>)})[
+    <span class="token-directive">#heading</span>(<span class="token-property">level</span>=<span class="token-number">1</span>)[Quarterly review]
+  ]
+  <span class="token-directive">#box</span>(<span class="token-property">position</span>={<span class="token-property">x</span>=inch(<span class="token-number">1</span>), <span class="token-property">y</span>=inch(<span class="token-number">2.3</span>), <span class="token-property">width</span>=inch(<span class="token-number">8</span>), <span class="token-property">height</span>=inch(<span class="token-number">2</span>)})[
+    Revenue increased by <span class="token-directive">#span</span>(<span class="token-property">bold</span>=<span class="token-constant">true</span>, <span class="token-property">color</span>=<span class="token-string">&quot;#2563eb&quot;</span>)[12%].
+  ]
+]</code></pre></div>
+<h2 id="box-appearance-and-text">Box appearance and text<a class="anchor" href="#box-appearance-and-text" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Box appearance reuses the <a href="drawings.html">shape formatting</a> definitions: <code>fill</code>,
+<code>border</code>, <code>opacity</code>, <code>shadow</code>, alignment, vertical alignment, margins, direct run
+formatting, and nested <code>text</code> properties. <code>name</code> accepts text or a number; <code>style</code>
+is a retained text style hint. Box <code>fit</code> accepts contain, cover or stretch for an
+image child, and is contain where omitted: the whole image is shown in its
+proportion, centred in the box. A <code>width</code> or <code>height</code> of the image itself has
+no effect in a box. Rotation and flip metadata are not box geometry controls.</p>
+<p><code>text.fit</code> normalizes none to clip, autofit to shrink, and resize to resize_shape.
+A box whose text falls below its frame, because <code>text.fit</code> is clip or absent or
+because shrinking has reached its least size, gives a warning that names the
+box. Text that fits gives none.
+Nested text supports margins, alignment, vertical alignment, font and run
+formatting, paragraph properties, and list spacing/indentation. Model support
+records these properties; each output must separately implement their effects.</p>
+<p>The run formatting of a box, its font, size, color and emphasis, is direct
+formatting of each plain paragraph within: it overrides the <code>Normal</code> style,
+which governs what the box leaves unstated. A named paragraph style and the
+formatting of a heading are not overridden. A table in a box takes the same
+run formatting, beneath the text formatting of its table style and of its
+cells. A row that repeats as a header has nothing to repeat upon a slide and
+is an ordinary row there. The height of a row upon a slide is a minimum: a row
+is never lower than the text of its cells. The rows that state no height share
+the box equally, save that a row whose text needs more than an equal share
+takes what it needs and the others divide the remainder equally. A warning
+names the box where the rows cannot fit and the table passes the lower edge of
+its frame.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#slide</span>[
+  <span class="token-directive">#box</span>(<span class="token-property">position</span>={<span class="token-property">width</span>=inch(<span class="token-number">6</span>), <span class="token-property">height</span>=inch(<span class="token-number">2</span>)}, <span class="token-property">fill</span>=<span class="token-string">&quot;#f8fafc&quot;</span>,
+       margin={left=pt(<span class="token-number">12</span>), right=pt(<span class="token-number">12</span>)}, vertical_alignment=&quot;middle&quot;,
+       text={size=pt(<span class="token-number">24</span>), fit=&quot;shrink&quot;, alignment=&quot;center&quot;})[
+    A positioned message.
+  ]
+]</code></pre></div>
+<p>The corresponding Lua constructors are <code>document.presentation</code>, <code>document.slide</code>
+and <code>document.box</code>. The declaration mutates deck configuration and returns nil;
+slide and box constructors return typed block elements using the same validation.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">configured</span>=document.presentation({<span class="token-property">size</span>=<span class="token-string">&quot;standard&quot;</span>}))
+<span class="token-directive">#let</span>(<span class="token-property">placed</span>=document.box({<span class="token-property">position</span>={<span class="token-property">width</span>=inch(<span class="token-number">6</span>),<span class="token-property">height</span>=inch(<span class="token-number">2</span>)}},<span class="token-string">&quot;From Lua&quot;</span>))
+<span class="token-directive">#let</span>(<span class="token-property">page</span>=document.slide({<span class="token-property">name</span>=<span class="token-string">&quot;Generated&quot;</span>},placed))
+<span class="token-directive">#page</span></code></pre></div>
+<p>The following is intentionally invalid: loose text cannot accompany a positioned
+box in the same slide.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#slide</span>[
+  Loose text.
+  <span class="token-directive">#box</span>(<span class="token-property">position</span>={<span class="token-property">width</span>=inch(<span class="token-number">4</span>),<span class="token-property">height</span>=inch(<span class="token-number">1</span>)})[Positioned text.]
+]</code></pre></div>
+<h2 id="groups">Groups<a class="anchor" href="#groups" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A group gathers positioned objects of a slide into one object. <code>group</code> takes
+named arguments and a required body, and produces a block <code>group</code> element. The
+body holds boxes, shapes, lines and groups only; any other content is invalid,
+as is a box assigned to a layout slot. Optional <code>name</code> accepts a string or
+number and becomes text. A group is itself a positioned object, so that a slide
+may hold groups beside boxes, shapes and lines, and a group may hold groups.</p>
+<p>Text, a heading, a list and every other block belong in a box or a shape of
+the group, where they are written exactly as in a box or a shape outside it. A
+group has no frame of its own in which loose content could be placed.</p>
+<p>The objects of a group are measured from the <strong>corner</strong> of the group. A group
+without arguments has its corner at the origin of its container, so that each
+object within keeps the place its own <code>position</code>, or its <code>from</code> and <code>to</code>, gives
+it. <code>position</code> is a table whose members are all optional. <code>x</code> and <code>y</code> are
+lengths of either sign that state the corner; one stated alone takes zero for
+the other. <code>width</code> and <code>height</code> are nonnegative lengths that state the frame of
+the group; where they are omitted, the frame reaches from the corner to the
+furthest right and lowest edge of the objects. The frame neither moves, scales
+nor cuts off an object.</p>
+<p>On a slide the corner displaces every object of the group, and the frame has no
+effect. In a document a group follows the rule of a
+<a href="drawings.html#shapes">shape</a>: a group whose position states a place is fixed on
+its page, and a group whose position states none is set in the text, where it
+takes the room of its frame. <code>alignment</code> is <code>left</code>, <code>center</code> or <code>right</code>, and
+places a group set in the text within its column; the default is <code>left</code>. <code>rotation</code> is a number of
+degrees, or text with an optional <code>deg</code> suffix, by which the group is turned
+clockwise about the centre of the smallest rectangle that holds its objects.
+A group may thus be written once and placed many times. The Lua constructor is
+<code>document.group</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#slide</span>[
+  <span class="token-directive">#group</span>(<span class="token-property">name</span>=<span class="token-string">&quot;Card&quot;</span>)[
+    <span class="token-directive">#shape</span>(<span class="token-property">position</span>={<span class="token-property">x</span>=inch(<span class="token-number">1</span>), <span class="token-property">y</span>=inch(<span class="token-number">1</span>), <span class="token-property">width</span>=inch(<span class="token-number">4</span>), <span class="token-property">height</span>=inch(<span class="token-number">2</span>)},
+           kind=&quot;round_rect&quot;, fill=&quot;<span class="token-directive">#dcfce7</span>&quot;)
+    <span class="token-directive">#box</span>(<span class="token-property">position</span>={<span class="token-property">x</span>=inch(<span class="token-number">1.2</span>), <span class="token-property">y</span>=inch(<span class="token-number">1.2</span>), <span class="token-property">width</span>=inch(<span class="token-number">3.6</span>), <span class="token-property">height</span>=inch(<span class="token-number">1</span>)})[
+      A caption on the card.
+    ]
+  ]
+]</code></pre></div>
+<h2 id="animation">Animation<a class="anchor" href="#animation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The objects of a slide are animated on one clock. A time is a number of seconds
+from the moment at which the slide is first shown.</p>
+<p><code>animate</code> is an argument of a box, a shape, a line and a group. Its value is
+one effect or a list of effects, and an effect is a table. <code>effect</code> is required
+and names the effect. <code>start</code> is the time at which the effect begins, and is
+zero where omitted. <code>duration</code> is the time the effect takes, and is half a
+second where omitted. Both are numbers of seconds, not negative. <code>easing</code> is
+<code>linear</code>, <code>ease_in</code>, <code>ease_out</code> or <code>ease_in_out</code>, and is <code>linear</code> where
+omitted: an effect that eases in gathers speed uniformly through the first
+half of its duration, and an effect that eases out loses speed uniformly
+through the second half.</p>
+<div class="table-wrap"><table><thead><tr><th>Effect</th><th>Arguments</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>fade_in</code></td><td></td><td>The object comes into view by degrees.</td></tr>
+<tr><td><code>fade_out</code></td><td></td><td>The object passes out of view by degrees.</td></tr>
+<tr><td><code>wipe_in</code></td><td><code>from</code></td><td>The object comes into view progressively, beginning at the edge <code>from</code>.</td></tr>
+<tr><td><code>wipe_out</code></td><td><code>from</code></td><td>The object passes out of view progressively, beginning at the edge <code>from</code>.</td></tr>
+<tr><td><code>appear</code></td><td>no <code>duration</code></td><td>The object comes into view at <code>start</code>.</td></tr>
+<tr><td><code>disappear</code></td><td>no <code>duration</code></td><td>The object passes out of view at <code>start</code>.</td></tr>
+<tr><td><code>move</code></td><td><code>by</code> required</td><td>The object is displaced by the lengths <code>x</code> and <code>y</code> of <code>by</code>, of either sign.</td></tr>
+<tr><td><code>scale</code></td><td><code>to</code> required</td><td>The object is enlarged about its centre by the positive factor <code>to</code>.</td></tr>
+<tr><td><code>rotate</code></td><td><code>by</code> required</td><td>The object is turned clockwise about its centre by <code>by</code> degrees.</td></tr>
+</tbody></table>
+</div>
+<p>The extent of an object is the smallest upright rectangle about its frame, and
+that of a group the smallest about the extents of its members. <code>from</code> names an
+edge of the extent, is <code>left</code>, <code>right</code>, <code>top</code> or <code>bottom</code>, and is <code>left</code> where
+omitted. A <code>wipe_in</code> that is a fraction complete shows the part of the object
+within that fraction of the extent, measured from the edge <code>from</code>; a <code>wipe_out</code>
+that is a fraction complete hides that part and shows the rest.</p>
+<p>An object whose first effect upon its visibility is <code>fade_in</code>, <code>wipe_in</code> or
+<code>appear</code> is out of view until that effect begins. The effects of one object accumulate: a
+second <code>move</code> begins where the first ended. An effect on a group acts upon the
+group as one object. An argument that an effect does not take, or a member of a displacement other
+than <code>x</code> and <code>y</code>, is retained without effect, and output reports it in a warning.</p>
+<p>The binding <code>time</code> holds the time at which the source is rendered. Its value is
+that of the <code>--time</code> option of the command line where one is given, otherwise
+the <code>render_at</code> of the deck, otherwise zero. A value may therefore be computed
+from <code>time</code>, in Mote or in Lua, where no effect expresses the change required:
+a number that counts upward is an example. The option <code>--frames</code> renders the
+source at successive times, and ends at the latest end of an effect or of a
+slide <code>duration</code> unless <code>--to</code> is given.</p>
+<p>A slide rendered without <code>--time</code> and without <code>render_at</code> is the slide as
+authored: every effect is disregarded, and every object is in view at its
+place. At a time, each object is drawn as its effects leave it at that time.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">render_at</span>=<span class="token-number">1.5</span>)
+<span class="token-directive">#slide</span>(<span class="token-property">duration</span>=<span class="token-number">3</span>)[
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span>={<span class="token-property">x</span>=inch(<span class="token-number">1</span>), <span class="token-property">y</span>=inch(<span class="token-number">1</span>), <span class="token-property">width</span>=inch(<span class="token-number">2</span>), <span class="token-property">height</span>=inch(<span class="token-number">1</span>)},
+         fill=&quot;#2563eb&quot;,
+         animate={
+           {effect=&quot;fade_in&quot;, duration=1},
+           {effect=&quot;move&quot;, by={x=inch(<span class="token-number">4</span>)}, start=1, duration=2, easing=&quot;ease_in_out&quot;},
+         })[Seconds: <span class="token-directive">#time</span>]
+]</code></pre></div>
+<p>Current output support and review status are recorded in the
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/presentation.md">presentation</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md">slide</a>,
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md">box</a> and <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/group.md">group</a> checklists. They are separate from the language model.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="charts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Charts</span></a><a class="pager-next" href="presentation-layouts.html"><span class="pager-label">Next</span><span class="pager-title">Named presentation layouts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/presentations.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#deck-declarations">Deck declarations</a></li><li class="toc-level-2"><a href="#explicit-slides">Explicit slides</a></li><li class="toc-level-2"><a href="#plain-markdown-decks">Plain Markdown decks</a></li><li class="toc-level-2"><a href="#positioned-boxes">Positioned boxes</a></li><li class="toc-level-2"><a href="#box-appearance-and-text">Box appearance and text</a></li><li class="toc-level-2"><a href="#groups">Groups</a></li><li class="toc-level-2"><a href="#animation">Animation</a></li></ul></aside>
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Presentations and positioned boxes
+
+> Deck declarations, explicit slides, positioned content and text properties.
+
+A presentation is a sequence of slides. Each slide has its own canvas and content.
+`presentation` declares deck defaults; `slide` creates an explicit slide; `box`
+places content in a rectangle. These declarations and elements are independent
+of document page margins and sections.
+
+## Deck declarations
+
+`presentation` accepts named arguments and no body. It emits no content. Repeated
+calls replace matching properties while retaining other properties and previously
+authored dimensions. `properties` overrides direct arguments after their declared
+outer types have been checked.
+
+`size` accepts `wide` (also `widescreen` or `16:9`), `standard` (also `4:3`), or a
+property table of lengths. Named values are trimmed and normalized to `wide` or
+`standard`. A size table normalizes every member as a non-negative length.
+Its `width` and `height` update the retained dimensions. Direct `width` and
+`height` take precedence within the same call. A later named size does not erase
+previously authored dimensions. Omitted physical defaults belong to output and
+are not inserted into the model.
+
+`background` is a color or a table with `color`, `src` and `fit`. `src` names an
+image resource; `fit` is `stretch`, `cover` or `contain`, using the image fitting
+meanings defined earlier. Additional fields remain metadata. `footer` is text
+or a boolean; `date` is fixed text, true for an automatic date field, or false to
+suppress it. An automatic date uses the generation date with the full English
+month name, day and year. `slide_number` normalizes a boolean and displays the
+one-based slide index when enabled. `field_text` is a table that formats the
+footer, the date and the slide number: `size` is a length, `color` a color,
+`font` a font name, and `bold` and `italic` are booleans. Any other member is
+retained without effect, and output reports it in a warning. Where it is omitted the three are set in grey at 10 points. `render_at` is a number of seconds, not
+negative: the time at which the deck is rendered, as [animation](#animation)
+defines it.
+
+`theme` is a property table. Its `name` is retained metadata. `colors` normalizes
+background, text, dark1, light1, dark2, light2, accent1–accent6, hyperlink and
+followed_hyperlink. Background and text are aliases for the corresponding light
+and dark theme colors during output. `fonts` normalizes heading, body, major and
+minor font names, which may refer to the previously defined font declarations.
+Unknown theme members remain metadata; a non-table colors/fonts value is retained
+without becoming a resolved color or font mapping.
+
+In presentation output, an empty source produces one blank slide at its declared
+size, including inherited background and slide fields. An explicit empty
+`#slide[]` has the same blank-slide behavior.
+
+## Explicit slides
+
+`slide` requires one block body and has no positional arguments. An empty body
+creates an empty slide and a warning. `name` accepts text or a number and becomes
+text. `notes` is speaker-note text. Background, footer, date and slide-number
+properties override deck defaults; an explicit slide background replaces the
+whole deck background, including an inherited image. False suppresses an inherited
+footer, date or slide number. `footer=true` uses the declared deck footer text;
+without deck text it produces no footer. A fixed footer or date string replaces
+the inherited text. Speaker notes are trimmed plain text, independent of the
+visible slide body; directive syntax inside a note string is not evaluated.
+`duration` is a number of seconds, not negative: the length of the animation
+of the slide, at which `--frames` ends. It does not move a presentation on.
+`advance_after` is a number of seconds, not negative, after which a
+presentation leaves the slide for the next without the act of a speaker.
+`field_text` replaces, member by member, the `field_text` of the deck.
+
+A slide contains either positioned boxes, shapes and lines, or loose content.
+Mixing positioned objects and loose content in one slide is invalid.
+
+Loose content receives automatic layout. A leading heading of any level occupies
+the title frame; the remaining consecutive text blocks share a content frame.
+Each image or table occupies a separate frame, with equal-height frames stacked
+vertically. These frames adapt to the declared slide size and use text shrinking
+to fit their available height. Explicitly positioned slides retain their authored
+geometry. Automatic layout supports the same text, image and table properties as
+positioned boxes.
+
+```mote
+#presentation(size="standard")
+#slide[
+  #heading(level=1)[Quarterly review]
+  Revenue increased by #span(bold=true)[12%].
+
+  - Expanded into two markets.
+  - Improved customer retention.
+]
+```
+
+## Plain Markdown decks
+
+Presentation mode collects top-level content into slides. A level-one heading
+starts a new slide when preceding content exists. A standalone line of at least
+three hyphens (`---`) separates slides. Blank segments create no slides. Content
+before the first heading forms a slide of its own. Lower-level headings stay on
+the current slide. Explicit `slide` bodies form independent slides, and their
+internal headings are not boundaries; implicit content may appear before or after
+them.
+
+Underlined Markdown headings use a nonempty text line followed immediately by a
+line of at least two `=` characters (level one) or `-` characters (level two).
+They retain `marker="setext"`. Underlined-heading recognition precedes divider
+recognition, so adjacent `---` lines form a level-two heading containing `---`.
+Put blank lines around separators to keep the boundary unambiguous.
+
+```mote
+# First slide
+
+A short introduction.
+
+---
+
+## Second slide
+
+The divider started this slide.
+```
+
+PPTX always selects presentation mode. Native PDF/PNG selects it through an
+explicit presentation configuration or the caller's `presentation` layout mode.
+Bare Markdown in automatic or document mode stays an ordinary document; headings
+do not select a deck implicitly. A divider currently has no native document
+painting behavior and reports unsupported content in document mode.
+
+Continue with [Named presentation layouts](presentation-layouts.md) for slots and reusable geometry.
+
+## Positioned boxes
+
+`box` ordinarily requires a block body and a `position` table. Named slot
+assignments use the exceptions defined in the next chapter. `width` and `height` are
+required; omitted `x` and `y` become zero inches. All four values normalize
+non-negative lengths. The origin is the slide's upper-left corner, horizontal
+coordinates increase rightward and vertical coordinates increase downward.
+Unknown position fields remain metadata.
+
+A box contains text flow, images, tables and charts, in any order. Empty boxes
+are allowed and warn. Text may include the paragraphs, headings, spans, links,
+lists and block quotes defined earlier.
+
+A **piece** of a box is a run of consecutive text flow, or a single image, table
+or chart. A box of one piece is a single object. A box of several pieces is a
+stack: the pieces follow one another down the frame of the box in their order,
+each at the full width of the frame. A text piece takes the height of its lines.
+An image takes the height its proportion gives at the width of the frame, and
+no more than an equal share of the height the text leaves. The tables and charts
+divide equally the height that remains. The `fill`, `border` and `shadow` of
+the box apply to the frame, the text arguments to every text piece, and `fit`
+to every image, where the default is `contain`. A stack ignores `text.fit`.
+
+```mote
+#presentation(size="wide", background="#ffffff")
+#slide(name="Opening")[
+  #box(position={x=inch(1), y=inch(1), width=inch(8), height=inch(1)})[
+    #heading(level=1)[Quarterly review]
+  ]
+  #box(position={x=inch(1), y=inch(2.3), width=inch(8), height=inch(2)})[
+    Revenue increased by #span(bold=true, color="#2563eb")[12%].
+  ]
+]
+```
+
+## Box appearance and text
+
+Box appearance reuses the [shape formatting](drawings.md) definitions: `fill`,
+`border`, `opacity`, `shadow`, alignment, vertical alignment, margins, direct run
+formatting, and nested `text` properties. `name` accepts text or a number; `style`
+is a retained text style hint. Box `fit` accepts contain, cover or stretch for an
+image child, and is contain where omitted: the whole image is shown in its
+proportion, centred in the box. A `width` or `height` of the image itself has
+no effect in a box. Rotation and flip metadata are not box geometry controls.
+
+`text.fit` normalizes none to clip, autofit to shrink, and resize to resize_shape.
+A box whose text falls below its frame, because `text.fit` is clip or absent or
+because shrinking has reached its least size, gives a warning that names the
+box. Text that fits gives none.
+Nested text supports margins, alignment, vertical alignment, font and run
+formatting, paragraph properties, and list spacing/indentation. Model support
+records these properties; each output must separately implement their effects.
+
+The run formatting of a box, its font, size, color and emphasis, is direct
+formatting of each plain paragraph within: it overrides the `Normal` style,
+which governs what the box leaves unstated. A named paragraph style and the
+formatting of a heading are not overridden. A table in a box takes the same
+run formatting, beneath the text formatting of its table style and of its
+cells. A row that repeats as a header has nothing to repeat upon a slide and
+is an ordinary row there. The height of a row upon a slide is a minimum: a row
+is never lower than the text of its cells. The rows that state no height share
+the box equally, save that a row whose text needs more than an equal share
+takes what it needs and the others divide the remainder equally. A warning
+names the box where the rows cannot fit and the table passes the lower edge of
+its frame.
+
+```mote
+#slide[
+  #box(position={width=inch(6), height=inch(2)}, fill="#f8fafc",
+       margin={left=pt(12), right=pt(12)}, vertical_alignment="middle",
+       text={size=pt(24), fit="shrink", alignment="center"})[
+    A positioned message.
+  ]
+]
+```
+
+The corresponding Lua constructors are `document.presentation`, `document.slide`
+and `document.box`. The declaration mutates deck configuration and returns nil;
+slide and box constructors return typed block elements using the same validation.
+
+```mote
+#let(configured=document.presentation({size="standard"}))
+#let(placed=document.box({position={width=inch(6),height=inch(2)}},"From Lua"))
+#let(page=document.slide({name="Generated"},placed))
+#page
+```
+
+The following is intentionally invalid: loose text cannot accompany a positioned
+box in the same slide.
+
+```mote
+#slide[
+  Loose text.
+  #box(position={width=inch(4),height=inch(1)})[Positioned text.]
+]
+```
+
+## Groups
+
+A group gathers positioned objects of a slide into one object. `group` takes
+named arguments and a required body, and produces a block `group` element. The
+body holds boxes, shapes, lines and groups only; any other content is invalid,
+as is a box assigned to a layout slot. Optional `name` accepts a string or
+number and becomes text. A group is itself a positioned object, so that a slide
+may hold groups beside boxes, shapes and lines, and a group may hold groups.
+
+Text, a heading, a list and every other block belong in a box or a shape of
+the group, where they are written exactly as in a box or a shape outside it. A
+group has no frame of its own in which loose content could be placed.
+
+The objects of a group are measured from the **corner** of the group. A group
+without arguments has its corner at the origin of its container, so that each
+object within keeps the place its own `position`, or its `from` and `to`, gives
+it. `position` is a table whose members are all optional. `x` and `y` are
+lengths of either sign that state the corner; one stated alone takes zero for
+the other. `width` and `height` are nonnegative lengths that state the frame of
+the group; where they are omitted, the frame reaches from the corner to the
+furthest right and lowest edge of the objects. The frame neither moves, scales
+nor cuts off an object.
+
+On a slide the corner displaces every object of the group, and the frame has no
+effect. In a document a group follows the rule of a
+[shape](drawings.md#shapes): a group whose position states a place is fixed on
+its page, and a group whose position states none is set in the text, where it
+takes the room of its frame. `alignment` is `left`, `center` or `right`, and
+places a group set in the text within its column; the default is `left`. `rotation` is a number of
+degrees, or text with an optional `deg` suffix, by which the group is turned
+clockwise about the centre of the smallest rectangle that holds its objects.
+A group may thus be written once and placed many times. The Lua constructor is
+`document.group`.
+
+```mote
+#slide[
+  #group(name="Card")[
+    #shape(position={x=inch(1), y=inch(1), width=inch(4), height=inch(2)},
+           kind="round_rect", fill="#dcfce7")
+    #box(position={x=inch(1.2), y=inch(1.2), width=inch(3.6), height=inch(1)})[
+      A caption on the card.
+    ]
+  ]
+]
+```
+
+## Animation
+
+The objects of a slide are animated on one clock. A time is a number of seconds
+from the moment at which the slide is first shown.
+
+`animate` is an argument of a box, a shape, a line and a group. Its value is
+one effect or a list of effects, and an effect is a table. `effect` is required
+and names the effect. `start` is the time at which the effect begins, and is
+zero where omitted. `duration` is the time the effect takes, and is half a
+second where omitted. Both are numbers of seconds, not negative. `easing` is
+`linear`, `ease_in`, `ease_out` or `ease_in_out`, and is `linear` where
+omitted: an effect that eases in gathers speed uniformly through the first
+half of its duration, and an effect that eases out loses speed uniformly
+through the second half.
+
+| Effect | Arguments | Meaning |
+| --- | --- | --- |
+| `fade_in` | | The object comes into view by degrees. |
+| `fade_out` | | The object passes out of view by degrees. |
+| `wipe_in` | `from` | The object comes into view progressively, beginning at the edge `from`. |
+| `wipe_out` | `from` | The object passes out of view progressively, beginning at the edge `from`. |
+| `appear` | no `duration` | The object comes into view at `start`. |
+| `disappear` | no `duration` | The object passes out of view at `start`. |
+| `move` | `by` required | The object is displaced by the lengths `x` and `y` of `by`, of either sign. |
+| `scale` | `to` required | The object is enlarged about its centre by the positive factor `to`. |
+| `rotate` | `by` required | The object is turned clockwise about its centre by `by` degrees. |
+
+The extent of an object is the smallest upright rectangle about its frame, and
+that of a group the smallest about the extents of its members. `from` names an
+edge of the extent, is `left`, `right`, `top` or `bottom`, and is `left` where
+omitted. A `wipe_in` that is a fraction complete shows the part of the object
+within that fraction of the extent, measured from the edge `from`; a `wipe_out`
+that is a fraction complete hides that part and shows the rest.
+
+An object whose first effect upon its visibility is `fade_in`, `wipe_in` or
+`appear` is out of view until that effect begins. The effects of one object accumulate: a
+second `move` begins where the first ended. An effect on a group acts upon the
+group as one object. An argument that an effect does not take, or a member of a displacement other
+than `x` and `y`, is retained without effect, and output reports it in a warning.
+
+The binding `time` holds the time at which the source is rendered. Its value is
+that of the `--time` option of the command line where one is given, otherwise
+the `render_at` of the deck, otherwise zero. A value may therefore be computed
+from `time`, in Mote or in Lua, where no effect expresses the change required:
+a number that counts upward is an example. The option `--frames` renders the
+source at successive times, and ends at the latest end of an effect or of a
+slide `duration` unless `--to` is given.
+
+A slide rendered without `--time` and without `render_at` is the slide as
+authored: every effect is disregarded, and every object is in view at its
+place. At a time, each object is drawn as its effects leave it at that time.
+
+```mote
+#presentation(render_at=1.5)
+#slide(duration=3)[
+  #shape(position={x=inch(1), y=inch(1), width=inch(2), height=inch(1)},
+         fill="#2563eb",
+         animate={
+           {effect="fade_in", duration=1},
+           {effect="move", by={x=inch(4)}, start=1, duration=2, easing="ease_in_out"},
+         })[Seconds: #time]
+]
+```
+
+Current output support and review status are recorded in the
+[presentation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/presentation.md), [slide](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md),
+[box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md) and [group](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/group.md) checklists. They are separate from the language model.
+
+---
+
+Previous: [Charts](charts.md) · Next: [Named presentation layouts](presentation-layouts.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>

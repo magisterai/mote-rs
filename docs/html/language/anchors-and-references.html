@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchors and references · Mote</title>
+<meta name="description" content="Named ranges, invisible labels, internal links, forward references and displayed page references.">
+<link rel="alternate" type="text/markdown" href="anchors-and-references.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("mote-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-row">
+<button class="menu-toggle" type="button" aria-label="Open the navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="brand-mote" cx="15.6" cy="8.4" r="2.7"/></svg><span>Mote</span></a>
+<button class="search-trigger" type="button" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search…</span><kbd>⌘K</kbd></button>
+<nav class="topbar-links" aria-label="Site">
+<a href="../llms.txt" title="An index of every page for language models">llms.txt</a>
+<a href="https://github.com/magisterai/mote-rs" aria-label="The repository on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button class="theme-toggle" type="button" aria-label="Change the colour theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</nav>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="../index.html">Guides</a><a href="../agents/index.html">Agents</a><a href="index.html" class="active">Language reference</a><a href="../project/coverage.html">Project</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pages"><nav><div class="sidebar-group"><p class="sidebar-heading">Overview</p><ul><li><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The specification</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Foundations</p><ul><li><a href="fundamentals.html"><span>Fundamentals</span></a></li><li><a href="syntax-and-values.html"><span>Syntax and values</span></a></li><li><a href="basic-content.html"><span>Basic content</span></a></li><li><a href="inline-text.html"><span>Inline text</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Text and formatting</p><ul><li><a href="lists.html"><span>Lists</span></a></li><li><a href="block-quotes.html"><span>Block quotes</span></a></li><li><a href="formatting-attributes.html"><span>Formatting attributes</span></a></li><li><a href="spans.html"><span>Spans</span></a></li><li><a href="styles-and-fonts.html"><span>Styles and fonts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Document structure</p><ul><li><a href="document-configuration.html"><span>Document configuration</span></a></li><li><a href="flow-breaks.html"><span>Flow breaks</span></a></li><li><a href="links.html"><span>Links</span></a></li><li><a href="images.html"><span>Images</span></a></li><li><a href="tables.html"><span>Tables</span></a></li><li><a href="sections-and-stories.html"><span>Sections, headers and footers</span></a></li><li><a href="anchors-and-references.html" class="active" aria-current="page"><span>Anchors and references</span></a></li><li><a href="figures-and-captions.html"><span>Figures and captions</span></a></li><li><a href="notes.html"><span>Footnotes and endnotes</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Data and scripting</p><ul><li><a href="bindings.html"><span>Bindings and property access</span></a></li><li><a href="json-data.html"><span>JSON data</span></a></li><li><a href="control-flow.html"><span>Conditions and iteration</span></a></li><li><a href="lua-expressions.html"><span>Lua expressions</span></a></li><li><a href="functions.html"><span>Functions</span></a></li><li><a href="document-constructors.html"><span>Document constructors in Lua</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Graphics and slides</p><ul><li><a href="drawings.html"><span>Shapes and lines</span></a></li><li><a href="charts.html"><span>Charts</span></a></li><li><a href="presentations.html"><span>Presentations and positioned boxes</span></a></li><li><a href="presentation-layouts.html"><span>Named presentation layouts</span></a></li></ul></div><div class="sidebar-group"><p class="sidebar-heading">Further topics</p><ul><li><a href="semantic-formatting.html"><span>Semantic text formatting</span></a></li><li><a href="block-content.html"><span>Literal blocks, dividers and definitions</span></a></li><li><a href="scoped-defaults.html"><span>Scoped defaults</span></a></li><li><a href="imports.html"><span>Imported declarations</span></a></li><li><a href="csv.html"><span>CSV data</span></a></li><li><a href="mathematics.html"><span>Mathematics</span></a></li><li><a href="value-helpers.html"><span>Value helpers</span></a></li><li><a href="annotations.html"><span>Controls, fields, comments and metadata</span></a></li></ul></div></nav></aside>
+<main class="content">
+<header class="page-header">
+<p class="eyebrow">Document structure</p>
+<div class="title-row">
+<h1>Anchors and references</h1>
+<div class="copy-page">
+<button class="copy-page-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy page</span></button><button class="copy-page-menu-button" type="button" aria-label="More page options" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="copy-page-menu" hidden>
+<button type="button" data-action="copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><strong>Copy page</strong><small>Copy this page as Markdown for a language model</small></span></button>
+<a href="anchors-and-references.md" data-action="view"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 15V9l3 3 3-3v6"/><path d="m15 12 2.5 3 2.5-3"/><path d="M17.5 9v6"/></svg><span><strong>View as Markdown</strong><small>Open this page as plain text</small></span></a>
+<a href="../llms.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span><strong>llms.txt</strong><small>An index of every page</small></span></a>
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/anchors-and-references.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span><strong>View source</strong><small>The source of this page on GitHub</small></span></a>
+</div>
+</div>
+</div>
+<p class="description">Named ranges, invisible labels, internal links, forward references and displayed page references.</p>
+</header>
+<article class="prose">
+<p><a href="index.html">Specification</a> · <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/bookmark.md">Bookmarks</a> ·
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/label.md">Labels</a> · <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/ref.md">References</a></p>
+<p>An anchor names a document location. <code>#bookmark("name")[inline content]</code> preserves
+its content and names its range; the inline body is optional. <code>name</code> may instead
+be named. Optional <code>kind</code> and <code>title</code> strings provide metadata. An empty bookmark
+name is invalid.</p>
+<p><code>#label("name")</code> declares an invisible anchor with no body. Its name must be a
+nonempty string, supplied positionally or by name. Optional <code>kind</code> and <code>title</code>
+are strings; <code>number</code> is a string or number. Label names must be unique across the document, including running stories.
+References require an exact declared label name; bookmarks do not satisfy this
+requirement. Inherited running stories count as one declaration. Output metadata
+uses trimmed names, so avoid names that differ only in surrounding whitespace.
+A standalone label attaches to the following block without adding a visible
+paragraph. Its title is inferred from that block's text if no title was supplied.
+A bookmark's default title is its enclosed text.</p>
+<p><code>#ref("target")</code> refers to a label. It has no body. The named <code>target</code> form also
+accepts an object with <code>label</code> or its alias <code>name</code>; <code>label</code> takes precedence.
+Targets may appear later in the document. <code>kind</code> selects <code>title</code>, <code>number</code>, <code>page</code>,
+or <code>text</code>. <code>display</code> accepts those values plus <code>auto</code>; a non-auto display overrides
+kind. The default is auto, which selects the target title when available.</p>
+<p>A numbered reference uses number metadata first. Otherwise an explicit <code>fallback</code>
+string takes precedence over title metadata. If no applicable text is available,
+the normalized target name remains visible. Page references resolve the displayed
+page number after layout, using the fallback or <code>?</code> while the page is unknown.</p>
+<p>Markdown <code>[visible text](#target)</code> produces an internal reference with its authored
+inline text and formatting. That text takes precedence over inferred title metadata.
+The explicit <code>#link</code> directive retains its external-URL meaning.</p>
+<p>All three directives accept a <code>properties</code> object using the ordinary flattened
+override rules. Positional names/targets override the corresponding property entry;
+a primary argument cannot be supplied both positionally and directly by name.
+Unknown retained metadata does not imply a rendering effect.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Continue to <span class="token-directive">#ref</span>(<span class="token-string">&quot;details&quot;</span>) on page <span class="token-directive">#ref</span>(<span class="token-string">&quot;details&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;page&quot;</span>).]
+<span class="token-directive">#label</span>(<span class="token-string">&quot;details&quot;</span>, <span class="token-property">title</span> = <span class="token-string">&quot;Detailed results&quot;</span>)
+<span class="token-directive">#heading</span>(<span class="token-number">1</span>)[Results]
+<span class="token-directive">#paragraph</span>[A <span class="token-directive">#bookmark</span>(<span class="token-string">&quot;term&quot;</span>)[named term] remains ordinary visible text.]</code></pre></div>
+<p>The model contains a paragraph with two inline references, a paragraph containing
+an invisible label, a heading, and a paragraph with an inline bookmark. References
+and labels stay explicit in the model; page numbers are not evaluated there.
+Editable reference targets use labels; authored Word bookmarks occupy a separate
+namespace. Output behavior and remaining limits are recorded in the checklists.</p>
+</article>
+<nav class="pager" aria-label="Pages"><a class="pager-previous" href="sections-and-stories.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Sections, headers and footers</span></a><a class="pager-next" href="figures-and-captions.html"><span class="pager-label">Next</span><span class="pager-title">Figures and captions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
+<footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/anchors-and-references.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
+</main>
+
+</div>
+<div class="search-dialog" hidden>
+<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+<div class="search-input-row"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="search-results" role="listbox"></ul>
+</div>
+</div>
+<script type="text/markdown" id="page-markdown"># Anchors and references
+
+> Named ranges, invisible labels, internal links, forward references and displayed page references.
+
+[Specification](index.md) · [Bookmarks](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/bookmark.md) ·
+[Labels](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/label.md) · [References](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/ref.md)
+
+An anchor names a document location. `#bookmark("name")[inline content]` preserves
+its content and names its range; the inline body is optional. `name` may instead
+be named. Optional `kind` and `title` strings provide metadata. An empty bookmark
+name is invalid.
+
+`#label("name")` declares an invisible anchor with no body. Its name must be a
+nonempty string, supplied positionally or by name. Optional `kind` and `title`
+are strings; `number` is a string or number. Label names must be unique across the document, including running stories.
+References require an exact declared label name; bookmarks do not satisfy this
+requirement. Inherited running stories count as one declaration. Output metadata
+uses trimmed names, so avoid names that differ only in surrounding whitespace.
+A standalone label attaches to the following block without adding a visible
+paragraph. Its title is inferred from that block's text if no title was supplied.
+A bookmark's default title is its enclosed text.
+
+`#ref("target")` refers to a label. It has no body. The named `target` form also
+accepts an object with `label` or its alias `name`; `label` takes precedence.
+Targets may appear later in the document. `kind` selects `title`, `number`, `page`,
+or `text`. `display` accepts those values plus `auto`; a non-auto display overrides
+kind. The default is auto, which selects the target title when available.
+
+A numbered reference uses number metadata first. Otherwise an explicit `fallback`
+string takes precedence over title metadata. If no applicable text is available,
+the normalized target name remains visible. Page references resolve the displayed
+page number after layout, using the fallback or `?` while the page is unknown.
+
+Markdown `[visible text](#target)` produces an internal reference with its authored
+inline text and formatting. That text takes precedence over inferred title metadata.
+The explicit `#link` directive retains its external-URL meaning.
+
+All three directives accept a `properties` object using the ordinary flattened
+override rules. Positional names/targets override the corresponding property entry;
+a primary argument cannot be supplied both positionally and directly by name.
+Unknown retained metadata does not imply a rendering effect.
+
+```mote
+#paragraph[Continue to #ref("details") on page #ref("details", kind = "page").]
+#label("details", title = "Detailed results")
+#heading(1)[Results]
+#paragraph[A #bookmark("term")[named term] remains ordinary visible text.]
+```
+
+The model contains a paragraph with two inline references, a paragraph containing
+an invisible label, a heading, and a paragraph with an inline bookmark. References
+and labels stay explicit in the model; page numbers are not evaluated there.
+Editable reference targets use labels; authored Word bookmarks occupy a separate
+namespace. Output behavior and remaining limits are recorded in the checklists.
+
+---
+
+Previous: [Sections, headers and footers](sections-and-stories.md) · Next: [Figures and captions](figures-and-captions.md) · Index of every page: [llms.txt](../llms.txt)
+</script>
+</body>
+</html>
