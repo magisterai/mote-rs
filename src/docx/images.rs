@@ -93,8 +93,14 @@ pub(super) fn write_run(
     };
     let name = xml::escape(&name)?;
     let description = xml::escape(&description)?;
+    let rotation = crate::drawings::rotation(attributes);
+    let effect_extent = if rotation == 0.0 {
+        String::new()
+    } else {
+        crate::drawings::effect_extent([width, height], rotation)
+    };
     let mut output = String::new();
-    output.push_str(&format!("<w:r><w:drawing><wp:inline><wp:extent cx=\"{width}\" cy=\"{height}\"/><wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
+    output.push_str(&format!("<w:r><w:drawing><wp:inline><wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
     output.push_str(&crop_xml(attributes));
     output.push_str("<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm");
     if let Some(degrees) = media::number(attributes, "rotation") {

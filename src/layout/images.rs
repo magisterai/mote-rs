@@ -17,6 +17,8 @@ pub(super) struct ImageBlock {
     pub image: Arc<PreparedImage>,
     pub width: f64,
     pub height: f64,
+    /// The degrees by which the picture is turned about its centre.
+    rotation: f64,
     pub before: f64,
     pub after: f64,
     pub alignment: String,
@@ -85,6 +87,7 @@ impl ImageBlock {
             image,
             width,
             height,
+            rotation: crate::drawings::rotation(attributes),
             before,
             after,
             alignment: media::image_alignment(attributes),
@@ -92,8 +95,12 @@ impl ImageBlock {
             link,
         })
     }
+    /// The size of the room that the picture takes once it is turned.
+    fn room(&self) -> [f64; 2] {
+        crate::drawings::turned_size([self.width, self.height], self.rotation)
+    }
     pub fn height(&self) -> f64 {
-        self.height
+        self.room()[1]
     }
     pub fn place(
         &self,
@@ -101,26 +108,25 @@ impl ImageBlock {
         column_width: f64,
         top: f64,
     ) -> Result<Vec<PageOperation>, LayoutError> {
-        let horizontal = left
+        let room = self.room();
+        let start = left
             + match self.alignment.as_str() {
-                "center" => (column_width - self.width) / 2.0,
-                "right" => column_width - self.width,
+                "center" => (column_width - room[0]) / 2.0,
+                "right" => column_width - room[0],
                 _ => 0.0,
             }
             .max(0.0);
-        let horizontal_scale = self.width / f64::from(self.image.original_width);
-        let vertical_scale = self.height / f64::from(self.image.original_height);
+        // The corner of an upright picture is that of its room, without rounding.
         let bounds = [
-            horizontal - self.image.offset[0] * horizontal_scale,
-            top - self.image.offset[1] * vertical_scale,
-            f64::from(self.image.raster_width) * horizontal_scale,
-            f64::from(self.image.raster_height) * vertical_scale,
+            start + (room[0] - self.width) / 2.0,
+            top + (room[1] - self.height) / 2.0,
+            self.width,
+            self.height,
         ];
-        let clip = [bounds[0], top, bounds[2], self.height];
         let mut operations = vec![PageOperation::Image(Box::new(PositionedImage {
             image: self.image.clone(),
             bounds,
-            clip,
+            clip: bounds,
             link: self.link.clone(),
         }))];
         if let Some((width, color)) = &self.border {
@@ -130,10 +136,20 @@ impl ImageBlock {
                 ));
             }
             operations.push(PageOperation::OutlineRectangle {
-                bounds: [horizontal, top, self.width, self.height],
+                bounds,
                 width: *width,
                 color: color.clone(),
             });
+        }
+        if self.rotation != 0.0 {
+            operations.insert(
+                0,
+                PageOperation::PushRotation {
+                    degrees: self.rotation,
+                    center: [bounds[0] + self.width / 2.0, bounds[1] + self.height / 2.0],
+                },
+            );
+            operations.push(PageOperation::PopRotation);
         }
         Ok(operations)
     }

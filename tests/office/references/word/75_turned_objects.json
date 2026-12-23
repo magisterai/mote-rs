@@ -1,0 +1,194 @@
+{
+  "package_sha256": "eada4daa0c569b143351b101972ede610251aeb3e59eb5f66c7c2623aa31afe6",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "TURNED OBJECTS: a picture, a shape or a group in the text takes the room of the smallest upright",
+          "x": 72.0
+        },
+        {
+          "baseline": 77.52,
+          "text": "rectangle about it. No corner is cut off, and none lies upon the text above or below.",
+          "x": 72.0
+        },
+        {
+          "baseline": 99.12,
+          "text": "A. A picture turned by 20 degrees at the left",
+          "x": 84.23
+        },
+        {
+          "baseline": 233.28,
+          "text": "B. A picture stretched and turned by 30 degrees in the middle; its corners remain square",
+          "x": 84.23
+        },
+        {
+          "baseline": 390.96,
+          "text": "C. A picture turned by 60 degrees at the right",
+          "x": 84.77
+        },
+        {
+          "baseline": 547.2,
+          "text": "D. A picture cropped, flipped and turned by a negative angle",
+          "x": 84.77
+        },
+        {
+          "baseline": 671.28,
+          "text": "E. The end of the first page",
+          "x": 84.23
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "F. A picture turned by a quarter",
+          "x": 83.67
+        },
+        {
+          "baseline": 223.44,
+          "text": "G. A picture turned by half",
+          "x": 85.34
+        },
+        {
+          "baseline": 301.92,
+          "text": "H. A shape turned by 25 degrees",
+          "x": 84.77
+        },
+        {
+          "baseline": 326.64,
+          "text": "T",
+          "x": 90.65
+        },
+        {
+          "baseline": 328.67,
+          "text": "u",
+          "x": 95.0
+        },
+        {
+          "baseline": 331.81,
+          "text": "rn",
+          "x": 100.22
+        },
+        {
+          "baseline": 334.85,
+          "text": "e",
+          "x": 108.26
+        },
+        {
+          "baseline": 336.98,
+          "text": "d",
+          "x": 112.83
+        },
+        {
+          "baseline": 339.82,
+          "text": "t",
+          "x": 119.79
+        },
+        {
+          "baseline": 341.65,
+          "text": "e",
+          "x": 122.83
+        },
+        {
+          "baseline": 343.88,
+          "text": "x",
+          "x": 127.62
+        },
+        {
+          "baseline": 346.37,
+          "text": "t",
+          "x": 131.53
+        },
+        {
+          "baseline": 432.0,
+          "text": "I. A shape turned by 70 degrees",
+          "x": 80.33
+        },
+        {
+          "baseline": 448.08,
+          "text": "T",
+          "x": 100.5
+        },
+        {
+          "baseline": 452.59,
+          "text": "u",
+          "x": 102.14
+        },
+        {
+          "baseline": 458.0,
+          "text": "r",
+          "x": 104.11
+        },
+        {
+          "baseline": 461.16,
+          "text": "n",
+          "x": 105.26
+        },
+        {
+          "baseline": 466.34,
+          "text": "e",
+          "x": 107.15
+        },
+        {
+          "baseline": 471.08,
+          "text": "d",
+          "x": 108.87
+        },
+        {
+          "baseline": 478.29,
+          "text": "t",
+          "x": 111.5
+        },
+        {
+          "baseline": 481.45,
+          "text": "e",
+          "x": 112.64
+        },
+        {
+          "baseline": 486.41,
+          "text": "x",
+          "x": 114.45
+        },
+        {
+          "baseline": 490.47,
+          "text": "t",
+          "x": 115.93
+        },
+        {
+          "baseline": 578.88,
+          "text": "J. The end of the second page",
+          "x": 82.56
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "K. A group turned by 15 degrees, of which a part is turned further",
+          "x": 84.23
+        },
+        {
+          "baseline": 201.12,
+          "text": "L. A group turned by 100 degrees, which holds a turned group",
+          "x": 83.12
+        },
+        {
+          "baseline": 385.68,
+          "text": "M. The end of the third page",
+          "x": 85.88
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

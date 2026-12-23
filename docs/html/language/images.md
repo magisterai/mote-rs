@@ -44,8 +44,11 @@ retains its metadata and reports that ordinary flow is used.
 `crop` has left, top, right and bottom percentages. Cropping fills the original
 frame; it does not change the frame's aspect ratio. `rotation` is a number or a
 string with optional `deg`. `flip_horizontal` and `flip_vertical` are booleans.
-The transform order is crop, flips, effects and opacity, then rotation. Native rotation
-expands the raster around the frame but clips vertically to its authored band.
+The transform order is crop, flips, effects and opacity, then rotation. A picture is
+turned clockwise about the centre of its frame after it has the size of that frame, so
+that its corners remain square. In a document the turned picture takes the room of the
+smallest upright rectangle about it, and `alignment` places that rectangle in the column.
+No part of the picture is cut off.
 
 `effects` accepts `brightness`, `contrast` and `transparency` percentages and
 `grayscale`. Native effects clamp brightness/contrast to -100..100 and

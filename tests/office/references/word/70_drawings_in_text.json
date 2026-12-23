@@ -1,5 +1,5 @@
 {
-  "package_sha256": "6d82c0ec6df807655de5da5cc3c481fc1b430df969f6ab96960e1ffbd4de39db",
+  "package_sha256": "b18aa1e3373789f8c94608414e410f36a14d77dc3cd0b44223d8844b4fc772cd",
   "pages": [
     {
       "height": 792.0,
@@ -338,62 +338,67 @@
           "x": 306.24
         },
         {
-          "baseline": 162.96,
-          "text": "R",
-          "x": 87.45
-        },
-        {
-          "baseline": 165.72,
-          "text": "o",
-          "x": 92.23
-        },
-        {
-          "baseline": 168.96,
-          "text": "ta",
-          "x": 96.59
-        },
-        {
-          "baseline": 172.8,
-          "text": "te",
-          "x": 103.24
-        },
-        {
-          "baseline": 176.38,
-          "text": "Text befdore the rotated shape.",
+          "baseline": 176.4,
+          "text": "Text before the rotated shape.",
           "x": 72.0
         },
         {
-          "baseline": 247.68,
+          "baseline": 196.32,
+          "text": "R",
+          "x": 87.81
+        },
+        {
+          "baseline": 199.08,
+          "text": "o",
+          "x": 92.59
+        },
+        {
+          "baseline": 202.32,
+          "text": "ta",
+          "x": 96.95
+        },
+        {
+          "baseline": 206.16,
+          "text": "te",
+          "x": 103.6
+        },
+        {
+          "baseline": 209.27,
+          "text": "d",
+          "x": 110.24
+        },
+        {
+          "baseline": 314.16,
           "text": "Text after the rotated shape.",
           "x": 72.0
         },
         {
-          "baseline": 272.64,
+          "baseline": 339.36,
           "text": "Thick border",
           "x": 76.08
         },
         {
-          "baseline": 318.72,
+          "baseline": 385.44,
           "text": "Text after the bordered shape.",
           "x": 72.0
         },
         {
-          "baseline": 339.84,
+          "baseline": 406.56,
           "text": "Shadow",
           "x": 72.0
         },
         {
-          "baseline": 390.0,
+          "baseline": 456.72,
           "text": "Text after the shadowed shape.",
           "x": 72.0
         },
         {
-          "baseline": 411.12,
+          "baseline": 477.6,
           "text": "Wider than the text area",
           "x": 72.0
         },
         {
-          "baseline": 451.2,
+          "baseline": 517.92,
           "text": "Text after the wide shape.",
           "x": 72.0
         }
@@ -423,5 +428,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

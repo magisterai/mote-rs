@@ -88,7 +88,6 @@ fn prepared_content() -> TextPage {
                 raster_height: 1,
                 original_width: 1,
                 original_height: 1,
-                offset: [0.0, 0.0],
                 jpeg: None,
             }),
             bounds: [70.0, 70.0, 30.0, 30.0],

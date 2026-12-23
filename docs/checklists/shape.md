@@ -17,7 +17,8 @@ property has no implied Mote argument or output support.
   use the existing length conversions.
 - [x] In a document, a shape whose position states `x` or `y` is fixed on its
   page, and a shape whose position states neither is set in the text and takes
-  the room of its frame. A shape in a table cell is fixed in either case.
+  the room of the upright rectangle about its frame as it is turned. A shape in a
+  table cell is fixed in either case.
 - [x] `name`: string or number, normalized to a string.
 - [x] `kind`: rectangle (`rect` alias), round_rect (`rounded`), ellipse (`oval`),
   triangle, diamond, hexagon, chevron, cloud, parallelogram, trapezoid.

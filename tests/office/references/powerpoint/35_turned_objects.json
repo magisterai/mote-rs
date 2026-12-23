@@ -1,0 +1,83 @@
+{
+  "package_sha256": "330edf3da5177b4edbeeaed0480744ae4c405776fe899a52da10fe0a8310967f",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 43.68,
+          "text": "Turned shapes and groups",
+          "x": 43.2
+        },
+        {
+          "baseline": 112.56,
+          "text": "T",
+          "x": 93.04
+        },
+        {
+          "baseline": 115.54,
+          "text": "u",
+          "x": 99.44
+        },
+        {
+          "baseline": 119.35,
+          "text": "r",
+          "x": 107.59
+        },
+        {
+          "baseline": 121.62,
+          "text": "n",
+          "x": 112.47
+        },
+        {
+          "baseline": 125.37,
+          "text": "e",
+          "x": 120.5
+        },
+        {
+          "baseline": 128.91,
+          "text": "d",
+          "x": 128.09
+        },
+        {
+          "baseline": 133.4,
+          "text": "t",
+          "x": 139.19
+        },
+        {
+          "baseline": 136.22,
+          "text": "e",
+          "x": 143.77
+        },
+        {
+          "baseline": 139.65,
+          "text": "x",
+          "x": 151.14
+        },
+        {
+          "baseline": 142.66,
+          "text": "t",
+          "x": 157.59
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 43.68,
+          "text": "Turned and stretched pictures",
+          "x": 43.2
+        },
+        {
+          "baseline": 432.48,
+          "text": "A picture is stretched first and then turned, so that its corners remain square.",
+          "x": 57.6
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

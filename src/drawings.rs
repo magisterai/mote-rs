@@ -75,6 +75,40 @@ fn reach(element: &Element) -> [i64; 2] {
     }
 }
 
+/// Returns the rotation of an object in degrees, at the precision of DrawingML.
+pub(crate) fn rotation(attributes: &Properties) -> f64 {
+    let degrees = crate::properties::number(attributes, "rotation").unwrap_or(0.0);
+    (degrees * 60000.0).round() / 60000.0
+}
+
+/// Returns the size of the smallest upright rectangle about a frame that is
+/// turned about its centre: the room that the frame takes in the text.
+pub(crate) fn turned_size([width, height]: [f64; 2], degrees: f64) -> [f64; 2] {
+    let (sine, cosine) = degrees.to_radians().sin_cos();
+    let (sine, cosine) = (sine.abs(), cosine.abs());
+    [
+        width * cosine + height * sine,
+        width * sine + height * cosine,
+    ]
+}
+
+/// Writes the effect extent of a drawing that stands in the text. Word gives the drawing the room of its extent and
+/// its effect extent together, and cuts off what lies above or below. It
+/// exchanges the width and the height of a frame that is turned by at least 45
+/// and less than 135 degrees, or by the opposite angle, before it adds the
+/// effect extent, which may then be negative.
+pub(crate) fn effect_extent(size: [i64; 2], degrees: f64) -> String {
+    let room = turned_size(size.map(|length| length as f64), degrees);
+    let frame = if (45.0..135.0).contains(&degrees.rem_euclid(180.0)) {
+        [size[1], size[0]]
+    } else {
+        size
+    };
+    let [horizontal, vertical] =
+        [0, 1].map(|axis| ((room[axis] - frame[axis] as f64) / 2.0).round() as i64);
+    format!(r#"<wp:effectExtent l="{horizontal}" t="{vertical}" r="{horizontal}" b="{vertical}"/>"#)
+}
+
 pub(crate) fn text_properties(attributes: &Properties) -> Properties {
     let mut merged = attributes.clone();
     merged.remove("text");

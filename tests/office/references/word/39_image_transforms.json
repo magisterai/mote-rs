@@ -1,5 +1,5 @@
 {
-  "package_sha256": "a838b4fcc0a4320adec2642f5b45b613087b5e870275dab1ea9f0edef71b1a31",
+  "package_sha256": "20b2b8be66cde55a3f69b75396115b4d167fc5ba2719efa88497bec9a4fd5bb8",
   "pages": [
     {
       "height": 792.0,
@@ -45,17 +45,17 @@
           "x": 77.0
         },
         {
-          "baseline": 407.52,
+          "baseline": 442.08,
           "text": "F. Combined — crop, both flips, then 12-degree rotation",
           "x": 76.49
         },
         {
-          "baseline": 467.76,
+          "baseline": 526.08,
           "text": "PASS: all six probes preserve their authored centre line, crop fills the original box, flips occur before rotation, and no",
           "x": 66.0
         },
         {
-          "baseline": 480.24,
+          "baseline": 538.56,
           "text": "rotated corner is clipped.",
           "x": 66.0
         }
@@ -63,5 +63,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "25d843a8fa89290e342dc3b93b61982b1431c72942df682d723a7a83a6a9774b",
+  "package_sha256": "bcbab8c21f74ec28b62865393f763cfa38fc595b0d17e0871aac3bbd9989f071",
   "pages": [
     {
       "height": 792.0,
@@ -65,57 +65,57 @@
           "x": 54.0
         },
         {
-          "baseline": 252.72,
+          "baseline": 277.2,
           "text": "Native DOCX Chart",
           "x": 111.22
         },
         {
-          "baseline": 271.2,
+          "baseline": 295.68,
           "text": "6",
           "x": 60.5
         },
         {
-          "baseline": 286.08,
+          "baseline": 310.32,
           "text": "4",
           "x": 60.5
         },
         {
-          "baseline": 300.72,
+          "baseline": 325.2,
           "text": "2",
           "x": 60.5
         },
         {
-          "baseline": 315.36,
+          "baseline": 339.84,
           "text": "0",
           "x": 60.5
         },
         {
-          "baseline": 327.36,
+          "baseline": 351.6,
           "text": "A",
           "x": 104.26
         },
         {
-          "baseline": 327.36,
+          "baseline": 351.6,
           "text": "B",
           "x": 170.79
         },
         {
-          "baseline": 327.36,
+          "baseline": 351.6,
           "text": "C",
           "x": 236.99
         },
         {
-          "baseline": 354.0,
+          "baseline": 378.48,
           "text": "PASS: DOCX has native semantics; PDF and PNG remain visually readable and report each deliberate",
           "x": 54.0
         },
         {
-          "baseline": 367.68,
+          "baseline": 392.16,
           "text": "degradation exactly once.",
           "x": 54.0
         },
         {
-          "baseline": 409.44,
+          "baseline": 433.92,
           "text": "i Endnote content for W ord.",
           "x": 54.0
         },
@@ -128,5 +128,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

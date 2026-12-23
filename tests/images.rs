@@ -420,3 +420,68 @@ fn image_painters_reject_corrupt_pixel_buffers_in_a_modified_plan() {
         assert!(render::paint_png(&plan, &PngOptions::default()).is_err());
     }
 }
+
+#[test]
+fn a_turned_picture_takes_the_room_of_the_upright_rectangle_about_it() {
+    let resolver = |_: AssetRequest<'_>| {
+        Ok(ResolvedAsset {
+            name: "memory:picture".into(),
+            bytes: include_bytes!("fixtures/images/assets/pattern.png").to_vec(),
+        })
+    };
+    // The degrees, the height of the room, and the vertical effect extent that
+    // Word adds to the height, or to the width from 45 to 135 degrees.
+    for (degrees, room, extent) in [
+        (30.0_f64, 40.0 * 0.75_f64.sqrt() + 50.0, 22.32),
+        (45.0, 140.0 * 0.5_f64.sqrt(), -0.5),
+        (90.0, 100.0, 0.0),
+        (180.0, 40.0, 0.0),
+        (-60.0, 100.0 * 0.75_f64.sqrt() + 20.0, 3.3),
+    ] {
+        let source = format!(
+            "#image(\"picture\",width=pt(100),height=pt(40),rotation={degrees},spacing={{before=pt(0),after=pt(0)}})\n\
+             #image(\"picture\",width=pt(100),height=pt(40))"
+        );
+        let document = mote::compile(&source).unwrap();
+        let planned = render::plan(&document, &resolver, None).unwrap();
+        let operations = &planned.output.pages[0].operations;
+        let images: Vec<_> = operations
+            .iter()
+            .filter_map(|operation| match operation {
+                PageOperation::Image(image) => Some(image),
+                _ => None,
+            })
+            .collect();
+        let center = operations.iter().find_map(|operation| match operation {
+            PageOperation::PushRotation {
+                degrees: turned,
+                center,
+            } => {
+                assert_eq!(*turned, degrees);
+                Some(*center)
+            }
+            _ => None,
+        });
+        let [left, top, width, height] = images[0].bounds;
+        assert_eq!(center, Some([left + width / 2.0, top + height / 2.0]));
+        assert_eq!(images[0].clip, images[0].bounds);
+        assert_eq!([width, height], [100.0, 40.0]);
+        let start = top + height / 2.0 - room / 2.0;
+        assert!((images[1].bounds[1] - start - room).abs() < 0.01);
+        let package = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap();
+        let mut body = String::new();
+        archive
+            .by_name("word/document.xml")
+            .unwrap()
+            .read_to_string(&mut body)
+            .unwrap();
+        assert_eq!(body.matches("<wp:effectExtent").count(), 1);
+        let (_, written) = body.split_once(" t=\"").unwrap();
+        let written: f64 = written.split('"').next().unwrap().parse().unwrap();
+        assert!(
+            (written / 12700.0 - extent).abs() < 0.01,
+            "{degrees}: {written}"
+        );
+    }
+}

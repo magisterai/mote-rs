@@ -16,8 +16,11 @@ pub(super) struct Drawing {
     pub flow: Option<Flow>,
 }
 pub(super) struct Flow {
+    /// The size of the room, which holds the frame as it is turned.
     pub width: f64,
     pub height: f64,
+    /// The corner of the frame before it is turned, from that of the room.
+    inset: [f64; 2],
     pub alignment: String,
     /// The space before and after the paragraph that holds the drawing in
     /// DOCX, which is a paragraph of the default style.
@@ -72,14 +75,17 @@ impl Drawing {
             attributes: Default::default(),
             children: Vec::new(),
         });
+        let room =
+            crate::drawings::turned_size(size, crate::drawings::rotation(&element.attributes));
         Ok(Self {
             content,
             cut_off_text,
             anchors: Vec::new(),
             origin,
             flow: crate::drawings::flows(element).then(|| Flow {
-                width: size[0],
-                height: size[1],
+                width: room[0],
+                height: room[1],
+                inset: [(room[0] - size[0]) / 2.0, (room[1] - size[1]) / 2.0],
                 before: paragraph.spacing_before,
                 after: paragraph.spacing_after,
                 // The alignment of a shape is that of its text.
@@ -106,7 +112,10 @@ impl Drawing {
         column_width: f64,
         top: f64,
     ) {
-        let corner = [flow.left(column_left, column_width), top];
+        let corner = [
+            flow.left(column_left, column_width) + flow.inset[0],
+            top + flow.inset[1],
+        ];
         page.place_anchors(&self.anchors, corner);
         page.append_content_at(self.content.clone(), corner);
     }
@@ -121,10 +130,7 @@ fn paint(
     page: &mut TextPage,
     cut_off_text: &mut Vec<CutOffText>,
 ) -> Result<(), LayoutError> {
-    let rotation = (crate::properties::number(&element.attributes, "rotation").unwrap_or(0.0)
-        * 60000.0)
-        .round()
-        / 60000.0;
+    let rotation = crate::drawings::rotation(&element.attributes);
     let rotate = |page: &mut TextPage, center: [f64; 2]| {
         if rotation != 0.0 {
             page.operations.push(PageOperation::PushRotation {

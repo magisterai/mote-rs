@@ -22,7 +22,8 @@ object stands:
 - an object with a place is **fixed**: its coordinates are measured from the
   origin of the page on which it falls, and it takes no room in the text;
 - an object without a place is **set in the text**: it stands between the blocks
-  before and after it and takes the room of its frame.
+  before and after it and takes the room of its frame, or of the smallest
+  upright rectangle about its frame if the object is turned.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},

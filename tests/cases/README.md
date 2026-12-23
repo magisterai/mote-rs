@@ -1,7 +1,7 @@
 # Rendering test cases
 
-The [catalogue](catalogue.md) contains 108 editable cases: 74 document cases and
-34 presentation cases. They cover ordinary Markdown, typography, tables,
+The [catalogue](catalogue.md) contains 110 editable cases: 75 document cases and
+35 presentation cases. They cover ordinary Markdown, typography, tables,
 pagination, running content, drawings, charts, layouts and evaluated data.
 The [catalogue data](catalogue.json) records the source, evaluation mode, group,
 required font files and expected native page count for each case.

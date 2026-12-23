@@ -16,10 +16,6 @@ pub(super) fn is_identity(attributes: &Properties) -> bool {
         && crate::drawings::pictures::alpha(attributes) == 1.0
         && !boolean(attributes, "flip_horizontal")
         && !boolean(attributes, "flip_vertical")
-        && (number(attributes, "rotation").unwrap_or(0.0) * 60000.0)
-            .round()
-            .rem_euclid(21600000.0)
-            == 0.0
 }
 
 pub(super) fn prepare(
@@ -101,63 +97,12 @@ pub(super) fn prepare(
         }
         raster.pixels = pixels.into();
     }
-    let degrees = (number(attributes, "rotation").unwrap_or(0.0) * 60000.0).round() / 60000.0;
-    let degrees = degrees.rem_euclid(360.0);
-    let mut offset = [0.0; 2];
-    if degrees > 0.0000001 && (degrees - 360.0).abs() > 0.0000001 {
-        let radians = degrees.to_radians();
-        let cosine = radians.cos();
-        let sine = radians.sin();
-        let width = (f64::from(source.width) * cosine.abs() + f64::from(source.height) * sine.abs())
-            .ceil() as u32
-            + 4;
-        let height = (f64::from(source.width) * sine.abs()
-            + f64::from(source.height) * cosine.abs())
-        .ceil() as u32
-            + 4;
-        if u64::from(width) * u64::from(height) > 64_000_000 {
-            return Err("rotated image exceeds the pixel allocation limit".into());
-        }
-        offset = [
-            (f64::from(width) - f64::from(source.width)) / 2.0,
-            (f64::from(height) - f64::from(source.height)) / 2.0,
-        ];
-        let mut pixels = vec![0; width as usize * height as usize * 4];
-        for row in 0..height {
-            for column in 0..width {
-                let horizontal = f64::from(column) + 0.5 - f64::from(width) / 2.0;
-                let vertical = f64::from(row) + 0.5 - f64::from(height) / 2.0;
-                let source_horizontal =
-                    cosine * horizontal + sine * vertical + f64::from(source.width) / 2.0;
-                let source_vertical =
-                    -sine * horizontal + cosine * vertical + f64::from(source.height) / 2.0;
-                if source_horizontal < 0.0
-                    || source_vertical < 0.0
-                    || source_horizontal >= f64::from(source.width)
-                    || source_vertical >= f64::from(source.height)
-                {
-                    continue;
-                }
-                let horizontal = sampling::weights(source_horizontal - 0.5, 1.0, 0, source.width);
-                let vertical = sampling::weights(source_vertical - 0.5, 1.0, 0, source.height);
-                let pixel = sampling::straight(sampling::sample(&raster, &horizontal, &vertical));
-                let target = (row as usize * width as usize + column as usize) * 4;
-                pixels[target..target + 4].copy_from_slice(&pixel);
-            }
-        }
-        raster = RasterImage {
-            width,
-            height,
-            pixels: pixels.into(),
-        };
-    }
     Ok(PreparedImage {
         raster_width: raster.width,
         raster_height: raster.height,
         raster,
         original_width: source.width,
         original_height: source.height,
-        offset,
         jpeg: None,
     })
 }

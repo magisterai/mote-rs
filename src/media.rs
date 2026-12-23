@@ -177,7 +177,6 @@ pub struct PreparedImage {
     pub raster_height: u32,
     pub original_width: u32,
     pub original_height: u32,
-    pub offset: [f64; 2],
     pub(crate) jpeg: Option<(Arc<[u8]>, u8)>,
 }
 pub(crate) fn prepare(
@@ -224,13 +223,7 @@ fn transformation_properties(attributes: &Properties) -> Properties {
         .filter(|(name, _)| {
             matches!(
                 name.as_str(),
-                "src"
-                    | "crop"
-                    | "rotation"
-                    | "flip_horizontal"
-                    | "flip_vertical"
-                    | "effects"
-                    | "opacity"
+                "src" | "crop" | "flip_horizontal" | "flip_vertical" | "effects" | "opacity"
             )
         })
         .map(|(name, value)| (name.clone(), value.clone()))

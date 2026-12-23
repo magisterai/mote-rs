@@ -1096,5 +1096,25 @@
     "evaluation": "static",
     "pages": 1,
     "required_fonts": []
+  },
+  {
+    "identifier": "word-turned-objects",
+    "application": "word",
+    "name": "75_turned_objects",
+    "source": "word-75-turned-objects.mote",
+    "group": "media",
+    "evaluation": "static",
+    "pages": 3,
+    "required_fonts": []
+  },
+  {
+    "identifier": "powerpoint-turned-objects",
+    "application": "powerpoint",
+    "name": "35_turned_objects",
+    "source": "powerpoint-35-turned-objects.mote",
+    "group": "media",
+    "evaluation": "static",
+    "pages": 2,
+    "required_fonts": []
   }
 ]

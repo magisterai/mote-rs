@@ -1,0 +1,61 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { size = "letter" }, margin = { top = pt(54), right = pt(72), bottom = pt(54), left = pt(72) })
+
+TURNED OBJECTS: a picture, a shape or a group in the text takes the room of the smallest upright rectangle about it. No corner is cut off, and none lies upon the text above or below.
+
+A. A picture turned by 20 degrees at the left
+
+#image("assets/mote-logo.png", width = pt(150), rotation = 20)
+
+B. A picture stretched and turned by 30 degrees in the middle; its corners remain square
+
+#image("assets/mote-logo.png", width = pt(100), height = pt(90), rotation = 30, alignment = "center", border = { width = pt(1), color = "#dc2626" })
+
+C. A picture turned by 60 degrees at the right
+
+#image("assets/mote-logo.png", width = pt(120), rotation = 60, alignment = "right")
+
+D. A picture cropped, flipped and turned by a negative angle
+
+#image("assets/mote-logo.png", width = pt(140), height = pt(60), rotation = -15, crop = { left = 10, right = 10 }, flip_horizontal = true, alignment = "center")
+
+E. The end of the first page
+
+#break(type = "page")
+
+F. A picture turned by a quarter
+
+#image("assets/mote-logo.png", width = pt(130), rotation = 90)
+
+G. A picture turned by half
+
+#image("assets/mote-logo.png", width = pt(130), rotation = 180, alignment = "center")
+
+H. A shape turned by 25 degrees
+
+#shape(position = { width = pt(130), height = pt(50) }, kind = "round_rect", fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) }, rotation = 25, text = { size = pt(10) })[Turned text]
+
+I. A shape turned by 70 degrees
+
+#shape(position = { width = pt(110), height = pt(40) }, kind = "rectangle", fill = "#fef3c7", border = { color = "#b45309", width = pt(1) }, rotation = 70, text = { size = pt(10) })[Turned text]
+
+J. The end of the second page
+
+#break(type = "page")
+
+K. A group turned by 15 degrees, of which a part is turned further
+
+#group(alignment = "center", rotation = 15)[
+  #shape(position = { x = pt(0), y = pt(0), width = pt(100), height = pt(50) }, fill = "#dcfce7", border = { color = "#15803d", width = pt(1) })
+  #shape(position = { x = pt(130), y = pt(0), width = pt(100), height = pt(50) }, kind = "diamond", fill = "#fef3c7", border = { color = "#b45309", width = pt(1) }, rotation = 30)
+]
+
+L. A group turned by 100 degrees, which holds a turned group
+
+#group(rotation = 100)[
+  #shape(position = { x = pt(0), y = pt(0), width = pt(90), height = pt(40) }, fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) })
+  #group(position = { x = pt(110), y = pt(0) }, rotation = 45)[
+    #shape(position = { x = pt(0), y = pt(0), width = pt(40), height = pt(40) }, fill = "#fee2e2", border = { color = "#b91c1c", width = pt(1) })
+  ]
+]
+
+M. The end of the third page

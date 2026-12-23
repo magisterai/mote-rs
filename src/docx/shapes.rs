@@ -67,8 +67,15 @@ pub(super) fn write(
             )
         };
     let bookmark_ends = super::references::end_pending(&bookmark_identifiers);
+    // A fixed drawing takes no room in the text, and Word does not cut it off.
+    let turn = if drawings::flows(element) {
+        drawings::rotation(attributes)
+    } else {
+        0.0
+    };
     let described = format!(
-        r#"<wp:extent cx="{width}" cy="{height}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>"#
+        r#"<wp:extent cx="{width}" cy="{height}"/>{}"#,
+        drawings::effect_extent([width, height], turn)
     );
     // The document root declares the shape namespace and leaves the group
     // namespace to the one drawing that needs it.
