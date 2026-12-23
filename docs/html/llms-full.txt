@@ -8457,8 +8457,8 @@ On a slide the corner displaces every object of the group, and the frame has no
 effect. In a document a group follows the rule of a
 [shape](drawings.md#shapes): a group whose position states a place is fixed on
 its page, and a group whose position states none is set in the text, where it
-takes the room of its frame, or of the smallest upright rectangle about its
-frame if it is turned. `alignment` is `left`, `center` or `right`, and places
+takes the room of the smallest upright rectangle about its frame and its
+objects, as they are turned. `alignment` is `left`, `center` or `right`, and places
 the room of a group set in the text within its column; the default is `left`. `rotation` is a number of
 degrees, or text with an optional `deg` suffix, by which the group is turned
 clockwise about the centre of the smallest rectangle that holds its objects.

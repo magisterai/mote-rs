@@ -16,7 +16,8 @@ pub(super) struct Drawing {
     pub flow: Option<Flow>,
 }
 pub(super) struct Flow {
-    /// The size of the room, which holds the frame as it is turned.
+    /// The size of the room, which holds the drawing and its parts as they are
+    /// turned.
     pub width: f64,
     pub height: f64,
     /// The corner of the frame before it is turned, from that of the room.
@@ -59,14 +60,11 @@ impl Drawing {
         let mut cut_off_text = Vec::new();
         paint(element, styles, measurer, &mut content, &mut cut_off_text)?;
         let points = |units: [i64; 2]| units.map(|value| value as f64 / 12700.0);
-        let (origin, size) = if element.kind == ElementKind::Group {
-            (
-                points(crate::drawings::group_corner(element)),
-                points(crate::drawings::group_size(element)),
-            )
+        let origin = if element.kind == ElementKind::Group {
+            points(crate::drawings::group_corner(element))
         } else {
-            let bounds = geometry::rectangle(&element.attributes);
-            ([bounds[0], bounds[1]], [bounds[2], bounds[3]])
+            let [left, top, ..] = geometry::rectangle(&element.attributes);
+            [left, top]
         };
         let paragraph = styles.paragraph(&Element {
             source_name: None,
@@ -75,17 +73,16 @@ impl Drawing {
             attributes: Default::default(),
             children: Vec::new(),
         });
-        let room =
-            crate::drawings::turned_size(size, crate::drawings::rotation(&element.attributes));
+        let [left, top, right, bottom] = crate::drawings::room(element);
         Ok(Self {
             content,
             cut_off_text,
             anchors: Vec::new(),
             origin,
             flow: crate::drawings::flows(element).then(|| Flow {
-                width: room[0],
-                height: room[1],
-                inset: [(room[0] - size[0]) / 2.0, (room[1] - size[1]) / 2.0],
+                width: right - left,
+                height: bottom - top,
+                inset: [-left, -top],
                 before: paragraph.spacing_before,
                 after: paragraph.spacing_after,
                 // The alignment of a shape is that of its text.

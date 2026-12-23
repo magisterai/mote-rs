@@ -92,21 +92,96 @@ pub(crate) fn turned_size([width, height]: [f64; 2], degrees: f64) -> [f64; 2] {
     ]
 }
 
-/// Writes the effect extent of a drawing that stands in the text. Word gives the drawing the room of its extent and
-/// its effect extent together, and cuts off what lies above or below. It
-/// exchanges the width and the height of a frame that is turned by at least 45
-/// and less than 135 degrees, or by the opposite angle, before it adds the
-/// effect extent, which may then be negative.
-pub(crate) fn effect_extent(size: [i64; 2], degrees: f64) -> String {
-    let room = turned_size(size.map(|length| length as f64), degrees);
+/// Returns the edges of the smallest upright rectangle about a shape or a group
+/// as it is turned, from the corner of its frame, in points: left, top, right
+/// and bottom. A part that is turned may reach beyond the frame of its group.
+pub(crate) fn room(element: &Element) -> [f64; 4] {
+    let mut corners = Vec::new();
+    collect_corners(element, &mut corners);
+    let edge = |axis: usize, choose: fn(f64, f64) -> f64, start| {
+        corners
+            .iter()
+            .map(|corner| corner[axis])
+            .fold(start, choose)
+    };
+    [
+        edge(0, f64::min, f64::INFINITY),
+        edge(1, f64::min, f64::INFINITY),
+        edge(0, f64::max, f64::NEG_INFINITY),
+        edge(1, f64::max, f64::NEG_INFINITY),
+    ]
+}
+
+/// Adds the corners of the frame of an object, and those of its parts, from the
+/// corner of the frame and as the object is turned about the centre of it.
+fn collect_corners(element: &Element, corners: &mut Vec<[f64; 2]>) {
+    let points = |units: [i64; 2]| units.map(|value| value as f64 / 12700.0);
+    let first = corners.len();
+    let [width, height] = if element.kind == ElementKind::Group {
+        points(group_size(element))
+    } else {
+        let [left, top, right, bottom] = crate::presentation::extent(element).unwrap_or_default();
+        points([right - left, bottom - top])
+    };
+    corners.extend([[0.0, 0.0], [width, 0.0], [0.0, height], [width, height]]);
+    if element.kind == ElementKind::Group {
+        for child in &element.children {
+            let Content::Element(child) = child else {
+                continue;
+            };
+            let part = corners.len();
+            collect_corners(child, corners);
+            let [x, y] = points(match child.kind {
+                ElementKind::Group => group_corner(child),
+                _ => {
+                    crate::presentation::extent(child).map_or([0, 0], |[left, top, ..]| [left, top])
+                }
+            });
+            for corner in &mut corners[part..] {
+                *corner = [corner[0] + x, corner[1] + y];
+            }
+        }
+    }
+    // A line has no rotation of its own.
+    if element.kind == ElementKind::Line {
+        return;
+    }
+    let degrees = rotation(&element.attributes);
+    if degrees != 0.0 {
+        let (sine, cosine) = degrees.to_radians().sin_cos();
+        for corner in &mut corners[first..] {
+            let [x, y] = [corner[0] - width / 2.0, corner[1] - height / 2.0];
+            *corner = [
+                width / 2.0 + x * cosine - y * sine,
+                height / 2.0 + x * sine + y * cosine,
+            ];
+        }
+    }
+}
+
+/// Writes the effect extent of a drawing that stands in the text, whose room
+/// has the stated edges in points from the corner of its frame. Word gives the
+/// drawing the room of its extent and its effect extent together, and cuts off
+/// what lies above or below. It exchanges the width and the height of a frame
+/// that is turned by at least 45 and less than 135 degrees, or by the opposite
+/// angle, before it adds the effect extent, which may then be negative.
+pub(crate) fn effect_extent(size: [i64; 2], degrees: f64, room: [f64; 4]) -> String {
+    let size = size.map(|length| length as f64 / 12700.0);
     let frame = if (45.0..135.0).contains(&degrees.rem_euclid(180.0)) {
         [size[1], size[0]]
     } else {
         size
     };
-    let [horizontal, vertical] =
-        [0, 1].map(|axis| ((room[axis] - frame[axis] as f64) / 2.0).round() as i64);
-    format!(r#"<wp:effectExtent l="{horizontal}" t="{vertical}" r="{horizontal}" b="{vertical}"/>"#)
+    let units = |points: f64| (points * 12700.0).round() as i64;
+    let before = |axis: usize| units((size[axis] - frame[axis]) / 2.0 - room[axis]);
+    let after = |axis: usize| units(room[axis + 2] - (size[axis] + frame[axis]) / 2.0);
+    format!(
+        r#"<wp:effectExtent l="{}" t="{}" r="{}" b="{}"/>"#,
+        before(0),
+        before(1),
+        after(0),
+        after(1)
+    )
 }
 
 pub(crate) fn text_properties(attributes: &Properties) -> Properties {

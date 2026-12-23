@@ -97,7 +97,11 @@ pub(super) fn write_run(
     let effect_extent = if rotation == 0.0 {
         String::new()
     } else {
-        crate::drawings::effect_extent([width, height], rotation)
+        let size = [width, height].map(|length| length as f64 / 12700.0);
+        let turned = crate::drawings::turned_size(size, rotation);
+        let edge = |axis: usize, side: f64| (size[axis] + side * turned[axis]) / 2.0;
+        let room = [edge(0, -1.0), edge(1, -1.0), edge(0, 1.0), edge(1, 1.0)];
+        crate::drawings::effect_extent([width, height], rotation, room)
     };
     let mut output = String::new();
     output.push_str(&format!("<w:r><w:drawing><wp:inline><wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));

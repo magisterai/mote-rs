@@ -371,3 +371,44 @@ fn docx_begins_the_paragraph_of_a_drawing_with_a_column_break_before_it() {
         );
     }
 }
+
+#[test]
+fn a_group_in_the_text_takes_the_room_of_its_turned_parts() {
+    let after = |attributes: &str, rotation: u32| {
+        let document = mote::compile(&format!(
+            "#group({attributes})[\
+             #shape(position={{x=pt(0),y=pt(0),width=pt(100),height=pt(40)}})\
+             #shape(position={{x=pt(130),y=pt(0),width=pt(100),height=pt(40)}},rotation={rotation})]\n\nAfter"
+        ))
+        .unwrap();
+        let resolver = mote::source::FileAssetResolver::new(".").unwrap();
+        let planned = mote::render::plan(&document, &resolver, None).unwrap();
+        let package = mote::docx::emit(&document).unwrap();
+        let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package)).unwrap();
+        let mut body = String::new();
+        std::io::Read::read_to_string(
+            &mut archive.by_name("word/document.xml").unwrap(),
+            &mut body,
+        )
+        .unwrap();
+        let line = planned.output.pages[0].text_lines().last().unwrap();
+        (line.baseline, body)
+    };
+    let (upright, body) = after("", 0);
+    assert!(body.contains(
+        r#"<wp:extent cx="2921000" cy="508000"/><wp:effectExtent l="0" t="0" r="0" b="0"/>"#
+    ));
+    // The turned part is 40 points wide and 100 high about its centre, and so
+    // reaches 30 points above the frame of the group and below it.
+    let (turned, body) = after("", 90);
+    assert!((turned - upright - 60.0).abs() < 0.01, "{upright} {turned}");
+    assert!(body.contains(r#"<wp:extent cx="2921000" cy="508000"/><wp:effectExtent l="0" t="381000" r="0" b="381000"/>"#));
+    // A group that is turned by a quarter exchanges its sides in Word, and the
+    // part, upright again, lies within them.
+    let (quarter, body) = after("rotation=90", 270);
+    assert!(
+        (quarter - upright - 190.0).abs() < 0.01,
+        "{upright} {quarter}"
+    );
+    assert!(body.contains(r#"<wp:effectExtent l="381000" t="0" r="381000" b="0"/>"#));
+}

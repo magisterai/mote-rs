@@ -20,7 +20,8 @@ A group gathers positioned objects into one object, on a slide or in a document.
   otherwise the reach of the objects from the corner.
 - [x] In a document, a group whose position states a place is fixed on its
   page, and a group whose position states none is set in the text and takes the
-  room of its frame.
+  room of the upright rectangle about its frame and its objects, as they are
+  turned.
 - [x] `alignment`: left/center/right, of a group set in the text.
 - [x] `rotation`: number/string of clockwise degrees, with an optional `deg`
   suffix, about the centre of the frame of the group.
