@@ -66,6 +66,16 @@ pub(super) fn write(
 pub(super) fn paint(image: &PositionedImage, content: &mut Content, name: &str, page_height: f64) {
     let [left, top, width, height] = image.bounds;
     let [clip_left, clip_top, clip_width, clip_height] = image.clip;
+    let (sine, cosine) = image.rotation.to_radians().sin_cos();
+    // The unit square of the image is given its size, is turned about its
+    // centre, and is moved to its place.
+    let axes = [
+        width * cosine,
+        -width * sine,
+        height * sine,
+        height * cosine,
+    ];
+    let center = [left + width / 2.0, page_height - top - height / 2.0];
     content
         .save_state()
         .rect(
@@ -76,14 +86,25 @@ pub(super) fn paint(image: &PositionedImage, content: &mut Content, name: &str, 
         )
         .clip_nonzero()
         .end_path()
-        .transform([
-            rounded(width),
-            0.0,
-            0.0,
-            rounded(height),
-            rounded(left),
-            rounded(page_height - top - height),
-        ])
+        .transform(if image.rotation == 0.0 {
+            [
+                rounded(width),
+                0.0,
+                0.0,
+                rounded(height),
+                rounded(left),
+                rounded(page_height - top - height),
+            ]
+        } else {
+            [
+                rounded(axes[0]),
+                rounded(axes[1]),
+                rounded(axes[2]),
+                rounded(axes[3]),
+                rounded(center[0] - (axes[0] + axes[2]) / 2.0),
+                rounded(center[1] - (axes[1] + axes[3]) / 2.0),
+            ]
+        })
         .x_object(Name(name.as_bytes()))
         .restore_state();
 }

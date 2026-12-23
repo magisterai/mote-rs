@@ -1,0 +1,25 @@
+#presentation(size = "wide", theme = { background = { color = "#ffffff" } })
+
+#slide[
+  #box(position = { x = inch(0.6), y = inch(0.3), width = inch(12), height = inch(0.6) }, text = { size = pt(24), bold = true })[Pictures placed within their frames]
+
+  #box(position = { x = inch(0.6), y = inch(1.2), width = inch(3.6), height = inch(2.4) }, fit = "contain")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, content = { scale = 75, x = 10 })
+  ]
+  #box(position = { x = inch(4.8), y = inch(1.2), width = inch(3.6), height = inch(2.4) }, fit = "cover")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, content = { scale = 130, y = 10, rotation = 20 })
+  ]
+  #box(position = { x = inch(9), y = inch(1.2), width = inch(3.6), height = inch(2.4) }, fit = "stretch")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, content = { rotation = -40 })
+  ]
+
+  #box(position = { x = inch(0.6), y = inch(4.2), width = inch(3.6), height = inch(2.4) }, fit = "stretch")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, crop = { left = 20, top = 10 }, flip_horizontal = true, content = { width = 150, height = 100, x = -10, rotation = 25 })
+  ]
+  #box(position = { x = inch(4.8), y = inch(4.2), width = inch(3.6), height = inch(2.4) }, fit = "cover")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, flip_vertical = true, content = { scale = 70, x = -15, y = 15, rotation = 80 })
+  ]
+  #box(position = { x = inch(9.2), y = inch(4.4), width = inch(3), height = inch(2) }, fit = "stretch")[
+    #image("assets/evidence_stack.png", border = { color = "#dc2626", width = pt(1) }, rotation = 15, content = { scale = 160, rotation = 30 })
+  ]
+]

@@ -63,6 +63,12 @@ reduced to fit.</li>
 <li>The <code>alt</code> argument is the alternative text read by assistive software.</li>
 <li>The <code>crop</code> table gives <code>left</code>, <code>top</code>, <code>right</code> and <code>bottom</code> percentages, and
 <code>rotation</code>, <code>flip_horizontal</code> and <code>flip_vertical</code> transform the image.</li>
+<li>The <code>content</code> table places the picture within its frame, which stays and cuts
+it off: <code>scale</code> in percent (above 100 enlarges, below 100 leaves a gap), or
+<code>width</code> and <code>height</code> to stretch it; <code>x</code> and <code>y</code>, the shift in percent of the
+frame; and <code>rotation</code> in degrees, as in
+<code>content = { scale = 120, x = 5, rotation = 20 }</code>. The <code>rotation</code> of the image
+turns the frame as well.</li>
 <li>The <code>opacity</code> argument fades the image: a fraction such as <code>0.4</code>, or a
 percentage such as <code>40</code> or <code>"40%"</code>. The faded image is drawn in DOCX, PPTX,
 PDF and PNG alike.</li>
@@ -136,6 +142,12 @@ a network address is not fetched.
 - The `alt` argument is the alternative text read by assistive software.
 - The `crop` table gives `left`, `top`, `right` and `bottom` percentages, and
   `rotation`, `flip_horizontal` and `flip_vertical` transform the image.
+- The `content` table places the picture within its frame, which stays and cuts
+  it off: `scale` in percent (above 100 enlarges, below 100 leaves a gap), or
+  `width` and `height` to stretch it; `x` and `y`, the shift in percent of the
+  frame; and `rotation` in degrees, as in
+  `content = { scale = 120, x = 5, rotation = 20 }`. The `rotation` of the image
+  turns the frame as well.
 - The `opacity` argument fades the image: a fraction such as `0.4`, or a
   percentage such as `40` or `"40%"`. The faded image is drawn in DOCX, PPTX,
   PDF and PNG alike.

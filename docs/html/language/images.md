@@ -41,10 +41,38 @@ and nonnegative integer `relative_height`. Its horizontal/vertical objects accep
 vertical references are margin, page, paragraph, line. Unsupported positioning
 retains its metadata and reports that ordinary flow is used.
 
+The **content** of a directive is the independent matter that the directive holds and does
+not itself describe: the raster of an image, and in like manner any vector drawing or
+moving picture that a directive may later hold. The **frame** is the rectangle that the
+directive gives to its content, by `width` and `height` or by the box of a slide.
+Unless `content` is stated, the content is as large as the frame, or as `fit` makes it in
+the box of a slide, and has the same centre.
+
+`content` is an object that places the content within the frame. The frame stays where
+it is, and no part of the content is shown beyond it.
+
+- `scale` is a positive percentage of the size that the content otherwise has. A content
+  of more than 100 is cut off by the frame, and one of less leaves a gap, through which
+  the page shows. `width` and `height` are positive percentages that take the place of
+  `scale` in one direction, and so stretch the content.
+- `x` and `y` are percentages of the width and the height of the frame. They move the
+  centre of the content to the right and downwards from that of the frame.
+- `rotation` is a number of degrees, or a string with optional `deg`, by which the content
+  is turned clockwise about its own centre.
+
+An omitted scale is 100, and any other omitted field is 0. Percentage strings may end in
+`%`. `#image("photo.png", width = inch(3), height = inch(2), content = { scale = 120,
+x = 5, rotation = 20 })` has a frame of three inches by two, in which the picture is a
+fifth larger than the frame, stands 0.15 inch to the right, and is turned by 20 degrees.
+The `border` follows the frame, and the `rotation` of the image itself turns the frame
+together with its content.
+
 `crop` has left, top, right and bottom percentages. Cropping fills the original
-frame; it does not change the frame's aspect ratio. `rotation` is a number or a
+frame; it does not change the frame's aspect ratio. What remains of a cropped image is
+its content. `rotation` is a number or a
 string with optional `deg`. `flip_horizontal` and `flip_vertical` are booleans.
-The transform order is crop, flips, effects and opacity, then rotation. A picture is
+The transform order is crop, flips, effects and opacity, the placing of the content, then
+rotation. A picture is
 turned clockwise about the centre of its frame after it has the size of that frame, so
 that its corners remain square. In a document the turned picture takes the room of the
 smallest upright rectangle about it, and `alignment` places that rectangle in the column.

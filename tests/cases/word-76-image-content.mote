@@ -1,0 +1,49 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { size = "letter" }, margin = { top = pt(54), right = pt(72), bottom = pt(54), left = pt(72) })
+
+IMAGE CONTENT: the picture is placed within its frame, which has the red border. The frame stays where it is, and cuts the picture off. The text lies as it would beside an unplaced picture.
+
+A. Four fifths of the frame, moved to the right; the page shows in the gap
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), border = { width = pt(1), color = "#dc2626" }, content = { scale = 80, x = 5 })
+
+B. Larger than the frame, and moved upwards
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), alignment = "center", border = { width = pt(1), color = "#dc2626" }, content = { scale = 150, x = 10, y = -20 })
+
+C. Larger, and turned by 20 degrees within the upright frame
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), alignment = "right", border = { width = pt(1), color = "#dc2626" }, content = { scale = 160, rotation = 20 })
+
+D. As large as the frame, and turned by -30 degrees, so that the corners are empty
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), border = { width = pt(1), color = "#dc2626" }, content = { rotation = -30 })
+
+E. The end of the first page
+
+#break(type = "page")
+
+F. Turned by 70 degrees, for which Word exchanges the sides of the picture
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), border = { width = pt(1), color = "#dc2626" }, content = { scale = 130, x = 10, y = 10, rotation = 70 })
+
+G. Cropped, flipped from left to right, stretched and turned by 25 degrees
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), alignment = "center", border = { width = pt(1), color = "#dc2626" }, crop = { left = 20, top = 10 }, flip_horizontal = true, content = { width = 150, height = 100, x = -10, rotation = 25 })
+
+H. Flipped both ways, smaller, and moved towards a corner
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), alignment = "right", border = { width = pt(1), color = "#dc2626" }, flip_horizontal = true, flip_vertical = true, content = { scale = 70, x = 20, y = 20 })
+
+I. The end of the second page
+
+#break(type = "page")
+
+J. The frame turned by 15 degrees, and the picture within it by 30 further
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), border = { width = pt(1), color = "#dc2626" }, rotation = 15, content = { scale = 160, rotation = 30 })
+
+K. The frame turned by 90 degrees, and the picture turned back by as much
+
+#image("assets/evidence_stack.png", width = pt(180), height = pt(114), alignment = "center", border = { width = pt(1), color = "#dc2626" }, rotation = 90, content = { scale = 90, rotation = -90 })
+
+L. The end of the third page

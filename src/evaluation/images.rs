@@ -18,6 +18,7 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         "flip_horizontal" | "flip_vertical" => normalize_boolean(value, span, name),
         "opacity" => Ok(percent_text(value)),
         "placement" => placement(value, span),
+        "content" => content(value, span),
         "crop" | "effects" | "border" => {
             // Extra fields are retained as metadata, without inferred output effects.
             let Value::Object(fields) = value else {
@@ -48,6 +49,41 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         }
         _ => Ok(value),
     }
+}
+/// The fields place an independent content within the frame of its directive.
+fn content(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    require_object(value, span, "content")?
+        .into_iter()
+        .map(|(name, value)| {
+            let value = match name.as_str() {
+                "scale" | "width" | "height" | "x" | "y" => percent_text(value),
+                "rotation" => rotation(value),
+                _ => return Ok((name, value)),
+            };
+            let number = value
+                .to_text()
+                .parse::<f64>()
+                .ok()
+                .filter(|number| number.is_finite());
+            let sizes = matches!(name.as_str(), "scale" | "width" | "height");
+            if number.is_none_or(|number| sizes && number <= 0.0) {
+                let kind = if sizes {
+                    "a positive number"
+                } else {
+                    "a number"
+                };
+                return Err(Diagnostic::new(
+                    span,
+                    format!("content.{name} must be {kind}"),
+                ));
+            }
+            Ok((name, value))
+        })
+        .collect::<Result<_, Diagnostic>>()
+        .map(Value::Object)
+}
+fn rotation(value: Value) -> Value {
+    Value::String(value.to_text().trim().trim_end_matches("deg").trim().into())
 }
 fn percent_text(value: Value) -> Value {
     Value::String(value.to_text().trim().trim_end_matches('%').trim().into())

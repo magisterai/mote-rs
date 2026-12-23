@@ -485,3 +485,139 @@ fn a_turned_picture_takes_the_room_of_the_upright_rectangle_about_it() {
         );
     }
 }
+
+#[test]
+fn the_content_of_an_image_is_placed_within_a_frame_that_stays() {
+    let resolver = |_: AssetRequest<'_>| {
+        Ok(ResolvedAsset {
+            name: "memory:picture".into(),
+            bytes: include_bytes!("fixtures/images/assets/pattern.png").to_vec(),
+        })
+    };
+    let planned = |arguments: &str| {
+        let source = format!(
+            "#image(\"picture\",width=pt(200),height=pt(100),spacing={{before=pt(0),after=pt(0)}}{arguments})\n\
+             #image(\"picture\",width=pt(100),height=pt(40))"
+        );
+        let document = mote::compile(&source).unwrap();
+        let planned = render::plan(&document, &resolver, None).unwrap();
+        assert_eq!(planned.warnings, Vec::<String>::new(), "{arguments}");
+        let images: Vec<_> = planned.output.pages[0]
+            .operations
+            .iter()
+            .filter_map(|operation| match operation {
+                PageOperation::Image(image) => Some((image.bounds, image.clip, image.rotation)),
+                _ => None,
+            })
+            .collect();
+        let package = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap();
+        let mut body = String::new();
+        archive
+            .by_name("word/document.xml")
+            .unwrap()
+            .read_to_string(&mut body)
+            .unwrap();
+        (images, body)
+    };
+    let (plain, plain_body) = planned("");
+    let frame = plain[0].0;
+    let near = |first: [f64; 4], second: [f64; 4]| {
+        first
+            .iter()
+            .zip(second)
+            .all(|(first, second)| (first - second).abs() < 1e-6)
+    };
+    // The arguments, and the content from the corner of the frame.
+    for (arguments, expected, rotation, source) in [
+        (
+            "{scale=50}",
+            [50.0, 25.0, 100.0, 50.0],
+            0.0,
+            "l=\"-50000\" t=\"-50000\" r=\"-50000\" b=\"-50000\"",
+        ),
+        (
+            "{scale='200%',x=25,y=-10}",
+            [-50.0, -60.0, 400.0, 200.0],
+            0.0,
+            "l=\"12500\" t=\"30000\" r=\"37500\" b=\"20000\"",
+        ),
+        (
+            "{scale=50,width=100}",
+            [0.0, 25.0, 200.0, 50.0],
+            0.0,
+            "l=\"0\" t=\"-50000\" r=\"0\" b=\"-50000\"",
+        ),
+        (
+            "{rotation='90deg'}",
+            [0.0, 0.0, 200.0, 100.0],
+            90.0,
+            "l=\"25000\" t=\"-50000\" r=\"25000\" b=\"-50000\"",
+        ),
+    ] {
+        let (images, body) = planned(&format!(",content={arguments}"));
+        let expected = [
+            frame[0] + expected[0],
+            frame[1] + expected[1],
+            expected[2],
+            expected[3],
+        ];
+        assert!(near(images[0].0, expected), "{arguments}: {:?}", images[0]);
+        assert!(near(images[0].1, frame), "{arguments}");
+        assert_eq!(images[0].2, rotation);
+        assert_eq!(
+            images[1], plain[1],
+            "the text below is moved by {arguments}"
+        );
+        assert!(
+            body.contains(&format!("<a:srcRect {source}/>")),
+            "{arguments}: {body}"
+        );
+        assert_eq!(body.contains("<a:custGeom>"), rotation != 0.0);
+    }
+    assert_eq!(planned(",content={scale=100}"), (plain, plain_body));
+
+    // A flip exchanges the sides of the source, and what is cropped stays so.
+    let (_, body) = planned(",content={x=10},flip_horizontal=true,crop={left=50}");
+    assert!(
+        body.contains("<a:srcRect l=\"55000\" t=\"0\" r=\"-5000\" b=\"0\"/>"),
+        "{body}"
+    );
+    for invalid in [
+        "{scale=0}",
+        "{width=-5}",
+        "{x='far'}",
+        "{rotation='east'}",
+        "5",
+    ] {
+        let source = format!("#image(\"picture\",content={invalid})");
+        assert!(mote::compile(&source).is_err(), "{invalid}");
+    }
+}
+
+#[test]
+fn a_half_turned_content_is_painted_as_a_flipped_picture() {
+    let resolver = FileAssetResolver::new(fixtures()).unwrap();
+    let painted = |arguments: &str| {
+        let source = format!(
+            "#document(page={{width=pt(80),height=pt(80)}},margin={{top=pt(0),right=pt(0),bottom=pt(0),left=pt(0)}})\n\
+             #image(\"assets/pattern.png\",width=pt(60),height=pt(60){arguments})"
+        );
+        let document = mote::compile(&source).unwrap();
+        let plan = render::plan(&document, &resolver, None).unwrap().output;
+        assert!(render::paint_pdf(&plan).unwrap().starts_with(b"%PDF-"));
+        let pages = render::paint_png(&plan, &PngOptions::default()).unwrap();
+        pixels(&pages.output[0].bytes).2
+    };
+    // A half turn is the picture flipped both ways. The painter of a turned
+    // content samples the raster by itself, and so may differ by rounding.
+    let turned = painted(",content={rotation=180}");
+    let flipped = painted(",flip_horizontal=true,flip_vertical=true");
+    let differing = turned
+        .iter()
+        .zip(&flipped)
+        .filter(|(first, second)| first.abs_diff(**second) > 3)
+        .count();
+    assert_eq!(differing, 0);
+    assert_ne!(turned, painted(""));
+}

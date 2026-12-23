@@ -34,6 +34,7 @@
   "powerpoint/33_stacked_boxes": 0.0,
   "powerpoint/34_animation": 0.0,
   "powerpoint/35_turned_objects": 0.0,
+  "powerpoint/36_image_content": 0.006,
   "probes/automatic-line-height": 0.006,
   "probes/block-gaps": 0.008,
   "probes/break-opportunities": 0.002,
@@ -151,5 +152,6 @@
   "word/72_drawings_in_columns": 0.004,
   "word/73_continuous_sections": 0.005,
   "word/74_table_style_precedence": 0.006,
-  "word/75_turned_objects": 0.002
+  "word/75_turned_objects": 0.002,
+  "word/76_image_content": 0.015
 }

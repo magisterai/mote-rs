@@ -1,6 +1,7 @@
 //! Editable pictures and their package media relationships.
 use super::{Error, escape, package::Relationship};
 use crate::{
+    drawings::content::ContentPlacement,
     media::ImageCatalog,
     model::Element,
     presentation::{
@@ -143,17 +144,43 @@ impl<'a> Pictures<'a> {
             dimensions,
             &text(&container.attributes, "fit"),
         );
-        let crop = crop_xml(crop.compose(placement.crop));
-        let [left, top, width, height] = placement.object.map(|value| value.round() as i64);
+        let flips = ["flip_horizontal", "flip_vertical"].map(|name| boolean(attributes, name));
+        let content = ContentPlacement::resolve(attributes);
+        let framed = content.map(|content| {
+            let [_, _, width, height] = placement.object;
+            let [_, _, painted_width, painted_height] = placement.paint;
+            content.framed([width, height], [painted_width, painted_height], flips)
+        });
+        let mut frame = placement.object;
+        if let Some(framed) = &framed {
+            for axis in [0, 1] {
+                frame[axis] += (frame[axis + 2] - framed.size[axis]) / 2.0;
+                frame[axis + 2] = framed.size[axis];
+            }
+        }
+        let crop = match &framed {
+            Some(framed) => framed.source_rectangle([crop.left, crop.top, crop.right, crop.bottom]),
+            None => crop_xml(crop.compose(placement.crop)),
+        };
+        let geometry = framed.map_or_else(
+            || r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(),
+            |framed| framed.geometry(),
+        );
+        let [left, top, width, height] = frame.map(|value| value.round() as i64);
         let mut transform = String::from("<a:xfrm");
-        if let Some(rotation) = number(attributes, "rotation") {
+        let turned = content
+            .map(|content| content.rotation)
+            .filter(|degrees| *degrees != 0.0);
+        let own_rotation = number(attributes, "rotation");
+        if own_rotation.is_some() || turned.is_some() {
+            let rotation = own_rotation.unwrap_or(0.0) + turned.unwrap_or(0.0);
             transform.push_str(&format!(
                 r#" rot="{}""#,
                 (rotation * 60000.0).round() as i64
             ));
         }
-        for (name, field) in [("flip_horizontal", "flipH"), ("flip_vertical", "flipV")] {
-            if boolean(attributes, name) {
+        for (is_flipped, field) in flips.into_iter().zip(["flipH", "flipV"]) {
+            if is_flipped {
                 transform.push_str(&format!(r#" {field}="1""#));
             }
         }
@@ -167,7 +194,7 @@ impl<'a> Pictures<'a> {
         })?;
         let effects = crate::drawings::pictures::effects(attributes);
         Ok(Some(format!(
-            r#"<p:pic><p:nvPicPr>{nonvisual}<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId{relationship}">{effects}</a:blip>{crop}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>{transform}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{border}</p:spPr></p:pic>"#
+            r#"<p:pic><p:nvPicPr>{nonvisual}<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId{relationship}">{effects}</a:blip>{crop}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>{transform}{geometry}{border}</p:spPr></p:pic>"#
         )))
     }
 }

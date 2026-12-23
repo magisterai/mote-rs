@@ -33,6 +33,20 @@ adds size, alignment and transforms:
 The `crop` object gives percentages from each edge; `rotation` is in degrees,
 and `flip_horizontal` and `flip_vertical` mirror the image.
 
+## Placing the picture within its frame
+
+The width and the height of an image make a **frame**. The picture within it is
+the **content** of the image, and the `content` object scales, moves and turns
+the picture while the frame stays where it is.
+
+```mote
+#image("photo.png", width = inch(2.5), height = inch(1.6), content = { scale = 140, x = 5, rotation = 12 },
+       border = { width = pt(1), color = "#cbd5e1" })
+```
+
+A `scale` above 100 enlarges the picture, which the frame then cuts off; one
+below 100 leaves a gap about it. `x` and `y` move it by percentages of the frame.
+
 ## Figures and captions
 
 ```mote

@@ -332,6 +332,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 "title",
                 "link",
                 "crop",
+                "content",
                 "rotation",
                 "flip_horizontal",
                 "flip_vertical",
@@ -349,6 +350,10 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             }
             for (name, fields) in [
                 ("crop", &["left", "top", "right", "bottom"][..]),
+                (
+                    "content",
+                    &["scale", "width", "height", "x", "y", "rotation"][..],
+                ),
                 (
                     "effects",
                     &["brightness", "contrast", "grayscale", "transparency"][..],

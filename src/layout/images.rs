@@ -1,5 +1,6 @@
 use super::{LayoutError, PageOperation, style_values};
 use crate::{
+    drawings::content::ContentPlacement,
     media::{self, ImageCatalog, PreparedImage},
     model::{Element, Properties},
 };
@@ -9,6 +10,9 @@ use std::sync::Arc;
 pub struct PositionedImage {
     pub image: Arc<PreparedImage>,
     pub bounds: [f64; 4],
+    /// The degrees by which the image is turned clockwise about the centre of
+    /// its bounds. The clip is not turned with it.
+    pub rotation: f64,
     pub clip: [f64; 4],
     pub link: Option<String>,
 }
@@ -19,6 +23,7 @@ pub(super) struct ImageBlock {
     pub height: f64,
     /// The degrees by which the picture is turned about its centre.
     rotation: f64,
+    content: Option<ContentPlacement>,
     pub before: f64,
     pub after: f64,
     pub alignment: String,
@@ -88,6 +93,7 @@ impl ImageBlock {
             width,
             height,
             rotation: crate::drawings::rotation(attributes),
+            content: ContentPlacement::resolve(attributes),
             before,
             after,
             alignment: media::image_alignment(attributes),
@@ -125,7 +131,10 @@ impl ImageBlock {
         ];
         let mut operations = vec![PageOperation::Image(Box::new(PositionedImage {
             image: self.image.clone(),
-            bounds,
+            bounds: self.content.map_or(bounds, |content| {
+                content.bounds(bounds, [self.width, self.height])
+            }),
+            rotation: self.content.map_or(0.0, |content| content.rotation),
             clip: bounds,
             link: self.link.clone(),
         }))];

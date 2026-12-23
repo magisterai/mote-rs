@@ -422,6 +422,7 @@ fn content(
                 "alignment",
                 "spacing",
                 "crop",
+                "content",
                 "rotation",
                 "flip_horizontal",
                 "flip_vertical",
@@ -766,6 +767,10 @@ fn image_properties(attributes: &Properties, path: &str, warnings: &mut BTreeSet
     for (group, allowed) in [
         ("spacing", &["before", "after"][..]),
         ("crop", &["left", "top", "right", "bottom"][..]),
+        (
+            "content",
+            &["scale", "width", "height", "x", "y", "rotation"][..],
+        ),
         (
             "effects",
             &["brightness", "contrast", "grayscale", "transparency"][..],

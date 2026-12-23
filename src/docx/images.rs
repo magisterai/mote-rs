@@ -1,5 +1,6 @@
 use super::{Error, paragraphs, resources::Resources, styles::Styles, values, xml};
 use crate::{
+    drawings::content::ContentPlacement,
     media,
     model::{Content, Element, Properties, Unit, Value},
 };
@@ -93,29 +94,44 @@ pub(super) fn write_run(
     };
     let name = xml::escape(&name)?;
     let description = xml::escape(&description)?;
-    let rotation = crate::drawings::rotation(attributes);
+    let frame = [width, height].map(|length| length as f64);
+    let own_rotation = crate::drawings::rotation(attributes);
+    let content = ContentPlacement::resolve(attributes);
+    let flips = ["flip_horizontal", "flip_vertical"].map(|name| media::boolean(attributes, name));
+    let framed = content.map(|content| content.framed(frame, frame, flips));
+    let rotation = own_rotation + content.map_or(0.0, |content| content.rotation);
+    let [width, height] = framed.as_ref().map_or([width, height], |framed| {
+        framed.size.map(|length| length.round() as i64)
+    });
+    // The room is that of the frame, however large the picture about it is.
     let effect_extent = if rotation == 0.0 {
         String::new()
     } else {
         let size = [width, height].map(|length| length as f64 / 12700.0);
-        let turned = crate::drawings::turned_size(size, rotation);
+        let turned =
+            crate::drawings::turned_size(frame.map(|length| length / 12700.0), own_rotation);
         let edge = |axis: usize, side: f64| (size[axis] + side * turned[axis]) / 2.0;
         let room = [edge(0, -1.0), edge(1, -1.0), edge(0, 1.0), edge(1, 1.0)];
         crate::drawings::effect_extent([width, height], rotation, room)
     };
     let mut output = String::new();
     output.push_str(&format!("<w:r><w:drawing><wp:inline><wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
-    output.push_str(&crop_xml(attributes));
+    output.push_str(&match &framed {
+        Some(framed) => framed.source_rectangle(cropped(attributes)),
+        None => crop_xml(attributes),
+    });
     output.push_str("<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm");
-    if let Some(degrees) = media::number(attributes, "rotation") {
-        output.push_str(&format!(" rot=\"{}\"", (degrees * 60000.0).round() as i64));
+    if rotation != 0.0 || attributes.contains_key("rotation") {
+        output.push_str(&format!(" rot=\"{}\"", (rotation * 60000.0).round() as i64));
     }
     for (name, field) in [("flip_horizontal", "flipH"), ("flip_vertical", "flipV")] {
         if media::boolean(attributes, name) {
             output.push_str(&format!(" {field}=\"1\""));
         }
     }
-    output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom>{}</pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>",border_xml(attributes, length_in_drawing_units)?));
+    output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{}{}</pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>",
+        framed.map_or_else(|| r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(), |framed| framed.geometry()),
+        border_xml(attributes, length_in_drawing_units)?));
     Ok(Some(output))
 }
 pub(super) fn length_in_drawing_units(value: &Value) -> Result<i64, Error> {
@@ -136,6 +152,11 @@ pub(super) fn length_in_drawing_units(value: &Value) -> Result<i64, Error> {
 }
 fn percent(properties: &Properties, name: &str) -> Option<i64> {
     media::number(properties, name).map(|number| (number * 1000.0).round() as i64)
+}
+/// The fractions of the source that are cropped: left, top, right and bottom.
+fn cropped(attributes: &Properties) -> [f64; 4] {
+    let crop = crate::presentation::images::Crop::resolve(attributes);
+    [crop.left, crop.top, crop.right, crop.bottom]
 }
 fn crop_xml(attributes: &Properties) -> String {
     let Some(crop) = media::object(attributes, "crop") else {

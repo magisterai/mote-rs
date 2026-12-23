@@ -22,6 +22,12 @@ a network address is not fetched.
 - The `alt` argument is the alternative text read by assistive software.
 - The `crop` table gives `left`, `top`, `right` and `bottom` percentages, and
   `rotation`, `flip_horizontal` and `flip_vertical` transform the image.
+- The `content` table places the picture within its frame, which stays and cuts
+  it off: `scale` in percent (above 100 enlarges, below 100 leaves a gap), or
+  `width` and `height` to stretch it; `x` and `y`, the shift in percent of the
+  frame; and `rotation` in degrees, as in
+  `content = { scale = 120, x = 5, rotation = 20 }`. The `rotation` of the image
+  turns the frame as well.
 - The `opacity` argument fades the image: a fraction such as `0.4`, or a
   percentage such as `40` or `"40%"`. The faded image is drawn in DOCX, PPTX,
   PDF and PNG alike.

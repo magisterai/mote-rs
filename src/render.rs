@@ -377,6 +377,7 @@ fn validate_plan(plan: &DocumentTextPlan) -> Result<(), RenderError> {
                         .bounds
                         .iter()
                         .chain(&image.clip)
+                        .chain([&image.rotation])
                         .all(|value| value.is_finite())
                         || image.bounds[2] <= 0.0
                         || image.bounds[3] <= 0.0

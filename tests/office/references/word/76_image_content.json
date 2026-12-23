@@ -1,0 +1,94 @@
+{
+  "package_sha256": "1b8e7f198df5b029241d792b74ca205c1bd46fda6e144e31bd1b946b9628b099",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "IMAGE CONTENT: the picture is placed within its frame, which has the red border. The frame stays",
+          "x": 72.0
+        },
+        {
+          "baseline": 77.52,
+          "text": "where it is, and cuts the picture off. The text lies as it would beside an unplaced picture.",
+          "x": 72.0
+        },
+        {
+          "baseline": 99.12,
+          "text": "A. Four fifths of the frame, moved to the right; the page shows in the gap",
+          "x": 84.23
+        },
+        {
+          "baseline": 243.12,
+          "text": "B. Larger than the frame, and moved upwards",
+          "x": 84.23
+        },
+        {
+          "baseline": 386.88,
+          "text": "C. Larger, and turned by 20 degrees within the upright frame",
+          "x": 84.77
+        },
+        {
+          "baseline": 530.64,
+          "text": "D. As large as the frame, and turned by -30 degrees, so that the corners are empty",
+          "x": 84.77
+        },
+        {
+          "baseline": 674.4,
+          "text": "E. The end of the first page",
+          "x": 84.23
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "F. Turned by 70 degrees, for which W ord exchanges the sides of the picture",
+          "x": 83.67
+        },
+        {
+          "baseline": 207.36,
+          "text": "G. Cropped, flipped from left to right, stretched and turned by 25 degrees",
+          "x": 85.34
+        },
+        {
+          "baseline": 351.12,
+          "text": "H. Flipped both ways, smaller, and moved towards a corner",
+          "x": 84.77
+        },
+        {
+          "baseline": 494.88,
+          "text": "I. The end of the second page",
+          "x": 80.33
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 63.6,
+          "text": "J. The frame turned by 15 degrees, and the picture within it by 30 further",
+          "x": 82.56
+        },
+        {
+          "baseline": 250.08,
+          "text": "K. The frame turned by 90 degrees, and the picture turned back by as much",
+          "x": 84.23
+        },
+        {
+          "baseline": 459.84,
+          "text": "L. The end of the third page",
+          "x": 83.12
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -1,5 +1,6 @@
 //! Place prepared image blocks inside slide frames, then rotate the whole object.
 use crate::{
+    drawings::content::ContentPlacement,
     layout::{LayoutError, PageOperation, images::ImageBlock},
     media::ImageCatalog,
     model::{Element, Properties, Unit, Value},
@@ -37,8 +38,10 @@ pub(super) fn place(
     }
     let mut resolved = image.clone();
     let rotation = number(&resolved.attributes, "rotation").unwrap_or(0.0);
+    let content = ContentPlacement::resolve(&resolved.attributes);
     resolved.attributes.remove("rotation");
     resolved.attributes.remove("border");
+    resolved.attributes.remove("content");
     resolved
         .attributes
         .insert("alignment".into(), Value::String("left".into()));
@@ -86,6 +89,11 @@ pub(super) fn place(
                 continue;
             };
             image.clip = clip;
+            if let Some(content) = &content {
+                let [_, _, width, height] = image.bounds;
+                image.bounds = content.bounds(placement.object, [width, height]);
+                image.rotation = content.rotation;
+            }
         }
         operations.push(operation);
     }

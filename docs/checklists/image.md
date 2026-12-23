@@ -14,6 +14,9 @@
 - [x] `placement`: width/height, align; horizontal alignment and relative-to column fallback.
 - [x] Retained placement fields: x/y, margin, type, float, wrap, anchor, allow_overlap, behind_text, layout_in_cell, locked, relative_height; axis offset, relative_to, alignment.
 - [x] `crop`: left/top/right/bottom percentage values.
+- [x] `content`: `scale`, `width`, `height`, `x` and `y` percentages and
+  `rotation` degrees, which place the raster within the frame. DOCX and PPTX hold
+  a turned content as a turned picture whose custom outline traces the frame.
 - [x] `rotation`: degrees, about the centre of the frame; in a document the turned
   picture takes the room of the upright rectangle about it; `flip_horizontal`, `flip_vertical`: booleans.
 - [x] `border`: width, color, opacity, style (single, solid, dashed, dotted, none).
