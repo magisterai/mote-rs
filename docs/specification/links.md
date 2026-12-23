@@ -30,8 +30,11 @@ also retained. A malformed Markdown destination remains literal text.
 `<https://example.com>` produces linked URL text. `<reader@example.com>` produces
 that label with `url = "mailto:reader@example.com"`. Bare `http://` and `https://`
 URLs are also recognized, stopping at whitespace, angle brackets, or a double
-quote; final `. , ; : ! ?` punctuation is excluded from the link. Literal code
-content does not recognize links.
+quote; final `. , ; : ! ?` punctuation is excluded from the link. A closing bracket that
+the URL has not opened also ends it, so that `#paragraph[See https://example.com]` closes the
+paragraph after the link. The text of a link holds no further link: an address in it is
+plain text, and `[https://example.com](https://example.com)` is one link, which shows its own
+destination. Literal code content does not recognize links.
 
 DOCX uses the Hyperlink character style; native output defaults to blue
 `0563C1` and underlined text. Nested spans can override these defaults. Wrapped

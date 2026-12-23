@@ -58,6 +58,7 @@ impl Parser<'_> {
                 position: cell.start,
                 depth: self.depth,
                 closing_delimiter: None,
+                within_link: self.within_link,
                 allow_lua: self.allow_lua,
             };
             result.push(MarkdownTableCell {

@@ -70,8 +70,11 @@ also retained. A malformed Markdown destination remains literal text.</p>
 <p><code>&lt;https://example.com&gt;</code> produces linked URL text. <code>&lt;reader@example.com&gt;</code> produces
 that label with <code>url = "mailto:reader@example.com"</code>. Bare <code>http://</code> and <code>https://</code>
 URLs are also recognized, stopping at whitespace, angle brackets, or a double
-quote; final <code>. , ; : ! ?</code> punctuation is excluded from the link. Literal code
-content does not recognize links.</p>
+quote; final <code>. , ; : ! ?</code> punctuation is excluded from the link. A closing bracket that
+the URL has not opened also ends it, so that <code>#paragraph[See https://example.com]</code> closes the
+paragraph after the link. The text of a link holds no further link: an address in it is
+plain text, and <code>[https://example.com](https://example.com)</code> is one link, which shows its own
+destination. Literal code content does not recognize links.</p>
 <p>DOCX uses the Hyperlink character style; native output defaults to blue
 <code>0563C1</code> and underlined text. Nested spans can override these defaults. Wrapped
 links retain a destination for each visible fragment in PDF; PNG retains only
@@ -122,8 +125,11 @@ also retained. A malformed Markdown destination remains literal text.
 `<https://example.com>` produces linked URL text. `<reader@example.com>` produces
 that label with `url = "mailto:reader@example.com"`. Bare `http://` and `https://`
 URLs are also recognized, stopping at whitespace, angle brackets, or a double
-quote; final `. , ; : ! ?` punctuation is excluded from the link. Literal code
-content does not recognize links.
+quote; final `. , ; : ! ?` punctuation is excluded from the link. A closing bracket that
+the URL has not opened also ends it, so that `#paragraph[See https://example.com]` closes the
+paragraph after the link. The text of a link holds no further link: an address in it is
+plain text, and `[https://example.com](https://example.com)` is one link, which shows its own
+destination. Literal code content does not recognize links.
 
 DOCX uses the Hyperlink character style; native output defaults to blue
 `0563C1` and underlined text. Nested spans can override these defaults. Wrapped

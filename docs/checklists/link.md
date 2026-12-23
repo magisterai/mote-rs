@@ -11,7 +11,8 @@
   `/Contents`. PNG output has no interactive destination.
 - [x] `target`: string metadata, retained without output behavior; native output warns.
 - [x] `properties`: standard flattened property overrides.
-- [x] Markdown inline links with optional title, angle URL/email links, and bare HTTP(S) links.
+- [x] Markdown inline links with optional title, angle URL/email links, and bare HTTP(S) links;
+  a bare link ends before a bracket that it has not opened, and none is recognized in the text of a link.
 - [x] External destinations in DOCX and PDF; link text in native PNG.
 - [ ] Internal bookmarks, visited-state customization, document locations and target frames.
 

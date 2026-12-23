@@ -1,6 +1,6 @@
 //! Markdown destinations share directive evaluation with explicit links.
 use super::markup::MarkupBoundary;
-use super::{Argument, Call, Expression, ExpressionKind, Node, NodeKind, Parser, Span};
+use super::{Argument, Call, Diagnostic, Expression, ExpressionKind, Node, NodeKind, Parser, Span};
 
 impl Parser<'_> {
     pub(super) fn parse_markdown_image(&mut self) -> Option<Node> {
@@ -49,7 +49,7 @@ impl Parser<'_> {
     fn parse_link_body(&mut self) -> Option<Node> {
         let start = self.position;
         self.advance_character();
-        let body = self.parse_markup(MarkupBoundary::Body).ok()?;
+        let body = self.parse_link_text().ok()?;
         if self.advance_character()? != '(' {
             return None;
         }
@@ -87,7 +87,16 @@ impl Parser<'_> {
         let (destination, title) = destination(raw)?;
         Some(link_node(self.span(start), destination, title, body))
     }
+    pub(super) fn parse_link_text(&mut self) -> Result<Vec<Node>, Diagnostic> {
+        let within_link = std::mem::replace(&mut self.within_link, true);
+        let body = self.parse_markup(MarkupBoundary::Body);
+        self.within_link = within_link;
+        body
+    }
     pub(super) fn parse_autolink(&mut self) -> Option<Node> {
+        if self.within_link {
+            return None;
+        }
         let start = self.position;
         let remaining = &self.source[start..];
         let (label, target, length) = if let Some(after) = remaining.strip_prefix('<') {
@@ -112,6 +121,7 @@ impl Parser<'_> {
             let end = remaining
                 .find(|character: char| character.is_whitespace() || "<>\"".contains(character))
                 .unwrap_or(remaining.len());
+            let end = unopened_bracket(&remaining[..end]).unwrap_or(end);
             let label = remaining[..end].trim_end_matches(['.', ',', ';', ':', '!', '?']);
             (label, label.to_owned(), label.len())
         } else {
@@ -130,6 +140,22 @@ impl Parser<'_> {
             }],
         ))
     }
+}
+/// Finds the bracket that closes the body about a bare address, and not one
+/// that the address itself has opened.
+fn unopened_bracket(address: &str) -> Option<usize> {
+    let mut depth = 0;
+    address
+        .char_indices()
+        .find(|(_, character)| {
+            match character {
+                '[' => depth += 1,
+                ']' => depth -= 1,
+                _ => {}
+            }
+            depth < 0
+        })
+        .map(|(position, _)| position)
 }
 fn destination(raw: &str) -> Option<(&str, &str)> {
     let (destination, remainder) = if let Some(after) = raw.strip_prefix('<') {

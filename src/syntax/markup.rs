@@ -259,7 +259,11 @@ impl Parser<'_> {
                     let mut bodies = Vec::new();
                     while self.peek_character() == Some('[') {
                         self.advance_character();
-                        bodies.push(self.parse_markup(MarkupBoundary::Body)?);
+                        bodies.push(if name == "link" {
+                            self.parse_link_text()?
+                        } else {
+                            self.parse_markup(MarkupBoundary::Body)?
+                        });
                     }
                     let kind = if has_arguments || !bodies.is_empty() {
                         NodeKind::Call(Call {

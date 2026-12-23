@@ -148,6 +148,7 @@ fn parse_source(source: &str, allow_lua: bool) -> Result<SyntaxTree, Diagnostic>
         position: 0,
         depth: 0,
         closing_delimiter: None,
+        within_link: false,
         allow_lua,
     };
     Ok(SyntaxTree {
@@ -162,6 +163,7 @@ pub fn parse_expression(source: &str) -> Result<Expression, Diagnostic> {
         position: 0,
         depth: 0,
         closing_delimiter: None,
+        within_link: false,
         allow_lua: false,
     };
     let expression = parser.parse_expression()?;
@@ -177,6 +179,8 @@ struct Parser<'source> {
     position: usize,
     depth: usize,
     closing_delimiter: Option<char>,
+    /// The markup is the text of a link, in which an address is no further link.
+    within_link: bool,
     allow_lua: bool,
 }
 
