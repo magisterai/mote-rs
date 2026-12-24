@@ -59,7 +59,9 @@ Word visual review remain unreviewed.
 [evaluator](../../src/evaluation/configuration.rs), and
 [writer](../../src/docx/configuration.rs) define and implement the checked scope.
 
-Native PDF/PNG implements equal-width column flow, gap, and separator geometry.
+Native PDF/PNG implements equal-width column flow, gap, and separator geometry. A gap that is
+not stated is half an inch, as the [column-gap probe](../../tests/office/probes/column-gap.mote)
+shows. Each section is balanced by itself, whatever the sections about it hold.
 Rules appear only between used columns and extend to their deepest content.
 Explicit column breaks advance through the configured columns; page breaks start
 new physical pages. A multi-column section is balanced only where a continuous

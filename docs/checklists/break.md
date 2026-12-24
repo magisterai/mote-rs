@@ -42,7 +42,7 @@ break begins the block after it where that block is written as a paragraph: a
 paragraph, a heading, a quotation, a literal block, a divider, a definition
 list, or a shape or group set in the text. Before another block the break is
 written in a paragraph of its own, whose mark Word sets as an empty line at the
-head of the next column.
+head of the next column. The paragraph is therefore one point high.
 
 Native PDF/PNG applies page and column breaks to the shared flow cursor, and
 lays out a block line break as an empty paragraph. The block that a page break
@@ -51,5 +51,9 @@ whether the break is a `break` or the `page_break_before` of a paragraph. Two
 adjacent tables are parted by an empty paragraph, which DOCX must write between
 them. Word's exports of the page-break probe and of the
 [block-gaps probe](../../tests/office/probes/block-gaps.mote) show these rules,
-and the [break tests](../../tests/breaks.rs) hold them. A column break advances to the next column, then to the next page when
+and the [break tests](../../tests/breaks.rs) hold them. The first line of the
+block after a column break also stands, empty, in the column that ends, and the section after the
+columns begins below the deepest of them, as the
+[column-breaks probe](../../tests/office/probes/column-breaks.mote) shows and the
+[column tests](../../tests/column_layout.rs) hold. A column break advances to the next column, then to the next page when
 no column remains. See the [column captures](../../tests/fixtures/native-columns/README.md).

@@ -16,6 +16,9 @@ pub(super) struct TablePlan {
     pub anchors: Vec<String>,
     pub rows: Vec<RowPlan>,
     pub widths: Vec<f64>,
+    /// The least width that the table may take within a cell: the one that it states,
+    /// or that of its longest words.
+    pub least_width: f64,
     pub alignment: String,
 }
 pub(super) struct RowPlan {
@@ -153,6 +156,7 @@ pub(super) fn prepare(
         anchors: Vec::new(),
         rows: Vec::new(),
         widths: Vec::new(),
+        least_width: 0.0,
         alignment: tables::styles::table_property(table, &style, "alignment")
             .map(crate::model::Value::to_text)
             .unwrap_or_default(),
@@ -229,8 +233,9 @@ pub(super) fn prepare(
                 column,
                 span: cell.column_span,
                 explicit: cells::points(attributes.get("width")).unwrap_or(0.0),
-                preferred: whole_twips(intrinsic.0 + margins[1] + margins[3]),
-                minimum: whole_twips(intrinsic.1 + margins[1] + margins[3]),
+                preferred: whole_twips(intrinsic.preferred + margins[1] + margins[3]),
+                minimum: whole_twips(intrinsic.minimum + margins[1] + margins[3]),
+                longest: whole_twips(intrinsic.longest + margins[1] + margins[3]),
             });
             let borders = borders::resolve(
                 styles.document,
@@ -261,13 +266,28 @@ pub(super) fn prepare(
         }
         plan.rows.push(row_plan);
     }
+    let requested =
+        cells::points(tables::styles::table_property(table, &style, "width")).unwrap_or(0.0);
+    let is_fixed = tables::styles::table_property(table, &style, "layout")
+        .is_some_and(|layout| layout.to_text() == "fixed");
     plan.widths = columns::resolve(
         grid.column_count,
         available,
-        cells::points(tables::styles::table_property(table, &style, "width")).unwrap_or(0.0),
+        requested,
         default_width,
         &constraints,
+        styles.word_document && !is_fixed,
     );
+    let is_stated = requested > 0.0 || constraints.iter().any(|cell| cell.explicit > 0.0);
+    plan.least_width = if is_stated {
+        plan.outer_width()
+    } else {
+        let borders = plan.outer_width() - plan.width();
+        columns::longest_words(&plan.widths, &constraints)
+            .iter()
+            .sum::<f64>()
+            + borders
+    };
     let mut contents = contents.into_iter();
     let mut spans = Vec::new();
     for (row_index, row) in plan.rows.iter_mut().enumerate() {

@@ -1,0 +1,108 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+COLUMN BREAKS: a column break ends a column where it stands, and the text after the section begins beneath the deepest column. Each section has another block after its break.
+
+Before a paragraph, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa.
+
+#break(type = "column")
+
+Bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra.
+]
+
+Before a heading, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec.
+
+#break(type = "column")
+
+## Heading
+
+Charlie juliet quebec delta kilo romeo echo lima.
+]
+
+Before a list, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo.
+
+#break(type = "column")
+
+- One Delta kilo romeo echo lima.
+- Two Echo lima sierra foxtrot mike.
+]
+
+Before a table, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra.
+
+#break(type = "column")
+
+| Key | Value |
+| --- | --- |
+| a | b |
+]
+
+Before code, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango.
+
+#break(type = "column")
+
+```
+code
+```
+]
+
+Before a quotation, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha.
+
+#break(type = "column")
+
+> Foxtrot mike tango golf november alpha hotel oscar bravo.
+]
+
+Before a divider, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo.
+
+#break(type = "column")
+
+---
+
+Golf november alpha hotel oscar bravo.
+]
+
+Before nothing, one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie.
+
+#break(type = "column")
+
+
+]
+
+Before three, one column.
+
+#section(columns = { count = 3 }, properties = { start = "continuous" })[
+Bravo india papa charlie juliet quebec delta kilo romeo.
+
+#break(type = "column")
+
+Charlie juliet quebec delta kilo romeo echo lima sierra foxtrot mike tango golf november alpha hotel oscar bravo india papa charlie juliet quebec delta kilo romeo echo lima sierra foxtrot.
+
+#break(type = "column")
+
+Delta kilo romeo echo lima.
+]
+
+The end.

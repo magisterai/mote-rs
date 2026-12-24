@@ -1,0 +1,284 @@
+{
+  "package_sha256": "49865dc7d211bc879ed560868ecd54631b23238fd83ec3fcc1d1980408b3c485",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 23.04,
+          "text": "POWERPOINT BREAK OPPORTUNITIES: PowerPoint divides code where it divides other text. The left boxes hold plain text and the right ones the same",
+          "x": 30.0
+        },
+        {
+          "baseline": 40.08,
+          "text": "text as code.",
+          "x": 30.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "Sample",
+          "x": 40.0
+        },
+        {
+          "baseline": 35.04,
+          "text": "Sample",
+          "x": 490.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "https://example.com/a/very/long/",
+          "x": 40.0
+        },
+        {
+          "baseline": 53.04,
+          "text": "https://example.com/a/ve",
+          "x": 490.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "path/with?query=unbroken_identi",
+          "x": 40.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "ry/long/path/with?query=",
+          "x": 490.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "fier ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "unbroken_identifier ends.",
+          "x": 490.0
+        },
+        {
+          "baseline": 160.08,
+          "text": "Sample",
+          "x": 40.0
+        },
+        {
+          "baseline": 160.08,
+          "text": "Sample",
+          "x": 490.0
+        },
+        {
+          "baseline": 179.04,
+          "text": "alphabet/bravery/charlies/deltaic/",
+          "x": 40.0
+        },
+        {
+          "baseline": 178.08,
+          "text": "alphabet/bravery/charlie",
+          "x": 490.0
+        },
+        {
+          "baseline": 198.0,
+          "text": "echoing/foxtrots/golfers ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 198.0,
+          "text": "s/deltaic/echoing/foxtro",
+          "x": 490.0
+        },
+        {
+          "baseline": 216.96,
+          "text": "ts/golfers ends.",
+          "x": 490.0
+        },
+        {
+          "baseline": 284.88,
+          "text": "Sample",
+          "x": 40.0
+        },
+        {
+          "baseline": 284.88,
+          "text": "Sample",
+          "x": 490.0
+        },
+        {
+          "baseline": 304.08,
+          "text": "alphabet.bravery.charlies.deltaic.",
+          "x": 40.0
+        },
+        {
+          "baseline": 302.88,
+          "text": "alphabet.bravery.charlie",
+          "x": 490.0
+        },
+        {
+          "baseline": 323.04,
+          "text": "echoing.foxtrots.golfers ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 323.04,
+          "text": "s.deltaic.echoing.foxtro",
+          "x": 490.0
+        },
+        {
+          "baseline": 342.0,
+          "text": "ts.golfers ends.",
+          "x": 490.0
+        },
+        {
+          "baseline": 409.92,
+          "text": "Sample alphabet-bravery-",
+          "x": 40.0
+        },
+        {
+          "baseline": 408.96,
+          "text": "Sample alphabet-bravery-",
+          "x": 490.0
+        },
+        {
+          "baseline": 428.88,
+          "text": "charlies-deltaic-echoing-foxtrots-",
+          "x": 40.0
+        },
+        {
+          "baseline": 427.92,
+          "text": "charlies-deltaic-",
+          "x": 490.0
+        },
+        {
+          "baseline": 448.08,
+          "text": "golfers ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 448.08,
+          "text": "echoing-foxtrots-golfers",
+          "x": 490.0
+        },
+        {
+          "baseline": 467.04,
+          "text": "ends.",
+          "x": 490.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "Sample",
+          "x": 40.0
+        },
+        {
+          "baseline": 35.04,
+          "text": "Sample",
+          "x": 490.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "alphabet,bravery,charlies,deltaic,",
+          "x": 40.0
+        },
+        {
+          "baseline": 53.04,
+          "text": "alphabet,bravery,charlie",
+          "x": 490.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "echoing,foxtrots,golfers ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "s,deltaic,echoing,foxtro",
+          "x": 490.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "ts,golfers ends.",
+          "x": 490.0
+        },
+        {
+          "baseline": 160.08,
+          "text": "Sample",
+          "x": 40.0
+        },
+        {
+          "baseline": 160.08,
+          "text": "Sample",
+          "x": 490.0
+        },
+        {
+          "baseline": 179.04,
+          "text": "alphabet_bravery_charlies_deltai",
+          "x": 40.0
+        },
+        {
+          "baseline": 178.08,
+          "text": "alphabet_bravery_charlie",
+          "x": 490.0
+        },
+        {
+          "baseline": 198.0,
+          "text": "c_echoing_foxtrots_golfers ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 198.0,
+          "text": "s_deltaic_echoing_foxtro",
+          "x": 490.0
+        },
+        {
+          "baseline": 216.96,
+          "text": "ts_golfers ends.",
+          "x": 490.0
+        },
+        {
+          "baseline": 284.88,
+          "text": "Sample call(first, second) and",
+          "x": 40.0
+        },
+        {
+          "baseline": 283.92,
+          "text": "Sample call(first,",
+          "x": 490.0
+        },
+        {
+          "baseline": 304.08,
+          "text": "several words of code beside",
+          "x": 40.0
+        },
+        {
+          "baseline": 302.88,
+          "text": "second) and several",
+          "x": 490.0
+        },
+        {
+          "baseline": 323.04,
+          "text": "them ends.",
+          "x": 40.0
+        },
+        {
+          "baseline": 323.04,
+          "text": "words of code beside",
+          "x": 490.0
+        },
+        {
+          "baseline": 342.0,
+          "text": "them ends.",
+          "x": 490.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

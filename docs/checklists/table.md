@@ -66,7 +66,11 @@ shows.
 Two adjacent tables are parted by an empty paragraph in DOCX, without which
 Word would join them, and native output sets the same paragraph between them
 ([block-gaps probe](../../tests/office/probes/block-gaps.mote)).
-`indent`, `cell_spacing` and `layout` affect editable DOCX only; native output warns
+The stated widths of columns give way to their longest words by the rule of Word, unless
+`layout` is fixed, as the
+[table-column-minimum probe](../../tests/office/probes/table-column-minimum.mote)
+records and the [column width tests](../../tests/table_column_widths.rs) hold.
+`indent` and `cell_spacing` affect editable DOCX only; native output warns
 that these properties have no effect. First/last-column regions and column banding
 also remain editable-output capabilities. See the [capture notes](../../tests/fixtures/tables/README.md)
 for comparison coverage and font requirements.

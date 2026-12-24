@@ -60,7 +60,13 @@ content, including ordinary text, which becomes a paragraph.</p>
 <code>cell</code> children. Rows and cells have the <code>table_part</code> category in JSON. Each cell
 contains one paragraph. Only the first row has <code>repeat_header = true</code>.</p>
 <p><code>width</code>, <code>indent</code>, and <code>cell_spacing</code> on a table are nonnegative lengths.
-<code>layout</code> accepts auto, autofit or fixed. <code>alignment</code> accepts left, center, right,
+<code>layout</code> accepts auto, autofit or fixed. In document layout a column of a table that
+is not fixed is never narrower than its longest word and the margins of the cell.
+The other columns then give what the <code>width</code> of the table does not allow for, each in
+proportion to what it has beyond its own longest word; columns that do not fill the
+stated <code>width</code> grow in proportion. A table that cannot hold its longest words grows
+to the width of the text, and divides words only if that does not suffice. A fixed
+table, and any table on a slide, keeps the stated widths. <code>alignment</code> accepts left, center, right,
 or justify; justify uses left table placement. <code>style</code> names a table style as
 defined in <a href="styles-and-fonts.html">Styles and fonts</a>. A table's <code>cell</code> object
 supplies defaults for margin, fill, alignment, vertical_alignment,
@@ -162,7 +168,13 @@ This produces a block `table` with two `row` children, each containing two
 contains one paragraph. Only the first row has `repeat_header = true`.
 
 `width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
-`layout` accepts auto, autofit or fixed. `alignment` accepts left, center, right,
+`layout` accepts auto, autofit or fixed. In document layout a column of a table that
+is not fixed is never narrower than its longest word and the margins of the cell.
+The other columns then give what the `width` of the table does not allow for, each in
+proportion to what it has beyond its own longest word; columns that do not fill the
+stated `width` grow in proportion. A table that cannot hold its longest words grows
+to the width of the text, and divides words only if that does not suffice. A fixed
+table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object
 supplies defaults for margin, fill, alignment, vertical_alignment,

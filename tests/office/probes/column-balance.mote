@@ -1,0 +1,127 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+COLUMN BALANCE: a continuous section balances its columns, whatever it holds, and a column break fixes where one ends.
+
+Before one paragraph, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa.
+]
+
+Before one line, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Alone in the columns.
+]
+
+Before two lines, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+First of two lines.
+
+Second of two lines.
+]
+
+Before a heading at the head, the text has one column.
+
+#section(columns = { count = 3 }, properties = { start = "continuous" })[
+## Heading at the head
+
+Bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee.
+
+Echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu.
+]
+
+Before a heading in the midst, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa.
+
+## Heading in the midst
+
+Delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra.
+]
+
+Before a list, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+- Item 1 Alpha hotel oscar victor charlie.
+- Item 2 Bravo india papa whiskey delta kilo romeo.
+- Item 3 Charlie juliet quebec yankee echo lima sierra zulu golf.
+- Item 4 Delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor.
+- Item 5 Echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo.
+- Item 6 Foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu.
+- Item 7 Golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar.
+]
+
+Before a table, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta.
+
+| Key | Value |
+| --- | --- |
+| a | b |
+| c | d |
+| e | f |
+
+Hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo.
+]
+
+Before a break, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo.
+
+#break(type = "column")
+
+Golf november uniform bravo india papa whiskey delta kilo.
+]
+
+Before a quotation, the text has one column.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+## A tour
+
+India papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu.
+
+> Charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa.
+]
+
+After the last, the text has one column again.
+
+Zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey.
+
+Alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee.
+
+Bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu.
+
+Charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+Passage 0 across the page. Zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo.
+
+Passage 1 across the page. Alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot.
+
+Passage 2 across the page. Bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf.
+
+Passage 3 across the page. Charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel.
+
+Passage 4 across the page. Delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india.
+
+Passage 5 across the page. Echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet.
+
+Passage 6 across the page. Foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo.
+
+Passage 7 across the page. Golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima.
+
+Passage 8 across the page. Hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike.
+
+Passage 9 across the page. India papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november.
+
+Passage 10 across the page. Juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar.
+
+Passage 11 across the page. Kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa.
+]
+
+The text after columns that pass the foot of a page.

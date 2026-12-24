@@ -2,7 +2,7 @@
   "cases": [
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -22,7 +22,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -42,7 +42,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -62,7 +62,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -82,7 +82,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -102,7 +102,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -122,7 +122,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -142,7 +142,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -162,7 +162,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -182,7 +182,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -202,7 +202,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -222,7 +222,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -242,7 +242,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -262,7 +262,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -282,7 +282,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -302,7 +302,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -322,7 +322,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -342,7 +342,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -362,7 +362,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         72
       ],
@@ -382,7 +382,7 @@
     },
     {
       "column_count": 1,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
         18
       ],
@@ -402,13 +402,13 @@
     },
     {
       "column_count": 2,
-      "column_gap": 18,
+      "column_gap": 36.0,
       "column_left": [
-        72,
-        315
+        72.0,
+        324.0
       ],
       "column_separator": false,
-      "column_width": 225,
+      "column_width": 216.0,
       "content_bottom": 720,
       "content_width": 468,
       "footer_space": 36,

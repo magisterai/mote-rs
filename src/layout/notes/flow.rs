@@ -5,8 +5,8 @@ use crate::layout::{
     blocks::PreparedParagraph,
     columns::ColumnSeparators,
     document::{
-        LeadingSpace, ensure_space, fitting_height, next_area, page_content_bottom, pass_block,
-        place_leading,
+        LeadingSpace, ensure_space, fitting_height, has_notes, next_area, page_content_bottom,
+        pass_block, place_leading,
     },
     painting::ParagraphPainting,
     sections::FlowBoundary,
@@ -98,7 +98,16 @@ impl NoteLayout {
         if required > 0.0 && cursor.y > cursor.current_top + AREA_START_TOLERANCE {
             ensure_space(cursor, pages, columns, geometry, boundary, required);
         }
+        let last = paragraph.lines.len() - 1;
         for (index, line) in paragraph.lines.iter().enumerate() {
+            // Word holds the whole line above the notes of a page, and the space
+            // after the last line of a paragraph.
+            let height_above_notes = line.height
+                + if index == last {
+                    paragraph.style.spacing_after
+                } else {
+                    0.0
+                };
             let numbers: Vec<_> = line
                 .fragments
                 .iter()
@@ -112,7 +121,11 @@ impl NoteLayout {
                     columns,
                     geometry,
                     boundary,
-                    line.height - line.trailing_space,
+                    if has_notes(pages, cursor.page_number) {
+                        height_above_notes
+                    } else {
+                        line.height - line.trailing_space
+                    },
                 );
             } else {
                 // The second attempt is always a fresh frame. An oversized note is
@@ -129,8 +142,7 @@ impl NoteLayout {
                         }
                     }
                     let bottom = self.body_bottom(&candidate, foot(pages, cursor.page_number));
-                    let fits =
-                        cursor.y + line.height - line.trailing_space <= bottom + FIT_TOLERANCE;
+                    let fits = cursor.y + height_above_notes <= bottom + FIT_TOLERANCE;
                     let fresh = cursor.y <= geometry.margin_top + AREA_START_TOLERANCE;
                     if fits || fresh || attempt == 1 {
                         if !fits {

@@ -70,7 +70,7 @@ impl NoteLayout {
             .first()
             .map(|line| line.height)
             .unwrap_or(0.0);
-        let required = self.endnote_band + first_height;
+        let required = self.separator_band + first_height;
         if pending_spacing > 0.0 {
             let previous = *cursor;
             if cursor.y + pending_spacing + required
@@ -84,10 +84,10 @@ impl NoteLayout {
         separator(
             &mut pages[cursor.page_number - 1],
             geometry.margin_left,
-            cursor.y + self.endnote_band - self.separator_rise,
+            cursor.y + self.separator_band - self.separator_rise,
             width.min(144.0),
         );
-        cursor.y += self.endnote_band;
+        cursor.y += self.separator_band;
         let mut continuation = false;
         for (index, note) in self.endnotes.iter().enumerate() {
             let mut leading = if index == 0 {
@@ -108,7 +108,7 @@ impl NoteLayout {
                     let available = self
                         .endnote_continuation_bottom(geometry, cursor.page_number + 1)
                         - geometry.margin_top
-                        - self.endnote_band;
+                        - self.separator_band;
                     if line.height > available + FIT_TOLERANCE {
                         warnings.push(
                             "native oversized endnote line exceeds its continuation page".into(),
@@ -119,10 +119,10 @@ impl NoteLayout {
                     separator(
                         &mut pages[cursor.page_number - 1],
                         geometry.margin_left,
-                        cursor.y + self.endnote_band - self.separator_rise,
+                        cursor.y + self.separator_band - self.separator_rise,
                         width,
                     );
-                    cursor.y += self.endnote_band;
+                    cursor.y += self.separator_band;
                     leading = 0.0;
                 }
                 cursor.y += leading;

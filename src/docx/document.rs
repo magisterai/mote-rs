@@ -98,7 +98,8 @@ pub(super) fn write_blocks(
         let leading_column_break = std::mem::take(&mut pending_column_break);
         // A block that is written as a paragraph begins with the break. A
         // paragraph that holds the break alone leaves its mark, an empty line,
-        // at the head of the next column in Word.
+        // at the head of the next column in Word, and is therefore given the
+        // least height.
         let begins_with_break = matches!(
             element.kind,
             ElementKind::Paragraph
@@ -259,7 +260,10 @@ pub(super) fn write_blocks(
 fn break_paragraph(kind: &str) -> Result<&'static str, Error> {
     match kind {
         "page" => Ok("<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"),
-        "column" => Ok("<w:p><w:r><w:br w:type=\"column\"/></w:r></w:p>"),
+        "column" => Ok(concat!(
+            "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" ",
+            "w:lineRule=\"exact\"/></w:pPr><w:r><w:br w:type=\"column\"/></w:r></w:p>"
+        )),
         // A paragraph that holds a line break alone occupies two lines in Word.
         "line" => Ok("<w:p/>"),
         _ => Err(Error::Unsupported(format!("break type {kind:?}"))),

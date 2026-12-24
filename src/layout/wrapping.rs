@@ -92,7 +92,7 @@ pub(super) fn break_offsets(text: &str, word: bool) -> BTreeSet<usize> {
     offsets
 }
 
-/// Word breaks a line after a hyphen or a dash, even before a digit, and neither
+/// Word and PowerPoint break a line after a hyphen or a dash, even before a digit, and neither
 /// before a dash nor after any other ASCII punctuation mark.
 fn word_punctuation_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut BTreeSet<usize>) {
     let dash = |character| matches!(character, '-' | '\u{2013}' | '\u{2014}');
@@ -197,15 +197,6 @@ pub(super) fn groups(runs: &[TextRun], word: bool) -> Vec<Vec<TextRun>> {
             offsets.insert(offset + character.len_utf8());
         }
     }
-    let mut position = 0;
-    for run in &normalized {
-        if run.style.code {
-            for (offset, cluster) in run.text.grapheme_indices(true) {
-                offsets.insert(position + offset + cluster.len());
-            }
-        }
-        position += run.text.len();
-    }
     offsets.insert(text.len());
     let mut start = 0;
     offsets
@@ -229,7 +220,10 @@ pub(super) fn wrap(
     let mut lines = Vec::new();
     let mut current = Vec::new();
     let mut preserved_hard_break = false;
-    for mut group in groups(runs, options.word_exact_baseline) {
+    for mut group in groups(
+        runs,
+        options.word_exact_baseline || options.whole_point_baseline,
+    ) {
         let text = join(&group);
         if text == "\n" {
             preserved_hard_break = group.iter().any(|run| run.preserve_space);

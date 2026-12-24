@@ -395,7 +395,7 @@ fn content(
                 }
             }
             ElementKind::Table => {
-                allowed.extend(["style", "width", "alignment", "cell", "borders"])
+                allowed.extend(["style", "width", "layout", "alignment", "cell", "borders"])
             }
             ElementKind::Row => {
                 allowed.extend(["repeat_header", "cant_split", "height", "height_rule"])

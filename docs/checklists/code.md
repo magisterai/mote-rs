@@ -47,6 +47,9 @@ separate presentation verification and truthful warnings for degraded output.
 
 DOCX supports the default Code character style, inherited formatting, nested
 inlines, preserved whitespace, and four-space expansion of preserved tabs.
+Code is divided between lines where other text is: at a space and after a hyphen, and within a
+token only if no line holds it, as the [Word](../../tests/office/probes/inline-code-breaks.mote) and
+[PowerPoint](../../tests/office/probes/powerpoint-break-opportunities.mote) probes show.
 Custom character-style references are emitted. Direct font/size/color attributes have
 no DOCX mapping; each is ignored with a warning. [Structural evidence](../../tests/fixtures/docx/inline-formatting/README.md)
 is captured; real Word review is unreviewed and native PDF/PNG uses the shared text plan. See the

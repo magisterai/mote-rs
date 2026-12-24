@@ -73,7 +73,7 @@
   "pages": [
     {
       "path": "page-1.png",
-      "sha256": "dae120c3df2fa14072e3031e47116f0782327cd6edc7b70f4ce3a9173a4330f1",
+      "sha256": "7e1876bcb90b0d70631be396bc93576930a31f5885565e63e327d657def935c3",
       "maximum": 48,
       "mean": 6.25,
       "outliers": 0
@@ -82,6 +82,6 @@
   "warnings": [],
   "text_geometry": {
     "path": "text-geometry.json",
-    "sha256": "acf93f1e13405e2205bcfc90f693477d789db3c260485257c8c6f428d567684f"
+    "sha256": "32396ca7dfb0cc8b60c64f37f8683363306cace14680b444490f1d2fa51378a6"
   }
 }

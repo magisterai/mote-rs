@@ -6,6 +6,15 @@ pub(super) struct Constraint {
     pub explicit: f64,
     pub minimum: f64,
     pub preferred: f64,
+    /// The width of the longest word, below which Word narrows no column.
+    pub longest: f64,
+}
+/// The widths that the content of a cell asks for.
+#[derive(Default)]
+pub(super) struct Intrinsic {
+    pub preferred: f64,
+    pub minimum: f64,
+    pub longest: f64,
 }
 pub(super) fn intrinsic(
     content: &[Content],
@@ -15,9 +24,12 @@ pub(super) fn intrinsic(
     measurer: &mut TextMeasurer<'_>,
     images: &ImageCatalog,
     numbers: &super::super::blocks::BlockNumbers,
-) -> Result<(f64, f64), LayoutError> {
-    let mut preferred: f64 = 0.0;
-    let mut minimum: f64 = 0.0;
+) -> Result<Intrinsic, LayoutError> {
+    let Intrinsic {
+        mut preferred,
+        mut minimum,
+        mut longest,
+    } = Intrinsic::default();
     for node in content {
         let Content::Element(element) = node else {
             continue;
@@ -34,6 +46,7 @@ pub(super) fn intrinsic(
             )?;
             preferred = preferred.max(nested.outer_width() + inset).max(floor);
             minimum = minimum.max(nested.outer_width() + inset).max(floor);
+            longest = longest.max(nested.least_width + inset);
             continue;
         }
         for block in super::super::blocks::prepare_content(
@@ -79,8 +92,15 @@ pub(super) fn intrinsic(
                         for group in super::super::wrapping::groups(&runs, true) {
                             let width = super::super::wrapping::measure(&group, measurer, false)?;
                             line_width += width;
-                            if !super::super::wrapping::join(&group).trim().is_empty() {
+                            let text = super::super::wrapping::join(&group);
+                            if !text.trim().is_empty() {
                                 minimum = minimum.max(width + inset);
+                                let word =
+                                    super::super::wrapping::slice(&group, 0, text.trim_end().len());
+                                longest = longest.max(
+                                    super::super::wrapping::measure(&word, measurer, false)?
+                                        + inset,
+                                );
                             }
                         }
                         preferred = preferred.max(line_width + inset);
@@ -94,13 +114,18 @@ pub(super) fn intrinsic(
                     if let Some(flow) = &drawing.flow {
                         preferred = preferred.max(flow.width + inset);
                         minimum = minimum.max(flow.width + inset);
+                        longest = longest.max(flow.width + inset);
                     }
                 }
                 _ => {}
             }
         }
     }
-    Ok((preferred, minimum))
+    Ok(Intrinsic {
+        preferred,
+        minimum,
+        longest,
+    })
 }
 pub(super) fn resolve(
     count: usize,
@@ -108,6 +133,7 @@ pub(super) fn resolve(
     requested: f64,
     default: f64,
     cells: &[Constraint],
+    fits_words: bool,
 ) -> Vec<f64> {
     let mut explicit = vec![0.0_f64; count];
     let mut minimum = vec![default; count];
@@ -132,10 +158,17 @@ pub(super) fn resolve(
                 *explicit = preferred;
             }
         }
+        if fits_words {
+            return fit_words(explicit, cells, requested, available);
+        }
         return fit(explicit, maximum);
     }
     if requested > 0.0 {
-        return vec![maximum / count as f64; count];
+        let equal = vec![maximum / count as f64; count];
+        if fits_words {
+            return fit_words(equal, cells, requested, available);
+        }
+        return equal;
     }
     if preferred.iter().sum::<f64>() <= maximum {
         return preferred;
@@ -157,6 +190,59 @@ pub(super) fn resolve(
         }
     }
     minimum
+}
+/// The width of the longest word of each column. A cell of several columns divides
+/// what they lack among them in proportion to their widths.
+pub(super) fn longest_words(stated: &[f64], cells: &[Constraint]) -> Vec<f64> {
+    let count = stated.len();
+    let mut longest = vec![0.0_f64; count];
+    for cell in cells.iter().filter(|cell| cell.span == 1) {
+        longest[cell.column] = longest[cell.column].max(cell.longest);
+    }
+    for cell in cells.iter().filter(|cell| cell.span > 1) {
+        let columns = cell.column..(cell.column + cell.span).min(count);
+        let room: f64 = columns
+            .clone()
+            .map(|column| stated[column].max(longest[column]))
+            .sum();
+        for column in columns {
+            let width = stated[column].max(longest[column]);
+            if room > 0.0 && cell.longest > room {
+                longest[column] = width * cell.longest / room;
+            }
+        }
+    }
+    longest
+}
+/// Widens the columns that cannot hold their longest words, as Word does unless the
+/// layout of the table is fixed. The other columns give what the width of the table
+/// does not allow for, each in proportion to what it has beyond its longest word. A
+/// table that no column fills grows in proportion to its columns, and one that cannot
+/// hold its words grows to the width available before the words are divided.
+fn fit_words(stated: Vec<f64>, cells: &[Constraint], requested: f64, available: f64) -> Vec<f64> {
+    let longest = longest_words(&stated, cells);
+    let widths: Vec<_> = stated
+        .iter()
+        .zip(&longest)
+        .map(|(stated, longest)| stated.max(*longest))
+        .collect();
+    let least: f64 = longest.iter().sum();
+    let total: f64 = widths.iter().sum();
+    let target = if requested > 0.0 { requested } else { total }
+        .max(least)
+        .min(available);
+    if least >= target {
+        return fit(longest, target);
+    }
+    if total <= target {
+        return widths.iter().map(|width| width * target / total).collect();
+    }
+    let share = (total - target) / (total - least);
+    widths
+        .iter()
+        .zip(&longest)
+        .map(|(width, longest)| width - (width - longest) * share)
+        .collect()
 }
 fn fit(mut widths: Vec<f64>, maximum: f64) -> Vec<f64> {
     let total: f64 = widths.iter().sum();

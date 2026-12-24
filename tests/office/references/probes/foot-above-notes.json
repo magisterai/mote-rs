@@ -1,0 +1,450 @@
+{
+  "package_sha256": "93e876e3a6963fa9b4d49e936f6e2c1ce1581a2e55eae0a07a4854e0f72dd2ed",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "FOOT ABOVE NOTES: the text above the footnotes of a page is held with the whole of its last",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "line and with the space after its paragraph, neither of which the foot of a page without notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "must hold. Each pair of samples lies on the two sides of the threshold.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 519.12,
+          "text": "Spacer 0.",
+          "x": 72.0
+        },
+        {
+          "baseline": 637.44,
+          "text": "1",
+          "x": 97.68
+        },
+        {
+          "baseline": 640.56,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 653.52,
+          "text": "The sample with the default space.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "1 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 528.72,
+          "text": "Spacer 0.",
+          "x": 72.0
+        },
+        {
+          "baseline": 649.44,
+          "text": "2",
+          "x": 97.68
+        },
+        {
+          "baseline": 652.56,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "2 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The sample with the default space.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 525.84,
+          "text": "Spacer 1.",
+          "x": 72.0
+        },
+        {
+          "baseline": 645.6,
+          "text": "3",
+          "x": 97.68
+        },
+        {
+          "baseline": 648.72,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 661.68,
+          "text": "The sample with no space after.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "3 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 535.44,
+          "text": "Spacer 1.",
+          "x": 72.0
+        },
+        {
+          "baseline": 657.6,
+          "text": "4",
+          "x": 97.68
+        },
+        {
+          "baseline": 660.72,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "4 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The sample with no space after.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 509.52,
+          "text": "Spacer 2.",
+          "x": 72.0
+        },
+        {
+          "baseline": 625.44,
+          "text": "5",
+          "x": 97.68
+        },
+        {
+          "baseline": 628.56,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 641.52,
+          "text": "The sample with twenty points after.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "5 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 519.12,
+          "text": "Spacer 2.",
+          "x": 72.0
+        },
+        {
+          "baseline": 637.44,
+          "text": "6",
+          "x": 97.68
+        },
+        {
+          "baseline": 640.56,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "6 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The sample with twenty points after.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 522.48,
+          "text": "Spacer 3.",
+          "x": 72.0
+        },
+        {
+          "baseline": 641.52,
+          "text": "7",
+          "x": 97.68
+        },
+        {
+          "baseline": 644.64,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 663.12,
+          "text": "The sample with an exact line.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "7 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 532.08,
+          "text": "Spacer 3.",
+          "x": 72.0
+        },
+        {
+          "baseline": 653.52,
+          "text": "8",
+          "x": 97.68
+        },
+        {
+          "baseline": 656.64,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "8 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.08,
+          "text": "The sample with an exact line.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 516.96,
+          "text": "Spacer 4.",
+          "x": 72.0
+        },
+        {
+          "baseline": 634.56,
+          "text": "9",
+          "x": 97.68
+        },
+        {
+          "baseline": 637.68,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 650.64,
+          "text": "The sample with a double line.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "9 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 526.56,
+          "text": "Spacer 4.",
+          "x": 72.0
+        },
+        {
+          "baseline": 646.56,
+          "text": "10",
+          "x": 97.68
+        },
+        {
+          "baseline": 649.68,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "10 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The sample with a double line.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 492.0,
+          "text": "Spacer heading.",
+          "x": 72.0
+        },
+        {
+          "baseline": 603.6,
+          "text": "11",
+          "x": 97.68
+        },
+        {
+          "baseline": 606.72,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 630.96,
+          "text": "A heading kept with its sample",
+          "x": 72.0
+        },
+        {
+          "baseline": 652.32,
+          "text": "The sample beneath a heading.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "11 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 511.44,
+          "text": "Spacer heading.",
+          "x": 72.0
+        },
+        {
+          "baseline": 627.6,
+          "text": "12",
+          "x": 97.68
+        },
+        {
+          "baseline": 630.72,
+          "text": "Cited .",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "12 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 85.92,
+          "text": "A heading kept with its sample",
+          "x": 72.0
+        },
+        {
+          "baseline": 107.28,
+          "text": "The sample beneath a heading.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

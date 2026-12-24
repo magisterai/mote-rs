@@ -8,13 +8,12 @@
   "office_review_status": "unreviewed",
   "captured_at_utc": "2026-10-29T12:16:42.657413+00:00",
   "native_reference_status": "captured",
-  "pages": 2,
+  "pages": 1,
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "f8febd341852b60e9dbd14c0f1f0ed2c7cf65ae903b03a8ab046c5281650f47e",
-    "reference-1.png": "5ebf861855c9c3062a889b087a5662b81479adec46b78966202171571b6f0ec7",
-    "reference-2.png": "9d1b5a70276140b03be5ef5d47daea3a36e581e3aae517000cb23573db069372"
+    "geometry.json": "909e9ac6a961edf464e322cef9eed51e71ba2836e82c6405d2ba194c6d40f409",
+    "reference-1.png": "59e24a054748dba7c4959f55a8a5892cea3b9766dfdd9d10f7db18eba9445040"
   },
   "geometry_font_discovery": "disabled",
   "raster_font_discovery": "installed",

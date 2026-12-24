@@ -1,0 +1,97 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+TABLE COLUMN MINIMUM: Word widens a column of stated width that cannot hold its longest word, at the expense of the other columns, unless the layout of the table is fixed. The left edges of the words tell the widths.
+
+One narrow column and a table of its own width.
+
+#table(width = pt(350))[
+  #row[#cell(width = pt(60))[Ab] #cell(width = pt(60))[Cd] #cell(width = pt(30))[Ef] #cell(width = pt(120))[Gh] #cell(width = pt(80))[Ij]]
+  #row[#cell[one] #cell[two] #cell[1,240] #cell[three] #cell[x]]
+  #row[#cell[four] #cell[five] #cell[3,805,221] #cell[six] #cell[y]]
+]
+
+The same without a width of the table.
+
+#table()[
+  #row[#cell(width = pt(60))[Ab] #cell(width = pt(60))[Cd] #cell(width = pt(30))[Ef] #cell(width = pt(120))[Gh] #cell(width = pt(80))[Ij]]
+  #row[#cell[one] #cell[two] #cell[1,240] #cell[three] #cell[x]]
+  #row[#cell[four] #cell[five] #cell[3,805,221] #cell[six] #cell[y]]
+]
+
+The same with a fixed layout.
+
+#table(width = pt(350), layout = "fixed")[
+  #row[#cell(width = pt(60))[Ab] #cell(width = pt(60))[Cd] #cell(width = pt(30))[Ef] #cell(width = pt(120))[Gh] #cell(width = pt(80))[Ij]]
+  #row[#cell[one] #cell[two] #cell[1,240] #cell[three] #cell[x]]
+  #row[#cell[four] #cell[five] #cell[3,805,221] #cell[six] #cell[y]]
+]
+
+A long word, and a table as wide as the text.
+
+#table(width = pt(468))[
+  #row[#cell(width = pt(93))[Wide] #cell(width = pt(94))[Other] #cell(width = pt(40))[Narrow] #cell(width = pt(141))[Rest] #cell(width = pt(100))[End]]
+  #row[#cell[one] #cell[two] #cell[incomprehensibility] #cell[three] #cell[x]]
+]
+
+A long word, and room beside the table.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[Wide] #cell(width = pt(60))[Other] #cell(width = pt(40))[Narrow] #cell(width = pt(80))[Rest] #cell(width = pt(60))[End]]
+  #row[#cell[one] #cell[two] #cell[incomprehensibility] #cell[three] #cell[x]]
+]
+
+Three long words.
+
+#table(width = pt(420))[
+  #row[#cell(width = pt(40))[incomprehensibility] #cell(width = pt(150))[two] #cell(width = pt(40))[unquestionably] #cell(width = pt(150))[three] #cell(width = pt(40))[misunderstanding]]
+  #row[#cell[a] #cell[b] #cell[c] #cell[d] #cell[e]]
+]
+
+Words that the text cannot hold.
+
+#table(width = pt(420))[
+  #row[#cell(width = pt(70))[incomprehensibility] #cell(width = pt(70))[misrepresentation] #cell(width = pt(70))[unquestionably] #cell(width = pt(70))[counterrevolution] #cell(width = pt(70))[misunderstanding] #cell(width = pt(70))[extraordinarily]]
+  #row[#cell[a] #cell[b] #cell[c] #cell[d] #cell[e] #cell[f]]
+]
+
+A column of several lines beside the narrow one.
+
+#table(width = pt(240))[
+  #row[#cell(width = pt(100))[one two three four five six seven eight nine ten] #cell(width = pt(100))[b] #cell(width = pt(40))[incomprehensibility]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]
+
+Little slack in one column and much in another.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[incomprehensibility] #cell(width = pt(40))[much] #cell(width = pt(200))[little]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]
+
+Columns of which one states no width.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell(width = pt(40))[incomprehensibility]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]
+
+Columns that state no width.
+
+#table(width = pt(300))[
+  #row[#cell[one] #cell[two] #cell[incomprehensibility]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]
+
+A sum of columns beyond the width of the table.
+
+#table(width = pt(200))[
+  #row[#cell(width = pt(120))[one] #cell(width = pt(120))[two] #cell(width = pt(40))[incomprehensibility]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]
+
+A sum of columns below the width of the table.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell(width = pt(60))[two] #cell(width = pt(40))[incomprehensibility]]
+  #row[#cell[a] #cell[b] #cell[c]]
+]

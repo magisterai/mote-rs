@@ -1,0 +1,30 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+INLINE CODE BREAKS: Word breaks a line of code where it breaks any other text, at a space and after a hyphen, and divides only a token that no line holds. Each paragraph is set to a lesser width than the one before it.
+
+#paragraph(indent = { right = pt(150) })[Width 0 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(167) })[Width 1 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(184) })[Width 2 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(218) })[Width 4 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(235) })[Width 5 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(269) })[Width 7 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(286) })[Width 8 holds `inline code of several words` and `a second passage-with-hyphens` beside `path/to/some/file.name` and `call(first, second)` to the end.]
+
+#paragraph(indent = { right = pt(335) })[Token 0 is `an_identifier_that_no_line_can_hold_at_all` and ends.]
+
+#paragraph(indent = { right = pt(350) })[Token 1 is `an_identifier_that_no_line_can_hold_at_all` and ends.]
+
+#paragraph(indent = { right = pt(370) })[Token 2 is `an_identifier_that_no_line_can_hold_at_all` and ends.]
+
+```
+let result = compute(first_argument, second_argument, third_argument, fourth_argument, fifth_argument);
+    indented line that runs on beyond the measure of the page and has to be continued on another line of it
+```
+
+The text after the code.

@@ -42,6 +42,10 @@ pub(crate) fn plan_document_with_images(
     super::sections::plan(document, measurer, images)
 }
 
+/// The height of the paragraph that holds a column break before a block that
+/// cannot hold it.
+const BREAK_LINE_HEIGHT: f64 = 1.0;
+
 pub(super) struct PlacementContext<'scope> {
     pub geometry: PageGeometry,
     pub boundary: Option<super::sections::FlowBoundary>,
@@ -70,29 +74,22 @@ pub(super) fn place_blocks(
     } = context;
     let mut painting = super::painting::ParagraphPainting::default();
     let mut heads_page = false;
-    let mut left_columns: Option<(usize, f64)> = None;
-    let mut note_left_column = |before: &(FlowCursor, f64), cursor: &FlowCursor| {
-        if !cursor.is_in_area_of(&before.0) {
-            let reach = before.0.y + before.1;
-            left_columns = Some(match left_columns {
-                Some((page, lowest)) if page == before.0.page_number => (page, lowest.max(reach)),
-                _ => (before.0.page_number, reach),
-            });
-        }
-    };
+    let mut left_columns = LeftColumns::default();
     let mut before_block = (*cursor, *pending_spacing);
     for (index, block) in blocks.iter().enumerate() {
-        note_left_column(&before_block, cursor);
+        left_columns.note_block(&before_block, cursor);
         before_block = (*cursor, *pending_spacing);
         // Word leaves out the space before a block that an explicit page break
         // sets at the head of a page.
         let mut after_page_break = std::mem::take(&mut heads_page);
+        let above_notes = has_notes(pages, cursor.page_number);
         let kept_height = |leading: f64| {
             kept_blocks_height(
                 &blocks[index..],
                 &kept_with_next[index..],
                 leading,
                 geometry.content_bottom() - geometry.margin_top,
+                above_notes,
             )
         };
         match block {
@@ -188,7 +185,29 @@ pub(super) fn place_blocks(
             Block::Break(kind) => {
                 painting.clear_fill();
                 if kind == "column" || kind == "next_column" {
+                    // Word sets the break at the head of the block after it, whose
+                    // first line stands in both columns.
+                    // The space before the block stays in the column that ends.
+                    let (before, height) = match blocks.get(index + 1) {
+                        Some(Block::Paragraph(next)) if next.marker.is_none() => {
+                            heads_page = true;
+                            (next.text.style.spacing_before, next.text.style.line_height)
+                        }
+                        Some(Block::Drawing(_)) => {
+                            heads_page = true;
+                            (0.0, BREAK_LINE_HEIGHT)
+                        }
+                        Some(Block::Divider(divider)) => {
+                            heads_page = true;
+                            (divider.before, divider.width)
+                        }
+                        _ => (0.0, BREAK_LINE_HEIGHT),
+                    };
+                    before_block.1 = collapsed_spacing(*pending_spacing, before) + height;
                     next_area(cursor, pages, columns, geometry);
+                    if !heads_page {
+                        cursor.y += BREAK_LINE_HEIGHT;
+                    }
                 } else {
                     new_page(cursor, pages, columns, geometry);
                     heads_page = true;
@@ -277,6 +296,7 @@ pub(super) fn place_blocks(
                 let minimum = keep_height(
                     &blocks[index..],
                     geometry.content_bottom() - geometry.margin_top,
+                    above_notes,
                 )
                 .max(kept_height(leading));
                 if paragraph
@@ -323,11 +343,13 @@ pub(super) fn place_blocks(
                             .iter()
                             .map(|line| line.trailing_space)
                             .collect(),
+                        space_after: paragraph.style.spacing_after,
                     },
                     |page_number| {
                         let mut area = FlowArea::from(geometry);
                         area.content_bottom =
                             page_content_bottom(pages, geometry, boundary, page_number);
+                        area.above_notes = has_notes(pages, page_number);
                         area.whole_lines = boundary.is_some_and(|boundary| {
                             boundary.page == page_number
                                 && boundary.bottom < geometry.content_bottom()
@@ -346,6 +368,15 @@ pub(super) fn place_blocks(
                 )?;
                 for step in flow.steps {
                     if let FlowStep::Line(placement) = step {
+                        if (placement.page_number, placement.column_index)
+                            != (
+                                flow.final_cursor.page_number,
+                                flow.final_cursor.column_index,
+                            )
+                        {
+                            left_columns
+                                .note(placement.page_number, placement.top + placement.height);
+                        }
                         columns.note(
                             &FlowCursor {
                                 page_number: placement.page_number,
@@ -373,8 +404,27 @@ pub(super) fn place_blocks(
             }
         }
     }
-    note_left_column(&before_block, cursor);
-    Ok(left_columns)
+    left_columns.note_block(&before_block, cursor);
+    Ok(left_columns.reach)
+}
+/// The lowest point to which the columns that the flow has left reach, the space
+/// after their last blocks included, on the last page that it has left.
+#[derive(Default)]
+struct LeftColumns {
+    reach: Option<(usize, f64)>,
+}
+impl LeftColumns {
+    fn note(&mut self, page: usize, reach: f64) {
+        self.reach = Some(match self.reach {
+            Some((present, lowest)) if present == page => (page, lowest.max(reach)),
+            _ => (page, reach),
+        });
+    }
+    fn note_block(&mut self, before: &(FlowCursor, f64), cursor: &FlowCursor) {
+        if !cursor.is_in_area_of(&before.0) {
+            self.note(before.0.page_number, before.0.y + before.1);
+        }
+    }
 }
 fn new_page(
     cursor: &mut FlowCursor,
@@ -496,17 +546,31 @@ pub(super) fn fitting_height(lines: &[TextLine]) -> f64 {
     lines.iter().map(|line| line.height).sum::<f64>()
         - lines.last().map_or(0.0, |line| line.trailing_space)
 }
-/// Returns the height that the page on which a paragraph starts must hold.
-fn start_height(prepared: &PreparedParagraph) -> f64 {
+/// Returns the height that the page on which a paragraph starts must hold. Above
+/// footnotes the height includes the space beneath the lines and, if the paragraph
+/// ends there, the space after it.
+fn start_height(prepared: &PreparedParagraph, above_notes: bool) -> f64 {
     let paragraph = &prepared.text;
     let count = minimum_start_line_count(
         paragraph.lines.len(),
         paragraph.style.widow_control,
         paragraph.style.keep_together,
     );
-    fitting_height(&paragraph.lines[..count])
+    if !above_notes {
+        return fitting_height(&paragraph.lines[..count]);
+    }
+    let lines: f64 = paragraph.lines[..count]
+        .iter()
+        .map(|line| line.height)
+        .sum();
+    lines
+        + if count == paragraph.lines.len() {
+            paragraph.style.spacing_after
+        } else {
+            0.0
+        }
 }
-fn keep_height(blocks: &[Block], maximum: f64) -> f64 {
+fn keep_height(blocks: &[Block], maximum: f64, above_notes: bool) -> f64 {
     let Some(Block::Paragraph(first)) = blocks.first() else {
         return 0.0;
     };
@@ -531,7 +595,7 @@ fn keep_height(blocks: &[Block], maximum: f64) -> f64 {
             required += paragraph.lines.iter().map(|line| line.height).sum::<f64>();
             previous_after = paragraph.style.spacing_after;
         } else {
-            required += start_height(prepared);
+            required += start_height(prepared, above_notes);
             break;
         }
     }
@@ -555,6 +619,7 @@ fn kept_blocks_height(
     kept_with_next: &[bool],
     leading: f64,
     maximum: f64,
+    above_notes: bool,
 ) -> f64 {
     if !kept_with_next.first().copied().unwrap_or(false) {
         return 0.0;
@@ -572,7 +637,7 @@ fn kept_blocks_height(
                 let height = if *kept {
                     paragraph.lines.iter().map(|line| line.height).sum()
                 } else {
-                    start_height(prepared)
+                    start_height(prepared, above_notes)
                 };
                 (
                     height,
@@ -616,6 +681,11 @@ fn kept_blocks_height(
     }
 }
 
+pub(super) fn has_notes(pages: &[TextPage], page_number: usize) -> bool {
+    pages
+        .get(page_number.wrapping_sub(1))
+        .is_some_and(|page| page.note_body_bottom.is_some())
+}
 pub(super) fn page_content_bottom(
     pages: &[TextPage],
     geometry: PageGeometry,

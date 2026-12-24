@@ -1,0 +1,25 @@
+#presentation(width = pt(960), height = pt(540))
+
+#slide[
+  #box(position = { x = pt(30), y = pt(10), width = pt(900), height = pt(60) }, text = { size = pt(14) })[POWERPOINT BREAK OPPORTUNITIES: PowerPoint divides code where it divides other text. The left boxes hold plain text and the right ones the same text as code.]
+]
+
+#slide[
+  #box(position = { x = pt(40), y = pt(20), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample https\://example.com/a/very/long/path/with?query=unbroken\_identifier ends.]
+  #box(position = { x = pt(490), y = pt(20), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `https://example.com/a/very/long/path/with?query=unbroken_identifier` ends.]
+  #box(position = { x = pt(40), y = pt(145), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample alphabet/bravery/charlies/deltaic/echoing/foxtrots/golfers ends.]
+  #box(position = { x = pt(490), y = pt(145), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `alphabet/bravery/charlies/deltaic/echoing/foxtrots/golfers` ends.]
+  #box(position = { x = pt(40), y = pt(270), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample alphabet.bravery.charlies.deltaic.echoing.foxtrots.golfers ends.]
+  #box(position = { x = pt(490), y = pt(270), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `alphabet.bravery.charlies.deltaic.echoing.foxtrots.golfers` ends.]
+  #box(position = { x = pt(40), y = pt(395), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample alphabet-bravery-charlies-deltaic-echoing-foxtrots-golfers ends.]
+  #box(position = { x = pt(490), y = pt(395), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `alphabet-bravery-charlies-deltaic-echoing-foxtrots-golfers` ends.]
+]
+
+#slide[
+  #box(position = { x = pt(40), y = pt(20), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample alphabet,bravery,charlies,deltaic,echoing,foxtrots,golfers ends.]
+  #box(position = { x = pt(490), y = pt(20), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `alphabet,bravery,charlies,deltaic,echoing,foxtrots,golfers` ends.]
+  #box(position = { x = pt(40), y = pt(145), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample alphabet\_bravery\_charlies\_deltaic\_echoing\_foxtrots\_golfers ends.]
+  #box(position = { x = pt(490), y = pt(145), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `alphabet_bravery_charlies_deltaic_echoing_foxtrots_golfers` ends.]
+  #box(position = { x = pt(40), y = pt(270), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample call(first, second) and several words of code beside them ends.]
+  #box(position = { x = pt(490), y = pt(270), width = pt(236), height = pt(115) }, text = { size = pt(16) })[Sample `call(first, second) and several words of code beside them` ends.]
+]

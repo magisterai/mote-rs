@@ -92,7 +92,19 @@ pub fn plan_text(
         if !matches!(options.spacing, LineSpacing::Exact(_)) {
             height = height.max(natural_height);
         }
-        let (mut ascent, mut descent) = (base_style.word_ascent(), base_style.word_descent());
+        // Word measures a line by the text that it holds, and by the style of the
+        // paragraph only if it holds none.
+        let holds_base = !options.word_exact_baseline
+            || wrapped
+                .runs
+                .iter()
+                .all(|run| run.style.superscript || run.style.subscript || run.formula.is_some());
+        let (mut ascent, mut descent) = if holds_base {
+            (base_style.word_ascent(), base_style.word_descent())
+        } else {
+            height = 0.0;
+            (0.0, 0.0)
+        };
         for run in &wrapped.runs {
             if run.style.superscript || run.style.subscript {
                 continue;
@@ -103,6 +115,14 @@ pub fn plan_text(
             if !matches!(options.spacing, LineSpacing::Exact(_)) {
                 height = height.max(options.spacing.height(&run.style));
             }
+        }
+        // The highest ascender and the lowest descender may be those of two fonts.
+        if options.word_exact_baseline {
+            height = match options.spacing {
+                LineSpacing::Multiple(multiple) => height.max((ascent + descent) * multiple),
+                LineSpacing::AtLeast(least) => height.max(least).max(ascent + descent),
+                LineSpacing::Exact(points) => points,
+            };
         }
         if height <= 0.0 {
             height = base_style.measurement.size_points * 1.18 * 1.15 * 1.02;

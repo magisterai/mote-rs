@@ -6605,8 +6605,8 @@ both places. Omitted fields stay omitted.
 ```
 
 DOCX emits columns only when `count` is present. With no count, gap and separator
-remain model configuration without a column layout. An omitted gap leaves the
-Word default intact. An omitted `equal_width` selects equal widths. Setting it to
+remain model configuration without a column layout. An omitted gap selects the
+half inch of Word. An omitted `equal_width` selects equal widths. Setting it to
 false is retained in the model, but DOCX rejects it because individual column
 widths are not implemented. Explicit column breaks will be introduced separately;
 column configuration itself introduces no break or section boundary.
@@ -6904,7 +6904,13 @@ This produces a block `table` with two `row` children, each containing two
 contains one paragraph. Only the first row has `repeat_header = true`.
 
 `width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
-`layout` accepts auto, autofit or fixed. `alignment` accepts left, center, right,
+`layout` accepts auto, autofit or fixed. In document layout a column of a table that
+is not fixed is never narrower than its longest word and the margins of the cell.
+The other columns then give what the `width` of the table does not allow for, each in
+proportion to what it has beyond its own longest word; columns that do not fill the
+stated `width` grow in proportion. A table that cannot hold its longest words grows
+to the width of the text, and divides words only if that does not suffice. A fixed
+table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object
 supplies defaults for margin, fill, alignment, vertical_alignment,

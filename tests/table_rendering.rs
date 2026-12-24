@@ -296,13 +296,7 @@ fn repeated_table_headers_in_columns_have_distinct_page_operations() {
 #[test]
 fn output_limits_are_reported_without_warning_for_implemented_table_fields() {
     let warnings = planned("attributes").warnings;
-    for field in [
-        ".text_direction",
-        ".no_wrap",
-        ".indent",
-        ".cell_spacing",
-        ".layout",
-    ] {
+    for field in [".text_direction", ".no_wrap", ".indent", ".cell_spacing"] {
         assert!(
             warnings.iter().any(|warning| warning.contains(field)),
             "{field}: {warnings:?}"

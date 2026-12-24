@@ -23,7 +23,13 @@ This produces a block `table` with two `row` children, each containing two
 contains one paragraph. Only the first row has `repeat_header = true`.
 
 `width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
-`layout` accepts auto, autofit or fixed. `alignment` accepts left, center, right,
+`layout` accepts auto, autofit or fixed. In document layout a column of a table that
+is not fixed is never narrower than its longest word and the margins of the cell.
+The other columns then give what the `width` of the table does not allow for, each in
+proportion to what it has beyond its own longest word; columns that do not fill the
+stated `width` grow in proportion. A table that cannot hold its longest words grows
+to the width of the text, and divides words only if that does not suffice. A fixed
+table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object
 supplies defaults for margin, fill, alignment, vertical_alignment,

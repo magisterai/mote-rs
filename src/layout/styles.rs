@@ -77,7 +77,7 @@ pub struct LayoutStyleResolver<'document> {
     declarations: StyleResolver<'document>,
     /// Whether the text belongs to a Word document rather than to DrawingML,
     /// which neither takes Word's line heights nor its automatic colour.
-    word_document: bool,
+    pub(super) word_document: bool,
     /// Single line heights of the named font files, as multiples of the size.
     font_line_heights: std::collections::BTreeMap<String, (f64, f64)>,
     pub(super) anchors: crate::references::Catalog,

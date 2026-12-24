@@ -1,6 +1,9 @@
 use super::{LayoutError, style_values};
 use crate::model::{Document, Properties};
 
+/// Word sets columns that state no gap half an inch apart.
+const DEFAULT_COLUMN_GAP: f64 = 36.0;
+
 /// Physical page and equal-column geometry, expressed in points.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct PageGeometry {
@@ -28,7 +31,7 @@ impl Default for PageGeometry {
             header_space: 36.0,
             footer_space: 36.0,
             column_count: 1,
-            column_gap: 18.0,
+            column_gap: DEFAULT_COLUMN_GAP,
             column_separator: false,
         }
     }
@@ -64,7 +67,7 @@ impl PageGeometry {
         geometry.margin_left = distance(&document.margin, "left", 72.0);
         geometry.margin_right = distance(&document.margin, "right", 72.0);
         geometry.column_count = document.columns.count.unwrap_or(1).max(1) as usize;
-        geometry.column_gap = distance(&document.columns.properties, "gap", 18.0);
+        geometry.column_gap = distance(&document.columns.properties, "gap", DEFAULT_COLUMN_GAP);
         geometry.column_separator =
             style_values::boolean(&document.columns.properties, "separator");
         geometry.validate()?;

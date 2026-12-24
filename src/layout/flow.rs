@@ -27,6 +27,9 @@ pub struct FlowArea {
     /// Holds whether the area must hold the trailing space of its last line,
     /// as the height of balanced columns must.
     pub whole_lines: bool,
+    /// Holds whether footnotes stand below the area, which must then hold the
+    /// trailing space of a line and the space after a paragraph.
+    pub above_notes: bool,
 }
 impl From<PageGeometry> for FlowArea {
     fn from(geometry: PageGeometry) -> Self {
@@ -35,6 +38,7 @@ impl From<PageGeometry> for FlowArea {
             content_bottom: geometry.content_bottom(),
             page_start: geometry.margin_top,
             whole_lines: false,
+            above_notes: false,
             geometry,
         }
     }
@@ -48,6 +52,8 @@ pub struct FlowOptions {
     /// Holds, for each line, the space at its foot that an area need not hold.
     /// An empty vector states that every line must fit whole.
     pub trailing_spaces: Vec<f64>,
+    /// The space after the paragraph, which only an area above footnotes must hold.
+    pub space_after: f64,
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct LinePlacement {
@@ -104,8 +110,14 @@ pub fn plan_paragraph_flow(
         ));
     }
     let no_trailing_spaces = vec![0.0; heights.len()];
+    let mut spaces_above_notes = no_trailing_spaces.clone();
+    if let Some(last) = spaces_above_notes.last_mut() {
+        *last = -options.space_after;
+    }
     let trailing_spaces = |area: &FlowArea| {
-        if area.whole_lines || options.trailing_spaces.is_empty() {
+        if area.above_notes {
+            spaces_above_notes.as_slice()
+        } else if area.whole_lines || options.trailing_spaces.is_empty() {
             no_trailing_spaces.as_slice()
         } else {
             options.trailing_spaces.as_slice()

@@ -1,0 +1,1175 @@
+{
+  "package_sha256": "54d1d98c7eb8393fbf444a879f12e4c35182310cc04f7a35c3d592d5f737302d",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "COLUMN BALANCE: a continuous section balances its columns, whatever it holds, and a",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "column break fixes where one ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Before one paragraph, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "Zulu golf november uniform bravo india",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "juliet quebec yankee echo lima sierra zulu",
+          "x": 324.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "papa whiskey delta kilo romeo zulu foxtrot",
+          "x": 72.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "golf november uniform bravo india papa.",
+          "x": 324.0
+        },
+        {
+          "baseline": 174.48,
+          "text": "mike tango alpha hotel oscar victor charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.6,
+          "text": "Before one line, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.88,
+          "text": "Alone in the columns.",
+          "x": 72.0
+        },
+        {
+          "baseline": 236.16,
+          "text": "Before two lines, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 259.2,
+          "text": "First of two lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 259.2,
+          "text": "Second of two lines.",
+          "x": 324.0
+        },
+        {
+          "baseline": 282.48,
+          "text": "Before a heading at the head, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 305.52,
+          "text": "lima sierra zulu golf",
+          "x": 240.0
+        },
+        {
+          "baseline": 305.52,
+          "text": "Echo lima sierra zulu golf",
+          "x": 408.0
+        },
+        {
+          "baseline": 308.64,
+          "text": "Heading at the",
+          "x": 72.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "november uniform bravo",
+          "x": 240.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "november uniform bravo",
+          "x": 408.0
+        },
+        {
+          "baseline": 325.68,
+          "text": "head",
+          "x": 72.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "india papa whiskey delta",
+          "x": 240.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "india papa whiskey delta",
+          "x": 408.0
+        },
+        {
+          "baseline": 347.28,
+          "text": "Bravo india papa whiskey",
+          "x": 72.0
+        },
+        {
+          "baseline": 351.12,
+          "text": "kilo romeo zulu foxtrot",
+          "x": 240.0
+        },
+        {
+          "baseline": 351.12,
+          "text": "kilo romeo zulu foxtrot",
+          "x": 408.0
+        },
+        {
+          "baseline": 362.4,
+          "text": "delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 366.48,
+          "text": "mike tango alpha hotel",
+          "x": 240.0
+        },
+        {
+          "baseline": 366.48,
+          "text": "mike tango alpha hotel",
+          "x": 408.0
+        },
+        {
+          "baseline": 377.52,
+          "text": "foxtrot mike tango alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "oscar victor charlie juliet",
+          "x": 240.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "oscar victor charlie juliet",
+          "x": 408.0
+        },
+        {
+          "baseline": 392.88,
+          "text": "hotel oscar victor charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 396.72,
+          "text": "quebec yankee.",
+          "x": 240.0
+        },
+        {
+          "baseline": 396.72,
+          "text": "quebec yankee echo lima",
+          "x": 408.0
+        },
+        {
+          "baseline": 408.0,
+          "text": "juliet quebec yankee echo",
+          "x": 72.0
+        },
+        {
+          "baseline": 411.84,
+          "text": "sierra zulu.",
+          "x": 408.0
+        },
+        {
+          "baseline": 435.12,
+          "text": "Before a heading in the midst, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 458.4,
+          "text": "Charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 461.52,
+          "text": "Heading in the midst",
+          "x": 324.0
+        },
+        {
+          "baseline": 473.52,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 483.12,
+          "text": "Delta kilo romeo zulu foxtrot mike tango",
+          "x": 324.0
+        },
+        {
+          "baseline": 488.64,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 498.24,
+          "text": "alpha hotel oscar victor charlie juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 504.0,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 72.0
+        },
+        {
+          "baseline": 513.6,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 324.0
+        },
+        {
+          "baseline": 519.12,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 528.72,
+          "text": "uniform bravo india papa whiskey delta kilo",
+          "x": 324.0
+        },
+        {
+          "baseline": 534.24,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 543.84,
+          "text": "romeo zulu foxtrot mike tango alpha hotel",
+          "x": 324.0
+        },
+        {
+          "baseline": 549.36,
+          "text": "india papa.",
+          "x": 72.0
+        },
+        {
+          "baseline": 559.2,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 324.0
+        },
+        {
+          "baseline": 574.32,
+          "text": "echo lima sierra.",
+          "x": 324.0
+        },
+        {
+          "baseline": 597.36,
+          "text": "Before a list, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 620.64,
+          "text": "• Item 1 Alpha hotel oscar victor",
+          "x": 108.0
+        },
+        {
+          "baseline": 620.64,
+          "text": "• Item 4 Delta kilo romeo zulu foxtrot",
+          "x": 360.0
+        },
+        {
+          "baseline": 635.76,
+          "text": "charlie.",
+          "x": 108.0
+        },
+        {
+          "baseline": 635.76,
+          "text": "mike tango alpha hotel oscar victor.",
+          "x": 360.0
+        },
+        {
+          "baseline": 653.04,
+          "text": "• Item 2 Bravo india papa whiskey",
+          "x": 108.0
+        },
+        {
+          "baseline": 653.04,
+          "text": "• Item 5 Echo lima sierra zulu golf",
+          "x": 360.0
+        },
+        {
+          "baseline": 668.16,
+          "text": "delta kilo romeo.",
+          "x": 108.0
+        },
+        {
+          "baseline": 668.16,
+          "text": "november uniform bravo india papa",
+          "x": 360.0
+        },
+        {
+          "baseline": 683.52,
+          "text": "whiskey delta kilo.",
+          "x": 360.0
+        },
+        {
+          "baseline": 685.44,
+          "text": "• Item 3 Charlie juliet quebec yankee",
+          "x": 108.0
+        },
+        {
+          "baseline": 700.56,
+          "text": "echo lima sierra zulu golf.",
+          "x": 108.0
+        },
+        {
+          "baseline": 700.56,
+          "text": "• Item 6 Foxtrot mike tango alpha",
+          "x": 360.0
+        },
+        {
+          "baseline": 715.68,
+          "text": "hotel oscar victor charlie juliet",
+          "x": 360.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "quebec yankee echo lima sierra",
+          "x": 108.0
+        },
+        {
+          "baseline": 82.56,
+          "text": "• Item 7 Golf november uniform bravo",
+          "x": 360.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "zulu.",
+          "x": 108.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "india papa whiskey delta kilo romeo",
+          "x": 360.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "zulu foxtrot mike tango alpha hotel",
+          "x": 360.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "oscar.",
+          "x": 360.0
+        },
+        {
+          "baseline": 145.2,
+          "text": "Before a table, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 168.48,
+          "text": "Alpha hotel oscar victor charlie juliet quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 173.04,
+          "text": "Key Value",
+          "x": 330.24
+        },
+        {
+          "baseline": 183.6,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 196.8,
+          "text": "c d",
+          "x": 330.24
+        },
+        {
+          "baseline": 198.96,
+          "text": "uniform bravo india papa whiskey delta.",
+          "x": 72.0
+        },
+        {
+          "baseline": 220.32,
+          "text": "e f",
+          "x": 330.24
+        },
+        {
+          "baseline": 226.56,
+          "text": "Key Value",
+          "x": 78.24
+        },
+        {
+          "baseline": 240.0,
+          "text": "Hotel oscar victor charlie juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 250.32,
+          "text": "a b",
+          "x": 78.24
+        },
+        {
+          "baseline": 255.36,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 324.0
+        },
+        {
+          "baseline": 270.48,
+          "text": "uniform bravo india papa whiskey delta kilo.",
+          "x": 324.0
+        },
+        {
+          "baseline": 293.52,
+          "text": "Before a break, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 316.8,
+          "text": "Foxtrot mike tango alpha hotel oscar victor",
+          "x": 72.0
+        },
+        {
+          "baseline": 316.8,
+          "text": "Golf november uniform bravo india papa",
+          "x": 324.0
+        },
+        {
+          "baseline": 331.92,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 331.92,
+          "text": "whiskey delta kilo.",
+          "x": 324.0
+        },
+        {
+          "baseline": 347.28,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 362.4,
+          "text": "india papa whiskey delta kilo.",
+          "x": 72.0
+        },
+        {
+          "baseline": 400.8,
+          "text": "Before a quotation, the text has one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 423.84,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 324.0
+        },
+        {
+          "baseline": 426.96,
+          "text": "A tour",
+          "x": 72.0
+        },
+        {
+          "baseline": 439.2,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 448.8,
+          "text": "India papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 454.32,
+          "text": "sierra zulu.",
+          "x": 324.0
+        },
+        {
+          "baseline": 463.92,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 72.0
+        },
+        {
+          "baseline": 479.04,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 477.6,
+          "text": "Charlie juliet quebec yankee echo",
+          "x": 360.0
+        },
+        {
+          "baseline": 492.72,
+          "text": "lima sierra zulu golf november",
+          "x": 360.0
+        },
+        {
+          "baseline": 494.4,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 507.84,
+          "text": "uniform bravo india papa.",
+          "x": 360.0
+        },
+        {
+          "baseline": 509.52,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 529.2,
+          "text": "After the last, the text has one column again.",
+          "x": 72.0
+        },
+        {
+          "baseline": 552.24,
+          "text": "Zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 567.36,
+          "text": "alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 582.72,
+          "text": "uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 597.84,
+          "text": "victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 612.96,
+          "text": "whiskey.",
+          "x": 72.0
+        },
+        {
+          "baseline": 636.24,
+          "text": "Alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 651.36,
+          "text": "uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 666.48,
+          "text": "victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 681.84,
+          "text": "whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 696.96,
+          "text": "yankee.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 143.28,
+          "text": "zulu.",
+          "x": 72.0
+        },
+        {
+          "baseline": 166.56,
+          "text": "Charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 181.68,
+          "text": "whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 196.8,
+          "text": "yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.16,
+          "text": "zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "zulu.",
+          "x": 72.0
+        },
+        {
+          "baseline": 250.56,
+          "text": "Passage 0 across the page. Zulu golf",
+          "x": 72.0
+        },
+        {
+          "baseline": 250.56,
+          "text": "alpha hotel oscar victor charlie juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 265.68,
+          "text": "november uniform bravo india papa whiskey",
+          "x": 72.0
+        },
+        {
+          "baseline": 265.68,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 324.0
+        },
+        {
+          "baseline": 280.8,
+          "text": "delta kilo romeo zulu foxtrot mike tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 280.8,
+          "text": "uniform bravo india papa whiskey delta kilo",
+          "x": 324.0
+        },
+        {
+          "baseline": 295.92,
+          "text": "alpha hotel oscar victor charlie juliet quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 295.92,
+          "text": "romeo zulu foxtrot mike tango alpha hotel.",
+          "x": 324.0
+        },
+        {
+          "baseline": 311.28,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 319.2,
+          "text": "Passage 4 across the page. Delta kilo",
+          "x": 324.0
+        },
+        {
+          "baseline": 326.4,
+          "text": "uniform bravo india papa whiskey delta kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 334.32,
+          "text": "romeo zulu foxtrot mike tango alpha hotel",
+          "x": 324.0
+        },
+        {
+          "baseline": 341.52,
+          "text": "romeo zulu foxtrot mike tango alpha hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 349.68,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 324.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 364.8,
+          "text": "echo lima sierra zulu golf november uniform",
+          "x": 324.0
+        },
+        {
+          "baseline": 372.0,
+          "text": "echo.",
+          "x": 72.0
+        },
+        {
+          "baseline": 379.92,
+          "text": "bravo india papa whiskey delta kilo romeo",
+          "x": 324.0
+        },
+        {
+          "baseline": 395.04,
+          "text": "Passage 1 across the page. Alpha hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 395.04,
+          "text": "zulu foxtrot mike tango alpha hotel oscar",
+          "x": 324.0
+        },
+        {
+          "baseline": 410.4,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 410.4,
+          "text": "victor charlie juliet quebec yankee echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 425.52,
+          "text": "echo lima sierra zulu golf november uniform",
+          "x": 72.0
+        },
+        {
+          "baseline": 425.52,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 324.0
+        },
+        {
+          "baseline": 440.64,
+          "text": "bravo india papa whiskey delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 440.64,
+          "text": "india.",
+          "x": 324.0
+        },
+        {
+          "baseline": 456.0,
+          "text": "zulu foxtrot mike tango alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 463.92,
+          "text": "Passage 5 across the page. Echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 471.12,
+          "text": "victor charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 479.04,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 324.0
+        },
+        {
+          "baseline": 486.24,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 494.16,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 324.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 509.52,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 324.0
+        },
+        {
+          "baseline": 516.72,
+          "text": "foxtrot.",
+          "x": 72.0
+        },
+        {
+          "baseline": 524.64,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 539.76,
+          "text": "Passage 2 across the page. Bravo india",
+          "x": 72.0
+        },
+        {
+          "baseline": 539.76,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 324.0
+        },
+        {
+          "baseline": 555.12,
+          "text": "papa whiskey delta kilo romeo zulu foxtrot",
+          "x": 72.0
+        },
+        {
+          "baseline": 555.12,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 324.0
+        },
+        {
+          "baseline": 570.24,
+          "text": "mike tango alpha hotel oscar victor charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 570.24,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 324.0
+        },
+        {
+          "baseline": 585.36,
+          "text": "juliet quebec yankee echo lima sierra zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 585.36,
+          "text": "charlie juliet.",
+          "x": 324.0
+        },
+        {
+          "baseline": 600.48,
+          "text": "golf november uniform bravo india papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 608.64,
+          "text": "Passage 6 across the page. Foxtrot mike",
+          "x": 324.0
+        },
+        {
+          "baseline": 615.84,
+          "text": "whiskey delta kilo romeo zulu foxtrot mike",
+          "x": 72.0
+        },
+        {
+          "baseline": 623.76,
+          "text": "tango alpha hotel oscar victor charlie juliet",
+          "x": 324.0
+        },
+        {
+          "baseline": 630.96,
+          "text": "tango alpha hotel oscar victor charlie juliet",
+          "x": 72.0
+        },
+        {
+          "baseline": 638.88,
+          "text": "quebec yankee echo lima sierra zulu golf",
+          "x": 324.0
+        },
+        {
+          "baseline": 646.08,
+          "text": "quebec yankee echo lima sierra zulu golf.",
+          "x": 72.0
+        },
+        {
+          "baseline": 654.24,
+          "text": "november uniform bravo india papa whiskey",
+          "x": 324.0
+        },
+        {
+          "baseline": 669.36,
+          "text": "Passage 3 across the page. Charlie juliet",
+          "x": 72.0
+        },
+        {
+          "baseline": 669.36,
+          "text": "delta kilo romeo zulu foxtrot mike tango",
+          "x": 324.0
+        },
+        {
+          "baseline": 684.48,
+          "text": "quebec yankee echo lima sierra zulu golf",
+          "x": 72.0
+        },
+        {
+          "baseline": 684.48,
+          "text": "alpha hotel oscar victor charlie juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 699.84,
+          "text": "november uniform bravo india papa whiskey",
+          "x": 72.0
+        },
+        {
+          "baseline": 699.84,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 324.0
+        },
+        {
+          "baseline": 714.96,
+          "text": "delta kilo romeo zulu foxtrot mike tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 714.96,
+          "text": "uniform bravo india papa whiskey delta kilo.",
+          "x": 324.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Passage 7 across the page. Golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 82.56,
+          "text": "november uniform bravo india papa whiskey",
+          "x": 324.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "uniform bravo india papa whiskey delta kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "delta kilo romeo zulu foxtrot mike tango",
+          "x": 324.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "romeo zulu foxtrot mike tango alpha hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "alpha hotel oscar victor charlie juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "yankee echo lima sierra zulu golf november.",
+          "x": 324.0
+        },
+        {
+          "baseline": 143.28,
+          "text": "echo lima sierra zulu golf november uniform",
+          "x": 72.0
+        },
+        {
+          "baseline": 151.2,
+          "text": "Passage 10 across the page. Juliet quebec",
+          "x": 324.0
+        },
+        {
+          "baseline": 158.4,
+          "text": "bravo india papa whiskey delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 166.56,
+          "text": "yankee echo lima sierra zulu golf november",
+          "x": 324.0
+        },
+        {
+          "baseline": 173.76,
+          "text": "zulu foxtrot mike tango alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 181.68,
+          "text": "uniform bravo india papa whiskey delta kilo",
+          "x": 324.0
+        },
+        {
+          "baseline": 188.88,
+          "text": "victor charlie juliet quebec yankee echo",
+          "x": 72.0
+        },
+        {
+          "baseline": 196.8,
+          "text": "romeo zulu foxtrot mike tango alpha hotel",
+          "x": 324.0
+        },
+        {
+          "baseline": 204.0,
+          "text": "lima.",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.16,
+          "text": "oscar victor charlie juliet quebec yankee",
+          "x": 324.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "Passage 8 across the page. Hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "echo lima sierra zulu golf november uniform",
+          "x": 324.0
+        },
+        {
+          "baseline": 242.4,
+          "text": "victor charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 242.4,
+          "text": "bravo india papa whiskey delta kilo romeo",
+          "x": 324.0
+        },
+        {
+          "baseline": 257.52,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 257.52,
+          "text": "zulu foxtrot mike tango alpha hotel oscar.",
+          "x": 324.0
+        },
+        {
+          "baseline": 272.88,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 280.8,
+          "text": "Passage 11 across the page. Kilo romeo",
+          "x": 324.0
+        },
+        {
+          "baseline": 288.0,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 72.0
+        },
+        {
+          "baseline": 295.92,
+          "text": "zulu foxtrot mike tango alpha hotel oscar",
+          "x": 324.0
+        },
+        {
+          "baseline": 303.12,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 311.28,
+          "text": "victor charlie juliet quebec yankee echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 318.48,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 326.4,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 324.0
+        },
+        {
+          "baseline": 333.6,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 341.52,
+          "text": "india papa whiskey delta kilo romeo zulu",
+          "x": 324.0
+        },
+        {
+          "baseline": 348.72,
+          "text": "foxtrot mike.",
+          "x": 72.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "foxtrot mike tango alpha hotel oscar victor",
+          "x": 324.0
+        },
+        {
+          "baseline": 372.0,
+          "text": "Passage 9 across the page. India papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 372.0,
+          "text": "charlie juliet quebec yankee echo lima",
+          "x": 324.0
+        },
+        {
+          "baseline": 387.12,
+          "text": "whiskey delta kilo romeo zulu foxtrot mike",
+          "x": 72.0
+        },
+        {
+          "baseline": 387.12,
+          "text": "sierra zulu golf november uniform bravo",
+          "x": 324.0
+        },
+        {
+          "baseline": 402.24,
+          "text": "tango alpha hotel oscar victor charlie juliet",
+          "x": 72.0
+        },
+        {
+          "baseline": 402.24,
+          "text": "india papa.",
+          "x": 324.0
+        },
+        {
+          "baseline": 417.6,
+          "text": "quebec yankee echo lima sierra zulu golf",
+          "x": 72.0
+        },
+        {
+          "baseline": 432.72,
+          "text": "The text after columns that pass the foot of a page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

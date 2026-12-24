@@ -335,6 +335,38 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/column-balance": {
+    "horizontal": 288.0,
+    "marks": 128,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 13.7
+  },
+  "probes/column-breaks": {
+    "horizontal": 0.1,
+    "marks": 42,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 2.6
+  },
+  "probes/column-flow": {
+    "horizontal": 0.2,
+    "marks": 126,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
+  },
+  "probes/column-gap": {
+    "horizontal": 0.2,
+    "marks": 534,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/east-asian-line-height": {
     "horizontal": 0.0,
     "marks": 0,
@@ -383,6 +415,14 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/foot-above-notes": {
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
+  },
   "probes/footnote-spacing": {
     "horizontal": 0.1,
     "marks": 0,
@@ -406,6 +446,14 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.4
+  },
+  "probes/inline-code-breaks": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.5,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.8
   },
   "probes/inline-drawings": {
     "horizontal": 0.3,
@@ -463,6 +511,14 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/mixed-line-height": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.5
+  },
   "probes/nested-table-cell-end": {
     "horizontal": 0.2,
     "marks": 190,
@@ -510,6 +566,14 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/powerpoint-break-opportunities": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.2
   },
   "probes/powerpoint-line-height": {
     "horizontal": 0.0,
@@ -589,6 +653,14 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-column-minimum": {
+    "horizontal": 3.7,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 2,
     "vertical": 0.3
   },
   "probes/table-header-rows": {

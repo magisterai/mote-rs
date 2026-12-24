@@ -113,8 +113,8 @@ both places. Omitted fields stay omitted.
 ```
 
 DOCX emits columns only when `count` is present. With no count, gap and separator
-remain model configuration without a column layout. An omitted gap leaves the
-Word default intact. An omitted `equal_width` selects equal widths. Setting it to
+remain model configuration without a column layout. An omitted gap selects the
+half inch of Word. An omitted `equal_width` selects equal widths. Setting it to
 false is retained in the model, but DOCX rejects it because individual column
 widths are not implemented. Explicit column breaks will be introduced separately;
 column configuration itself introduces no break or section boundary.

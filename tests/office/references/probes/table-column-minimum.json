@@ -1,0 +1,693 @@
+{
+  "package_sha256": "755407bb0bc8dbbe70b185d5b55d6f0456e1aebadb7b0f80cb018711a2a8f79a",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "TABLE COLUMN MINIMUM: W ord widens a column of stated width that cannot hold its longest",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "word, at the expense of the other columns, unless the layout of the table is fixed. The left edges",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "of the words tell the widths.",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "One narrow column and a table of its own width.",
+          "x": 72.0
+        },
+        {
+          "baseline": 163.92,
+          "text": "Ab",
+          "x": 78.24
+        },
+        {
+          "baseline": 163.92,
+          "text": "Cd",
+          "x": 133.92
+        },
+        {
+          "baseline": 163.92,
+          "text": "Ef",
+          "x": 189.12
+        },
+        {
+          "baseline": 163.92,
+          "text": "Gh",
+          "x": 250.08
+        },
+        {
+          "baseline": 163.92,
+          "text": "Ij",
+          "x": 357.6
+        },
+        {
+          "baseline": 187.44,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 187.44,
+          "text": "two",
+          "x": 133.92
+        },
+        {
+          "baseline": 187.44,
+          "text": "1,240",
+          "x": 189.12
+        },
+        {
+          "baseline": 187.44,
+          "text": "three",
+          "x": 250.08
+        },
+        {
+          "baseline": 187.44,
+          "text": "x",
+          "x": 357.6
+        },
+        {
+          "baseline": 211.2,
+          "text": "four",
+          "x": 78.24
+        },
+        {
+          "baseline": 211.2,
+          "text": "five",
+          "x": 133.92
+        },
+        {
+          "baseline": 211.2,
+          "text": "3,805,221 six",
+          "x": 189.12
+        },
+        {
+          "baseline": 211.2,
+          "text": "y",
+          "x": 357.6
+        },
+        {
+          "baseline": 230.88,
+          "text": "The same without a width of the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 258.48,
+          "text": "Ab",
+          "x": 78.24
+        },
+        {
+          "baseline": 258.48,
+          "text": "Cd",
+          "x": 138.24
+        },
+        {
+          "baseline": 258.48,
+          "text": "Ef",
+          "x": 198.24
+        },
+        {
+          "baseline": 258.48,
+          "text": "Gh",
+          "x": 259.2
+        },
+        {
+          "baseline": 258.48,
+          "text": "Ij",
+          "x": 379.2
+        },
+        {
+          "baseline": 282.24,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 282.24,
+          "text": "two",
+          "x": 138.24
+        },
+        {
+          "baseline": 282.24,
+          "text": "1,240",
+          "x": 198.24
+        },
+        {
+          "baseline": 282.24,
+          "text": "three",
+          "x": 259.2
+        },
+        {
+          "baseline": 282.24,
+          "text": "x",
+          "x": 379.2
+        },
+        {
+          "baseline": 306.0,
+          "text": "four",
+          "x": 78.24
+        },
+        {
+          "baseline": 306.0,
+          "text": "five",
+          "x": 138.24
+        },
+        {
+          "baseline": 306.0,
+          "text": "3,805,221 six",
+          "x": 198.24
+        },
+        {
+          "baseline": 306.0,
+          "text": "y",
+          "x": 379.2
+        },
+        {
+          "baseline": 325.68,
+          "text": "The same with a fixed layout.",
+          "x": 72.0
+        },
+        {
+          "baseline": 353.28,
+          "text": "Ab",
+          "x": 78.24
+        },
+        {
+          "baseline": 353.28,
+          "text": "Cd",
+          "x": 138.24
+        },
+        {
+          "baseline": 353.28,
+          "text": "Ef Gh",
+          "x": 198.24
+        },
+        {
+          "baseline": 353.28,
+          "text": "Ij",
+          "x": 348.24
+        },
+        {
+          "baseline": 377.04,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 377.04,
+          "text": "two",
+          "x": 138.24
+        },
+        {
+          "baseline": 377.04,
+          "text": "1,2 three",
+          "x": 198.24
+        },
+        {
+          "baseline": 377.04,
+          "text": "x",
+          "x": 348.24
+        },
+        {
+          "baseline": 392.16,
+          "text": "40",
+          "x": 198.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "four",
+          "x": 78.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "five",
+          "x": 138.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "3,8 six",
+          "x": 198.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "y",
+          "x": 348.24
+        },
+        {
+          "baseline": 431.04,
+          "text": "05,",
+          "x": 198.24
+        },
+        {
+          "baseline": 446.16,
+          "text": "22",
+          "x": 198.24
+        },
+        {
+          "baseline": 461.52,
+          "text": "1",
+          "x": 198.24
+        },
+        {
+          "baseline": 481.2,
+          "text": "A long word, and a table as wide as the text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 508.8,
+          "text": "W ide",
+          "x": 78.24
+        },
+        {
+          "baseline": 508.8,
+          "text": "Other",
+          "x": 158.4
+        },
+        {
+          "baseline": 508.8,
+          "text": "Narrow",
+          "x": 239.76
+        },
+        {
+          "baseline": 508.8,
+          "text": "Rest",
+          "x": 345.12
+        },
+        {
+          "baseline": 508.8,
+          "text": "End",
+          "x": 462.0
+        },
+        {
+          "baseline": 532.56,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 532.56,
+          "text": "two",
+          "x": 158.4
+        },
+        {
+          "baseline": 532.56,
+          "text": "incomprehensibility three",
+          "x": 239.76
+        },
+        {
+          "baseline": 532.56,
+          "text": "x",
+          "x": 462.0
+        },
+        {
+          "baseline": 552.24,
+          "text": "A long word, and room beside the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 579.84,
+          "text": "W ide Other Narrow",
+          "x": 78.24
+        },
+        {
+          "baseline": 579.84,
+          "text": "Rest",
+          "x": 279.12
+        },
+        {
+          "baseline": 579.84,
+          "text": "End",
+          "x": 334.56
+        },
+        {
+          "baseline": 603.6,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 603.6,
+          "text": "two",
+          "x": 125.28
+        },
+        {
+          "baseline": 603.6,
+          "text": "incomprehensibility three",
+          "x": 173.52
+        },
+        {
+          "baseline": 603.6,
+          "text": "x",
+          "x": 334.56
+        },
+        {
+          "baseline": 623.28,
+          "text": "Three long words.",
+          "x": 72.0
+        },
+        {
+          "baseline": 650.88,
+          "text": "incomprehensibility two",
+          "x": 78.24
+        },
+        {
+          "baseline": 650.88,
+          "text": "unquestionably three",
+          "x": 245.76
+        },
+        {
+          "baseline": 650.88,
+          "text": "misunderstanding",
+          "x": 399.36
+        },
+        {
+          "baseline": 674.64,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 674.64,
+          "text": "b",
+          "x": 183.84
+        },
+        {
+          "baseline": 674.64,
+          "text": "c",
+          "x": 245.76
+        },
+        {
+          "baseline": 674.64,
+          "text": "d",
+          "x": 331.68
+        },
+        {
+          "baseline": 674.64,
+          "text": "e",
+          "x": 399.36
+        },
+        {
+          "baseline": 694.32,
+          "text": "W ords that the text cannot hold.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "incomprehensi misrepresenta unquestion counterrevolu misunderstan extraordina",
+          "x": 78.24
+        },
+        {
+          "baseline": 102.24,
+          "text": "bility",
+          "x": 78.24
+        },
+        {
+          "baseline": 102.24,
+          "text": "tion",
+          "x": 164.88
+        },
+        {
+          "baseline": 102.24,
+          "text": "ably",
+          "x": 246.72
+        },
+        {
+          "baseline": 102.24,
+          "text": "tion",
+          "x": 317.76
+        },
+        {
+          "baseline": 102.24,
+          "text": "ding",
+          "x": 397.2
+        },
+        {
+          "baseline": 102.24,
+          "text": "rily",
+          "x": 478.56
+        },
+        {
+          "baseline": 126.0,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 126.0,
+          "text": "b",
+          "x": 164.88
+        },
+        {
+          "baseline": 126.0,
+          "text": "c",
+          "x": 246.72
+        },
+        {
+          "baseline": 126.0,
+          "text": "d",
+          "x": 317.76
+        },
+        {
+          "baseline": 126.0,
+          "text": "e",
+          "x": 397.2
+        },
+        {
+          "baseline": 126.0,
+          "text": "f",
+          "x": 478.56
+        },
+        {
+          "baseline": 145.68,
+          "text": "A column of several lines beside the narrow one.",
+          "x": 72.0
+        },
+        {
+          "baseline": 173.28,
+          "text": "one two",
+          "x": 78.24
+        },
+        {
+          "baseline": 173.28,
+          "text": "b",
+          "x": 150.96
+        },
+        {
+          "baseline": 173.28,
+          "text": "incomprehensibility",
+          "x": 212.64
+        },
+        {
+          "baseline": 188.4,
+          "text": "three four",
+          "x": 78.24
+        },
+        {
+          "baseline": 203.76,
+          "text": "five six",
+          "x": 78.24
+        },
+        {
+          "baseline": 218.88,
+          "text": "seven eight",
+          "x": 78.24
+        },
+        {
+          "baseline": 234.0,
+          "text": "nine ten",
+          "x": 78.24
+        },
+        {
+          "baseline": 257.76,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 257.76,
+          "text": "b",
+          "x": 150.96
+        },
+        {
+          "baseline": 257.76,
+          "text": "c",
+          "x": 212.64
+        },
+        {
+          "baseline": 277.44,
+          "text": "Little slack in one column and much in another.",
+          "x": 72.0
+        },
+        {
+          "baseline": 305.04,
+          "text": "incomprehensibility much little",
+          "x": 78.24
+        },
+        {
+          "baseline": 328.8,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 328.8,
+          "text": "b",
+          "x": 183.84
+        },
+        {
+          "baseline": 328.8,
+          "text": "c",
+          "x": 223.44
+        },
+        {
+          "baseline": 348.48,
+          "text": "Columns of which one states no width.",
+          "x": 72.0
+        },
+        {
+          "baseline": 376.32,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 376.32,
+          "text": "two",
+          "x": 166.32
+        },
+        {
+          "baseline": 376.32,
+          "text": "incomprehensibility",
+          "x": 223.2
+        },
+        {
+          "baseline": 399.84,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 399.84,
+          "text": "b",
+          "x": 166.32
+        },
+        {
+          "baseline": 399.84,
+          "text": "c",
+          "x": 223.2
+        },
+        {
+          "baseline": 419.52,
+          "text": "Columns that state no width.",
+          "x": 72.0
+        },
+        {
+          "baseline": 447.36,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 447.36,
+          "text": "two",
+          "x": 175.44
+        },
+        {
+          "baseline": 447.36,
+          "text": "incomprehensibility",
+          "x": 272.64
+        },
+        {
+          "baseline": 470.88,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 470.88,
+          "text": "b",
+          "x": 175.44
+        },
+        {
+          "baseline": 470.88,
+          "text": "c",
+          "x": 272.64
+        },
+        {
+          "baseline": 490.56,
+          "text": "A sum of columns beyond the width of the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 518.4,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 518.4,
+          "text": "two",
+          "x": 126.0
+        },
+        {
+          "baseline": 518.4,
+          "text": "incomprehensibility",
+          "x": 172.8
+        },
+        {
+          "baseline": 541.92,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 541.92,
+          "text": "b",
+          "x": 126.0
+        },
+        {
+          "baseline": 541.92,
+          "text": "c",
+          "x": 172.8
+        },
+        {
+          "baseline": 561.6,
+          "text": "A sum of columns below the width of the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 589.44,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 589.44,
+          "text": "two",
+          "x": 158.16
+        },
+        {
+          "baseline": 589.44,
+          "text": "incomprehensibility",
+          "x": 237.84
+        },
+        {
+          "baseline": 613.2,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 613.2,
+          "text": "b",
+          "x": 158.16
+        },
+        {
+          "baseline": 613.2,
+          "text": "c",
+          "x": 237.84
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

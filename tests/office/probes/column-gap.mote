@@ -1,0 +1,31 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+COLUMN GAP: columns that state no gap stand half an inch apart. Each section has the same text, and the ends of its lines tell the width of its columns.
+
+#section(columns = { count = 2 }, properties = { start = "continuous" })[
+The columns have count of 2. India papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot.
+]
+
+#section(columns = { count = 3 }, properties = { start = "continuous" })[
+The columns have count of 3. India papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot.
+]
+
+#section(columns = { count = 4 }, properties = { start = "continuous" })[
+The columns have count of 4. India papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot.
+]
+
+#section(columns = { count = 2, gap = pt(18) }, properties = { start = "continuous" })[
+The columns have count of 2, gap of pt 18. Whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango.
+]
+
+#section(columns = { count = 2, gap = pt(54) }, properties = { start = "continuous" })[
+The columns have count of 2, gap of pt 54. Whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango.
+]
+
+#section(columns = { count = 3, gap = pt(9), separator = true }, properties = { start = "continuous" })[
+The columns have count of 3, gap of pt 9, separator of true. November uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo.
+]
+
+#section(columns = { count = 2, separator = true }, properties = { start = "continuous" })[
+The columns have count of 2, separator of true. Alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee echo lima sierra zulu golf november uniform bravo india papa whiskey delta kilo romeo zulu foxtrot mike tango alpha hotel oscar victor charlie juliet quebec yankee.
+]

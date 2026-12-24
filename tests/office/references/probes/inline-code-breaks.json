@@ -1,0 +1,268 @@
+{
+  "package_sha256": "deacf14bef9488557d749f6c2c3141f13fbdfb18ee373a6021ad5c119519d63e",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "INLINE CODE BREAKS: W ord breaks a line of code where it breaks any other text, at a space",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "and after a hyphen, and divides only a token that no line holds. Each paragraph is set to a",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "lesser width than the one before it.",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "W idth 0 holds inline code of several words and a second",
+          "x": 72.0
+        },
+        {
+          "baseline": 151.68,
+          "text": "passage-with-hyphens beside path/to/some/file.name and",
+          "x": 72.0
+        },
+        {
+          "baseline": 167.52,
+          "text": "call(first, second) to the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 191.04,
+          "text": "W idth 1 holds inline code of several words and a",
+          "x": 72.0
+        },
+        {
+          "baseline": 206.88,
+          "text": "second passage-with-hyphens beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 222.48,
+          "text": "path/to/some/file.name and call(first, second) to",
+          "x": 72.0
+        },
+        {
+          "baseline": 238.08,
+          "text": "the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 261.36,
+          "text": "W idth 2 holds inline code of several words and a",
+          "x": 72.0
+        },
+        {
+          "baseline": 276.96,
+          "text": "second passage-with-hyphens beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "path/to/some/file.name and call(first, second) to",
+          "x": 72.0
+        },
+        {
+          "baseline": 308.16,
+          "text": "the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 331.44,
+          "text": "W idth 4 holds inline code of several words",
+          "x": 72.0
+        },
+        {
+          "baseline": 347.04,
+          "text": "and a second passage-with-hyphens beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 362.88,
+          "text": "path/to/some/file.name and call(first,",
+          "x": 72.0
+        },
+        {
+          "baseline": 378.48,
+          "text": "second) to the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 402.0,
+          "text": "W idth 5 holds inline code of several",
+          "x": 72.0
+        },
+        {
+          "baseline": 417.84,
+          "text": "words and a second passage-with-hyphens",
+          "x": 72.0
+        },
+        {
+          "baseline": 433.44,
+          "text": "beside path/to/some/file.name and",
+          "x": 72.0
+        },
+        {
+          "baseline": 449.04,
+          "text": "call(first, second) to the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 472.8,
+          "text": "W idth 7 holds inline code of",
+          "x": 72.0
+        },
+        {
+          "baseline": 488.4,
+          "text": "several words and a second",
+          "x": 72.0
+        },
+        {
+          "baseline": 504.0,
+          "text": "passage-with-hyphens beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 519.84,
+          "text": "path/to/some/file.name and",
+          "x": 72.0
+        },
+        {
+          "baseline": 535.44,
+          "text": "call(first, second) to the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 558.96,
+          "text": "W idth 8 holds inline code of",
+          "x": 72.0
+        },
+        {
+          "baseline": 574.8,
+          "text": "several words and a second",
+          "x": 72.0
+        },
+        {
+          "baseline": 590.4,
+          "text": "passage-with-hyphens beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 606.0,
+          "text": "path/to/some/file.name and",
+          "x": 72.0
+        },
+        {
+          "baseline": 621.6,
+          "text": "call(first, second) to the end.",
+          "x": 72.0
+        },
+        {
+          "baseline": 645.36,
+          "text": "Token 0 is",
+          "x": 72.0
+        },
+        {
+          "baseline": 658.32,
+          "text": "an_identifier_that_no_",
+          "x": 72.0
+        },
+        {
+          "baseline": 671.52,
+          "text": "line_can_hold_at_all",
+          "x": 72.0
+        },
+        {
+          "baseline": 686.64,
+          "text": "and ends.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Token 1 is",
+          "x": 72.0
+        },
+        {
+          "baseline": 95.52,
+          "text": "an_identifier_that_",
+          "x": 72.0
+        },
+        {
+          "baseline": 108.72,
+          "text": "no_line_can_hold_at",
+          "x": 72.0
+        },
+        {
+          "baseline": 123.84,
+          "text": "_all and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 147.36,
+          "text": "Token 2 is",
+          "x": 72.0
+        },
+        {
+          "baseline": 160.56,
+          "text": "an_identifier_th",
+          "x": 72.0
+        },
+        {
+          "baseline": 173.52,
+          "text": "at_no_line_can_h",
+          "x": 72.0
+        },
+        {
+          "baseline": 188.64,
+          "text": "old_at_all and",
+          "x": 72.0
+        },
+        {
+          "baseline": 204.48,
+          "text": "ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 225.36,
+          "text": "let result = compute(first_argument, second_argument, third_argument,",
+          "x": 72.0
+        },
+        {
+          "baseline": 238.32,
+          "text": "fourth_argument, fifth_argument);",
+          "x": 72.0
+        },
+        {
+          "baseline": 251.52,
+          "text": "indented line that runs on beyond the measure of the page and has to be",
+          "x": 96.0
+        },
+        {
+          "baseline": 264.48,
+          "text": "continued on another line of it",
+          "x": 72.0
+        },
+        {
+          "baseline": 300.72,
+          "text": "The text after the code.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

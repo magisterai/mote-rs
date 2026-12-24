@@ -1,0 +1,364 @@
+{
+  "package_sha256": "5bd4432695f0a5268c4c1168ba85970b4c0439d9b60ca36885babed0e0756171",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 83.76,
+          "text": "MIXED LINE HEIGHT: W ord gives a line the height of the text that it holds, from the",
+          "x": 72.0
+        },
+        {
+          "baseline": 100.32,
+          "text": "highest ascender to the lowest descender, whatever the size of the paragraph and of its",
+          "x": 72.0
+        },
+        {
+          "baseline": 116.88,
+          "text": "mark.",
+          "x": 72.0
+        },
+        {
+          "baseline": 141.36,
+          "text": "Size 7 begins alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 152.88,
+          "text": "uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 162.72,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 177.36,
+          "text": "quebec romeo sierra tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 207.6,
+          "text": "Size 18 begins alpha bravo charlie delta echo foxtrot golf hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 232.56,
+          "text": "india juliet kilo lima mike november oscar papa quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 257.52,
+          "text": "romeo sierra tango uniform victor whiskey xray yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 282.24,
+          "text": "zulu alpha bravo charlie delta echo foxtrot golf hotel india",
+          "x": 72.0
+        },
+        {
+          "baseline": 307.2,
+          "text": "juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 331.92,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "bravo charlie delta echo foxtrot golf hotel india juliet kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "lima mike november oscar papa quebec romeo sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 406.56,
+          "text": "tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 433.68,
+          "text": "Size 7 begins alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 443.04,
+          "text": "uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 451.44,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 464.88,
+          "text": "quebec romeo sierra tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 492.96,
+          "text": "Size 18 begins alpha bravo charlie delta echo foxtrot golf hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 514.56,
+          "text": "india juliet kilo lima mike november oscar papa quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 536.16,
+          "text": "romeo sierra tango uniform victor whiskey xray yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 557.76,
+          "text": "zulu alpha bravo charlie delta echo foxtrot golf hotel india",
+          "x": 72.0
+        },
+        {
+          "baseline": 579.36,
+          "text": "juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 600.96,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 622.8,
+          "text": "bravo charlie delta echo foxtrot golf hotel india juliet kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 644.4,
+          "text": "lima mike november oscar papa quebec romeo sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 666.0,
+          "text": "tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 689.76,
+          "text": "Size 7 begins alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 706.32,
+          "text": "uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 78.72,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 96.48,
+          "text": "quebec romeo sierra tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 131.76,
+          "text": "Size 18 begins alpha bravo charlie delta echo foxtrot golf hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 164.16,
+          "text": "india juliet kilo lima mike november oscar papa quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 196.56,
+          "text": "romeo sierra tango uniform victor whiskey xray yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.96,
+          "text": "zulu alpha bravo charlie delta echo foxtrot golf hotel india",
+          "x": 72.0
+        },
+        {
+          "baseline": 261.36,
+          "text": "juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 293.76,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 326.16,
+          "text": "bravo charlie delta echo foxtrot golf hotel india juliet kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 358.56,
+          "text": "lima mike november oscar papa quebec romeo sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 391.2,
+          "text": "tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 425.76,
+          "text": "Size 7 begins alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 440.64,
+          "text": "uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 454.56,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 468.24,
+          "text": "quebec romeo sierra tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 496.32,
+          "text": "Size 18 begins alpha bravo charlie delta echo foxtrot golf hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 517.92,
+          "text": "india juliet kilo lima mike november oscar papa quebec",
+          "x": 72.0
+        },
+        {
+          "baseline": 539.52,
+          "text": "romeo sierra tango uniform victor whiskey xray yankee",
+          "x": 72.0
+        },
+        {
+          "baseline": 561.12,
+          "text": "zulu alpha bravo charlie delta echo foxtrot golf hotel india",
+          "x": 72.0
+        },
+        {
+          "baseline": 582.72,
+          "text": "juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 604.32,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 625.92,
+          "text": "bravo charlie delta echo foxtrot golf hotel india juliet kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 647.52,
+          "text": "lima mike november oscar papa quebec romeo sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 669.12,
+          "text": "tango uniform victor whiskey xray yankee zulu and ends.",
+          "x": 72.0
+        },
+        {
+          "baseline": 693.12,
+          "text": "All of it is small: alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango",
+          "x": 72.0
+        },
+        {
+          "baseline": 704.64,
+          "text": "uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 78.72,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa",
+          "x": 72.0
+        },
+        {
+          "baseline": 88.32,
+          "text": "quebec romeo sierra tango uniform victor whiskey xray yankee zulu",
+          "x": 72.0
+        },
+        {
+          "baseline": 111.12,
+          "text": "A Courier passage alpha bravo charlie delta echo foxtrot golf hotel",
+          "x": 72.0
+        },
+        {
+          "baseline": 126.72,
+          "text": "india juliet kilo lima mike november oscar papa quebec romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 142.56,
+          "text": "sierra tango uniform victor whiskey xray yankee zulu alpha bravo",
+          "x": 72.0
+        },
+        {
+          "baseline": 158.16,
+          "text": "charlie delta echo foxtrot golf hotel india juliet kilo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 173.76,
+          "text": "mike november oscar papa quebec romeo sierra tango uniform",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.36,
+          "text": "victor whiskey xray yankee zulu alpha bravo charlie delta echo",
+          "x": 72.0
+        },
+        {
+          "baseline": 204.96,
+          "text": "foxtrot golf hotel india juliet kilo lima mike november oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 220.56,
+          "text": "papa quebec romeo sierra tango uniform victor whiskey xray",
+          "x": 72.0
+        },
+        {
+          "baseline": 237.84,
+          "text": "yankee zulu and ends.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

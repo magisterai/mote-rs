@@ -8682,295 +8682,181 @@
         {
           "lines": [
             {
-              "baseline": 20.669999999999998,
+              "baseline": 18.3251953125,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "advance": 24.0,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "c",
-                  "top": 14.379999999999999,
+                  "text": "code",
+                  "top": 12.0351953125,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "o",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "d",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 13.027343749999998,
               "top": 10.0,
               "width": 36.0,
               "x": 12.0
             },
             {
-              "baseline": 35.849999999999994,
+              "baseline": 33.69734375,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "advance": 24.0,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "n",
-                  "top": 29.56,
+                  "text": "next",
+                  "top": 27.40734375,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "x",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "t",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
-                },
-                {
                   "advance": 3.058,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 48.0
                 },
                 {
                   "advance": 22.011,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "after",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 22.011,
                   "x": 84.0
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 25.18,
+              "height": 15.723869140624997,
+              "top": 23.02734375,
               "width": 94.011,
               "x": 12.0
             },
             {
-              "baseline": 51.03,
+              "baseline": 49.421212890625,
               "fragments": [
                 {
                   "advance": 26.906,
-                  "baseline": 51.03,
+                  "baseline": 49.421212890625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8982,14 +8868,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "again",
-                  "top": 43.132,
+                  "top": 41.523212890625,
                   "variant": "regular",
                   "width": 26.906,
                   "x": 12.0
                 }
               ],
               "height": 15.179999999999998,
-              "top": 40.36,
+              "top": 38.751212890625,
               "width": 26.906,
               "x": 12.0
             }
@@ -18413,295 +18299,181 @@
         {
           "lines": [
             {
-              "baseline": 20.669999999999998,
+              "baseline": 18.3251953125,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "advance": 24.0,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "c",
-                  "top": 14.379999999999999,
+                  "text": "code",
+                  "top": 12.0351953125,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "o",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "d",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 13.027343749999998,
               "top": 10.0,
               "width": 36.0,
               "x": 12.0
             },
             {
-              "baseline": 35.849999999999994,
+              "baseline": 33.69734375,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "advance": 24.0,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "n",
-                  "top": 29.56,
+                  "text": "next",
+                  "top": 27.40734375,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "x",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "t",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
-                },
-                {
                   "advance": 3.058,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 48.0
                 },
                 {
                   "advance": 22.011,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "after",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 22.011,
                   "x": 84.0
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 25.18,
+              "height": 15.723869140624997,
+              "top": 23.02734375,
               "width": 94.011,
               "x": 12.0
             },
             {
-              "baseline": 51.03,
+              "baseline": 49.421212890625,
               "fragments": [
                 {
                   "advance": 26.906,
-                  "baseline": 51.03,
+                  "baseline": 49.421212890625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -18713,14 +18485,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "again",
-                  "top": 43.132,
+                  "top": 41.523212890625,
                   "variant": "regular",
                   "width": 26.906,
                   "x": 12.0
                 }
               ],
               "height": 15.179999999999998,
-              "top": 40.36,
+              "top": 38.751212890625,
               "width": 26.906,
               "x": 12.0
             }
@@ -28136,295 +27908,181 @@
         {
           "lines": [
             {
-              "baseline": 20.669999999999998,
+              "baseline": 18.3251953125,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 14.379999999999999,
+                  "top": 12.0351953125,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
+                  "advance": 24.0,
+                  "baseline": 18.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "c",
-                  "top": 14.379999999999999,
+                  "text": "code",
+                  "top": 12.0351953125,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "o",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "d",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 20.669999999999998,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 14.379999999999999,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 13.027343749999998,
               "top": 10.0,
               "width": 36.0,
               "x": 12.0
             },
             {
-              "baseline": 35.849999999999994,
+              "baseline": 33.69734375,
               "fragments": [
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 12.0
                 },
                 {
                   "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 29.56,
+                  "top": 27.40734375,
                   "variant": "regular",
                   "width": 6.0,
                   "x": 18.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
+                  "advance": 24.0,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
                   "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "n",
-                  "top": 29.56,
+                  "text": "next",
+                  "top": 27.40734375,
                   "variant": "regular",
-                  "width": 6.0,
+                  "width": 24.0,
                   "x": 24.0
                 },
                 {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "e",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 30.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "x",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 36.0
-                },
-                {
-                  "advance": 6.0,
-                  "baseline": 35.849999999999994,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10.0,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "t",
-                  "top": 29.56,
-                  "variant": "regular",
-                  "width": 6.0,
-                  "x": 42.0
-                },
-                {
                   "advance": 3.058,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 48.0
                 },
                 {
                   "advance": 22.011,
-                  "baseline": 35.849999999999994,
+                  "baseline": 33.69734375,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Helvetica",
                   "font_size": 11.0,
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "after",
-                  "top": 27.951999999999998,
+                  "top": 25.79934375,
                   "variant": "regular",
                   "width": 22.011,
                   "x": 84.0
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 25.18,
+              "height": 15.723869140624997,
+              "top": 23.02734375,
               "width": 94.011,
               "x": 12.0
             },
             {
-              "baseline": 51.03,
+              "baseline": 49.421212890625,
               "fragments": [
                 {
                   "advance": 26.906,
-                  "baseline": 51.03,
+                  "baseline": 49.421212890625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -28436,14 +28094,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "again",
-                  "top": 43.132,
+                  "top": 41.523212890625,
                   "variant": "regular",
                   "width": 26.906,
                   "x": 12.0
                 }
               ],
               "height": 15.179999999999998,
-              "top": 40.36,
+              "top": 38.751212890625,
               "width": 26.906,
               "x": 12.0
             }
@@ -29280,226 +28938,74 @@
         {
           "lines": [
             {
-              "baseline": 82.67,
+              "baseline": 80.3251953125,
               "fragments": [
                 {
-                  "advance": 6,
-                  "baseline": 82.67,
+                  "advance": 30.0,
+                  "baseline": 80.3251953125,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
-                  "font_size": 10,
+                  "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "f",
-                  "top": 76.38,
+                  "text": "first",
+                  "top": 74.0351953125,
                   "variant": "regular",
-                  "width": 6,
-                  "x": 72
-                },
-                {
-                  "advance": 6,
-                  "baseline": 82.67,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "i",
-                  "top": 76.38,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 78
-                },
-                {
-                  "advance": 6,
-                  "baseline": 82.67,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "r",
-                  "top": 76.38,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 84
-                },
-                {
-                  "advance": 6,
-                  "baseline": 82.67,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "s",
-                  "top": 76.38,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 90
-                },
-                {
-                  "advance": 6,
-                  "baseline": 82.67,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "t",
-                  "top": 76.38,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 96
+                  "width": 30.0,
+                  "x": 72.0
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 13.027343749999998,
               "top": 72,
               "width": 30,
               "x": 72
             },
             {
-              "baseline": 97.85,
+              "baseline": 95.69734375,
               "fragments": [],
               "height": 15.179999999999998,
-              "top": 87.17999999999999,
+              "top": 85.02734375,
               "width": 0,
               "x": 72
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 108.53253906249999,
               "fragments": [
                 {
-                  "advance": 6,
-                  "baseline": 113.02999999999999,
+                  "advance": 30.0,
+                  "baseline": 108.53253906249999,
                   "color": {
-                    "r": 0,
-                    "g": 0,
+                    "a": 255,
                     "b": 0,
-                    "a": 255
+                    "g": 0,
+                    "r": 0
                   },
                   "font": "Courier",
-                  "font_size": 10,
+                  "font_size": 10.0,
                   "height": 7.86,
                   "missing_codepoints": [],
-                  "text": "t",
-                  "top": 106.73999999999998,
+                  "text": "third",
+                  "top": 102.24253906249999,
                   "variant": "regular",
-                  "width": 6,
-                  "x": 72
-                },
-                {
-                  "advance": 6,
-                  "baseline": 113.02999999999999,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "h",
-                  "top": 106.73999999999998,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 78
-                },
-                {
-                  "advance": 6,
-                  "baseline": 113.02999999999999,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "i",
-                  "top": 106.73999999999998,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 84
-                },
-                {
-                  "advance": 6,
-                  "baseline": 113.02999999999999,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "r",
-                  "top": 106.73999999999998,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 90
-                },
-                {
-                  "advance": 6,
-                  "baseline": 113.02999999999999,
-                  "color": {
-                    "r": 0,
-                    "g": 0,
-                    "b": 0,
-                    "a": 255
-                  },
-                  "font": "Courier",
-                  "font_size": 10,
-                  "height": 7.86,
-                  "missing_codepoints": [],
-                  "text": "d",
-                  "top": 106.73999999999998,
-                  "variant": "regular",
-                  "width": 6,
-                  "x": 96
+                  "width": 30.0,
+                  "x": 72.0
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 102.35999999999999,
+              "height": 13.027343749999998,
+              "top": 100.20734374999999,
               "width": 30,
               "x": 72
             },
             {
-              "baseline": 128.20999999999998,
+              "baseline": 123.9046875,
               "fragments": [],
               "height": 15.179999999999998,
-              "top": 117.53999999999998,
+              "top": 113.23468749999999,
               "width": 0,
               "x": 72
             }

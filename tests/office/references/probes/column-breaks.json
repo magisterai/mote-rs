@@ -1,0 +1,368 @@
+{
+  "package_sha256": "6a8f1dbbdf5c3fd0dc8c1632ae852eeb7d61dace1615ee4fd8c6072dca0c7236",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "COLUMN BREAKS: a column break ends a column where it stands, and the text after the",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "section begins beneath the deepest column. Each section has another block after its break.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Before a paragraph, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "Alpha hotel oscar bravo india papa charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "Bravo india papa charlie juliet quebec delta",
+          "x": 324.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "juliet quebec delta kilo romeo echo lima",
+          "x": 72.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "kilo romeo echo lima sierra.",
+          "x": 324.0
+        },
+        {
+          "baseline": 174.48,
+          "text": "sierra foxtrot mike tango golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.6,
+          "text": "alpha hotel oscar bravo india papa.",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.0,
+          "text": "Before a heading, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 251.28,
+          "text": "Bravo india papa charlie juliet quebec delta",
+          "x": 72.0
+        },
+        {
+          "baseline": 254.4,
+          "text": "Heading",
+          "x": 324.0
+        },
+        {
+          "baseline": 266.4,
+          "text": "kilo romeo echo lima sierra foxtrot mike",
+          "x": 72.0
+        },
+        {
+          "baseline": 276.0,
+          "text": "Charlie juliet quebec delta kilo romeo echo",
+          "x": 324.0
+        },
+        {
+          "baseline": 281.52,
+          "text": "tango golf november alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 291.36,
+          "text": "lima.",
+          "x": 324.0
+        },
+        {
+          "baseline": 296.88,
+          "text": "bravo india papa charlie juliet quebec.",
+          "x": 72.0
+        },
+        {
+          "baseline": 336.72,
+          "text": "Before a list, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 360.0,
+          "text": "Charlie juliet quebec delta kilo romeo echo",
+          "x": 72.0
+        },
+        {
+          "baseline": 360.96,
+          "text": "• One Delta kilo romeo echo lima.",
+          "x": 360.0
+        },
+        {
+          "baseline": 375.12,
+          "text": "lima sierra foxtrot mike tango golf november",
+          "x": 72.0
+        },
+        {
+          "baseline": 378.24,
+          "text": "• Two Echo lima sierra foxtrot mike.",
+          "x": 360.0
+        },
+        {
+          "baseline": 390.48,
+          "text": "alpha hotel oscar bravo india papa charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 405.6,
+          "text": "juliet quebec delta kilo romeo.",
+          "x": 72.0
+        },
+        {
+          "baseline": 429.84,
+          "text": "Before a table, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 452.88,
+          "text": "Delta kilo romeo echo lima sierra foxtrot",
+          "x": 72.0
+        },
+        {
+          "baseline": 458.4,
+          "text": "Key Value",
+          "x": 330.24
+        },
+        {
+          "baseline": 468.24,
+          "text": "mike tango golf november alpha hotel oscar",
+          "x": 72.0
+        },
+        {
+          "baseline": 483.36,
+          "text": "bravo india papa charlie juliet quebec delta",
+          "x": 72.0
+        },
+        {
+          "baseline": 482.16,
+          "text": "a b",
+          "x": 330.24
+        },
+        {
+          "baseline": 498.48,
+          "text": "kilo romeo echo lima sierra.",
+          "x": 72.0
+        },
+        {
+          "baseline": 525.12,
+          "text": "Before code, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 546.0,
+          "text": "code",
+          "x": 324.0
+        },
+        {
+          "baseline": 548.16,
+          "text": "Echo lima sierra foxtrot mike tango golf",
+          "x": 72.0
+        },
+        {
+          "baseline": 563.28,
+          "text": "november alpha hotel oscar bravo india",
+          "x": 72.0
+        },
+        {
+          "baseline": 578.64,
+          "text": "papa charlie juliet quebec delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 593.76,
+          "text": "echo lima sierra foxtrot mike tango.",
+          "x": 72.0
+        },
+        {
+          "baseline": 630.0,
+          "text": "Before a quotation, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 653.28,
+          "text": "Foxtrot mike tango golf november alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 653.28,
+          "text": "Foxtrot mike tango golf november",
+          "x": 360.0
+        },
+        {
+          "baseline": 668.4,
+          "text": "hotel oscar bravo india papa charlie juliet",
+          "x": 72.0
+        },
+        {
+          "baseline": 668.4,
+          "text": "alpha hotel oscar bravo.",
+          "x": 360.0
+        },
+        {
+          "baseline": 683.52,
+          "text": "quebec delta kilo romeo echo lima sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 698.64,
+          "text": "foxtrot mike tango golf november alpha.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Before a divider, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "Golf november alpha hotel oscar bravo india",
+          "x": 72.0
+        },
+        {
+          "baseline": 115.2,
+          "text": "Golf november alpha hotel oscar bravo.",
+          "x": 324.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "papa charlie juliet quebec delta kilo romeo",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "echo lima sierra foxtrot mike tango golf",
+          "x": 72.0
+        },
+        {
+          "baseline": 151.2,
+          "text": "november alpha hotel oscar bravo.",
+          "x": 72.0
+        },
+        {
+          "baseline": 175.44,
+          "text": "Before nothing, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 198.72,
+          "text": "Hotel oscar bravo india papa charlie juliet",
+          "x": 72.0
+        },
+        {
+          "baseline": 213.84,
+          "text": "quebec delta kilo romeo echo lima sierra",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.96,
+          "text": "foxtrot mike tango golf november alpha",
+          "x": 72.0
+        },
+        {
+          "baseline": 244.32,
+          "text": "hotel oscar bravo india papa charlie.",
+          "x": 72.0
+        },
+        {
+          "baseline": 268.56,
+          "text": "Before three, one column.",
+          "x": 72.0
+        },
+        {
+          "baseline": 291.6,
+          "text": "Bravo india papa charlie",
+          "x": 72.0
+        },
+        {
+          "baseline": 291.6,
+          "text": "Charlie juliet quebec delta",
+          "x": 240.0
+        },
+        {
+          "baseline": 291.6,
+          "text": "Delta kilo romeo echo",
+          "x": 408.0
+        },
+        {
+          "baseline": 306.72,
+          "text": "juliet quebec delta kilo",
+          "x": 72.0
+        },
+        {
+          "baseline": 306.72,
+          "text": "kilo romeo echo lima sierra",
+          "x": 240.0
+        },
+        {
+          "baseline": 306.72,
+          "text": "lima.",
+          "x": 408.0
+        },
+        {
+          "baseline": 322.08,
+          "text": "romeo.",
+          "x": 72.0
+        },
+        {
+          "baseline": 322.08,
+          "text": "foxtrot mike tango golf",
+          "x": 240.0
+        },
+        {
+          "baseline": 337.2,
+          "text": "november alpha hotel",
+          "x": 240.0
+        },
+        {
+          "baseline": 352.32,
+          "text": "oscar bravo india papa",
+          "x": 240.0
+        },
+        {
+          "baseline": 367.68,
+          "text": "charlie juliet quebec delta",
+          "x": 240.0
+        },
+        {
+          "baseline": 382.8,
+          "text": "kilo romeo echo lima sierra",
+          "x": 240.0
+        },
+        {
+          "baseline": 397.92,
+          "text": "foxtrot.",
+          "x": 240.0
+        },
+        {
+          "baseline": 436.32,
+          "text": "The end.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

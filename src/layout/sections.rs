@@ -33,38 +33,65 @@ pub(super) fn content_bottom(
         .map(|boundary| boundary.bottom.min(geometry.content_bottom()))
         .unwrap_or(geometry.content_bottom())
 }
-#[derive(Clone, Copy)]
-struct BalanceTarget {
-    page_offset: usize,
-    height: f64,
-    maximum: f64,
+/// What the blocks of a section are placed among, which a trial of a height for
+/// its columns restores.
+struct Placement<'plan> {
+    pages: &'plan mut Vec<TextPage>,
+    cursor: &'plan mut FlowCursor,
+    pending_spacing: &'plan mut f64,
+    warnings: &'plan mut Vec<String>,
 }
-struct BalanceSearch {
-    target: BalanceTarget,
-    low: f64,
-    high: f64,
-    failed_low: bool,
-    done: bool,
+struct Snapshot {
+    page_count: usize,
+    last_page: Option<TextPage>,
+    cursor: FlowCursor,
+    pending_spacing: f64,
+    warning_count: usize,
 }
-struct SectionFlow {
-    start: FlowCursor,
-    end: FlowCursor,
-    balance_end: FlowCursor,
-    trailing: f64,
+impl Placement<'_> {
+    fn snapshot(&self) -> Snapshot {
+        Snapshot {
+            page_count: self.pages.len(),
+            last_page: self.pages.last().cloned(),
+            cursor: *self.cursor,
+            pending_spacing: *self.pending_spacing,
+            warning_count: self.warnings.len(),
+        }
+    }
+    fn restore(&mut self, snapshot: &Snapshot) {
+        self.pages.truncate(snapshot.page_count);
+        if let (Some(page), Some(last)) = (self.pages.last_mut(), &snapshot.last_page) {
+            page.clone_from(last);
+        }
+        *self.cursor = snapshot.cursor;
+        *self.pending_spacing = snapshot.pending_spacing;
+        self.warnings.truncate(snapshot.warning_count);
+    }
+}
+/// The blocks of a section and what surrounds them.
+struct SectionBlocks<'section> {
+    prepared: &'section super::blocks::PreparedContent,
     geometry: PageGeometry,
+    styles: &'section LayoutStyleResolver<'section>,
+    next: Option<&'section Section>,
+}
+struct PlacedColumns {
+    separators: ColumnSeparators,
+    /// The place at which the last block ends.
+    end: FlowCursor,
+    /// The page on which the section ends, once the section after it begins.
+    last_page: usize,
 }
 struct PassResult {
     plan: DocumentTextPlan,
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
-    flows: Vec<SectionFlow>,
 }
 #[derive(Default)]
 struct PassInputs {
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
     total: usize,
-    targets: BTreeMap<usize, BalanceTarget>,
 }
 
 fn remove_paragraph_run_attributes(content: &mut [Content]) {
@@ -110,7 +137,7 @@ pub(super) fn plan(
         ..Default::default()
     };
     for pass in 0..6 {
-        let mut result = balanced_pass(document, &sections, measurer, images, &mut inputs)?;
+        let mut result = plan_pass(document, &sections, measurer, images, &inputs)?;
         let stabilized = inputs.fields == result.fields
             && inputs.reference_pages == result.reference_pages
             && inputs.total == result.plan.pages.len().max(1);
@@ -137,114 +164,139 @@ pub(super) fn plan(
     }
     unreachable!()
 }
-fn balanced_pass(
-    document: &Document,
-    sections: &[Section],
-    measurer: &mut TextMeasurer<'_>,
-    images: &crate::media::ImageCatalog,
-    inputs: &mut PassInputs,
-) -> Result<PassResult, LayoutError> {
-    inputs.targets.clear();
-    let mut best = plan_pass(document, sections, measurer, images, inputs)?;
-    let mut searches = BTreeMap::new();
-    for (index, flow) in best.flows.iter().enumerate() {
-        // Word balances columns only where a continuous section break ends them.
-        if sections
-            .get(index + 1)
-            .is_none_or(|next| next.start != "continuous")
-            || flow.geometry.column_count < 2
-            || has_column_break(&sections[index].content)
-            || sections[index]
-                .columns
-                .properties
-                .get("equal_width")
-                .is_some_and(|value| value.to_text() == "false")
-        {
-            continue;
-        }
-        let page_offset = flow.end.page_number - flow.start.page_number;
-        let top = if page_offset == 0 {
-            flow.start.current_top
-        } else {
-            flow.geometry.margin_top
-        };
-        let mut bottom = flow.geometry.content_bottom();
-        if page_offset == 0
-            && let Some(note_bottom) = best.plan.pages[flow.start.page_number - 1].note_body_bottom
-        {
-            bottom = bottom.min(note_bottom);
-        }
-        let maximum = bottom - top;
-        let end_height = flow.end.y - top + flow.trailing;
-        let height = (flow.end.column_index as f64 * maximum + end_height)
-            / flow.geometry.column_count as f64;
-        if height <= 0.0 || height >= maximum - BALANCE_TOLERANCE {
-            continue;
-        }
-        searches.insert(
-            index,
-            BalanceSearch {
-                target: BalanceTarget {
-                    page_offset,
-                    height,
-                    maximum,
-                },
-                low: height,
-                high: maximum,
-                failed_low: false,
-                done: false,
+impl SectionBlocks<'_> {
+    /// Places the blocks, the columns of the page `boundary` ending where it states.
+    fn place(
+        &self,
+        boundary: Option<FlowBoundary>,
+        notes: &mut super::notes::NoteLayout,
+        placement: &mut Placement<'_>,
+    ) -> Result<PlacedColumns, LayoutError> {
+        let geometry = self.geometry;
+        let mut separators = ColumnSeparators::default();
+        separators.begin(placement.cursor);
+        let left_columns = place_blocks(
+            &self.prepared.blocks,
+            PlacementContext {
+                kept_with_next: &self.prepared.kept_with_next,
+                geometry,
+                boundary,
+                notes,
             },
-        );
-    }
-    if searches.is_empty() {
-        return Ok(best);
-    }
-    for _ in 0..16 {
-        inputs.targets = searches
-            .iter()
-            .map(|(index, search)| (*index, search.target))
-            .collect();
-        let result = plan_pass(document, sections, measurer, images, inputs)?;
-        let mut all_fit = true;
-        let mut all_done = true;
-        let mut changed = false;
-        for (index, search) in &mut searches {
-            let flow = &result.flows[*index];
-            let fits =
-                flow.balance_end.page_number - flow.start.page_number <= search.target.page_offset;
-            if !fits {
-                all_fit = false;
-                search.failed_low = true;
-                search.low = search.target.height;
-                if search.high - search.low <= BALANCE_TOLERANCE {
-                    changed |= search.target.height != search.high;
-                    search.target.height = search.high;
-                    search.done = true;
-                } else {
-                    search.target.height = (search.low + search.high) / 2.0;
-                    changed = true;
+            placement.pages,
+            placement.cursor,
+            &mut separators,
+            placement.pending_spacing,
+            placement.warnings,
+        )?;
+        let cursor = &mut *placement.cursor;
+        let pending_spacing = *placement.pending_spacing;
+        let end = *cursor;
+        let mut last_page = cursor.page_number;
+        if let Some(next) = self.next {
+            if next.start == "continuous" && same_page(geometry, PageGeometry::from_section(next)?)
+            {
+                // Word gives the paragraph that carries a continuous section break
+                // no height, so the next section inherits the pending paragraph
+                // spacing of the previous content. It begins below the lowest of
+                // the columns, each with the space after its last block.
+                let balanced = boundary
+                    .filter(|boundary| boundary.page == cursor.page_number)
+                    .map(|boundary| boundary.bottom);
+                let left = left_columns
+                    .filter(|(page, _)| *page == cursor.page_number)
+                    .map(|(_, reach)| reach);
+                if let Some(lowest) = balanced.into_iter().chain(left).reduce(f64::max) {
+                    cursor.y = (cursor.y + pending_spacing).max(lowest) - pending_spacing;
                 }
-            } else if !search.failed_low {
-                search.done = true;
             } else {
-                search.high = search.target.height;
-                if search.high - search.low <= BALANCE_TOLERANCE {
-                    search.done = true;
-                } else {
-                    search.target.height = (search.low + search.high) / 2.0;
-                    changed = true;
-                }
+                let mut beyond = *cursor;
+                advance_boundary(
+                    &mut beyond,
+                    &mut vec![TextPage::default(); placement.pages.len()],
+                    &mut ColumnSeparators::default(),
+                    geometry,
+                    boundary,
+                    pending_spacing,
+                    &boundary_style(self.styles),
+                );
+                last_page = beyond.page_number;
             }
-            all_done &= search.done;
         }
-        if all_fit {
-            best = result;
-        }
-        if all_done && !changed {
-            break;
-        }
+        Ok(PlacedColumns {
+            separators,
+            end,
+            last_page,
+        })
     }
-    Ok(best)
+
+    /// Places the blocks in columns of the least height that holds them, on the last
+    /// page that they reach.
+    fn place_balanced(
+        &self,
+        notes: &mut super::notes::NoteLayout,
+        placement: &mut Placement<'_>,
+    ) -> Result<PlacedColumns, LayoutError> {
+        let start = placement.snapshot();
+        let unbalanced = self.place(None, notes, placement)?;
+        let end = unbalanced.end;
+        let page = end.page_number;
+        let top = if page == start.cursor.page_number {
+            start.cursor.current_top
+        } else {
+            self.geometry.margin_top
+        };
+        let bottom = placement.pages[page - 1]
+            .note_body_bottom
+            .filter(|_| page == start.cursor.page_number)
+            .map_or(self.geometry.content_bottom(), |bottom| {
+                bottom.min(self.geometry.content_bottom())
+            });
+        let maximum = bottom - top;
+        let height = (end.column_index as f64 * maximum + end.y - top + *placement.pending_spacing)
+            / self.geometry.column_count as f64;
+        if height <= 0.0 || height >= maximum - BALANCE_TOLERANCE {
+            return Ok(unbalanced);
+        }
+        let mut place = |height: f64, placement: &mut Placement<'_>| {
+            placement.restore(&start);
+            let boundary = (height < maximum).then_some(FlowBoundary {
+                page,
+                bottom: top + height,
+            });
+            self.place(boundary, notes, placement)
+        };
+        let mut placed = place(height, placement)?;
+        if placed.last_page <= page {
+            return Ok(placed);
+        }
+        let (mut low, mut high) = (height, maximum);
+        let mut present = height;
+        while high - low > BALANCE_TOLERANCE {
+            present = (low + high) / 2.0;
+            placed = place(present, placement)?;
+            if placed.last_page <= page {
+                high = present;
+            } else {
+                low = present;
+            }
+        }
+        if present != high {
+            placed = place(high, placement)?;
+        }
+        Ok(placed)
+    }
+}
+/// Word balances columns only where a continuous section break ends them.
+fn is_balanced(section: &Section, geometry: PageGeometry, next: Option<&Section>) -> bool {
+    next.is_some_and(|next| next.start == "continuous")
+        && geometry.column_count > 1
+        && !has_column_break(&section.content)
+        && section
+            .columns
+            .properties
+            .get("equal_width")
+            .is_none_or(|value| value.to_text() != "false")
 }
 fn plan_pass(
     document: &Document,
@@ -270,14 +322,12 @@ fn plan_pass(
     let mut numbering_offset: i64 = 0;
     let mut next_field = 0;
     let mut field_offsets = BTreeMap::new();
-    let mut flows = Vec::new();
     for (section_index, section) in sections.iter().enumerate() {
         let geometry = PageGeometry::from_section(section)?;
         let new_page = pages.is_empty()
             || section.start != "continuous"
             || !same_page(geometry, previous_geometry)
             || cursor.y >= geometry.content_bottom();
-        let mut columns = ColumnSeparators::default();
         if new_page {
             pages.push(TextPage::default());
             cursor = FlowCursor {
@@ -295,19 +345,6 @@ fn plan_pass(
             cursor.current_top = (cursor.y + pending_spacing).max(geometry.margin_top);
             cursor.y = cursor.current_top - pending_spacing;
         }
-        let start = cursor;
-        let boundary = inputs.targets.get(&section_index).and_then(|target| {
-            let top = if target.page_offset == 0 {
-                start.current_top
-            } else {
-                geometry.margin_top
-            };
-            (target.height < target.maximum).then_some(FlowBoundary {
-                page: start.page_number + target.page_offset,
-                bottom: top + target.height,
-            })
-        });
-        columns.begin(&cursor);
         let restart = crate::properties::number(&section.page_numbering, "start").or_else(|| {
             crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
         });
@@ -335,20 +372,25 @@ fn plan_pass(
             &mut numbers,
             false,
         )?;
-        let left_columns = place_blocks(
-            &prepared.blocks,
-            PlacementContext {
-                kept_with_next: &prepared.kept_with_next,
-                geometry,
-                boundary,
-                notes: &mut notes,
-            },
-            &mut pages,
-            &mut cursor,
-            &mut columns,
-            &mut pending_spacing,
-            &mut warnings,
-        )?;
+        let next = sections.get(section_index + 1);
+        let blocks = SectionBlocks {
+            prepared: &prepared,
+            geometry,
+            styles: &styles,
+            next,
+        };
+        let mut placement = Placement {
+            pages: &mut pages,
+            cursor: &mut cursor,
+            pending_spacing: &mut pending_spacing,
+            warnings: &mut warnings,
+        };
+        let mut columns = if is_balanced(section, geometry, next) {
+            blocks.place_balanced(&mut notes, &mut placement)?
+        } else {
+            blocks.place(None, &mut notes, &mut placement)?
+        }
+        .separators;
         if section_index + 1 == sections.len() {
             notes.place_endnotes(
                 &mut pages,
@@ -360,46 +402,6 @@ fn plan_pass(
             )?;
             notes.paint_footnotes(&mut pages, geometry);
         }
-        let end = cursor;
-        let trailing = pending_spacing;
-        let mut balance_end = end;
-        if let Some(next) = sections.get(section_index + 1) {
-            if next.start == "continuous" && same_page(geometry, PageGeometry::from_section(next)?)
-            {
-                // Word gives the paragraph that carries a continuous section break
-                // no height, so the next section inherits the pending paragraph
-                // spacing of the previous content. It begins below the lowest of
-                // the balanced columns, each with the space after its last block.
-                if let Some(boundary) = boundary
-                    && boundary.page == cursor.page_number
-                {
-                    let lowest = left_columns
-                        .filter(|(page, _)| *page == cursor.page_number)
-                        .map_or(boundary.bottom, |(_, reach)| reach.max(boundary.bottom));
-                    cursor.y = (cursor.y + pending_spacing).max(lowest) - pending_spacing;
-                }
-                balance_end = cursor;
-            } else {
-                let style = boundary_style(&styles);
-                let mut virtual_pages = vec![TextPage::default(); pages.len()];
-                advance_boundary(
-                    &mut balance_end,
-                    &mut virtual_pages,
-                    &mut ColumnSeparators::default(),
-                    geometry,
-                    boundary,
-                    pending_spacing,
-                    &style,
-                );
-            }
-        }
-        flows.push(SectionFlow {
-            start,
-            end,
-            balance_end,
-            trailing,
-            geometry,
-        });
         columns.append(&mut pages, geometry);
         for (page_index, page) in pages.iter_mut().enumerate() {
             if page.geometry.is_none() {
@@ -446,7 +448,6 @@ fn plan_pass(
         },
         fields,
         reference_pages,
-        flows,
     })
 }
 fn same_page(first: PageGeometry, second: PageGeometry) -> bool {

@@ -10,11 +10,9 @@ pub(super) use flow::NoteFlowContext;
 mod placement;
 
 pub(super) const NUMBER: &str = "__layout_note_number";
-const SEPARATOR_BAND: f64 = 14.84;
 /// The height of the separator rule above the foot of its line, as a part of
 /// the size of the text of the separator paragraph.
 const SEPARATOR_HEIGHT: f64 = 0.48;
-const BODY_GAP: f64 = 6.0;
 
 struct Note {
     lines: Vec<TextLine>,
@@ -76,9 +74,9 @@ impl Obstacle {
 pub(super) struct NoteLayout {
     footnotes: Vec<Note>,
     endnotes: Vec<Note>,
-    /// The height of the separator before the endnotes, which Word sets as a
+    /// The height of the separator before the notes, which Word sets as a
     /// paragraph of the default style with its space after.
-    endnote_band: f64,
+    separator_band: f64,
     /// The height of the separator rule above the foot of that paragraph, its
     /// space after included.
     separator_rise: f64,
@@ -99,7 +97,7 @@ impl NoteLayout {
     ) -> Result<Self, LayoutError> {
         let mut layout = Self::default();
         let separator = styles.paragraph(&empty_paragraph());
-        layout.endnote_band = separator.line_height + separator.spacing_after;
+        layout.separator_band = separator.line_height + separator.spacing_after;
         // Word draws the rule in the line of the separator paragraph, about
         // half the size of its text above the foot of the line without the
         // space that a line multiple adds, as its exports of the notes cases
@@ -256,7 +254,7 @@ impl NoteLayout {
         if height <= 0.0 {
             content_bottom
         } else {
-            content_bottom - height - SEPARATOR_BAND - BODY_GAP
+            content_bottom - height - self.separator_band
         }
     }
 }

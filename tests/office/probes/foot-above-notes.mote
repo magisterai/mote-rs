@@ -1,0 +1,106 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+#style(name = "Spacer", type = "paragraph", based_on = "Normal", paragraph = { spacing = { before = pt(0), after = pt(0) } })
+
+FOOT ABOVE NOTES: the text above the footnotes of a page is held with the whole of its last line and with the space after its paragraph, neither of which the foot of a page without notes must hold. Each pair of samples lies on the two sides of the threshold.
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(559) } })[Spacer 0.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph[The sample with the default space.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(571) } })[Spacer 0.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph[The sample with the default space.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(567) } })[Spacer 1.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0) })[The sample with no space after.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(579) } })[Spacer 1.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0) })[The sample with no space after.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(547) } })[Spacer 2.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(20) })[The sample with twenty points after.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(559) } })[Spacer 2.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(20) })[The sample with twenty points after.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(563) } })[Spacer 3.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(20) } })[The sample with an exact line.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(575) } })[Spacer 3.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(20) } })[The sample with an exact line.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(556) } })[Spacer 4.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "multiple", value = 2 } })[The sample with a double line.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(568) } })[Spacer 4.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "multiple", value = 2 } })[The sample with a double line.]
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(525) } })[Spacer heading.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+## A heading kept with its sample
+
+The sample beneath a heading.
+
+#break()
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(549) } })[Spacer heading.]
+
+#paragraph(style = "Spacer", spacing = { line = { rule = "exact", value = pt(12) } })[Cited#footnote[A note.].]
+
+## A heading kept with its sample
+
+The sample beneath a heading.
+
+#break()
