@@ -5,15 +5,32 @@ use crate::{
     tables::{self, TableGrid},
 };
 
+/// The widths of the columns in twips.
+#[derive(Default)]
+pub(super) struct ColumnWidths {
+    pub widths: Vec<i64>,
+    /// Whether Word is to find the width of each column from its content. The width
+    /// is then an estimate for a reader that lays out no table by its content.
+    pub automatic: Vec<bool>,
+}
+impl ColumnWidths {
+    fn stated(widths: Vec<i64>) -> Self {
+        Self {
+            automatic: vec![false; widths.len()],
+            widths,
+        }
+    }
+}
+
 pub(super) fn widths(
     table: &Element,
     table_width: Option<&Value>,
     grid: &TableGrid,
     defaults: &Properties,
     fixed: bool,
-) -> Result<Vec<i64>, Error> {
+) -> Result<ColumnWidths, Error> {
     if grid.column_count == 0 {
-        return Ok(Vec::new());
+        return Ok(ColumnWidths::default());
     }
     let mut widths = vec![0; grid.column_count];
     let mut explicit = false;
@@ -39,11 +56,14 @@ pub(super) fn widths(
         if let Some(width) = table_width {
             let width = values::twips(width)?;
             if width > 0 {
-                return Ok(vec![width / grid.column_count as i64; grid.column_count]);
+                return Ok(ColumnWidths::stated(vec![
+                    width / grid.column_count as i64;
+                    grid.column_count
+                ]));
             }
         }
         if !fixed {
-            return Ok(Vec::new());
+            return Ok(ColumnWidths::default());
         }
     }
     let mut natural = vec![720; grid.column_count];
@@ -95,13 +115,14 @@ pub(super) fn widths(
         }
     }
     fit(&mut natural);
+    let automatic = widths.iter().map(|width| *width <= 0 && !fixed).collect();
     for (width, natural) in widths.iter_mut().zip(natural) {
         if *width <= 0 {
             *width = natural;
         }
     }
     fit(&mut widths);
-    Ok(widths)
+    Ok(ColumnWidths { widths, automatic })
 }
 fn fit(widths: &mut [i64]) {
     let total: i64 = widths.iter().sum();

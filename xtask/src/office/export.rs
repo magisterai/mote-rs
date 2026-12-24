@@ -41,8 +41,17 @@ impl Application {
     }
 
     /// Word prints comment balloons in a markup pane that shrinks the page, so the
-    /// script hides comments and revisions before exporting.
+    /// script hides comments and revisions before exporting. The script addresses the
+    /// exported document by name, never as the active one: if the package does not
+    /// open, the active document is one that belongs to the user.
     fn script(self, package: &Path, pdf: &Path) -> String {
+        let named = |path: &Path| {
+            path.file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned()
+        };
+        let (name, pdf_name) = (named(package), named(pdf));
         let (package, pdf) = (package.display(), pdf.display());
         match self {
             Self::Word => format!(
@@ -50,22 +59,25 @@ impl Application {
 	set display alerts to alerts none
 	open POSIX file "{package}"
 	delay 1
-	set exported to active document
+	if not (exists document "{name}") then error "the package did not open"
 	try
-		set show revisions and comments of view of active window to false
+		set show revisions and comments of view of active window of document "{name}" to false
 	end try
 	try
-		set show comments of view of active window to false
+		set show comments of view of active window of document "{name}" to false
 	end try
-	save as exported file name "{pdf}" file format format PDF
-	close exported saving no
+	save as document "{name}" file name "{pdf}" file format format PDF
+	repeat with candidate in {{"{name}", "{pdf_name}"}}
+		if exists document (contents of candidate) then close document (contents of candidate) saving no
+	end repeat
 end tell"#
             ),
             Self::PowerPoint => format!(
                 r#"tell application "Microsoft PowerPoint"
 	open POSIX file "{package}"
 	delay 1
-	set exported to active presentation
+	if not (exists presentation "{name}") then error "the package did not open"
+	set exported to presentation "{name}"
 	save exported in POSIX file "{pdf}" as save as PDF
 	close exported saving no
 end tell"#

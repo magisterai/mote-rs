@@ -26,7 +26,11 @@ is not fixed is never narrower than its longest word and the margins of the cell
 The other columns then give what the `width` of the table does not allow for, each in
 proportion to what it has beyond its own longest word; columns that do not fill the
 stated `width` grow in proportion. A table that cannot hold its longest words grows
-to the width of the text, and divides words only if that does not suffice. A fixed
+to the width of the text, and divides words only if that does not suffice. If only
+some columns state a width, the others take what these leave of the `width` of the
+table, each in proportion to its longest line, or that line itself if the table
+states no width. A column that states a width gives way only once the others are as
+narrow as their longest words. A fixed
 table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object

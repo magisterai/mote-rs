@@ -1,0 +1,574 @@
+{
+  "package_sha256": "a48294b7f4fcd81eeecd48534d0b72d02e2d96fac72cc288ccbf7c0f8caee897",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "TABLE COLUMN AUTOMATIC: a column that states no width takes what the columns of a",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "stated width leave of the table. Several such columns share the room in proportion to their lines,",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "and none is narrower than its longest word.",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "Case 0.",
+          "x": 72.0
+        },
+        {
+          "baseline": 163.92,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 163.92,
+          "text": "two",
+          "x": 138.24
+        },
+        {
+          "baseline": 163.92,
+          "text": "incomprehensibility",
+          "x": 272.64
+        },
+        {
+          "baseline": 187.44,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 187.44,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 187.44,
+          "text": "a",
+          "x": 272.64
+        },
+        {
+          "baseline": 207.12,
+          "text": "Case 1.",
+          "x": 72.0
+        },
+        {
+          "baseline": 234.96,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 234.96,
+          "text": "two",
+          "x": 138.24
+        },
+        {
+          "baseline": 234.96,
+          "text": "x",
+          "x": 338.16
+        },
+        {
+          "baseline": 258.48,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 258.48,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 258.48,
+          "text": "a",
+          "x": 338.16
+        },
+        {
+          "baseline": 278.16,
+          "text": "Case 2.",
+          "x": 72.0
+        },
+        {
+          "baseline": 306.0,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 306.0,
+          "text": "two three four five six seven eight nine x",
+          "x": 138.24
+        },
+        {
+          "baseline": 321.12,
+          "text": "ten eleven twelve",
+          "x": 138.24
+        },
+        {
+          "baseline": 344.88,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 344.88,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 344.88,
+          "text": "a",
+          "x": 338.16
+        },
+        {
+          "baseline": 364.56,
+          "text": "Case 3.",
+          "x": 72.0
+        },
+        {
+          "baseline": 392.16,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 392.16,
+          "text": "two x",
+          "x": 138.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 415.92,
+          "text": "a a",
+          "x": 138.24
+        },
+        {
+          "baseline": 435.6,
+          "text": "Case 4.",
+          "x": 72.0
+        },
+        {
+          "baseline": 463.2,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 463.2,
+          "text": "two three four five x",
+          "x": 138.24
+        },
+        {
+          "baseline": 486.96,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 486.96,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 486.96,
+          "text": "a",
+          "x": 237.6
+        },
+        {
+          "baseline": 506.64,
+          "text": "Case 5.",
+          "x": 72.0
+        },
+        {
+          "baseline": 534.24,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 534.24,
+          "text": "two three four five six seven eight nine ten eleven twelve thirteen",
+          "x": 138.24
+        },
+        {
+          "baseline": 534.24,
+          "text": "x",
+          "x": 505.68
+        },
+        {
+          "baseline": 549.6,
+          "text": "fourteen fifteen sixteen seventeen eighteen nineteen twenty more words",
+          "x": 138.24
+        },
+        {
+          "baseline": 573.12,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 573.12,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 573.12,
+          "text": "a",
+          "x": 505.68
+        },
+        {
+          "baseline": 592.8,
+          "text": "Case 6.",
+          "x": 72.0
+        },
+        {
+          "baseline": 620.64,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 620.64,
+          "text": "two",
+          "x": 138.24
+        },
+        {
+          "baseline": 620.64,
+          "text": "three four five six",
+          "x": 184.8
+        },
+        {
+          "baseline": 620.64,
+          "text": "x",
+          "x": 338.16
+        },
+        {
+          "baseline": 644.16,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 644.16,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 644.16,
+          "text": "a",
+          "x": 184.8
+        },
+        {
+          "baseline": 644.16,
+          "text": "a",
+          "x": 338.16
+        },
+        {
+          "baseline": 664.08,
+          "text": "Case 7.",
+          "x": 72.0
+        },
+        {
+          "baseline": 691.68,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 691.68,
+          "text": "two three four five six x",
+          "x": 138.24
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "a a",
+          "x": 138.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "a",
+          "x": 263.28
+        },
+        {
+          "baseline": 106.8,
+          "text": "Case 8.",
+          "x": 72.0
+        },
+        {
+          "baseline": 134.4,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 134.4,
+          "text": "two",
+          "x": 207.12
+        },
+        {
+          "baseline": 134.4,
+          "text": "x",
+          "x": 251.52
+        },
+        {
+          "baseline": 149.52,
+          "text": "three",
+          "x": 207.12
+        },
+        {
+          "baseline": 164.88,
+          "text": "four",
+          "x": 207.12
+        },
+        {
+          "baseline": 180.0,
+          "text": "five",
+          "x": 207.12
+        },
+        {
+          "baseline": 195.12,
+          "text": "six",
+          "x": 207.12
+        },
+        {
+          "baseline": 210.48,
+          "text": "seven",
+          "x": 207.12
+        },
+        {
+          "baseline": 225.6,
+          "text": "eight",
+          "x": 207.12
+        },
+        {
+          "baseline": 240.72,
+          "text": "nine",
+          "x": 207.12
+        },
+        {
+          "baseline": 255.84,
+          "text": "ten",
+          "x": 207.12
+        },
+        {
+          "baseline": 271.2,
+          "text": "eleven",
+          "x": 207.12
+        },
+        {
+          "baseline": 286.32,
+          "text": "twelve",
+          "x": 207.12
+        },
+        {
+          "baseline": 310.08,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 310.08,
+          "text": "a",
+          "x": 207.12
+        },
+        {
+          "baseline": 310.08,
+          "text": "a",
+          "x": 251.52
+        },
+        {
+          "baseline": 329.76,
+          "text": "Case 9.",
+          "x": 72.0
+        },
+        {
+          "baseline": 357.36,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 357.36,
+          "text": "two three",
+          "x": 273.36
+        },
+        {
+          "baseline": 357.36,
+          "text": "x",
+          "x": 350.64
+        },
+        {
+          "baseline": 372.48,
+          "text": "four five six",
+          "x": 273.36
+        },
+        {
+          "baseline": 387.84,
+          "text": "seven eight",
+          "x": 273.36
+        },
+        {
+          "baseline": 402.96,
+          "text": "nine ten",
+          "x": 273.36
+        },
+        {
+          "baseline": 418.08,
+          "text": "eleven",
+          "x": 273.36
+        },
+        {
+          "baseline": 433.44,
+          "text": "twelve",
+          "x": 273.36
+        },
+        {
+          "baseline": 456.96,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 456.96,
+          "text": "a",
+          "x": 273.36
+        },
+        {
+          "baseline": 456.96,
+          "text": "a",
+          "x": 350.64
+        },
+        {
+          "baseline": 476.64,
+          "text": "Case 10.",
+          "x": 72.0
+        },
+        {
+          "baseline": 504.48,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 504.48,
+          "text": "two three four four four four four four four four four four four four",
+          "x": 178.32
+        },
+        {
+          "baseline": 528.0,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 528.0,
+          "text": "a a",
+          "x": 178.32
+        },
+        {
+          "baseline": 528.0,
+          "text": "a",
+          "x": 250.08
+        },
+        {
+          "baseline": 547.68,
+          "text": "Case 11.",
+          "x": 72.0
+        },
+        {
+          "baseline": 575.52,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 575.52,
+          "text": "x",
+          "x": 338.16
+        },
+        {
+          "baseline": 599.04,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 599.04,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 599.04,
+          "text": "a",
+          "x": 338.16
+        },
+        {
+          "baseline": 618.96,
+          "text": "Case 12.",
+          "x": 72.0
+        },
+        {
+          "baseline": 646.56,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 646.56,
+          "text": "x",
+          "x": 156.48
+        },
+        {
+          "baseline": 670.32,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 670.32,
+          "text": "a a",
+          "x": 138.24
+        },
+        {
+          "baseline": 690.0,
+          "text": "Case 13.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "one",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "incomprehensibility unquestionably",
+          "x": 138.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "a",
+          "x": 78.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "a",
+          "x": 138.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "a",
+          "x": 243.84
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

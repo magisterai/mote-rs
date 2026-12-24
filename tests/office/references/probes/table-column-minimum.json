@@ -1,5 +1,5 @@
 {
-  "package_sha256": "755407bb0bc8dbbe70b185d5b55d6f0456e1aebadb7b0f80cb018711a2a8f79a",
+  "package_sha256": "cc37f937d989da34bcd7b1cdd08aee20f6cc202d0e869096fc8da94c9751bffa",
   "pages": [
     {
       "height": 792.0,
@@ -558,12 +558,12 @@
         {
           "baseline": 376.32,
           "text": "two",
-          "x": 166.32
+          "x": 138.24
         },
         {
           "baseline": 376.32,
           "text": "incomprehensibility",
-          "x": 223.2
+          "x": 272.64
         },
         {
           "baseline": 399.84,
@@ -573,12 +573,12 @@
         {
           "baseline": 399.84,
           "text": "b",
-          "x": 166.32
+          "x": 138.24
         },
         {
           "baseline": 399.84,
           "text": "c",
-          "x": 223.2
+          "x": 272.64
         },
         {
           "baseline": 419.52,

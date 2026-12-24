@@ -81,6 +81,7 @@
   "probes/shape-kinds": 0.0,
   "probes/shape-page-foot": 0.004,
   "probes/shape-text": 0.002,
+  "probes/table-column-automatic": 0.015,
   "probes/table-column-minimum": 0.007,
   "probes/table-header-rows": 0.012,
   "probes/table-page-borders": 0.003,

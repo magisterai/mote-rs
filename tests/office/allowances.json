@@ -349,7 +349,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 2.6
+    "vertical": 0.4
   },
   "probes/column-flow": {
     "horizontal": 0.2,
@@ -655,8 +655,16 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/table-column-automatic": {
+    "horizontal": 0.7,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/table-column-minimum": {
-    "horizontal": 3.7,
+    "horizontal": 0.8,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -705,11 +713,11 @@
   },
   "word/01_plain_markdown_basics": {
     "horizontal": 0.1,
-    "marks": 86,
-    "median": 0.5,
+    "marks": 84,
+    "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.8
+    "vertical": 0.2
   },
   "word/02_plain_markdown_longform": {
     "horizontal": 0.1,
@@ -770,10 +778,10 @@
   "word/09_definition_lists": {
     "horizontal": 0.0,
     "marks": 0,
-    "median": 0.4,
+    "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.5
+    "vertical": 0.3
   },
   "word/10_rich_numbering": {
     "horizontal": 0.1,
@@ -837,7 +845,7 @@
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.0
+    "vertical": 0.6
   },
   "word/18_preserve_space": {
     "horizontal": 0.0,
@@ -913,11 +921,11 @@
   },
   "word/27_columns_layout": {
     "horizontal": 0.2,
-    "marks": 80,
+    "marks": 76,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.8
+    "vertical": 0.3
   },
   "word/28_natural_column_balancing": {
     "horizontal": 0.0,
@@ -1049,7 +1057,7 @@
   },
   "word/44_chart_defaults": {
     "horizontal": 1.9,
-    "marks": 105,
+    "marks": 92,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1180,7 +1188,7 @@
     "marks": 154,
     "median": 0.2,
     "page_moves": 0,
-    "unmatched": 8,
+    "unmatched": 4,
     "vertical": 0.5
   },
   "word/61_table_borders": {

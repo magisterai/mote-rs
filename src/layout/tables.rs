@@ -235,6 +235,7 @@ pub(super) fn prepare(
                 explicit: cells::points(attributes.get("width")).unwrap_or(0.0),
                 preferred: whole_twips(intrinsic.preferred + margins[1] + margins[3]),
                 minimum: whole_twips(intrinsic.minimum + margins[1] + margins[3]),
+                widest: whole_twips(intrinsic.widest + margins[1] + margins[3]),
                 longest: whole_twips(intrinsic.longest + margins[1] + margins[3]),
             });
             let borders = borders::resolve(

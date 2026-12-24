@@ -6,6 +6,9 @@ pub(super) struct Constraint {
     pub explicit: f64,
     pub minimum: f64,
     pub preferred: f64,
+    /// The width of the longest line, which a column of no stated width takes beside
+    /// columns that state theirs.
+    pub widest: f64,
     /// The width of the longest word, below which Word narrows no column.
     pub longest: f64,
 }
@@ -14,6 +17,7 @@ pub(super) struct Constraint {
 pub(super) struct Intrinsic {
     pub preferred: f64,
     pub minimum: f64,
+    pub widest: f64,
     pub longest: f64,
 }
 pub(super) fn intrinsic(
@@ -28,6 +32,7 @@ pub(super) fn intrinsic(
     let Intrinsic {
         mut preferred,
         mut minimum,
+        mut widest,
         mut longest,
     } = Intrinsic::default();
     for node in content {
@@ -46,6 +51,7 @@ pub(super) fn intrinsic(
             )?;
             preferred = preferred.max(nested.outer_width() + inset).max(floor);
             minimum = minimum.max(nested.outer_width() + inset).max(floor);
+            widest = widest.max(nested.outer_width() + inset);
             longest = longest.max(nested.least_width + inset);
             continue;
         }
@@ -104,16 +110,19 @@ pub(super) fn intrinsic(
                             }
                         }
                         preferred = preferred.max(line_width + inset);
+                        widest = widest.max(line_width + inset);
                     }
                 }
                 Block::Image(image) => {
                     preferred = preferred.max(image.width + inset).max(floor);
+                    widest = widest.max(image.width + inset);
                     minimum = minimum.max(floor);
                 }
                 Block::Drawing(drawing) => {
                     if let Some(flow) = &drawing.flow {
                         preferred = preferred.max(flow.width + inset);
                         minimum = minimum.max(flow.width + inset);
+                        widest = widest.max(flow.width + inset);
                         longest = longest.max(flow.width + inset);
                     }
                 }
@@ -124,6 +133,7 @@ pub(super) fn intrinsic(
     Ok(Intrinsic {
         preferred,
         minimum,
+        widest,
         longest,
     })
 }
@@ -153,6 +163,9 @@ pub(super) fn resolve(
         available
     };
     if has_explicit {
+        if fits_words && explicit.contains(&0.0) {
+            return fit_automatic(explicit, cells, requested, available);
+        }
         for (explicit, preferred) in explicit.iter_mut().zip(preferred) {
             if *explicit <= 0.0 {
                 *explicit = preferred;
@@ -243,6 +256,59 @@ fn fit_words(stated: Vec<f64>, cells: &[Constraint], requested: f64, available: 
         .zip(&longest)
         .map(|(width, longest)| width - (width - longest) * share)
         .collect()
+}
+/// Gives the columns of no stated width what the others leave of the table, as Word
+/// does: the lines of each if there is room for them, and a share of any room beyond
+/// that in proportion to those lines, or else no less than the longest word of each.
+/// Only then do the columns of a stated width give way.
+fn fit_automatic(
+    stated: Vec<f64>,
+    cells: &[Constraint],
+    requested: f64,
+    available: f64,
+) -> Vec<f64> {
+    let is_automatic = |column: usize| stated[column] <= 0.0;
+    let mut widest = stated.clone();
+    for cell in cells {
+        let columns = cell.column..(cell.column + cell.span).min(stated.len());
+        for column in columns.filter(|column| is_automatic(*column)) {
+            widest[column] = widest[column].max(cell.widest / cell.span as f64);
+        }
+    }
+    let longest = longest_words(&widest, cells);
+    let mut widths: Vec<_> = widest
+        .iter()
+        .zip(&longest)
+        .map(|(widest, longest)| widest.max(*longest))
+        .collect();
+    let total: f64 = widths.iter().sum();
+    let target = if requested > 0.0 { requested } else { total }.min(available);
+    let sum = |widths: &[f64]| -> f64 {
+        let columns = widths.iter().enumerate();
+        columns
+            .filter(|(column, _)| is_automatic(*column))
+            .map(|(_, width)| width)
+            .sum()
+    };
+    let (natural, least) = (sum(&widths), sum(&longest));
+    let room = target - (total - natural);
+    for (column, width) in widths.iter_mut().enumerate() {
+        if !is_automatic(column) {
+            continue;
+        }
+        *width = if room >= natural {
+            *width * room / natural
+        } else if room > least {
+            longest[column] + (*width - longest[column]) * (room - least) / (natural - least)
+        } else {
+            longest[column]
+        };
+    }
+    if room >= least {
+        widths
+    } else {
+        fit_words(widths, cells, requested, available)
+    }
 }
 fn fit(mut widths: Vec<f64>, maximum: f64) -> Vec<f64> {
     let total: f64 = widths.iter().sum();

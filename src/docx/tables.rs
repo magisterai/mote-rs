@@ -40,7 +40,8 @@ pub(super) fn write(
     // Word takes the width and the alignment of a table from the table and
     // not from its style, so both are written on the table.
     let width = tables::styles::table_property(table, &table_style, "width");
-    let widths = grid::widths(table, width, &grid, &grid_defaults, fixed)?;
+    let grid::ColumnWidths { widths, automatic } =
+        grid::widths(table, width, &grid, &grid_defaults, fixed)?;
     let mut output = String::from("<w:tbl><w:tblPr>");
     // A table that names an undeclared style is written as one that names none.
     let style = Some(property_values::text(attributes, "style"))
@@ -143,7 +144,15 @@ pub(super) fn write(
                 .map(values::twips)
                 .transpose()?
                 .or_else(|| (grid_width > 0).then_some(grid_width));
-            if let Some(width) = width {
+            let is_automatic = !attributes.contains_key("width")
+                && automatic
+                    .iter()
+                    .skip(column)
+                    .take(span)
+                    .any(|automatic| *automatic);
+            if is_automatic {
+                output.push_str("<w:tcW w:w=\"0\" w:type=\"auto\"/>");
+            } else if let Some(width) = width {
                 output.push_str(&format!("<w:tcW w:w=\"{width}\" w:type=\"dxa\"/>"));
             }
             if span > 1 {

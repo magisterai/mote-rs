@@ -14,11 +14,20 @@ pub(super) struct StoryPart {
     pub relationships: Option<String>,
 }
 
+/// The properties of a paragraph of negligible height.
+macro_rules! collapsed {
+    () => {
+        concat!(
+            r#"<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>"#,
+            r#"<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>"#
+        )
+    };
+}
 /// Word ends every story and every table cell with a paragraph and inserts one in
 /// the style's spacing after a final table, which native layout does not. The
 /// inserted paragraph is therefore written explicitly, collapsed to a negligible
 /// height, so that it cannot carry the document onto a further page.
-pub(super) const CLOSING_PARAGRAPH: &str = r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>"#;
+pub(super) const CLOSING_PARAGRAPH: &str = concat!("<w:p><w:pPr>", collapsed!(), "</w:pPr></w:p>");
 
 /// Closes the blocks of a story that end with a table. A table cell is closed
 /// by its own writer, since a cell may not be empty either.
@@ -95,7 +104,14 @@ pub(super) fn write(
             close_final_table(&mut body);
             body.push_str(&properties);
         } else {
-            body.push_str(&format!("<w:p><w:pPr>{properties}</w:pPr></w:p>"));
+            // Word gives the paragraph that carries a section break no height, unless
+            // the paragraph follows a table.
+            let height = if body.ends_with("</w:tbl>") {
+                collapsed!()
+            } else {
+                ""
+            };
+            body.push_str(&format!("<w:p><w:pPr>{height}{properties}</w:pPr></w:p>"));
         }
     }
     Ok(body)

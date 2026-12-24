@@ -1,0 +1,101 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+TABLE COLUMN AUTOMATIC: a column that states no width takes what the columns of a stated width leave of the table. Several such columns share the room in proportion to their lines, and none is narrower than its longest word.
+
+Case 0.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell(width = pt(40))[incomprehensibility]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 1.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 2.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[two three four five six seven eight nine ten eleven twelve] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 3.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 4.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[two three four five] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 5.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty more words] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 6.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell[three four five six] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a] #cell[a]]
+]
+
+Case 7.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[two] #cell[three four five six] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a] #cell[a]]
+]
+
+Case 8.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(150))[one] #cell[two three four five six seven eight nine ten eleven twelve] #cell(width = pt(150))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 9.
+
+#table()[
+  #row[#cell(width = pt(195))[one] #cell[two three four five six seven eight nine ten eleven twelve] #cell(width = pt(195))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 10.
+
+#table(width = pt(468))[
+  #row[#cell(width = pt(100))[one] #cell[two] #cell[three] #cell[four four four four four four four four four four four four]]
+  #row[#cell[a] #cell[a] #cell[a] #cell[a]]
+]
+
+Case 11.
+
+#table(width = pt(300))[
+  #row[#cell(width = pt(60))[one] #cell[] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 12.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[] #cell(width = pt(40))[x]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]
+
+Case 13.
+
+#table()[
+  #row[#cell(width = pt(60))[one] #cell[incomprehensibility] #cell(width = pt(40))[unquestionably]]
+  #row[#cell[a] #cell[a] #cell[a]]
+]

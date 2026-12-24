@@ -70,6 +70,11 @@ The stated widths of columns give way to their longest words by the rule of Word
 `layout` is fixed, as the
 [table-column-minimum probe](../../tests/office/probes/table-column-minimum.mote)
 records and the [column width tests](../../tests/table_column_widths.rs) hold.
+A cell of a column that states no width beside others that do is written with an automatic
+width, and native output finds the width by the rule of Word, as the
+[table-column-automatic probe](../../tests/office/probes/table-column-automatic.mote)
+measures. The paragraph that carries a section break after a table is written with a
+height of one point, since Word gives it a line of its own there.
 `indent` and `cell_spacing` affect editable DOCX only; native output warns
 that these properties have no effect. First/last-column regions and column banding
 also remain editable-output capabilities. See the [capture notes](../../tests/fixtures/tables/README.md)
