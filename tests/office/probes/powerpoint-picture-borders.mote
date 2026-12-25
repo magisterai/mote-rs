@@ -1,0 +1,10 @@
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #box(position = { x = inch(1), y = inch(6.5), width = inch(11), height = inch(0.8) }, text = { size = pt(12) })[The border of a picture lies beyond its edges. Its dashes begin at the upper left corner, and are turned over and turned with the picture.]
+  #box(position = { x = inch(1), y = inch(1), width = inch(3), height = inch(2) }, fit = "stretch")[#image("../../cases/assets/mote-logo.png", border = { color = "#1d4ed8", width = pt(4), style = "dashed" })]
+  #box(position = { x = inch(5), y = inch(1), width = inch(3), height = inch(2) }, fit = "stretch")[#image("../../cases/assets/mote-logo.png", border = { color = "#1d4ed8", width = pt(4) })]
+  #box(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) }, fit = "stretch")[#image("../../cases/assets/mote-logo.png", flip_horizontal = true, border = { color = "#1d4ed8", width = pt(4), style = "dotted" })]
+  #box(position = { x = inch(1), y = inch(4), width = inch(3), height = inch(2) }, fit = "stretch")[#image("../../cases/assets/mote-logo.png", flip_vertical = true, border = { color = "#1d4ed8", width = pt(4), style = "dashed" })]
+  #box(position = { x = inch(5), y = inch(4), width = inch(3), height = inch(2) }, fit = "stretch")[#image("../../cases/assets/mote-logo.png", rotation = 20, border = { color = "#1d4ed8", width = pt(4), style = "dashed" })]
+]

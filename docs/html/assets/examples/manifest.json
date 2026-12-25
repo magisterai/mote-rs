@@ -116,18 +116,22 @@
     "images": 1
   },
   "agents-references-shapes-3": {
-    "digest": "ff2ff73b384cb0c7d004114cee047cc1900c47e455a95ad6ed1027a764c5e5c0",
+    "digest": "402cc30c2d32527101d592f7ad300822348e6f59ae9c11b66860b4aa05edf65e",
     "images": 1
   },
   "agents-references-shapes-4": {
-    "digest": "3f05fe4992436e2fac75a84deca456b387d6a81276c1f2d5b01b126b3b1881fe",
+    "digest": "ff2ff73b384cb0c7d004114cee047cc1900c47e455a95ad6ed1027a764c5e5c0",
     "images": 1
   },
   "agents-references-shapes-5": {
-    "digest": "e1428deb1152def4593ab6d62a261af5f42c39cfb35e385983b033bdbddff5e3",
+    "digest": "3f05fe4992436e2fac75a84deca456b387d6a81276c1f2d5b01b126b3b1881fe",
     "images": 1
   },
   "agents-references-shapes-6": {
+    "digest": "e1428deb1152def4593ab6d62a261af5f42c39cfb35e385983b033bdbddff5e3",
+    "images": 1
+  },
+  "agents-references-shapes-7": {
     "digest": "4e67cab5fb809f782f61988df227c87bc4921c29d9290930371db917006b907d",
     "images": 1
   },

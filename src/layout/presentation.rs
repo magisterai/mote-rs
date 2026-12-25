@@ -378,11 +378,7 @@ fn rectangle(bounds: [f64; 4], attributes: &Properties) -> Option<PageOperation>
         let alpha = number(border, "opacity")
             .map(|value| (value.trunc().clamp(0.0, 100.0) * 255.0 / 100.0) as u8)
             .unwrap_or(255);
-        let (dash, cap) = match text(border, "style").as_str() {
-            "dashed" => (vec![4.0 * width, 3.0 * width], LineCap::Flat),
-            "dotted" => (vec![(width / 100.0).max(0.01), 4.0 * width], LineCap::Round),
-            _ => (Vec::new(), LineCap::Flat),
-        };
+        let (dash, cap) = super::painting::dashes(&text(border, "style"), width, LineCap::Flat);
         Some(PathStroke {
             paint: PathPaint { color, alpha },
             width,

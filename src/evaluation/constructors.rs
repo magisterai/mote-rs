@@ -247,7 +247,24 @@ impl Signature {
         {
             return Err(Diagnostic::new(span, "field requires a name"));
         }
+        let stated = ["kind", "outline"].map(|name| arguments.named.contains_key(name));
         let mut attributes = attributes::normalize_arguments(self.kind, arguments, defaults)?;
+        // A shape has one form, and that which it states replaces a default.
+        if self.kind == ElementKind::Shape
+            && attributes.contains_key("kind")
+            && attributes.contains_key("outline")
+        {
+            match stated {
+                [true, false] => attributes.remove("outline"),
+                [false, true] => attributes.remove("kind"),
+                _ => {
+                    return Err(Diagnostic::new(
+                        span,
+                        "shape takes a kind or an outline, not both",
+                    ));
+                }
+            };
+        }
         if self.kind == ElementKind::Math {
             crate::math::normalize(&mut attributes)
                 .map_err(|message| Diagnostic::new(span, message))?;

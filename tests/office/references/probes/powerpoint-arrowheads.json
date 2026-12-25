@@ -1,0 +1,50 @@
+{
+  "package_sha256": "35412bcb91d35d0a59499fa805ba123e11fc322f78f0297d833d53a68c9ff6cd",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 12.48,
+          "text": "Triangle: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.",
+          "x": 36.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 12.48,
+          "text": "Stealth: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.",
+          "x": 36.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 12.48,
+          "text": "Oval: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.",
+          "x": 36.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 12.48,
+          "text": "Diamond: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.",
+          "x": 36.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

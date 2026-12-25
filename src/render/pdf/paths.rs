@@ -47,12 +47,9 @@ pub(super) fn draw(
         objects,
     );
     content.set_parameters(Name(name.as_bytes()));
-    let construct = |content: &mut Content, filling: bool| {
-        content.move_to(
-            rounded(path.points[0][0]),
-            rounded(height - path.points[0][1]),
-        );
-        for point in path.points.iter().skip(1) {
+    let construct = |content: &mut Content, points: &[[f64; 2]], filling: bool| {
+        content.move_to(rounded(points[0][0]), rounded(height - points[0][1]));
+        for point in points.iter().skip(1) {
             if filling {
                 content.line_to(
                     (point[0] * 100000.0).round() as f32 / 100000.0,
@@ -64,10 +61,19 @@ pub(super) fn draw(
         }
         if filling {
             content.line_to(
-                (path.points[0][0] * 100000.0).round() as f32 / 100000.0,
-                ((height - path.points[0][1]) * 100000.0).round() as f32 / 100000.0,
+                (points[0][0] * 100000.0).round() as f32 / 100000.0,
+                ((height - points[0][1]) * 100000.0).round() as f32 / 100000.0,
             );
         } else if path.closed {
+            // A viewer may begin the dashes anew upon a line that only the
+            // closing of the path draws, so that a dashed one is stated.
+            if path
+                .stroke
+                .as_ref()
+                .is_some_and(|stroke| !stroke.dash.is_empty())
+            {
+                content.line_to(rounded(points[0][0]), rounded(height - points[0][1]));
+            }
             content.close_path();
         }
     };
@@ -77,8 +83,11 @@ pub(super) fn draw(
         let [red, green, blue] = color(&fill.color)?
             .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
         content.set_fill_rgb(red, green, blue);
-        construct(content, true);
-        content.fill_nonzero();
+        construct(content, &path.points, true);
+        for contour in &path.further {
+            construct(content, contour, true);
+        }
+        content.fill_even_odd();
     }
     if let Some(stroke) = &path.stroke {
         let [red, green, blue] = color(&stroke.paint.color)?
@@ -92,12 +101,8 @@ pub(super) fn draw(
                 LineCap::Round => pdf_writer::types::LineCapStyle::RoundCap,
                 LineCap::Square => pdf_writer::types::LineCapStyle::ProjectingSquareCap,
             })
-            .set_line_join(if path.closed {
-                pdf_writer::types::LineJoinStyle::RoundJoin
-            } else {
-                pdf_writer::types::LineJoinStyle::MiterJoin
-            });
-        construct(content, false);
+            .set_line_join(pdf_writer::types::LineJoinStyle::RoundJoin);
+        construct(content, &path.points, false);
         content.stroke();
     }
     content.restore_state();
@@ -143,9 +148,22 @@ pub(super) fn draw_rectangle(
             .map(|value| ((f64::from(value) / 255.0 * 1000.0).round() / 1000.0) as f32);
         content
             .set_stroke_rgb(red, green, blue)
-            .set_line_width(rounded(stroke.width));
+            .set_line_width(rounded(stroke.width))
+            .set_line_join(pdf_writer::types::LineJoinStyle::RoundJoin);
         content.set_dash_pattern(stroke.dash.iter().map(|value| rounded(*value)), 0.0);
-        rectangle(content);
+        if stroke.dash.is_empty() {
+            rectangle(content);
+        } else {
+            // The corner at which a viewer begins a rectangle is uncertain. The
+            // dashes begin at the upper left and run clockwise, as in Office.
+            let [left, top, width, depth] = bounds;
+            let (right, bottom) = (left + width, top + depth);
+            content.move_to(rounded(left), rounded(height - top));
+            for [x, y] in [[right, top], [right, bottom], [left, bottom], [left, top]] {
+                content.line_to(rounded(x), rounded(height - y));
+            }
+            content.close_path();
+        }
         content.stroke();
     }
     content.restore_state();

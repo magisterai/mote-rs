@@ -62,7 +62,7 @@ An omitted scale is 100, and any other omitted field is 0. Percentage strings ma
 `%`. `#image("photo.png", width = inch(3), height = inch(2), content = { scale = 120,
 x = 5, rotation = 20 })` has a frame of three inches by two, in which the picture is a
 fifth larger than the frame, stands 0.15 inch to the right, and is turned by 20 degrees.
-The `border` follows the frame, and the `rotation` of the image itself turns the frame
+The `border` lies about the frame, and the `rotation` of the image itself turns the frame
 together with its content.
 
 `crop` has left, top, right and bottom percentages. Cropping fills the original
@@ -88,8 +88,10 @@ drawn alike, at two fifths of their own strength, in DOCX, PPTX, PDF and PNG. If
 opacity and the complement of that transparency.
 
 `border` accepts a length `width`, hex `color`, `opacity` from 0 to 1 or a
-percentage (a number above 1 or a string ending in `%`), and `style`: single, solid, dashed, dotted, or none. DOCX
-retains border style/opacity; native document borders paint a solid opaque line.
+percentage (a number above 1 or a string ending in `%`), and `style`: single, solid, dashed, dotted, or none.
+The border lies wholly beyond the edges of the image, which keeps its size, and in a
+document it takes room in the text. Its dashes begin at the upper left corner of the
+image and run clockwise; they are flipped and turned with it.
 
 `name`, `alt`, `description`, `title`, `style`, and `link` are strings. The Word
 object name prefers name, then title, then its generated media filename. Its

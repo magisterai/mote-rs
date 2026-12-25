@@ -1,4 +1,4 @@
-use super::{LayoutError, PageOperation, style_values};
+use super::{LayoutError, PageOperation, PaintedPath, PathStroke, style_values};
 use crate::{
     drawings::content::ContentPlacement,
     media::{self, ImageCatalog, PreparedImage},
@@ -27,7 +27,10 @@ pub(super) struct ImageBlock {
     pub before: f64,
     pub after: f64,
     pub alignment: String,
-    border: Option<(f64, String)>,
+    border: Option<PathStroke>,
+    /// Whether the picture is turned over from side to side, and from top to
+    /// bottom.
+    flips: [bool; 2],
     link: Option<String>,
 }
 impl ImageBlock {
@@ -72,17 +75,8 @@ impl ImageBlock {
             .and_then(|spacing| spacing.get("after"))
             .and_then(style_values::points)
             .unwrap_or(8.0);
-        let border = media::object(attributes, "border")
-            .filter(|border| media::text(border, "style") != "none")
-            .map(|border| {
-                (
-                    border
-                        .get("width")
-                        .and_then(style_values::points)
-                        .unwrap_or(1.0),
-                    style_values::color(border, "color").unwrap_or_else(|| "D1D5DB".into()),
-                )
-            });
+        let border =
+            media::object(attributes, "border").and_then(super::drawings::geometry::stroke);
         let link = attributes
             .get("link")
             .map(crate::model::Value::to_text)
@@ -98,12 +92,16 @@ impl ImageBlock {
             after,
             alignment: media::image_alignment(attributes),
             border,
+            flips: flips(attributes),
             link,
         })
     }
-    /// The size of the room that the picture takes once it is turned.
+    /// The size of the room that the picture takes with its border, once it is
+    /// turned.
     fn room(&self) -> [f64; 2] {
-        crate::drawings::turned_size([self.width, self.height], self.rotation)
+        let border = self.border.as_ref().map_or(0.0, |stroke| stroke.width);
+        let [.., width, height] = about([0.0, 0.0, self.width, self.height], border);
+        crate::drawings::turned_size([width, height], self.rotation)
     }
     pub fn height(&self) -> f64 {
         self.room()[1]
@@ -138,17 +136,8 @@ impl ImageBlock {
             clip: bounds,
             link: self.link.clone(),
         }))];
-        if let Some((width, color)) = &self.border {
-            if *width <= 0.0 {
-                return Err(LayoutError::InvalidGeometry(
-                    "image border width must be positive",
-                ));
-            }
-            operations.push(PageOperation::OutlineRectangle {
-                bounds,
-                width: *width,
-                color: color.clone(),
-            });
+        if let Some(stroke) = &self.border {
+            operations.push(border(bounds, stroke.clone(), self.flips));
         }
         if self.rotation != 0.0 {
             operations.insert(
@@ -162,6 +151,48 @@ impl ImageBlock {
         }
         Ok(operations)
     }
+}
+pub(super) fn flips(attributes: &Properties) -> [bool; 2] {
+    ["flip_horizontal", "flip_vertical"].map(|name| media::boolean(attributes, name))
+}
+/// Returns the border of a picture with the stated bounds. The dashes begin at
+/// the upper left corner of the picture and run clockwise, and are turned over
+/// with it.
+pub(super) fn border(bounds: [f64; 4], stroke: PathStroke, flips: [bool; 2]) -> PageOperation {
+    let bounds = about(bounds, stroke.width / 2.0);
+    if stroke.dash.is_empty() || flips == [false; 2] {
+        return PageOperation::PaintedRectangle {
+            bounds,
+            fill: None,
+            stroke: Some(stroke),
+        };
+    }
+    let [left, top, width, height] = bounds;
+    let corner = |[across, down]: [bool; 2]| {
+        [
+            left + if across != flips[0] { width } else { 0.0 },
+            top + if down != flips[1] { height } else { 0.0 },
+        ]
+    };
+    PageOperation::Path(PaintedPath {
+        points: [[false, false], [true, false], [true, true], [false, true]]
+            .map(corner)
+            .into(),
+        further: Vec::new(),
+        closed: true,
+        fill: None,
+        stroke: Some(stroke),
+    })
+}
+/// Returns the rectangle that lies about another at the stated distance. Office
+/// draws the border of a picture beyond its edges.
+fn about([left, top, width, height]: [f64; 4], distance: f64) -> [f64; 4] {
+    [
+        left - distance,
+        top - distance,
+        width + 2.0 * distance,
+        height + 2.0 * distance,
+    ]
 }
 pub(super) fn fallback(element: &Element, error: &str) -> Element {
     let source = media::text(&element.attributes, "src");

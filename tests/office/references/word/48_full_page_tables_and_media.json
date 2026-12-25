@@ -1,5 +1,5 @@
 {
-  "package_sha256": "1fec8f016dea95b285b255885701b053ec574ebf4c662b492826b4ed9bffff95",
+  "package_sha256": "a2e38b1d8514ff82b2fe09384e163b22bc8bc9194b4145338b2e8a5e780d838e",
   "pages": [
     {
       "height": 792.0,
@@ -130,7 +130,7 @@
           "x": 387.12
         },
         {
-          "baseline": 424.08,
+          "baseline": 426.24,
           "text": "Figure 1. Relative images should resolve from the source file in both backends.",
           "x": 121.37
         }
@@ -259,5 +259,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

@@ -1,0 +1,108 @@
+{
+  "package_sha256": "a78b50eebb6b306f732ef4cdf2d3522818e6ead4c42b8ed3ef31b9ba360ec014",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 213.36,
+          "text": "T",
+          "x": 657.63
+        },
+        {
+          "baseline": 215.77,
+          "text": "u",
+          "x": 664.27
+        },
+        {
+          "baseline": 218.85,
+          "text": "r",
+          "x": 672.72
+        },
+        {
+          "baseline": 220.69,
+          "text": "n",
+          "x": 677.78
+        },
+        {
+          "baseline": 223.73,
+          "text": "e",
+          "x": 686.11
+        },
+        {
+          "baseline": 226.59,
+          "text": "d",
+          "x": 693.98
+        },
+        {
+          "baseline": 230.22,
+          "text": "a",
+          "x": 705.49
+        },
+        {
+          "baseline": 233.69,
+          "text": "n",
+          "x": 713.48
+        },
+        {
+          "baseline": 236.72,
+          "text": "d",
+          "x": 721.81
+        },
+        {
+          "baseline": 240.35,
+          "text": "f",
+          "x": 733.32
+        },
+        {
+          "baseline": 243.28,
+          "text": "li",
+          "x": 737.9
+        },
+        {
+          "baseline": 245.31,
+          "text": "p",
+          "x": 745.43
+        },
+        {
+          "baseline": 248.39,
+          "text": "p",
+          "x": 753.88
+        },
+        {
+          "baseline": 251.47,
+          "text": "e",
+          "x": 762.33
+        },
+        {
+          "baseline": 254.33,
+          "text": "d",
+          "x": 770.2
+        },
+        {
+          "baseline": 348.24,
+          "text": "Joined by its sides",
+          "x": 28.8
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 481.2,
+          "text": "A panel over the height of the",
+          "x": 28.8
+        },
+        {
+          "baseline": 505.2,
+          "text": "slide",
+          "x": 28.8
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

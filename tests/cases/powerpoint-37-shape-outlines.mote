@@ -1,0 +1,82 @@
+#metadata(title = "Mote Shape Outlines", author = "Mote")
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #shape(position = { x = inch(0.4), y = inch(0.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#003a70",
+    outline = "M 0 0 L 1 0 L 0.8 1 L 0 1 Z")
+  #shape(position = { x = inch(3.2), y = inch(0.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#c2410c", border = { color = "#111827", width = pt(2) },
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+  #shape(position = { x = inch(6.0), y = inch(0.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#c2410c", border = { color = "#111827", width = pt(2) },
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 V 0.75 H 0.75 V 0.25 Z")
+  #shape(position = { x = inch(8.8), y = inch(0.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#15803d", border = { color = "#111827", width = pt(2) },
+    outline = "M 0.5 0 L 0.79 0.9 L 0.02 0.35 L 0.98 0.35 L 0.21 0.9 Z")
+  #shape(position = { x = inch(0.4), y = inch(2.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#7c3aed",
+    outline = "M 0 0 H 0.3 L 0.5 0.5 L 0.3 1 H 0 L 0.2 0.5 Z M 0.45 0 H 0.75 L 0.95 0.5 L 0.75 1 H 0.45 L 0.65 0.5 Z")
+  #shape(position = { x = inch(3.2), y = inch(2.4), width = inch(2.4), height = inch(1.6) },
+    border = { color = "#003a70", width = pt(4) },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+  #shape(position = { x = inch(6.0), y = inch(2.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#fde68a", border = { color = "#003a70", width = pt(4) },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+  #shape(position = { x = inch(8.8), y = inch(2.4), width = inch(2.4), height = inch(1.6) },
+    fill = "#0f766e", rotation = 20, flip_horizontal = true,
+    text = { color = "#ffffff", size = pt(16), alignment = "center", vertical_alignment = "center" },
+    outline = "M 0 0 L 1 0 L 0.8 1 L 0 1 Z")[Turned and flipped]
+  #shape(name = "slanted", position = { x = inch(0.4), y = inch(4.6), width = inch(2.4), height = inch(1.6) },
+    fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) },
+    outline = "M 0.2 0 L 1 0 L 0.8 1 L 0 1 Z")[Joined by its sides]
+  #shape(name = "next", position = { x = inch(5.0), y = inch(4.6), width = inch(2.0), height = inch(1.2) },
+    fill = "#dbeafe",
+    outline = "M 0 0.5 L 0.5 0 L 1 0.5 L 0.5 1 Z")
+  #line(from = { shape = "slanted", side = "right" }, to = { shape = "next", side = "left" }, arrow = "triangle",
+    border = { color = "#111827", width = pt(2) })
+  #shape(position = { x = inch(8.0), y = inch(4.6), width = inch(1.4), height = inch(1.4) },
+    kind = "arc",
+    border = { color = "#c2410c", width = pt(6) }, angles = { start = 180, end = 45 })
+  #shape(position = { x = inch(10.0), y = inch(4.6), width = inch(1.4), height = inch(1.4) },
+    kind = "arc",
+    fill = "#fde68a", border = { color = "#c2410c", width = pt(3) })
+]
+
+#slide()[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(4.4), height = inch(7.5) },
+    fill = "#003a70",
+    text = { color = "#ffffff", size = pt(20), vertical_alignment = "bottom", margin = { left = inch(0.4), bottom = inch(0.4) } },
+    outline = "M 0 0 H 1 L 0.7 1 H 0 Z")[A panel over the height of the slide]
+  #shape(position = { x = inch(0.4), y = inch(0.5), width = inch(2.6), height = inch(1.2) },
+    fill = "#f59e0b",
+    outline = "M 0 0 H 0.3 L 0.5 0.5 L 0.3 1 H 0 L 0.2 0.5 Z M 0.45 0 H 0.75 L 0.95 0.5 L 0.75 1 H 0.45 L 0.65 0.5 Z")
+  #shape(position = { x = inch(4.8), y = inch(0.5), width = inch(2.4), height = inch(1.4) },
+    fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(3), style = "dashed" },
+    outline = "M 0 0.5 C 0 0 1 0 1 0.5 L 0.5 1 Z")
+  #shape(position = { x = inch(7.8), y = inch(0.5), width = inch(2.4), height = inch(1.4) },
+    border = { color = "#1d4ed8", width = pt(4), style = "dotted" },
+    outline = "M 0 1 L 0.25 0 L 0.5 1 L 0.75 0 L 1 1")
+  #shape(position = { x = inch(10.6), y = inch(0.5), width = inch(2.2), height = inch(1.4) },
+    fill = "#fee2e2", border = { color = "#b91c1c", width = pt(9) },
+    outline = "M 0.5 0 L 1 1 L 0.5 0.7 L 0 1 Z")
+  #shape(position = { x = inch(3.4), y = inch(2.3), width = inch(3), height = inch(1.6) },
+    fill = "#f59e0b", opacity = 45, outline = "M 0.2 0 L 1 0 L 0.8 1 L 0 1 Z")
+  #shape(position = { x = inch(7.0), y = inch(2.3), width = inch(2.4), height = inch(1.6) },
+    border = { color = "#0f766e", width = pt(10) }, outline = "M 0 1 L 0.25 0 L 0.5 1 L 0.75 0 L 1 1")
+  #shape(position = { x = inch(10.4), y = inch(2.7), width = inch(1.6), height = inch(0.8) },
+    fill = "#7c3aed", border = { color = "#111827", width = pt(1) },
+    outline = "M -0.2 -0.3 L 1.2 0.1 L 1 1.3 L 0.1 0.9 Z")
+  #shape(position = { x = inch(4.8), y = inch(4.2), width = inch(7.6), height = pt(5) },
+    fill = "#b91c1c", outline = "M 0 0 L 1 0.5 L 0 1 Z")
+  #group(position = { x = inch(4.8), y = inch(4.8), width = inch(4), height = inch(2) }, rotation = 12)[
+    #shape(position = { x = inch(0), y = inch(0), width = inch(1.8), height = inch(2) },
+      fill = "#0f766e", border = { color = "#111827", width = pt(2) }, flip_vertical = true,
+      outline = "M 0 0 H 1 V 1 H 0 Z M 0.3 0.1 Q 0.9 0.1 0.9 0.6 H 0.3 Z")
+    #shape(position = { x = inch(2.2), y = inch(0), width = inch(1.8), height = inch(2) },
+      fill = "#c2410c", border = { color = "#111827", width = pt(2) }, rotation = 30,
+      outline = "M 0.5 0 L 0.79 0.9 L 0.02 0.35 L 0.98 0.35 L 0.21 0.9 Z")
+  ]
+  #shape(position = { x = inch(10), y = inch(4.8), width = inch(2.2), height = inch(1.6) },
+    kind = "arc", border = { color = "#1d4ed8", width = pt(4), style = "dashed" }, angles = { start = 200, end = 110 })
+]

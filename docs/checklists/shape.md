@@ -31,7 +31,7 @@ property has no implied Mote argument or output support.
   the standard lacks the up arrow, which is defined as the down arrow turned over.
 - [x] `kind`, callouts and rectangle variants: rect_callout, round_rect_callout,
   ellipse_callout, snip_rect, round_top_rect, folded_corner, frame.
-- [x] `kind`, arcs, braces and symbols: pie, donut, block_arc, left_brace,
+- [x] `kind`, arcs, braces and symbols: arc, pie, donut, block_arc, left_brace,
   right_brace, star4, star5, heart, lightning_bolt. The text of a pie is set in
   the rectangle `il`, `it`, `ir`, `ib`, as Office sets it; the standard
   exchanges two of the edges.
@@ -41,11 +41,23 @@ property has no implied Mote argument or output support.
 - [x] `tail`: `x` and `y` lengths; the end of the tail of a callout, from the
   origin of the position of the shape; a warning on another kind.
 - [x] `angles`: `start` and `end` in degrees clockwise from the right; the
-  sector of a pie, the arc of a block_arc, and the run of a circular_arrow to
+  sector of a pie, the curve of an arc, the band of a block_arc, and the run of a circular_arrow to
   its head; a warning on another kind.
 - [x] `thickness`: nonnegative length, at most half the shorter side; the ring
   of a donut, the band of a frame and the arc of a block_arc; a warning on
   another kind.
+- [x] `outline`: the path notation of SVG with the commands M, L, H, V, Q, C and Z
+  in capitals, whose coordinates are shares of the frame. DOCX and PPTX write a
+  `custGeom` with one path, the whole frame as its text rectangle, and a
+  connection site at each corner, in the order of the outline, and then in the
+  middle of each straight edge. The fill follows the even-odd rule, as
+  PowerPoint's and Word's exports of the review cases
+  [shape outlines](../../tests/cases/powerpoint-37-shape-outlines.mote) and
+  [shape outlines in a document](../../tests/cases/word-77-shape-outlines.mote)
+  show ([tests](../../tests/shape_outlines.rs)). A shape that states a `kind` as
+  well is refused.
+- [ ] An arc, a relative command, a text rectangle, and a path of its own fill
+  within an `outline`; an outline on an image or on a slot.
 - [x] An adjusting argument writes every adjustment of the preset to DOCX and
   PPTX, those not stated at their defaults, and native output evaluates the
   definition with the same values ([tests](../../tests/shape_presets.rs)).
@@ -65,6 +77,11 @@ property has no implied Mote argument or output support.
 - [x] `margin`: named length fields.
 - [x] `opacity`: number or percentage text; retained as normalized text.
 - [x] `shadow`: color, blur, distance, opacity, angle; retained additional metadata.
+  As Office draws it, the edge of the shadow fades by a normal distribution whose
+  deviation is a third of the blur, about the outline of the shape and its border
+  at the stated distance; a shape without a fill casts the shadow of its border,
+  and the opacity of the shape weakens its shadow
+  ([tests](../../tests/shape_outlines.rs)).
 - [x] `text`: fit (clip/none, shrink/autofit, resize/resize_shape), margin,
   alignment, vertical_alignment, font, span formatting, paragraph and list defaults.
 - [x] A warning where the frame cuts off the text: the lowest glyph outline lies

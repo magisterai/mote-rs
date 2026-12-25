@@ -1,7 +1,8 @@
-//! Connection sites: the points of a preset shape at which a connector meets
-//! its outline, as the `cxnLst` of its definition gives them.
+//! Connection sites: the points of a shape at which a connector meets its
+//! outline. The `cxnLst` of its definition gives those of a preset, and the
+//! corners are those of an outline that the shape states.
 use crate::{
-    layout::drawings::geometry::{preset, rectangle, transform},
+    layout::drawings::geometry::{rectangle, transform, within_frame},
     model::Properties,
     properties::text,
 };
@@ -17,7 +18,7 @@ pub(crate) fn locate(
     endpoint: &Properties,
 ) -> Result<(usize, [f64; 2]), String> {
     let bounds = rectangle(shape);
-    let sites = preset(shape).sites;
+    let sites = within_frame(shape).sites;
     let index = match crate::properties::number(endpoint, "site") {
         Some(number) => {
             let index = number as usize;

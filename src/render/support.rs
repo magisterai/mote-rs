@@ -298,6 +298,7 @@ fn content(
                 allowed.extend([
                     "position",
                     "kind",
+                    "outline",
                     "fill",
                     "border",
                     "rotation",
@@ -775,18 +776,12 @@ fn image_properties(attributes: &Properties, path: &str, warnings: &mut BTreeSet
             "effects",
             &["brightness", "contrast", "grayscale", "transparency"][..],
         ),
-        ("border", &["width", "color", "style"][..]),
+        ("border", &["width", "color", "style", "opacity"][..]),
         ("placement", &["width", "height", "align", "horizontal"][..]),
     ] {
         if let Some(Value::Object(fields)) = attributes.get(group) {
             unknown(fields, allowed, &format!("{path}.{group}"), warnings);
         }
-    }
-    if let Some(Value::Object(border)) = attributes.get("border")
-        && let Some(style) = border.get("style")
-        && matches!(style.to_text().as_str(), "dashed" | "dotted")
-    {
-        warnings.insert(format!("{path}.border.style uses a solid native stroke"));
     }
     if let Some(Value::Object(placement)) = attributes.get("placement")
         && let Some(Value::Object(horizontal)) = placement.get("horizontal")

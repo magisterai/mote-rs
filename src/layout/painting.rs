@@ -81,7 +81,10 @@ impl PageOperation {
                 matrix[4] += horizontal - first * horizontal - third * vertical;
                 matrix[5] += vertical - second * horizontal - fourth * vertical;
             }
-            Self::Path(path) => path.points.iter_mut().for_each(move_point),
+            Self::Path(path) => std::iter::once(&mut path.points)
+                .chain(&mut path.further)
+                .flatten()
+                .for_each(move_point),
             Self::PaintedRectangle { bounds, .. }
             | Self::OutlineRectangle { bounds, .. }
             | Self::PushClip(bounds) => move_bounds(bounds),
@@ -128,10 +131,30 @@ pub struct PathStroke {
     pub dash: Vec<f64>,
     pub cap: LineCap,
 }
-/// A painter-neutral polygon or open polyline in page coordinates.
+/// Returns the dash pattern and the cap of a line of the given style, as Office
+/// draws the presets `dash` and `dot`. A dash is four widths long and a dot is
+/// one, with three widths after each. A round end lies within that length. A
+/// square end is seen only where the line itself ends, and is left out.
+pub(crate) fn dashes(style: &str, width: f64, cap: LineCap) -> (Vec<f64>, LineCap) {
+    let (length, gap) = match style {
+        "dashed" => (4.0 * width, 3.0 * width),
+        "dotted" => (width, 3.0 * width),
+        _ => return (Vec::new(), cap),
+    };
+    if cap == LineCap::Round {
+        let length = (length - width).max(width / 100.0).max(0.01);
+        return (vec![length, gap + width], cap);
+    }
+    (vec![length, gap], LineCap::Flat)
+}
+/// A painter-neutral polygon or open polyline in page coordinates. A fill covers
+/// a point that the polygon encloses an odd number of times, as Office fills a
+/// shape.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PaintedPath {
     pub points: Vec<[f64; 2]>,
+    /// The other contours of an area that has several, each of them closed.
+    pub further: Vec<Vec<[f64; 2]>>,
     pub closed: bool,
     pub fill: Option<PathPaint>,
     pub stroke: Option<PathStroke>,

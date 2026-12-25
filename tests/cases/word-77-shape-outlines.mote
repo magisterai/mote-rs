@@ -1,0 +1,90 @@
+#metadata(title = "Mote Shape Outlines", author = "Mote")
+
+#document(
+  page = { size = "letter" },
+  margin = { top = inch(0.9), right = inch(1), bottom = inch(0.9), left = inch(1) }
+)
+
+# Shape Outlines
+
+A shape may state its own outline, whose coordinates are shares of its frame.
+
+#shape(position = { width = inch(3), height = inch(0.9) }, fill = "#003a70",
+  text = { size = pt(12), color = "#ffffff", vertical_alignment = "center" },
+  outline = "M 0 0 L 1 0 L 0.85 1 L 0 1 Z")[A slanted panel]
+
+An area that lies within two contours is left open, whichever way they run.
+
+#group[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(1.4), height = inch(1) },
+    fill = "#c2410c", border = { color = "#111827", width = pt(1.5) },
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+  #shape(position = { x = inch(1.8), y = inch(0), width = inch(1.4), height = inch(1) },
+    fill = "#c2410c", border = { color = "#111827", width = pt(1.5) },
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 V 0.75 H 0.75 V 0.25 Z")
+  #shape(position = { x = inch(3.6), y = inch(0), width = inch(1.4), height = inch(1) },
+    fill = "#15803d", border = { color = "#111827", width = pt(1.5) },
+    outline = "M 0.5 0 L 0.79 0.9 L 0.02 0.35 L 0.98 0.35 L 0.21 0.9 Z")
+]
+
+A contour that is not closed is a line, and a fill treats it as closed.
+
+#group[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(1.4), height = inch(1) },
+    border = { color = "#003a70", width = pt(3) },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+  #shape(position = { x = inch(1.8), y = inch(0), width = inch(1.4), height = inch(1) },
+    fill = "#fde68a", border = { color = "#003a70", width = pt(3) },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+  #shape(position = { x = inch(3.6), y = inch(0), width = inch(1), height = inch(1) },
+    kind = "arc", border = { color = "#c2410c", width = pt(5) }, angles = { start = 180, end = 45 })
+]
+
+A line joins the corners and the middles of the straight edges.
+
+#group[
+  #shape(name = "slanted", position = { x = inch(0), y = inch(0), width = inch(1.8), height = inch(0.9) },
+    fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) },
+    outline = "M 0.2 0 L 1 0 L 0.8 1 L 0 1 Z")
+  #shape(name = "pointed", position = { x = inch(3.2), y = inch(0), width = inch(1.4), height = inch(0.9) },
+    fill = "#dbeafe", rotation = 20, outline = "M 0 0.5 L 0.5 0 L 1 0.5 L 0.5 1 Z")
+  #line(from = { shape = "slanted", side = "right" }, to = { shape = "pointed", side = "left" },
+    arrow = "triangle", border = { color = "#111827", width = pt(1.5) })
+]
+
+#break()
+
+An outline takes a dashed border, an opacity and a turn as any other shape does.
+
+#group[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(1.9), height = inch(1) },
+    fill = "#f59e0b",
+    outline = "M 0 0 H 0.3 L 0.5 0.5 L 0.3 1 H 0 L 0.2 0.5 Z M 0.45 0 H 0.75 L 0.95 0.5 L 0.75 1 H 0.45 L 0.65 0.5 Z")
+  #shape(position = { x = inch(2.3), y = inch(0), width = inch(1.7), height = inch(1) },
+    fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(3), style = "dashed" },
+    outline = "M 0 0.5 C 0 0 1 0 1 0.5 L 0.5 1 Z")
+  #shape(position = { x = inch(4.4), y = inch(0), width = inch(1.7), height = inch(1) },
+    border = { color = "#1d4ed8", width = pt(4), style = "dotted" },
+    outline = "M 0 1 L 0.25 0 L 0.5 1 L 0.75 0 L 1 1")
+]
+
+#group[
+  #shape(position = { x = inch(0), y = inch(0.1), width = inch(1.7), height = inch(1.1) },
+    fill = "#fee2e2", border = { color = "#b91c1c", width = pt(9) },
+    outline = "M 0.5 0 L 1 1 L 0.5 0.7 L 0 1 Z")
+  #shape(position = { x = inch(1.4), y = inch(0.3), width = inch(2.2), height = inch(0.9) },
+    fill = "#003a70", opacity = 45, outline = "M 0.2 0 L 1 0 L 0.8 1 L 0 1 Z")
+  #shape(position = { x = inch(4), y = inch(0.1), width = inch(1.7), height = inch(1.1) },
+    border = { color = "#0f766e", width = pt(10) }, outline = "M 0 1 L 0.25 0 L 0.5 1 L 0.75 0 L 1 1")
+]
+
+#group(rotation = 12)[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(1.4), height = inch(1.5) },
+    fill = "#0f766e", border = { color = "#111827", width = pt(2) }, flip_vertical = true,
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.3 0.1 Q 0.9 0.1 0.9 0.6 H 0.3 Z")
+  #shape(position = { x = inch(2), y = inch(0), width = inch(1.4), height = inch(1.5) },
+    fill = "#c2410c", border = { color = "#111827", width = pt(2) }, rotation = 30,
+    outline = "M 0.5 0 L 0.79 0.9 L 0.02 0.35 L 0.98 0.35 L 0.21 0.9 Z")
+]
+
+The text after the drawings keeps its place.

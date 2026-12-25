@@ -104,12 +104,14 @@ pub(super) fn write_run(
         framed.size.map(|length| length.round() as i64)
     });
     // The room is that of the frame, however large the picture about it is.
-    let effect_extent = if rotation == 0.0 {
+    let border = border_width(attributes, length_in_drawing_units)? as f64 / 12700.0;
+    let effect_extent = if rotation == 0.0 && border == 0.0 {
         String::new()
     } else {
         let size = [width, height].map(|length| length as f64 / 12700.0);
-        let turned =
-            crate::drawings::turned_size(frame.map(|length| length / 12700.0), own_rotation);
+        // Word cuts off a border for which no room is stated.
+        let framed = frame.map(|length| length / 12700.0 + 2.0 * border);
+        let turned = crate::drawings::turned_size(framed, own_rotation);
         let edge = |axis: usize, side: f64| (size[axis] + side * turned[axis]) / 2.0;
         let room = [edge(0, -1.0), edge(1, -1.0), edge(0, 1.0), edge(1, 1.0)];
         crate::drawings::effect_extent([width, height], rotation, room)
@@ -174,6 +176,20 @@ fn crop_xml(attributes: &Properties) -> String {
         format!("<a:srcRect{fields}/>")
     }
 }
+/// The width of the border of a picture, which lies beyond its edges.
+fn border_width(
+    attributes: &Properties,
+    convert_length: fn(&Value) -> Result<i64, Error>,
+) -> Result<i64, Error> {
+    match media::object(attributes, "border") {
+        Some(border) if media::text(border, "style") != "none" => border
+            .get("width")
+            .map(convert_length)
+            .transpose()
+            .map(|width| width.unwrap_or(12700)),
+        _ => Ok(0),
+    }
+}
 pub(super) fn border_xml(
     attributes: &Properties,
     convert_length: fn(&Value) -> Result<i64, Error>,
@@ -185,11 +201,7 @@ pub(super) fn border_xml(
     if style == "none" {
         return Ok("<a:ln><a:noFill/></a:ln>".into());
     }
-    let width = border
-        .get("width")
-        .map(convert_length)
-        .transpose()?
-        .unwrap_or(12700);
+    let width = border_width(attributes, convert_length)?;
     let color = border
         .get("color")
         .map(values::color)

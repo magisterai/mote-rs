@@ -1,6 +1,7 @@
-use crate::layout::{LineCap, PaintedPath, PathPaint, PathStroke};
+use super::shadow::Shadow;
+use crate::layout::{LineCap, PaintedPath, PathPaint, PathStroke, painting::dashes};
 use crate::{
-    drawings::presets,
+    drawings::{outline::Outline, presets},
     model::{Properties, Unit, Value},
     properties::{self, object, text},
 };
@@ -69,19 +70,12 @@ pub(crate) fn stroke(attributes: &Properties) -> Option<PathStroke> {
     if width <= 0.0 {
         return None;
     }
-    let mut cap = match text(attributes, "cap").as_str() {
+    let cap = match text(attributes, "cap").as_str() {
         "round" => LineCap::Round,
         "square" => LineCap::Square,
         _ => LineCap::Flat,
     };
-    let dash = match text(attributes, "style").as_str() {
-        "dashed" => vec![4.0 * width, 3.0 * width],
-        "dotted" => {
-            cap = LineCap::Round;
-            vec![(width / 100.0).max(0.01), 4.0 * width]
-        }
-        _ => Vec::new(),
-    };
+    let (dash, cap) = dashes(&text(attributes, "style"), width, cap);
     Some(PathStroke {
         paint: paint(attributes, "color", Some("000000"))?,
         width,
@@ -89,9 +83,13 @@ pub(crate) fn stroke(attributes: &Properties) -> Option<PathStroke> {
         cap,
     })
 }
-/// Returns the geometry of the preset of a shape within its frame.
-pub(crate) fn preset(attributes: &Properties) -> presets::Geometry {
+/// Returns the geometry of a shape within its frame: the outline that it
+/// states, or else that of its preset.
+pub(crate) fn within_frame(attributes: &Properties) -> presets::Geometry {
     let bounds = rectangle(attributes);
+    if let Some(outline) = Outline::of(attributes) {
+        return outline.geometry(bounds[2], bounds[3]);
+    }
     presets::geometry(
         &text(attributes, "kind"),
         bounds[2],
@@ -117,14 +115,20 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
             attributes,
         )
     };
-    let geometry = preset(attributes);
-    let mut paths = geometry
-        .paths
-        .first()
-        .and_then(|path| path.contours.first())
-        .map_or_else(Vec::new, |body| shadows(attributes, &place(&body.points)));
+    let geometry = within_frame(attributes);
     let fill = paint(attributes, "fill", None);
     let stroke = object(attributes, "border").and_then(stroke);
+    let mut paths = match (shadow(attributes), geometry.paths.first()) {
+        (Some(shadow), Some(body)) => {
+            let contours: Vec<_> = body
+                .contours
+                .iter()
+                .map(|contour| (place(&contour.points), contour.closed))
+                .collect();
+            shadow.paths(&contours, fill.is_some(), stroke.as_ref())
+        }
+        _ => Vec::new(),
+    };
     for path in &geometry.paths {
         let fill = fill
             .as_ref()
@@ -137,6 +141,7 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
             if fill.is_some() || stroke.is_some() {
                 paths.push(PaintedPath {
                     points: place(&contour.points),
+                    further: Vec::new(),
                     closed: contour.closed,
                     fill,
                     stroke,
@@ -144,17 +149,14 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
             }
             continue;
         }
-        // The painters fill one polygon, so the contours of a path are joined
-        // into one: each returns to the start of the first along the way by
-        // which it left, and the two passes enclose nothing.
-        if let (Some(fill), Some(first)) = (fill, path.contours.first()) {
-            let mut points = Vec::new();
-            for contour in &path.contours {
-                points.extend(&contour.points);
-                points.extend([contour.points[0], first.points[0]]);
-            }
+        if let (Some(fill), [first, further @ ..]) = (fill, &path.contours[..]) {
             paths.push(PaintedPath {
-                points: place(&points),
+                points: place(&first.points),
+                further: further
+                    .iter()
+                    .filter(|contour| contour.points.len() > 2)
+                    .map(|contour| place(&contour.points))
+                    .collect(),
                 closed: true,
                 fill: Some(fill),
                 stroke: None,
@@ -163,6 +165,7 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
         if stroke.is_some() {
             paths.extend(path.contours.iter().map(|contour| PaintedPath {
                 points: place(&contour.points),
+                further: Vec::new(),
                 closed: contour.closed,
                 fill: None,
                 stroke: stroke.clone(),
@@ -218,76 +221,19 @@ pub(crate) fn transform(
         })
         .collect()
 }
-fn shadows(attributes: &Properties, points: &[[f64; 2]]) -> Vec<PaintedPath> {
-    let Some(shadow) = object(attributes, "shadow") else {
-        return Vec::new();
-    };
-    let mut fill = paint(shadow, "color", Some("000000")).unwrap();
-    fill.alpha = alpha(shadow, "opacity", 89);
-    if fill.alpha == 0 {
-        return Vec::new();
-    }
-    let distance = self::points(shadow.get("distance"), 2.0);
+fn shadow(attributes: &Properties) -> Option<Shadow> {
+    let shadow = object(attributes, "shadow")?;
+    let mut paint = paint(shadow, "color", Some("000000"))?;
+    // Office fades the shadow of a shape with its fill.
+    let share = f64::from(alpha(attributes, "opacity", 255)) / 255.0;
+    paint.alpha = (f64::from(alpha(shadow, "opacity", 89)) * share).round() as u8;
+    let distance = points(shadow.get("distance"), 2.0);
     let angle = rotation(shadow, "angle", 270.0) * PI / 180.0;
-    let offset = [distance * angle.cos(), distance * angle.sin()];
-    let blur = self::points(shadow.get("blur"), 4.0).max(0.0);
-    let layers = if blur == 0.0 {
-        1
-    } else {
-        (blur * 2.0).ceil().clamp(2.0, 12.0) as usize
-    };
-    if blur > 0.0 {
-        fill.alpha = ((1.0 - (1.0 - f64::from(fill.alpha) / 255.0).powf(1.0 / layers as f64))
-            * 255.0)
-            .round()
-            .max(1.0) as u8;
-    }
-    let minimum = [
-        points
-            .iter()
-            .map(|point| point[0])
-            .fold(f64::INFINITY, f64::min),
-        points
-            .iter()
-            .map(|point| point[1])
-            .fold(f64::INFINITY, f64::min),
-    ];
-    let maximum = [
-        points
-            .iter()
-            .map(|point| point[0])
-            .fold(f64::NEG_INFINITY, f64::max),
-        points
-            .iter()
-            .map(|point| point[1])
-            .fold(f64::NEG_INFINITY, f64::max),
-    ];
-    (1..=layers)
-        .rev()
-        .map(|layer| {
-            let expansion = blur * layer as f64 / layers as f64;
-            PaintedPath {
-                points: points
-                    .iter()
-                    .map(|point| {
-                        std::array::from_fn(|axis| {
-                            let center = (minimum[axis] + maximum[axis]) / 2.0;
-                            let extent = maximum[axis] - minimum[axis];
-                            let scale = if extent > 0.0 {
-                                1.0 + 2.0 * expansion / extent
-                            } else {
-                                1.0
-                            };
-                            center + (point[axis] - center) * scale + offset[axis]
-                        })
-                    })
-                    .collect(),
-                closed: true,
-                fill: Some(fill.clone()),
-                stroke: None,
-            }
-        })
-        .collect()
+    (paint.alpha > 0).then(|| Shadow {
+        paint,
+        offset: [distance * angle.cos(), distance * angle.sin()],
+        blur: points(shadow.get("blur"), 4.0).max(0.0),
+    })
 }
 
 pub(crate) fn text_rectangle(attributes: &Properties) -> [f64; 4] {
@@ -295,7 +241,7 @@ pub(crate) fn text_rectangle(attributes: &Properties) -> [f64; 4] {
     if bounds[2] <= 0.0 || bounds[3] <= 0.0 {
         return bounds;
     }
-    let [left, top, right, bottom] = preset(attributes).text;
+    let [left, top, right, bottom] = within_frame(attributes).text;
     [
         bounds[0] + left,
         bounds[1] + top,

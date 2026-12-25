@@ -85,27 +85,16 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
     let mut insets = [0.0; 2];
     if let Some(arrow) = object(attributes, "arrow") {
         for (index, prefix, tip, other) in [(1, "end", end, start), (0, "start", start, end)] {
-            let width = marker_dimension(arrow, &[&format!("{prefix}_size"), "size"], stroke.width);
-            let length = marker_dimension(
-                arrow,
-                &[
-                    &format!("{prefix}_length"),
-                    "length",
-                    &format!("{prefix}_size"),
-                    "size",
-                ],
-                stroke.width,
-            );
-            let kind = text(arrow, prefix);
-            insets[index] = stroke_inset(&kind, length);
-            markers.extend(marker(
-                tip,
-                other,
-                &kind,
-                width,
-                length,
-                stroke.paint.clone(),
-            ));
+            let sizes = [format!("{prefix}_size"), "size".into()];
+            let lengths = [format!("{prefix}_length"), "length".into()];
+            let head = Head {
+                kind: text(arrow, prefix),
+                width: MarkerSize::of(arrow, &sizes),
+                length: MarkerSize::of(arrow, &[lengths, sizes].concat()),
+                unit: stroke.width.max(Head::THINNEST_LINE),
+            };
+            insets[index] = head.inset(stroke.paint.alpha == u8::MAX);
+            markers.extend(head.path(tip, other, stroke.paint.clone()));
         }
     }
     let length = (end[0] - start[0]).hypot(end[1] - start[1]);
@@ -119,6 +108,7 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
     if insets[0] + insets[1] < length {
         output.push(PageOperation::Path(PaintedPath {
             points: vec![along(insets[0]), along(length - insets[1])],
+            further: Vec::new(),
             closed: false,
             fill: None,
             stroke: Some(stroke.clone()),
@@ -127,112 +117,111 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
     output.extend(markers.into_iter().map(PageOperation::Path));
     output
 }
-/// Returns how far short of its end a line stops for an arrowhead of `length`.
-/// PowerPoint ends the line at the base of a triangle and at the notch of a
-/// stealth head, so that the narrowing head does not lie over the full width
-/// of the line; an oval or a diamond is centred on the end and covers it.
-fn stroke_inset(kind: &str, length: f64) -> f64 {
-    match kind {
-        "triangle" => length,
-        "stealth" => length * STEALTH_NOTCH,
-        _ => 0.0,
+/// The size of an arrowhead in one direction, of which Office knows three.
+#[derive(Clone, Copy)]
+enum MarkerSize {
+    Small,
+    Medium,
+    Large,
+}
+impl MarkerSize {
+    /// Reads the first of the names that is stated.
+    fn of(attributes: &Properties, names: &[String]) -> Self {
+        let stated = names
+            .iter()
+            .map(|name| text(attributes, name))
+            .find(|value| !value.is_empty());
+        match stated.as_deref() {
+            Some("small" | "sm") => Self::Small,
+            Some("large" | "lg") => Self::Large,
+            _ => Self::Medium,
+        }
+    }
+    /// The length or the width of the head, in units of the head.
+    fn extent(self) -> f64 {
+        match self {
+            Self::Small => 2.0,
+            Self::Medium => 3.0,
+            Self::Large => 5.0,
+        }
+    }
+    /// The distance of the notch of a stealth head of this length from its tip.
+    fn notch(self) -> f64 {
+        match self {
+            Self::Small => 1.0,
+            Self::Medium => 2.0,
+            Self::Large => 3.0,
+        }
     }
 }
-/// The distance of the notch of a stealth head from its tip, as a part of the
-/// length of the head.
-const STEALTH_NOTCH: f64 = 0.62;
-fn marker(
-    tip: [f64; 2],
-    other: [f64; 2],
-    kind: &str,
-    width: f64,
-    marker_length: f64,
-    paint: PathPaint,
-) -> Option<PaintedPath> {
-    if kind.is_empty() || kind == "none" {
-        return None;
-    }
-    let length = (tip[0] - other[0]).hypot(tip[1] - other[1]);
-    let direction = [(tip[0] - other[0]) / length, (tip[1] - other[1]) / length];
-    let base = [
-        tip[0] - direction[0] * marker_length,
-        tip[1] - direction[1] * marker_length,
-    ];
-    let half_width = width * 0.55;
-    let first = [
-        base[0] - direction[1] * half_width,
-        base[1] + direction[0] * half_width,
-    ];
-    let last = [
-        base[0] + direction[1] * half_width,
-        base[1] - direction[0] * half_width,
-    ];
-    let points = match kind {
-        "oval" => (0..24)
-            .map(|index| {
-                let angle = index as f64 * std::f64::consts::TAU / 24.0;
-                if width == marker_length {
-                    return [
-                        tip[0] + angle.cos() * width / 2.0,
-                        tip[1] + angle.sin() * width / 2.0,
-                    ];
-                }
-                [
-                    tip[0] + direction[0] * angle.cos() * marker_length / 2.0
-                        - direction[1] * angle.sin() * width / 2.0,
-                    tip[1]
-                        + direction[1] * angle.cos() * marker_length / 2.0
-                        + direction[0] * angle.sin() * width / 2.0,
-                ]
-            })
-            .collect(),
-        "diamond" => vec![
-            [
-                tip[0] + direction[0] * marker_length / 2.0,
-                tip[1] + direction[1] * marker_length / 2.0,
-            ],
-            [
-                tip[0] - direction[1] * width / 2.0,
-                tip[1] + direction[0] * width / 2.0,
-            ],
-            [
-                tip[0] - direction[0] * marker_length / 2.0,
-                tip[1] - direction[1] * marker_length / 2.0,
-            ],
-            [
-                tip[0] + direction[1] * width / 2.0,
-                tip[1] - direction[0] * width / 2.0,
-            ],
-        ],
-        "stealth" => vec![
-            tip,
-            first,
-            [
-                tip[0] - direction[0] * marker_length * STEALTH_NOTCH,
-                tip[1] - direction[1] * marker_length * STEALTH_NOTCH,
-            ],
-            last,
-        ],
-        _ => vec![tip, first, last],
-    };
-    Some(PaintedPath {
-        points,
-        closed: true,
-        fill: Some(paint),
-        stroke: None,
-    })
+/// The head at one end of a line, with the measures of PowerPoint and Word.
+struct Head {
+    kind: String,
+    width: MarkerSize,
+    length: MarkerSize,
+    /// The width of the line, or that of the thinnest line with a smaller head.
+    unit: f64,
 }
-
-fn marker_dimension(attributes: &Properties, names: &[&str], stroke_width: f64) -> f64 {
-    let value = names
-        .iter()
-        .map(|name| text(attributes, name))
-        .find(|value| !value.is_empty())
-        .unwrap_or_default();
-    let factor = match value.as_str() {
-        "small" | "sm" => 2.0,
-        "large" | "lg" => 5.0,
-        _ => 3.0,
-    };
-    (stroke_width * factor).max(3.0)
+impl Head {
+    /// The heads of lines that are thinner than this, in points, are no smaller.
+    const THINNEST_LINE: f64 = 2.0;
+    /// Returns how far short of its end the line stops. It ends within a triangle
+    /// and at the notch of a stealth head, so that the narrowing head does not
+    /// lie over the full width of the line; an oval or a diamond is centred on
+    /// the end and covers it. A translucent line ends at the base of a triangle,
+    /// where it does not show through.
+    fn inset(&self, opaque: bool) -> f64 {
+        let overlap = if opaque { 0.5 } else { 0.0 };
+        self.unit
+            * match self.kind.as_str() {
+                "triangle" => self.length.extent() - overlap,
+                "stealth" => self.length.notch(),
+                _ => 0.0,
+            }
+    }
+    /// Returns the outline of the head at `tip` of the line that comes from `other`.
+    fn path(&self, tip: [f64; 2], other: [f64; 2], paint: PathPaint) -> Option<PaintedPath> {
+        if self.kind.is_empty() || self.kind == "none" {
+            return None;
+        }
+        let line = (tip[0] - other[0]).hypot(tip[1] - other[1]);
+        let direction = [(tip[0] - other[0]) / line, (tip[1] - other[1]) / line];
+        // The point that lies `back` from the tip and `aside` from the line.
+        let at = |back: f64, aside: f64| {
+            [
+                tip[0] - direction[0] * back - direction[1] * aside,
+                tip[1] - direction[1] * back + direction[0] * aside,
+            ]
+        };
+        let length = self.length.extent() * self.unit;
+        let side = self.width.extent() * self.unit / 2.0;
+        let points = match self.kind.as_str() {
+            "oval" => (0..24)
+                .map(|index| {
+                    let (sine, cosine) = (index as f64 * std::f64::consts::TAU / 24.0).sin_cos();
+                    at(-cosine * length / 2.0, sine * side)
+                })
+                .collect(),
+            "diamond" => vec![
+                at(-length / 2.0, 0.0),
+                at(0.0, side),
+                at(length / 2.0, 0.0),
+                at(0.0, -side),
+            ],
+            "stealth" => vec![
+                tip,
+                at(length, side),
+                at(self.length.notch() * self.unit, 0.0),
+                at(length, -side),
+            ],
+            _ => vec![tip, at(length, side), at(length, -side)],
+        };
+        Some(PaintedPath {
+            points,
+            further: Vec::new(),
+            closed: true,
+            fill: Some(paint),
+            stroke: None,
+        })
+    }
 }

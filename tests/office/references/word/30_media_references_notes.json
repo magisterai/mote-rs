@@ -1,5 +1,5 @@
 {
-  "package_sha256": "ded42534893089b0a497fa921c205adc5994052a41d1d8b7ffd7e94f1233be50",
+  "package_sha256": "4441de00ab53036151c1539b8e527e50dcf8d52988e1d1310a4f30bec2fc9403",
   "pages": [
     {
       "height": 792.0,
@@ -25,32 +25,32 @@
           "x": 72.0
         },
         {
-          "baseline": 376.08,
+          "baseline": 378.24,
           "text": "Figure 2. Linked image with crop and a dashed border.",
           "x": 72.0
         },
         {
-          "baseline": 395.52,
+          "baseline": 397.44,
           "text": "1",
           "x": 154.32
         },
         {
-          "baseline": 395.52,
+          "baseline": 397.44,
           "text": "i",
           "x": 259.2
         },
         {
-          "baseline": 399.6,
+          "baseline": 401.52,
           "text": "Footnote support and endnote support are both emitted.",
           "x": 72.0
         },
         {
-          "baseline": 423.12,
+          "baseline": 425.04,
           "text": "Commented text remains visible with a Word comment range.",
           "x": 72.0
         },
         {
-          "baseline": 469.92,
+          "baseline": 471.84,
           "text": "i This is an endnote.",
           "x": 72.0
         },
@@ -63,5 +63,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

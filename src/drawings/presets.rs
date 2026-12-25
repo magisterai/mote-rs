@@ -51,6 +51,7 @@ pub(crate) const KINDS: &[(&str, &str)] = &[
     ("frame", "frame"),
     ("pie", "pie"),
     ("donut", "donut"),
+    ("arc", "arc"),
     ("block_arc", "blockArc"),
     ("left_brace", "leftBrace"),
     ("right_brace", "rightBrace"),
@@ -68,6 +69,7 @@ const ADJUSTMENTS: &[(&str, &str, &[&str])] = &[
     ("round_rect_callout", "tail", &["adj1", "adj2"]),
     ("ellipse_callout", "tail", &["adj1", "adj2"]),
     ("pie", "angles", &["adj1", "adj2"]),
+    ("arc", "angles", &["adj1", "adj2"]),
     ("block_arc", "angles", &["adj1", "adj2"]),
     ("block_arc", "thickness", &["adj3"]),
     ("circular_arrow", "angles", &["adj4", "adj3"]),
@@ -449,7 +451,7 @@ fn arc(points: &mut Vec<[f64; 2]>, radii: [f64; 2], start: f64, sweep: f64) {
 }
 
 /// Appends a cubic Bézier curve that begins at the last point.
-fn cubic(points: &mut Vec<[f64; 2]>, [first, second, end]: [[f64; 2]; 3]) {
+pub(super) fn cubic(points: &mut Vec<[f64; 2]>, [first, second, end]: [[f64; 2]; 3]) {
     const SEGMENTS: usize = 24;
     let Some(&start) = points.last() else {
         return;

@@ -266,7 +266,12 @@ fn validate_plan(plan: &DocumentTextPlan) -> Result<(), RenderError> {
                 }
                 crate::layout::PageOperation::Path(path) => {
                     if path.points.len() < if path.closed { 3 } else { 2 }
-                        || path.points.iter().flatten().any(|value| !value.is_finite())
+                        || path.further.iter().any(|contour| contour.len() < 3)
+                        || std::iter::once(&path.points)
+                            .chain(&path.further)
+                            .flatten()
+                            .flatten()
+                            .any(|value| !value.is_finite())
                     {
                         return Err(RenderError::Invalid("invalid painted path geometry".into()));
                     }

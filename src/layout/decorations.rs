@@ -179,6 +179,7 @@ impl TextDecoration {
         upper.extend(lower.into_iter().rev());
         super::PaintedPath {
             points: upper,
+            further: Vec::new(),
             closed: true,
             stroke: None,
             fill: Some(super::PathPaint {

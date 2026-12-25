@@ -73,8 +73,9 @@ upright rectangle about its frame if the object is turned.</li>
 <p><code>kind</code> names one of the preset shapes of DrawingML, each of which the table
 gives beside the preset that defines it. The aliases <code>rect</code>, <code>rounded</code>, and
 <code>oval</code> normalize to <code>rectangle</code>, <code>round_rect</code>, and <code>ellipse</code>. An omitted kind
-remains omitted in the model and uses rectangle geometry in output. Optional
-<code>name</code> accepts a string or number and becomes text.</p>
+remains omitted in the model and uses rectangle geometry in output, unless the
+shape states an <a href="#outlines">outline</a> of its own. Optional <code>name</code> accepts a string
+or number and becomes text.</p>
 <div class="table-wrap"><table><thead><tr><th>Family</th><th>Kinds, each with its preset where the names differ</th></tr></thead><tbody>
 <tr><td>Basic</td><td><code>rectangle</code> (rect), <code>round_rect</code> (roundRect), <code>ellipse</code>, <code>triangle</code>, <code>right_triangle</code> (rtTriangle), <code>diamond</code>, <code>parallelogram</code>, <code>trapezoid</code>, <code>pentagon</code>, <code>hexagon</code>, <code>octagon</code>, <code>plus</code>, <code>cloud</code></td></tr>
 <tr><td>Flowchart</td><td><code>terminator</code>, <code>document</code>, <code>predefined_process</code>, <code>manual_input</code>, <code>preparation</code>, <code>delay</code>, <code>off_page_connector</code> and <code>stored_data</code> (flowChartOnlineStorage); the others are the presets <code>flowChart</code> with the name of the kind</td></tr>
@@ -82,7 +83,7 @@ remains omitted in the model and uses rectangle geometry in output. Optional
 <tr><td>Arrows</td><td><code>right_arrow</code>, <code>left_arrow</code>, <code>up_arrow</code>, <code>down_arrow</code>, <code>left_right_arrow</code>, <code>notched_right_arrow</code>, <code>chevron</code>, <code>home_plate</code>, <code>circular_arrow</code></td></tr>
 <tr><td>Callouts</td><td><code>rect_callout</code> (wedgeRectCallout), <code>round_rect_callout</code> (wedgeRoundRectCallout), <code>ellipse_callout</code> (wedgeEllipseCallout)</td></tr>
 <tr><td>Rectangle variants</td><td><code>snip_rect</code> (snip1Rect), <code>round_top_rect</code> (round2SameRect), <code>folded_corner</code>, <code>frame</code></td></tr>
-<tr><td>Arcs and rings</td><td><code>pie</code>, <code>donut</code>, <code>block_arc</code></td></tr>
+<tr><td>Arcs and rings</td><td><code>arc</code>, <code>pie</code>, <code>donut</code>, <code>block_arc</code></td></tr>
 <tr><td>Braces</td><td><code>left_brace</code>, <code>right_brace</code></td></tr>
 <tr><td>Symbols</td><td><code>star4</code>, <code>star5</code>, <code>heart</code>, <code>lightning_bolt</code></td></tr>
 </tbody></table>
@@ -106,8 +107,8 @@ tail ends below the left half of the frame. The tail turns and flips with the
 shape.</p>
 <p><code>angles</code> is a table of the numbers <code>start</code> and <code>end</code>, in degrees clockwise from
 the right, each of which may be text with a <code>deg</code> suffix. A <code>pie</code> is the sector
-from <code>start</code> clockwise to <code>end</code>, a <code>block_arc</code> the arc so bounded, and a
-<code>circular_arrow</code> runs from <code>start</code> clockwise to its head at <code>end</code>. An angle that
+from <code>start</code> clockwise to <code>end</code>, an <code>arc</code> the curve of that sector, a <code>block_arc</code>
+the band so bounded, and a <code>circular_arrow</code> runs from <code>start</code> clockwise to its head at <code>end</code>. An angle that
 is omitted keeps the default of the preset.</p>
 <p><code>thickness</code> is a nonnegative length, at most half the shorter side of the
 shape: the width of the ring of a <code>donut</code>, of the band of a <code>frame</code>, or of the
@@ -118,6 +119,44 @@ arc of a <code>block_arc</code>.</p>
        kind = &quot;pie&quot;, angles = {start = 270, end = 180}, fill = &quot;#28734f&quot;)
 <span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
        kind = &quot;donut&quot;, thickness = pt(<span class="token-number">8</span>), fill = &quot;#28734f&quot;)</code></pre></div>
+<h3 id="outlines">Outlines<a class="anchor" href="#outlines" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>An <strong>outline</strong> is the form of a shape that no kind gives. The string <code>outline</code>
+states it in the path notation of SVG, as a sequence of commands, each a capital
+letter followed by its coordinates. A <strong>contour</strong> begins with the command <code>M</code> and
+ends with the command <code>Z</code>, or where the next contour begins.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Coordinates</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>M</code></td><td>x y</td><td>A contour begins at the point</td></tr>
+<tr><td><code>L</code></td><td>x y</td><td>A line to the point</td></tr>
+<tr><td><code>H</code></td><td>x</td><td>A horizontal line</td></tr>
+<tr><td><code>V</code></td><td>y</td><td>A vertical line</td></tr>
+<tr><td><code>Q</code></td><td>x y, x y</td><td>A quadratic Bézier curve: its control point and its end</td></tr>
+<tr><td><code>C</code></td><td>x y, x y, x y</td><td>A cubic Bézier curve: its two control points and its end</td></tr>
+<tr><td><code>Z</code></td><td>none</td><td>The contour is closed by a line to its start</td></tr>
+</tbody></table>
+</div>
+<p>A coordinate is a share of the frame: <code>0 0</code> is its upper left corner and <code>1 1</code>
+its lower right corner. A point may lie outside the frame. The outline therefore
+takes the size of the frame, and the thickness of the border is unchanged by it.
+Spaces or commas separate the coordinates. A command may be followed by the
+coordinates of several segments; those after the first point of <code>M</code> are lines.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       fill = &quot;#003a70&quot;, outline = &quot;M 0 0 L 1 0 L 0.85 1 L 0 1 Z&quot;)[A slanted panel]
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       fill = &quot;<span class="token-directive">#c2410c</span>&quot;,
+       outline = &quot;M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z&quot;)
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">3</span>), <span class="token-property">y</span> = inch(<span class="token-number">2.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       border = {width = pt(<span class="token-number">3</span>), color = &quot;#003a70&quot;},
+       outline = &quot;M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0&quot;)</code></pre></div>
+<p>The fill covers a point that the contours enclose an odd number of times, so that
+a contour within another leaves a hole, whichever way it runs. A contour that is
+not closed is filled as if it were, and its border is an open line. The text has
+the whole of the frame.</p>
+<p>A shape takes a <code>kind</code> or an <code>outline</code>, and compilation fails if it states both. A
+stated one replaces the other if a scoped default gives that. An outline fails to
+compile if it holds another command, a small letter among them, if a command
+lacks a coordinate, if a contour does not begin with <code>M</code>, or if it has no
+segment.</p>
+<h3 id="appearance">Appearance<a class="anchor" href="#appearance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><code>fill</code> is a color. <code>border</code> uses the image-border fields <code>width</code>, <code>color</code>, <code>style</code>,
 and <code>opacity</code>. Styles are <code>single</code>, <code>solid</code>, <code>dashed</code>, <code>dotted</code>, or <code>none</code>.
 <code>rotation</code> accepts a number or string with an optional <code>deg</code> suffix, removed in
@@ -164,7 +203,9 @@ shape rules. <code>cap</code> accepts <code>flat</code>, <code>round</code>, or 
 <code>side</code> of it, <code>top</code>, <code>bottom</code>, <code>left</code> or <code>right</code>, or a <code>site</code> number. The end
 then lies at a connection site of the shape: one of the points that the
 DrawingML definition of its kind gives, at which a connector meets the
-outline. A <code>side</code> takes the site nearest the middle of that side of the frame
+outline. The sites of a shape that states its outline are its corners, in the
+order in which the outline states them, and after them the middles of its
+straight edges. A <code>side</code> takes the site nearest the middle of that side of the frame
 among those that face within an eighth of a turn of that way, or among all the
 sites where none faces so; a <code>site</code> counts the sites from zero in the order of
 the definition. The site turns and flips with the shape. Normalization replaces the
@@ -197,7 +238,7 @@ explicitly construct paragraphs when the shape body requires paragraph structure
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="document-constructors.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Document constructors in Lua</span></a><a class="pager-next" href="charts.html"><span class="pager-label">Next</span><span class="pager-title">Charts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/drawings.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#shapes">Shapes</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-connector-ends">Lines and connector ends</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#shapes">Shapes</a></li><li class="toc-level-3"><a href="#outlines">Outlines</a></li><li class="toc-level-3"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-connector-ends">Lines and connector ends</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -243,8 +284,9 @@ object stands:
 `kind` names one of the preset shapes of DrawingML, each of which the table
 gives beside the preset that defines it. The aliases `rect`, `rounded`, and
 `oval` normalize to `rectangle`, `round_rect`, and `ellipse`. An omitted kind
-remains omitted in the model and uses rectangle geometry in output. Optional
-`name` accepts a string or number and becomes text.
+remains omitted in the model and uses rectangle geometry in output, unless the
+shape states an [outline](#outlines) of its own. Optional `name` accepts a string
+or number and becomes text.
 
 | Family | Kinds, each with its preset where the names differ |
 | --- | --- |
@@ -254,7 +296,7 @@ remains omitted in the model and uses rectangle geometry in output. Optional
 | Arrows | `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`, `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate`, `circular_arrow` |
 | Callouts | `rect_callout` (wedgeRectCallout), `round_rect_callout` (wedgeRoundRectCallout), `ellipse_callout` (wedgeEllipseCallout) |
 | Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
-| Arcs and rings | `pie`, `donut`, `block_arc` |
+| Arcs and rings | `arc`, `pie`, `donut`, `block_arc` |
 | Braces | `left_brace`, `right_brace` |
 | Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
 
@@ -283,8 +325,8 @@ shape.
 
 `angles` is a table of the numbers `start` and `end`, in degrees clockwise from
 the right, each of which may be text with a `deg` suffix. A `pie` is the sector
-from `start` clockwise to `end`, a `block_arc` the arc so bounded, and a
-`circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
+from `start` clockwise to `end`, an `arc` the curve of that sector, a `block_arc`
+the band so bounded, and a `circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
 is omitted keeps the default of the preset.
 
 `thickness` is a nonnegative length, at most half the shorter side of the
@@ -299,6 +341,53 @@ arc of a `block_arc`.
 #shape(position = {x = inch(6), y = inch(1), width = inch(1), height = inch(1)},
        kind = "donut", thickness = pt(8), fill = "#28734f")
 ```
+
+### Outlines
+
+An **outline** is the form of a shape that no kind gives. The string `outline`
+states it in the path notation of SVG, as a sequence of commands, each a capital
+letter followed by its coordinates. A **contour** begins with the command `M` and
+ends with the command `Z`, or where the next contour begins.
+
+| Command | Coordinates | Meaning |
+| --- | --- | --- |
+| `M` | x y | A contour begins at the point |
+| `L` | x y | A line to the point |
+| `H` | x | A horizontal line |
+| `V` | y | A vertical line |
+| `Q` | x y, x y | A quadratic Bézier curve: its control point and its end |
+| `C` | x y, x y, x y | A cubic Bézier curve: its two control points and its end |
+| `Z` | none | The contour is closed by a line to its start |
+
+A coordinate is a share of the frame: `0 0` is its upper left corner and `1 1`
+its lower right corner. A point may lie outside the frame. The outline therefore
+takes the size of the frame, and the thickness of the border is unchanged by it.
+Spaces or commas separate the coordinates. A command may be followed by the
+coordinates of several segments; those after the first point of `M` are lines.
+
+```mote
+#shape(position = {x = inch(1), y = inch(1), width = inch(3), height = inch(1)},
+       fill = "#003a70", outline = "M 0 0 L 1 0 L 0.85 1 L 0 1 Z")[A slanted panel]
+#shape(position = {x = inch(1), y = inch(2.5), width = inch(1), height = inch(1)},
+       fill = "#c2410c",
+       outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+#shape(position = {x = inch(3), y = inch(2.5), width = inch(2), height = inch(1)},
+       border = {width = pt(3), color = "#003a70"},
+       outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+```
+
+The fill covers a point that the contours enclose an odd number of times, so that
+a contour within another leaves a hole, whichever way it runs. A contour that is
+not closed is filled as if it were, and its border is an open line. The text has
+the whole of the frame.
+
+A shape takes a `kind` or an `outline`, and compilation fails if it states both. A
+stated one replaces the other if a scoped default gives that. An outline fails to
+compile if it holds another command, a small letter among them, if a command
+lacks a coordinate, if a contour does not begin with `M`, or if it has no
+segment.
+
+### Appearance
 
 `fill` is a color. `border` uses the image-border fields `width`, `color`, `style`,
 and `opacity`. Styles are `single`, `solid`, `dashed`, `dotted`, or `none`.
@@ -360,7 +449,9 @@ An end may instead name a shape of the same slide or group with `shape`, and a
 `side` of it, `top`, `bottom`, `left` or `right`, or a `site` number. The end
 then lies at a connection site of the shape: one of the points that the
 DrawingML definition of its kind gives, at which a connector meets the
-outline. A `side` takes the site nearest the middle of that side of the frame
+outline. The sites of a shape that states its outline are its corners, in the
+order in which the outline states them, and after them the middles of its
+straight edges. A `side` takes the site nearest the middle of that side of the frame
 among those that face within an eighth of a turn of that way, or among all the
 sites where none faces so; a `site` counts the sites from zero in the order of
 the definition. The site turns and flips with the shape. Normalization replaces the

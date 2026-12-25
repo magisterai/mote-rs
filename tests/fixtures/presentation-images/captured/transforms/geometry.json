@@ -186,10 +186,10 @@
     {
       "kind": "painted_rectangle",
       "bounds": [
-        20,
-        50,
-        120,
-        80
+        19.0,
+        49.0,
+        122.0,
+        82.0
       ],
       "fill": null,
       "stroke": {
@@ -312,10 +312,10 @@
     {
       "kind": "painted_rectangle",
       "bounds": [
-        197.5,
-        210,
-        105.0,
-        70
+        196.75,
+        209.25,
+        106.5,
+        71.5
       ],
       "fill": null,
       "stroke": {
@@ -323,10 +323,10 @@
         "alpha": 178,
         "width": 1.5,
         "dash": [
-          0.015,
-          6
+          1.5,
+          4.5
         ],
-        "cap": "Round"
+        "cap": "Flat"
       }
     },
     {

@@ -203,7 +203,7 @@ fn a_definition_fills_its_paths_lighter_and_darker_and_joins_their_contours() {
     let stroked: Vec<_> = donut.iter().filter(|path| path.stroke.is_some()).collect();
     assert_eq!((filled.len(), stroked.len()), (1, 2));
     assert!(filled[0].stroke.is_none());
-    assert!(filled[0].points.len() > stroked[0].points.len() + stroked[1].points.len());
+    assert_eq!(filled[0].further.len(), 1);
 }
 
 #[test]
@@ -214,7 +214,7 @@ fn an_adjusting_argument_warns_on_a_kind_that_it_does_not_adjust() {
     assert_eq!(
         planned(&document).warnings,
         [
-            "content[0].slide[0].shape.angles has an effect only on a pie, block_arc or circular_arrow shape",
+            "content[0].slide[0].shape.angles has an effect only on a pie, arc, block_arc or circular_arrow shape",
             "content[0].slide[0].shape.angles.middle is retained without a presentation output effect",
             "content[0].slide[0].shape.corner_radius has an effect only on a round_rect shape",
             "content[0].slide[0].shape.tail has an effect only on a rect_callout, round_rect_callout or ellipse_callout shape",

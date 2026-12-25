@@ -49,7 +49,7 @@
   },
   "powerpoint/07_shapes_lines": {
     "horizontal": 0.9,
-    "marks": 3672,
+    "marks": 1443,
     "median": 0.9,
     "page_moves": 0,
     "unmatched": 0,
@@ -57,7 +57,7 @@
   },
   "powerpoint/08_text_autofit": {
     "horizontal": 583.2,
-    "marks": 3321,
+    "marks": 1277,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 4,
@@ -113,7 +113,7 @@
   },
   "powerpoint/15_image_transforms": {
     "horizontal": 0.9,
-    "marks": 2080,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -201,7 +201,7 @@
   },
   "powerpoint/26_table_borders": {
     "horizontal": 0.9,
-    "marks": 26,
+    "marks": 22,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -273,7 +273,7 @@
   },
   "powerpoint/35_turned_objects": {
     "horizontal": 1.3,
-    "marks": 4,
+    "marks": 0,
     "median": 0.7,
     "page_moves": 0,
     "unmatched": 0,
@@ -281,11 +281,19 @@
   },
   "powerpoint/36_image_content": {
     "horizontal": 0.0,
-    "marks": 3254,
+    "marks": 2774,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.1
+  },
+  "powerpoint/37_shape_outlines": {
+    "horizontal": 1.1,
+    "marks": 0,
+    "median": 0.6,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.1
   },
   "probes/automatic-line-height": {
     "horizontal": 0.0,
@@ -567,6 +575,30 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/picture-borders": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-arrowheads": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-border-dashes": {
+    "horizontal": 0.0,
+    "marks": 30,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.1
+  },
   "probes/powerpoint-break-opportunities": {
     "horizontal": 0.0,
     "marks": 0,
@@ -582,6 +614,14 @@
     "page_moves": 0,
     "unmatched": 1,
     "vertical": 2.1
+  },
+  "probes/powerpoint-picture-borders": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/powerpoint-shape-kinds": {
     "horizontal": 0.4,
@@ -654,6 +694,14 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/table-border-dashes": {
+    "horizontal": 0.1,
+    "marks": 114,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
   },
   "probes/table-column-automatic": {
     "horizontal": 0.7,
@@ -945,11 +993,11 @@
   },
   "word/30_media_references_notes": {
     "horizontal": 0.1,
-    "marks": 1523,
+    "marks": 1372,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.3
+    "vertical": 0.4
   },
   "word/31_reference_parity": {
     "horizontal": 0.2,
@@ -1041,7 +1089,7 @@
   },
   "word/42_editable_drawingml_shapes": {
     "horizontal": 0.5,
-    "marks": 1615,
+    "marks": 48,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 5,
@@ -1265,7 +1313,7 @@
   },
   "word/70_drawings_in_text": {
     "horizontal": 0.2,
-    "marks": 2570,
+    "marks": 1726,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1305,7 +1353,7 @@
   },
   "word/75_turned_objects": {
     "horizontal": 0.3,
-    "marks": 2,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1313,10 +1361,18 @@
   },
   "word/76_image_content": {
     "horizontal": 0.1,
-    "marks": 2792,
-    "median": 0.2,
+    "marks": 1372,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "word/77_shape_outlines": {
+    "horizontal": 0.0,
+    "marks": 5,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
   }
 }

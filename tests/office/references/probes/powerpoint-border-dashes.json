@@ -1,0 +1,52 @@
+{
+  "package_sha256": "d53097b3e9ec71265b0e0773bd6d44e33728fc0d3f9b3526e4c714a292c0835c",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 53.04,
+          "text": "Box",
+          "x": 36.0
+        },
+        {
+          "baseline": 53.04,
+          "text": "Box",
+          "x": 302.4
+        },
+        {
+          "baseline": 53.04,
+          "text": "Shape",
+          "x": 576.0
+        },
+        {
+          "baseline": 294.24,
+          "text": "One",
+          "x": 43.2
+        },
+        {
+          "baseline": 294.24,
+          "text": "Two",
+          "x": 259.2
+        },
+        {
+          "baseline": 366.24,
+          "text": "Three",
+          "x": 43.2
+        },
+        {
+          "baseline": 366.24,
+          "text": "Four",
+          "x": 259.2
+        },
+        {
+          "baseline": 464.64,
+          "text": "A dash is four widths long and a dot one, with three widths after each. A round end lies within that length. The border of a table begins half its width before the corner.",
+          "x": 36.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

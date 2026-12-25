@@ -1,0 +1,58 @@
+{
+  "package_sha256": "d89a792a70b0a2ed3b68725f4dc668331632faeac62f69608dd0ac165e0acaa6",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 80.4,
+          "text": "Shape Outlines",
+          "x": 72.0
+        },
+        {
+          "baseline": 102.48,
+          "text": "A shape may state its own outline, whose coordinates are shares of its frame.",
+          "x": 72.0
+        },
+        {
+          "baseline": 151.44,
+          "text": "A slanted panel",
+          "x": 72.0
+        },
+        {
+          "baseline": 198.48,
+          "text": "An area that lies within two contours is left open, whichever way they run.",
+          "x": 72.0
+        },
+        {
+          "baseline": 301.68,
+          "text": "A contour that is not closed is a line, and a fill treats it as closed.",
+          "x": 72.0
+        },
+        {
+          "baseline": 404.88,
+          "text": "A line joins the corners and the middles of the straight edges.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 75.36,
+          "text": "An outline takes a dashed border, an opacity and a turn as any other shape does.",
+          "x": 72.0
+        },
+        {
+          "baseline": 448.08,
+          "text": "The text after the drawings keeps its place.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

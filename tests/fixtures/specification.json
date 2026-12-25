@@ -592,14 +592,18 @@
     },
     {
       "example": "drawings/4",
-      "model": "drawings-2"
+      "model": "drawings-outlines"
     },
     {
       "example": "drawings/5",
-      "model": "drawings-3"
+      "model": "drawings-2"
     },
     {
       "example": "drawings/6",
+      "model": "drawings-3"
+    },
+    {
+      "example": "drawings/7",
       "model": "drawings-connection"
     },
     {
@@ -12784,6 +12788,244 @@
                   "text": "8pt",
                   "unit": "pt",
                   "value": 8.0
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "drawings-outlines": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "fill": "#003a70",
+            "outline": "M 0 0 L 1 0 L 0.85 1 L 0 1 Z",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "A slanted panel"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "fill": "#c2410c",
+            "outline": "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "2.5in",
+                "unit": "in",
+                "value": 2.5
+              }
+            }
+          },
+          "category": "block",
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "border": {
+              "color": "#003a70",
+              "width": {
+                "text": "3pt",
+                "unit": "pt",
+                "value": 3.0
+              }
+            },
+            "outline": "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "x": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              },
+              "y": {
+                "text": "2.5in",
+                "unit": "in",
+                "value": 2.5
+              }
+            }
+          },
+          "category": "block",
+          "kind": "shape"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "fill": "#003a70",
+                "outline": "M 0 0 L 1 0 L 0.85 1 L 0 1 Z",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "3in",
+                    "unit": "in",
+                    "value": 3.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A slanted panel"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "fill": "#c2410c",
+                "outline": "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "2.5in",
+                    "unit": "in",
+                    "value": 2.5
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "border": {
+                  "color": "#003a70",
+                  "width": {
+                    "text": "3pt",
+                    "unit": "pt",
+                    "value": 3.0
+                  }
+                },
+                "outline": "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "x": {
+                    "text": "3in",
+                    "unit": "in",
+                    "value": 3.0
+                  },
+                  "y": {
+                    "text": "2.5in",
+                    "unit": "in",
+                    "value": 2.5
+                  }
                 }
               },
               "category": "block",

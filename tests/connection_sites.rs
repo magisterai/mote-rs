@@ -4,7 +4,7 @@
 use mote::{layout::PageOperation, render, source::FileAssetResolver};
 use std::path::Path;
 
-const KINDS: [&str; 48] = [
+const KINDS: [&str; 49] = [
     "rectangle",
     "round_rect",
     "ellipse",
@@ -45,6 +45,7 @@ const KINDS: [&str; 48] = [
     "folded_corner",
     "frame",
     "pie",
+    "arc",
     "donut",
     "block_arc",
     "left_brace",

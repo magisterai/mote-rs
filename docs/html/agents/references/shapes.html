@@ -63,7 +63,8 @@ one drawing.</p>
 <li>The <code>position</code> argument is required. It gives <code>width</code> and <code>height</code>, and
 optionally <code>x</code> and <code>y</code>.</li>
 <li>The <code>kind</code> argument is <code>rectangle</code>, the default, or one of the
-<a href="#kinds">kinds</a> below.</li>
+<a href="#kinds">kinds</a> below. A form that no kind gives is stated as an
+<a href="#outlines">outline</a> instead.</li>
 <li>The <code>corner_radius</code> argument is a length, such as <code>pt(6)</code>, giving the corner
 of a <code>round_rect</code>. If the argument is omitted, the corner is a sixth of the
 shorter side, so a small tag and a large card receive different corners; a
@@ -92,7 +93,7 @@ with a point) and <code>circular_arrow</code>.</li>
 <li>Callouts: <code>rect_callout</code>, <code>round_rect_callout</code> and <code>ellipse_callout</code>.</li>
 <li>Rectangle variants: <code>snip_rect</code> (one corner cut), <code>round_top_rect</code> (a tab),
 <code>folded_corner</code> (a note) and <code>frame</code>.</li>
-<li>Arcs and rings: <code>pie</code>, <code>donut</code> and <code>block_arc</code>.</li>
+<li>Arcs and rings: <code>arc</code> (a curve with a border), <code>pie</code>, <code>donut</code> and <code>block_arc</code>.</li>
 <li>Braces and symbols: <code>left_brace</code>, <code>right_brace</code>, <code>star4</code>, <code>star5</code>, <code>heart</code>
 and <code>lightning_bolt</code>.</li>
 </ul>
@@ -101,8 +102,8 @@ and <code>lightning_bolt</code>.</li>
 <li>The <code>tail</code> argument, <code>{ x, y }</code>, is the point at which the tail of a callout
 ends, measured as the <code>x</code> and <code>y</code> of the position are.</li>
 <li>The <code>angles</code> argument, <code>{ start, end }</code>, is in degrees clockwise from the
-right. A <code>pie</code> is the sector from <code>start</code> clockwise to <code>end</code>, a <code>block_arc</code>
-the arc so bounded, and a <code>circular_arrow</code> runs from <code>start</code> to its head at
+right. A <code>pie</code> is the sector from <code>start</code> clockwise to <code>end</code>, an <code>arc</code> its
+curve, a <code>block_arc</code> the band so bounded, and a <code>circular_arrow</code> runs from <code>start</code> to its head at
 <code>end</code>.</li>
 <li>The <code>thickness</code> argument is a length: the width of the ring of a <code>donut</code>, of
 the band of a <code>frame</code>, or of the arc of a <code>block_arc</code>.</li>
@@ -120,6 +121,32 @@ the band of a <code>frame</code>, or of the arc of a <code>block_arc</code>.</li
     fill = &quot;#059669&quot;)
 ]</code></pre></div>
 <div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-2-1.png" srcset="../../assets/examples/agents-references-shapes-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<h2 id="outlines">Outlines<a class="anchor" href="#outlines" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>outline</code> argument gives a shape any other form, in the path notation of SVG:
+<code>M x y</code> begins a contour, <code>L x y</code>, <code>H x</code> and <code>V y</code> draw lines,
+<code>Q x y x y</code> and <code>C x y x y x y</code> draw Bézier curves, and <code>Z</code> closes the contour.
+Only capital letters are accepted, and an arc is written as curves.</p>
+<p>A coordinate is a share of the frame, not a length: <code>0 0</code> is its upper left corner
+and <code>1 1</code> its lower right corner.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<span class="token-directive">#slide</span>[
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0</span>), <span class="token-property">y</span> = inch(<span class="token-number">0</span>), <span class="token-property">width</span> = inch(<span class="token-number">5</span>), <span class="token-property">height</span> = inch(<span class="token-number">7.5</span>) },
+    fill = &quot;#003a70&quot;, outline = &quot;M 0 0 H 1 L 0.75 1 H 0 Z&quot;)
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) },
+    fill = &quot;<span class="token-directive">#c2410c</span>&quot;,
+    outline = &quot;M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z&quot;)
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">9</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) },
+    border = { width = pt(<span class="token-number">3</span>), color = &quot;#003a70&quot; },
+    outline = &quot;M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0&quot;)
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-3-1.png" srcset="../../assets/examples/agents-references-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>The first shape is a slanted panel, the second a square with a square hole, and
+the third an open line.</li>
+<li>A contour within another leaves a hole.</li>
+<li>A shape takes a <code>kind</code> or an <code>outline</code>, not both. The text of the shape has the
+whole of the frame.</li>
+</ul>
 <h2 id="placement">Placement<a class="anchor" href="#placement" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>In a document, a shape or a group <strong>without</strong> <code>x</code> and <code>y</code> stands in the text: it
 takes the room of its frame between the paragraphs about it, and moves with
@@ -137,7 +164,7 @@ them.</p>
 
 <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.6</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
   fill = &quot;<span class="token-directive">#dcfce7</span>&quot;, text = { size = pt(<span class="token-number">10</span>), vertical_alignment = &quot;center&quot; })[Both stages are funded.]</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-3-1.png" srcset="../../assets/examples/agents-references-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-4-1.png" srcset="../../assets/examples/agents-references-shapes-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <ul>
 <li>The objects of a group are measured from the corner of the group. A group in
 the text is as wide and as tall as its objects reach from that corner;
@@ -157,7 +184,7 @@ belongs in a margin or behind text with a low <code>opacity</code>.</p>
   fill = &quot;<span class="token-directive">#fde68a</span>&quot;,
   opacity = 35
 )</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-4-1.png" srcset="../../assets/examples/agents-references-shapes-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-5-1.png" srcset="../../assets/examples/agents-references-shapes-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>On a slide every object is placed: <code>x</code> and <code>y</code> are measured from the top-left
 corner of the slide, and are zero where omitted.</p>
 <p>A <code>#box</code> belongs to a slide alone, and a box in a document fails to compile. A
@@ -186,7 +213,7 @@ of text that exceeds the shape:</p>
     cap = &quot;round&quot;
   )
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-5-1.png" srcset="../../assets/examples/agents-references-shapes-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-6-1.png" srcset="../../assets/examples/agents-references-shapes-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The <code>arrow</code> argument is the marker at the end, one of <code>triangle</code>, <code>stealth</code>,
 <code>diamond</code>, <code>oval</code> and <code>none</code>, or a table <code>{ start = "oval", end = "triangle" }</code>
 giving both ends. The <code>cap</code> argument is <code>flat</code>, <code>round</code> or <code>square</code>. In a document
@@ -206,12 +233,12 @@ moved. A <code>site</code> number selects one of the sites of the shape directly
   <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> },
     to = { shape = &quot;validate&quot;, side = &quot;left&quot; }, arrow = &quot;triangle&quot;)
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-6-1.png" srcset="../../assets/examples/agents-references-shapes-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-shapes-7-1.png" srcset="../../assets/examples/agents-references-shapes-7-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 </article>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="charts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Charts</span></a><a class="pager-next" href="gantt.html"><span class="pager-label">Next</span><span class="pager-title">Gantt charts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/shapes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-shape">A shape</a></li><li class="toc-level-2"><a href="#kinds">Kinds</a></li><li class="toc-level-2"><a href="#placement">Placement</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-arrows">Lines and arrows</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-shape">A shape</a></li><li class="toc-level-2"><a href="#kinds">Kinds</a></li><li class="toc-level-2"><a href="#outlines">Outlines</a></li><li class="toc-level-2"><a href="#placement">Placement</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-arrows">Lines and arrows</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -244,7 +271,8 @@ one drawing.
 - The `position` argument is required. It gives `width` and `height`, and
   optionally `x` and `y`.
 - The `kind` argument is `rectangle`, the default, or one of the
-  [kinds](#kinds) below.
+  [kinds](#kinds) below. A form that no kind gives is stated as an
+  [outline](#outlines) instead.
 - The `corner_radius` argument is a length, such as `pt(6)`, giving the corner
   of a `round_rect`. If the argument is omitted, the corner is a sixth of the
   shorter side, so a small tag and a large card receive different corners; a
@@ -273,7 +301,7 @@ one drawing.
 - Callouts: `rect_callout`, `round_rect_callout` and `ellipse_callout`.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
-- Arcs and rings: `pie`, `donut` and `block_arc`.
+- Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
 - Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`
   and `lightning_bolt`.
 
@@ -282,8 +310,8 @@ Three arguments adjust particular kinds, and warn on any other kind.
 - The `tail` argument, `{ x, y }`, is the point at which the tail of a callout
   ends, measured as the `x` and `y` of the position are.
 - The `angles` argument, `{ start, end }`, is in degrees clockwise from the
-  right. A `pie` is the sector from `start` clockwise to `end`, a `block_arc`
-  the arc so bounded, and a `circular_arrow` runs from `start` to its head at
+  right. A `pie` is the sector from `start` clockwise to `end`, an `arc` its
+  curve, a `block_arc` the band so bounded, and a `circular_arrow` runs from `start` to its head at
   `end`.
 - The `thickness` argument is a length: the width of the ring of a `donut`, of
   the band of a `frame`, or of the arc of a `block_arc`.
@@ -302,6 +330,36 @@ Three arguments adjust particular kinds, and warn on any other kind.
     fill = "#059669")
 ]
 ```
+
+## Outlines
+
+The `outline` argument gives a shape any other form, in the path notation of SVG:
+`M x y` begins a contour, `L x y`, `H x` and `V y` draw lines,
+`Q x y x y` and `C x y x y x y` draw Bézier curves, and `Z` closes the contour.
+Only capital letters are accepted, and an arc is written as curves.
+
+A coordinate is a share of the frame, not a length: `0 0` is its upper left corner
+and `1 1` its lower right corner.
+
+```mote
+#presentation(size = "wide")
+#slide[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
+    fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
+  #shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
+    fill = "#c2410c",
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+  #shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
+    border = { width = pt(3), color = "#003a70" },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+]
+```
+
+- The first shape is a slanted panel, the second a square with a square hole, and
+  the third an open line.
+- A contour within another leaves a hole.
+- A shape takes a `kind` or an `outline`, not both. The text of the shape has the
+  whole of the frame.
 
 ## Placement
 

@@ -18,17 +18,19 @@ pub(super) fn draw(
     clip: Option<&Mask>,
 ) -> Result<(), RenderError> {
     let mut builder = PathBuilder::new();
-    for (index, point) in path.points.iter().enumerate() {
-        let horizontal = (point[0] * scale) as f32;
-        let vertical = (point[1] * scale) as f32;
-        if index == 0 {
-            builder.move_to(horizontal, vertical)
-        } else {
-            builder.line_to(horizontal, vertical)
+    for contour in std::iter::once(&path.points).chain(&path.further) {
+        for (index, point) in contour.iter().enumerate() {
+            let horizontal = (point[0] * scale) as f32;
+            let vertical = (point[1] * scale) as f32;
+            if index == 0 {
+                builder.move_to(horizontal, vertical)
+            } else {
+                builder.line_to(horizontal, vertical)
+            }
         }
-    }
-    if path.closed {
-        builder.close();
+        if path.closed {
+            builder.close();
+        }
     }
     let Some(geometry) = builder.finish() else {
         return Ok(());
@@ -39,7 +41,7 @@ pub(super) fn draw(
         pixels.fill_path(
             &geometry,
             &paint(fill)?,
-            FillRule::Winding,
+            FillRule::EvenOdd,
             Transform::identity(),
             clip,
         );
@@ -79,9 +81,7 @@ pub(super) fn draw(
             }
             fill_stroke(pixels, builder, &stroke.paint, clip)?;
         } else {
-            for [start, end] in segments {
-                dashed(pixels, start, end, stroke, scale, clip)?;
-            }
+            dashed(pixels, &path.points, path.closed, stroke, scale, clip)?;
         }
     }
     Ok(())
@@ -168,33 +168,119 @@ fn segment(
     }
     builder.close();
 }
-fn dashed(
+/// Draws a solid border, whose middle lies upon the edges of the rectangle and
+/// whose edges lie between pixels. The corners are rounded, as those of a path.
+fn frame(
     pixels: &mut Pixmap,
-    start: [f64; 2],
-    end: [f64; 2],
+    [left, top, width, height]: [f64; 4],
     stroke: &PathStroke,
     scale: f64,
     clip: Option<&Mask>,
 ) -> Result<(), RenderError> {
-    let length = (end[0] - start[0]).hypot(end[1] - start[1]);
-    for (position, next) in super::dashes::segments(length, &stroke.dash)? {
-        let first =
-            std::array::from_fn(|axis| start[axis] + (end[axis] - start[axis]) * position / length);
-        let last =
-            std::array::from_fn(|axis| start[axis] + (end[axis] - start[axis]) * next / length);
-        if first[0] == last[0] || first[1] == last[1] {
-            crisp(pixels, first, last, stroke, scale, clip)?;
+    let line = (stroke.width * scale).round().max(1.0);
+    let edge = |value: f64| (value * scale - line / 2.0).round();
+    let outer = [left, top, left + width, top + height].map(edge);
+    let outer = [outer[0], outer[1], outer[2] + line, outer[3] + line];
+    let mut builder = PathBuilder::new();
+    // The control points of a quarter of a circle.
+    let (radius, control) = (line / 2.0, line / 2.0 * (1.0 - 0.5522847498307936));
+    let corners = [
+        ([outer[0], outer[1]], [1.0, 0.0], [0.0, 1.0]),
+        ([outer[2], outer[1]], [0.0, 1.0], [-1.0, 0.0]),
+        ([outer[2], outer[3]], [-1.0, 0.0], [0.0, -1.0]),
+        ([outer[0], outer[3]], [0.0, -1.0], [1.0, 0.0]),
+    ];
+    for (index, (corner, ahead, back)) in corners.into_iter().enumerate() {
+        let at = |direction: [f64; 2], distance: f64| {
+            [0, 1].map(|axis| (corner[axis] + direction[axis] * distance) as f32)
+        };
+        let [start, first, second, end] = [
+            at(back, radius),
+            at(back, control),
+            at(ahead, control),
+            at(ahead, radius),
+        ];
+        if index == 0 {
+            builder.move_to(start[0], start[1]);
         } else {
-            let mut builder = PathBuilder::new();
-            segment(
-                &mut builder,
-                [first, last],
-                stroke.width,
-                scale,
-                [stroke.cap; 2],
-            );
-            fill_stroke(pixels, builder, &stroke.paint, clip)?;
+            builder.line_to(start[0], start[1]);
         }
+        builder.cubic_to(first[0], first[1], second[0], second[1], end[0], end[1]);
+    }
+    builder.close();
+    let inner = [
+        outer[0] + line,
+        outer[1] + line,
+        outer[2] - line,
+        outer[3] - line,
+    ]
+    .map(|value| value as f32);
+    if let Some(inner) = tiny_skia::Rect::from_ltrb(inner[0], inner[1], inner[2], inner[3]) {
+        builder.push_rect(inner);
+    }
+    if let Some(path) = builder.finish() {
+        pixels.fill_path(
+            &path,
+            &paint(&stroke.paint)?,
+            FillRule::EvenOdd,
+            Transform::identity(),
+            clip,
+        );
+    }
+    Ok(())
+}
+/// Draws the dashes of a stroke, of which the pattern runs on from one segment
+/// to the next, so that a dash may turn a corner and follow a curve.
+fn dashed(
+    pixels: &mut Pixmap,
+    points: &[[f64; 2]],
+    closed: bool,
+    stroke: &PathStroke,
+    scale: f64,
+    clip: Option<&Mask>,
+) -> Result<(), RenderError> {
+    let returning = closed.then(|| [points[points.len() - 1], points[0]]);
+    let mut remaining = points
+        .windows(2)
+        .map(|pair| [pair[0], pair[1]])
+        .chain(returning)
+        .map(|[start, end]| (start, end, (end[0] - start[0]).hypot(end[1] - start[1])))
+        .filter(|(.., length)| *length > 0.0)
+        .collect::<Vec<_>>()
+        .into_iter()
+        .peekable();
+    let length = remaining.clone().map(|(.., length)| length).sum();
+    // The way along the path at which the present segment begins.
+    let mut begun = 0.0;
+    for (first, last) in super::dashes::segments(length, &stroke.dash)? {
+        let mut parts: Vec<[[f64; 2]; 2]> = Vec::new();
+        while let Some(&(start, end, length)) = remaining.peek() {
+            let place = |along: f64| -> [f64; 2] {
+                let share = ((along - begun) / length).clamp(0.0, 1.0);
+                std::array::from_fn(|axis| start[axis] + (end[axis] - start[axis]) * share)
+            };
+            if first < begun + length {
+                parts.push([place(first), place(last)]);
+            }
+            if last < begun + length {
+                break;
+            }
+            begun += length;
+            remaining.next();
+        }
+        if let [[start, end]] = parts[..]
+            && (start[0] == end[0] || start[1] == end[1])
+        {
+            crisp(pixels, start, end, stroke, scale, clip)?;
+            continue;
+        }
+        let mut builder = PathBuilder::new();
+        for (index, ends) in parts.iter().enumerate() {
+            let cap = |free: bool| if free { stroke.cap } else { LineCap::Round };
+            let caps = [cap(index == 0), cap(index + 1 == parts.len())];
+            segment(&mut builder, *ends, stroke.width, scale, caps);
+        }
+        fill_stroke(pixels, builder, &stroke.paint, clip)?;
     }
     Ok(())
 }
@@ -207,9 +293,7 @@ fn crisp(
     clip: Option<&Mask>,
 ) -> Result<(), RenderError> {
     let source = color(&stroke.paint.color)?;
-    let steps =
-        (((end[0] - start[0]).abs().max((end[1] - start[1]).abs())) * scale).ceil() as usize;
-    if steps == 0 {
+    if start == end {
         return Ok(());
     }
     let radius = (stroke.width * scale / 2.0).max(0.5);
@@ -263,22 +347,19 @@ fn crisp(
         }
         return Ok(());
     }
-    for step in 0..=steps {
-        let center: [f64; 2] = std::array::from_fn(|axis| {
-            (start[axis] + (end[axis] - start[axis]) * step as f64 / steps as f64) * scale
-        });
-        for row in ((center[1] - radius).round() as i64).max(0)
-            ..=((center[1] + radius).round() as i64).min(i64::from(pixels.height()) - 1)
-        {
-            for column in ((center[0] - radius).round() as i64).max(0)
-                ..=((center[0] + radius).round() as i64).min(i64::from(pixels.width()) - 1)
-            {
-                if (column as f64 + 0.5 - center[0]).powi(2)
-                    + (row as f64 + 0.5 - center[1]).powi(2)
-                    > radius * radius
-                {
-                    continue;
-                }
+    // Each pixel is painted once, so that a translucent line stays translucent.
+    let [first, last] = [start, end].map(|point| point.map(|value| value * scale));
+    let least = [0, 1].map(|axis| first[axis].min(last[axis]));
+    let most = [0, 1].map(|axis| first[axis].max(last[axis]));
+    let limits = [pixels.width(), pixels.height()].map(i64::from);
+    let from = [0, 1].map(|axis| ((least[axis] - radius).floor() as i64).max(0));
+    let until = [0, 1].map(|axis| ((most[axis] + radius).ceil() as i64).min(limits[axis]));
+    for row in from[1]..until[1] {
+        for column in from[0]..until[0] {
+            let middle = [column as f64 + 0.5, row as f64 + 0.5];
+            let away =
+                [0, 1].map(|axis| middle[axis] - middle[axis].clamp(least[axis], most[axis]));
+            if away[0].hypot(away[1]) <= radius {
                 let offset = row as usize * pixels.width() as usize + column as usize;
                 blend(pixels, offset, source, stroke.paint.alpha, clip);
             }
@@ -329,24 +410,15 @@ pub(super) fn draw_rectangle(
     if let Some(stroke) = stroke {
         let [left, top, width, height] = bounds;
         if stroke.dash.is_empty() {
-            let line = stroke.width.max(1.0 / scale);
-            for rectangle in [
-                [left, top, width, line],
-                [left, top + height - line, width, line],
-                [left, top, line, height],
-                [left + width - line, top, line, height],
-            ] {
-                fill_rectangle(pixels, rectangle, &stroke.paint)?;
-            }
+            frame(pixels, bounds, stroke, scale, clip)?;
         } else {
-            for [start, end] in [
-                [[left, top], [left + width, top]],
-                [[left + width, top], [left + width, top + height]],
-                [[left + width, top + height], [left, top + height]],
-                [[left, top + height], [left, top]],
-            ] {
-                dashed(pixels, start, end, stroke, scale, clip)?;
-            }
+            let corners = [
+                [left, top],
+                [left + width, top],
+                [left + width, top + height],
+                [left, top + height],
+            ];
+            dashed(pixels, &corners, true, stroke, scale, clip)?;
         }
     }
     Ok(())

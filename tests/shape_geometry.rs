@@ -23,11 +23,24 @@ fn preset_paths_transforms_shadows_and_anchor_flow_match_captures() {
         let plan = render::plan(&document, &resolver, None).unwrap();
         let paths:Vec<_>=plan.output.pages.iter().map(|page| page.operations.iter().filter_map(|operation| {
             let PageOperation::Path(path)=operation else {return None};
-            Some(json!({"points":path.points,"closed":path.closed,"fill":path.fill.as_ref().map(|paint|json!({"color":paint.color,"alpha":paint.alpha})),"stroke":path.stroke.as_ref().map(|stroke|json!({"color":stroke.paint.color,"alpha":stroke.paint.alpha,"width":stroke.width,"dash":stroke.dash,"cap":format!("{:?}",stroke.cap)}))}))
+            let mut written = json!({"points":path.points,"closed":path.closed,"fill":path.fill.as_ref().map(|paint|json!({"color":paint.color,"alpha":paint.alpha})),"stroke":path.stroke.as_ref().map(|stroke|json!({"color":stroke.paint.color,"alpha":stroke.paint.alpha,"width":stroke.width,"dash":stroke.dash,"cap":format!("{:?}",stroke.cap)}))});
+            if !path.further.is_empty() { written["further"] = json!(path.further); }
+            Some(written)
         }).collect::<Vec<_>>()).collect();
         let expected: serde_json::Value =
             serde_json::from_slice(&fs::read(folder.join("paths.json")).unwrap()).unwrap();
-        capture::compare(&json!(paths), &expected, case);
+        if capture::refreshing() {
+            if capture::mismatch(&json!(paths), &expected, case).is_some() {
+                capture::replace_json_recorded(
+                    &folder,
+                    "capture.json",
+                    "paths.json",
+                    &json!(paths),
+                );
+            }
+        } else {
+            capture::compare(&json!(paths), &expected, case);
+        }
         let pages = render::paint_png(&plan.output, &Default::default())
             .unwrap()
             .output;
@@ -69,16 +82,21 @@ fn preset_paths_transforms_shadows_and_anchor_flow_match_captures() {
                 }
             }
             let mean = sum as f64 / count.max(1) as f64;
+            let (maximum_limit, mean_limit, edge_limit) = if case == "presets" {
+                (112, 1.0, 90)
+            } else {
+                (56, 12.0, 0)
+            };
+            if capture::refreshing() {
+                if maximum > maximum_limit || mean > mean_limit || high_difference > edge_limit {
+                    capture::replace_recorded(&folder, "capture.json", &name, &page.bytes);
+                }
+                continue;
+            }
+            assert!(maximum <= maximum_limit, "{case}: maximum {maximum}");
+            assert!(mean <= mean_limit, "{case}: mean {mean}");
             assert!(
-                maximum <= if case == "presets" { 112 } else { 56 },
-                "{case}: maximum {maximum}"
-            );
-            assert!(
-                mean <= if case == "presets" { 1.0 } else { 12.0 },
-                "{case}: mean {mean}"
-            );
-            assert!(
-                high_difference <= if case == "presets" { 90 } else { 0 },
+                high_difference <= edge_limit,
                 "{case}: {high_difference} edge pixels"
             );
         }
@@ -95,18 +113,21 @@ fn path_painters_reject_invalid_geometry_before_writing_output() {
     for path in [
         PaintedPath {
             points: vec![[0.0, 0.0]],
+            further: Vec::new(),
             closed: true,
             fill: None,
             stroke: None,
         },
         PaintedPath {
             points: vec![[f64::NAN, 0.0], [1.0, 1.0]],
+            further: Vec::new(),
             closed: false,
             fill: None,
             stroke: None,
         },
         PaintedPath {
             points: vec![[0.0, 0.0], [1.0, 1.0]],
+            further: Vec::new(),
             closed: false,
             fill: None,
             stroke: Some(PathStroke {
@@ -154,6 +175,7 @@ fn raster_dash_patterns_reject_unbounded_work_before_traversal() {
         for operation in [
             PageOperation::Path(PaintedPath {
                 points: vec![rule.start, rule.end],
+                further: Vec::new(),
                 closed: false,
                 fill: None,
                 stroke: Some(stroke.clone()),

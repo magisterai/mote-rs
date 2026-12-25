@@ -23,7 +23,8 @@ one drawing.
 - The `position` argument is required. It gives `width` and `height`, and
   optionally `x` and `y`.
 - The `kind` argument is `rectangle`, the default, or one of the
-  [kinds](#kinds) below.
+  [kinds](#kinds) below. A form that no kind gives is stated as an
+  [outline](#outlines) instead.
 - The `corner_radius` argument is a length, such as `pt(6)`, giving the corner
   of a `round_rect`. If the argument is omitted, the corner is a sixth of the
   shorter side, so a small tag and a large card receive different corners; a
@@ -52,7 +53,7 @@ one drawing.
 - Callouts: `rect_callout`, `round_rect_callout` and `ellipse_callout`.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
-- Arcs and rings: `pie`, `donut` and `block_arc`.
+- Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
 - Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`
   and `lightning_bolt`.
 
@@ -61,8 +62,8 @@ Three arguments adjust particular kinds, and warn on any other kind.
 - The `tail` argument, `{ x, y }`, is the point at which the tail of a callout
   ends, measured as the `x` and `y` of the position are.
 - The `angles` argument, `{ start, end }`, is in degrees clockwise from the
-  right. A `pie` is the sector from `start` clockwise to `end`, a `block_arc`
-  the arc so bounded, and a `circular_arrow` runs from `start` to its head at
+  right. A `pie` is the sector from `start` clockwise to `end`, an `arc` its
+  curve, a `block_arc` the band so bounded, and a `circular_arrow` runs from `start` to its head at
   `end`.
 - The `thickness` argument is a length: the width of the ring of a `donut`, of
   the band of a `frame`, or of the arc of a `block_arc`.
@@ -81,6 +82,36 @@ Three arguments adjust particular kinds, and warn on any other kind.
     fill = "#059669")
 ]
 ```
+
+## Outlines
+
+The `outline` argument gives a shape any other form, in the path notation of SVG:
+`M x y` begins a contour, `L x y`, `H x` and `V y` draw lines,
+`Q x y x y` and `C x y x y x y` draw Bézier curves, and `Z` closes the contour.
+Only capital letters are accepted, and an arc is written as curves.
+
+A coordinate is a share of the frame, not a length: `0 0` is its upper left corner
+and `1 1` its lower right corner.
+
+```mote
+#presentation(size = "wide")
+#slide[
+  #shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
+    fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
+  #shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
+    fill = "#c2410c",
+    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+  #shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
+    border = { width = pt(3), color = "#003a70" },
+    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+]
+```
+
+- The first shape is a slanted panel, the second a square with a square hole, and
+  the third an open line.
+- A contour within another leaves a hole.
+- A shape takes a `kind` or an `outline`, not both. The text of the shape has the
+  whole of the frame.
 
 ## Placement
 

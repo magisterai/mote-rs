@@ -31,8 +31,9 @@ a network address is not fetched.
 - The `opacity` argument fades the image: a fraction such as `0.4`, or a
   percentage such as `40` or `"40%"`. The faded image is drawn in DOCX, PPTX,
   PDF and PNG alike.
-- The `border` table gives `width` and `color`, and `link` makes the image a
-  hyperlink in DOCX and PDF.
+- The `border` table gives the `width`, `color` and `style` of a line about the
+  image, which keeps its size, and `link` makes the image a hyperlink in DOCX
+  and PDF.
 
 ## Figures and captions
 

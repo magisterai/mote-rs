@@ -14,16 +14,9 @@ pub(crate) fn shape(attributes: &Properties, bounds: [i64; 4]) -> Result<String,
         }
     }
     let [horizontal, vertical, width, height] = bounds;
-    let preset = super::presets::preset(&text(attributes, "kind"));
-    let adjustments = super::presets::adjustments(attributes, [width, height]);
-    let adjustments = if adjustments.is_empty() {
-        "<a:avLst/>".to_owned()
-    } else {
-        let guides: String = adjustments
-            .iter()
-            .map(|(name, value)| format!("<a:gd name=\"{name}\" fmla=\"val {value}\"/>"))
-            .collect();
-        format!("<a:avLst>{guides}</a:avLst>")
+    let geometry = match super::outline::Outline::of(attributes) {
+        Some(outline) => outline.drawingml([width, height]),
+        None => preset(attributes, [width, height]),
     };
     let fill = if let Some(value) = attributes.get("fill") {
         solid_fill(&value.to_text(), number(attributes, "opacity"))?
@@ -36,8 +29,22 @@ pub(crate) fn shape(attributes: &Properties, bounds: [i64; 4]) -> Result<String,
         .unwrap_or_else(|| "<a:ln><a:noFill/></a:ln>".into());
     let shadow = shadow(attributes)?;
     Ok(format!(
-        "<a:xfrm{transform}><a:off x=\"{horizontal}\" y=\"{vertical}\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm><a:prstGeom prst=\"{preset}\">{adjustments}</a:prstGeom>{fill}{border}{shadow}"
+        "<a:xfrm{transform}><a:off x=\"{horizontal}\" y=\"{vertical}\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{geometry}{fill}{border}{shadow}"
     ))
+}
+/// Writes the preset of a shape, whose size is in drawing units.
+fn preset(attributes: &Properties, size: [i64; 2]) -> String {
+    let preset = super::presets::preset(&text(attributes, "kind"));
+    let guides: String = super::presets::adjustments(attributes, size)
+        .iter()
+        .map(|(name, value)| format!("<a:gd name=\"{name}\" fmla=\"val {value}\"/>"))
+        .collect();
+    let adjustments = if guides.is_empty() {
+        "<a:avLst/>".to_owned()
+    } else {
+        format!("<a:avLst>{guides}</a:avLst>")
+    };
+    format!("<a:prstGeom prst=\"{preset}\">{adjustments}</a:prstGeom>")
 }
 /// Writes the shape properties of a straight line between the `from` and `to`
 /// points of a connector: its frame, turned over where the line runs leftward

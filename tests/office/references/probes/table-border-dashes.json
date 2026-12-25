@@ -1,0 +1,233 @@
+{
+  "package_sha256": "bd53738447e4d2c3b72ec6838d004be0c1d38d734b1354b1adc2d88c10af9cf5",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The dashes of a table border: a dot and the gap after it are each 0.96 of the width of the border,",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "and a dash and its gap four times that. W ord begins them at whole periods from the edge of the",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "page, so that a border may begin within a dash.",
+          "x": 72.0
+        },
+        {
+          "baseline": 140.64,
+          "text": "Dotted 0.5",
+          "x": 78.24
+        },
+        {
+          "baseline": 140.64,
+          "text": "Second cell",
+          "x": 222.24
+        },
+        {
+          "baseline": 164.4,
+          "text": "Second row",
+          "x": 78.24
+        },
+        {
+          "baseline": 164.4,
+          "text": "Last cell",
+          "x": 222.24
+        },
+        {
+          "baseline": 212.16,
+          "text": "Dotted 1",
+          "x": 78.48
+        },
+        {
+          "baseline": 212.16,
+          "text": "Second cell",
+          "x": 222.48
+        },
+        {
+          "baseline": 236.4,
+          "text": "Second row",
+          "x": 78.48
+        },
+        {
+          "baseline": 236.4,
+          "text": "Last cell",
+          "x": 222.48
+        },
+        {
+          "baseline": 285.36,
+          "text": "Dotted 1.5",
+          "x": 78.72
+        },
+        {
+          "baseline": 285.36,
+          "text": "Second cell",
+          "x": 222.72
+        },
+        {
+          "baseline": 309.84,
+          "text": "Second row",
+          "x": 78.72
+        },
+        {
+          "baseline": 309.84,
+          "text": "Last cell",
+          "x": 222.72
+        },
+        {
+          "baseline": 360.0,
+          "text": "Dotted 2.25",
+          "x": 79.2
+        },
+        {
+          "baseline": 360.0,
+          "text": "Second cell",
+          "x": 223.2
+        },
+        {
+          "baseline": 385.44,
+          "text": "Second row",
+          "x": 79.2
+        },
+        {
+          "baseline": 385.44,
+          "text": "Last cell",
+          "x": 223.2
+        },
+        {
+          "baseline": 437.04,
+          "text": "Dotted 3",
+          "x": 79.44
+        },
+        {
+          "baseline": 437.04,
+          "text": "Second cell",
+          "x": 223.44
+        },
+        {
+          "baseline": 463.44,
+          "text": "Second row",
+          "x": 79.44
+        },
+        {
+          "baseline": 463.44,
+          "text": "Last cell",
+          "x": 223.44
+        },
+        {
+          "baseline": 513.12,
+          "text": "Dashed 0.5",
+          "x": 78.24
+        },
+        {
+          "baseline": 513.12,
+          "text": "Second cell",
+          "x": 222.24
+        },
+        {
+          "baseline": 536.88,
+          "text": "Second row",
+          "x": 78.24
+        },
+        {
+          "baseline": 536.88,
+          "text": "Last cell",
+          "x": 222.24
+        },
+        {
+          "baseline": 584.88,
+          "text": "Dashed 1",
+          "x": 78.48
+        },
+        {
+          "baseline": 584.88,
+          "text": "Second cell",
+          "x": 222.48
+        },
+        {
+          "baseline": 608.88,
+          "text": "Second row",
+          "x": 78.48
+        },
+        {
+          "baseline": 608.88,
+          "text": "Last cell",
+          "x": 222.48
+        },
+        {
+          "baseline": 657.84,
+          "text": "Dashed 1.5",
+          "x": 78.72
+        },
+        {
+          "baseline": 657.84,
+          "text": "Second cell",
+          "x": 222.72
+        },
+        {
+          "baseline": 682.56,
+          "text": "Second row",
+          "x": 78.72
+        },
+        {
+          "baseline": 682.56,
+          "text": "Last cell",
+          "x": 222.72
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.8,
+          "text": "Dashed 2.25",
+          "x": 79.2
+        },
+        {
+          "baseline": 88.8,
+          "text": "Second cell",
+          "x": 223.2
+        },
+        {
+          "baseline": 114.24,
+          "text": "Second row",
+          "x": 79.2
+        },
+        {
+          "baseline": 114.24,
+          "text": "Last cell",
+          "x": 223.2
+        },
+        {
+          "baseline": 165.84,
+          "text": "Dashed 3",
+          "x": 79.44
+        },
+        {
+          "baseline": 165.84,
+          "text": "Second cell",
+          "x": 223.44
+        },
+        {
+          "baseline": 192.0,
+          "text": "Second row",
+          "x": 79.44
+        },
+        {
+          "baseline": 192.0,
+          "text": "Last cell",
+          "x": 223.44
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -40,13 +40,17 @@ transforms, fills, stroke patterns and opacity, names and text defaults. Shapes
 also require preset text bounds, fitting and shadows; connectors require endpoint
 geometry, caps and start/end marker kinds and sizes. Editable and native slide
 coverage is captured. Native diamond markers use four vertices; marker width and
-length resolve independently, including per-end overrides. Native output ends
-the line at the base of a triangle marker and at the notch of a stealth marker,
-so that the narrowing head does not lie over the full width of the line
-([test](../../tests/output_edges.rs)); the arrows of the shapes-and-lines case
-then leave no marks that differ from PowerPoint's export. An oval or a diamond marker is
-centred on the end and covers it. The native PNG painter draws the cap that the
-stroke states, as the PDF painter does
+length resolve independently, including per-end overrides. A small, medium or
+large marker is two, three or five times as long and as wide as its line, which
+counts as at least two points wide. The line ends half that width within a
+triangle marker and at the notch of a stealth marker, so that the narrowing head
+does not lie over the full width of the line
+([test](../../tests/output_edges.rs)); a translucent line ends at the base of the
+triangle, where it does not show through. An oval or a diamond marker is centred
+on the end and covers it. The
+[powerpoint-arrowheads](../../tests/office/probes/powerpoint-arrowheads.mote) probe
+holds these measures, which Word shares. The native PNG painter draws the cap and
+the opacity that the stroke states, as the PDF painter does
 ([test](../../tests/presentation_rendering.rs)).
 PowerPoint visual review remains unreviewed independently of model support.
 

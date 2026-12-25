@@ -18,6 +18,7 @@ impl ChartPlanner<'_, '_> {
         };
         self.page.operations.push(PageOperation::Path(PaintedPath {
             points,
+            further: Vec::new(),
             closed,
             fill: fill.map(paint),
             stroke: stroke.map(|(color, width)| PathStroke {

@@ -1,0 +1,53 @@
+{
+  "package_sha256": "b5ee4727a4ef967f7cc9a0126eda43e9e8b64cc753a8f19eb9189791afdc9367",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The border of a picture lies beyond its edges and takes room in the text. Its dashes begin at the",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "upper left corner.",
+          "x": 72.0
+        },
+        {
+          "baseline": 245.04,
+          "text": "The same, dashed.",
+          "x": 72.0
+        },
+        {
+          "baseline": 392.16,
+          "text": "And dotted.",
+          "x": 72.0
+        },
+        {
+          "baseline": 539.28,
+          "text": "Turned, and in the middle.",
+          "x": 72.0
+        },
+        {
+          "baseline": 685.44,
+          "text": "At the right.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 170.64,
+          "text": "After it.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

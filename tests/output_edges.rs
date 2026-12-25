@@ -274,11 +274,11 @@ fn connector_markers_use_distinct_shapes_and_independent_dimensions() {
 }
 
 #[test]
-fn a_connector_line_ends_at_the_base_of_a_triangle_and_at_the_notch_of_a_stealth_head() {
+fn a_connector_line_ends_within_a_triangle_and_at_the_notch_of_a_stealth_head() {
     let resolver = FileAssetResolver::new(".").unwrap();
     for (kind, expected_end) in [
-        ("triangle", 90.0),
-        ("stealth", 100.0 - 10.0 * 0.62),
+        ("triangle", 91.0),
+        ("stealth", 94.0),
         ("oval", 100.0),
         ("diamond", 100.0),
     ] {

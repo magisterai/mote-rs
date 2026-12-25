@@ -1,6 +1,6 @@
 //! Resolve each physical edge once, preserving explicit border suppression.
 use crate::{
-    layout::{LineCap, PageOperation, PaintedPath, PathPaint, PathStroke},
+    layout::{LineCap, PageOperation, PaintedPath, PathPaint, PathStroke, painting::dashes},
     model::Properties,
     presentation::{
         color,
@@ -115,8 +115,13 @@ pub(super) fn operations(
     }
     paths
         .into_iter()
-        .map(|path| {
+        .map(|mut path| {
             let stroke = path.stroke.as_ref().expect("border stroke");
+            // PowerPoint draws a border half its width beyond the corners, where
+            // it meets the borders across it, and begins its dashes there.
+            let axis = usize::from(path.points[0][0] == path.points[1][0]);
+            path.points[0][axis] -= stroke.width / 2.0;
+            path.points[1][axis] += stroke.width / 2.0;
             if stroke.paint.alpha == 255 && stroke.cap != LineCap::Square {
                 PageOperation::Stroke {
                     rule: crate::layout::Rule {
@@ -162,19 +167,12 @@ fn stroke(attributes: &Properties) -> Option<PathStroke> {
             (percentage.clamp(0.0, 100.0) * 255.0 / 100.0).round() as u8
         })
         .unwrap_or(255);
-    let mut cap = match text(attributes, "cap").as_str() {
+    let cap = match text(attributes, "cap").as_str() {
         "round" => LineCap::Round,
         "square" | "sq" => LineCap::Square,
         _ => LineCap::Flat,
     };
-    let dash = match text(attributes, "style").as_str() {
-        "dashed" => vec![4.0 * width, 3.0 * width],
-        "dotted" => {
-            cap = LineCap::Round;
-            vec![(width / 100.0).max(0.01), 4.0 * width]
-        }
-        _ => Vec::new(),
-    };
+    let (dash, cap) = dashes(&text(attributes, "style"), width, cap);
     Some(PathStroke {
         paint: PathPaint {
             color: color(attributes.get("color")).unwrap_or_else(|| "FFFFFF".into()),
@@ -207,6 +205,7 @@ fn append(
     }
     paths.push(PaintedPath {
         points: vec![start, end],
+        further: Vec::new(),
         closed: false,
         fill: None,
         stroke: Some(stroke.clone()),

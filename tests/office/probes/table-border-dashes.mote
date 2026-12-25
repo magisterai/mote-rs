@@ -1,0 +1,51 @@
+The dashes of a table border: a dot and the gap after it are each 0.96 of the width of the border, and a dash and its gap four times that. Word begins them at whole periods from the edge of the page, so that a border may begin within a dash.
+
+#table(width = inch(4), borders = { all = { style = "dotted", width = pt(0.5), color = "#1d4ed8" } })[
+  #row[#cell[Dotted 0.5] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dotted", width = pt(1), color = "#1d4ed8" } })[
+  #row[#cell[Dotted 1] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dotted", width = pt(1.5), color = "#1d4ed8" } })[
+  #row[#cell[Dotted 1.5] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dotted", width = pt(2.25), color = "#1d4ed8" } })[
+  #row[#cell[Dotted 2.25] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dotted", width = pt(3), color = "#1d4ed8" } })[
+  #row[#cell[Dotted 3] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dashed", width = pt(0.5), color = "#1d4ed8" } })[
+  #row[#cell[Dashed 0.5] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dashed", width = pt(1), color = "#1d4ed8" } })[
+  #row[#cell[Dashed 1] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dashed", width = pt(1.5), color = "#1d4ed8" } })[
+  #row[#cell[Dashed 1.5] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dashed", width = pt(2.25), color = "#1d4ed8" } })[
+  #row[#cell[Dashed 2.25] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]
+
+#table(width = inch(4), borders = { all = { style = "dashed", width = pt(3), color = "#1d4ed8" } })[
+  #row[#cell[Dashed 3] #cell[Second cell]]
+  #row[#cell[Second row] #cell[Last cell]]
+]

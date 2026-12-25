@@ -2,6 +2,7 @@
 use super::{attributes, declarations, images, values::*};
 use crate::{
     diagnostics::{Diagnostic, Span},
+    drawings::outline::Outline,
     model::{Content, Element, ElementKind, Properties, Unit, Value},
 };
 use std::collections::BTreeMap;
@@ -24,6 +25,10 @@ pub(super) fn normalize(
         }
         "tail" if kind == ElementKind::Shape => attributes::normalize_length_map(value, span, name),
         "angles" if kind == ElementKind::Shape => angles(value, span),
+        "outline" if kind == ElementKind::Shape => match Outline::parse(&value.to_text()) {
+            Ok(_) => Ok(value),
+            Err(reason) => Err(Diagnostic::new(span, format!("shape.outline: {reason}"))),
+        },
         "arrow" if kind == ElementKind::Line => arrows(value, span),
         "cap" if kind == ElementKind::Line => {
             normalize_enum(value, span, name, &["flat", "round", "square"])

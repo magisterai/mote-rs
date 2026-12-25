@@ -1,4 +1,5 @@
 pub(crate) mod geometry;
+mod shadow;
 mod text;
 use super::{LayoutError, PageOperation, TextPage};
 use crate::model::{Content, Element, ElementKind};

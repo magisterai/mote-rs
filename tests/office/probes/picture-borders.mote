@@ -1,0 +1,21 @@
+The border of a picture lies beyond its edges and takes room in the text. Its dashes begin at the upper left corner.
+
+#image("../../cases/assets/mote-logo.png", width = inch(2), height = inch(1.5), border = { color = "#1d4ed8", width = pt(4) })
+
+The same, dashed.
+
+#image("../../cases/assets/mote-logo.png", width = inch(2), height = inch(1.5), border = { color = "#1d4ed8", width = pt(4), style = "dashed" })
+
+And dotted.
+
+#image("../../cases/assets/mote-logo.png", width = inch(2), height = inch(1.5), border = { color = "#1d4ed8", width = pt(4), style = "dotted" })
+
+Turned, and in the middle.
+
+#image("../../cases/assets/mote-logo.png", width = inch(1.5), height = inch(1), rotation = 20, alignment = "center", border = { color = "#1d4ed8", width = pt(4), style = "dashed" })
+
+At the right.
+
+#image("../../cases/assets/mote-logo.png", width = inch(1.5), height = inch(1), alignment = "right", border = { width = pt(4) })
+
+After it.

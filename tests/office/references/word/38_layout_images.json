@@ -1,5 +1,5 @@
 {
-  "package_sha256": "7bef10f367ae27e2927c6902d134c384ac676a9f17c7c5f7b490bcadda967996",
+  "package_sha256": "6b2172d09f4a76b581edd9c591342c16a7f605b3eb6f225cd738fcd9ca82fd1a",
   "pages": [
     {
       "height": 792.0,
@@ -20,42 +20,42 @@
           "x": 54.0
         },
         {
-          "baseline": 168.0,
+          "baseline": 169.92,
           "text": "Figure 1. Relative image paths resolve from the source file.",
           "x": 161.11
         },
         {
-          "baseline": 191.04,
+          "baseline": 193.2,
           "text": "The second column begins after an explicit",
           "x": 318.0
         },
         {
-          "baseline": 194.16,
+          "baseline": 196.32,
           "text": "Two Column Section",
           "x": 54.0
         },
         {
-          "baseline": 206.4,
+          "baseline": 208.32,
           "text": "column break. Headers and footers should still",
           "x": 318.0
         },
         {
-          "baseline": 216.0,
+          "baseline": 217.92,
           "text": "The first column contains normal markdown text.",
           "x": 54.0
         },
         {
-          "baseline": 221.52,
+          "baseline": 223.44,
           "text": "render on the page.",
           "x": 318.0
         },
         {
-          "baseline": 231.12,
+          "baseline": 233.04,
           "text": "It should wrap inside the current column and",
           "x": 54.0
         },
         {
-          "baseline": 246.24,
+          "baseline": 248.4,
           "text": "continue naturally.",
           "x": 54.0
         },
@@ -91,62 +91,62 @@
           "x": 54.0
         },
         {
-          "baseline": 171.84,
+          "baseline": 173.76,
           "text": "Figure 2. A smaller repeated image should keep caption numbering and style.",
           "x": 115.84
         },
         {
-          "baseline": 199.44,
+          "baseline": 201.36,
           "text": "Feature",
           "x": 60.24
         },
         {
-          "baseline": 199.44,
+          "baseline": 201.36,
           "text": "Expected",
           "x": 169.44
         },
         {
-          "baseline": 223.2,
+          "baseline": 225.12,
           "text": "Header",
           "x": 60.24
         },
         {
-          "baseline": 223.2,
+          "baseline": 225.12,
           "text": "Repeats on page two",
           "x": 169.44
         },
         {
-          "baseline": 246.72,
+          "baseline": 248.88,
           "text": "Footer",
           "x": 60.24
         },
         {
-          "baseline": 246.72,
+          "baseline": 248.88,
           "text": "Repeats on page two",
           "x": 169.44
         },
         {
-          "baseline": 270.48,
+          "baseline": 272.4,
           "text": "Figure counter",
           "x": 60.24
         },
         {
-          "baseline": 270.48,
+          "baseline": 272.4,
           "text": "Advances to Figure 2",
           "x": 169.44
         },
         {
-          "baseline": 294.24,
+          "baseline": 296.16,
           "text": "Relative image path Resolves from the source file",
           "x": 60.24
         },
         {
-          "baseline": 313.92,
+          "baseline": 315.84,
           "text": "The closing paragraph makes sure normal content resumes below media and tables without inheriting",
           "x": 54.0
         },
         {
-          "baseline": 329.04,
+          "baseline": 330.96,
           "text": "centered alignment from the figure.",
           "x": 54.0
         },
@@ -159,5 +159,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

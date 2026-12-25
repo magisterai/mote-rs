@@ -130,9 +130,9 @@
       "sha256": "906076c6f275ece145f8b9f65aba740b3390db0f45e6ef30105b0a3750cbddce"
     }
   },
-  "geometry_sha256": "55246d99c63798567c673985aac54fdbba9acfec6a7d7b3ecfe390107fd6f259",
+  "geometry_sha256": "27257dd1b590b0217af3d1e776632d98d3d4f4c23a14ebf9d51ca323312d52da",
   "native_png_files": {
     "reference-1.png": "4896d1eafdb5ce9741eb2b90b894684f0d458e26e33c703e36658abdb2fa0b5f",
-    "reference-2.png": "064d2f411802e4544e892f5e1540c79674b5161d7a191854c162b4a69043a2ac"
+    "reference-2.png": "be3c37e26bca21013dca2ee86e2035953b7d8ff3a712be8c667c0156e948b0bb"
   }
 }

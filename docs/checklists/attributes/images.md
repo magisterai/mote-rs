@@ -146,7 +146,7 @@ Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/d
 Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/dml-main.xsd), [Strict](../../reference/ooxml/ecma-376/part-1/xsd-strict/dml-main.xsd).
 
 - [ ] `xfrm` — [a:CT_Transform2D](images.md#a-ct_transform2d); Strict, Transitional; minOccurs=0; maxOccurs=1.
-- [ ] `custGeom` — [a:CT_CustomGeometry2D](images.md#a-ct_customgeometry2d); Strict, Transitional; minOccurs=1; maxOccurs=1.
+- [ ] `custGeom` — [a:CT_CustomGeometry2D](images.md#a-ct_customgeometry2d); Strict, Transitional; minOccurs=1; maxOccurs=1. Shape outline writes a custom geometry with one path. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
 - [ ] `prstGeom` — [a:CT_PresetGeometry2D](images.md#a-ct_presetgeometry2d); Strict, Transitional; minOccurs=1; maxOccurs=1.
 - [ ] `noFill` — [a:CT_NoFillProperties](tables.md#a-ct_nofillproperties); Strict, Transitional; minOccurs=1; maxOccurs=1.
 - [ ] `solidFill` — [a:CT_SolidColorFillProperties](tables.md#a-ct_solidcolorfillproperties); Strict, Transitional; minOccurs=1; maxOccurs=1.
@@ -385,11 +385,11 @@ Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/d
 Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/dml-main.xsd), [Strict](../../reference/ooxml/ecma-376/part-1/xsd-strict/dml-main.xsd).
 
 - [ ] `avLst` — [a:CT_GeomGuideList](drawing-text.md#a-ct_geomguidelist); Strict, Transitional; minOccurs=0; maxOccurs=1.
-- [ ] `gdLst` — [a:CT_GeomGuideList](drawing-text.md#a-ct_geomguidelist); Strict, Transitional; minOccurs=0; maxOccurs=1.
+- [ ] `gdLst` — [a:CT_GeomGuideList](drawing-text.md#a-ct_geomguidelist); Strict, Transitional; minOccurs=0; maxOccurs=1. Shape outline writes the guides that place its connection sites as shares of the shape. Other guides are not exposed. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
 - [ ] `ahLst` — [a:CT_AdjustHandleList](images.md#a-ct_adjusthandlelist); Strict, Transitional; minOccurs=0; maxOccurs=1.
-- [ ] `cxnLst` — [a:CT_ConnectionSiteList](images.md#a-ct_connectionsitelist); Strict, Transitional; minOccurs=0; maxOccurs=1.
-- [ ] `rect` — [a:CT_GeomRect](images.md#a-ct_geomrect); Strict, Transitional; minOccurs=0; maxOccurs=1.
-- [ ] `pathLst` — [a:CT_Path2DList](images.md#a-ct_path2dlist); Strict, Transitional; minOccurs=1; maxOccurs=1.
+- [ ] `cxnLst` — [a:CT_ConnectionSiteList](images.md#a-ct_connectionsitelist); Strict, Transitional; minOccurs=0; maxOccurs=1. Shape outline writes a site at each corner and in the middle of each straight edge. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
+- [ ] `rect` — [a:CT_GeomRect](images.md#a-ct_geomrect); Strict, Transitional; minOccurs=0; maxOccurs=1. Shape outline writes the whole of the frame; another text rectangle is not exposed. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
+- [ ] `pathLst` — [a:CT_Path2DList](images.md#a-ct_path2dlist); Strict, Transitional; minOccurs=1; maxOccurs=1. Shape outline writes one path; several paths are not exposed. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
 
 <a id="a-ct_presetgeometry2d"></a>
 
@@ -531,12 +531,12 @@ Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/d
 
 Sources: [Transitional](../../reference/ooxml/ecma-376/part-4/xsd-transitional/dml-main.xsd), [Strict](../../reference/ooxml/ecma-376/part-1/xsd-strict/dml-main.xsd).
 
-- [ ] `close` — [a:CT_Path2DClose](images.md#a-ct_path2dclose); Strict, Transitional; minOccurs=1; maxOccurs=1.
-- [ ] `moveTo` — [a:CT_Path2DMoveTo](images.md#a-ct_path2dmoveto); Strict, Transitional; minOccurs=1; maxOccurs=1.
-- [ ] `lnTo` — [a:CT_Path2DLineTo](images.md#a-ct_path2dlineto); Strict, Transitional; minOccurs=1; maxOccurs=1.
+- [ ] `close` — [a:CT_Path2DClose](images.md#a-ct_path2dclose); Strict, Transitional; minOccurs=1; maxOccurs=1. Written for the command Z of a shape outline. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
+- [ ] `moveTo` — [a:CT_Path2DMoveTo](images.md#a-ct_path2dmoveto); Strict, Transitional; minOccurs=1; maxOccurs=1. Written for the command M of a shape outline. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
+- [ ] `lnTo` — [a:CT_Path2DLineTo](images.md#a-ct_path2dlineto); Strict, Transitional; minOccurs=1; maxOccurs=1. Written for the commands L, H and V of a shape outline. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
 - [ ] `arcTo` — [a:CT_Path2DArcTo](images.md#a-ct_path2darcto); Strict, Transitional; minOccurs=1; maxOccurs=1.
-- [ ] `quadBezTo` — [a:CT_Path2DQuadBezierTo](images.md#a-ct_path2dquadbezierto); Strict, Transitional; minOccurs=1; maxOccurs=1.
-- [ ] `cubicBezTo` — [a:CT_Path2DCubicBezierTo](images.md#a-ct_path2dcubicbezierto); Strict, Transitional; minOccurs=1; maxOccurs=1.
+- [ ] `quadBezTo` — [a:CT_Path2DQuadBezierTo](images.md#a-ct_path2dquadbezierto); Strict, Transitional; minOccurs=1; maxOccurs=1. Written for the command Q of a shape outline. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
+- [ ] `cubicBezTo` — [a:CT_Path2DCubicBezierTo](images.md#a-ct_path2dcubicbezierto); Strict, Transitional; minOccurs=1; maxOccurs=1. Written for the command C of a shape outline. Evidence: [drawings.md](../../../docs/specification/drawings.md), [outline.rs](../../../src/drawings/outline.rs), [shape_outlines.rs](../../../tests/shape_outlines.rs).
 - [ ] `@w` — [a:ST_PositiveCoordinate](values-drawing.md#a-st_positivecoordinate); Strict, Transitional; use=optional; default=0.
 - [ ] `@h` — [a:ST_PositiveCoordinate](values-drawing.md#a-st_positivecoordinate); Strict, Transitional; use=optional; default=0.
 - [ ] `@fill` — [a:ST_PathFillMode](values-drawing.md#a-st_pathfillmode); Strict, Transitional; use=optional; default=norm.

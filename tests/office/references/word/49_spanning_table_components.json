@@ -1,5 +1,5 @@
 {
-  "package_sha256": "20c7501361292f00acf98e73e6768e068621383b821d922507e91e9faf403137",
+  "package_sha256": "157106353eddc30d632f18488e377f9da496d6bbfb5cd962b3261e012b931c3c",
   "pages": [
     {
       "height": 792.0,
@@ -581,7 +581,7 @@
           "x": 94.08
         },
         {
-          "baseline": 528.48,
+          "baseline": 530.64,
           "text": "Figure 1. Media after a long table should still resolve and number correctly.",
           "x": 131.29
         },
@@ -594,5 +594,5 @@
       "width": 612.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

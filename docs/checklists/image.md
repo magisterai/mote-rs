@@ -20,6 +20,11 @@
 - [x] `rotation`: degrees, about the centre of the frame; in a document the turned
   picture takes the room of the upright rectangle about it; `flip_horizontal`, `flip_vertical`: booleans.
 - [x] `border`: width, color, opacity, style (single, solid, dashed, dotted, none).
+  It lies wholly beyond the edges of the picture, as Word and PowerPoint draw it,
+  and takes room in a document, for which DOCX states an effect extent; the
+  [picture-borders](../../tests/office/probes/picture-borders.mote) and
+  [powerpoint-picture-borders](../../tests/office/probes/powerpoint-picture-borders.mote)
+  probes hold its place and its dashes.
 - [x] `effects`: brightness, contrast, transparency percentages; grayscale boolean.
 - [x] `opacity`: fraction, percentage number or percentage string; multiplies
   the image's alpha in DOCX, PPTX and native PDF/PNG, together with
@@ -33,9 +38,9 @@
 The linked inventory contains every reachable picture/placement property and
 value domain. Floating anchors, wrapping exclusion, additional blip effects,
 geometry presets and three-dimensional transforms are not enabled merely by
-retaining their metadata. Native document-image borders currently paint a solid
-opaque stroke; DOCX retains authored dash and opacity. Positioned slide images
-support patterned translucent borders in PPTX and native PDF/PNG. Images inside
+retaining their metadata. DrawingML cannot state both a crop and a gap: where
+`content` leaves a gap beside a cropped edge, DOCX and PPTX show the cropped part
+of the picture there, while native output leaves the gap. Images inside
 flattened quote/list text use a visible native placeholder. Office visual review
 remains unreviewed.
 

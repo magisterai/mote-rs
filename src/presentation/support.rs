@@ -232,7 +232,13 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 "vertical_alignment",
             ]);
             if element.kind == ElementKind::Shape {
-                allowed.extend(["kind", "rotation", "flip_horizontal", "flip_vertical"]);
+                allowed.extend([
+                    "kind",
+                    "outline",
+                    "rotation",
+                    "flip_horizontal",
+                    "flip_vertical",
+                ]);
                 allowed.extend(crate::drawings::presets::ADJUSTING);
                 warnings.extend(
                     crate::drawings::presets::idle_arguments(attributes)

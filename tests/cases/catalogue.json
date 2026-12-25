@@ -1118,6 +1118,16 @@
     "required_fonts": []
   },
   {
+    "identifier": "word-shape-outlines",
+    "application": "word",
+    "name": "77_shape_outlines",
+    "source": "word-77-shape-outlines.mote",
+    "group": "media",
+    "evaluation": "static",
+    "pages": 2,
+    "required_fonts": []
+  },
+  {
     "identifier": "powerpoint-turned-objects",
     "application": "powerpoint",
     "name": "35_turned_objects",
@@ -1135,6 +1145,16 @@
     "group": "media",
     "evaluation": "static",
     "pages": 1,
+    "required_fonts": []
+  },
+  {
+    "identifier": "powerpoint-shape-outlines",
+    "application": "powerpoint",
+    "name": "37_shape_outlines",
+    "source": "powerpoint-37-shape-outlines.mote",
+    "group": "media",
+    "evaluation": "static",
+    "pages": 2,
     "required_fonts": []
   }
 ]

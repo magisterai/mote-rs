@@ -106,8 +106,14 @@ pub(super) fn place(
     {
         border.insert("border".into(), value.clone());
     }
-    if let Some(rectangle) = super::rectangle(placement.object, &border) {
-        operations.push(rectangle);
+    if let Some(PageOperation::PaintedRectangle {
+        bounds,
+        stroke: Some(stroke),
+        ..
+    }) = super::rectangle(placement.object, &border)
+    {
+        let flips = crate::layout::images::flips(&image.attributes);
+        operations.push(crate::layout::images::border(bounds, stroke, flips));
     }
     if rotation != 0.0 {
         operations.push(PageOperation::PopRotation);

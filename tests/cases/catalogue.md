@@ -124,6 +124,7 @@ Cases may deliberately exercise unsupported values; inspect their warning manife
 | `word-drawings-in-columns` | Document | 4 | [drawings in columns](word-72-drawings-in-columns.mote) |
 | `word-turned-objects` | Document | 4 | [turned objects](word-75-turned-objects.mote) |
 | `word-image-content` | Document | 3 | [image content](word-76-image-content.mote) |
+| `word-shape-outlines` | Document | 2 | [shape outlines](word-77-shape-outlines.mote) |
 | `powerpoint-shapes-lines` | Presentation | 2 | [shapes lines](powerpoint-07-shapes-lines.mote) |
 | `powerpoint-theme-text-tables-charts` | Presentation | 1 | [theme text tables charts](powerpoint-09-theme-text-tables-charts.mote) |
 | `powerpoint-chart-properties` | Presentation | 3 | [chart properties](powerpoint-10-chart-properties.mote) |
@@ -142,4 +143,5 @@ Cases may deliberately exercise unsupported values; inspect their warning manife
 | `powerpoint-stacked-boxes` | Presentation | 1 | [stacked boxes](powerpoint-33-stacked-boxes.mote) |
 | `powerpoint-turned-objects` | Presentation | 2 | [turned objects](powerpoint-35-turned-objects.mote) |
 | `powerpoint-image-content` | Presentation | 1 | [image content](powerpoint-36-image-content.mote) |
+| `powerpoint-shape-outlines` | Presentation | 2 | [shape outlines](powerpoint-37-shape-outlines.mote) |
 | `powerpoint-animation` | Presentation | 1 | [animation](powerpoint-34-animation.mote) |

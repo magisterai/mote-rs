@@ -2517,6 +2517,96 @@
       "tests/mathematics.rs"
     ]
   },
+  "a:CT_ShapeProperties/custGeom": {
+    "status": "partial",
+    "note": "Shape outline writes a custom geometry with one path.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_CustomGeometry2D/gdLst": {
+    "status": "partial",
+    "note": "Shape outline writes the guides that place its connection sites as shares of the shape. Other guides are not exposed.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_CustomGeometry2D/cxnLst": {
+    "status": "partial",
+    "note": "Shape outline writes a site at each corner and in the middle of each straight edge.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_CustomGeometry2D/rect": {
+    "status": "partial",
+    "note": "Shape outline writes the whole of the frame; another text rectangle is not exposed.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_CustomGeometry2D/pathLst": {
+    "status": "partial",
+    "note": "Shape outline writes one path; several paths are not exposed.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_Path2D/moveTo": {
+    "status": "partial",
+    "note": "Written for the command M of a shape outline.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_Path2D/lnTo": {
+    "status": "partial",
+    "note": "Written for the commands L, H and V of a shape outline.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_Path2D/quadBezTo": {
+    "status": "partial",
+    "note": "Written for the command Q of a shape outline.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_Path2D/cubicBezTo": {
+    "status": "partial",
+    "note": "Written for the command C of a shape outline.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
+  "a:CT_Path2D/close": {
+    "status": "partial",
+    "note": "Written for the command Z of a shape outline.",
+    "evidence": [
+      "docs/specification/drawings.md",
+      "src/drawings/outline.rs",
+      "tests/shape_outlines.rs"
+    ]
+  },
   "a:CT_GeomGuide/@name": {
     "status": "partial",
     "note": "Shape corner_radius writes the adj guide of a round_rect preset. Other guides are not exposed.",

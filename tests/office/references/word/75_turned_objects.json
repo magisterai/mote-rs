@@ -1,5 +1,5 @@
 {
-  "package_sha256": "565eccb95e73862bea29f529330b5f241c4dafe68eda05871d5e641fb80d59e8",
+  "package_sha256": "76678459699c59e5caa5ff8175b84459468edbfcc4be06a02163792b750af6c6",
   "pages": [
     {
       "height": 792.0,
@@ -25,17 +25,17 @@
           "x": 84.23
         },
         {
-          "baseline": 390.96,
+          "baseline": 393.6,
           "text": "C. A picture turned by 60 degrees at the right",
           "x": 84.77
         },
         {
-          "baseline": 547.2,
+          "baseline": 549.84,
           "text": "D. A picture cropped, flipped and turned by a negative angle",
           "x": 84.77
         },
         {
-          "baseline": 671.28,
+          "baseline": 673.92,
           "text": "E. The end of the first page",
           "x": 84.23
         }

@@ -301,31 +301,52 @@ impl Collector {
                 // the edge it belongs to; a vertical border straddles its edge.
                 let fixed =
                     fixed as f64 / 1000.0 - if vertical { 0.0 } else { candidate.width / 2.0 };
-                let rule = Rule {
-                    role: RuleRole::TableBorder,
-                    start: if vertical {
-                        [fixed, start]
+                let place = |along: f64| {
+                    if vertical {
+                        [fixed, along]
                     } else {
-                        [start, fixed]
-                    },
-                    end: if vertical { [fixed, end] } else { [end, fixed] },
-                    width: candidate.width,
-                    color: candidate.color,
+                        [along, fixed]
+                    }
                 };
-                let (dash, round_cap) = match candidate.style.as_str() {
-                    "dashed" => (vec![3.0 * candidate.width; 2], false),
-                    "dotted" => (
-                        vec![(candidate.width / 100.0).max(0.01), 4.0 * candidate.width],
-                        true,
-                    ),
-                    _ => (Vec::new(), false),
+                let mut push = |start: f64, end: f64, dash: Vec<f64>| {
+                    pages[page].operations.push(PageOperation::Stroke {
+                        rule: Rule {
+                            role: RuleRole::TableBorder,
+                            start: place(start),
+                            end: place(end),
+                            width: candidate.width,
+                            color: candidate.color.clone(),
+                        },
+                        dash,
+                        round_cap: false,
+                    });
                 };
-                pages[page].operations.push(PageOperation::Stroke {
-                    rule,
-                    dash,
-                    round_cap,
-                });
+                let Some(dash) = dash(&candidate) else {
+                    push(start, end, Vec::new());
+                    continue;
+                };
+                // The dashes of Word begin at whole periods from the edge of the
+                // page, so that a border may begin within one.
+                let period = 2.0 * dash;
+                let begun = (start / period).floor() * period;
+                if start < begun + dash {
+                    push(start, end.min(begun + dash), Vec::new());
+                }
+                if begun + period < end {
+                    push(begun + period, end, vec![dash; 2]);
+                }
             }
         }
+    }
+}
+
+/// Returns the length of a dash or a dot of a border and of the gap after it, as
+/// Word's exports of borders of half a point to three points show them.
+fn dash(border: &Candidate) -> Option<f64> {
+    const SCALE: f64 = 0.96;
+    match border.style.as_str() {
+        "dashed" => Some(4.0 * SCALE * border.width),
+        "dotted" => Some(SCALE * border.width),
+        _ => None,
     }
 }

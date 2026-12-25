@@ -36,8 +36,9 @@ object stands:
 `kind` names one of the preset shapes of DrawingML, each of which the table
 gives beside the preset that defines it. The aliases `rect`, `rounded`, and
 `oval` normalize to `rectangle`, `round_rect`, and `ellipse`. An omitted kind
-remains omitted in the model and uses rectangle geometry in output. Optional
-`name` accepts a string or number and becomes text.
+remains omitted in the model and uses rectangle geometry in output, unless the
+shape states an [outline](#outlines) of its own. Optional `name` accepts a string
+or number and becomes text.
 
 | Family | Kinds, each with its preset where the names differ |
 | --- | --- |
@@ -47,7 +48,7 @@ remains omitted in the model and uses rectangle geometry in output. Optional
 | Arrows | `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`, `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate`, `circular_arrow` |
 | Callouts | `rect_callout` (wedgeRectCallout), `round_rect_callout` (wedgeRoundRectCallout), `ellipse_callout` (wedgeEllipseCallout) |
 | Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
-| Arcs and rings | `pie`, `donut`, `block_arc` |
+| Arcs and rings | `arc`, `pie`, `donut`, `block_arc` |
 | Braces | `left_brace`, `right_brace` |
 | Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
 
@@ -76,8 +77,8 @@ shape.
 
 `angles` is a table of the numbers `start` and `end`, in degrees clockwise from
 the right, each of which may be text with a `deg` suffix. A `pie` is the sector
-from `start` clockwise to `end`, a `block_arc` the arc so bounded, and a
-`circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
+from `start` clockwise to `end`, an `arc` the curve of that sector, a `block_arc`
+the band so bounded, and a `circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
 is omitted keeps the default of the preset.
 
 `thickness` is a nonnegative length, at most half the shorter side of the
@@ -92,6 +93,53 @@ arc of a `block_arc`.
 #shape(position = {x = inch(6), y = inch(1), width = inch(1), height = inch(1)},
        kind = "donut", thickness = pt(8), fill = "#28734f")
 ```
+
+### Outlines
+
+An **outline** is the form of a shape that no kind gives. The string `outline`
+states it in the path notation of SVG, as a sequence of commands, each a capital
+letter followed by its coordinates. A **contour** begins with the command `M` and
+ends with the command `Z`, or where the next contour begins.
+
+| Command | Coordinates | Meaning |
+| --- | --- | --- |
+| `M` | x y | A contour begins at the point |
+| `L` | x y | A line to the point |
+| `H` | x | A horizontal line |
+| `V` | y | A vertical line |
+| `Q` | x y, x y | A quadratic Bézier curve: its control point and its end |
+| `C` | x y, x y, x y | A cubic Bézier curve: its two control points and its end |
+| `Z` | none | The contour is closed by a line to its start |
+
+A coordinate is a share of the frame: `0 0` is its upper left corner and `1 1`
+its lower right corner. A point may lie outside the frame. The outline therefore
+takes the size of the frame, and the thickness of the border is unchanged by it.
+Spaces or commas separate the coordinates. A command may be followed by the
+coordinates of several segments; those after the first point of `M` are lines.
+
+```mote
+#shape(position = {x = inch(1), y = inch(1), width = inch(3), height = inch(1)},
+       fill = "#003a70", outline = "M 0 0 L 1 0 L 0.85 1 L 0 1 Z")[A slanted panel]
+#shape(position = {x = inch(1), y = inch(2.5), width = inch(1), height = inch(1)},
+       fill = "#c2410c",
+       outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+#shape(position = {x = inch(3), y = inch(2.5), width = inch(2), height = inch(1)},
+       border = {width = pt(3), color = "#003a70"},
+       outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
+```
+
+The fill covers a point that the contours enclose an odd number of times, so that
+a contour within another leaves a hole, whichever way it runs. A contour that is
+not closed is filled as if it were, and its border is an open line. The text has
+the whole of the frame.
+
+A shape takes a `kind` or an `outline`, and compilation fails if it states both. A
+stated one replaces the other if a scoped default gives that. An outline fails to
+compile if it holds another command, a small letter among them, if a command
+lacks a coordinate, if a contour does not begin with `M`, or if it has no
+segment.
+
+### Appearance
 
 `fill` is a color. `border` uses the image-border fields `width`, `color`, `style`,
 and `opacity`. Styles are `single`, `solid`, `dashed`, `dotted`, or `none`.
@@ -153,7 +201,9 @@ An end may instead name a shape of the same slide or group with `shape`, and a
 `side` of it, `top`, `bottom`, `left` or `right`, or a `site` number. The end
 then lies at a connection site of the shape: one of the points that the
 DrawingML definition of its kind gives, at which a connector meets the
-outline. A `side` takes the site nearest the middle of that side of the frame
+outline. The sites of a shape that states its outline are its corners, in the
+order in which the outline states them, and after them the middles of its
+straight edges. A `side` takes the site nearest the middle of that side of the frame
 among those that face within an eighth of a turn of that way, or among all the
 sites where none faces so; a `site` counts the sites from zero in the order of
 the definition. The site turns and flips with the shape. Normalization replaces the

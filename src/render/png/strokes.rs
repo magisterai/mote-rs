@@ -85,12 +85,46 @@ pub(super) fn paint(
         let end = std::array::from_fn(|axis| {
             (rule.start[axis] + (rule.end[axis] - rule.start[axis]) * next / length) * scale
         });
-        super::crisp_axis_aligned(
-            pixels,
-            start,
-            end,
-            rule.width * scale,
-            color(&rule.color)?,
+        if round_cap {
+            super::crisp_axis_aligned(
+                pixels,
+                start,
+                end,
+                rule.width * scale,
+                color(&rule.color)?,
+                clip,
+            );
+        } else {
+            flat(pixels, [start, end], rule, scale, clip)?;
+        }
+    }
+    Ok(())
+}
+
+/// Paints a dash with flat ends upon a horizontal or a vertical rule. The dash
+/// has whole pixels across the rule, as a solid one has, and covers a pixel in
+/// part where it ends.
+fn flat(
+    pixels: &mut Pixmap,
+    [start, end]: [[f64; 2]; 2],
+    rule: &Rule,
+    scale: f64,
+    clip: Option<&Mask>,
+) -> Result<(), RenderError> {
+    let thickness = (rule.width * scale).round().max(1.0);
+    let across = usize::from(start[1] == end[1]);
+    let mut first = [start[0].min(end[0]), start[1].min(end[1])];
+    let mut last = [start[0].max(end[0]), start[1].max(end[1])];
+    first[across] = first[across].round() - (thickness / 2.0).floor();
+    last[across] = first[across] + thickness;
+    let [left, top, right, bottom] =
+        [first[0], first[1], last[0], last[1]].map(|value| value as f32);
+    if let Some(rectangle) = tiny_skia::Rect::from_ltrb(left, top, right, bottom) {
+        pixels.fill_path(
+            &tiny_skia::PathBuilder::from_rect(rectangle),
+            &super::paint(&rule.color, true)?,
+            tiny_skia::FillRule::Winding,
+            tiny_skia::Transform::identity(),
             clip,
         );
     }

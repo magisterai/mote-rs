@@ -50,6 +50,7 @@ fn prepared_content() -> TextPage {
         },
         PageOperation::Path(PaintedPath {
             points: vec![[20.0, 40.0], [60.0, 40.0], [40.0, 70.0]],
+            further: Vec::new(),
             closed: true,
             fill: Some(fill.clone()),
             stroke: None,
