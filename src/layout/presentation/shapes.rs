@@ -1,4 +1,5 @@
 use crate::{
+    drawings::curves,
     layout::{
         LayoutError, PageOperation, PaintedPath, PathPaint, TextPage,
         drawing_text::{self, FittedText},
@@ -195,12 +196,16 @@ impl Head {
         let length = self.length.extent() * self.unit;
         let side = self.width.extent() * self.unit / 2.0;
         let points = match self.kind.as_str() {
-            "oval" => (0..24)
-                .map(|index| {
-                    let (sine, cosine) = (index as f64 * std::f64::consts::TAU / 24.0).sin_cos();
-                    at(-cosine * length / 2.0, sine * side)
-                })
-                .collect(),
+            "oval" => {
+                let turn = std::f64::consts::TAU;
+                let pieces = curves::of_arc(side.max(length / 2.0), turn);
+                (0..pieces)
+                    .map(|index| {
+                        let (sine, cosine) = (index as f64 * turn / pieces as f64).sin_cos();
+                        at(-cosine * length / 2.0, sine * side)
+                    })
+                    .collect()
+            }
             "diamond" => vec![
                 at(-length / 2.0, 0.0),
                 at(0.0, side),

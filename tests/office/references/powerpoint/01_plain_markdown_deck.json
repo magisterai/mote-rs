@@ -1,5 +1,5 @@
 {
-  "package_sha256": "6f4a805f877d28622bc226eee1120584229a91931637e50a52a30407cb8bf823",
+  "package_sha256": "cdc5d3d67d7110fc4ea230bde9466891e16722df49754a346418beb5d75ee39f",
   "pages": [
     {
       "height": 540.0,
@@ -11,13 +11,13 @@
         },
         {
           "baseline": 117.84,
-          "text": "•ARR grew 18%",
-          "x": 63.9
+          "text": "• ARR grew 18%",
+          "x": 68.4
         },
         {
           "baseline": 138.72,
-          "text": "•Churn declined",
-          "x": 63.9
+          "text": "• Churn declined",
+          "x": 68.4
         }
       ],
       "width": 960.0
@@ -64,5 +64,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

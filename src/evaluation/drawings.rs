@@ -212,7 +212,7 @@ fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
 }
 fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, "angles")?;
-    for name in ["start", "end"] {
+    for name in ["start", "end", "from", "to"] {
         if let Some(value) = fields.remove(name) {
             let degrees = value
                 .to_text()
@@ -226,6 +226,12 @@ fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {
                     Diagnostic::new(span, format!("angles.{name} must be a number of degrees"))
                 })?;
             fields.insert(name.into(), Value::Number(degrees));
+        }
+    }
+    // Lua reserves the word `end`.
+    for (alias, target) in [("from", "start"), ("to", "end")] {
+        if let Some(value) = fields.remove(alias) {
+            fields.entry(target.into()).or_insert(value);
         }
     }
     Ok(Value::Object(fields))

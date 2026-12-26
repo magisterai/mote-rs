@@ -98,7 +98,8 @@ impl ChartPlanner<'_, '_> {
                     background = color;
                 }
             }
-            self.ellipse(center, [radius, radius], 72, background);
+            let steps = crate::drawings::curves::of_arc(radius / 2.0, TAU);
+            self.ellipse(center, [radius, radius], steps, background);
         }
         let leader_color = self.leader_color.clone();
         for label in &labels {
@@ -151,7 +152,7 @@ impl ChartPlanner<'_, '_> {
 }
 
 fn sector_points(center: [f64; 2], radius: f64, start: f64, end: f64) -> Vec<[f64; 2]> {
-    let steps = ((end - start).abs() / (PI / 36.0)).ceil().max(2.0) as usize;
+    let steps = crate::drawings::curves::of_arc(radius, end - start);
     let mut points = Vec::with_capacity(steps + 2);
     points.push(center);
     for index in 0..=steps {

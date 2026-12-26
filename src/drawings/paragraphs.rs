@@ -1,6 +1,8 @@
 //! Resolves drawing paragraph, inline, and list semantics before measurement.
 use crate::{
-    layout::{LayoutStyleResolver, ParagraphStyle, TextRun, TextStyle},
+    layout::{
+        LayoutStyleResolver, LineSpacing, ParagraphStyle, TextRun, TextStyle, lists::ListGeometry,
+    },
     measurement::FontVariant,
     model::{Content, Element, ElementKind, Properties, Unit, Value},
     properties::{self, object, text},
@@ -367,21 +369,23 @@ fn resolve_list(
         attributes.extend(element.attributes.clone());
         attributes.extend(item.attributes.clone());
         attributes.entry("indent".into()).or_insert_with(|| {
+            // The marker of the first level lies at the edge of the text of a
+            // slide. The themes of PowerPoint leave a bullet as much room.
+            let (left, hanging, step) = if styles.shape_of_document {
+                let list = ListGeometry::default();
+                (list.left, list.hanging, list.level_indent)
+            } else if ordered {
+                (26.0, 26.0, 27.0)
+            } else {
+                (18.0, 18.0, 27.0)
+            };
+            let length = |value| Value::Length {
+                value,
+                unit: Unit::Point,
+            };
             Value::Object(Properties::from([
-                (
-                    "left".into(),
-                    Value::Length {
-                        value: (level + 1) as f64 * 27.0,
-                        unit: Unit::Point,
-                    },
-                ),
-                (
-                    "hanging".into(),
-                    Value::Length {
-                        value: if ordered { 19.0 } else { 13.5 },
-                        unit: Unit::Point,
-                    },
-                ),
+                ("left".into(), length(left + level as f64 * step)),
+                ("hanging".into(), length(hanging)),
             ]))
         });
         let children: Vec<_> = item
@@ -394,6 +398,13 @@ fn resolve_list(
             .cloned()
             .collect();
         let mut paragraph = paragraph(&children, base, &attributes, "", styles);
+        if styles.shape_of_document
+            && !element.attributes.contains_key("spacing")
+            && !item.attributes.contains_key("spacing")
+        {
+            paragraph.style.line_spacing = LineSpacing::default();
+            paragraph.style.spacing_after = ListGeometry::default().after;
+        }
         let marker = if ordered {
             format!(
                 "{}.",

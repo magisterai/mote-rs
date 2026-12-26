@@ -1,0 +1,13 @@
+#document(default_font = "Arial", default_size = pt(12))
+
+#shape(position = { width = pt(300), height = pt(150) }, border = { color = "#1d4ed8" }, text = { size = pt(12) })[
+A line of text
+- Parent of the list
+  - Nested bullet
+- Second
+
+1. First number
+2. Second number
+]
+
+After the shape.

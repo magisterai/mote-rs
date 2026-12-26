@@ -2,6 +2,7 @@
 //! sites of each shape kind follow from its definition in ECMA-376
 //! presetShapeDefinitions.xml. The file `presets.xml` holds the definitions of
 //! the kinds that Mote supports, without their adjust handles.
+use super::curves;
 use crate::{
     model::Properties,
     properties::{number, object, text},
@@ -440,7 +441,7 @@ fn arc(points: &mut Vec<[f64; 2]>, radii: [f64; 2], start: f64, sweep: f64) {
         current[0] - radii[0] * first.cos(),
         current[1] - radii[1] * first.sin(),
     ];
-    let segments = (turn.abs() / (PI / 32.0)).ceil().max(2.0) as usize;
+    let segments = curves::of_arc(radii[0].abs().max(radii[1].abs()), turn);
     for index in 1..=segments {
         let parameter = first + turn * index as f64 / segments as f64;
         points.push([
@@ -452,12 +453,12 @@ fn arc(points: &mut Vec<[f64; 2]>, radii: [f64; 2], start: f64, sweep: f64) {
 
 /// Appends a cubic Bézier curve that begins at the last point.
 pub(super) fn cubic(points: &mut Vec<[f64; 2]>, [first, second, end]: [[f64; 2]; 3]) {
-    const SEGMENTS: usize = 24;
     let Some(&start) = points.last() else {
         return;
     };
-    for index in 1..=SEGMENTS {
-        let along = index as f64 / SEGMENTS as f64;
+    let segments = curves::of_cubic([start, first, second, end]);
+    for index in 1..=segments {
+        let along = index as f64 / segments as f64;
         let before = 1.0 - along;
         points.push(std::array::from_fn(|axis| {
             before.powi(3) * start[axis]

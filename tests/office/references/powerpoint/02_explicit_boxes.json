@@ -1,5 +1,5 @@
 {
-  "package_sha256": "c7d20b7a0df648594e8a1047d58f3668402b7ac7ccbc1f9d54267c2b2c47a1f8",
+  "package_sha256": "b1b17ed85550762e1852145d56c9e493e2b246a9dfb9ae705c0da18fcc0336c7",
   "pages": [
     {
       "height": 540.0,
@@ -11,8 +11,8 @@
         },
         {
           "baseline": 125.04,
-          "text": "•One positioned text region",
-          "x": 78.3
+          "text": "• One positioned text region",
+          "x": 82.8
         },
         {
           "baseline": 128.64,
@@ -26,8 +26,8 @@
         },
         {
           "baseline": 145.92,
-          "text": "•One object per box",
-          "x": 78.3
+          "text": "• One object per box",
+          "x": 82.8
         },
         {
           "baseline": 236.64,
@@ -53,5 +53,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

@@ -32,6 +32,8 @@
   descender of the font. A line that ends a paragraph, or that ends with a break,
   also holds the mark of its end in the body font of the theme, as in PowerPoint
   ([powerpoint-baselines](../../tests/office/probes/powerpoint-baselines.mote)).
+- [x] A list that states no `indent` leaves a bullet 18 points and a number 26, and
+  moves each further level by 27.
 - [x] A bullet or a number has the font, size, weight and color of the first word
   ([powerpoint-list-markers](../../tests/office/probes/powerpoint-list-markers.mote)).
 - [x] Direct text color, size, bold, italic, underline, strike, double_strike,

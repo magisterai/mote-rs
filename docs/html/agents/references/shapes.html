@@ -104,7 +104,7 @@ ends, measured as the <code>x</code> and <code>y</code> of the position are.</li
 <li>The <code>angles</code> argument, <code>{ start, end }</code>, is in degrees clockwise from the
 right. A <code>pie</code> is the sector from <code>start</code> clockwise to <code>end</code>, an <code>arc</code> its
 curve, a <code>block_arc</code> the band so bounded, and a <code>circular_arrow</code> runs from <code>start</code> to its head at
-<code>end</code>.</li>
+<code>end</code>. In a source with Lua, write <code>{ from, to }</code>, because Lua reserves <code>end</code>.</li>
 <li>The <code>thickness</code> argument is a length: the width of the ring of a <code>donut</code>, of
 the band of a <code>frame</code>, or of the arc of a <code>block_arc</code>.</li>
 </ul>
@@ -312,7 +312,7 @@ Three arguments adjust particular kinds, and warn on any other kind.
 - The `angles` argument, `{ start, end }`, is in degrees clockwise from the
   right. A `pie` is the sector from `start` clockwise to `end`, an `arc` its
   curve, a `block_arc` the band so bounded, and a `circular_arrow` runs from `start` to its head at
-  `end`.
+  `end`. In a source with Lua, write `{ from, to }`, because Lua reserves `end`.
 - The `thickness` argument is a length: the width of the ring of a `donut`, of
   the band of a `frame`, or of the arc of a `block_arc`.
 

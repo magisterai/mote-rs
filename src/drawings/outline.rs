@@ -362,12 +362,12 @@ mod tests {
             assert_eq!(points.first(), Some(&[0.0, 0.0]));
             assert_eq!(points.last(), Some(&[100.0, 0.0]));
         }
-        let middle = |source| {
-            let points = &points(source)[0];
-            points[points.len() / 2]
-        };
-        let [x, y] = middle("M 0 0 Q 0.5 1 1 0");
-        assert!((x - 50.0).abs() < 1e-9 && (y - 100.0).abs() < 1e-9);
+        // Half of the height of its control point.
+        let lowest = points("M 0 0 Q 0.5 1 1 0")[0]
+            .iter()
+            .map(|point| point[1])
+            .fold(0.0, f64::max);
+        assert!((99.98..=100.0).contains(&lowest), "{lowest}");
     }
 
     #[test]

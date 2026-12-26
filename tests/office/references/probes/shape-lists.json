@@ -1,0 +1,47 @@
+{
+  "package_sha256": "cbbfd81882550ac3fb881b1f29fc3a968892afb7fdaa7a45fafb4bac3c67067a",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 83.76,
+          "text": "A line of text",
+          "x": 72.48
+        },
+        {
+          "baseline": 98.64,
+          "text": "• Parent of the list",
+          "x": 108.48
+        },
+        {
+          "baseline": 117.6,
+          "text": "• Nested bullet",
+          "x": 126.48
+        },
+        {
+          "baseline": 136.32,
+          "text": "• Second",
+          "x": 108.48
+        },
+        {
+          "baseline": 155.28,
+          "text": "1. First number",
+          "x": 108.48
+        },
+        {
+          "baseline": 173.76,
+          "text": "2. Second number",
+          "x": 108.48
+        },
+        {
+          "baseline": 241.2,
+          "text": "After the shape.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

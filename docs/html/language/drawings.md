@@ -79,7 +79,9 @@ shape.
 the right, each of which may be text with a `deg` suffix. A `pie` is the sector
 from `start` clockwise to `end`, an `arc` the curve of that sector, a `block_arc`
 the band so bounded, and a `circular_arrow` runs from `start` clockwise to its head at `end`. An angle that
-is omitted keeps the default of the preset.
+is omitted keeps the default of the preset. `from` and `to` are aliases of `start` and
+`end`, for a source that enables Lua, which reserves the word `end`; the canonical name
+wins over its alias.
 
 `thickness` is a nonnegative length, at most half the shorter side of the
 shape: the width of the ring of a `donut`, of the band of a `frame`, or of the

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "e74e8dec21102442c6e6a9fb306c427538e37afdffcc59fbec7e77bf15039205",
+  "package_sha256": "a573e9f25528fcefacb10234349b246a52fc658c91a9730474c71cad07446a47",
   "pages": [
     {
       "height": 540.0,
@@ -16,23 +16,23 @@
         },
         {
           "baseline": 138.72,
-          "text": "•Strong text",
-          "x": 63.9
+          "text": "• Strong text",
+          "x": 68.4
         },
         {
           "baseline": 160.8,
-          "text": "•Emphasis",
-          "x": 63.9
+          "text": "• Emphasis",
+          "x": 68.4
         },
         {
           "baseline": 177.84,
           "text": "• Code",
-          "x": 77.4
+          "x": 68.4
         },
         {
           "baseline": 198.72,
-          "text": "•External link",
-          "x": 63.9
+          "text": "• External link",
+          "x": 68.4
         },
         {
           "baseline": 518.88,
@@ -41,8 +41,8 @@
         },
         {
           "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
+          "text": "December 25, 2026",
+          "x": 437.75
         },
         {
           "baseline": 518.88,
@@ -123,17 +123,17 @@
         {
           "baseline": 326.64,
           "text": "☒ Checked task item",
-          "x": 85.53
+          "x": 72.03
         },
         {
           "baseline": 348.48,
           "text": "☐ Open task item",
-          "x": 85.53
+          "x": 72.03
         },
         {
           "baseline": 369.6,
           "text": "☒ Checked item with a link",
-          "x": 85.53
+          "x": 72.03
         },
         {
           "baseline": 518.88,
@@ -142,8 +142,8 @@
         },
         {
           "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
+          "text": "December 25, 2026",
+          "x": 437.75
         },
         {
           "baseline": 518.88,
@@ -163,33 +163,33 @@
         },
         {
           "baseline": 117.84,
-          "text": "1.Start from markdown.",
-          "x": 58.4
+          "text": "1. Start from markdown.",
+          "x": 76.4
         },
         {
           "baseline": 138.72,
-          "text": "2.Add progressive defaults.",
-          "x": 58.4
+          "text": "2. Add progressive defaults.",
+          "x": 76.4
         },
         {
           "baseline": 160.8,
-          "text": "•Footer",
-          "x": 90.9
+          "text": "• Footer",
+          "x": 95.4
         },
         {
           "baseline": 181.68,
-          "text": "•Date",
-          "x": 90.9
+          "text": "• Date",
+          "x": 95.4
         },
         {
           "baseline": 203.76,
-          "text": "•Slide number",
-          "x": 90.9
+          "text": "• Slide number",
+          "x": 95.4
         },
         {
           "baseline": 225.84,
-          "text": "3.Switch to explicit boxes when composition matters.",
-          "x": 58.4
+          "text": "3. Switch to explicit boxes when composition matters.",
+          "x": 76.4
         },
         {
           "baseline": 518.88,
@@ -198,8 +198,8 @@
         },
         {
           "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
+          "text": "December 25, 2026",
+          "x": 437.75
         },
         {
           "baseline": 518.88,
@@ -210,5 +210,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

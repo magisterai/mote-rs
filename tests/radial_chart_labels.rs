@@ -1,7 +1,7 @@
 use mote::{layout::PageOperation, render, source::FileAssetResolver};
 
 #[test]
-fn radial_sector_sampling_is_consistent_in_documents_and_slides() {
+fn a_sector_follows_its_circle_in_documents_and_slides() {
     let resolver = FileAssetResolver::new(".").unwrap();
     for kind in ["pie", "doughnut"] {
         let source = format!(
@@ -15,19 +15,26 @@ fn radial_sector_sampling_is_consistent_in_documents_and_slides() {
             let plan = render::plan_with_layout(&document, &resolver, None, mode)
                 .unwrap()
                 .output;
-            let vertex_counts: Vec<_> = plan.pages[0]
+            let filled: Vec<_> = plan.pages[0]
                 .operations
                 .iter()
                 .filter_map(|operation| match operation {
-                    PageOperation::Path(path) if path.fill.is_some() => Some(path.points.len()),
+                    PageOperation::Path(path) if path.fill.is_some() => Some(&path.points),
                     _ => None,
                 })
                 .collect();
-            let mut expected = vec![5, 7, 8, 10, 12, 14, 16, 19];
-            if kind == "doughnut" {
-                expected.push(72);
+            assert_eq!(filled.len(), if kind == "pie" { 8 } else { 9 });
+            for points in &filled[..8] {
+                let center = points[0];
+                let from_center =
+                    |point: [f64; 2]| (point[0] - center[0]).hypot(point[1] - center[1]);
+                let radius = from_center(points[1]);
+                for pair in points[1..].windows(2) {
+                    let middle = [0, 1].map(|axis| (pair[0][axis] + pair[1][axis]) / 2.0);
+                    let distance = radius - from_center(middle);
+                    assert!(distance < 0.0201, "{kind} in {mode:?}: {distance}");
+                }
             }
-            assert_eq!(vertex_counts, expected, "{kind} in {mode:?}");
         }
     }
 }

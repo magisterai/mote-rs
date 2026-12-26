@@ -7,7 +7,7 @@ use crate::model::{Content, Element, ElementKind, Properties, Value};
 use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
 
 #[derive(Clone, Copy)]
-pub(super) struct ListGeometry {
+pub(crate) struct ListGeometry {
     pub left: f64,
     pub level_indent: f64,
     pub hanging: f64,

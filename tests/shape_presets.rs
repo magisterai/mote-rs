@@ -224,3 +224,21 @@ fn an_adjusting_argument_warns_on_a_kind_that_it_does_not_adjust() {
     let error = mote::compile("#shape(kind = \"pie\", position = { width = pt(60), height = pt(60) }, angles = { start = \"north\" })").unwrap_err();
     assert_eq!(error.message, "angles.start must be a number of degrees");
 }
+
+#[test]
+fn the_angles_have_names_that_lua_can_read() {
+    let shape = |fields: &str| {
+        format!(
+            "#shape(kind = \"pie\", position = {{ width = pt(60), height = pt(60) }}, angles = {{ {fields} }})"
+        )
+    };
+    let canonical = mote::compile(&shape("start = 30, end = 90")).unwrap();
+    assert_eq!(
+        canonical,
+        mote::compile(&shape("from = 30, to = 90")).unwrap()
+    );
+    assert_eq!(
+        canonical,
+        mote::compile(&shape("start = 30, from = 10, end = 90, to = 20")).unwrap()
+    );
+}

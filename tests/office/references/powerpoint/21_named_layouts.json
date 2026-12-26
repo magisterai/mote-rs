@@ -1,5 +1,5 @@
 {
-  "package_sha256": "fbaaa32ed55faca8e729d6cbcfedbdd4045a1d96c51fda03016b2634601599fa",
+  "package_sha256": "30d8a2fd0e382289008b7297f630dca5491b8eea368b69c64581fa8f2e7051e9",
   "pages": [
     {
       "height": 540.0,
@@ -63,18 +63,18 @@
         },
         {
           "baseline": 133.68,
-          "text": "•Slot geometry is shared by editable PPTX and native PDF/PNG.",
-          "x": 81.9
+          "text": "• Slot geometry is shared by editable PPTX and native PDF/PNG.",
+          "x": 86.4
         },
         {
           "baseline": 154.8,
-          "text": "•Slide-authored styling overrides the layout defaults.",
-          "x": 81.9
+          "text": "• Slide-authored styling overrides the layout defaults.",
+          "x": 86.4
         },
         {
           "baseline": 176.88,
-          "text": "•Content remains editable rather than being flattened into an image.",
-          "x": 81.9
+          "text": "• Content remains editable rather than being flattened into an image.",
+          "x": 86.4
         },
         {
           "baseline": 518.88,
@@ -456,5 +456,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

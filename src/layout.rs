@@ -13,7 +13,7 @@ mod fallbacks;
 pub(crate) mod presentation;
 pub use presentation::plan_presentation;
 mod fields;
-mod lists;
+pub(crate) mod lists;
 mod notes;
 mod numbering;
 pub(crate) mod overflow;

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "859522235d8921b797efe8064e1941dc7c691588460a8eeeabcca978ed235dd1",
+  "package_sha256": "959d953f52b10362fa328f1acf79809fdc61ec7b20d9cdee94acf7842c2616fb",
   "pages": [
     {
       "height": 540.0,
@@ -112,18 +112,18 @@
         },
         {
           "baseline": 117.84,
-          "text": "•Titles, prose, lists, and media remain inside the standard slide.",
-          "x": 63.9
+          "text": "• Titles, prose, lists, and media remain inside the standard slide.",
+          "x": 68.4
         },
         {
           "baseline": 138.72,
-          "text": "•Footer and slide-number fields remain visible at the bottom.",
-          "x": 63.9
+          "text": "• Footer and slide-number fields remain visible at the bottom.",
+          "x": 68.4
         },
         {
           "baseline": 160.8,
-          "text": "•Content groups share the available height without overlap.",
-          "x": 63.9
+          "text": "• Content groups share the available height without overlap.",
+          "x": 68.4
         },
         {
           "baseline": 518.88,

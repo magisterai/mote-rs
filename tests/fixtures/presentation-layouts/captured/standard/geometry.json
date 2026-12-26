@@ -374,19 +374,19 @@
       "line": {
         "top": 132.8,
         "height": 24.0,
-        "x": 75.9,
-        "width": 51.3,
+        "x": 62.4,
+        "width": 55.8,
         "fragments": [
           {
             "text": "•",
-            "x": 75.9,
+            "x": 62.4,
             "baseline": 150.8,
             "advance": 7,
             "size": 20
           },
           {
             "text": "One",
-            "x": 89.4,
+            "x": 80.4,
             "baseline": 150.8,
             "advance": 37.8,
             "size": 20
@@ -405,19 +405,19 @@
       "line": {
         "top": 164.8,
         "height": 24.0,
-        "x": 75.9,
-        "width": 51.28,
+        "x": 62.4,
+        "width": 55.78,
         "fragments": [
           {
             "text": "•",
-            "x": 75.9,
+            "x": 62.4,
             "baseline": 182.8,
             "advance": 7,
             "size": 20
           },
           {
             "text": "Two",
-            "x": 89.4,
+            "x": 80.4,
             "baseline": 182.8,
             "advance": 37.78,
             "size": 20
@@ -757,26 +757,26 @@
       "line": {
         "top": 122.39999999999999,
         "height": 21.599999999999998,
-        "x": 63.9,
-        "width": 87.498,
+        "x": 50.4,
+        "width": 91.998,
         "fragments": [
           {
             "text": "•",
-            "x": 63.9,
+            "x": 50.4,
             "baseline": 138.8,
             "advance": 6.3,
             "size": 18
           },
           {
             "text": "First ",
-            "x": 77.4,
+            "x": 68.4,
             "baseline": 138.8,
             "advance": 39.996,
             "size": 18
           },
           {
             "text": "item",
-            "x": 117.39600000000002,
+            "x": 108.396,
             "baseline": 138.8,
             "advance": 34.002,
             "size": 18
@@ -795,26 +795,26 @@
       "line": {
         "top": 144.0,
         "height": 21.599999999999998,
-        "x": 63.9,
-        "width": 113.54400000000001,
+        "x": 50.4,
+        "width": 118.04400000000001,
         "fragments": [
           {
             "text": "•",
-            "x": 63.9,
+            "x": 50.4,
             "baseline": 160.8,
             "advance": 6.3,
             "size": 18
           },
           {
             "text": "Second ",
-            "x": 77.4,
+            "x": 68.4,
             "baseline": 160.8,
             "advance": 66.042,
             "size": 18
           },
           {
             "text": "item",
-            "x": 143.442,
+            "x": 134.442,
             "baseline": 160.8,
             "advance": 34.002,
             "size": 18

@@ -40,7 +40,7 @@ property has no implied Mote argument or output support.
   `adj` guide of the preset; native output draws the same arc.
 - [x] `tail`: `x` and `y` lengths; the end of the tail of a callout, from the
   origin of the position of the shape; a warning on another kind.
-- [x] `angles`: `start` and `end` in degrees clockwise from the right; the
+- [x] `angles`: `start` and `end`, or `from` and `to`, in degrees clockwise from the right; the
   sector of a pie, the curve of an arc, the band of a block_arc, and the run of a circular_arrow to
   its head; a warning on another kind.
 - [x] `thickness`: nonnegative length, at most half the shorter side; the ring
@@ -82,6 +82,9 @@ property has no implied Mote argument or output support.
   at the stated distance; a shape without a fill casts the shadow of its border,
   and the opacity of the shape weakens its shadow
   ([tests](../../tests/shape_outlines.rs)).
+- [x] A list in a shape of a document has the indents and the spacing of a list in
+  the text of the document, and its text is black, as in Word
+  ([shape-lists](../../tests/office/probes/shape-lists.mote)).
 - [x] `text`: fit (clip/none, shrink/autofit, resize/resize_shape), margin,
   alignment, vertical_alignment, font, span formatting, paragraph and list defaults.
 - [x] A warning where the frame cuts off the text: the lowest glyph outline lies

@@ -13,11 +13,12 @@ pub(super) fn prepare(
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<FittedText, LayoutError> {
     let flow_styles = styles;
-    let styles = LayoutStyleResolver::for_drawing_text(styles.document);
+    let styles = LayoutStyleResolver::for_shape_of_document(styles.document);
     let attributes = crate::drawings::text_attributes(&element.attributes);
     let mut base = TextStyle::default();
     base.measurement.font = "Aptos".into();
     base.measurement.size_points = 18.0;
+    base.color = "000000".into();
     base = styles.inline(
         &Element {
             source_name: None,

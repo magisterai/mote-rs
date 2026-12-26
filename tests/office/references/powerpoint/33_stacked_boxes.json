@@ -1,5 +1,5 @@
 {
-  "package_sha256": "acbcf76f55d63f973f20186ffb1b780b14783539f6e8acbf31c9ea39c2007526",
+  "package_sha256": "1c6dbf5052357ba53813aa01ae2fc2c48a9b1254b6241eba3d9f83afe93880e6",
   "pages": [
     {
       "height": 540.0,
@@ -71,16 +71,16 @@
         },
         {
           "baseline": 290.64,
-          "text": "•The north leads.",
-          "x": 68.7
+          "text": "• The north leads.",
+          "x": 73.2
         },
         {
           "baseline": 309.6,
-          "text": "•The south follows.",
-          "x": 68.7
+          "text": "• The south follows.",
+          "x": 73.2
         },
         {
-          "baseline": 337.92,
+          "baseline": 338.16,
           "text": "16",
           "x": 49.7
         },
@@ -95,7 +95,7 @@
           "x": 496.8
         },
         {
-          "baseline": 362.64,
+          "baseline": 362.88,
           "text": "12",
           "x": 49.7
         },
@@ -110,7 +110,7 @@
           "x": 54.51
         },
         {
-          "baseline": 399.84,
+          "baseline": 400.08,
           "text": "6",
           "x": 54.51
         },

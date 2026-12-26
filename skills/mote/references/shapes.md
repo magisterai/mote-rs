@@ -62,7 +62,7 @@ Three arguments adjust particular kinds, and warn on any other kind.
 - The `angles` argument, `{ start, end }`, is in degrees clockwise from the
   right. A `pie` is the sector from `start` clockwise to `end`, an `arc` its
   curve, a `block_arc` the band so bounded, and a `circular_arrow` runs from `start` to its head at
-  `end`.
+  `end`. In a source with Lua, write `{ from, to }`, because Lua reserves `end`.
 - The `thickness` argument is a length: the width of the ring of a `donut`, of
   the band of a `frame`, or of the arc of a `block_arc`.
 
