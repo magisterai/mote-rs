@@ -1,8 +1,9 @@
 use super::{
-    LayoutError, LineBreak, LineOptions, LineSpacing, SLIDE_LINE_HEIGHT, TextFragment, TextLine,
-    TextRun, TextStyle, decorations::Ruled, placement, wrapping,
+    LayoutError, LineOptions, LineSpacing, TextFragment, TextLine, TextRun,
+    decorations::{Band, Ruled},
+    placement, reductions, slide_lines, wrapping,
 };
-use crate::measurement::{MeasurementStyle, Spacing, TextMeasurer};
+use crate::measurement::{Spacing, TextMeasurer};
 
 /// Plan relative line geometry without selecting pages or painting glyphs.
 pub fn plan_text(
@@ -56,14 +57,16 @@ pub fn plan_text(
     if base_style.measurement.size_points <= 0.0 {
         base_style.measurement.size_points = 11.0;
     }
+    let slide = options.whole_point_baseline && !options.word_exact_baseline;
     let mut runs = runs.to_vec();
     for run in &mut runs {
         if run.style.measurement.size_points <= 0.0 {
             run.style.measurement.size_points = 11.0;
         }
         typeset(run, measurer, options.word_exact_baseline);
+        reductions::reduce_script(&mut run.style, slide, measurer)?;
     }
-    let runs = small_caps(&runs);
+    let runs = small_caps(&runs, slide);
     let wrapped = wrapping::wrap(&runs, options, measurer)?;
     let mut lines = Vec::new();
     for (index, wrapped) in wrapped.into_iter().enumerate() {
@@ -89,17 +92,13 @@ pub fn plan_text(
             .base_line_height
             .filter(|height| *height > 0.0)
             .unwrap_or(natural_height);
-        let mut base_height = height;
         if !matches!(options.spacing, LineSpacing::Exact(_)) {
             height = height.max(natural_height);
         }
         // Word measures a line by the text that it holds, and by the style of the
         // paragraph only if it holds none.
-        let holds_base = !options.word_exact_baseline
-            || wrapped
-                .runs
-                .iter()
-                .all(|run| run.style.superscript || run.style.subscript || run.formula.is_some());
+        let holds_base =
+            !options.word_exact_baseline || wrapped.runs.iter().all(|run| run.formula.is_some());
         let (mut ascent, mut descent) = if holds_base {
             (base_style.word_ascent(), base_style.word_descent())
         } else {
@@ -107,10 +106,7 @@ pub fn plan_text(
             (0.0, 0.0)
         };
         for run in &wrapped.runs {
-            if run.style.superscript || run.style.subscript {
-                continue;
-            }
-            ordinary_size = ordinary_size.max(run.style.measurement.size_points);
+            ordinary_size = ordinary_size.max(run.style.full_size());
             ascent = ascent.max(run.style.word_ascent());
             descent = descent.max(run.style.word_descent());
             if !matches!(options.spacing, LineSpacing::Exact(_)) {
@@ -127,7 +123,6 @@ pub fn plan_text(
         }
         if height <= 0.0 {
             height = base_style.measurement.size_points * 1.18 * 1.15 * 1.02;
-            base_height = height;
         }
         let trailing_space = match options.spacing {
             LineSpacing::Multiple(multiple) if options.word_exact_baseline && multiple > 1.0 => {
@@ -135,29 +130,25 @@ pub fn plan_text(
             }
             _ => 0.0,
         };
-        let word_exact =
-            options.word_exact_baseline && matches!(options.spacing, LineSpacing::Exact(_));
         // Word sets an automatic line's baseline below the line gap and
         // ascender of its tallest font. A multiple above one adds its space
         // beneath the descender, a multiple below one shrinks the line about
         // its baseline in proportion, and a minimum adds its space above.
-        let mut baseline = match options.spacing {
-            // A multiple above one adds seven tenths of its space above the
-            // baseline of a single line in PowerPoint, and a multiple below one
-            // removes rather more of its space from there.
-            LineSpacing::Multiple(multiple)
-                if options.whole_point_baseline
-                    && !options.word_exact_baseline
-                    && multiple > 0.0 =>
-            {
-                let change = height - height / multiple;
-                slide_rise(&wrapped, &base_style, options, measurer)? * ordinary_size
-                    + change * if multiple >= 1.0 { 0.7 } else { 0.87 }
-            }
-            _ if !options.word_exact_baseline => 0.5 * height + 0.3 * ordinary_size,
-            LineSpacing::Exact(_) => 0.8 * height,
-            LineSpacing::Multiple(multiple) => ascent * multiple.min(1.0),
-            LineSpacing::AtLeast(_) => height - descent,
+        let (mut baseline, band) = if slide {
+            let line = slide_lines::place(&wrapped, &base_style, options, measurer)?;
+            height = line.height;
+            (line.baseline, line.band)
+        } else {
+            let baseline = match options.spacing {
+                _ if !options.word_exact_baseline => 0.5 * height + 0.3 * ordinary_size,
+                LineSpacing::Exact(_) => 0.8 * height,
+                LineSpacing::Multiple(multiple) => ascent * multiple.min(1.0),
+                LineSpacing::AtLeast(_) => height - descent,
+            };
+            (
+                baseline,
+                Band::of_document(options.spacing, [ascent, descent]),
+            )
         };
         let formulas: Vec<_> = wrapped
             .runs
@@ -177,13 +168,7 @@ pub fn plan_text(
             };
             let (above, below) = (above * ordinary_size, below * ordinary_size);
             let single = std::iter::once(&base_style)
-                .chain(
-                    wrapped
-                        .runs
-                        .iter()
-                        .filter(|run| !run.style.superscript && !run.style.subscript)
-                        .map(|run| &run.style),
-                )
+                .chain(wrapped.runs.iter().map(|run| &run.style))
                 .map(|style| LineSpacing::Multiple(1.0).height(style))
                 .fold(0.0, f64::max);
             let single_baseline = if options.word_exact_baseline {
@@ -287,40 +272,11 @@ pub fn plan_text(
                 measurer.measure(&placed.run.style.measurement, &placed.run.text, spacing)?;
             let measurement = measured.measurement;
             let style = &placed.run.style;
-            let mut baseline = baseline;
-            if style.subscript || style.superscript {
-                if style.presentation_script {
-                    if style.superscript {
-                        baseline -= style.measurement.size_points * 0.42;
-                    }
-                    if style.subscript {
-                        baseline += style.measurement.size_points * 0.26;
-                    }
-                } else if options.word_exact_baseline {
-                    // Word moves a script by a part of the size of the text
-                    // around it, whatever the line spacing.
-                    if style.superscript {
-                        baseline -= ordinary_size * style.word_superscript_rise.unwrap_or(0.275);
-                    }
-                    if style.subscript {
-                        baseline += ordinary_size * 0.073;
-                    }
-                } else {
-                    if !word_exact {
-                        baseline += 0.3 * (style.measurement.size_points - ordinary_size);
-                    }
-                    if style.superscript {
-                        baseline -= base_height * 0.22;
-                    }
-                    if style.subscript {
-                        baseline += base_height * 0.18;
-                    }
-                }
-            }
+            let baseline = baseline - style.rise;
             let extents = measurement.extents;
             ruled.push(if style.superscript {
                 // An underline runs on below a superscript as if it were not raised.
-                let factor = ordinary_size / style.measurement.size_points;
+                let factor = style.full_size() / style.measurement.size_points;
                 (
                     extents.rules.scaled(factor),
                     extents.descent * factor,
@@ -361,7 +317,7 @@ pub fn plan_text(
             })
             .collect();
         let (highlights, decorations) =
-            super::decorations::plan(&ruled, height, base_height, options);
+            super::decorations::plan(&ruled, line_baseline, band, options);
         lines.push(TextLine {
             x,
             baseline,
@@ -422,7 +378,7 @@ fn typeset(run: &mut TextRun, measurer: &mut TextMeasurer<'_>, word: bool) {
     run.formula = Some(std::sync::Arc::new(formula));
 }
 
-fn small_caps(runs: &[TextRun]) -> Vec<TextRun> {
+fn small_caps(runs: &[TextRun], slide: bool) -> Vec<TextRun> {
     let mut output = Vec::new();
     for run in runs {
         if !run.style.small_caps || run.text.is_empty() || run.fixed_advance.is_some() {
@@ -435,7 +391,7 @@ fn small_caps(runs: &[TextRun]) -> Vec<TextRun> {
             let small = unicode_general_category::get_general_category(character)
                 == unicode_general_category::GeneralCategory::LowercaseLetter;
             if previous_small.is_some_and(|previous| previous != small) && !segment.is_empty() {
-                append_caps(run, &segment, previous_small.unwrap(), &mut output);
+                append_caps(run, &segment, previous_small.unwrap(), slide, &mut output);
                 segment.clear();
             }
             let uppercase: Vec<_> = character.to_uppercase().collect();
@@ -447,58 +403,17 @@ fn small_caps(runs: &[TextRun]) -> Vec<TextRun> {
             previous_small = Some(small);
         }
         if !segment.is_empty() {
-            append_caps(run, &segment, previous_small.unwrap(), &mut output);
+            append_caps(run, &segment, previous_small.unwrap(), slide, &mut output);
         }
     }
     output
 }
 
-fn append_caps(run: &TextRun, text: &str, small: bool, output: &mut Vec<TextRun>) {
+fn append_caps(run: &TextRun, text: &str, small: bool, slide: bool, output: &mut Vec<TextRun>) {
     let mut run = run.with_text(text);
     run.style.small_caps = false;
     if small {
-        run.style.measurement.size_points *= 0.8;
+        reductions::reduce_capitals(&mut run.style, slide);
     }
     output.push(run);
-}
-
-/// Returns the height of the baseline of a single line of a slide, as a part of
-/// the size of its largest text.
-///
-/// PowerPoint divides six fifths of the size of each text between the ascender and
-/// the descender of its font. The line takes the greatest ascent and the greatest
-/// descent, and is then reduced to six fifths of its largest text. A line that ends
-/// with a break or with its paragraph holds the mark of that end as well.
-fn slide_rise(
-    line: &wrapping::WrappedLine,
-    base_style: &TextStyle,
-    options: &LineOptions,
-    measurer: &mut TextMeasurer<'_>,
-) -> Result<f64, LayoutError> {
-    let mut texts: Vec<_> = line
-        .runs
-        .iter()
-        .filter(|run| run.formula.is_none() && !run.style.superscript && !run.style.subscript)
-        .map(|run| run.style.measurement.clone())
-        .collect();
-    let last = texts.last().unwrap_or(&base_style.measurement).clone();
-    match &options.mark_font {
-        Some(font) if line.line_break != LineBreak::Soft => texts.push(MeasurementStyle {
-            font: font.clone(),
-            ..last
-        }),
-        _ if texts.is_empty() => texts.push(last),
-        _ => {}
-    }
-    let (mut ascent, mut descent) = (0.0_f64, 0.0_f64);
-    for text in &texts {
-        let share = measurer
-            .measure(text, "", false)?
-            .measurement
-            .extents
-            .ascent_share;
-        ascent = ascent.max(text.size_points * share);
-        descent = descent.max(text.size_points * (1.0 - share));
-    }
-    Ok(SLIDE_LINE_HEIGHT * ascent / (ascent + descent))
 }

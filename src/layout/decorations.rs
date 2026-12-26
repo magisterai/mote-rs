@@ -36,10 +36,38 @@ pub struct Wave {
     pub height: f64,
 }
 
+/// The reach of the highlights of a line above its baseline and below it.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Band {
+    pub above: f64,
+    pub below: f64,
+}
+impl Band {
+    /// Word fills a line from its ascender to its descender, both of which a
+    /// spacing below single reduces. It leaves the space free that a spacing adds,
+    /// but fills the whole of an exact line.
+    pub fn of_document(spacing: LineSpacing, [ascent, descent]: [f64; 2]) -> Self {
+        let share = match spacing {
+            LineSpacing::Exact(height) => {
+                return Self {
+                    above: 0.8 * height,
+                    below: 0.2 * height,
+                };
+            }
+            LineSpacing::Multiple(multiple) => multiple.min(1.0),
+            LineSpacing::AtLeast(_) => 1.0,
+        };
+        Self {
+            above: ascent * share,
+            below: descent * share,
+        }
+    }
+}
+
 pub(super) fn plan(
     line: &[Ruled<'_>],
-    height: f64,
-    base_height: f64,
+    baseline: f64,
+    band: Band,
     options: &LineOptions,
 ) -> (Vec<HighlightRectangle>, Vec<TextDecoration>) {
     let office = if options.whole_point_baseline {
@@ -51,37 +79,22 @@ pub(super) fn plan(
     let mut strikes = Vec::new();
     for ruled in line {
         let fragment = ruled.fragment;
-        let style = &fragment.style;
-        let size = style.measurement.size_points;
-        let band_height = match options.spacing {
-            LineSpacing::Exact(_) => base_height,
-            _ if style.subscript || style.superscript => base_height,
-            _ => options.spacing.height(style),
-        }
-        .min(height);
-        let band_top = fragment.baseline - 0.5 * band_height - 0.3 * size;
-        if let Some(color) = style
+        if let Some(color) = fragment
+            .style
             .highlight
             .as_deref()
             .and_then(style_values::parse_color)
         {
-            let (top, fill_height) = if band_height > 2.0 {
-                (band_top + 1.0, band_height - 2.0)
-            } else {
-                (band_top, band_height)
-            };
-            if fill_height > 0.0 {
-                append_highlight(
-                    &mut highlights,
-                    HighlightRectangle {
-                        x: fragment.x,
-                        top,
-                        width: fragment.advance,
-                        height: fill_height,
-                        color,
-                    },
-                );
-            }
+            append_highlight(
+                &mut highlights,
+                HighlightRectangle {
+                    x: fragment.x,
+                    top: baseline - band.above,
+                    width: fragment.advance,
+                    height: band.above + band.below,
+                    color,
+                },
+            );
         }
         for strike in rules::strikes(ruled, office) {
             append_decoration(&mut strikes, strike);

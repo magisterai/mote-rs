@@ -307,7 +307,7 @@ pub(super) fn visible_height(cell: &super::CellPlan) -> f64 {
                 let mut line_top = *top;
                 for line in &paragraph.text.lines {
                     for fragment in &line.fragments {
-                        if let Some(bottom) = fragment.lowest_outline() {
+                        if let Some([_, bottom]) = fragment.outline() {
                             lowest = lowest.max(line_top + bottom);
                         }
                     }

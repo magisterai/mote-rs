@@ -36,8 +36,9 @@ pub(super) fn widths<'runs>(
     for run in runs {
         if let Some(previous) = previous
             && let Some(width) = widths.last_mut()
-            && let Some(size) = run.style.kerned_size
-            && previous.style.kerned_size == Some(size)
+            && run.style.spacing.kerned
+            && previous.style.spacing.kerned
+            && previous.style.full_size() == run.style.full_size()
             && previous.fixed_advance.is_none()
             && run.fixed_advance.is_none()
             && previous.style.measurement.font == run.style.measurement.font
@@ -47,7 +48,7 @@ pub(super) fn widths<'runs>(
         {
             let one_format = previous.style == run.style && previous.link == run.link;
             let stated = MeasurementStyle {
-                size_points: size,
+                size_points: run.style.full_size(),
                 ..run.style.measurement.clone()
             };
             *width += measurer.pair(&stated, [left, right], one_format)?;

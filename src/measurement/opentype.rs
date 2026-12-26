@@ -1,5 +1,5 @@
 use super::{
-    FontExtents, FontRules, MeasurementError, Spacing, TextMeasurement,
+    FontExtents, FontRules, FontScripts, MeasurementError, Spacing, TextMeasurement,
     glyphs::{self, GlyphPlacement},
     kerning::Kerning,
     measured_size, prepare_text,
@@ -99,6 +99,7 @@ impl<'font> OpenTypeFont<'font> {
                     / 64.0,
                 ascent_share: ascent_share(&self.face),
                 rules: FontRules::of_face(&self.face, size_points),
+                scripts: FontScripts::of_face(&self.face),
             },
         })
     }

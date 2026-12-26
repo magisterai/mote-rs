@@ -69,24 +69,15 @@ fn resolve_runs(
                 output.push(run);
                 continue;
             }
-            ElementKind::Subscript | ElementKind::Superscript => {
-                let wrapper = Element {
-                    source_name: None,
-                    source_location: None,
-                    kind: ElementKind::Span,
-                    ..element.clone()
-                };
-                style = styles.inline(&wrapper, &style);
-                style.subscript = element.kind == ElementKind::Subscript;
-                style.superscript = element.kind == ElementKind::Superscript;
-            }
             ElementKind::Strong
             | ElementKind::Emphasis
             | ElementKind::Span
             | ElementKind::Underline
             | ElementKind::Strike
             | ElementKind::Highlight
-            | ElementKind::SmallCaps => style = styles.inline(element, &style),
+            | ElementKind::SmallCaps
+            | ElementKind::Subscript
+            | ElementKind::Superscript => style = styles.inline(element, &style),
             ElementKind::Code => {
                 let font = if styles.document.fonts.contains_key("mono") {
                     "mono"

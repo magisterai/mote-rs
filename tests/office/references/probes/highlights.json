@@ -1,0 +1,168 @@
+{
+  "package_sha256": "b627c55fd70c1b9b4b582c2e4c0f05e90df2a3d2150d7fda38eed0890adf796b",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 52.8,
+          "text": "even0",
+          "x": 36.0
+        },
+        {
+          "baseline": 88.8,
+          "text": "small0 large0",
+          "x": 36.0
+        },
+        {
+          "baseline": 116.16,
+          "text": "up0",
+          "x": 78.08
+        },
+        {
+          "baseline": 127.2,
+          "text": "text0",
+          "x": 36.0
+        },
+        {
+          "baseline": 154.56,
+          "text": "aptos0 courier0",
+          "x": 36.0
+        },
+        {
+          "baseline": 180.72,
+          "text": "even1",
+          "x": 36.0
+        },
+        {
+          "baseline": 227.04,
+          "text": "small1 large1",
+          "x": 36.0
+        },
+        {
+          "baseline": 271.92,
+          "text": "up1",
+          "x": 78.08
+        },
+        {
+          "baseline": 282.96,
+          "text": "text1",
+          "x": 36.0
+        },
+        {
+          "baseline": 327.36,
+          "text": "aptos1 courier1",
+          "x": 36.0
+        },
+        {
+          "baseline": 361.2,
+          "text": "even2",
+          "x": 36.0
+        },
+        {
+          "baseline": 390.96,
+          "text": "small2 large2",
+          "x": 36.0
+        },
+        {
+          "baseline": 411.6,
+          "text": "up2",
+          "x": 78.08
+        },
+        {
+          "baseline": 422.64,
+          "text": "text2",
+          "x": 36.0
+        },
+        {
+          "baseline": 445.2,
+          "text": "aptos2 courier2",
+          "x": 36.0
+        },
+        {
+          "baseline": 482.4,
+          "text": "even3",
+          "x": 36.0
+        },
+        {
+          "baseline": 522.24,
+          "text": "small3 large3",
+          "x": 36.0
+        },
+        {
+          "baseline": 551.28,
+          "text": "up3",
+          "x": 78.08
+        },
+        {
+          "baseline": 562.32,
+          "text": "text3",
+          "x": 36.0
+        },
+        {
+          "baseline": 602.4,
+          "text": "aptos3 courier3",
+          "x": 36.0
+        },
+        {
+          "baseline": 624.72,
+          "text": "even4",
+          "x": 36.0
+        },
+        {
+          "baseline": 642.72,
+          "text": "small4 large4",
+          "x": 36.0
+        },
+        {
+          "baseline": 649.68,
+          "text": "up4",
+          "x": 78.08
+        },
+        {
+          "baseline": 660.72,
+          "text": "text4",
+          "x": 36.0
+        },
+        {
+          "baseline": 678.72,
+          "text": "aptos4 courier4",
+          "x": 36.0
+        },
+        {
+          "baseline": 721.44,
+          "text": "even5",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 69.6,
+          "text": "small5 large5",
+          "x": 36.0
+        },
+        {
+          "baseline": 102.48,
+          "text": "up5",
+          "x": 78.08
+        },
+        {
+          "baseline": 113.52,
+          "text": "text5",
+          "x": 36.0
+        },
+        {
+          "baseline": 158.64,
+          "text": "aptos5 courier5",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

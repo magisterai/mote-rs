@@ -13,12 +13,14 @@ mod kerning;
 mod opentype;
 mod resolution;
 mod rules;
+mod scripts;
 mod spacing;
 
 pub use core::CoreFont;
 pub use opentype::OpenTypeFont;
 pub use resolution::{FontSelection, FontSource, MeasuredText, MeasurementStyle, TextMeasurer};
 pub use rules::{FontRule, FontRules};
+pub use scripts::FontScripts;
 pub use spacing::Spacing;
 
 use std::{collections::BTreeSet, fmt};
@@ -63,6 +65,7 @@ pub struct FontExtents {
     pub ascent_share: f64,
     /// The lines below and through the text.
     pub rules: FontRules,
+    pub scripts: FontScripts,
 }
 
 #[derive(Debug, Clone, PartialEq)]

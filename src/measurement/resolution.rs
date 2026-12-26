@@ -1,6 +1,6 @@
 use super::{
-    CoreFont, FontResolver, FontRules, FontVariant, MeasurementError, OpenTypeFont, Spacing,
-    TextMeasurement,
+    CoreFont, FontResolver, FontRules, FontScripts, FontVariant, MeasurementError, OpenTypeFont,
+    Spacing, TextMeasurement,
 };
 use crate::{
     model::{Document, Value},
@@ -179,6 +179,9 @@ impl<'source> TextMeasurer<'source> {
             super::measured_size(style.size_points)?,
         ) {
             measurement.extents.rules = rules;
+        }
+        if let Some(scripts) = FontScripts::of_office(&style.font) {
+            measurement.extents.scripts = scripts;
         }
         if self.measurements.len() >= MEASUREMENT_CACHE_LIMIT {
             self.measurements.clear();

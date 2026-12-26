@@ -28709,21 +28709,21 @@
               "baseline": 11.90484,
               "height": 11.1,
               "missing_codepoints": [],
-              "size_points": 12,
+              "size_points": 12.0,
               "text": "M",
               "top": 3.2888400000000004,
               "width": 9.996,
-              "x": 0
+              "x": 0.0
             },
             {
-              "advance": 22.406400000000005,
+              "advance": 22.173,
               "baseline": 11.90484,
-              "height": 8.88,
+              "height": 8.7875,
               "missing_codepoints": [],
-              "size_points": 9.600000000000001,
+              "size_points": 9.5,
               "text": "IXED",
-              "top": 5.012039999999999,
-              "width": 22.406400000000005,
+              "top": 5.08384,
+              "width": 22.173,
               "x": 9.996
             },
             {
@@ -28731,71 +28731,71 @@
               "baseline": 11.90484,
               "height": 11.1,
               "missing_codepoints": [],
-              "size_points": 12,
+              "size_points": 12.0,
               "text": " ",
               "top": 3.2888400000000004,
               "width": 3.336,
-              "x": 32.40240000000001
+              "x": 32.169
             },
             {
-              "advance": 25.603200000000005,
+              "advance": 25.3365,
               "baseline": 11.90484,
-              "height": 8.88,
+              "height": 8.7875,
               "missing_codepoints": [],
-              "size_points": 9.600000000000001,
+              "size_points": 9.5,
               "text": "CAFÉ",
-              "top": 5.012039999999999,
-              "width": 25.603200000000005,
-              "x": 35.738400000000006
+              "top": 5.08384,
+              "width": 25.3365,
+              "x": 35.504999999999995
             }
           ],
           "height": 16.60968,
-          "width": 61.341600000000014,
-          "x": 0
+          "width": 60.841499999999996,
+          "x": 0.0
         },
         {
           "baseline": 11.90484,
           "break": 0,
           "fragments": [
             {
-              "advance": 11.203200000000002,
+              "advance": 11.0865,
               "baseline": 11.90484,
-              "height": 8.88,
+              "height": 8.7875,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 9.600000000000001,
+              "size_points": 9.5,
               "text": "ß?",
-              "top": 5.012039999999999,
-              "width": 11.203200000000002,
-              "x": 0
+              "top": 5.08384,
+              "width": 11.0865,
+              "x": 0.0
             },
             {
               "advance": 3.336,
               "baseline": 11.90484,
               "height": 11.1,
               "missing_codepoints": [],
-              "size_points": 12,
+              "size_points": 12.0,
               "text": " ",
               "top": 3.2888400000000004,
               "width": 3.336,
-              "x": 11.203200000000002
+              "x": 11.0865
             },
             {
               "advance": 24.672,
               "baseline": 11.90484,
               "height": 11.1,
               "missing_codepoints": [],
-              "size_points": 12,
+              "size_points": 12.0,
               "text": "ABC",
               "top": 3.2888400000000004,
               "width": 24.672,
-              "x": 14.539200000000003
+              "x": 14.4225
             }
           ],
           "height": 16.60968,
-          "width": 39.211200000000005,
-          "x": 0
+          "width": 39.0945,
+          "x": 0.0
         }
       ]
     },
@@ -33697,102 +33697,102 @@
       "id": "boundary-6-15-left",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 4.07,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 4.07,
-              "x": 4.8928
+              "x": 5.004
             }
           ],
           "height": 15.225539999999999,
-          "width": 8.962800000000001,
-          "x": 0
+          "width": 9.074,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
               "advance": 12.232,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 12.232,
-              "x": 0
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
           "width": 12.232,
-          "x": 0
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 11.246400000000001,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 11.502,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "Aß",
-              "top": 4.59437,
-              "width": 11.246400000000001,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 11.502,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 11.246400000000001,
-          "x": 0
+          "width": 11.502,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 4.8928,
-          "x": 0
+          "width": 5.004,
+          "x": 0.0
         }
       ]
     },
@@ -33800,102 +33800,102 @@
       "id": "boundary-6-15-justify",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 4.07,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 4.07,
-              "x": 4.8928
+              "x": 5.004
             }
           ],
           "height": 15.225539999999999,
-          "width": 8.962800000000001,
-          "x": 0
+          "width": 9.074,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
               "advance": 12.232,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 12.232,
-              "x": 0
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
           "width": 12.232,
-          "x": 0
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 11.246400000000001,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 11.502,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "Aß",
-              "top": 4.59437,
-              "width": 11.246400000000001,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 11.502,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 11.246400000000001,
-          "x": 0
+          "width": 11.502,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 4.8928,
-          "x": 0
+          "width": 5.004,
+          "x": 0.0
         }
       ]
     },
@@ -33903,73 +33903,73 @@
       "id": "boundary-6-30-left",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 16.302,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 16.302,
-              "x": 4.8928
+              "x": 5.004
             },
             {
-              "advance": 5.8696,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 6.003,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "A",
-              "top": 4.59437,
-              "width": 5.8696,
-              "x": 21.1948
+              "top": 4.450769999999999,
+              "width": 6.003,
+              "x": 21.305999999999997
             }
           ],
           "height": 15.225539999999999,
-          "width": 27.0644,
-          "x": 0
+          "width": 27.308999999999997,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 10.2696,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 10.503,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "ß?",
-              "top": 4.59437,
-              "width": 10.2696,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 10.503,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 10.2696,
-          "x": 0
+          "width": 10.503,
+          "x": 0.0
         }
       ]
     },
@@ -33977,73 +33977,73 @@
       "id": "boundary-6-30-justify",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 1,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 16.302,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 16.302,
-              "x": 4.8928
+              "x": 5.004
             },
             {
-              "advance": 5.8696,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 6.003,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "A",
-              "top": 4.59437,
-              "width": 5.8696,
-              "x": 21.1948
+              "top": 4.450769999999999,
+              "width": 6.003,
+              "x": 21.305999999999997
             }
           ],
           "height": 15.225539999999999,
-          "width": 27.0644,
-          "x": 0
+          "width": 27.308999999999997,
+          "x": 0.0
         },
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 10.2696,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 10.503,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "ß?",
-              "top": 4.59437,
-              "width": 10.2696,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 10.503,
+              "x": 0.0
             }
           ],
           "height": 15.225539999999999,
-          "width": 10.2696,
-          "x": 0
+          "width": 10.503,
+          "x": 0.0
         }
       ]
     },
@@ -34051,53 +34051,53 @@
       "id": "boundary-6-65-left",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 16.302,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 16.302,
-              "x": 4.8928
+              "x": 5.004
             },
             {
-              "advance": 16.139200000000002,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 16.506,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "Aß?",
-              "top": 4.59437,
-              "width": 16.139200000000002,
-              "x": 21.1948
+              "top": 4.450769999999999,
+              "width": 16.506,
+              "x": 21.305999999999997
             }
           ],
           "height": 15.225539999999999,
-          "width": 37.334,
-          "x": 0
+          "width": 37.812,
+          "x": 0.0
         }
       ]
     },
@@ -34105,53 +34105,53 @@
       "id": "boundary-6-65-justify",
       "lines": [
         {
-          "baseline": 10.91277,
+          "baseline": 10.912769999999998,
           "break": 0,
           "fragments": [
             {
-              "advance": 4.8928,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 5.004,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 119834
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "?",
-              "top": 4.59437,
-              "width": 4.8928,
-              "x": 0
+              "top": 4.450769999999999,
+              "width": 5.004,
+              "x": 0.0
             },
             {
               "advance": 16.302,
-              "baseline": 10.91277,
+              "baseline": 10.912769999999998,
               "height": 10.175,
               "missing_codepoints": [
                 7491,
                 8560
               ],
-              "size_points": 11,
+              "size_points": 11.0,
               "text": "ª??",
-              "top": 3.0147700000000004,
+              "top": 3.0147699999999986,
               "width": 16.302,
-              "x": 4.8928
+              "x": 5.004
             },
             {
-              "advance": 16.139200000000002,
-              "baseline": 10.91277,
-              "height": 8.14,
+              "advance": 16.506,
+              "baseline": 10.912769999999998,
+              "height": 8.325,
               "missing_codepoints": [
                 64259
               ],
-              "size_points": 8.8,
+              "size_points": 9.0,
               "text": "Aß?",
-              "top": 4.59437,
-              "width": 16.139200000000002,
-              "x": 21.1948
+              "top": 4.450769999999999,
+              "width": 16.506,
+              "x": 21.305999999999997
             }
           ],
           "height": 15.225539999999999,
-          "width": 37.334,
-          "x": 0
+          "width": 37.812,
+          "x": 0.0
         }
       ]
     }

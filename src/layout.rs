@@ -17,8 +17,10 @@ pub(crate) mod lists;
 mod notes;
 mod numbering;
 pub(crate) mod overflow;
+mod reductions;
 pub(crate) mod references;
 mod sections;
+mod slide_lines;
 mod spacing;
 mod stories;
 mod tables;
@@ -70,26 +72,24 @@ pub struct TextStyle {
     /// The depth below the baseline that Word gives a single line, as a
     /// multiple of the font size.
     pub word_line_descent: Option<f64>,
-    /// The rise of a superscript's baseline in Word, as a multiple of the size
-    /// of the surrounding text.
-    pub word_superscript_rise: Option<f64>,
     pub color: String,
     pub highlight: Option<String>,
     pub underline: bool,
     pub underline_style: String,
     pub underline_color: String,
     pub subscript: bool,
-    pub presentation_script: bool,
     pub strike: bool,
     pub double_strike: bool,
     pub small_caps: bool,
     pub superscript: bool,
+    /// The distance of the baseline of a script above that of its line, negative
+    /// below it.
+    pub rise: f64,
     pub code: bool,
     pub spacing: Spacing,
-    /// The stated size in points of a text whose pairs of letters are kerned, which
-    /// a script or small capitals may reduce. An adjoining text in the same font and
-    /// of the same stated size forms pairs with it.
-    pub kerned_size: Option<f64>,
+    /// The size in points that the text states, where it is drawn at a lesser size as
+    /// a script or in small capitals.
+    pub stated_size: Option<f64>,
     /// The text is the bullet or the number of a list item of a drawing.
     pub list_marker: bool,
 }
@@ -105,21 +105,20 @@ impl Default for TextStyle {
             implicit_size: false,
             word_line_height: None,
             word_line_descent: None,
-            word_superscript_rise: None,
             color: "111827".into(),
             highlight: None,
             underline: false,
             underline_style: String::new(),
             underline_color: String::new(),
             subscript: false,
-            presentation_script: false,
             strike: false,
             double_strike: false,
             small_caps: false,
             superscript: false,
+            rise: 0.0,
             code: false,
             spacing: Spacing::default(),
-            kerned_size: None,
+            stated_size: None,
             list_marker: false,
         }
     }
@@ -200,11 +199,19 @@ impl Default for LineSpacing {
 }
 
 impl TextStyle {
+    /// Returns the size that the text states, by which Word measures its line.
+    pub(crate) fn full_size(&self) -> f64 {
+        self.stated_size.unwrap_or(self.measurement.size_points)
+    }
+    pub(crate) fn is_script(&self) -> bool {
+        self.superscript || self.subscript
+    }
+
     /// Returns the depth of a single Word line below its baseline. A font
     /// without a measured depth takes that of Helvetica, in proportion to its
     /// line height.
     pub(crate) fn word_descent(&self) -> f64 {
-        let size = self.measurement.size_points;
+        let size = self.full_size();
         match (self.word_line_descent, self.word_line_height) {
             (Some(descent), _) if descent >= 0.0 => size * descent,
             (_, Some(scale)) if scale > 0.0 => size * scale * styles::DESCENT_SHARE,
@@ -221,7 +228,7 @@ impl TextStyle {
 
 impl LineSpacing {
     pub(crate) fn height(self, style: &TextStyle) -> f64 {
-        let size = style.measurement.size_points;
+        let size = style.full_size();
         match self {
             Self::Multiple(multiple) => match style.word_line_height {
                 Some(scale) if scale > 0.0 => size * scale * multiple,
@@ -335,37 +342,38 @@ impl TextFragment {
             .then_some(self.style.measurement.size_points * 0.04)
     }
 
-    /// Returns the vertical position of the lowest point of the fragment's
-    /// glyph outlines, or nothing for a fragment without a visible glyph. An
-    /// equation reaches its descent. A glyph whose outline cannot be read is
-    /// taken to reach the baseline only, so that a descent which the text may
-    /// not use is never reported as cut off.
-    pub(crate) fn lowest_outline(&self) -> Option<f64> {
+    /// Returns the vertical positions of the highest and of the lowest point of the
+    /// fragment's glyph outlines, or nothing for a fragment without a visible
+    /// glyph. An equation reaches its ascent and its descent. A glyph whose
+    /// outline cannot be read is taken to reach the baseline only, so that a part
+    /// which the text may not use is never reported as cut off.
+    pub(crate) fn outline(&self) -> Option<[f64; 2]> {
         if self.text.trim().is_empty() {
             return None;
         }
         if self.formula.is_some() {
-            return Some(self.top + self.height);
+            return Some([self.top, self.top + self.height]);
         }
+        let mut reach = [self.baseline; 2];
         let Some(face) = self
             .font
             .bytes
             .as_ref()
             .and_then(|bytes| ttf_parser::Face::parse(bytes, 0).ok())
         else {
-            return Some(self.baseline);
+            return Some(reach);
         };
         let scale = self.style.measurement.size_points / f64::from(face.units_per_em());
-        let mut lowest = self.baseline;
         for character in self.text.chars() {
             if let Some(bounds) = face
                 .glyph_index(character)
                 .and_then(|glyph| face.glyph_bounding_box(glyph))
             {
-                lowest = lowest.max(self.baseline - f64::from(bounds.y_min) * scale);
+                reach[0] = reach[0].min(self.baseline - f64::from(bounds.y_max) * scale);
+                reach[1] = reach[1].max(self.baseline - f64::from(bounds.y_min) * scale);
             }
         }
-        Some(lowest)
+        Some(reach)
     }
 }
 

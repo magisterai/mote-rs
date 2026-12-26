@@ -1,0 +1,128 @@
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #box(position = { x = pt(5), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(8))[aA8 #superscript[uA8] #subscript[dA8]]]
+  #box(position = { x = pt(243), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(9))[aA9 #superscript[uA9] #subscript[dA9]]]
+  #box(position = { x = pt(481), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(10))[aA10 #superscript[uA10] #subscript[dA10]]]
+  #box(position = { x = pt(719), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(11))[aA11 #superscript[uA11] #subscript[dA11]]]
+  #box(position = { x = pt(5), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(12))[aA12 #superscript[uA12] #subscript[dA12]]]
+  #box(position = { x = pt(243), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(13))[aA13 #superscript[uA13] #subscript[dA13]]]
+  #box(position = { x = pt(481), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(14))[aA14 #superscript[uA14] #subscript[dA14]]]
+  #box(position = { x = pt(719), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(15))[aA15 #superscript[uA15] #subscript[dA15]]]
+  #box(position = { x = pt(5), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(16))[aA16 #superscript[uA16] #subscript[dA16]]]
+  #box(position = { x = pt(243), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(17))[aA17 #superscript[uA17] #subscript[dA17]]]
+  #box(position = { x = pt(481), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(18))[aA18 #superscript[uA18] #subscript[dA18]]]
+  #box(position = { x = pt(719), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(19))[aA19 #superscript[uA19] #subscript[dA19]]]
+  #box(position = { x = pt(5), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(20))[aA20 #superscript[uA20] #subscript[dA20]]]
+  #box(position = { x = pt(243), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(21))[aA21 #superscript[uA21] #subscript[dA21]]]
+  #box(position = { x = pt(481), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(22))[aA22 #superscript[uA22] #subscript[dA22]]]
+  #box(position = { x = pt(719), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(24))[aA24 #superscript[uA24] #subscript[dA24]]]
+  #box(position = { x = pt(5), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(25))[aA25 #superscript[uA25] #subscript[dA25]]]
+  #box(position = { x = pt(243), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(26))[aA26 #superscript[uA26] #subscript[dA26]]]
+  #box(position = { x = pt(481), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(28))[aA28 #superscript[uA28] #subscript[dA28]]]
+  #box(position = { x = pt(719), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(30))[aA30 #superscript[uA30] #subscript[dA30]]]
+  #box(position = { x = pt(5), y = pt(445), width = pt(234), height = pt(86) })[#span(font = "Aptos", size = pt(32))[aA32 #superscript[uA32] #subscript[dA32]]]
+]
+
+#slide()[
+  #box(position = { x = pt(5), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(8))[aA8 #superscript[uA8] #subscript[dA8]]]
+  #box(position = { x = pt(243), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(9))[aA9 #superscript[uA9] #subscript[dA9]]]
+  #box(position = { x = pt(481), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(10))[aA10 #superscript[uA10] #subscript[dA10]]]
+  #box(position = { x = pt(719), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(11))[aA11 #superscript[uA11] #subscript[dA11]]]
+  #box(position = { x = pt(5), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(12))[aA12 #superscript[uA12] #subscript[dA12]]]
+  #box(position = { x = pt(243), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(13))[aA13 #superscript[uA13] #subscript[dA13]]]
+  #box(position = { x = pt(481), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(14))[aA14 #superscript[uA14] #subscript[dA14]]]
+  #box(position = { x = pt(719), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(15))[aA15 #superscript[uA15] #subscript[dA15]]]
+  #box(position = { x = pt(5), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(16))[aA16 #superscript[uA16] #subscript[dA16]]]
+  #box(position = { x = pt(243), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(17))[aA17 #superscript[uA17] #subscript[dA17]]]
+  #box(position = { x = pt(481), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(18))[aA18 #superscript[uA18] #subscript[dA18]]]
+  #box(position = { x = pt(719), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(19))[aA19 #superscript[uA19] #subscript[dA19]]]
+  #box(position = { x = pt(5), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(20))[aA20 #superscript[uA20] #subscript[dA20]]]
+  #box(position = { x = pt(243), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(21))[aA21 #superscript[uA21] #subscript[dA21]]]
+  #box(position = { x = pt(481), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(22))[aA22 #superscript[uA22] #subscript[dA22]]]
+  #box(position = { x = pt(719), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(24))[aA24 #superscript[uA24] #subscript[dA24]]]
+  #box(position = { x = pt(5), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(25))[aA25 #superscript[uA25] #subscript[dA25]]]
+  #box(position = { x = pt(243), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(26))[aA26 #superscript[uA26] #subscript[dA26]]]
+  #box(position = { x = pt(481), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(28))[aA28 #superscript[uA28] #subscript[dA28]]]
+  #box(position = { x = pt(719), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(30))[aA30 #superscript[uA30] #subscript[dA30]]]
+  #box(position = { x = pt(5), y = pt(445), width = pt(234), height = pt(86) })[#span(font = "Arial", size = pt(32))[aA32 #superscript[uA32] #subscript[dA32]]]
+]
+
+#slide()[
+  #box(position = { x = pt(5), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(8))[aC8 #superscript[uC8] #subscript[dC8]]]
+  #box(position = { x = pt(243), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(9))[aC9 #superscript[uC9] #subscript[dC9]]]
+  #box(position = { x = pt(481), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(10))[aC10 #superscript[uC10] #subscript[dC10]]]
+  #box(position = { x = pt(719), y = pt(5), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(11))[aC11 #superscript[uC11] #subscript[dC11]]]
+  #box(position = { x = pt(5), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(12))[aC12 #superscript[uC12] #subscript[dC12]]]
+  #box(position = { x = pt(243), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(13))[aC13 #superscript[uC13] #subscript[dC13]]]
+  #box(position = { x = pt(481), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(14))[aC14 #superscript[uC14] #subscript[dC14]]]
+  #box(position = { x = pt(719), y = pt(93), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(15))[aC15 #superscript[uC15] #subscript[dC15]]]
+  #box(position = { x = pt(5), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(16))[aC16 #superscript[uC16] #subscript[dC16]]]
+  #box(position = { x = pt(243), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(17))[aC17 #superscript[uC17] #subscript[dC17]]]
+  #box(position = { x = pt(481), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(18))[aC18 #superscript[uC18] #subscript[dC18]]]
+  #box(position = { x = pt(719), y = pt(181), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(19))[aC19 #superscript[uC19] #subscript[dC19]]]
+  #box(position = { x = pt(5), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(20))[aC20 #superscript[uC20] #subscript[dC20]]]
+  #box(position = { x = pt(243), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(21))[aC21 #superscript[uC21] #subscript[dC21]]]
+  #box(position = { x = pt(481), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(22))[aC22 #superscript[uC22] #subscript[dC22]]]
+  #box(position = { x = pt(719), y = pt(269), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(24))[aC24 #superscript[uC24] #subscript[dC24]]]
+  #box(position = { x = pt(5), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(25))[aC25 #superscript[uC25] #subscript[dC25]]]
+  #box(position = { x = pt(243), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(26))[aC26 #superscript[uC26] #subscript[dC26]]]
+  #box(position = { x = pt(481), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(28))[aC28 #superscript[uC28] #subscript[dC28]]]
+  #box(position = { x = pt(719), y = pt(357), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(30))[aC30 #superscript[uC30] #subscript[dC30]]]
+  #box(position = { x = pt(5), y = pt(445), width = pt(234), height = pt(86) })[#span(font = "Courier New", size = pt(32))[aC32 #superscript[uC32] #subscript[dC32]]]
+]
+
+#slide()[
+  #box(position = { x = pt(5), y = pt(5), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(24))[first0] #superscript[#span(font = "Courier New", size = pt(24))[up0]] #subscript[#span(font = "Courier New", size = pt(24))[down0]]\
+#span(font = "Arial", size = pt(24))[next0]]
+  #box(position = { x = pt(323), y = pt(5), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(24))[first1] #superscript[#span(font = "Courier New", size = pt(36))[up1]] #subscript[#span(font = "Courier New", size = pt(36))[down1]]\
+#span(font = "Arial", size = pt(24))[next1]]
+  #box(position = { x = pt(641), y = pt(5), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(36))[first2] #superscript[#span(font = "Courier New", size = pt(24))[up2]] #subscript[#span(font = "Courier New", size = pt(24))[down2]]\
+#span(font = "Arial", size = pt(36))[next2]]
+  #box(position = { x = pt(5), y = pt(115), width = pt(312), height = pt(106) })[#span(font = "Courier New", size = pt(24))[first3] #superscript[#span(font = "Arial", size = pt(36))[up3]] #subscript[#span(font = "Arial", size = pt(36))[down3]]\
+#span(font = "Courier New", size = pt(24))[next3]]
+  #box(position = { x = pt(323), y = pt(115), width = pt(312), height = pt(106) })[#span(font = "Aptos", size = pt(24))[first4] #superscript[#span(font = "Verdana", size = pt(36))[up4]] #subscript[#span(font = "Verdana", size = pt(36))[down4]]\
+#span(font = "Aptos", size = pt(24))[next4]]
+  #box(position = { x = pt(641), y = pt(115), width = pt(312), height = pt(106) })[#span(font = "Verdana", size = pt(36))[first5] #superscript[#span(font = "Aptos", size = pt(24))[up5]] #subscript[#span(font = "Aptos", size = pt(24))[down5]]\
+#span(font = "Verdana", size = pt(36))[next5]]
+  #box(position = { x = pt(5), y = pt(225), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(24))[#superscript[raised6]\
+next6]]
+  #box(position = { x = pt(323), y = pt(225), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(24))[#subscript[lowered7]\
+next7]]
+  #box(position = { x = pt(641), y = pt(225), width = pt(312), height = pt(106) })[#span(font = "Arial", size = pt(24))[nested8 #superscript[#subscript[inner8]] #subscript[#superscript[inmost8]]]]
+  #box(position = { x = pt(5), y = pt(400), width = pt(300), height = pt(45) }, text = { fit = "shrink" })[#span(font = "Arial", size = pt(18))[shrunk0 #superscript[high0] #subscript[low0] and more text that fills the lines of this box until it is full, up to its end0]]
+  #box(position = { x = pt(323), y = pt(400), width = pt(300), height = pt(70) }, text = { fit = "shrink" })[#span(font = "Arial", size = pt(24))[shrunk1 #superscript[high1] #subscript[low1] and more text that fills the lines of this box until it is full, up to its end1]]
+  #box(position = { x = pt(641), y = pt(400), width = pt(300), height = pt(90) }, text = { fit = "shrink" })[#span(font = "Arial", size = pt(32))[shrunk2 #superscript[high2] #subscript[low2] and more text that fills the lines of this box until it is full, up to its end2]]
+]
+
+#slide()[
+  #box(position = { x = pt(10), y = pt(5), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(24))[m0 ]#superscript[#span(font = "Arial", size = pt(36))[in0]]#span(font = "Arial", size = pt(24))[ t0\
+n0]]
+  #box(position = { x = pt(247), y = pt(5), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(24))[m1 ]#subscript[#span(font = "Arial", size = pt(60))[in1]]#span(font = "Arial", size = pt(24))[ t1\
+n1]]
+  #box(position = { x = pt(484), y = pt(5), width = pt(165), height = pt(170) })[#superscript[#span(font = "Arial", size = pt(24))[onlya onlyb onlyc onlyd onlye onlyf]]]
+  #box(position = { x = pt(721), y = pt(5), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(24))[wa ]#superscript[#span(font = "Courier New", size = pt(40))[wb wc wd we ]]#span(font = "Arial", size = pt(24))[wf]]
+  #box(position = { x = pt(10), y = pt(183), width = pt(165), height = pt(170) })[#superscript[#span(font = "Arial", size = pt(24))[r4]]\
+#subscript[#span(font = "Arial", size = pt(40))[l4]]\
+#span(font = "Arial", size = pt(24))[n4]]
+  #box(position = { x = pt(247), y = pt(183), width = pt(165), height = pt(170) })[#span(font = "Verdana", size = pt(24))[#small_caps[capa]\
+#small_caps[capb]\
+n5]]
+  #box(position = { x = pt(484), y = pt(183), width = pt(165), height = pt(170) })[#span(font = "Verdana", size = pt(24))[#small_caps[capc capd cape capf capg caph capi]]]
+  #box(position = { x = pt(721), y = pt(183), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(24))[x7 #superscript[#small_caps[caps7]] y7]]
+  #box(position = { x = pt(10), y = pt(361), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(40))[Big8]\
+#span(font = "Arial", size = pt(12))[small8]\
+#span(font = "Arial", size = pt(12))[less8]]
+  #box(position = { x = pt(247), y = pt(361), width = pt(165), height = pt(170) })[#span(font = "Arial", size = pt(12))[one9]
+
+#span(font = "Arial", size = pt(12))[two9]
+
+#span(font = "Arial", size = pt(40))[three9]]
+  #box(position = { x = pt(484), y = pt(361), width = pt(165), height = pt(170) })[plain10\
+#span(font = "Arial", size = pt(10))[ten10]\
+#span(font = "Arial", size = pt(10))[last10]]
+  #box(position = { x = pt(721), y = pt(361), width = pt(165), height = pt(170) })[#paragraph(font = "Arial", size = pt(30), spacing = { line = { rule = "multiple", value = 0.9 } })[#span(size = pt(14))[one11\
+two11]\
+#span(size = pt(20))[three11]\
+four11]]
+]

@@ -1,0 +1,172 @@
+{
+  "package_sha256": "2fe29d8d06e233f0d79a94ab30474160b2361e55203b741f79e65632ccf60771",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 36.96,
+          "text": "even0",
+          "x": 10.0
+        },
+        {
+          "baseline": 38.88,
+          "text": "up0",
+          "x": 674.0
+        },
+        {
+          "baseline": 48.0,
+          "text": "small0 large0",
+          "x": 320.0
+        },
+        {
+          "baseline": 48.0,
+          "text": "text0",
+          "x": 630.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "even4",
+          "x": 10.0
+        },
+        {
+          "baseline": 74.88,
+          "text": "up4",
+          "x": 674.0
+        },
+        {
+          "baseline": 84.0,
+          "text": "small4 large4",
+          "x": 320.0
+        },
+        {
+          "baseline": 84.0,
+          "text": "text4",
+          "x": 630.0
+        },
+        {
+          "baseline": 174.0,
+          "text": "even1",
+          "x": 10.0
+        },
+        {
+          "baseline": 181.92,
+          "text": "up1",
+          "x": 674.0
+        },
+        {
+          "baseline": 191.04,
+          "text": "small1 large1",
+          "x": 320.0
+        },
+        {
+          "baseline": 191.04,
+          "text": "text1",
+          "x": 630.0
+        },
+        {
+          "baseline": 206.88,
+          "text": "even5",
+          "x": 10.0
+        },
+        {
+          "baseline": 235.92,
+          "text": "up5",
+          "x": 674.0
+        },
+        {
+          "baseline": 245.04,
+          "text": "small5 large5",
+          "x": 320.0
+        },
+        {
+          "baseline": 245.04,
+          "text": "text5",
+          "x": 630.0
+        },
+        {
+          "baseline": 293.04,
+          "text": "even2",
+          "x": 10.0
+        },
+        {
+          "baseline": 293.04,
+          "text": "up2",
+          "x": 674.0
+        },
+        {
+          "baseline": 301.92,
+          "text": "small2 large2",
+          "x": 320.0
+        },
+        {
+          "baseline": 301.92,
+          "text": "text2",
+          "x": 630.0
+        },
+        {
+          "baseline": 310.08,
+          "text": "even6",
+          "x": 10.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "up6",
+          "x": 674.0
+        },
+        {
+          "baseline": 330.0,
+          "text": "small6 large6",
+          "x": 320.0
+        },
+        {
+          "baseline": 330.0,
+          "text": "text6",
+          "x": 630.0
+        },
+        {
+          "baseline": 431.04,
+          "text": "up3",
+          "x": 674.0
+        },
+        {
+          "baseline": 439.92,
+          "text": "even3",
+          "x": 10.0
+        },
+        {
+          "baseline": 439.92,
+          "text": "small3 large3",
+          "x": 320.0
+        },
+        {
+          "baseline": 439.92,
+          "text": "text3",
+          "x": 630.0
+        },
+        {
+          "baseline": 470.88,
+          "text": "up7",
+          "x": 674.0
+        },
+        {
+          "baseline": 480.0,
+          "text": "even7",
+          "x": 10.0
+        },
+        {
+          "baseline": 480.0,
+          "text": "small7 large7",
+          "x": 320.0
+        },
+        {
+          "baseline": 480.0,
+          "text": "text7",
+          "x": 630.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

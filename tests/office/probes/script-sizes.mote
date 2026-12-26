@@ -1,0 +1,231 @@
+#document(
+  default_font = "Arial",
+  default_size = pt(11),
+  page = { size = "letter", orientation = "portrait" },
+  margin = { top = pt(36), right = pt(36), bottom = pt(36), left = pt(36) }
+)
+#style(name = "Normal", type = "paragraph", run = { font = "Arial", size = pt(11) }, paragraph = { spacing = { before = pt(0), after = pt(4), line = { rule = "multiple", value = 1.0 } } })
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(8))[aAp8 #superscript[uAp8] #subscript[dAp8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(9))[aAp9 #superscript[uAp9] #subscript[dAp9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(10))[aAp10 #superscript[uAp10] #subscript[dAp10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(11))[aAp11 #superscript[uAp11] #subscript[dAp11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(12))[aAp12 #superscript[uAp12] #subscript[dAp12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(14))[aAp14 #superscript[uAp14] #subscript[dAp14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(16))[aAp16 #superscript[uAp16] #subscript[dAp16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(18))[aAp18 #superscript[uAp18] #subscript[dAp18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(20))[aAp20 #superscript[uAp20] #subscript[dAp20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(24))[aAp24 #superscript[uAp24] #subscript[dAp24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(28))[aAp28 #superscript[uAp28] #subscript[dAp28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Aptos", size = pt(36))[aAp36 #superscript[uAp36] #subscript[dAp36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(8))[aAr8 #superscript[uAr8] #subscript[dAr8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(9))[aAr9 #superscript[uAr9] #subscript[dAr9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(10))[aAr10 #superscript[uAr10] #subscript[dAr10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(11))[aAr11 #superscript[uAr11] #subscript[dAr11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(12))[aAr12 #superscript[uAr12] #subscript[dAr12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(14))[aAr14 #superscript[uAr14] #subscript[dAr14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(16))[aAr16 #superscript[uAr16] #subscript[dAr16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(18))[aAr18 #superscript[uAr18] #subscript[dAr18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(20))[aAr20 #superscript[uAr20] #subscript[dAr20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(24))[aAr24 #superscript[uAr24] #subscript[dAr24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(28))[aAr28 #superscript[uAr28] #subscript[dAr28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Arial", size = pt(36))[aAr36 #superscript[uAr36] #subscript[dAr36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(8))[aCa8 #superscript[uCa8] #subscript[dCa8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(9))[aCa9 #superscript[uCa9] #subscript[dCa9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(10))[aCa10 #superscript[uCa10] #subscript[dCa10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(11))[aCa11 #superscript[uCa11] #subscript[dCa11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(12))[aCa12 #superscript[uCa12] #subscript[dCa12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(14))[aCa14 #superscript[uCa14] #subscript[dCa14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(16))[aCa16 #superscript[uCa16] #subscript[dCa16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(18))[aCa18 #superscript[uCa18] #subscript[dCa18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(20))[aCa20 #superscript[uCa20] #subscript[dCa20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(24))[aCa24 #superscript[uCa24] #subscript[dCa24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(28))[aCa28 #superscript[uCa28] #subscript[dCa28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Calibri", size = pt(36))[aCa36 #superscript[uCa36] #subscript[dCa36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(8))[aCo8 #superscript[uCo8] #subscript[dCo8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(9))[aCo9 #superscript[uCo9] #subscript[dCo9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(10))[aCo10 #superscript[uCo10] #subscript[dCo10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(11))[aCo11 #superscript[uCo11] #subscript[dCo11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(12))[aCo12 #superscript[uCo12] #subscript[dCo12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(14))[aCo14 #superscript[uCo14] #subscript[dCo14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(16))[aCo16 #superscript[uCo16] #subscript[dCo16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(18))[aCo18 #superscript[uCo18] #subscript[dCo18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(20))[aCo20 #superscript[uCo20] #subscript[dCo20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(24))[aCo24 #superscript[uCo24] #subscript[dCo24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(28))[aCo28 #superscript[uCo28] #subscript[dCo28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Courier New", size = pt(36))[aCo36 #superscript[uCo36] #subscript[dCo36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(8))[aGe8 #superscript[uGe8] #subscript[dGe8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(9))[aGe9 #superscript[uGe9] #subscript[dGe9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(10))[aGe10 #superscript[uGe10] #subscript[dGe10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(11))[aGe11 #superscript[uGe11] #subscript[dGe11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(12))[aGe12 #superscript[uGe12] #subscript[dGe12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(14))[aGe14 #superscript[uGe14] #subscript[dGe14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(16))[aGe16 #superscript[uGe16] #subscript[dGe16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(18))[aGe18 #superscript[uGe18] #subscript[dGe18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(20))[aGe20 #superscript[uGe20] #subscript[dGe20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(24))[aGe24 #superscript[uGe24] #subscript[dGe24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(28))[aGe28 #superscript[uGe28] #subscript[dGe28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Georgia", size = pt(36))[aGe36 #superscript[uGe36] #subscript[dGe36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(8))[aTi8 #superscript[uTi8] #subscript[dTi8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(9))[aTi9 #superscript[uTi9] #subscript[dTi9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(10))[aTi10 #superscript[uTi10] #subscript[dTi10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(11))[aTi11 #superscript[uTi11] #subscript[dTi11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(12))[aTi12 #superscript[uTi12] #subscript[dTi12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(14))[aTi14 #superscript[uTi14] #subscript[dTi14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(16))[aTi16 #superscript[uTi16] #subscript[dTi16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(18))[aTi18 #superscript[uTi18] #subscript[dTi18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(20))[aTi20 #superscript[uTi20] #subscript[dTi20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(24))[aTi24 #superscript[uTi24] #subscript[dTi24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(28))[aTi28 #superscript[uTi28] #subscript[dTi28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Times New Roman", size = pt(36))[aTi36 #superscript[uTi36] #subscript[dTi36]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(8))[aVe8 #superscript[uVe8] #subscript[dVe8]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(9))[aVe9 #superscript[uVe9] #subscript[dVe9]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(10))[aVe10 #superscript[uVe10] #subscript[dVe10]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(11))[aVe11 #superscript[uVe11] #subscript[dVe11]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(12))[aVe12 #superscript[uVe12] #subscript[dVe12]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(14))[aVe14 #superscript[uVe14] #subscript[dVe14]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(16))[aVe16 #superscript[uVe16] #subscript[dVe16]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(18))[aVe18 #superscript[uVe18] #subscript[dVe18]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(20))[aVe20 #superscript[uVe20] #subscript[dVe20]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(24))[aVe24 #superscript[uVe24] #subscript[dVe24]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(28))[aVe28 #superscript[uVe28] #subscript[dVe28]]]
+
+#paragraph(spacing = { after = pt(0), line = { rule = "exact", value = pt(26) } })[#span(font = "Verdana", size = pt(36))[aVe36 #superscript[uVe36] #subscript[dVe36]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#span(font = "Arial", size = pt(11))[x0] #superscript[#span(font = "Arial", size = pt(24))[high0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#span(font = "Arial", size = pt(11))[y0] #subscript[#span(font = "Arial", size = pt(24))[low0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#superscript[#span(font = "Arial", size = pt(11))[raised0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#subscript[#span(font = "Arial", size = pt(24))[lowered0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#span(font = "Arial", size = pt(11))[last0]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#span(font = "Arial", size = pt(11))[x1] #superscript[#span(font = "Arial", size = pt(24))[high1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#span(font = "Arial", size = pt(11))[y1] #subscript[#span(font = "Arial", size = pt(24))[low1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#superscript[#span(font = "Arial", size = pt(11))[raised1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#subscript[#span(font = "Arial", size = pt(24))[lowered1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#span(font = "Arial", size = pt(11))[last1]]
+
+#break(type = "page")
+
+#shape(kind = "rectangle", position = { x = pt(36), y = pt(60), width = pt(500), height = pt(120) }, text = { font = "Aptos", size = pt(18) })[#span(font = "Aptos", size = pt(11))[shapeAp11 #superscript[overAp11] #subscript[underAp11]] #span(font = "Aptos", size = pt(18))[shapeAp18 #superscript[overAp18] #subscript[underAp18]] #span(font = "Aptos", size = pt(24))[shapeAp24 #superscript[overAp24] #subscript[underAp24]]]
+
+#shape(kind = "rectangle", position = { x = pt(36), y = pt(210), width = pt(500), height = pt(120) }, text = { font = "Georgia", size = pt(18) })[#span(font = "Georgia", size = pt(11))[shapeGe11 #superscript[overGe11] #subscript[underGe11]] #span(font = "Georgia", size = pt(18))[shapeGe18 #superscript[overGe18] #subscript[underGe18]] #span(font = "Georgia", size = pt(24))[shapeGe24 #superscript[overGe24] #subscript[underGe24]]]
+
+#break(type = "page")
+
+#paragraph()[#span(font = "Arial", size = pt(10))[#small_caps[capsar10]]]
+
+#paragraph()[#span(font = "Arial", size = pt(11))[#small_caps[capsar11]]]
+
+#paragraph()[#span(font = "Arial", size = pt(12))[#small_caps[capsar12]]]
+
+#paragraph()[#span(font = "Arial", size = pt(14))[#small_caps[capsar14]]]
+
+#paragraph()[#span(font = "Arial", size = pt(18))[#small_caps[capsar18]]]
+
+#paragraph()[#span(font = "Arial", size = pt(24))[#small_caps[capsar24]]]
+
+#paragraph()[#span(font = "Arial", size = pt(24))[wordAr #superscript[#small_caps[highAr]]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(10))[#small_caps[capsge10]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(11))[#small_caps[capsge11]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(12))[#small_caps[capsge12]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(14))[#small_caps[capsge14]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(18))[#small_caps[capsge18]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(24))[#small_caps[capsge24]]]
+
+#paragraph()[#span(font = "Georgia", size = pt(24))[wordGe #superscript[#small_caps[highGe]]]]

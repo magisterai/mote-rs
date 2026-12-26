@@ -1,0 +1,1292 @@
+{
+  "package_sha256": "f3cef9c93517aaf6064b4b2bed8f9d72e1aa33d9842b3faf4a4ffc2990c6b55a",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 54.48,
+          "text": "uAp8",
+          "x": 55.35
+        },
+        {
+          "baseline": 57.05,
+          "text": "aAp8  dAp8",
+          "x": 36.0
+        },
+        {
+          "baseline": 79.68,
+          "text": "uAp9",
+          "x": 57.77
+        },
+        {
+          "baseline": 82.97,
+          "text": "aAp9  dAp9",
+          "x": 36.0
+        },
+        {
+          "baseline": 105.36,
+          "text": "uAp10",
+          "x": 65.53
+        },
+        {
+          "baseline": 109.33,
+          "text": "aAp10  dAp10",
+          "x": 36.0
+        },
+        {
+          "baseline": 130.8,
+          "text": "uAp11",
+          "x": 68.48
+        },
+        {
+          "baseline": 135.25,
+          "text": "aAp11  dAp11",
+          "x": 36.0
+        },
+        {
+          "baseline": 156.72,
+          "text": "uAp12",
+          "x": 71.44
+        },
+        {
+          "baseline": 161.17,
+          "text": "aAp12  dAp12",
+          "x": 36.0
+        },
+        {
+          "baseline": 181.92,
+          "text": "uAp14",
+          "x": 77.34
+        },
+        {
+          "baseline": 187.33,
+          "text": "aAp14  dAp14",
+          "x": 36.0
+        },
+        {
+          "baseline": 207.36,
+          "text": "uAp16",
+          "x": 83.25
+        },
+        {
+          "baseline": 213.25,
+          "text": "aAp16  dAp16",
+          "x": 36.0
+        },
+        {
+          "baseline": 232.32,
+          "text": "uAp18",
+          "x": 89.16
+        },
+        {
+          "baseline": 239.35,
+          "text": "aAp18  dAp18",
+          "x": 36.0
+        },
+        {
+          "baseline": 258.0,
+          "text": "uAp20",
+          "x": 95.06
+        },
+        {
+          "baseline": 265.51,
+          "text": "aAp20  dAp20",
+          "x": 36.0
+        },
+        {
+          "baseline": 282.48,
+          "text": "uAp24",
+          "x": 106.88
+        },
+        {
+          "baseline": 290.88,
+          "text": "aAp24",
+          "x": 36.0
+        },
+        {
+          "baseline": 292.8,
+          "text": "dAp24",
+          "x": 152.02
+        },
+        {
+          "baseline": 306.72,
+          "text": "uAp28",
+          "x": 118.69
+        },
+        {
+          "baseline": 316.8,
+          "text": "aAp28",
+          "x": 36.0
+        },
+        {
+          "baseline": 318.72,
+          "text": "dAp28",
+          "x": 171.59
+        },
+        {
+          "baseline": 330.48,
+          "text": "uAp36",
+          "x": 142.31
+        },
+        {
+          "baseline": 342.96,
+          "text": "aAp36",
+          "x": 36.0
+        },
+        {
+          "baseline": 345.36,
+          "text": "dAp36",
+          "x": 209.34
+        },
+        {
+          "baseline": 365.76,
+          "text": "uAr8",
+          "x": 55.12
+        },
+        {
+          "baseline": 369.05,
+          "text": "aAr8  dAr8",
+          "x": 36.0
+        },
+        {
+          "baseline": 391.68,
+          "text": "uAr9",
+          "x": 57.51
+        },
+        {
+          "baseline": 395.15,
+          "text": "aAr9  dAr9",
+          "x": 36.0
+        },
+        {
+          "baseline": 417.36,
+          "text": "uAr10",
+          "x": 65.46
+        },
+        {
+          "baseline": 421.14,
+          "text": "aAr10  dAr10",
+          "x": 36.0
+        },
+        {
+          "baseline": 442.32,
+          "text": "uAr11",
+          "x": 68.41
+        },
+        {
+          "baseline": 447.25,
+          "text": "aAr11  dAr11",
+          "x": 36.0
+        },
+        {
+          "baseline": 468.72,
+          "text": "uAr12",
+          "x": 71.36
+        },
+        {
+          "baseline": 473.17,
+          "text": "aAr12  dAr12",
+          "x": 36.0
+        },
+        {
+          "baseline": 493.92,
+          "text": "uAr14",
+          "x": 77.25
+        },
+        {
+          "baseline": 499.33,
+          "text": "aAr14  dAr14",
+          "x": 36.0
+        },
+        {
+          "baseline": 519.36,
+          "text": "uAr16",
+          "x": 83.14
+        },
+        {
+          "baseline": 525.43,
+          "text": "aAr16  dAr16",
+          "x": 36.0
+        },
+        {
+          "baseline": 544.32,
+          "text": "uAr18",
+          "x": 89.03
+        },
+        {
+          "baseline": 551.35,
+          "text": "aAr18  dAr18",
+          "x": 36.0
+        },
+        {
+          "baseline": 570.48,
+          "text": "uAr20",
+          "x": 94.93
+        },
+        {
+          "baseline": 576.96,
+          "text": "aAr20",
+          "x": 36.0
+        },
+        {
+          "baseline": 578.88,
+          "text": "dAr20",
+          "x": 135.17
+        },
+        {
+          "baseline": 594.48,
+          "text": "uAr24",
+          "x": 106.71
+        },
+        {
+          "baseline": 603.43,
+          "text": "aAr24  dAr24",
+          "x": 36.0
+        },
+        {
+          "baseline": 618.72,
+          "text": "uAr28",
+          "x": 118.5
+        },
+        {
+          "baseline": 628.8,
+          "text": "aAr28",
+          "x": 36.0
+        },
+        {
+          "baseline": 630.72,
+          "text": "dAr28",
+          "x": 174.31
+        },
+        {
+          "baseline": 642.96,
+          "text": "uAr36",
+          "x": 142.07
+        },
+        {
+          "baseline": 654.96,
+          "text": "aAr36",
+          "x": 36.0
+        },
+        {
+          "baseline": 657.36,
+          "text": "dAr36",
+          "x": 214.78
+        },
+        {
+          "baseline": 678.48,
+          "text": "uCa8",
+          "x": 53.79
+        },
+        {
+          "baseline": 681.05,
+          "text": "aCa8  dCa8",
+          "x": 36.0
+        },
+        {
+          "baseline": 704.4,
+          "text": "uCa9",
+          "x": 56.02
+        },
+        {
+          "baseline": 707.15,
+          "text": "aCa9  dCa9",
+          "x": 36.0
+        },
+        {
+          "baseline": 729.36,
+          "text": "uCa10",
+          "x": 63.31
+        },
+        {
+          "baseline": 733.33,
+          "text": "aCa10  dCa10",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 52.8,
+          "text": "uCa11",
+          "x": 66.04
+        },
+        {
+          "baseline": 57.25,
+          "text": "aCa11  dCa11",
+          "x": 36.0
+        },
+        {
+          "baseline": 78.72,
+          "text": "uCa12",
+          "x": 68.77
+        },
+        {
+          "baseline": 83.17,
+          "text": "aCa12  dCa12",
+          "x": 36.0
+        },
+        {
+          "baseline": 104.4,
+          "text": "uCa14",
+          "x": 74.23
+        },
+        {
+          "baseline": 109.51,
+          "text": "aCa14  dCa14",
+          "x": 36.0
+        },
+        {
+          "baseline": 129.36,
+          "text": "uCa16",
+          "x": 79.7
+        },
+        {
+          "baseline": 135.43,
+          "text": "aCa16  dCa16",
+          "x": 36.0
+        },
+        {
+          "baseline": 154.8,
+          "text": "uCa18",
+          "x": 85.16
+        },
+        {
+          "baseline": 160.8,
+          "text": "aCa18",
+          "x": 36.0
+        },
+        {
+          "baseline": 162.72,
+          "text": "dCa18",
+          "x": 118.57
+        },
+        {
+          "baseline": 180.0,
+          "text": "uCa20",
+          "x": 90.62
+        },
+        {
+          "baseline": 186.96,
+          "text": "aCa20",
+          "x": 36.0
+        },
+        {
+          "baseline": 188.88,
+          "text": "dCa20",
+          "x": 128.31
+        },
+        {
+          "baseline": 204.96,
+          "text": "uCa24",
+          "x": 101.54
+        },
+        {
+          "baseline": 212.88,
+          "text": "aCa24",
+          "x": 36.0
+        },
+        {
+          "baseline": 215.28,
+          "text": "dCa24",
+          "x": 146.51
+        },
+        {
+          "baseline": 229.2,
+          "text": "uCa28",
+          "x": 112.47
+        },
+        {
+          "baseline": 238.8,
+          "text": "aCa28",
+          "x": 36.0
+        },
+        {
+          "baseline": 241.2,
+          "text": "dCa28",
+          "x": 164.72
+        },
+        {
+          "baseline": 252.96,
+          "text": "uCa36",
+          "x": 134.31
+        },
+        {
+          "baseline": 264.96,
+          "text": "aCa36",
+          "x": 36.0
+        },
+        {
+          "baseline": 268.56,
+          "text": "dCa36",
+          "x": 202.41
+        },
+        {
+          "baseline": 288.48,
+          "text": "uCo8",
+          "x": 60.0
+        },
+        {
+          "baseline": 290.88,
+          "text": "aCo8",
+          "x": 36.0
+        },
+        {
+          "baseline": 291.65,
+          "text": "dCo8",
+          "x": 76.81
+        },
+        {
+          "baseline": 314.4,
+          "text": "uCo9",
+          "x": 63.0
+        },
+        {
+          "baseline": 316.8,
+          "text": "aCo9",
+          "x": 36.0
+        },
+        {
+          "baseline": 317.57,
+          "text": "dCo9",
+          "x": 82.81
+        },
+        {
+          "baseline": 339.84,
+          "text": "uCo10",
+          "x": 72.01
+        },
+        {
+          "baseline": 342.96,
+          "text": "aCo10",
+          "x": 36.0
+        },
+        {
+          "baseline": 343.76,
+          "text": "dCo10",
+          "x": 97.51
+        },
+        {
+          "baseline": 365.76,
+          "text": "uCo11",
+          "x": 75.61
+        },
+        {
+          "baseline": 368.88,
+          "text": "aCo11",
+          "x": 36.0
+        },
+        {
+          "baseline": 370.08,
+          "text": "dCo11",
+          "x": 103.21
+        },
+        {
+          "baseline": 391.2,
+          "text": "uCo12",
+          "x": 79.21
+        },
+        {
+          "baseline": 394.8,
+          "text": "aCo12",
+          "x": 36.0
+        },
+        {
+          "baseline": 395.6,
+          "text": "dCo12",
+          "x": 110.41
+        },
+        {
+          "baseline": 416.4,
+          "text": "uCo14",
+          "x": 86.41
+        },
+        {
+          "baseline": 420.96,
+          "text": "aCo14",
+          "x": 36.0
+        },
+        {
+          "baseline": 422.16,
+          "text": "dCo14",
+          "x": 121.81
+        },
+        {
+          "baseline": 442.32,
+          "text": "uCo16",
+          "x": 93.61
+        },
+        {
+          "baseline": 446.88,
+          "text": "aCo16",
+          "x": 36.0
+        },
+        {
+          "baseline": 448.8,
+          "text": "dCo16",
+          "x": 134.72
+        },
+        {
+          "baseline": 467.28,
+          "text": "uCo18",
+          "x": 100.81
+        },
+        {
+          "baseline": 472.8,
+          "text": "aCo18",
+          "x": 36.0
+        },
+        {
+          "baseline": 474.72,
+          "text": "dCo18",
+          "x": 146.12
+        },
+        {
+          "baseline": 493.44,
+          "text": "uCo20",
+          "x": 108.01
+        },
+        {
+          "baseline": 498.96,
+          "text": "aCo20",
+          "x": 36.0
+        },
+        {
+          "baseline": 500.88,
+          "text": "dCo20",
+          "x": 159.02
+        },
+        {
+          "baseline": 517.92,
+          "text": "uCo24",
+          "x": 122.41
+        },
+        {
+          "baseline": 524.88,
+          "text": "aCo24",
+          "x": 36.0
+        },
+        {
+          "baseline": 526.8,
+          "text": "dCo24",
+          "x": 183.32
+        },
+        {
+          "baseline": 542.4,
+          "text": "uCo28",
+          "x": 136.82
+        },
+        {
+          "baseline": 550.8,
+          "text": "aCo28",
+          "x": 36.0
+        },
+        {
+          "baseline": 553.92,
+          "text": "dCo28",
+          "x": 207.63
+        },
+        {
+          "baseline": 566.4,
+          "text": "uCo36",
+          "x": 165.62
+        },
+        {
+          "baseline": 576.96,
+          "text": "aCo36",
+          "x": 36.0
+        },
+        {
+          "baseline": 581.04,
+          "text": "dCo36",
+          "x": 257.74
+        },
+        {
+          "baseline": 600.96,
+          "text": "uGe8",
+          "x": 56.4
+        },
+        {
+          "baseline": 603.05,
+          "text": "aGe8  dGe8",
+          "x": 36.0
+        },
+        {
+          "baseline": 626.4,
+          "text": "uGe9",
+          "x": 58.68
+        },
+        {
+          "baseline": 628.97,
+          "text": "aGe9  dGe9",
+          "x": 36.0
+        },
+        {
+          "baseline": 652.56,
+          "text": "uGe10",
+          "x": 65.97
+        },
+        {
+          "baseline": 655.14,
+          "text": "aGe10  dGe10",
+          "x": 36.0
+        },
+        {
+          "baseline": 677.76,
+          "text": "uGe11",
+          "x": 66.94
+        },
+        {
+          "baseline": 681.25,
+          "text": "aGe11  dGe11",
+          "x": 36.0
+        },
+        {
+          "baseline": 703.68,
+          "text": "uGe12",
+          "x": 71.3
+        },
+        {
+          "baseline": 707.17,
+          "text": "aGe12  dGe12",
+          "x": 36.0
+        },
+        {
+          "baseline": 729.36,
+          "text": "uGe14",
+          "x": 77.28
+        },
+        {
+          "baseline": 733.33,
+          "text": "aGe14  dGe14",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 52.8,
+          "text": "uGe16",
+          "x": 83.19
+        },
+        {
+          "baseline": 57.25,
+          "text": "aGe16  dGe16",
+          "x": 36.0
+        },
+        {
+          "baseline": 77.76,
+          "text": "uGe18",
+          "x": 89.63
+        },
+        {
+          "baseline": 83.35,
+          "text": "aGe18  dGe18",
+          "x": 36.0
+        },
+        {
+          "baseline": 103.44,
+          "text": "uGe20",
+          "x": 98.52
+        },
+        {
+          "baseline": 108.96,
+          "text": "aGe20",
+          "x": 36.0
+        },
+        {
+          "baseline": 110.16,
+          "text": "dGe20",
+          "x": 141.77
+        },
+        {
+          "baseline": 128.4,
+          "text": "uGe24",
+          "x": 109.85
+        },
+        {
+          "baseline": 134.88,
+          "text": "aGe24",
+          "x": 36.0
+        },
+        {
+          "baseline": 136.8,
+          "text": "dGe24",
+          "x": 160.7
+        },
+        {
+          "baseline": 153.36,
+          "text": "uGe28",
+          "x": 123.04
+        },
+        {
+          "baseline": 160.8,
+          "text": "aGe28",
+          "x": 36.0
+        },
+        {
+          "baseline": 162.72,
+          "text": "dGe28",
+          "x": 182.68
+        },
+        {
+          "baseline": 177.36,
+          "text": "uGe36",
+          "x": 146.57
+        },
+        {
+          "baseline": 186.96,
+          "text": "aGe36",
+          "x": 36.0
+        },
+        {
+          "baseline": 189.36,
+          "text": "dGe36",
+          "x": 223.43
+        },
+        {
+          "baseline": 209.76,
+          "text": "uTi8",
+          "x": 52.66
+        },
+        {
+          "baseline": 213.05,
+          "text": "aTi8  dTi8",
+          "x": 36.0
+        },
+        {
+          "baseline": 235.68,
+          "text": "uTi9",
+          "x": 54.74
+        },
+        {
+          "baseline": 239.15,
+          "text": "aTi9  dTi9",
+          "x": 36.0
+        },
+        {
+          "baseline": 261.36,
+          "text": "uTi10",
+          "x": 61.83
+        },
+        {
+          "baseline": 265.14,
+          "text": "aTi10  dTi10",
+          "x": 36.0
+        },
+        {
+          "baseline": 286.32,
+          "text": "uTi11",
+          "x": 64.41
+        },
+        {
+          "baseline": 291.25,
+          "text": "aTi11  dTi11",
+          "x": 36.0
+        },
+        {
+          "baseline": 312.72,
+          "text": "uTi12",
+          "x": 66.99
+        },
+        {
+          "baseline": 317.17,
+          "text": "aTi12  dTi12",
+          "x": 36.0
+        },
+        {
+          "baseline": 337.92,
+          "text": "uTi14",
+          "x": 72.16
+        },
+        {
+          "baseline": 343.33,
+          "text": "aTi14  dTi14",
+          "x": 36.0
+        },
+        {
+          "baseline": 363.36,
+          "text": "uTi16",
+          "x": 77.32
+        },
+        {
+          "baseline": 369.25,
+          "text": "aTi16  dTi16",
+          "x": 36.0
+        },
+        {
+          "baseline": 388.32,
+          "text": "uTi18",
+          "x": 82.49
+        },
+        {
+          "baseline": 395.35,
+          "text": "aTi18  dTi18",
+          "x": 36.0
+        },
+        {
+          "baseline": 414.0,
+          "text": "uTi20",
+          "x": 87.65
+        },
+        {
+          "baseline": 421.51,
+          "text": "aTi20  dTi20",
+          "x": 36.0
+        },
+        {
+          "baseline": 438.48,
+          "text": "uTi24",
+          "x": 97.98
+        },
+        {
+          "baseline": 446.88,
+          "text": "aTi24",
+          "x": 36.0
+        },
+        {
+          "baseline": 448.8,
+          "text": "dTi24",
+          "x": 141.0
+        },
+        {
+          "baseline": 462.24,
+          "text": "uTi28",
+          "x": 108.31
+        },
+        {
+          "baseline": 472.8,
+          "text": "aTi28",
+          "x": 36.0
+        },
+        {
+          "baseline": 474.72,
+          "text": "dTi28",
+          "x": 158.31
+        },
+        {
+          "baseline": 486.48,
+          "text": "uTi36",
+          "x": 128.97
+        },
+        {
+          "baseline": 498.96,
+          "text": "aTi36",
+          "x": 36.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "dTi36",
+          "x": 194.1
+        },
+        {
+          "baseline": 521.76,
+          "text": "uVe8",
+          "x": 58.94
+        },
+        {
+          "baseline": 525.05,
+          "text": "aVe8  dVe8",
+          "x": 36.0
+        },
+        {
+          "baseline": 547.68,
+          "text": "uVe9",
+          "x": 61.8
+        },
+        {
+          "baseline": 551.15,
+          "text": "aVe9  dVe9",
+          "x": 36.0
+        },
+        {
+          "baseline": 573.36,
+          "text": "uVe10",
+          "x": 71.03
+        },
+        {
+          "baseline": 576.96,
+          "text": "aVe10",
+          "x": 36.0
+        },
+        {
+          "baseline": 577.36,
+          "text": "dVe10",
+          "x": 95.24
+        },
+        {
+          "baseline": 598.8,
+          "text": "uVe11",
+          "x": 74.53
+        },
+        {
+          "baseline": 602.88,
+          "text": "aVe11",
+          "x": 36.0
+        },
+        {
+          "baseline": 603.68,
+          "text": "dVe11",
+          "x": 100.68
+        },
+        {
+          "baseline": 624.72,
+          "text": "uVe12",
+          "x": 78.04
+        },
+        {
+          "baseline": 628.8,
+          "text": "aVe12",
+          "x": 36.0
+        },
+        {
+          "baseline": 629.6,
+          "text": "dVe12",
+          "x": 107.72
+        },
+        {
+          "baseline": 649.92,
+          "text": "uVe14",
+          "x": 85.04
+        },
+        {
+          "baseline": 654.96,
+          "text": "aVe14",
+          "x": 36.0
+        },
+        {
+          "baseline": 655.76,
+          "text": "dVe14",
+          "x": 118.62
+        },
+        {
+          "baseline": 675.36,
+          "text": "uVe16",
+          "x": 92.05
+        },
+        {
+          "baseline": 680.88,
+          "text": "aVe16",
+          "x": 36.0
+        },
+        {
+          "baseline": 682.08,
+          "text": "dVe16",
+          "x": 131.1
+        },
+        {
+          "baseline": 700.32,
+          "text": "uVe18",
+          "x": 99.05
+        },
+        {
+          "baseline": 706.8,
+          "text": "aVe18",
+          "x": 36.0
+        },
+        {
+          "baseline": 708.0,
+          "text": "dVe18",
+          "x": 141.99
+        },
+        {
+          "baseline": 726.0,
+          "text": "uVe20",
+          "x": 106.06
+        },
+        {
+          "baseline": 732.96,
+          "text": "aVe20",
+          "x": 36.0
+        },
+        {
+          "baseline": 734.16,
+          "text": "dVe20",
+          "x": 154.48
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 48.48,
+          "text": "uVe24",
+          "x": 120.07
+        },
+        {
+          "baseline": 56.88,
+          "text": "aVe24",
+          "x": 36.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "dVe24",
+          "x": 177.85
+        },
+        {
+          "baseline": 72.24,
+          "text": "uVe28",
+          "x": 134.08
+        },
+        {
+          "baseline": 82.8,
+          "text": "aVe28",
+          "x": 36.0
+        },
+        {
+          "baseline": 84.72,
+          "text": "dVe28",
+          "x": 201.23
+        },
+        {
+          "baseline": 96.96,
+          "text": "uVe36",
+          "x": 162.11
+        },
+        {
+          "baseline": 108.96,
+          "text": "aVe36",
+          "x": 36.0
+        },
+        {
+          "baseline": 111.36,
+          "text": "dVe36",
+          "x": 249.58
+        },
+        {
+          "baseline": 128.16,
+          "text": "high0",
+          "x": 50.67
+        },
+        {
+          "baseline": 136.56,
+          "text": "x0",
+          "x": 36.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "y0 low0",
+          "x": 36.0
+        },
+        {
+          "baseline": 182.88,
+          "text": "raised0",
+          "x": 36.0
+        },
+        {
+          "baseline": 217.76,
+          "text": "lowered0",
+          "x": 36.0
+        },
+        {
+          "baseline": 235.68,
+          "text": "last0",
+          "x": 36.0
+        },
+        {
+          "baseline": 256.32,
+          "text": "high1",
+          "x": 50.67
+        },
+        {
+          "baseline": 264.72,
+          "text": "x1",
+          "x": 36.0
+        },
+        {
+          "baseline": 310.8,
+          "text": "y1 low1",
+          "x": 36.0
+        },
+        {
+          "baseline": 338.64,
+          "text": "raised1",
+          "x": 36.0
+        },
+        {
+          "baseline": 379.76,
+          "text": "lowered1",
+          "x": 36.0
+        },
+        {
+          "baseline": 411.6,
+          "text": "last1",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 74.16,
+          "text": "overAp24",
+          "x": 472.95
+        },
+        {
+          "baseline": 76.08,
+          "text": "overAp18",
+          "x": 246.58
+        },
+        {
+          "baseline": 78.48,
+          "text": "overAp11",
+          "x": 91.86
+        },
+        {
+          "baseline": 82.56,
+          "text": "shapeAp11",
+          "x": 36.0
+        },
+        {
+          "baseline": 82.97,
+          "text": "underAp11 shapeAp18",
+          "x": 120.64
+        },
+        {
+          "baseline": 83.18,
+          "text": "underAp18 shapeAp24",
+          "x": 295.16
+        },
+        {
+          "baseline": 113.76,
+          "text": "underAp24",
+          "x": 36.0
+        },
+        {
+          "baseline": 227.04,
+          "text": "overGe18",
+          "x": 248.45
+        },
+        {
+          "baseline": 228.96,
+          "text": "overGe11",
+          "x": 89.7
+        },
+        {
+          "baseline": 232.08,
+          "text": "shapeGe11",
+          "x": 36.0
+        },
+        {
+          "baseline": 232.49,
+          "text": "underGe11 shapeGe18",
+          "x": 120.33
+        },
+        {
+          "baseline": 232.73,
+          "text": "underGe18 shapeGe24",
+          "x": 300.67
+        },
+        {
+          "baseline": 252.96,
+          "text": "overGe24",
+          "x": 36.0
+        },
+        {
+          "baseline": 261.36,
+          "text": "underGe24",
+          "x": 107.83
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 45.36,
+          "text": "CAPSAR10",
+          "x": 36.0
+        },
+        {
+          "baseline": 61.92,
+          "text": "CAPSAR11",
+          "x": 36.0
+        },
+        {
+          "baseline": 79.44,
+          "text": "CAPSAR12",
+          "x": 36.0
+        },
+        {
+          "baseline": 99.12,
+          "text": "CAPSAR14",
+          "x": 36.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "CAPSAR18",
+          "x": 36.0
+        },
+        {
+          "baseline": 153.36,
+          "text": "CAPSAR24",
+          "x": 36.0
+        },
+        {
+          "baseline": 176.4,
+          "text": "HIGHAR",
+          "x": 118.69
+        },
+        {
+          "baseline": 184.8,
+          "text": "wordAr",
+          "x": 36.0
+        },
+        {
+          "baseline": 203.04,
+          "text": "CAPSGE10",
+          "x": 36.0
+        },
+        {
+          "baseline": 219.36,
+          "text": "CAPSGE11",
+          "x": 36.0
+        },
+        {
+          "baseline": 236.88,
+          "text": "CAPSGE12",
+          "x": 36.0
+        },
+        {
+          "baseline": 256.08,
+          "text": "CAPSGE14",
+          "x": 36.0
+        },
+        {
+          "baseline": 279.84,
+          "text": "CAPSGE18",
+          "x": 36.0
+        },
+        {
+          "baseline": 309.84,
+          "text": "CAPSGE24",
+          "x": 36.0
+        },
+        {
+          "baseline": 334.56,
+          "text": "HIGHGE",
+          "x": 125.04
+        },
+        {
+          "baseline": 341.04,
+          "text": "wordGe",
+          "x": 36.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

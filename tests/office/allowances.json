@@ -61,7 +61,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 4,
-    "vertical": 2.1
+    "vertical": 0.2
   },
   "powerpoint/09_theme_text_tables_charts": {
     "horizontal": 0.2,
@@ -69,7 +69,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.3
   },
   "powerpoint/10_chart_properties": {
     "horizontal": 1.7,
@@ -138,7 +138,7 @@
   "powerpoint/18_math_layout": {
     "horizontal": 6.3,
     "marks": 929,
-    "median": 0.7,
+    "median": 0.2,
     "page_moves": 0,
     "unmatched": 11,
     "vertical": 3.5
@@ -447,6 +447,14 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/highlights": {
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.7
+  },
   "probes/images-in-flow": {
     "horizontal": 0.1,
     "marks": 0,
@@ -615,13 +623,21 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/powerpoint-highlights": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-letter-spacing": {
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.8
+    "vertical": 0.2
   },
   "probes/powerpoint-line-height": {
     "horizontal": 0.0,
@@ -629,7 +645,15 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 1,
-    "vertical": 1.1
+    "vertical": 0.2
+  },
+  "probes/powerpoint-line-spacing": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.0
   },
   "probes/powerpoint-list-markers": {
     "horizontal": 0.0,
@@ -647,6 +671,14 @@
     "unmatched": 0,
     "vertical": 0.1
   },
+  "probes/powerpoint-scripts": {
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-shape-kinds": {
     "horizontal": 0.0,
     "marks": 12,
@@ -661,7 +693,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.7
+    "vertical": 0.2
   },
   "probes/quotes-and-lists-across-pages": {
     "horizontal": 0.0,
@@ -685,7 +717,15 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 1,
-    "vertical": 1.5
+    "vertical": 0.7
+  },
+  "probes/script-sizes": {
+    "horizontal": 0.2,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 1,
+    "vertical": 0.9
   },
   "probes/section-endnotes": {
     "horizontal": 0.2,
@@ -929,7 +969,7 @@
   },
   "word/16_justified_text": {
     "horizontal": 0.1,
-    "marks": 171,
+    "marks": 173,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
@@ -953,7 +993,7 @@
   },
   "word/19_keep_with_next": {
     "horizontal": 0.0,
-    "marks": 1102,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -961,7 +1001,7 @@
   },
   "word/20_keep_together": {
     "horizontal": 0.0,
-    "marks": 1085,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -969,7 +1009,7 @@
   },
   "word/21_page_break_before": {
     "horizontal": 0.0,
-    "marks": 580,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1045,7 +1085,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.4
+    "vertical": 0.2
   },
   "word/31_reference_parity": {
     "horizontal": 0.2,
@@ -1066,7 +1106,7 @@
   "word/33_annotation_story_placement": {
     "horizontal": 0.2,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
@@ -1074,15 +1114,15 @@
   "word/34_notes_one_page": {
     "horizontal": 0.1,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.3
+    "vertical": 0.2
   },
   "word/35_notes_two_page": {
     "horizontal": 0.1,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
@@ -1093,7 +1133,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.4
+    "vertical": 0.2
   },
   "word/37_endnote_page_pressure": {
     "horizontal": 0.1,
@@ -1101,7 +1141,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.5
+    "vertical": 0.3
   },
   "word/38_layout_images": {
     "horizontal": 0.1,

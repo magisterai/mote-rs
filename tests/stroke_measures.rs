@@ -1,5 +1,5 @@
-//! The borders of pictures and the heads of lines have the measures that
-//! PowerPoint and Word give them.
+//! The borders of pictures, the heads of lines and the highlights of text have the
+//! measures that PowerPoint and Word give them.
 use mote::{
     layout::{PageOperation, PaintedPath},
     render,
@@ -287,4 +287,57 @@ fn a_pair_is_kerned_across_a_change_of_colour_but_not_of_size() {
     let apart = second("size = pt(40)");
     let together = second("color = \"#dc2626\"");
     assert!((apart - together - 48.0 * 152.0 / 2048.0).abs() < 0.05);
+}
+
+/// Returns the top and the height of each highlight of the first page.
+fn highlights(source: &str) -> Vec<[f64; 2]> {
+    let plan = planned(source).output;
+    plan.pages[0]
+        .text_lines()
+        .flat_map(|line| &line.highlights)
+        .map(|highlight| [highlight.top, highlight.height])
+        .collect()
+}
+
+#[test]
+fn a_highlight_is_one_band_across_scripts_and_sizes() {
+    let marked = |spacing: &str| {
+        format!(
+            "#document(margin = {{ all = pt(72) }})\n#paragraph(spacing = {{ line = {spacing} }})[\
+             #span(font = \"Helvetica\", size = pt(20))[#highlight(fill = \"#ffff00\")[text \
+             #superscript[high] #span(size = pt(10))[small] #subscript[low]]]]"
+        )
+    };
+    // Word gives Helvetica a line of six fifths of the size, and leaves the space
+    // free that a multiple adds.
+    for multiple in ["1.0", "1.5"] {
+        let bands = highlights(&marked(&format!(
+            "{{ rule = \"multiple\", value = {multiple} }}"
+        )));
+        assert_eq!(bands.len(), 1, "{bands:?}");
+        assert_near(&bands[0], &[72.0, 24.0]);
+    }
+    let bands = highlights(&marked("{ rule = \"exact\", value = pt(40) }"));
+    assert_near(&bands[0], &[72.0, 40.0]);
+}
+
+#[test]
+fn a_highlight_of_a_slide_is_as_high_as_a_single_line() {
+    let marked = |multiple: &str| {
+        let bands = highlights(&format!(
+            "#presentation(size = \"wide\")\n#slide()[#box(position = {{ x = pt(20), y = pt(20), width = \
+             pt(300), height = pt(200) }})[#paragraph(font = \"Helvetica\", size = pt(20), \
+             spacing = {{ line = {{ rule = \"multiple\", value = {multiple} }} }})[#highlight(\
+             fill = \"#ffff00\")[text #superscript[high]]]]]"
+        ));
+        assert_eq!(bands.len(), 1, "{bands:?}");
+        bands[0]
+    };
+    let single = marked("1.0");
+    assert_near(&single, &[20.0, 24.0]);
+    assert_eq!(marked("1.5")[1], single[1]);
+    // A close line lets its highlight and its letters rise above the frame.
+    let close = marked("0.8");
+    assert_eq!(close[1], single[1]);
+    assert!(close[0] < 20.0);
 }

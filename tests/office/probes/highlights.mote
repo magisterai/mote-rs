@@ -1,0 +1,55 @@
+#document(
+  default_font = "Arial",
+  default_size = pt(11),
+  page = { size = "letter", orientation = "portrait" },
+  margin = { top = pt(36), right = pt(36), bottom = pt(36), left = pt(36) }
+)
+#style(name = "Normal", type = "paragraph", run = { font = "Arial", size = pt(11) }, paragraph = { spacing = { before = pt(0), after = pt(4), line = { rule = "multiple", value = 1.0 } } })
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small0]] #span(font = "Arial", size = pt(30))[large0]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text0] #superscript[#span(font = "Arial", size = pt(30))[up0]]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos0] #span(font = "Courier New", size = pt(18))[courier0]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small1]] #span(font = "Arial", size = pt(30))[large1]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text1] #superscript[#span(font = "Arial", size = pt(30))[up1]]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos1] #span(font = "Courier New", size = pt(18))[courier1]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even2]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small2]] #span(font = "Arial", size = pt(30))[large2]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text2] #superscript[#span(font = "Arial", size = pt(30))[up2]]]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos2] #span(font = "Courier New", size = pt(18))[courier2]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(36) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even3]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(36) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small3]] #span(font = "Arial", size = pt(30))[large3]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(36) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text3] #superscript[#span(font = "Arial", size = pt(30))[up3]]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(36) } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos3] #span(font = "Courier New", size = pt(18))[courier3]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(14) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even4]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(14) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small4]] #span(font = "Arial", size = pt(30))[large4]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(14) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text4] #superscript[#span(font = "Arial", size = pt(30))[up4]]]]
+
+#paragraph(spacing = { line = { rule = "exact", value = pt(14) } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos4] #span(font = "Courier New", size = pt(18))[courier4]]]
+
+#paragraph(spacing = { line = { rule = "at_least", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even5]]]
+
+#paragraph(spacing = { line = { rule = "at_least", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small5]] #span(font = "Arial", size = pt(30))[large5]]
+
+#paragraph(spacing = { line = { rule = "at_least", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text5] #superscript[#span(font = "Arial", size = pt(30))[up5]]]]
+
+#paragraph(spacing = { line = { rule = "at_least", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Aptos", size = pt(18))[aptos5] #span(font = "Courier New", size = pt(18))[courier5]]]

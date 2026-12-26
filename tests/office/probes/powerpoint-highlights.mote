@@ -1,0 +1,40 @@
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #box(position = { x = pt(10), y = pt(20), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even0]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even4]]]]
+  #box(position = { x = pt(320), y = pt(20), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small0]] #span(font = "Arial", size = pt(30))[large0]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small4]] #span(font = "Arial", size = pt(30))[large4]]]
+  #box(position = { x = pt(630), y = pt(20), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text0] #superscript[#span(font = "Arial", size = pt(30))[up0]]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text4] #superscript[#span(font = "Arial", size = pt(30))[up4]]]]]
+  #box(position = { x = pt(10), y = pt(150), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even1]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even5]]]]
+  #box(position = { x = pt(320), y = pt(150), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small1]] #span(font = "Arial", size = pt(30))[large1]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small5]] #span(font = "Arial", size = pt(30))[large5]]]
+  #box(position = { x = pt(630), y = pt(150), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text1] #superscript[#span(font = "Arial", size = pt(30))[up1]]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.5 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text5] #superscript[#span(font = "Arial", size = pt(30))[up5]]]]]
+  #box(position = { x = pt(10), y = pt(280), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even2]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even6]]]]
+  #box(position = { x = pt(320), y = pt(280), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small2]] #span(font = "Arial", size = pt(30))[large2]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small6]] #span(font = "Arial", size = pt(30))[large6]]]
+  #box(position = { x = pt(630), y = pt(280), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text2] #superscript[#span(font = "Arial", size = pt(30))[up2]]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 0.8 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text6] #superscript[#span(font = "Arial", size = pt(30))[up6]]]]]
+  #box(position = { x = pt(10), y = pt(410), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even3]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even7]]]]
+  #box(position = { x = pt(320), y = pt(410), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small3]] #span(font = "Arial", size = pt(30))[large3]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[small7]] #span(font = "Arial", size = pt(30))[large7]]]
+  #box(position = { x = pt(630), y = pt(410), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text3] #superscript[#span(font = "Arial", size = pt(30))[up3]]]]
+
+#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "exact", value = pt(40) } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[text7] #superscript[#span(font = "Arial", size = pt(30))[up7]]]]]
+]

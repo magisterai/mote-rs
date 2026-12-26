@@ -31,3 +31,11 @@ Output notes: Word maps underline attributes, highlight `fill` and strike `kind`
 Other direct wrapper style/font/size/color attributes have no Word mapping and
 produce source-located warnings; use surrounding spans. Native wave underlines
 use a shared sampled path; none suppresses the underline.
+
+Native output fills one band across a line, whatever the sizes and the scripts of
+its text. In a document it reaches from the ascender to the descender of the line
+without the space that the spacing adds, and fills an exact line whole, as in Word.
+On a slide it is as high as a single line whatever the spacing, as in PowerPoint.
+See the [tests](../../tests/stroke_measures.rs) and the probes
+[highlights](../../tests/office/probes/highlights.mote) and
+[powerpoint-highlights](../../tests/office/probes/powerpoint-highlights.mote).

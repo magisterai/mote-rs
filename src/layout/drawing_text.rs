@@ -3,7 +3,7 @@ use crate::drawings::paragraphs::DrawingParagraph;
 use crate::{
     layout::{
         LayoutError, LineSpacing, ListMarker, ListMarkerKind, PageOperation, ParagraphText,
-        PlacedTextLine, TextPage, TextRun,
+        PlacedTextLine, TextLine, TextPage, TextRun,
     },
     measurement::{Spacing, TextMeasurer},
     model::{Properties, Value},
@@ -70,11 +70,6 @@ fn plan_paragraphs(
             if slide {
                 run.style.spacing = slide_spacing(size);
             }
-            run.style.kerned_size = run.style.spacing.kerned.then_some(size * scale);
-            if run.style.subscript || run.style.superscript {
-                run.style.measurement.size_points *= 2.0 / 3.0;
-                run.style.presentation_script = true;
-            }
         }
         if matches!(frame, TextFrame::TableCell) {
             style.indent_left = 0.0;
@@ -108,7 +103,7 @@ fn plan_paragraphs(
                 }
             }
         }
-        let mut result = super::paragraphs::plan_resolved_paragraph(
+        let result = super::paragraphs::plan_resolved_paragraph(
             style,
             Default::default(),
             &runs,
@@ -117,12 +112,6 @@ fn plan_paragraphs(
             false,
             false,
         )?;
-        for line in &mut result.lines {
-            for highlight in &mut line.highlights {
-                highlight.top = 0.0;
-                highlight.height = line.height;
-            }
-        }
         total += result.style.spacing_before
             + result.style.spacing_after
             + result.lines.iter().map(|line| line.height).sum::<f64>();
@@ -242,17 +231,21 @@ pub(crate) fn fit_with_frame(
         };
     let mut page = TextPage::default();
     // PowerPoint clips overflowing text at the bottom of its box but draws a
-    // line that rises above the top, as a tall equation in exact spacing may.
+    // line that rises above the top, as one in close spacing may.
     let mut clip = content;
     if !paragraphs
         .iter()
         .any(|paragraph| paragraph.style.word_exact_baseline)
     {
+        let first = planned
+            .first()
+            .and_then(|paragraph| paragraph.lines.first());
         let overflow = planned
             .iter()
             .flat_map(|paragraph| &paragraph.lines)
             .flat_map(|line| &line.fragments)
             .filter_map(|fragment| fragment.formula.as_ref().map(|_| -fragment.top))
+            .chain(first.map(rise_above_top))
             .fold(0.0, f64::max);
         clip[1] -= overflow;
         clip[3] += overflow;
@@ -294,7 +287,7 @@ pub(crate) fn fit_with_frame(
             // The outlines are read only for a line that may pass the frame.
             if top + height > clip[1] + clip[3] {
                 for fragment in &line.fragments {
-                    if let Some(bottom) = fragment.lowest_outline() {
+                    if let Some([_, bottom]) = fragment.outline() {
                         lowest_outline = lowest_outline.max(bottom);
                     }
                 }
@@ -312,6 +305,19 @@ pub(crate) fn fit_with_frame(
         text_height: total,
         overflow: (lowest_outline - (clip[1] + clip[3])).max(0.0),
     })
+}
+
+/// Returns how far the letters and the highlights of the first line of a frame rise
+/// above its top, once the baseline lies at a whole number of points.
+fn rise_above_top(line: &TextLine) -> f64 {
+    let letters = line
+        .fragments
+        .iter()
+        .filter(|fragment| fragment.top < 0.5)
+        .filter_map(|fragment| fragment.outline().map(|[top, _]| top));
+    let highlights = line.highlights.iter().map(|highlight| highlight.top);
+    let top = letters.chain(highlights).fold(f64::INFINITY, f64::min);
+    line.baseline - line.baseline.round() - top
 }
 
 fn slide_spacing(size: f64) -> Spacing {

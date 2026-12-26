@@ -114,8 +114,10 @@ impl RunFormatting {
                             .properties
                             .insert("small_caps".into(), Value::Boolean(true));
                     }
-                    ElementKind::Subscript => result.subscript = true,
-                    ElementKind::Superscript => result.superscript = true,
+                    ElementKind::Subscript | ElementKind::Superscript => {
+                        result.subscript = element.kind == ElementKind::Subscript;
+                        result.superscript = !result.subscript;
+                    }
                     ElementKind::Highlight => {
                         result.properties.remove("highlight");
                         if let Some(fill) = element.attributes.get("fill") {

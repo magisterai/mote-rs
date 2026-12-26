@@ -31,6 +31,10 @@ style resolution and output remain separate.
   line less the space a multiple above one adds beneath it. See the
   [page foot tests](../../tests/page_foot.rs) and the
   [page-foot probe](../../tests/office/probes/page-foot.mote).
+  On a slide a spacing below single takes its space from above the text until a
+  quarter of the line lies below the baseline, and a quarter of a higher line lies
+  there, as in PowerPoint; see the
+  [powerpoint-line-spacing probe](../../tests/office/probes/powerpoint-line-spacing.mote).
 - [x] `spacing_before`, `spacing_after`, `line_spacing`: flat spacing aliases,
   including their precedence relative to `spacing` fields.
 - [x] `indent`: `left`, `right`, `first_line`, and `hanging` lengths.

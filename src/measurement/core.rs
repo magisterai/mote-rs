@@ -1,6 +1,6 @@
 use super::{
-    FontExtents, FontRules, FontVariant, MeasurementError, TextMeasurement, measured_size,
-    prepare_text,
+    FontExtents, FontRules, FontScripts, FontVariant, MeasurementError, TextMeasurement,
+    measured_size, prepare_text,
 };
 
 /// Standard PDF font metrics using the WinAnsi character repertoire.
@@ -70,6 +70,7 @@ impl CoreFont {
                 },
                 rules: FontRules::of_office(self.family(), variant, size_points)
                     .expect("the core fonts are listed"),
+                scripts: FontScripts::of_office(self.family()).expect("the core fonts are listed"),
             },
         })
     }
