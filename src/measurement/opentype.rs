@@ -1,5 +1,6 @@
 use super::{
-    FontExtents, MeasurementError, TextMeasurement, kerning::Kerning, measured_size, prepare_text,
+    FontExtents, FontRules, MeasurementError, TextMeasurement, kerning::Kerning, measured_size,
+    prepare_text,
 };
 use ttf_parser::{Face, Tag};
 
@@ -88,11 +89,34 @@ impl<'font> OpenTypeFont<'font> {
                     units_per_em,
                 ) as f64
                     / 64.0,
+                ascent_share: ascent_share(&self.face),
+                rules: FontRules::of_face(&self.face, size_points),
             },
         })
     }
 }
 
+/// Office reads the ascender and the descender as Windows does: those that the
+/// designer states where the font asks for them, and those of its glyphs otherwise.
+fn ascent_share(face: &Face<'_>) -> f64 {
+    let stated = face.tables().os2.map(|table| {
+        if table.use_typographic_metrics() {
+            [table.typographic_ascender(), table.typographic_descender()]
+        } else {
+            [table.windows_ascender(), table.windows_descender()]
+        }
+    });
+    let header = face.tables().hhea;
+    let [ascent, descent] = stated
+        .filter(|[ascent, descent]| ascent > descent)
+        .unwrap_or([header.ascender, header.descender])
+        .map(f64::from);
+    if ascent > descent {
+        ascent / (ascent - descent)
+    } else {
+        0.8
+    }
+}
 fn scaled_units(value: i64, scale: i64, units_per_em: i64) -> i64 {
     let product = value * scale;
     let rounding = if product >= 0 {

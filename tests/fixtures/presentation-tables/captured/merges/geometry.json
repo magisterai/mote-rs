@@ -24,7 +24,7 @@
       "kind": "text",
       "line": {
         "top": 34,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 29,
         "width": 130.06799999999998,
         "fragments": [
@@ -55,7 +55,7 @@
       "kind": "text",
       "line": {
         "top": 34,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 402.3332283464567,
         "width": 41.004,
         "fragments": [
@@ -88,22 +88,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 154.1676,
-        "height": 21.6648,
+        "top": 154.2,
+        "height": 21.599999999999998,
         "x": 29,
         "width": 77.00399999999999,
         "fragments": [
           {
             "text": "Two ",
             "x": 29,
-            "baseline": 171.1676,
+            "baseline": 171.2,
             "advance": 39.006,
             "size": 18
           },
           {
             "text": "rows",
             "x": 68.006,
-            "baseline": 171.1676,
+            "baseline": 171.2,
             "advance": 37.998,
             "size": 18
           }
@@ -120,7 +120,7 @@
       "kind": "text",
       "line": {
         "top": 104,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 215.66661417322834,
         "width": 53.01,
         "fragments": [
@@ -144,7 +144,7 @@
       "kind": "text",
       "line": {
         "top": 104,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 402.3332283464567,
         "width": 42.012,
         "fragments": [
@@ -168,7 +168,7 @@
       "kind": "text",
       "line": {
         "top": 174,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 215.66661417322834,
         "width": 38.016,
         "fragments": [
@@ -199,7 +199,7 @@
       "kind": "text",
       "line": {
         "top": 174,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 402.3332283464567,
         "width": 38.016,
         "fragments": [
@@ -230,7 +230,7 @@
       "kind": "text",
       "line": {
         "top": 244,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 29,
         "width": 96.03,
         "fragments": [

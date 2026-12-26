@@ -28,6 +28,12 @@
 - [x] `text.margin`, alignment, vertical_alignment, font and run formatting.
 - [x] `text.paragraph`: paragraph formatting, spacing, indentation and line spacing.
 - [x] `text.list`: spacing, indentation, markers and numbering properties.
+- [x] A line is six fifths of its text high, divided between the ascender and the
+  descender of the font. A line that ends a paragraph, or that ends with a break,
+  also holds the mark of its end in the body font of the theme, as in PowerPoint
+  ([powerpoint-baselines](../../tests/office/probes/powerpoint-baselines.mote)).
+- [x] A bullet or a number has the font, size, weight and color of the first word
+  ([powerpoint-list-markers](../../tests/office/probes/powerpoint-list-markers.mote)).
 - [x] Direct text color, size, bold, italic, underline, strike, double_strike,
   small_caps; extra metadata does not imply a rendering effect.
 - [x] The run formatting of a box overrides the `Normal` style in its plain

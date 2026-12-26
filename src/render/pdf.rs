@@ -505,19 +505,19 @@ fn paint_line(
         content.end_marked_content();
     }
     for stroke in &line.decorations {
+        let mut points = stroke.wave_points();
+        if points.is_empty() {
+            points = vec![[stroke.start, stroke.y], [stroke.end, stroke.y]];
+        }
         let [red, green, blue] = color(&stroke.color)?
             .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
         content.set_dash_pattern(stroke.dash.iter().map(|value| rounded(*value)), 0.0);
         content
             .set_stroke_rgb(red, green, blue)
             .set_line_width(rounded(stroke.width))
-            .move_to(rounded(stroke.start), rounded(page_height - stroke.y));
-        if stroke.wave {
-            for point in stroke.wave_points().into_iter().skip(1) {
-                content.line_to(rounded(point[0]), rounded(page_height - point[1]));
-            }
-        } else {
-            content.line_to(rounded(stroke.end), rounded(page_height - stroke.y));
+            .move_to(rounded(points[0][0]), rounded(page_height - points[0][1]));
+        for point in &points[1..] {
+            content.line_to(rounded(point[0]), rounded(page_height - point[1]));
         }
         content.stroke();
         content.set_dash_pattern([], 0.0);

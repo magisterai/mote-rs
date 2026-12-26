@@ -46,6 +46,8 @@ pub struct ParagraphStyle {
     pub word_exact_baseline: bool,
     /// PowerPoint places a baseline a whole number of points below its line.
     pub whole_point_baseline: bool,
+    /// The font of the paragraph mark on a slide.
+    pub mark_font: Option<String>,
 }
 impl Default for ParagraphStyle {
     fn default() -> Self {
@@ -68,6 +70,7 @@ impl Default for ParagraphStyle {
             tab_stops: Vec::new(),
             word_exact_baseline: false,
             whole_point_baseline: false,
+            mark_font: None,
         }
     }
 }
@@ -138,6 +141,7 @@ impl<'document> LayoutStyleResolver<'document> {
             .and_then(values::points)
         {
             style.measurement.size_points = size;
+            style.implicit_size = false;
         }
         let font = values::text(&self.document.defaults, "default_font");
         if !font.is_empty() {
@@ -323,7 +327,7 @@ impl<'document> LayoutStyleResolver<'document> {
     }
     pub(crate) fn apply_font(&self, style: &mut TextStyle, name: &str) {
         style.measurement.font = name.into();
-        style.word_line_height = None;
+        style.word_line_height = Some(SLIDE_LINE_HEIGHT);
         style.word_line_descent = None;
         style.word_superscript_rise = None;
         if self.word_document {
@@ -426,6 +430,7 @@ impl<'document> LayoutStyleResolver<'document> {
         }
         if let Some(size) = properties.get("size").and_then(values::points) {
             style.measurement.size_points = size;
+            style.implicit_size = false;
         }
         if let Some(color) = values::color(properties, "color") {
             style.color = color;
@@ -775,6 +780,10 @@ fn border_side(value: &Value) -> Option<BorderSide> {
         color: values::color(fields, "color").unwrap_or_else(|| DEFAULT_BORDER_COLOR.into()),
     })
 }
+
+/// The height of a line of a slide, as a multiple of the size of its text. It is
+/// the same for every font.
+pub(crate) const SLIDE_LINE_HEIGHT: f64 = 1.2;
 
 /// The part of a line of Helvetica that Word sets below the baseline, which
 /// serves a font whose own depth is unknown.

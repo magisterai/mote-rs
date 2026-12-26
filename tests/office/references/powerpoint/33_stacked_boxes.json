@@ -1,5 +1,5 @@
 {
-  "package_sha256": "7eef08920b3a39cadb52f2c8ce36122e27eae269733dceaf16aeace12b8f581d",
+  "package_sha256": "acbcf76f55d63f973f20186ffb1b780b14783539f6e8acbf31c9ea39c2007526",
   "pages": [
     {
       "height": 540.0,
@@ -25,47 +25,47 @@
           "x": 55.2
         },
         {
-          "baseline": 145.92,
+          "baseline": 145.68,
           "text": "Region",
           "x": 50.4
         },
         {
-          "baseline": 145.92,
+          "baseline": 145.68,
           "text": "Q1",
           "x": 189.6
         },
         {
-          "baseline": 145.92,
+          "baseline": 145.68,
           "text": "Q2",
           "x": 328.8
         },
         {
-          "baseline": 190.32,
+          "baseline": 190.08,
           "text": "North",
           "x": 50.4
         },
         {
-          "baseline": 190.32,
+          "baseline": 190.08,
           "text": "12",
           "x": 189.6
         },
         {
-          "baseline": 190.32,
+          "baseline": 190.08,
           "text": "15",
           "x": 328.8
         },
         {
-          "baseline": 234.72,
+          "baseline": 234.48,
           "text": "South",
           "x": 50.4
         },
         {
-          "baseline": 234.72,
+          "baseline": 234.48,
           "text": "9",
           "x": 189.6
         },
         {
-          "baseline": 234.72,
+          "baseline": 234.48,
           "text": "11",
           "x": 328.8
         },
@@ -80,12 +80,12 @@
           "x": 68.7
         },
         {
-          "baseline": 338.16,
+          "baseline": 337.92,
           "text": "16",
           "x": 49.7
         },
         {
-          "baseline": 350.64,
+          "baseline": 350.4,
           "text": "14",
           "x": 49.7
         },
@@ -95,12 +95,12 @@
           "x": 496.8
         },
         {
-          "baseline": 362.88,
+          "baseline": 362.64,
           "text": "12",
           "x": 49.7
         },
         {
-          "baseline": 375.36,
+          "baseline": 375.12,
           "text": "10",
           "x": 49.7
         },
@@ -110,7 +110,7 @@
           "x": 54.51
         },
         {
-          "baseline": 400.08,
+          "baseline": 399.84,
           "text": "6",
           "x": 54.51
         },
@@ -148,5 +148,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

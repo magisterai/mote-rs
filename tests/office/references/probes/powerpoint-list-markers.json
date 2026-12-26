@@ -1,0 +1,122 @@
+{
+  "package_sha256": "1a4eb5bedbc461e72d0a98b18ab89a777b42e7d82d307ac417132e241db6beef",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 36.96,
+          "text": "•Plain words",
+          "x": 53.5
+        },
+        {
+          "baseline": 38.88,
+          "text": "1.Plain words",
+          "x": 508.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "•Bold words",
+          "x": 53.5
+        },
+        {
+          "baseline": 62.88,
+          "text": "2.Bold words",
+          "x": 508.0
+        },
+        {
+          "baseline": 79.92,
+          "text": "•Italic words",
+          "x": 53.5
+        },
+        {
+          "baseline": 86.88,
+          "text": "3.Italic words",
+          "x": 508.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "• Code words",
+          "x": 67.0
+        },
+        {
+          "baseline": 109.92,
+          "text": "4.Code words",
+          "x": 508.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "•Red words",
+          "x": 53.5
+        },
+        {
+          "baseline": 134.88,
+          "text": "5.Red words",
+          "x": 508.0
+        },
+        {
+          "baseline": 154.08,
+          "text": "•Large words",
+          "x": 53.5
+        },
+        {
+          "baseline": 167.04,
+          "text": "6.Large words",
+          "x": 508.0
+        },
+        {
+          "baseline": 178.08,
+          "text": "• Small words",
+          "x": 67.0
+        },
+        {
+          "baseline": 192.0,
+          "text": "7. Small words",
+          "x": 527.0
+        },
+        {
+          "baseline": 199.92,
+          "text": "•A link here",
+          "x": 53.5
+        },
+        {
+          "baseline": 216.0,
+          "text": "8.A link here",
+          "x": 508.0
+        },
+        {
+          "baseline": 222.0,
+          "text": "•Georgia words",
+          "x": 53.5
+        },
+        {
+          "baseline": 240.0,
+          "text": "9.Georgia words",
+          "x": 508.0
+        },
+        {
+          "baseline": 242.88,
+          "text": "•Under words",
+          "x": 53.5
+        },
+        {
+          "baseline": 264.96,
+          "text": "•Words bold later",
+          "x": 53.5
+        },
+        {
+          "baseline": 264.0,
+          "text": "10.Under words",
+          "x": 508.0
+        },
+        {
+          "baseline": 288.0,
+          "text": "11.W ords bold later",
+          "x": 508.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

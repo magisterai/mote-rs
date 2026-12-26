@@ -28,7 +28,7 @@
       "kind": "text",
       "line": {
         "top": 25,
-        "height": 31.2936,
+        "height": 31.2,
         "x": 52,
         "width": 223.99,
         "fragments": [
@@ -59,21 +59,21 @@
       "kind": "text",
       "line": {
         "top": 130.0,
-        "height": 24.072,
+        "height": 24.0,
         "x": 40,
         "width": 141.16,
         "fragments": [
           {
             "text": "First ",
             "x": 40,
-            "baseline": 149.0,
+            "baseline": 148.0,
             "advance": 44.44,
             "size": 20
           },
           {
             "text": "paragraph.",
             "x": 84.44,
-            "baseline": 149.0,
+            "baseline": 148.0,
             "advance": 96.72,
             "size": 20
           }
@@ -89,50 +89,50 @@
     {
       "kind": "text",
       "line": {
-        "top": 170.072,
-        "height": 24.072,
+        "top": 170.0,
+        "height": 24.0,
         "x": 40,
         "width": 296.8,
         "fragments": [
           {
             "text": "Second ",
             "x": 40,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 73.38,
             "size": 20
           },
           {
             "text": "paragraph ",
             "x": 113.38,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 96.72,
             "size": 20
           },
           {
             "text": "with ",
             "x": 210.1,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 41.12,
             "size": 20
           },
           {
             "text": "bold",
             "x": 251.22,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 42.22,
             "size": 20
           },
           {
             "text": " ",
             "x": 293.44,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 5.56,
             "size": 20
           },
           {
             "text": "text.",
             "x": 299,
-            "baseline": 189.0,
+            "baseline": 188.0,
             "advance": 37.8,
             "size": 20
           }
@@ -197,22 +197,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 58.37,
         "fragments": [
           {
             "text": "Layout ",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 32.8,
             "size": 10
           },
           {
             "text": "footer",
             "x": 76,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 25.57,
             "size": 10
           }
@@ -228,29 +228,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 321.74,
         "width": 77.27,
         "fragments": [
           {
             "text": "October ",
             "x": 321.74,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 38.35,
             "size": 10
           },
           {
             "text": "30, ",
             "x": 360.09000000000003,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 16.68,
             "size": 10
           },
           {
             "text": "2026",
             "x": 376.77,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.24,
             "size": 10
           }
@@ -266,15 +266,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 671.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
             "x": 671.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -317,7 +317,7 @@
       "kind": "text",
       "line": {
         "top": 25,
-        "height": 31.2936,
+        "height": 31.2,
         "x": 52,
         "width": 252.902,
         "fragments": [

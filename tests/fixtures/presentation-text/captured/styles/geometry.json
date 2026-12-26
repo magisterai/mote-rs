@@ -153,8 +153,8 @@
       "kind": "decoration",
       "start": 287,
       "end": 342.765625,
-      "y": 70.00000000000001,
-      "width": 0.2,
+      "y": 69.5,
+      "width": 1.0,
       "color": "334155",
       "decoration_kind": "strike",
       "clip": [
@@ -168,8 +168,8 @@
       "kind": "decoration",
       "start": 287,
       "end": 342.765625,
-      "y": 71.36000000000001,
-      "width": 0.2,
+      "y": 71.5,
+      "width": 1.0,
       "color": "334155",
       "decoration_kind": "strike",
       "clip": [
@@ -183,8 +183,8 @@
       "kind": "decoration",
       "start": 342.765625,
       "end": 383.375,
-      "y": 70.00000000000001,
-      "width": 0.2,
+      "y": 69.5,
+      "width": 1.0,
       "color": "334155",
       "decoration_kind": "strike",
       "clip": [
@@ -198,8 +198,8 @@
       "kind": "decoration",
       "start": 342.765625,
       "end": 383.375,
-      "y": 71.36000000000001,
-      "width": 0.2,
+      "y": 71.5,
+      "width": 1.0,
       "color": "334155",
       "decoration_kind": "strike",
       "clip": [
@@ -371,7 +371,7 @@
         "top": 164,
         "height": 22,
         "x": 56,
-        "width": 78.03125,
+        "width": 73.03125,
         "fragments": [
           {
             "text": "VIII.",
@@ -382,7 +382,7 @@
           },
           {
             "text": "Eight",
-            "x": 93,
+            "x": 88.0,
             "baseline": 180.0,
             "advance": 41.03125,
             "size": 18
@@ -402,7 +402,7 @@
         "top": 190,
         "height": 22,
         "x": 56,
-        "width": 64.03125,
+        "width": 59.03125,
         "fragments": [
           {
             "text": "IX.",
@@ -413,7 +413,7 @@
           },
           {
             "text": "Nine",
-            "x": 83,
+            "x": 78.0,
             "baseline": 206.0,
             "advance": 37.03125,
             "size": 18

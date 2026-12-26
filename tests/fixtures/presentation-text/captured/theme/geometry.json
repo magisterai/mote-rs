@@ -14,21 +14,21 @@
       "kind": "text",
       "line": {
         "top": 0,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 0,
         "width": 190,
         "fragments": [
           {
             "text": "Theme ",
             "x": 0,
-            "baseline": 33.0,
+            "baseline": 35.0,
             "advance": 126.015625,
             "size": 36
           },
           {
             "text": "title",
             "x": 126.015625,
-            "baseline": 33.0,
+            "baseline": 35.0,
             "advance": 63.984375,
             "size": 36
           }
@@ -45,7 +45,7 @@
       "kind": "text",
       "line": {
         "top": 72,
-        "height": 24.072,
+        "height": 24.0,
         "x": 0,
         "width": 167.21875,
         "fragments": [
@@ -104,7 +104,7 @@
       "kind": "decoration",
       "start": 117.21875,
       "end": 162.21875,
-      "y": 93.0,
+      "y": 93.5,
       "width": 1,
       "color": "CC5500",
       "decoration_kind": "underline",
@@ -150,22 +150,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 169.1676,
-        "height": 21.6648,
+        "top": 169.2,
+        "height": 21.599999999999998,
         "x": 408.78125,
         "width": 95.96875,
         "fragments": [
           {
             "text": "Second ",
             "x": 408.78125,
-            "baseline": 186.1676,
+            "baseline": 186.2,
             "advance": 57.484375,
             "size": 18
           },
           {
             "text": "slide.",
             "x": 466.265625,
-            "baseline": 186.1676,
+            "baseline": 186.2,
             "advance": 38.484375,
             "size": 18
           }

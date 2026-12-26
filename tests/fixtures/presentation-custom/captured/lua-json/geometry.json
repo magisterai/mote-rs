@@ -56,7 +56,7 @@
             "x": 191.596
           }
         ],
-        "height": 31.2936,
+        "height": 31.2,
         "top": 40.0,
         "width": 223.964,
         "x": 50.0
@@ -630,21 +630,21 @@
         "fragments": [
           {
             "advance": 29.45,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "JSON ",
             "x": 43.2
           },
           {
             "advance": 25.57,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "footer",
             "x": 72.65
           }
         ],
-        "height": 12.036,
-        "top": 509.964,
+        "height": 12.0,
+        "top": 510.0,
         "width": 55.019999999999996,
         "x": 43.2
       }
@@ -661,14 +661,14 @@
         "fragments": [
           {
             "advance": 5.56,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "1",
             "x": 671.99
           }
         ],
-        "height": 12.036,
-        "top": 509.964,
+        "height": 12.0,
+        "top": 510.0,
         "width": 5.56,
         "x": 671.99
       }

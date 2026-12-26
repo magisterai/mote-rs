@@ -1,5 +1,6 @@
 use super::{
-    FontExtents, FontVariant, MeasurementError, TextMeasurement, measured_size, prepare_text,
+    FontExtents, FontRules, FontVariant, MeasurementError, TextMeasurement, measured_size,
+    prepare_text,
 };
 
 /// Standard PDF font metrics using the WinAnsi character repertoire.
@@ -61,6 +62,14 @@ impl CoreFont {
                 ascent: ascent * size_points / 1000.0,
                 descent: descent * size_points / 1000.0,
                 height: (ascent + descent) * size_points / 1000.0,
+                // The faces of these names that macOS holds state these parts.
+                ascent_share: match self {
+                    Self::Helvetica => 0.77,
+                    Self::Times => 0.75,
+                    Self::Courier => 0.754,
+                },
+                rules: FontRules::of_office(self.family(), variant, size_points)
+                    .expect("the core fonts are listed"),
             },
         })
     }

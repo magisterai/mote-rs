@@ -2,7 +2,7 @@
 use super::Theme;
 use crate::{
     drawings::paragraphs::{self, DrawingParagraph},
-    layout::{LayoutError, LayoutStyleResolver, TextStyle},
+    layout::{LayoutError, LayoutStyleResolver, SLIDE_LINE_HEIGHT, TextStyle},
     model::{Content, Document, Element, ElementKind, Properties},
     properties::text,
 };
@@ -30,6 +30,8 @@ pub(crate) fn resolve(
         String::new()
     };
     base.measurement.size_points = if native { 18.0 } else { 0.0 };
+    base.implicit_size = native;
+    base.word_line_height = Some(SLIDE_LINE_HEIGHT);
     base.color = if native {
         theme.colors[0].clone()
     } else {
@@ -76,6 +78,7 @@ pub(crate) fn resolve(
         &styles,
     );
     for paragraph in &mut paragraphs {
+        paragraph.style.mark_font = native.then(|| theme.body.clone());
         for run in &mut paragraph.runs {
             if run.link.is_some() {
                 run.style.color = theme.colors[10].clone();

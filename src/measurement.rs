@@ -11,10 +11,12 @@ pub(crate) mod glyphs;
 mod kerning;
 mod opentype;
 mod resolution;
+mod rules;
 
 pub use core::CoreFont;
 pub use opentype::OpenTypeFont;
 pub use resolution::{FontSelection, FontSource, MeasuredText, MeasurementStyle, TextMeasurer};
+pub use rules::{FontRule, FontRules};
 
 use std::{collections::BTreeSet, fmt};
 
@@ -54,6 +56,10 @@ pub struct FontExtents {
     pub descent: f64,
     /// Natural font height including the font's line gap.
     pub height: f64,
+    /// The part of the ascender in the height that Office gives the font.
+    pub ascent_share: f64,
+    /// The lines below and through the text.
+    pub rules: FontRules,
 }
 
 #[derive(Debug, Clone, PartialEq)]

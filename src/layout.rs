@@ -23,7 +23,7 @@ mod spacing;
 mod stories;
 mod tables;
 mod tolerances;
-pub use decorations::{DecorationKind, HighlightRectangle, TextDecoration};
+pub use decorations::{DecorationKind, HighlightRectangle, TextDecoration, Wave};
 mod flow;
 mod page;
 pub use document::plan_document_text;
@@ -44,6 +44,7 @@ pub use widows::minimum_start_height;
 mod style_values;
 pub(crate) mod styles;
 pub use inline::resolve_inline;
+pub(crate) use styles::SLIDE_LINE_HEIGHT;
 pub use styles::{BorderSide, LayoutStyleResolver, ParagraphBorders, ParagraphStyle};
 mod painting;
 mod paragraphs;
@@ -63,6 +64,8 @@ use std::fmt;
 #[derive(Debug, Clone, PartialEq)]
 pub struct TextStyle {
     pub measurement: MeasurementStyle,
+    /// The size is that of the deck, and neither the text nor its frame states it.
+    pub implicit_size: bool,
     pub word_line_height: Option<f64>,
     /// The depth below the baseline that Word gives a single line, as a
     /// multiple of the font size.
@@ -82,6 +85,8 @@ pub struct TextStyle {
     pub small_caps: bool,
     pub superscript: bool,
     pub code: bool,
+    /// The text is the bullet or the number of a list item of a drawing.
+    pub list_marker: bool,
 }
 
 impl Default for TextStyle {
@@ -92,6 +97,7 @@ impl Default for TextStyle {
                 size_points: 11.0,
                 variant: FontVariant::Regular,
             },
+            implicit_size: false,
             word_line_height: None,
             word_line_descent: None,
             word_superscript_rise: None,
@@ -107,6 +113,7 @@ impl Default for TextStyle {
             small_caps: false,
             superscript: false,
             code: false,
+            list_marker: false,
         }
     }
 }
@@ -253,6 +260,9 @@ pub struct LineOptions {
     pub word_exact_baseline: bool,
     /// Places a baseline a whole number of points below its line, as PowerPoint does.
     pub whole_point_baseline: bool,
+    /// The font of the mark that ends a line of a slide. It has the size of the
+    /// text before it, and shares in the height of the line.
+    pub mark_font: Option<String>,
 }
 
 impl Default for LineOptions {
@@ -270,6 +280,7 @@ impl Default for LineOptions {
             tab_origin: 0.0,
             word_exact_baseline: false,
             whole_point_baseline: false,
+            mark_font: None,
         }
     }
 }

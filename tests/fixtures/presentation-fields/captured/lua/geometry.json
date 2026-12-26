@@ -14,7 +14,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 40,
         "width": 149.094,
         "fragments": [
@@ -44,22 +44,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 45.03,
         "fragments": [
           {
             "text": "Lua ",
             "x": 43.2,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 19.46,
             "size": 10
           },
           {
             "text": "footer",
             "x": 62.660000000000004,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 25.57,
             "size": 10
           }
@@ -75,15 +75,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 551.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
             "x": 551.99,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 5.56,
             "size": 10
           }

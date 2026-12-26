@@ -14,42 +14,42 @@
       "kind": "text",
       "line": {
         "top": 36,
-        "height": 24.072,
+        "height": 24.0,
         "x": 36,
         "width": 249.5625,
         "fragments": [
           {
             "text": "Explicit ",
             "x": 36,
-            "baseline": 55.0,
+            "baseline": 54.0,
             "advance": 65.390625,
             "size": 20
           },
           {
             "text": "font ",
             "x": 101.390625,
-            "baseline": 55.0,
+            "baseline": 54.0,
             "advance": 38.390625,
             "size": 20
           },
           {
             "text": "files ",
             "x": 139.78125,
-            "baseline": 55.0,
+            "baseline": 54.0,
             "advance": 38.15625,
             "size": 20
           },
           {
             "text": "measure ",
             "x": 177.9375,
-            "baseline": 55.0,
+            "baseline": 54.0,
             "advance": 76.6875,
             "size": 20
           },
           {
             "text": "this",
             "x": 254.625,
-            "baseline": 55.0,
+            "baseline": 54.0,
             "advance": 30.9375,
             "size": 20
           }
@@ -65,43 +65,43 @@
     {
       "kind": "text",
       "line": {
-        "top": 60.072,
-        "height": 24.072,
+        "top": 60.0,
+        "height": 24.0,
         "x": 36,
         "width": 272.078125,
         "fragments": [
           {
             "text": "shrinking",
             "x": 36,
-            "baseline": 79.0,
+            "baseline": 78.0,
             "advance": 83.78125,
             "size": 20
           },
           {
             "text": " ",
             "x": 119.78125,
-            "baseline": 79.0,
+            "baseline": 78.0,
             "advance": 4,
             "size": 20
           },
           {
             "text": "text ",
             "x": 123.78125,
-            "baseline": 79.0,
+            "baseline": 78.0,
             "advance": 36.375,
             "size": 20
           },
           {
             "text": "without ",
             "x": 160.15625,
-            "baseline": 79.0,
+            "baseline": 78.0,
             "advance": 69.421875,
             "size": 20
           },
           {
             "text": "installed-",
             "x": 229.578125,
-            "baseline": 79.0,
+            "baseline": 78.0,
             "advance": 78.5,
             "size": 20
           }
@@ -117,22 +117,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 84.144,
-        "height": 24.072,
+        "top": 84.0,
+        "height": 24.0,
         "x": 36,
         "width": 123.28125,
         "fragments": [
           {
             "text": "font ",
             "x": 36,
-            "baseline": 103.0,
+            "baseline": 102.0,
             "advance": 38.390625,
             "size": 20
           },
           {
             "text": "discovery.",
             "x": 74.390625,
-            "baseline": 103.0,
+            "baseline": 102.0,
             "advance": 84.890625,
             "size": 20
           }
@@ -151,7 +151,7 @@
         36,
         144,
         288,
-        115.54560000000001
+        115.19999999999999
       ],
       "fill": {
         "color": "F8FAFC",
@@ -163,7 +163,7 @@
       "kind": "text",
       "line": {
         "top": 144,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 36,
         "width": 195.734375,
         "fragments": [
@@ -201,14 +201,14 @@
         36,
         144,
         288,
-        115.54560000000001
+        115.19999999999999
       ]
     },
     {
       "kind": "text",
       "line": {
-        "top": 172.8864,
-        "height": 28.886400000000002,
+        "top": 172.8,
+        "height": 28.799999999999997,
         "x": 36,
         "width": 269.484375,
         "fragments": [
@@ -246,42 +246,42 @@
         36,
         144,
         288,
-        115.54560000000001
+        115.19999999999999
       ]
     },
     {
       "kind": "text",
       "line": {
-        "top": 201.77280000000002,
-        "height": 28.886400000000002,
+        "top": 201.60000000000002,
+        "height": 28.799999999999997,
         "x": 36,
         "width": 244.703125,
         "fragments": [
           {
             "text": "box ",
             "x": 36,
-            "baseline": 224.0,
+            "baseline": 223.0,
             "advance": 41.78125,
             "size": 24
           },
           {
             "text": "before ",
             "x": 77.78125,
-            "baseline": 224.0,
+            "baseline": 223.0,
             "advance": 70.234375,
             "size": 24
           },
           {
             "text": "either ",
             "x": 148.015625,
-            "baseline": 224.0,
+            "baseline": 223.0,
             "advance": 64.015625,
             "size": 24
           },
           {
             "text": "output",
             "x": 212.03125,
-            "baseline": 224.0,
+            "baseline": 223.0,
             "advance": 68.671875,
             "size": 24
           }
@@ -291,28 +291,28 @@
         36,
         144,
         288,
-        115.54560000000001
+        115.19999999999999
       ]
     },
     {
       "kind": "text",
       "line": {
-        "top": 230.65920000000003,
-        "height": 28.886400000000002,
+        "top": 230.40000000000003,
+        "height": 28.799999999999997,
         "x": 36,
         "width": 87.390625,
         "fragments": [
           {
             "text": "paints ",
             "x": 36,
-            "baseline": 253.0,
+            "baseline": 252.0,
             "advance": 67.40625,
             "size": 24
           },
           {
             "text": "it.",
             "x": 103.40625,
-            "baseline": 253.0,
+            "baseline": 252.0,
             "advance": 19.984375,
             "size": 24
           }
@@ -322,7 +322,7 @@
         36,
         144,
         288,
-        115.54560000000001
+        115.19999999999999
       ]
     }
   ]

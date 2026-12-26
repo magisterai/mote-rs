@@ -14,7 +14,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 203.112,
         "fragments": [
@@ -71,7 +71,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 152.028,
         "fragments": [
@@ -102,7 +102,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 181.098,
         "fragments": [
@@ -153,8 +153,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 122.4648,
-        "height": 21.6648,
+        "top": 122.39999999999999,
+        "height": 21.599999999999998,
         "x": 63.9,
         "width": 48.492,
         "fragments": [
@@ -185,11 +185,11 @@
       "kind": "marker",
       "slot": [
         63.9,
-        144.12959999999998,
+        144.0,
         18,
-        21.6648
+        21.599999999999998
       ],
-      "baseline": 160.8696,
+      "baseline": 160.632,
       "font_size": 18,
       "checked": true,
       "clip": [
@@ -202,8 +202,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 144.12959999999998,
-        "height": 21.6648,
+        "top": 144.0,
+        "height": 21.599999999999998,
         "x": 63.9,
         "width": 84.042,
         "fragments": [
@@ -226,8 +226,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 165.7944,
-        "height": 33.7008,
+        "top": 165.6,
+        "height": 33.6,
         "x": 50.4,
         "width": 241.192,
         "fragments": [
@@ -264,8 +264,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 199.4952,
-        "height": 21.6648,
+        "top": 199.2,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 180.072,
         "fragments": [
@@ -329,7 +329,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 204.048,
         "fragments": [
@@ -360,7 +360,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 131.058,
         "fragments": [

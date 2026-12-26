@@ -174,3 +174,81 @@ fn a_translucent_line_with_round_ends_stays_translucent() {
         );
     }
 }
+
+/// Returns the lines of the first line of text on the first page: the distance
+/// of the upper edge below the baseline, and the thickness.
+fn rules(source: &str) -> Vec<[f64; 2]> {
+    let plan = planned(source).output;
+    let line = &plan.pages[0].lines[0].line;
+    line.decorations
+        .iter()
+        .map(|rule| [rule.y - rule.width / 2.0 - line.baseline, rule.width])
+        .collect()
+}
+
+fn on_a_slide(text: &str) -> String {
+    format!(
+        "#presentation(size = \"wide\")\n#slide[#box(position = {{ x = pt(50), y = pt(50), width = pt(300), height = pt(300) }})[{text}]]"
+    )
+}
+
+#[test]
+fn an_underline_takes_its_place_from_the_font_in_steps_of_the_office_grid() {
+    // Aptos asks for 0.0488 and 0.0244 of its size, which is 1.46 and 0.73 points.
+    let text = |style: &str| {
+        format!("#span(font = \"Aptos\", size = pt(30))[#underline(style = \"{style}\")[Hxn]]")
+    };
+    let assert_rules = |source: &str, expected: &[[f64; 2]]| {
+        let actual = rules(source);
+        assert_eq!(actual.len(), expected.len(), "{actual:?}");
+        for (actual, expected) in actual.iter().zip(expected) {
+            assert_near(actual, expected);
+        }
+    };
+    assert_rules(&text("single"), &[[1.44, 0.72]]);
+    assert_rules(&text("double"), &[[0.72, 0.48], [2.16, 0.48]]);
+    assert_rules(&on_a_slide(&text("single")), &[[1.0, 1.0]]);
+    // The two lines touch where a single one is a point thick.
+    assert_rules(&on_a_slide(&text("double")), &[[0.0, 1.0], [1.0, 1.0]]);
+    let thick = "#span(font = \"Arial\", size = pt(48))[#underline(style = \"double\")[Hxn]]";
+    assert_rules(&on_a_slide(thick), &[[1.0, 2.0], [7.0, 2.0]]);
+}
+
+#[test]
+fn an_underline_runs_on_straight_through_a_larger_word_and_a_superscript() {
+    for text in [
+        "#underline[Small #span(size = pt(28))[big] small]",
+        "#underline[Text#superscript[super] and more]",
+    ] {
+        assert_eq!(rules(text).len(), 1, "{text}");
+        assert_eq!(rules(&on_a_slide(text)).len(), 1, "{text}");
+    }
+}
+
+/// Returns the baselines of the lines of a box, from its upper edge.
+fn baselines(text: &str) -> Vec<f64> {
+    let plan = planned(&on_a_slide(text)).output;
+    let lines = plan.pages[0].lines.iter();
+    lines.map(|line| line.line.baseline - 50.0).collect()
+}
+
+#[test]
+fn the_mark_that_ends_a_line_of_a_slide_moves_its_baseline() {
+    // Arial rises 0.8103 of a line, and Aptos, the font of the theme, 0.7692.
+    let arial = |text: &str| format!("#span(font = \"Arial\", size = pt(50))[{text}]");
+    assert_near(&baselines(&arial("Hxn")), &[47.0]);
+    assert_near(&baselines(&arial("Hxn Hxn Hxn Hxn Hxn")), &[49.0, 107.0]);
+    let broken = format!("{}\\\n{}", arial("Hxn"), arial("Hxn"));
+    assert_near(&baselines(&broken), &[47.0, 107.0]);
+}
+
+#[test]
+fn a_marker_of_a_slide_looks_like_the_first_word() {
+    let source = on_a_slide("- #span(size = pt(28), color = \"#dc2626\")[Large] words");
+    let plan = planned(&source).output;
+    let marker = &plan.pages[0].lines[0].line.fragments[0];
+    assert_eq!(marker.text, "•");
+    assert!(marker.style.list_marker);
+    assert_eq!(marker.style.color, "DC2626");
+    assert_near(&[marker.style.measurement.size_points], &[28.0]);
+}

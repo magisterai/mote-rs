@@ -1,0 +1,30 @@
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #box(position = { x = pt(40), y = pt(20), width = pt(400), height = pt(500) })[
+- Plain words
+- **Bold** words
+- *Italic* words
+- `Code` words
+- #span(color = "#dc2626")[Red] words
+- #span(size = pt(28))[Large] words
+- #span(size = pt(10))[Small] words
+- [A link](https://example.com) here
+- #span(font = "Georgia")[Georgia] words
+- #underline[Under] words
+- Words **bold** later
+]
+  #box(position = { x = pt(500), y = pt(20), width = pt(400), height = pt(500) }, text = { size = pt(20), font = "Arial" })[
+1. Plain words
+2. **Bold** words
+3. *Italic* words
+4. `Code` words
+5. #span(color = "#dc2626")[Red] words
+6. #span(size = pt(28))[Large] words
+7. #span(size = pt(10))[Small] words
+8. [A link](https://example.com) here
+9. #span(font = "Georgia")[Georgia] words
+10. #underline[Under] words
+11. Words **bold** later
+]
+]

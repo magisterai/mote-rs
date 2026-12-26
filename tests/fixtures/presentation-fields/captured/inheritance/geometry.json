@@ -14,7 +14,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 40,
         "width": 84.048,
         "fragments": [
@@ -37,36 +37,36 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 91.16,
         "fragments": [
           {
             "text": "Deck ",
             "x": 43.2,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 25.56,
             "size": 10
           },
           {
             "text": "footer ",
             "x": 68.76,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 28.35,
             "size": 10
           },
           {
             "text": "& ",
             "x": 97.11,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 9.45,
             "size": 10
           },
           {
             "text": "<text>",
             "x": 106.56,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 27.8,
             "size": 10
           }
@@ -82,29 +82,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 261.74,
         "width": 77.27,
         "fragments": [
           {
             "text": "October ",
             "x": 261.74,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 38.35,
             "size": 10
           },
           {
             "text": "30, ",
             "x": 300.09000000000003,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 16.68,
             "size": 10
           },
           {
             "text": "2026",
             "x": 316.77,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 22.24,
             "size": 10
           }
@@ -120,15 +120,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 551.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
             "x": 551.99,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 5.56,
             "size": 10
           }
@@ -157,7 +157,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 40,
         "width": 84.048,
         "fragments": [
@@ -180,36 +180,36 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 91.16,
         "fragments": [
           {
             "text": "Deck ",
             "x": 43.2,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 25.56,
             "size": 10
           },
           {
             "text": "footer ",
             "x": 68.76,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 28.35,
             "size": 10
           },
           {
             "text": "& ",
             "x": 97.11,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 9.45,
             "size": 10
           },
           {
             "text": "<text>",
             "x": 106.56,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 27.8,
             "size": 10
           }
@@ -225,22 +225,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 277.03,
         "width": 46.69,
         "fragments": [
           {
             "text": "Fixed ",
             "x": 277.03,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 27.23,
             "size": 10
           },
           {
             "text": "date",
             "x": 304.26,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 19.46,
             "size": 10
           }
@@ -256,15 +256,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 551.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "2",
             "x": 551.99,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 5.56,
             "size": 10
           }
@@ -293,7 +293,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 40,
         "width": 84.048,
         "fragments": [
@@ -316,22 +316,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 52.25,
         "fragments": [
           {
             "text": "Local ",
             "x": 43.2,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 26.68,
             "size": 10
           },
           {
             "text": "footer",
             "x": 69.88,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 25.57,
             "size": 10
           }
@@ -347,15 +347,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 551.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "3",
             "x": 551.99,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 5.56,
             "size": 10
           }
@@ -384,7 +384,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 40,
         "width": 84.048,
         "fragments": [
@@ -407,29 +407,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 369.964,
-        "height": 12.036,
+        "top": 370.0,
+        "height": 12.0,
         "x": 261.74,
         "width": 77.27,
         "fragments": [
           {
             "text": "October ",
             "x": 261.74,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 38.35,
             "size": 10
           },
           {
             "text": "30, ",
             "x": 300.09000000000003,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 16.68,
             "size": 10
           },
           {
             "text": "2026",
             "x": 316.77,
-            "baseline": 378.964,
+            "baseline": 379.0,
             "advance": 22.24,
             "size": 10
           }
@@ -458,7 +458,7 @@
       "kind": "text",
       "line": {
         "top": 30,
-        "height": 28.886400000000002,
+        "height": 28.799999999999997,
         "x": 40,
         "width": 84.048,
         "fragments": [

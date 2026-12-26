@@ -14,7 +14,7 @@
       "kind": "text",
       "line": {
         "top": 40,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 40,
         "width": 269.118,
         "fragments": [
@@ -72,29 +72,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -110,15 +110,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -147,7 +147,7 @@
       "kind": "text",
       "line": {
         "top": 97.2,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 67.2,
         "width": 166.06799999999998,
         "fragments": [
@@ -178,7 +178,7 @@
       "kind": "text",
       "line": {
         "top": 232.2,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 115.2,
         "width": 160.092,
         "fragments": [
@@ -215,29 +215,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -253,15 +253,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "2",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -290,7 +290,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 288.03600000000006,
         "fragments": [
@@ -342,21 +342,21 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 24.072,
+        "height": 24.0,
         "x": 62.4,
         "width": 141.16,
         "fragments": [
           {
             "text": "First ",
             "x": 62.4,
-            "baseline": 119.8,
+            "baseline": 118.8,
             "advance": 44.44,
             "size": 20
           },
           {
             "text": "paragraph.",
             "x": 106.84,
-            "baseline": 119.8,
+            "baseline": 118.8,
             "advance": 96.72,
             "size": 20
           }
@@ -372,22 +372,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 132.872,
-        "height": 24.072,
+        "top": 132.8,
+        "height": 24.0,
         "x": 75.9,
         "width": 51.3,
         "fragments": [
           {
             "text": "•",
             "x": 75.9,
-            "baseline": 151.8,
+            "baseline": 150.8,
             "advance": 7,
             "size": 20
           },
           {
             "text": "One",
             "x": 89.4,
-            "baseline": 151.8,
+            "baseline": 150.8,
             "advance": 37.8,
             "size": 20
           }
@@ -403,22 +403,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 164.94400000000002,
-        "height": 24.072,
+        "top": 164.8,
+        "height": 24.0,
         "x": 75.9,
         "width": 51.28,
         "fragments": [
           {
             "text": "•",
             "x": 75.9,
-            "baseline": 183.8,
+            "baseline": 182.8,
             "advance": 7,
             "size": 20
           },
           {
             "text": "Two",
             "x": 89.4,
-            "baseline": 183.8,
+            "baseline": 182.8,
             "advance": 37.78,
             "size": 20
           }
@@ -434,29 +434,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -472,15 +472,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "3",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -509,7 +509,7 @@
       "kind": "text",
       "line": {
         "top": 167.4,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 67.2,
         "width": 258.084,
         "fragments": [
@@ -540,7 +540,7 @@
       "kind": "text",
       "line": {
         "top": 264.6,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 67.2,
         "width": 117.054,
         "fragments": [
@@ -577,29 +577,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -615,15 +615,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "4",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -652,7 +652,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 230.04000000000002,
         "fragments": [
@@ -683,7 +683,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 256.12199999999996,
         "fragments": [
@@ -755,8 +755,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 122.4648,
-        "height": 21.6648,
+        "top": 122.39999999999999,
+        "height": 21.599999999999998,
         "x": 63.9,
         "width": 87.498,
         "fragments": [
@@ -793,8 +793,8 @@
     {
       "kind": "text",
       "line": {
-        "top": 144.12959999999998,
-        "height": 21.6648,
+        "top": 144.0,
+        "height": 21.599999999999998,
         "x": 63.9,
         "width": 113.54400000000001,
         "fragments": [
@@ -842,7 +842,7 @@
       "kind": "text",
       "line": {
         "top": 104.39999999999999,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 499.2,
         "width": 48.006,
         "fragments": [
@@ -876,7 +876,7 @@
       "kind": "text",
       "line": {
         "top": 104.39999999999999,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 708,
         "width": 48.024,
         "fragments": [
@@ -910,7 +910,7 @@
       "kind": "text",
       "line": {
         "top": 306,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 499.2,
         "width": 44.01,
         "fragments": [
@@ -944,7 +944,7 @@
       "kind": "text",
       "line": {
         "top": 306,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 708,
         "width": 20.016,
         "fragments": [
@@ -1099,29 +1099,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -1137,15 +1137,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "5",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -1174,7 +1174,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 210.024,
         "fragments": [
@@ -1198,7 +1198,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 33.7008,
+        "height": 33.6,
         "x": 50.4,
         "width": 88.676,
         "fragments": [
@@ -1222,7 +1222,7 @@
       "kind": "text",
       "line": {
         "top": 155.951968503937,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 253.11599999999999,
         "fragments": [
@@ -1260,7 +1260,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 33.7008,
+        "height": 33.6,
         "x": 492,
         "width": 65.324,
         "fragments": [
@@ -1284,7 +1284,7 @@
       "kind": "text",
       "line": {
         "top": 155.951968503937,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 492,
         "width": 180.072,
         "fragments": [
@@ -1348,29 +1348,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -1386,15 +1386,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "6",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -1423,7 +1423,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "x": 50.4,
         "width": 316.08000000000004,
         "fragments": [
@@ -1483,7 +1483,7 @@
       "kind": "text",
       "line": {
         "top": 442.2240157480315,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 194.05800000000002,
         "fragments": [
@@ -1527,29 +1527,29 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 65.02000000000001,
         "fragments": [
           {
             "text": "Built-",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 22.78,
             "size": 10
           },
           {
             "text": "in ",
             "x": 65.98,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 10.56,
             "size": 10
           },
           {
             "text": "layouts",
             "x": 76.54,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 31.68,
             "size": 10
           }
@@ -1565,15 +1565,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "7",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -1630,7 +1630,7 @@
             "x": 228.42000000000002
           }
         ],
-        "height": 43.3296,
+        "height": 43.199999999999996,
         "top": 28.8,
         "width": 306.036,
         "x": 50.4
@@ -2117,7 +2117,7 @@
             "x": 278.532
           }
         ],
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "top": 442.2240157480315,
         "width": 296.172,
         "x": 50.4
@@ -2135,28 +2135,28 @@
         "fragments": [
           {
             "advance": 22.78,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "Built-",
             "x": 43.2
           },
           {
             "advance": 10.56,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "in ",
             "x": 65.98
           },
           {
             "advance": 31.68,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "layouts",
             "x": 76.54
           }
         ],
-        "height": 12.036,
-        "top": 509.964,
+        "height": 12.0,
+        "top": 510.0,
         "width": 65.02000000000001,
         "x": 43.2
       }
@@ -2173,14 +2173,14 @@
         "fragments": [
           {
             "advance": 5.56,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "size": 10.0,
             "text": "8",
             "x": 911.99
           }
         ],
-        "height": 12.036,
-        "top": 509.964,
+        "height": 12.0,
+        "top": 510.0,
         "width": 5.56,
         "x": 911.99
       }

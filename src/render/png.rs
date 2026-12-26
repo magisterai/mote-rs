@@ -404,7 +404,7 @@ fn paint_line(
         }
     }
     for decoration in &line.decorations {
-        if decoration.wave {
+        if decoration.wave.is_some() {
             paths::draw(
                 pixels,
                 &decoration.wave_outline(decoration.width.max(1.0 / scale)),
@@ -413,31 +413,20 @@ fn paint_line(
             )?;
             continue;
         }
-        if !decoration.dash.is_empty() {
-            strokes::paint(
-                pixels,
-                &crate::layout::Rule {
-                    role: crate::layout::RuleRole::Generic,
-                    start: [decoration.start, decoration.y],
-                    end: [decoration.end, decoration.y],
-                    width: decoration.width,
-                    color: decoration.color.clone(),
-                },
-                &decoration.dash,
-                false,
-                scale,
-                clip,
-            )?;
-            continue;
-        }
-        crisp_axis_aligned(
+        strokes::paint(
             pixels,
-            [decoration.start * scale, decoration.y * scale],
-            [decoration.end * scale, decoration.y * scale],
-            decoration.width * scale,
-            color(&decoration.color)?,
+            &crate::layout::Rule {
+                role: crate::layout::RuleRole::Generic,
+                start: [decoration.start, decoration.y],
+                end: [decoration.end, decoration.y],
+                width: decoration.width,
+                color: decoration.color.clone(),
+            },
+            &decoration.dash,
+            false,
+            scale,
             clip,
-        );
+        )?;
     }
     Ok(())
 }

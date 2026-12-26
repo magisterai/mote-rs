@@ -1,5 +1,5 @@
 {
-  "package_sha256": "36171e2afb3b8ea5157bd9ae514cac487750eba25ecedacbaca6f022ea96ccb7",
+  "package_sha256": "859522235d8921b797efe8064e1941dc7c691588460a8eeeabcca978ed235dd1",
   "pages": [
     {
       "height": 540.0,
@@ -55,32 +55,32 @@
           "x": 470.4
         },
         {
-          "baseline": 426.0,
+          "baseline": 426.24,
           "text": "Presentation layout",
           "x": 57.6
         },
         {
-          "baseline": 426.0,
+          "baseline": 426.24,
           "text": "Expanding",
           "x": 264.0
         },
         {
-          "baseline": 426.0,
+          "baseline": 426.24,
           "text": "Verify 4:3 geometry",
           "x": 470.4
         },
         {
-          "baseline": 474.0,
+          "baseline": 474.24,
           "text": "Review catalogue",
           "x": 57.6
         },
         {
-          "baseline": 474.0,
+          "baseline": 474.24,
           "text": "Automated",
           "x": 264.0
         },
         {
-          "baseline": 474.0,
+          "baseline": 474.24,
           "text": "Inspect meaningful",
           "x": 470.4
         },
@@ -139,5 +139,5 @@
       "width": 720.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

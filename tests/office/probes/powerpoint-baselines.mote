@@ -1,0 +1,43 @@
+#presentation(size = "wide", background = "#ffffff")
+
+#slide()[
+  #box(position = { x = pt(20), y = pt(20), width = pt(280), height = pt(230) })[#span(font = "Aptos", size = pt(20))[A paragraph in Aptos that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Aptos", size = pt(20))[After a break.]
+
+#span(font = "Aptos", size = pt(28))[Another one]]
+  #box(position = { x = pt(330), y = pt(20), width = pt(280), height = pt(230) })[#span(font = "Arial", size = pt(20))[A paragraph in Arial that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Arial", size = pt(20))[After a break.]
+
+#span(font = "Arial", size = pt(28))[Another one]]
+  #box(position = { x = pt(640), y = pt(20), width = pt(280), height = pt(230) })[#span(font = "Calibri", size = pt(20))[A paragraph in Calibri that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Calibri", size = pt(20))[After a break.]
+
+#span(font = "Calibri", size = pt(28))[Another one]]
+  #box(position = { x = pt(20), y = pt(270), width = pt(280), height = pt(230) })[#span(font = "Courier New", size = pt(20))[A paragraph in Courier New that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Courier New", size = pt(20))[After a break.]
+
+#span(font = "Courier New", size = pt(28))[Another one]]
+  #box(position = { x = pt(330), y = pt(270), width = pt(280), height = pt(230) })[#span(font = "Georgia", size = pt(20))[A paragraph in Georgia that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Georgia", size = pt(20))[After a break.]
+
+#span(font = "Georgia", size = pt(28))[Another one]]
+  #box(position = { x = pt(640), y = pt(270), width = pt(280), height = pt(230) })[#span(font = "Verdana", size = pt(20))[A paragraph in Verdana that wraps upon several lines of its frame, and ends here.]\
+#span(font = "Verdana", size = pt(20))[After a break.]
+
+#span(font = "Verdana", size = pt(28))[Another one]]
+]
+
+#slide()[
+  #box(position = { x = pt(20), y = pt(20), width = pt(450), height = pt(160) })[#span(font = "Arial", size = pt(20))[Arial] #span(font = "Arial", size = pt(40))[Arial]\
+#span(font = "Arial", size = pt(20))[The next line]]
+  #box(position = { x = pt(490), y = pt(20), width = pt(450), height = pt(160) })[#span(font = "Courier New", size = pt(20))[Courier New] #span(font = "Courier New", size = pt(40))[Courier New]\
+#span(font = "Arial", size = pt(20))[The next line]]
+  #box(position = { x = pt(20), y = pt(190), width = pt(450), height = pt(160) })[#span(font = "Arial", size = pt(40))[Arial] #span(font = "Courier New", size = pt(40))[Courier New]\
+#span(font = "Arial", size = pt(20))[The next line]]
+  #box(position = { x = pt(490), y = pt(190), width = pt(450), height = pt(160) })[#span(font = "Arial", size = pt(40))[Arial] #span(font = "Courier New", size = pt(20))[Courier New]\
+#span(font = "Arial", size = pt(20))[The next line]]
+  #box(position = { x = pt(20), y = pt(360), width = pt(450), height = pt(160) })[#span(font = "Verdana", size = pt(30))[Verdana] #span(font = "Courier New", size = pt(40))[Courier New]\
+#span(font = "Arial", size = pt(20))[The next line]]
+  #box(position = { x = pt(490), y = pt(360), width = pt(450), height = pt(160) })[#span(font = "Aptos", size = pt(20))[Aptos] #span(font = "Verdana", size = pt(40))[Verdana]\
+#span(font = "Arial", size = pt(20))[The next line]]
+]

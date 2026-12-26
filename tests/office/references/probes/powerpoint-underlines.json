@@ -1,0 +1,565 @@
+{
+  "package_sha256": "5550f7b001ab98c580645f4399bf7d1574b5f95a4c01f5d6437bd87e5639b45d",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 37.44,
+          "text": "Small big small again",
+          "x": 28.8
+        },
+        {
+          "baseline": 36.48,
+          "text": "Small big small again",
+          "x": 489.6
+        },
+        {
+          "baseline": 79.44,
+          "text": "super",
+          "x": 54.38
+        },
+        {
+          "baseline": 83.52,
+          "text": "Text and script",
+          "x": 28.8
+        },
+        {
+          "baseline": 82.56,
+          "text": "super",
+          "x": 523.12
+        },
+        {
+          "baseline": 86.64,
+          "text": "sub",
+          "x": 105.0
+        },
+        {
+          "baseline": 88.56,
+          "text": "Text and script",
+          "x": 489.6
+        },
+        {
+          "baseline": 92.64,
+          "text": "sub",
+          "x": 593.12
+        },
+        {
+          "baseline": 139.68,
+          "text": "Plain bold italic",
+          "x": 28.8
+        },
+        {
+          "baseline": 144.72,
+          "text": "Plain bold italic",
+          "x": 489.6
+        },
+        {
+          "baseline": 195.84,
+          "text": "Coloured line",
+          "x": 28.8
+        },
+        {
+          "baseline": 200.88,
+          "text": "Coloured line",
+          "x": 489.6
+        },
+        {
+          "baseline": 261.12,
+          "text": "Struck twice and once big",
+          "x": 28.8
+        },
+        {
+          "baseline": 261.12,
+          "text": "Struck twice and once big",
+          "x": 489.6
+        },
+        {
+          "baseline": 308.16,
+          "text": "A wavy line of words",
+          "x": 28.8
+        },
+        {
+          "baseline": 313.2,
+          "text": "A wavy line of words",
+          "x": 489.6
+        },
+        {
+          "baseline": 364.32,
+          "text": "Dots below these words",
+          "x": 28.8
+        },
+        {
+          "baseline": 369.36,
+          "text": "Dots below these words",
+          "x": 489.6
+        },
+        {
+          "baseline": 420.48,
+          "text": "Dashes below these words",
+          "x": 28.8
+        },
+        {
+          "baseline": 425.52,
+          "text": "Dashes below these words",
+          "x": 489.6
+        },
+        {
+          "baseline": 476.64,
+          "text": "A link in the text",
+          "x": 28.8
+        },
+        {
+          "baseline": 481.68,
+          "text": "A link in the text",
+          "x": 489.6
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 25.44,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 31.44,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 42.48,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 65.04,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 71.04,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 82.08,
+          "text": "Hxn double",
+          "x": 633.6
+        },
+        {
+          "baseline": 111.84,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 117.84,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 128.88,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 151.44,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 157.44,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 168.48,
+          "text": "Hxn double",
+          "x": 633.6
+        },
+        {
+          "baseline": 198.24,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 204.24,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 215.28,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 237.84,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 243.84,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 254.88,
+          "text": "Hxn double",
+          "x": 633.6
+        },
+        {
+          "baseline": 284.64,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 290.64,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 301.68,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 324.24,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 330.24,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 341.28,
+          "text": "Hxn double",
+          "x": 633.6
+        },
+        {
+          "baseline": 371.04,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 377.04,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 388.08,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 410.64,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 416.64,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 427.68,
+          "text": "Hxn double",
+          "x": 633.6
+        },
+        {
+          "baseline": 457.44,
+          "text": "Hxn single",
+          "x": 28.8
+        },
+        {
+          "baseline": 462.48,
+          "text": "Hxn single",
+          "x": 331.2
+        },
+        {
+          "baseline": 473.28,
+          "text": "Hxn single",
+          "x": 633.6
+        },
+        {
+          "baseline": 497.04,
+          "text": "Hxn double",
+          "x": 28.8
+        },
+        {
+          "baseline": 502.08,
+          "text": "Hxn double",
+          "x": 331.2
+        },
+        {
+          "baseline": 512.88,
+          "text": "Hxn double",
+          "x": 633.6
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 25.44,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 31.44,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 42.48,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 65.04,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 71.04,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 82.08,
+          "text": "Hxn strike",
+          "x": 633.6
+        },
+        {
+          "baseline": 111.84,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 117.84,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 128.88,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 151.44,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 157.44,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 168.48,
+          "text": "Hxn strike",
+          "x": 633.6
+        },
+        {
+          "baseline": 198.24,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 204.24,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 215.28,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 237.84,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 243.84,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 254.88,
+          "text": "Hxn strike",
+          "x": 633.6
+        },
+        {
+          "baseline": 284.64,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 290.64,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 301.68,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 324.24,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 330.24,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 341.28,
+          "text": "Hxn strike",
+          "x": 633.6
+        },
+        {
+          "baseline": 371.04,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 377.04,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 388.08,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 410.64,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 416.64,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 427.68,
+          "text": "Hxn strike",
+          "x": 633.6
+        },
+        {
+          "baseline": 457.44,
+          "text": "Hxn dotted",
+          "x": 28.8
+        },
+        {
+          "baseline": 462.48,
+          "text": "Hxn dotted",
+          "x": 331.2
+        },
+        {
+          "baseline": 473.28,
+          "text": "Hxn dotted",
+          "x": 633.6
+        },
+        {
+          "baseline": 497.04,
+          "text": "Hxn strike",
+          "x": 28.8
+        },
+        {
+          "baseline": 502.08,
+          "text": "Hxn strike",
+          "x": 331.2
+        },
+        {
+          "baseline": 512.88,
+          "text": "Hxn strike",
+          "x": 633.6
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 37.92,
+          "text": "Hxn",
+          "x": 20.0
+        },
+        {
+          "baseline": 37.92,
+          "text": "Hxn",
+          "x": 255.0
+        },
+        {
+          "baseline": 37.92,
+          "text": "Hxn",
+          "x": 490.0
+        },
+        {
+          "baseline": 37.92,
+          "text": "Hxn",
+          "x": 725.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "Hxn",
+          "x": 20.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "Hxn",
+          "x": 255.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "Hxn",
+          "x": 490.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "Hxn",
+          "x": 725.0
+        },
+        {
+          "baseline": 305.04,
+          "text": "Hxn",
+          "x": 20.0
+        },
+        {
+          "baseline": 305.04,
+          "text": "Hxn",
+          "x": 255.0
+        },
+        {
+          "baseline": 305.04,
+          "text": "Hxn",
+          "x": 490.0
+        },
+        {
+          "baseline": 305.04,
+          "text": "Hxn",
+          "x": 725.0
+        },
+        {
+          "baseline": 444.96,
+          "text": "Hxn Hxn Hxn Hxn",
+          "x": 20.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

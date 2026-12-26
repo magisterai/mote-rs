@@ -78,9 +78,9 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "c1ffba3424b64d2a722b1e90bc5d9eb2f665ef9c3bb8b20d6f7a0c28fe06bdbe",
+  "geometry_sha256": "50f4aed60f1918dc6c4be4011241c748379f2e757b06b9acf7bd6967e486cffe",
   "native_png_files": {
-    "reference-1.png": "cd0de92dc1efc1c15d71199571a874e3b7408fd5284d45c6e9a4e77e42956576",
-    "reference-2.png": "3eaf868ad863b441548fd0d569480e29803ab75282bb32bff8663ee68fb51659"
+    "reference-1.png": "5080d4b206638970c0897998acd2770af681be18ca71224ea97ed0e7af0b2924",
+    "reference-2.png": "1f75cb82a5a5f4c5791a10d9821c998117c3b71924a0258fe162384626e7c362"
   }
 }

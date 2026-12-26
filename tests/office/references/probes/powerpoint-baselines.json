@@ -1,0 +1,213 @@
+{
+  "package_sha256": "e6e3bcc0631f954dbe0232aec32208cc2342ba1c6b2473afc55760c5a3289fad",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 38.57,
+          "text": "A paragraph in Aptos that wraps A paragraph in Arial that wraps A paragraph in Calibri that wraps",
+          "x": 20.0
+        },
+        {
+          "baseline": 62.56,
+          "text": "upon several lines of its frame, upon several lines of its frame, upon several lines of its frame,",
+          "x": 20.0
+        },
+        {
+          "baseline": 85.92,
+          "text": "and ends here.",
+          "x": 20.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "and ends here.",
+          "x": 330.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "and ends here.",
+          "x": 640.0
+        },
+        {
+          "baseline": 109.92,
+          "text": "After a break.",
+          "x": 20.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "After a break.",
+          "x": 330.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "After a break.",
+          "x": 640.0
+        },
+        {
+          "baseline": 142.08,
+          "text": "Another one",
+          "x": 20.0
+        },
+        {
+          "baseline": 142.08,
+          "text": "Another one",
+          "x": 330.0
+        },
+        {
+          "baseline": 142.08,
+          "text": "Another one",
+          "x": 640.0
+        },
+        {
+          "baseline": 288.53,
+          "text": "A paragraph in Courier A paragraph in Georgia that",
+          "x": 20.0
+        },
+        {
+          "baseline": 289.92,
+          "text": "A paragraph in Verdana",
+          "x": 640.0
+        },
+        {
+          "baseline": 312.0,
+          "text": "New that wraps upon",
+          "x": 20.0
+        },
+        {
+          "baseline": 312.96,
+          "text": "wraps upon several lines of its",
+          "x": 330.0
+        },
+        {
+          "baseline": 313.92,
+          "text": "that wraps upon several",
+          "x": 640.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "several lines of its",
+          "x": 20.0
+        },
+        {
+          "baseline": 336.96,
+          "text": "frame, and ends here.",
+          "x": 330.0
+        },
+        {
+          "baseline": 337.92,
+          "text": "lines of its fram e, and ends",
+          "x": 640.0
+        },
+        {
+          "baseline": 360.0,
+          "text": "frame, and ends here.",
+          "x": 20.0
+        },
+        {
+          "baseline": 360.96,
+          "text": "After a break.",
+          "x": 330.0
+        },
+        {
+          "baseline": 360.96,
+          "text": "here.",
+          "x": 640.0
+        },
+        {
+          "baseline": 384.0,
+          "text": "After a break.",
+          "x": 20.0
+        },
+        {
+          "baseline": 384.96,
+          "text": "After a break.",
+          "x": 640.0
+        },
+        {
+          "baseline": 391.92,
+          "text": "Another one",
+          "x": 330.0
+        },
+        {
+          "baseline": 414.96,
+          "text": "Another one",
+          "x": 20.0
+        },
+        {
+          "baseline": 415.92,
+          "text": "Another one",
+          "x": 640.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 56.88,
+          "text": "Arial Arial",
+          "x": 20.0
+        },
+        {
+          "baseline": 55.92,
+          "text": "Courier New Courier New",
+          "x": 490.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "The next line",
+          "x": 20.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "The next line",
+          "x": 490.0
+        },
+        {
+          "baseline": 226.08,
+          "text": "Arial Courier New",
+          "x": 20.0
+        },
+        {
+          "baseline": 228.96,
+          "text": "Arial Courier New",
+          "x": 490.0
+        },
+        {
+          "baseline": 257.04,
+          "text": "The next line",
+          "x": 20.0
+        },
+        {
+          "baseline": 257.04,
+          "text": "The next line",
+          "x": 490.0
+        },
+        {
+          "baseline": 396.0,
+          "text": "Verdana Courier New",
+          "x": 20.0
+        },
+        {
+          "baseline": 397.92,
+          "text": "Aptos Verdana",
+          "x": 490.0
+        },
+        {
+          "baseline": 426.96,
+          "text": "The next line",
+          "x": 20.0
+        },
+        {
+          "baseline": 426.96,
+          "text": "The next line",
+          "x": 490.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

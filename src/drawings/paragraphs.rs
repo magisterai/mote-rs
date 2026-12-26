@@ -92,8 +92,9 @@ fn resolve_runs(
                     "Courier New"
                 };
                 styles.apply_font(&mut style, font);
-                if style.measurement.size_points <= 0.0 {
+                if style.implicit_size || style.measurement.size_points <= 0.0 {
                     style.measurement.size_points = 14.0;
+                    style.implicit_size = false;
                 }
                 style.code = true;
                 let mut attributes = element.attributes.clone();
@@ -228,6 +229,7 @@ pub(crate) fn resolve(
                 let mut base = base.clone();
                 let (_, italic) = crate::layout::styles::emphasis(base.measurement.variant);
                 base.measurement.variant = FontVariant::from_emphasis(true, italic);
+                base.implicit_size = false;
                 let level =
                     properties::number(&element.attributes, "level").unwrap_or(1.0) as usize;
                 base.measurement.size_points = match level {
@@ -237,7 +239,7 @@ pub(crate) fn resolve(
                 };
                 if let Some(font) = heading_font {
                     base.measurement.font = font.into();
-                    base.word_line_height = None;
+                    base.word_line_height = Some(crate::layout::SLIDE_LINE_HEIGHT);
                     base.word_line_descent = None;
                 }
                 output.push(paragraph(
@@ -263,6 +265,7 @@ pub(crate) fn resolve(
             ElementKind::Raw => {
                 let mut base = base.clone();
                 base.measurement.size_points = 14.0;
+                base.implicit_size = false;
                 let mut result = paragraph(&element.children, &base, &attributes, "Code", styles);
                 if properties::boolean(&element.attributes, "preserve_space") {
                     for run in &mut result.runs {

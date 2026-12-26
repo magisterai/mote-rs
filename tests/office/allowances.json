@@ -25,11 +25,11 @@
   },
   "powerpoint/04_text_box_styling": {
     "horizontal": 1.6,
-    "marks": 1041,
+    "marks": 60,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.2
+    "vertical": 0.1
   },
   "powerpoint/05_alignment_grid": {
     "horizontal": 1.0,
@@ -49,11 +49,11 @@
   },
   "powerpoint/07_shapes_lines": {
     "horizontal": 0.9,
-    "marks": 1443,
-    "median": 0.9,
+    "marks": 1441,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.0
+    "vertical": 0.2
   },
   "powerpoint/08_text_autofit": {
     "horizontal": 583.2,
@@ -144,12 +144,12 @@
     "vertical": 3.5
   },
   "powerpoint/19_shape_text_bounds": {
-    "horizontal": 211.4,
+    "horizontal": 211.3,
     "marks": 0,
-    "median": 1.0,
+    "median": 0.1,
     "page_moves": 0,
-    "unmatched": 29,
-    "vertical": 1.7
+    "unmatched": 27,
+    "vertical": 1.3
   },
   "powerpoint/20_international_text": {
     "horizontal": 1.0,
@@ -157,7 +157,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.2
   },
   "powerpoint/21_named_layouts": {
     "horizontal": 1.1,
@@ -176,12 +176,12 @@
     "vertical": 1.7
   },
   "powerpoint/23_markdown_core": {
-    "horizontal": 13.6,
-    "marks": 674,
+    "horizontal": 0.9,
+    "marks": 651,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 5.1
+    "vertical": 0.9
   },
   "powerpoint/24_media_charts": {
     "horizontal": 1.3,
@@ -189,15 +189,15 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.3
   },
   "powerpoint/25_slide_edges": {
     "horizontal": 0.8,
     "marks": 0,
-    "median": 0.3,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.0
+    "vertical": 0.2
   },
   "powerpoint/26_table_borders": {
     "horizontal": 0.9,
@@ -213,31 +213,31 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.2
+    "vertical": 1.1
   },
   "powerpoint/28_table_alignment": {
     "horizontal": 0.3,
     "marks": 0,
-    "median": 1.1,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.2
+    "vertical": 0.2
   },
   "powerpoint/29_table_spacing": {
     "horizontal": 0.0,
     "marks": 0,
-    "median": 1.1,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.2
+    "vertical": 0.2
   },
   "powerpoint/30_table_margins": {
     "horizontal": 0.1,
     "marks": 0,
-    "median": 1.0,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.2
   },
   "powerpoint/31_markdown_table_alignment": {
     "horizontal": 0.4,
@@ -253,7 +253,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.8
+    "vertical": 0.2
   },
   "powerpoint/33_stacked_boxes": {
     "horizontal": 0.1,
@@ -261,7 +261,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.2
   },
   "powerpoint/34_animation": {
     "horizontal": 0.1,
@@ -269,15 +269,15 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.2
   },
   "powerpoint/35_turned_objects": {
-    "horizontal": 1.3,
+    "horizontal": 0.9,
     "marks": 0,
-    "median": 0.7,
+    "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.9
+    "vertical": 0.4
   },
   "powerpoint/36_image_content": {
     "horizontal": 0.0,
@@ -288,12 +288,12 @@
     "vertical": 0.1
   },
   "powerpoint/37_shape_outlines": {
-    "horizontal": 1.1,
+    "horizontal": 0.8,
     "marks": 0,
-    "median": 0.6,
+    "median": 0.4,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.4
   },
   "probes/automatic-line-height": {
     "horizontal": 0.0,
@@ -465,7 +465,7 @@
   },
   "probes/inline-drawings": {
     "horizontal": 0.3,
-    "marks": 6,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -591,13 +591,21 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/powerpoint-baselines": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-border-dashes": {
     "horizontal": 0.0,
     "marks": 30,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.1
+    "vertical": 0.1
   },
   "probes/powerpoint-break-opportunities": {
     "horizontal": 0.0,
@@ -605,7 +613,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.2
+    "vertical": 0.2
   },
   "probes/powerpoint-line-height": {
     "horizontal": 0.0,
@@ -613,7 +621,15 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 1,
-    "vertical": 2.1
+    "vertical": 1.1
+  },
+  "probes/powerpoint-list-markers": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
   },
   "probes/powerpoint-picture-borders": {
     "horizontal": 0.0,
@@ -626,7 +642,15 @@
   "probes/powerpoint-shape-kinds": {
     "horizontal": 0.4,
     "marks": 12,
-    "median": 0.5,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-underlines": {
+    "horizontal": 1.9,
+    "marks": 164,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.7
@@ -759,6 +783,14 @@
     "unmatched": 2,
     "vertical": 0.3
   },
+  "probes/underlines": {
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "word/01_plain_markdown_basics": {
     "horizontal": 0.1,
     "marks": 84,
@@ -785,7 +817,7 @@
   },
   "word/04_expanded_markdown": {
     "horizontal": 0.1,
-    "marks": 506,
+    "marks": 320,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
@@ -993,7 +1025,7 @@
   },
   "word/30_media_references_notes": {
     "horizontal": 0.1,
-    "marks": 1372,
+    "marks": 1140,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1369,7 +1401,7 @@
   },
   "word/77_shape_outlines": {
     "horizontal": 0.0,
-    "marks": 5,
+    "marks": 0,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,

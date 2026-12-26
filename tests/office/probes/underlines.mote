@@ -1,0 +1,55 @@
+#document(default_font = "Arial", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(36), bottom = pt(36), left = pt(36), right = pt(36) })
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#underline[Small #span(size = pt(24))[big] small again]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#underline[Text#superscript[super] and#subscript[sub] script]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#underline[Plain **bold** *italic*]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#underline(color = "#c2410c")[Coloured line]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#strike(kind = "double")[Struck twice] and #strike[once #span(size = pt(24))[big]]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Arial", size = pt(12))[#underline(style = "wave")[A wavy line of words]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#underline[Small #span(size = pt(24))[big] small again]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#underline[Text#superscript[super] and#subscript[sub] script]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#underline[Plain **bold** *italic*]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#underline(color = "#c2410c")[Coloured line]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#strike(kind = "double")[Struck twice] and #strike[once #span(size = pt(24))[big]]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(6) })[#span(font = "Aptos", size = pt(12))[#underline(style = "wave")[A wavy line of words]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Calibri", size = pt(9))[#underline(style = "single")[Hxn single]] #span(font = "Calibri", size = pt(12))[#underline(style = "single")[Hxn single]] #span(font = "Calibri", size = pt(18))[#underline(style = "single")[Hxn single]] #span(font = "Calibri", size = pt(30))[#underline(style = "single")[Hxn single]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Calibri", size = pt(9))[#underline(style = "double")[Hxn double]] #span(font = "Calibri", size = pt(12))[#underline(style = "double")[Hxn double]] #span(font = "Calibri", size = pt(18))[#underline(style = "double")[Hxn double]] #span(font = "Calibri", size = pt(30))[#underline(style = "double")[Hxn double]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Calibri", size = pt(9))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Calibri", size = pt(12))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Calibri", size = pt(18))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Calibri", size = pt(30))[#underline(style = "dotted")[Hxn dotted]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Calibri", size = pt(9))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Calibri", size = pt(12))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Calibri", size = pt(18))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Calibri", size = pt(30))[#underline(style = "dashed")[Hxn dashed]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Calibri", size = pt(9))[#underline(style = "wave")[Hxn wave]] #span(font = "Calibri", size = pt(12))[#underline(style = "wave")[Hxn wave]] #span(font = "Calibri", size = pt(18))[#underline(style = "wave")[Hxn wave]] #span(font = "Calibri", size = pt(30))[#underline(style = "wave")[Hxn wave]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Georgia", size = pt(9))[#underline(style = "single")[Hxn single]] #span(font = "Georgia", size = pt(12))[#underline(style = "single")[Hxn single]] #span(font = "Georgia", size = pt(18))[#underline(style = "single")[Hxn single]] #span(font = "Georgia", size = pt(30))[#underline(style = "single")[Hxn single]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Georgia", size = pt(9))[#underline(style = "double")[Hxn double]] #span(font = "Georgia", size = pt(12))[#underline(style = "double")[Hxn double]] #span(font = "Georgia", size = pt(18))[#underline(style = "double")[Hxn double]] #span(font = "Georgia", size = pt(30))[#underline(style = "double")[Hxn double]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Georgia", size = pt(9))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Georgia", size = pt(12))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Georgia", size = pt(18))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Georgia", size = pt(30))[#underline(style = "dotted")[Hxn dotted]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Georgia", size = pt(9))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Georgia", size = pt(12))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Georgia", size = pt(18))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Georgia", size = pt(30))[#underline(style = "dashed")[Hxn dashed]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Georgia", size = pt(9))[#underline(style = "wave")[Hxn wave]] #span(font = "Georgia", size = pt(12))[#underline(style = "wave")[Hxn wave]] #span(font = "Georgia", size = pt(18))[#underline(style = "wave")[Hxn wave]] #span(font = "Georgia", size = pt(30))[#underline(style = "wave")[Hxn wave]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Times New Roman", size = pt(9))[#underline(style = "single")[Hxn single]] #span(font = "Times New Roman", size = pt(12))[#underline(style = "single")[Hxn single]] #span(font = "Times New Roman", size = pt(18))[#underline(style = "single")[Hxn single]] #span(font = "Times New Roman", size = pt(30))[#underline(style = "single")[Hxn single]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Times New Roman", size = pt(9))[#underline(style = "double")[Hxn double]] #span(font = "Times New Roman", size = pt(12))[#underline(style = "double")[Hxn double]] #span(font = "Times New Roman", size = pt(18))[#underline(style = "double")[Hxn double]] #span(font = "Times New Roman", size = pt(30))[#underline(style = "double")[Hxn double]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Times New Roman", size = pt(9))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Times New Roman", size = pt(12))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Times New Roman", size = pt(18))[#underline(style = "dotted")[Hxn dotted]] #span(font = "Times New Roman", size = pt(30))[#underline(style = "dotted")[Hxn dotted]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Times New Roman", size = pt(9))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Times New Roman", size = pt(12))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Times New Roman", size = pt(18))[#underline(style = "dashed")[Hxn dashed]] #span(font = "Times New Roman", size = pt(30))[#underline(style = "dashed")[Hxn dashed]]]
+
+#paragraph(spacing = { before = pt(0), after = pt(4) })[#span(font = "Times New Roman", size = pt(9))[#underline(style = "wave")[Hxn wave]] #span(font = "Times New Roman", size = pt(12))[#underline(style = "wave")[Hxn wave]] #span(font = "Times New Roman", size = pt(18))[#underline(style = "wave")[Hxn wave]] #span(font = "Times New Roman", size = pt(30))[#underline(style = "wave")[Hxn wave]]]

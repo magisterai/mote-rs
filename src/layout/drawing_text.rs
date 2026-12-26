@@ -313,7 +313,17 @@ fn add_native_marker(
     paragraph: &mut DrawingParagraph,
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<(), LayoutError> {
-    let style = paragraph.style.text.clone();
+    let slide = paragraph.style.whole_point_baseline && !paragraph.style.word_exact_baseline;
+    let mut style = paragraph.style.text.clone();
+    if slide
+        && paragraph.task.is_none()
+        && let Some(first) = paragraph.runs.iter().find(|run| !run.text.is_empty())
+    {
+        // PowerPoint draws a bullet or a number in the font, the size and the
+        // colour of the first word, and does not underline it.
+        style.measurement = first.style.measurement.clone();
+        style.color.clone_from(&first.style.color);
+    }
     let mut prefix = Vec::new();
     let space = measurer
         .measure(&style.measurement, " ", false)?
@@ -333,10 +343,14 @@ fn add_native_marker(
         } else {
             advance + space.paint_width
         };
-        prefix.push(TextRun::new(marker.text.clone(), style.clone()));
+        let mut run = TextRun::new(marker.text.clone(), style.clone());
+        run.style.list_marker = true;
+        prefix.push(run);
         let mut spacer = TextRun::new(" ", style);
         spacer.preserve_space = true;
-        spacer.fixed_advance = Some((hanging - advance).max(space.paint_width));
+        // The text of a slide follows at once upon a marker that fills its indent.
+        let least = if slide { 0.0 } else { space.paint_width };
+        spacer.fixed_advance = Some((hanging - advance).max(least));
         prefix.push(spacer);
     }
     prefix.append(&mut paragraph.runs);

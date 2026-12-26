@@ -1,4 +1,6 @@
-use super::{CoreFont, FontResolver, FontVariant, MeasurementError, OpenTypeFont, TextMeasurement};
+use super::{
+    CoreFont, FontResolver, FontRules, FontVariant, MeasurementError, OpenTypeFont, TextMeasurement,
+};
 use crate::{
     model::{Document, Value},
     source::{AssetRequest, AssetResolver, CachingAssetResolver, ResolvedAsset},
@@ -160,12 +162,19 @@ impl<'source> TextMeasurer<'source> {
                 measurement: measurement.clone(),
             });
         }
-        let measurement = match &font.bytes {
+        let mut measurement = match &font.bytes {
             Some(bytes) => {
                 OpenTypeFont::parse(bytes)?.measure(text, style.size_points, layout_kerning)?
             }
             None => font.core.measure(text, style.size_points, style.variant)?,
         };
+        if let Some(rules) = FontRules::of_office(
+            &style.font,
+            style.variant,
+            super::measured_size(style.size_points)?,
+        ) {
+            measurement.extents.rules = rules;
+        }
         if self.measurements.len() >= MEASUREMENT_CACHE_LIMIT {
             self.measurements.clear();
         }

@@ -131,6 +131,7 @@ pub(super) fn plan_resolved_paragraph(
         tab_origin: origin,
         word_exact_baseline: style.word_exact_baseline,
         whole_point_baseline: style.whole_point_baseline,
+        mark_font: style.mark_font.clone(),
         ..Default::default()
     };
     let mut lines = plan_text(runs, &options, measurer)?;

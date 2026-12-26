@@ -1,4 +1,8 @@
-use super::{LineOptions, LineSpacing, TextFragment, style_values};
+//! The highlights, underlines and strikes of a line of text.
+use super::{LineOptions, LineSpacing, style_values};
+pub(super) use rules::{Office, Ruled};
+
+mod rules;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct HighlightRectangle {
@@ -22,20 +26,31 @@ pub struct TextDecoration {
     pub width: f64,
     pub color: String,
     pub dash: Vec<f64>,
-    pub wave: bool,
+    pub wave: Option<Wave>,
+}
+/// A line that runs down and up by turns, by straight ways.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Wave {
+    /// The length of a way down or up, along the line.
+    pub half_length: f64,
+    pub height: f64,
 }
 
 pub(super) fn plan(
-    fragments: &[TextFragment],
+    line: &[Ruled<'_>],
     height: f64,
     base_height: f64,
     options: &LineOptions,
 ) -> (Vec<HighlightRectangle>, Vec<TextDecoration>) {
+    let office = if options.whole_point_baseline {
+        Office::PowerPoint
+    } else {
+        Office::Word
+    };
     let mut highlights = Vec::new();
-    let mut underlines = Vec::new();
-    let mut second_underlines = Vec::new();
     let mut strikes = Vec::new();
-    for fragment in fragments {
+    for ruled in line {
+        let fragment = ruled.fragment;
         let style = &fragment.style;
         let size = style.measurement.size_points;
         let band_height = match options.spacing {
@@ -68,66 +83,13 @@ pub(super) fn plan(
                 );
             }
         }
-        let color = style_values::parse_color(&style.color).unwrap_or_else(|| "111827".into());
-        if style.underline && style.underline_style != "none" {
-            let double = style.underline_style == "double";
-            let width = if double {
-                (size * 0.025).max(0.35)
-            } else {
-                size * 0.05
-            };
-            let decoration = TextDecoration {
-                kind: DecorationKind::Underline,
-                wave: style.underline_style == "wave",
-                start: fragment.x,
-                end: fragment.x + fragment.advance,
-                y: fragment.baseline + size * if double { 0.075 } else { 0.1 },
-                width,
-                color: style_values::parse_color(&style.underline_color)
-                    .unwrap_or_else(|| color.clone()),
-                dash: match style.underline_style.as_str() {
-                    "dashed" => vec![3.0 * width, 3.0 * width],
-                    "dotted" => vec![width, 2.0 * width],
-                    _ => Vec::new(),
-                },
-            };
-            append_decoration(&mut underlines, decoration.clone());
-            if double {
-                append_decoration(
-                    &mut second_underlines,
-                    TextDecoration {
-                        y: decoration.y + (size * 0.08).max(1.1),
-                        ..decoration
-                    },
-                );
-            }
-        }
-        if style.strike {
-            let decoration = TextDecoration {
-                kind: DecorationKind::Strike,
-                wave: false,
-                start: fragment.x,
-                end: fragment.x + fragment.advance,
-                y: band_top + band_height * 0.55,
-                width: 0.2,
-                color,
-                dash: Vec::new(),
-            };
-            append_decoration(&mut strikes, decoration.clone());
-            if style.double_strike {
-                append_decoration(
-                    &mut strikes,
-                    TextDecoration {
-                        y: decoration.y + (size * 0.08).max(1.0),
-                        ..decoration
-                    },
-                );
-            }
+        for strike in rules::strikes(ruled, office) {
+            append_decoration(&mut strikes, strike);
         }
     }
-    underlines.extend(second_underlines);
-    underlines.extend(strikes);
-    (highlights, underlines)
+    let mut decorations = rules::underlines(line, office);
+    decorations.extend(strikes);
+    (highlights, decorations)
 }
 fn append_highlight(rectangles: &mut Vec<HighlightRectangle>, rectangle: HighlightRectangle) {
     if let Some(previous) = rectangles.last_mut()
@@ -189,20 +151,22 @@ impl TextDecoration {
         }
     }
 
-    /// Sample a continuous wave without changing text metrics or its underline baseline.
+    /// Returns the turns of the wave, or nothing for a straight line.
     pub fn wave_points(&self) -> Vec<[f64; 2]> {
         let length = self.end - self.start;
-        if !self.wave || length <= 0.0 || self.width <= 0.0 {
+        let Some(wave) = self.wave.filter(|wave| wave.half_length > 0.0) else {
+            return Vec::new();
+        };
+        if length <= 0.0 || self.width <= 0.0 {
             return Vec::new();
         }
-        let segments = (length / (self.width * 0.5)).ceil() as usize;
-        (0..=segments)
+        let ways = (length / wave.half_length).round().max(1.0) as usize;
+        (0..=ways)
             .map(|index| {
-                let offset = length * index as f64 / segments as f64;
+                let side = if index % 2 == 0 { -0.5 } else { 0.5 };
                 [
-                    self.start + offset,
-                    self.y
-                        + self.width * (offset * std::f64::consts::TAU / (self.width * 6.0)).sin(),
+                    self.start + wave.half_length * index as f64,
+                    self.y + wave.height * side,
                 ]
             })
             .collect()

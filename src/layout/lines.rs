@@ -1,7 +1,8 @@
 use super::{
-    LayoutError, LineOptions, LineSpacing, TextFragment, TextLine, TextRun, placement, wrapping,
+    LayoutError, LineBreak, LineOptions, LineSpacing, SLIDE_LINE_HEIGHT, TextFragment, TextLine,
+    TextRun, TextStyle, decorations::Ruled, placement, wrapping,
 };
-use crate::measurement::TextMeasurer;
+use crate::measurement::{MeasurementStyle, TextMeasurer};
 
 /// Plan relative line geometry without selecting pages or painting glyphs.
 pub fn plan_text(
@@ -141,17 +142,17 @@ pub fn plan_text(
         // beneath the descender, a multiple below one shrinks the line about
         // its baseline in proportion, and a minimum adds its space above.
         let mut baseline = match options.spacing {
-            // PowerPoint sets a single line's baseline below its top by a
-            // fixed part of the font size, whatever the font. A multiple above
-            // one adds seven tenths of its space above the baseline, and a
-            // multiple below one removes rather more of its space from there.
+            // A multiple above one adds seven tenths of its space above the
+            // baseline of a single line in PowerPoint, and a multiple below one
+            // removes rather more of its space from there.
             LineSpacing::Multiple(multiple)
                 if options.whole_point_baseline
                     && !options.word_exact_baseline
                     && multiple > 0.0 =>
             {
                 let change = height - height / multiple;
-                0.93 * ordinary_size + change * if multiple >= 1.0 { 0.7 } else { 0.87 }
+                slide_rise(&wrapped, &base_style, options, measurer)? * ordinary_size
+                    + change * if multiple >= 1.0 { 0.7 } else { 0.87 }
             }
             _ if !options.word_exact_baseline => 0.5 * height + 0.3 * ordinary_size,
             LineSpacing::Exact(_) => 0.8 * height,
@@ -246,9 +247,16 @@ pub fn plan_text(
         if !height.is_finite() || !baseline.is_finite() {
             return Err(LayoutError::InvalidGeometry("line dimensions overflowed"));
         }
-        let mut fragments = Vec::new();
+        let line_baseline = baseline;
+        let mut fragments: Vec<TextFragment> = Vec::new();
+        let mut ruled = Vec::new();
         for placed in placed {
             if let Some(formula) = &placed.run.formula {
+                let extents = measurer
+                    .measure(&placed.run.style.measurement, "", false)?
+                    .measurement
+                    .extents;
+                ruled.push((extents.rules, extents.descent, baseline));
                 fragments.push(TextFragment {
                     text: formula.text(),
                     kerned: false,
@@ -311,6 +319,18 @@ pub fn plan_text(
                     }
                 }
             }
+            let extents = measurement.extents;
+            ruled.push(if style.superscript {
+                // An underline runs on below a superscript as if it were not raised.
+                let factor = ordinary_size / style.measurement.size_points;
+                (
+                    extents.rules.scaled(factor),
+                    extents.descent * factor,
+                    line_baseline,
+                )
+            } else {
+                (extents.rules, extents.descent, baseline)
+            });
             fragments.push(TextFragment {
                 link: placed.run.link,
                 tooltip: placed.run.tooltip,
@@ -332,8 +352,18 @@ pub fn plan_text(
                 missing_codepoints: measurement.missing_codepoints,
             });
         }
+        let ruled: Vec<_> = fragments
+            .iter()
+            .zip(ruled)
+            .map(|(fragment, (rules, descent, baseline))| Ruled {
+                fragment,
+                rules,
+                descent,
+                baseline,
+            })
+            .collect();
         let (highlights, decorations) =
-            super::decorations::plan(&fragments, height, base_height, options);
+            super::decorations::plan(&ruled, height, base_height, options);
         lines.push(TextLine {
             x,
             baseline,
@@ -432,4 +462,45 @@ fn append_caps(run: &TextRun, text: &str, small: bool, output: &mut Vec<TextRun>
         run.style.measurement.size_points *= 0.8;
     }
     output.push(run);
+}
+
+/// Returns the height of the baseline of a single line of a slide, as a part of
+/// the size of its largest text.
+///
+/// PowerPoint divides six fifths of the size of each text between the ascender and
+/// the descender of its font. The line takes the greatest ascent and the greatest
+/// descent, and is then reduced to six fifths of its largest text. A line that ends
+/// with a break or with its paragraph holds the mark of that end as well.
+fn slide_rise(
+    line: &wrapping::WrappedLine,
+    base_style: &TextStyle,
+    options: &LineOptions,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<f64, LayoutError> {
+    let mut texts: Vec<_> = line
+        .runs
+        .iter()
+        .filter(|run| run.formula.is_none() && !run.style.superscript && !run.style.subscript)
+        .map(|run| run.style.measurement.clone())
+        .collect();
+    let last = texts.last().unwrap_or(&base_style.measurement).clone();
+    match &options.mark_font {
+        Some(font) if line.line_break != LineBreak::Soft => texts.push(MeasurementStyle {
+            font: font.clone(),
+            ..last
+        }),
+        _ if texts.is_empty() => texts.push(last),
+        _ => {}
+    }
+    let (mut ascent, mut descent) = (0.0_f64, 0.0_f64);
+    for text in &texts {
+        let share = measurer
+            .measure(text, "", false)?
+            .measurement
+            .extents
+            .ascent_share;
+        ascent = ascent.max(text.size_points * share);
+        descent = descent.max(text.size_points * (1.0 - share));
+    }
+    Ok(SLIDE_LINE_HEIGHT * ascent / (ascent + descent))
 }

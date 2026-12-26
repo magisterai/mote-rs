@@ -50,7 +50,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 241.10999999999999,
         "fragments": [
@@ -116,7 +116,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 384.156,
         "fragments": [
@@ -174,22 +174,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 68.92,
         "fragments": [
           {
             "text": "Inherited ",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 41.69,
             "size": 10
           },
           {
             "text": "image",
             "x": 84.89,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 27.23,
             "size": 10
           }
@@ -205,15 +205,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -256,7 +256,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 220.086,
         "fragments": [
@@ -308,7 +308,7 @@
       "kind": "text",
       "line": {
         "top": 100.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 527.652,
         "fragments": [
@@ -387,22 +387,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 50.58,
         "fragments": [
           {
             "text": "Slide ",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 25.01,
             "size": 10
           },
           {
             "text": "footer",
             "x": 68.21000000000001,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 25.57,
             "size": 10
           }
@@ -418,15 +418,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "2",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
@@ -469,7 +469,7 @@
       "kind": "text",
       "line": {
         "top": 28.8,
-        "height": 21.6648,
+        "height": 21.599999999999998,
         "x": 50.4,
         "width": 181.044,
         "fragments": [
@@ -506,22 +506,22 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 43.2,
         "width": 68.92,
         "fragments": [
           {
             "text": "Inherited ",
             "x": 43.2,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 41.69,
             "size": 10
           },
           {
             "text": "image",
             "x": 84.89,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 27.23,
             "size": 10
           }
@@ -537,15 +537,15 @@
     {
       "kind": "text",
       "line": {
-        "top": 509.964,
-        "height": 12.036,
+        "top": 510.0,
+        "height": 12.0,
         "x": 911.99,
         "width": 5.56,
         "fragments": [
           {
             "text": "3",
             "x": 911.99,
-            "baseline": 518.9639999999999,
+            "baseline": 519.0,
             "advance": 5.56,
             "size": 10
           }
