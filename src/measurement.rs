@@ -8,15 +8,18 @@ mod installed;
 pub(crate) use core::win_ansi;
 pub use installed::{FontResolver, SystemFontResolver};
 pub(crate) mod glyphs;
+pub use glyphs::GlyphPlacement;
 mod kerning;
 mod opentype;
 mod resolution;
 mod rules;
+mod spacing;
 
 pub use core::CoreFont;
 pub use opentype::OpenTypeFont;
 pub use resolution::{FontSelection, FontSource, MeasuredText, MeasurementStyle, TextMeasurer};
 pub use rules::{FontRule, FontRules};
+pub use spacing::Spacing;
 
 use std::{collections::BTreeSet, fmt};
 

@@ -30,20 +30,20 @@
         "top": 144,
         "height": 21.599999999999998,
         "x": 216,
-        "width": 120.734375,
+        "width": 120.359375,
         "fragments": [
           {
             "text": "Outside ",
             "x": 216,
             "baseline": 161.0,
-            "advance": 65.34375,
+            "advance": 65.125,
             "size": 18
           },
           {
             "text": "canvas",
-            "x": 281.34375,
+            "x": 281.125,
             "baseline": 161.0,
-            "advance": 55.390625,
+            "advance": 55.234375,
             "size": 18
           }
         ]

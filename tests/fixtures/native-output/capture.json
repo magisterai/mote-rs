@@ -14,12 +14,12 @@
       "bytes": 799
     },
     "expected/cff-1.png": {
-      "sha256": "6b969cf1f84899bcec04d089062eeba6226bb3233f38a27517d5f97e38a7ff77",
-      "bytes": 7735
+      "sha256": "bef5908dce8710e37888f68152420efeaa9ec239435485e6c2fd5eee2b193b18",
+      "bytes": 7741
     },
     "expected/truetype-1.png": {
-      "sha256": "388ef7d16634310d3b84985dfcb98dfc118db0cb763b8de65bf770a85d18f2d3",
-      "bytes": 7781
+      "sha256": "3d013396f0bf1827453345aa3222f3bd49524dd7c0402ad166d8a6d45f3edae3",
+      "bytes": 7798
     },
     "truetype.mote": {
       "sha256": "7dcf75f6f592fd291ef68b00bdae46b8fea5678bf9d005889fb562d4b119aec6",

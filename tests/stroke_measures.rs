@@ -252,3 +252,39 @@ fn a_marker_of_a_slide_looks_like_the_first_word() {
     assert_eq!(marker.style.color, "DC2626");
     assert_near(&[marker.style.measurement.size_points], &[28.0]);
 }
+
+/// Returns the start of the last text of a box, from its left edge.
+fn last_start(text: &str) -> f64 {
+    let plan = planned(&on_a_slide(text)).output;
+    let fragments = &plan.pages[0].lines[0].line.fragments;
+    fragments.last().unwrap().x - 50.0
+}
+
+#[test]
+fn the_letters_of_a_slide_are_whole_eighths_of_a_point_wide() {
+    // A letter of Arial that is 5.336 points wide takes 5.375, and one of 6.67
+    // points takes 6.625.
+    let text = |size: u32| {
+        format!("#span(font = \"Arial\", size = pt({size}))[AVAVAV#span(color = \"#dc2626\")[x]]")
+    };
+    assert_near(&[last_start(&text(8))], &[6.0 * 5.375]);
+    assert_near(&[last_start(&text(10))], &[6.0 * 6.625]);
+    // From twelve points, each of the five pairs is 0.0742 of the size closer.
+    let distance = 6.0 * 8.0 - last_start(&text(12));
+    assert!(
+        (distance - 5.0 * 12.0 * 152.0 / 2048.0).abs() < 0.05,
+        "{distance}"
+    );
+}
+
+#[test]
+fn a_pair_is_kerned_across_a_change_of_colour_but_not_of_size() {
+    let second = |attributes: &str| {
+        last_start(&format!(
+            "#span(font = \"Arial\", size = pt(48))[A#span({attributes})[V]]"
+        ))
+    };
+    let apart = second("size = pt(40)");
+    let together = second("color = \"#dc2626\"");
+    assert!((apart - together - 48.0 * 152.0 / 2048.0).abs() < 0.05);
+}

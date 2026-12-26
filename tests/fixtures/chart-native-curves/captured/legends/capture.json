@@ -2,8 +2,8 @@
   "source_sha256": "59264ce01839410645d2e943bb9fda2537131fe8c85c93bf2f4f587fe5d4cceb",
   "geometry_sha256": "a9bca6ebf27aa12a97967cd0e6b461b37bb28725911e7e7c37961fba61ade8c9",
   "native_png_files": {
-    "reference-1.png": "bc6805cc6ff25b96449228c430b242e181961d299b21eaa56a4e58c9b5984f51",
-    "reference-2.png": "2438ac595c9739871cf9948da3d86a01398280be5a5c93e757af479ddd359e0e"
+    "reference-1.png": "ed273acadcb1dad85e73a77b685c5aab7b0dc6cf3d548ed9e90ca1c854c06f06",
+    "reference-2.png": "52fb1746b65d942439f1731d1bd023504cda129362b716eac23ac281ddd5b2db"
   },
   "native_png_dpi": 72,
   "native_pdf_comparison_dpi": 144,

@@ -56,7 +56,7 @@ mod placement;
 mod wrapping;
 
 pub use crate::math::typesetting::{Formula, FormulaGlyph, FormulaRule};
-use crate::measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle};
+use crate::measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle, Spacing};
 pub use lines::plan_text;
 pub use paragraphs::{LineFrame, ParagraphText, plan_paragraph_text};
 use std::fmt;
@@ -85,6 +85,11 @@ pub struct TextStyle {
     pub small_caps: bool,
     pub superscript: bool,
     pub code: bool,
+    pub spacing: Spacing,
+    /// The stated size in points of a text whose pairs of letters are kerned, which
+    /// a script or small capitals may reduce. An adjoining text in the same font and
+    /// of the same stated size forms pairs with it.
+    pub kerned_size: Option<f64>,
     /// The text is the bullet or the number of a list item of a drawing.
     pub list_marker: bool,
 }
@@ -113,6 +118,8 @@ impl Default for TextStyle {
             small_caps: false,
             superscript: false,
             code: false,
+            spacing: Spacing::default(),
+            kerned_size: None,
             list_marker: false,
         }
     }
@@ -301,8 +308,8 @@ pub struct TextFragment {
     pub height: f64,
     pub width: f64,
     pub advance: f64,
-    /// Whether the layout kerned the fragment's glyphs, as the painters must.
-    pub kerned: bool,
+    /// How the letters follow each other, in the painters as in the layout.
+    pub spacing: Spacing,
     pub style: TextStyle,
     pub font: FontSelection,
     pub missing_codepoints: Vec<char>,

@@ -1,6 +1,9 @@
 use super::{
-    FontExtents, FontRules, MeasurementError, TextMeasurement, kerning::Kerning, measured_size,
-    prepare_text,
+    FontExtents, FontRules, MeasurementError, Spacing, TextMeasurement,
+    glyphs::{self, GlyphPlacement},
+    kerning::Kerning,
+    measured_size, prepare_text,
+    spacing::eighths,
 };
 use ttf_parser::{Face, Tag};
 
@@ -42,8 +45,9 @@ impl<'font> OpenTypeFont<'font> {
         &self,
         text: &str,
         size_points: f64,
-        layout_kerning: bool,
+        spacing: impl Into<Spacing>,
     ) -> Result<TextMeasurement, MeasurementError> {
+        let spacing = spacing.into();
         let size_points = measured_size(size_points)?;
         let scale = (size_points * 64.0 + 0.5) as i64;
         let units_per_em = i64::from(self.face.units_per_em());
@@ -61,7 +65,11 @@ impl<'font> OpenTypeFont<'font> {
                 .face
                 .glyph_hor_advance(glyph)
                 .ok_or(MeasurementError::InvalidFont)?;
-            advances += scaled_units(i64::from(advance), scale, units_per_em);
+            advances += if spacing.eighths {
+                eighths(advance, self.face.units_per_em(), size_points) * 8
+            } else {
+                scaled_units(i64::from(advance), scale, units_per_em)
+            };
             if let Some(previous) = previous {
                 // Each pair adjustment is scaled to the quantized size and
                 // rounded separately.
@@ -77,7 +85,7 @@ impl<'font> OpenTypeFont<'font> {
         Ok(TextMeasurement {
             prepared_text,
             missing_codepoints,
-            layout_width: (advances + if layout_kerning { adjustments } else { 0 }) as f64 / 64.0,
+            layout_width: (advances + if spacing.kerned { adjustments } else { 0 }) as f64 / 64.0,
             paint_width: (advances + adjustments) as f64 / 64.0,
             extents: FontExtents {
                 ascent: scaled_units(header.ascender.into(), scale, units_per_em) as f64 / 64.0,
@@ -93,6 +101,31 @@ impl<'font> OpenTypeFont<'font> {
                 rules: FontRules::of_face(&self.face, size_points),
             },
         })
+    }
+}
+
+impl OpenTypeFont<'_> {
+    /// Returns the place of each letter of a text, from the start of the text and
+    /// in the unit of `size`, of which `scale` make a point.
+    pub fn placements(
+        &self,
+        text: &str,
+        size: f64,
+        scale: f64,
+        spacing: Spacing,
+    ) -> Result<Vec<GlyphPlacement>, MeasurementError> {
+        glyphs::place(&self.face, &self.kerning, text, [size, scale], spacing)
+    }
+    /// Returns the distance in points by which two letters of different formatting
+    /// come together, negative where they come closer.
+    pub(super) fn across(&self, left: char, right: char, size_points: f64) -> f64 {
+        let glyph = |character| self.face.glyph_index(character);
+        let (Some(left), Some(right)) = (glyph(left), glyph(right)) else {
+            return 0.0;
+        };
+        let scale = (size_points * 64.0 + 0.5) as i64;
+        let units = i64::from(self.kerning.across(left, right));
+        scaled_units(units, scale, i64::from(self.face.units_per_em())) as f64 / 64.0
     }
 }
 

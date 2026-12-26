@@ -47,7 +47,7 @@
   "pages": [
     {
       "path": "page-1.png",
-      "sha256": "9b95536c004f89e638b9f81e90f04567c950704d09b9cd6f3699f329841dd1ae",
+      "sha256": "e5d60cc7d7f3a9ad379e304038b690223edb78568261d3446ea7506000a06ed0",
       "maximum": 64,
       "mean": 12,
       "outliers": 0

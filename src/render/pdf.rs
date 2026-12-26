@@ -435,7 +435,8 @@ fn paint_line(
                     &face,
                     &fragment.text,
                     fragment.style.measurement.size_points,
-                    fragment.kerned,
+                    1.0,
+                    fragment.spacing,
                 )? {
                     let code = font.code(placement.character)?;
                     content
@@ -462,7 +463,8 @@ fn paint_line(
                     &face,
                     &fragment.text,
                     fragment.style.measurement.size_points,
-                    fragment.kerned,
+                    1.0,
+                    fragment.spacing,
                 )? {
                     let shift = placement.offset - position;
                     if shift.abs() > 0.001 {

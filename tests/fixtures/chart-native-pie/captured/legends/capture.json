@@ -2,10 +2,10 @@
   "source_sha256": "ae0df376a00dc7bc3a21ee1bfc474020c2bdcb3125a53d7c180bce1e0057dc99",
   "geometry_sha256": "dbba65664c8a073bea0dfd57e731c7eea6010d9af03c9a41e6183c387cb2d5e2",
   "native_png_files": {
-    "reference-1.png": "c88fdf416c84ca437f65a73c5d1ed598b5470923934aedcc1bbafc2d9596878e",
-    "reference-2.png": "706c50e47bd669b6a506f525b3907ec5a55c046962da17a68d7cdad57e7ba4c4",
-    "reference-3.png": "e8b1692a665d4747dbf2ce3c75fd6c9f8807a03653380da72adc5dcd0a9891b2",
-    "reference-4.png": "e0a4140f62418a43fc1a33725a315ff1ec21e16c9286fc1d3fa7a1b8c15a0a82"
+    "reference-1.png": "d9a9be1f6d696523f38c2ac433e039c28105d1c7e1e238a99aaffa9455ba5611",
+    "reference-2.png": "83f03612043a3a98c310564cfcd09cc76769e6b915a0684a3a1f3fe1bd5a9749",
+    "reference-3.png": "7d65c40e533d08d68b81062338508ab5430b4c89f8a9e71c72517aa1b1e0e177",
+    "reference-4.png": "ede69549de962d9f9fa103a3f03b22a325773f545645c1e9b188f848161d7653"
   },
   "native_png_dpi": 72,
   "native_pdf_comparison_dpi": 144,

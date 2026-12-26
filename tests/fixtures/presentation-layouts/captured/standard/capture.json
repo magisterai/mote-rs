@@ -183,15 +183,15 @@
       }
     }
   },
-  "geometry_sha256": "232a308070613ff76620502d550c8a4bca2d4568d7c67dda8dd3ae3772421352",
+  "geometry_sha256": "fcf9344e1e66de4aa75d81da3fcce8e1bbbbd9647939fbc18311a08298dd298b",
   "native_png_files": {
-    "reference-1.png": "bc4554fa785fe9698a15a206b497bec9f235dc7362656c8c7214eb794500281c",
-    "reference-2.png": "9115f44638773f918a0c3e777934a4c3b9efdcb2c9b95b5cd127d8ed799e6eb2",
-    "reference-3.png": "d29be024e7a86f575e270cdc390b75f1281cedf35c539271f974610609fafa64",
-    "reference-4.png": "42da1f41863b29430bba421a1ca97fe8960b7e775f91feb918324f29ae138703",
-    "reference-5.png": "6c993734a5667b23803246b9f838eead4d8927dba0b2655b9e48ad2bfc991977",
-    "reference-6.png": "a0dafe75842c240cd50acefe880888dec7a45643a887109143fdbb8669c5abca",
-    "reference-7.png": "498fdfad16bb14f800d7a7650edadc0c3ac1fa78417207e24b22657993597f59",
-    "reference-8.png": "5217b9146e1a944e306357a3e9a412141f1502b35a7fe4522c416f8028f3b732"
+    "reference-1.png": "59ba7ba5c2df99642c3d3076e5e20aad9c4d97d30295b3ec4d2d7ccf91360fff",
+    "reference-2.png": "04bcc36c765e5a33251ee495b0268d07f5985b68a3c5ca280cb10a579479ce10",
+    "reference-3.png": "9926905e979345246b1837fc6f9207a64df267621314df5fc2f514dc4572973d",
+    "reference-4.png": "7c245012e73ab6bcab61817fcd65665ae4bae207baa81f77b9bcf193c75920cc",
+    "reference-5.png": "4fff2399d341608a671653629862d7b052b6e171fd048c9c60754bd6cd3753d7",
+    "reference-6.png": "3c0d6bb7f10b8736d5bc85587bb1e849ded4f1672e99aa3a4d948b081783feaa",
+    "reference-7.png": "d331d091160281db02f60906b9f3eaacf1addbcf2ad8144345f80a3a52caca24",
+    "reference-8.png": "b1dfea0147c4ed608d01d7a1a3d25de767c4a92f2ec5e7051169bbc204b056bf"
   }
 }

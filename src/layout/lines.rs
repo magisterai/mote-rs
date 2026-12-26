@@ -2,7 +2,7 @@ use super::{
     LayoutError, LineBreak, LineOptions, LineSpacing, SLIDE_LINE_HEIGHT, TextFragment, TextLine,
     TextRun, TextStyle, decorations::Ruled, placement, wrapping,
 };
-use crate::measurement::{MeasurementStyle, TextMeasurer};
+use crate::measurement::{MeasurementStyle, Spacing, TextMeasurer};
 
 /// Plan relative line geometry without selecting pages or painting glyphs.
 pub fn plan_text(
@@ -259,7 +259,7 @@ pub fn plan_text(
                 ruled.push((extents.rules, extents.descent, baseline));
                 fragments.push(TextFragment {
                     text: formula.text(),
-                    kerned: false,
+                    spacing: Spacing::default(),
                     x: placed.x,
                     baseline,
                     top: baseline - formula.ascent,
@@ -282,11 +282,9 @@ pub fn plan_text(
             if placed.run.fixed_advance.is_some() {
                 continue;
             }
-            let measured = measurer.measure(
-                &placed.run.style.measurement,
-                &placed.run.text,
-                options.layout_kerning,
-            )?;
+            let spacing = wrapping::spacing(&placed.run, options.layout_kerning);
+            let measured =
+                measurer.measure(&placed.run.style.measurement, &placed.run.text, spacing)?;
             let measurement = measured.measurement;
             let style = &placed.run.style;
             let mut baseline = baseline;
@@ -346,7 +344,7 @@ pub fn plan_text(
                 height: measurement.extents.ascent + measurement.extents.descent,
                 width: placed.width,
                 advance: placed.advance,
-                kerned: options.layout_kerning,
+                spacing,
                 style: placed.run.style,
                 font: measured.font,
                 missing_codepoints: measurement.missing_codepoints,

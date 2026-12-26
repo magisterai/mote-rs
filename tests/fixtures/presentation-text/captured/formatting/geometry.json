@@ -16,20 +16,20 @@
         "top": 36,
         "height": 33.6,
         "x": 36,
-        "width": 177.078125,
+        "width": 176.078125,
         "fragments": [
           {
             "text": "Formatted ",
             "x": 36,
             "baseline": 62.0,
-            "advance": 130.296875,
+            "advance": 129.703125,
             "size": 28
           },
           {
             "text": "text",
-            "x": 166.296875,
+            "x": 165.703125,
             "baseline": 62.0,
-            "advance": 46.78125,
+            "advance": 46.375,
             "size": 28
           }
         ]
@@ -70,48 +70,48 @@
         "top": 131.0,
         "height": 0.05,
         "x": 50,
-        "width": 231.25,
+        "width": 231.0,
         "fragments": [
           {
             "text": "Normal ",
             "x": 50,
             "baseline": 136.0,
-            "advance": 61.921875,
+            "advance": 61.875,
             "size": 18
           },
           {
             "text": "bold",
-            "x": 111.921875,
+            "x": 111.875,
             "baseline": 136.0,
             "advance": 36.75,
             "size": 18
           },
           {
             "text": " ",
-            "x": 148.671875,
+            "x": 148.625,
             "baseline": 136.0,
-            "advance": 3.65625,
+            "advance": 3.625,
             "size": 18
           },
           {
             "text": "italic",
-            "x": 152.328125,
+            "x": 152.25,
             "baseline": 136.0,
-            "advance": 41.203125,
+            "advance": 41.25,
             "size": 18
           },
           {
             "text": " ",
-            "x": 193.53125,
+            "x": 193.5,
             "baseline": 136.0,
-            "advance": 3.65625,
+            "advance": 3.625,
             "size": 18
           },
           {
             "text": "underlined",
-            "x": 197.1875,
+            "x": 197.125,
             "baseline": 136.0,
-            "advance": 84.0625,
+            "advance": 83.875,
             "size": 18
           }
         ]
@@ -125,8 +125,8 @@
     },
     {
       "kind": "decoration",
-      "start": 197.1875,
-      "end": 281.25,
+      "start": 197.125,
+      "end": 281.0,
       "y": 137.5,
       "width": 1.0,
       "color": "111827",
@@ -141,9 +141,9 @@
     {
       "kind": "rectangle",
       "bounds": [
-        98.515625,
+        98.34375,
         130.575,
-        85.875,
+        85.65625,
         0.05
       ],
       "color": "FFFF00",
@@ -160,34 +160,34 @@
         "top": 131.05,
         "height": 0.05,
         "x": 46,
-        "width": 143.53125,
+        "width": 143.125,
         "fragments": [
           {
             "text": "struck",
             "x": 46,
             "baseline": 136.0,
-            "advance": 48.859375,
+            "advance": 48.71875,
             "size": 18
           },
           {
             "text": " ",
-            "x": 94.859375,
+            "x": 94.71875,
             "baseline": 136.0,
-            "advance": 3.65625,
+            "advance": 3.625,
             "size": 18
           },
           {
             "text": "highlighted",
-            "x": 98.515625,
+            "x": 98.34375,
             "baseline": 136.0,
-            "advance": 85.875,
+            "advance": 85.65625,
             "size": 18
           },
           {
             "text": ".",
-            "x": 184.390625,
+            "x": 184.0,
             "baseline": 136.0,
-            "advance": 5.140625,
+            "advance": 5.125,
             "size": 18
           }
         ]
@@ -202,7 +202,7 @@
     {
       "kind": "decoration",
       "start": 46,
-      "end": 94.859375,
+      "end": 94.71875,
       "y": 130.5,
       "width": 1.0,
       "color": "111827",
@@ -220,49 +220,49 @@
         "top": 139.10000000000002,
         "height": 21.599999999999998,
         "x": 44,
-        "width": 127.15625,
+        "width": 126.75,
         "fragments": [
           {
-            "advance": 14.265625,
+            "advance": 14.25,
             "baseline": 155.0,
             "size": 18.0,
             "text": "A ",
             "x": 44.0
           },
           {
-            "advance": 27.671875,
+            "advance": 27.5,
             "baseline": 155.0,
             "size": 18.0,
             "text": "link",
-            "x": 58.265625
+            "x": 58.25
           },
           {
-            "advance": 3.65625,
+            "advance": 3.625,
             "baseline": 155.0,
             "size": 18.0,
             "text": " ",
-            "x": 85.9375
+            "x": 85.75
           },
           {
-            "advance": 33.234375,
+            "advance": 33.25,
             "baseline": 155.0,
             "size": 18.0,
             "text": "and ",
-            "x": 89.59375
+            "x": 89.375
           },
           {
-            "advance": 43.1875,
+            "advance": 43.0,
             "baseline": 155.0,
             "size": 18.0,
             "text": "code",
-            "x": 122.828125
+            "x": 122.625
           },
           {
-            "advance": 5.140625,
+            "advance": 5.125,
             "baseline": 155.0,
             "size": 18.0,
             "text": ".",
-            "x": 166.015625
+            "x": 165.625
           }
         ]
       },
@@ -275,8 +275,8 @@
     },
     {
       "kind": "decoration",
-      "start": 58.265625,
-      "end": 85.9375,
+      "start": 58.25,
+      "end": 85.75,
       "y": 156.5,
       "width": 1.0,
       "color": "2563EB",
@@ -294,20 +294,20 @@
         "top": 160.70000000000002,
         "height": 21.599999999999998,
         "x": 44,
-        "width": 96.265625,
+        "width": 95.703125,
         "fragments": [
           {
             "text": "Second ",
             "x": 44,
             "baseline": 177.0,
-            "advance": 62.734375,
+            "advance": 62.875,
             "size": 18
           },
           {
             "text": "line.",
-            "x": 106.734375,
+            "x": 106.875,
             "baseline": 177.0,
-            "advance": 33.53125,
+            "advance": 32.828125,
             "size": 18
           }
         ]
@@ -325,20 +325,20 @@
         "top": 279.6,
         "height": 19.2,
         "x": 360.0,
-        "width": 48.53125,
+        "width": 48.0,
         "fragments": [
           {
             "text": "\u2022",
             "x": 360.0,
             "baseline": 294.6,
-            "advance": 7.515625,
+            "advance": 7.5,
             "size": 16
           },
           {
             "text": "First",
             "x": 378.0,
             "baseline": 294.6,
-            "advance": 30.53125,
+            "advance": 30.0,
             "size": 16
           }
         ]
@@ -356,20 +356,20 @@
         "top": 298.8,
         "height": 19.2,
         "x": 360.0,
-        "width": 70.53125,
+        "width": 70.71875,
         "fragments": [
           {
             "text": "\u2022",
             "x": 360.0,
             "baseline": 313.6,
-            "advance": 7.515625,
+            "advance": 7.5,
             "size": 16
           },
           {
             "text": "Second",
             "x": 378.0,
             "baseline": 313.6,
-            "advance": 52.53125,
+            "advance": 52.71875,
             "size": 16
           }
         ]
@@ -387,20 +387,20 @@
         "top": 318.0,
         "height": 19.2,
         "x": 387.0,
-        "width": 68.09375,
+        "width": 67.625,
         "fragments": [
           {
             "text": "\u2022",
             "x": 387.0,
             "baseline": 332.6,
-            "advance": 7.515625,
+            "advance": 7.5,
             "size": 16
           },
           {
             "text": "Nested",
             "x": 405.0,
             "baseline": 332.6,
-            "advance": 50.09375,
+            "advance": 49.625,
             "size": 16
           }
         ]
@@ -418,20 +418,20 @@
         "top": 337.2,
         "height": 19.2,
         "x": 360.0,
-        "width": 60.640625,
+        "width": 60.53125,
         "fragments": [
           {
             "text": "c.",
             "x": 360.0,
             "baseline": 351.6,
-            "advance": 12.984375,
+            "advance": 12.515625,
             "size": 16
           },
           {
             "text": "Third",
             "x": 386.0,
             "baseline": 351.6,
-            "advance": 34.640625,
+            "advance": 34.53125,
             "size": 16
           }
         ]
@@ -449,20 +449,20 @@
         "top": 356.4,
         "height": 19.2,
         "x": 360.0,
-        "width": 71.515625,
+        "width": 71.328125,
         "fragments": [
           {
             "text": "d.",
             "x": 360.0,
             "baseline": 371.6,
-            "advance": 13.546875,
+            "advance": 13.625,
             "size": 16
           },
           {
             "text": "Fourth",
             "x": 386.0,
             "baseline": 371.6,
-            "advance": 45.515625,
+            "advance": 45.328125,
             "size": 16
           }
         ]
@@ -498,13 +498,13 @@
         "top": 375.59999999999997,
         "height": 19.2,
         "x": 360.0,
-        "width": 56.328125,
+        "width": 56.375,
         "fragments": [
           {
             "text": "Done",
             "x": 379.25,
             "baseline": 390.6,
-            "advance": 37.078125,
+            "advance": 37.125,
             "size": 16
           }
         ]
@@ -540,13 +540,13 @@
         "top": 394.79999999999995,
         "height": 19.2,
         "x": 360.0,
-        "width": 75.125,
+        "width": 74.640625,
         "fragments": [
           {
             "text": "Pending",
             "x": 379.25,
             "baseline": 409.6,
-            "advance": 55.875,
+            "advance": 55.390625,
             "size": 16
           }
         ]

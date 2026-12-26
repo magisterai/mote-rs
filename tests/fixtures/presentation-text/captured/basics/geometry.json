@@ -16,20 +16,20 @@
         "top": 72,
         "height": 43.199999999999996,
         "x": 72,
-        "width": 254.25,
+        "width": 253.375,
         "fragments": [
           {
             "text": "Quarterly ",
             "x": 72,
             "baseline": 105.0,
-            "advance": 152.171875,
+            "advance": 151.90625,
             "size": 36
           },
           {
             "text": "review",
-            "x": 224.171875,
+            "x": 223.90625,
             "baseline": 105.0,
-            "advance": 102.078125,
+            "advance": 101.46875,
             "size": 36
           }
         ]
@@ -47,41 +47,41 @@
         "top": 158.4,
         "height": 21.599999999999998,
         "x": 72,
-        "width": 213.25,
+        "width": 212.40625,
         "fragments": [
           {
             "text": "Revenue ",
             "x": 72,
             "baseline": 175.4,
-            "advance": 71.140625,
+            "advance": 70.8125,
             "size": 18
           },
           {
             "text": "increased ",
-            "x": 143.140625,
+            "x": 142.8125,
             "baseline": 175.4,
-            "advance": 80.71875,
+            "advance": 80.390625,
             "size": 18
           },
           {
             "text": "by ",
-            "x": 223.859375,
+            "x": 223.203125,
             "baseline": 175.4,
-            "advance": 21.890625,
+            "advance": 21.703125,
             "size": 18
           },
           {
             "text": "12%",
-            "x": 245.75,
+            "x": 244.90625,
             "baseline": 175.4,
-            "advance": 34.359375,
+            "advance": 34.375,
             "size": 18
           },
           {
             "text": ".",
-            "x": 280.109375,
+            "x": 279.28125,
             "baseline": 175.4,
-            "advance": 5.140625,
+            "advance": 5.125,
             "size": 18
           }
         ]

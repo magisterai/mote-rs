@@ -5,7 +5,7 @@ use crate::{
         LayoutError, LineSpacing, ListMarker, ListMarkerKind, PageOperation, ParagraphText,
         PlacedTextLine, TextPage, TextRun,
     },
-    measurement::TextMeasurer,
+    measurement::{Spacing, TextMeasurer},
     model::{Properties, Value},
     properties::{object, text},
 };
@@ -25,6 +25,9 @@ pub(crate) struct FittedText {
     /// falls below the frame, where the text is cut off.
     pub overflow: f64,
 }
+/// The size in points from which PowerPoint kerns text, as the master of a deck
+/// states it.
+const LEAST_KERNED_SIZE: f64 = 12.0;
 /// The overflow below which the text of a frame is taken to fit. A lesser
 /// overflow cuts no visible part of a glyph.
 const OVERFLOW_TOLERANCE: f64 = 0.5;
@@ -61,7 +64,13 @@ fn plan_paragraphs(
     for (index, paragraph) in paragraphs.iter().enumerate() {
         let mut style = paragraph.style.clone();
         let mut runs = paragraph.runs.clone();
+        let slide = style.whole_point_baseline && !style.word_exact_baseline;
         for run in &mut runs {
+            let size = run.style.measurement.size_points;
+            if slide {
+                run.style.spacing = slide_spacing(size);
+            }
+            run.style.kerned_size = run.style.spacing.kerned.then_some(size * scale);
             if run.style.subscript || run.style.superscript {
                 run.style.measurement.size_points *= 2.0 / 3.0;
                 run.style.presentation_script = true;
@@ -103,11 +112,7 @@ fn plan_paragraphs(
             style,
             Default::default(),
             &runs,
-            width
-                + match frame {
-                    TextFrame::Drawing => 0.75,
-                    TextFrame::TableCell => 0.0,
-                },
+            width,
             measurer,
             false,
             false,
@@ -309,6 +314,13 @@ pub(crate) fn fit_with_frame(
     })
 }
 
+fn slide_spacing(size: f64) -> Spacing {
+    Spacing {
+        kerned: size >= LEAST_KERNED_SIZE,
+        eighths: true,
+    }
+}
+
 fn add_native_marker(
     paragraph: &mut DrawingParagraph,
     measurer: &mut TextMeasurer<'_>,
@@ -324,9 +336,14 @@ fn add_native_marker(
         style.measurement = first.style.measurement.clone();
         style.color.clone_from(&first.style.color);
     }
+    let spacing = if slide {
+        slide_spacing(style.measurement.size_points)
+    } else {
+        Spacing::default()
+    };
     let mut prefix = Vec::new();
     let space = measurer
-        .measure(&style.measurement, " ", false)?
+        .measure(&style.measurement, " ", spacing)?
         .measurement;
     if paragraph.task.is_some() {
         let mut spacer = TextRun::new(" ", style.clone());
@@ -335,7 +352,7 @@ fn add_native_marker(
         prefix.push(spacer);
     } else if let Some(marker) = &paragraph.marker {
         let advance = measurer
-            .measure(&style.measurement, &marker.text, false)?
+            .measure(&style.measurement, &marker.text, spacing)?
             .measurement
             .layout_width;
         let hanging = if paragraph.style.first_line < 0.0 {

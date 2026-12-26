@@ -16,20 +16,20 @@
         "top": 0,
         "height": 43.199999999999996,
         "x": 0,
-        "width": 142.390625,
+        "width": 142.0625,
         "fragments": [
           {
             "text": "From ",
             "x": 0,
             "baseline": 33.0,
-            "advance": 87.203125,
+            "advance": 86.859375,
             "size": 36
           },
           {
             "text": "Lua",
-            "x": 87.203125,
+            "x": 86.859375,
             "baseline": 33.0,
-            "advance": 55.1875,
+            "advance": 55.203125,
             "size": 36
           }
         ]

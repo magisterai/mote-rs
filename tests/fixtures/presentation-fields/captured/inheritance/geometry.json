@@ -84,26 +84,26 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 261.74,
+        "x": 261.365,
         "width": 77.27,
         "fragments": [
           {
             "text": "October ",
-            "x": 261.74,
+            "x": 261.365,
             "baseline": 379.0,
             "advance": 38.35,
             "size": 10
           },
           {
             "text": "30, ",
-            "x": 300.09000000000003,
+            "x": 299.71500000000003,
             "baseline": 379.0,
             "advance": 16.68,
             "size": 10
           },
           {
             "text": "2026",
-            "x": 316.77,
+            "x": 316.395,
             "baseline": 379.0,
             "advance": 22.24,
             "size": 10
@@ -122,12 +122,12 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 551.99,
+        "x": 551.24,
         "width": 5.56,
         "fragments": [
           {
             "text": "1",
-            "x": 551.99,
+            "x": 551.24,
             "baseline": 379.0,
             "advance": 5.56,
             "size": 10
@@ -227,19 +227,19 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 277.03,
+        "x": 276.655,
         "width": 46.69,
         "fragments": [
           {
             "text": "Fixed ",
-            "x": 277.03,
+            "x": 276.655,
             "baseline": 379.0,
             "advance": 27.23,
             "size": 10
           },
           {
             "text": "date",
-            "x": 304.26,
+            "x": 303.885,
             "baseline": 379.0,
             "advance": 19.46,
             "size": 10
@@ -258,12 +258,12 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 551.99,
+        "x": 551.24,
         "width": 5.56,
         "fragments": [
           {
             "text": "2",
-            "x": 551.99,
+            "x": 551.24,
             "baseline": 379.0,
             "advance": 5.56,
             "size": 10
@@ -349,12 +349,12 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 551.99,
+        "x": 551.24,
         "width": 5.56,
         "fragments": [
           {
             "text": "3",
-            "x": 551.99,
+            "x": 551.24,
             "baseline": 379.0,
             "advance": 5.56,
             "size": 10
@@ -409,26 +409,26 @@
       "line": {
         "top": 370.0,
         "height": 12.0,
-        "x": 261.74,
+        "x": 261.365,
         "width": 77.27,
         "fragments": [
           {
             "text": "October ",
-            "x": 261.74,
+            "x": 261.365,
             "baseline": 379.0,
             "advance": 38.35,
             "size": 10
           },
           {
             "text": "30, ",
-            "x": 300.09000000000003,
+            "x": 299.71500000000003,
             "baseline": 379.0,
             "advance": 16.68,
             "size": 10
           },
           {
             "text": "2026",
-            "x": 316.77,
+            "x": 316.395,
             "baseline": 379.0,
             "advance": 22.24,
             "size": 10

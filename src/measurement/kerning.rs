@@ -7,13 +7,15 @@ use ttf_parser::{
 /// Pair positioning selected from the default Latin language system, falling
 /// back to the default script. This is character-pair measurement, not shaping.
 pub(super) struct Kerning<'font> {
-    pairs: Vec<PairAdjustment<'font>>,
+    /// The subtables of each lookup. The first that covers a pair adjusts it, and
+    /// the adjustments of several lookups add up.
+    lookups: Vec<Vec<PairAdjustment<'font>>>,
     legacy: Option<ttf_parser::kern::Subtable<'font>>,
 }
 
 impl<'font> Kerning<'font> {
     pub(super) fn new(face: &Face<'font>) -> Self {
-        let mut pairs = Vec::new();
+        let mut lookups = Vec::new();
         if let Some(table) = face.tables().gpos {
             let language = [b"latn", b"DFLT"].into_iter().find_map(|tag| {
                 table
@@ -37,11 +39,12 @@ impl<'font> Kerning<'font> {
                         if lookup.flags.0 & 0x0010 != 0 {
                             continue;
                         }
-                        for subtable_index in 0..lookup.subtables.len() {
-                            if let Some(HorizontalPair(pair)) = lookup.subtables.get(subtable_index)
-                            {
-                                pairs.push(pair);
-                            }
+                        let pairs: Vec<_> = (0..lookup.subtables.len())
+                            .filter_map(|index| lookup.subtables.get(index))
+                            .map(|HorizontalPair(pair)| pair)
+                            .collect();
+                        if !pairs.is_empty() {
+                            lookups.push(pairs);
                         }
                     }
                 }
@@ -53,37 +56,49 @@ impl<'font> Kerning<'font> {
             .filter(|data| data.get(..2) == Some(&[0, 0]) && data.get(8..10) == Some(&[0, 1]))
             .and_then(|_| face.tables().kern)
             .and_then(|table| table.subtables.into_iter().next());
-        Self { pairs, legacy }
+        Self { lookups, legacy }
+    }
+
+    /// Returns the adjustment of two letters whose formatting differs. PowerPoint
+    /// takes it from the older table of the font.
+    pub(super) fn across(&self, left: GlyphId, right: GlyphId) -> i16 {
+        match &self.legacy {
+            Some(table) => table.glyphs_kerning(left, right).unwrap_or(0),
+            None if self.lookups.is_empty() => 0,
+            None => self.adjustment(left, right),
+        }
     }
 
     pub(super) fn adjustment(&self, left: GlyphId, right: GlyphId) -> i16 {
-        for pair in &self.pairs {
-            let values = match pair {
-                PairAdjustment::Format1 { coverage, sets } => coverage
-                    .get(left)
-                    .and_then(|index| sets.get(index))
-                    .and_then(|set| set.get(right)),
-                PairAdjustment::Format2 {
-                    coverage,
-                    classes,
-                    matrix,
-                } => coverage
-                    .get(left)
-                    .and_then(|_| matrix.get((classes.0.get(left), classes.1.get(right)))),
-            };
-            if let Some((first, _)) = values {
-                return first.x_advance;
-            }
+        if self.lookups.is_empty() {
+            return self.across(left, right);
         }
-        if self.pairs.is_empty() {
-            return self
-                .legacy
-                .as_ref()
-                .and_then(|table| table.glyphs_kerning(left, right))
-                .unwrap_or(0);
-        }
-        0
+        self.lookups
+            .iter()
+            .filter_map(|pairs| {
+                pairs
+                    .iter()
+                    .find_map(|pair| advance_adjustment(pair, left, right))
+            })
+            .fold(0, i16::saturating_add)
     }
+}
+
+/// Returns nothing if the subtable does not cover the pair.
+fn advance_adjustment(pair: &PairAdjustment<'_>, left: GlyphId, right: GlyphId) -> Option<i16> {
+    let (first, _) = match pair {
+        PairAdjustment::Format1 { coverage, sets } => {
+            sets.get(coverage.get(left)?).and_then(|set| set.get(right))
+        }
+        PairAdjustment::Format2 {
+            coverage,
+            classes,
+            matrix,
+        } => coverage
+            .get(left)
+            .and_then(|_| matrix.get((classes.0.get(left), classes.1.get(right)))),
+    }?;
+    Some(first.x_advance)
 }
 
 struct HorizontalPair<'font>(PairAdjustment<'font>);

@@ -13,10 +13,10 @@
   "pdf_changed_pixels": 0,
   "files": {
     "geometry.json": "1a7c485bba0daf700402953f1ce96f3112d902be1af490be918e6496a1803381",
-    "reference-1.png": "bc3e890f748c133f2ed46dc68bbbf87e945cb0f040ea266febc72a9fd214b021",
-    "reference-2.png": "b437f89e58aae67e6e017ed485abd478372f78e6707f551aa36cb86b3263ae9f",
-    "reference-3.png": "a3fc184658effee809f0d795627b7c355edadad3b42e5c4f50880d7504eef731",
-    "reference-4.png": "a75b0926c3f50a3b8a0d541a367ca811423472608520094b693445eb95cd9e28"
+    "reference-1.png": "3e2b0c692e39f7970702237a652a761f9d4ab844c7c32fe721c7d164118f2013",
+    "reference-2.png": "436e5bbb6958bc0284612e7446c1226cb134eec663e733dbbdd4175e48e48cc2",
+    "reference-3.png": "1d5fd77a4647affb4b66f50d5b2bba6367f2e89ec259cc34526d3af945ae2495",
+    "reference-4.png": "e94163cf19379b90505d4ffb0121aea984d10e43d2ff28cafadfe53bfe19a232"
   },
   "geometry_font_discovery": "disabled",
   "raster_font_discovery": "installed",

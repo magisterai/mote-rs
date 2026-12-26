@@ -1,5 +1,5 @@
 use super::{LayoutError, LineBreak, LineOptions, TextRun};
-use crate::measurement::TextMeasurer;
+use crate::measurement::{MeasurementStyle, Spacing, TextMeasurer};
 use std::collections::BTreeSet;
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -13,18 +13,56 @@ pub(super) fn measure(
     measurer: &mut TextMeasurer<'_>,
     kerning: bool,
 ) -> Result<f64, LayoutError> {
-    let mut width = 0.0;
+    Ok(widths(runs, measurer, kerning)?.iter().sum())
+}
+
+/// Returns the spacing of a run, which may be kerned with the whole line.
+pub(super) fn spacing(run: &TextRun, kerning: bool) -> Spacing {
+    Spacing {
+        kerned: kerning || run.style.spacing.kerned,
+        ..run.style.spacing
+    }
+}
+
+/// Returns the advance of each run. That of a kerned run includes the pair of its
+/// last letter and the first letter of the next run.
+pub(super) fn widths<'runs>(
+    runs: impl IntoIterator<Item = &'runs TextRun>,
+    measurer: &mut TextMeasurer<'_>,
+    kerning: bool,
+) -> Result<Vec<f64>, LayoutError> {
+    let mut widths: Vec<f64> = Vec::new();
+    let mut previous: Option<&TextRun> = None;
     for run in runs {
-        width += if let Some(advance) = run.fixed_advance {
+        if let Some(previous) = previous
+            && let Some(width) = widths.last_mut()
+            && let Some(size) = run.style.kerned_size
+            && previous.style.kerned_size == Some(size)
+            && previous.fixed_advance.is_none()
+            && run.fixed_advance.is_none()
+            && previous.style.measurement.font == run.style.measurement.font
+            && previous.style.measurement.variant == run.style.measurement.variant
+            && let Some(left) = previous.text.chars().next_back()
+            && let Some(right) = run.text.chars().next()
+        {
+            let one_format = previous.style == run.style && previous.link == run.link;
+            let stated = MeasurementStyle {
+                size_points: size,
+                ..run.style.measurement.clone()
+            };
+            *width += measurer.pair(&stated, [left, right], one_format)?;
+        }
+        widths.push(if let Some(advance) = run.fixed_advance {
             advance
         } else {
             measurer
-                .measure(&run.style.measurement, &run.text, kerning)?
+                .measure(&run.style.measurement, &run.text, spacing(run, kerning))?
                 .measurement
                 .layout_width
-        };
+        });
+        previous = Some(run);
     }
-    Ok(width)
+    Ok(widths)
 }
 
 pub(super) fn join(runs: &[TextRun]) -> String {

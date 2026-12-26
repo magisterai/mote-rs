@@ -22,14 +22,14 @@
             "text": "Theme ",
             "x": 0,
             "baseline": 35.0,
-            "advance": 126.015625,
+            "advance": 126.0,
             "size": 36
           },
           {
             "text": "title",
-            "x": 126.015625,
+            "x": 126.0,
             "baseline": 35.0,
-            "advance": 63.984375,
+            "advance": 64.0,
             "size": 36
           }
         ]
@@ -47,46 +47,46 @@
         "top": 72,
         "height": 24.0,
         "x": 0,
-        "width": 167.21875,
+        "width": 167.0,
         "fragments": [
           {
             "text": "Body ",
             "x": 0,
             "baseline": 91.0,
-            "advance": 48.34375,
+            "advance": 48.375,
             "size": 20
           },
           {
             "text": "text ",
-            "x": 48.34375,
+            "x": 48.375,
             "baseline": 91.0,
-            "advance": 35,
+            "advance": 34.875,
             "size": 20
           },
           {
             "text": "and ",
-            "x": 83.34375,
+            "x": 83.25,
             "baseline": 91.0,
             "advance": 33.875,
             "size": 20
           },
           {
             "text": "a ",
-            "x": 117.21875,
+            "x": 117.125,
             "baseline": 91.0,
             "advance": 13.875,
             "size": 20
           },
           {
             "text": "link",
-            "x": 131.09375,
+            "x": 131.0,
             "baseline": 91.0,
-            "advance": 31.125,
+            "advance": 31.0,
             "size": 20
           },
           {
             "text": ".",
-            "x": 162.21875,
+            "x": 162.0,
             "baseline": 91.0,
             "advance": 5,
             "size": 20
@@ -102,8 +102,8 @@
     },
     {
       "kind": "decoration",
-      "start": 117.21875,
-      "end": 162.21875,
+      "start": 117.125,
+      "end": 162.0,
       "y": 93.5,
       "width": 1,
       "color": "CC5500",
@@ -152,21 +152,21 @@
       "line": {
         "top": 169.2,
         "height": 21.599999999999998,
-        "x": 408.78125,
-        "width": 95.96875,
+        "x": 408.0,
+        "width": 96.0,
         "fragments": [
           {
             "text": "Second ",
-            "x": 408.78125,
+            "x": 408.0,
             "baseline": 186.2,
-            "advance": 57.484375,
+            "advance": 57.5,
             "size": 18
           },
           {
             "text": "slide.",
-            "x": 466.265625,
+            "x": 465.5,
             "baseline": 186.2,
-            "advance": 38.484375,
+            "advance": 38.5,
             "size": 18
           }
         ]

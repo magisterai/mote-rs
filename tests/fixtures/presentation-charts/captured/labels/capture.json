@@ -306,10 +306,10 @@
   },
   "geometry_sha256": "8c98edb48629d9b781e835a3d1f6b02d408e605ed9ea2ef34584dea48f6766be",
   "native_png_files": {
-    "reference-1.png": "c5c3e1d83b7d68d88a11b0827d7d5273f46025fbf1613de5d0efc37707cab567",
-    "reference-2.png": "e82507fce3da275788d89b70e1922b3fba5b55a97c0b05e3eb2eb3e208a6daf0",
-    "reference-3.png": "1ee0963ab7fdccf39e3e4f58a6916fbd86477956ba28a2612a9551a0ac1da3e3",
-    "reference-4.png": "c492f069c55eeffbba07e51b1a3137be90dd430fc74ad02aba4a2ec0fc34bfaf"
+    "reference-1.png": "c2cb727d4e5b71f2d5cc65200d82c81354f5c80d3d2ce5a0e37c295dd2122b2f",
+    "reference-2.png": "b068516e416b9982a557ce90534adf960068b259880e31c4b5ee420b54956b9b",
+    "reference-3.png": "363e708844012595ad853f792f271f076f4d9f7eeeb642b92e190743136be80c",
+    "reference-4.png": "4f91501981cfcc39a13182b07d807b3e2755afbc21e14dd94e35e306f744aebb"
   },
   "native_pdf_comparison": [
     {

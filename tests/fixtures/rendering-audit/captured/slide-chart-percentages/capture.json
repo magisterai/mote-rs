@@ -127,21 +127,21 @@
   "pages": [
     {
       "path": "reference-1.png",
-      "sha256": "71716ff3eedbd1b2f693614db635bc7b8d30490f1df65e4ce0970eece1deeeff",
+      "sha256": "c9fb123730fa1316b2104004df4f4b4ad8c114ce470b81778be184b25970822b",
       "maximum": 47,
       "mean": 1.095,
       "outliers": 0
     },
     {
       "path": "reference-2.png",
-      "sha256": "dec4715217e55648a95e4ae227f256f56df7072317b44c2f453c4fa62d6d2a3e",
+      "sha256": "1c9bfb542275bec4923412ae77fa1550b1df6aae1a2347f0e098d36b5fccb8ae",
       "maximum": 49,
       "mean": 1.185,
       "outliers": 0
     },
     {
       "path": "reference-3.png",
-      "sha256": "0b8efbe40e29ec31837b2b29c3210dfe76b88a7631dc01d2cbdd457a89f6d747",
+      "sha256": "6553264cba469678c26ad7773362635bf76c8bb7b54e73e666ccb57d1322a925",
       "maximum": 47,
       "mean": 0.935,
       "outliers": 0

@@ -1,5 +1,6 @@
 use super::{
-    CoreFont, FontResolver, FontRules, FontVariant, MeasurementError, OpenTypeFont, TextMeasurement,
+    CoreFont, FontResolver, FontRules, FontVariant, MeasurementError, OpenTypeFont, Spacing,
+    TextMeasurement,
 };
 use crate::{
     model::{Document, Value},
@@ -66,11 +67,14 @@ pub struct TextMeasurer<'source> {
     /// text. Layout measures the same words many times, and a font file is
     /// parsed anew for each measurement that is not found here.
     measurements: BTreeMap<MeasurementKey, TextMeasurement>,
+    /// The distances of letters whose formatting differs.
+    pairs: BTreeMap<PairKey, f64>,
     math_font: Option<Option<FontSelection>>,
     warnings: BTreeSet<String>,
 }
 
-type MeasurementKey = (String, FontVariant, u64, bool, String);
+type MeasurementKey = (String, FontVariant, u64, Spacing, String);
+type PairKey = (String, FontVariant, u64, [char; 2]);
 
 /// Bounds the memory of the measurement cache, which is emptied when full.
 const MEASUREMENT_CACHE_LIMIT: usize = 200_000;
@@ -87,6 +91,7 @@ impl<'source> TextMeasurer<'source> {
             resolver: CachingAssetResolver::new(resolver),
             selections: BTreeMap::new(),
             measurements: BTreeMap::new(),
+            pairs: BTreeMap::new(),
             font_resolver: None,
             font_data: RefCell::new(BTreeMap::new()),
             math_font: None,
@@ -99,6 +104,7 @@ impl<'source> TextMeasurer<'source> {
         self.font_resolver = Some(resolver);
         self.selections.clear();
         self.measurements.clear();
+        self.pairs.clear();
         self.math_font = None;
         self
     }
@@ -146,14 +152,15 @@ impl<'source> TextMeasurer<'source> {
         &mut self,
         style: &MeasurementStyle,
         text: &str,
-        layout_kerning: bool,
+        spacing: impl Into<Spacing>,
     ) -> Result<MeasuredText, MeasurementError> {
+        let spacing = spacing.into();
         let font = self.resolve(&style.font, style.variant);
         let key = (
             style.font.clone(),
             style.variant,
             style.size_points.to_bits(),
-            layout_kerning,
+            spacing,
             text.to_owned(),
         );
         if let Some(measurement) = self.measurements.get(&key) {
@@ -163,9 +170,7 @@ impl<'source> TextMeasurer<'source> {
             });
         }
         let mut measurement = match &font.bytes {
-            Some(bytes) => {
-                OpenTypeFont::parse(bytes)?.measure(text, style.size_points, layout_kerning)?
-            }
+            Some(bytes) => OpenTypeFont::parse(bytes)?.measure(text, style.size_points, spacing)?,
             None => font.core.measure(text, style.size_points, style.variant)?,
         };
         if let Some(rules) = FontRules::of_office(
@@ -180,6 +185,39 @@ impl<'source> TextMeasurer<'source> {
         }
         self.measurements.insert(key, measurement.clone());
         Ok(MeasuredText { font, measurement })
+    }
+
+    /// Returns the distance in points by which a font moves one letter towards
+    /// another, negative where they come closer. Letters of one format take the
+    /// pairs of a word.
+    pub(crate) fn pair(
+        &mut self,
+        style: &MeasurementStyle,
+        letters: [char; 2],
+        one_format: bool,
+    ) -> Result<f64, MeasurementError> {
+        if one_format {
+            let text: String = letters.into_iter().collect();
+            let measured = self.measure(style, &text, false)?.measurement;
+            return Ok(measured.paint_width - measured.layout_width);
+        }
+        let key = (
+            style.font.clone(),
+            style.variant,
+            style.size_points.to_bits(),
+            letters,
+        );
+        if let Some(distance) = self.pairs.get(&key) {
+            return Ok(*distance);
+        }
+        let distance = match &self.resolve(&style.font, style.variant).bytes {
+            Some(bytes) => {
+                OpenTypeFont::parse(bytes)?.across(letters[0], letters[1], style.size_points)
+            }
+            None => 0.0,
+        };
+        self.pairs.insert(key, distance);
+        Ok(distance)
     }
 
     fn resolve_uncached(&self, name: &str, variant: FontVariant) -> FontSelection {

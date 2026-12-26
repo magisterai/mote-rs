@@ -369,10 +369,10 @@ fn paint_line(
         let size = fragment.style.measurement.size_points * scale;
         let outline_scale = (size * 64.0).round() / 64.0 / f64::from(face.units_per_em());
         let baseline = (fragment.baseline * scale).round();
-        let origin = (fragment.x * scale).round();
+        let origin = fragment.x * scale;
         let brush = paint(&fragment.style.color, true)?;
         let synthetic_bold = fragment.synthetic_bold();
-        for placement in glyphs::placements(&face, &fragment.text, size, fragment.kerned)? {
+        for placement in glyphs::placements(&face, &fragment.text, size, scale, fragment.spacing)? {
             let mut outline = Outline {
                 path: PathBuilder::new(),
                 scale: outline_scale,

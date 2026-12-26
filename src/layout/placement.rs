@@ -86,17 +86,7 @@ pub(super) fn place(
         }
         position += run.text.len();
     }
-    let mut widths = Vec::new();
-    for (run, _) in &fragments {
-        widths.push(if let Some(advance) = run.fixed_advance {
-            advance
-        } else {
-            measurer
-                .measure(&run.style.measurement, &run.text, kerning)?
-                .measurement
-                .layout_width
-        });
-    }
+    let widths = wrapping::widths(fragments.iter().map(|(run, _)| run), measurer, kerning)?;
     let (fragments, widths) = match tab_stops {
         Some(tab_stops) => resolve_tabs(fragments, widths, frame, tab_stops, measurer)?,
         None => (fragments, widths),
