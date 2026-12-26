@@ -45,6 +45,7 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
             "default_font",
             "default_size",
             "language",
+            "layout",
         ],
         "document",
         &mut warnings,

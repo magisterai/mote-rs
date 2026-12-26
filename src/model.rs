@@ -143,6 +143,8 @@ impl Document {
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Presentation {
+    /// Whether the source declares a presentation, with or without properties.
+    pub declared: bool,
     /// Source of the current deck background, independent of later size updates.
     pub background_source_name: Option<std::ffi::OsString>,
     pub properties: Properties,

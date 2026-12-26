@@ -399,38 +399,42 @@
     },
     {
       "example": "document-configuration/1",
-      "model": "document-configuration-1"
+      "model": "document-layout"
     },
     {
       "example": "document-configuration/2",
-      "model": "document-configuration-2"
+      "model": "document-configuration-1"
     },
     {
       "example": "document-configuration/3",
+      "model": "document-configuration-2"
+    },
+    {
+      "example": "document-configuration/4",
       "diagnostic": "no content body",
       "invalid": "Document declarations do not accept bodies."
     },
     {
-      "example": "document-configuration/4",
+      "example": "document-configuration/5",
       "diagnostic": "page_size is not supported",
       "invalid": "Page size belongs in the page object."
     },
     {
-      "example": "document-configuration/5",
+      "example": "document-configuration/6",
       "diagnostic": "page.orientation must be one of",
       "invalid": "Orientation must be portrait or landscape."
     },
     {
-      "example": "document-configuration/6",
+      "example": "document-configuration/7",
       "diagnostic": "margin.top must be a non-negative length",
       "invalid": "Margins must not be negative."
     },
     {
-      "example": "document-configuration/7",
+      "example": "document-configuration/8",
       "model": "document-columns"
     },
     {
-      "example": "document-configuration/8",
+      "example": "document-configuration/9",
       "model": "document-defaults"
     },
     {
@@ -624,19 +628,23 @@
     },
     {
       "example": "presentations/3",
-      "model": "presentation-example-1"
+      "model": "document-beside-presentation"
     },
     {
       "example": "presentations/4",
-      "model": "presentation-example-2"
+      "model": "presentation-example-1"
     },
     {
       "example": "presentations/5",
+      "model": "presentation-example-2"
+    },
+    {
+      "example": "presentations/6",
       "lua": true,
       "model": "presentation-example-3"
     },
     {
-      "example": "presentations/6",
+      "example": "presentations/7",
       "diagnostic": "slide cannot mix",
       "invalid": "An explicit slide cannot combine positioned boxes with loose content."
     },
@@ -738,11 +746,11 @@
       "model": "annotations-1"
     },
     {
-      "example": "presentations/7",
+      "example": "presentations/8",
       "model": "presentations-groups"
     },
     {
-      "example": "presentations/8",
+      "example": "presentations/9",
       "model": "presentations-animation"
     }
   ],
@@ -13030,6 +13038,128 @@
               },
               "category": "block",
               "kind": "shape"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "document-layout": {
+      "columns": {},
+      "content": [],
+      "document": {
+        "layout": "document"
+      },
+      "margin": {},
+      "page": {}
+    },
+    "document-beside-presentation": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Report"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text is the document."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "This slide belongs to the presentation."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "slide"
+        }
+      ],
+      "document": {
+        "layout": "document"
+      },
+      "margin": {},
+      "page": {},
+      "presentation": {
+        "properties": {
+          "size": "wide"
+        },
+        "size": {
+          "properties": {
+            "size": "wide"
+          }
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "level": 1.0,
+                "marker": "#"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Report"
+                }
+              ],
+              "kind": "heading"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "This text is the document."
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "This slide belongs to the presentation."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "slide"
             }
           ],
           "footer_properties": {},

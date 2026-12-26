@@ -10,9 +10,10 @@ use crate::{
     layout::{DocumentTextPlan, LayoutError, plan_document_with_images},
     measurement::{FontResolver, MeasurementError, SystemFontResolver, TextMeasurer},
     model::Document,
+    presentation::omission,
     source::AssetResolver,
 };
-use std::{ffi::OsStr, fmt};
+use std::{borrow::Cow, ffi::OsStr, fmt};
 
 #[derive(Debug)]
 pub enum RenderError {
@@ -79,13 +80,28 @@ pub fn plan_with_fonts(
     )
 }
 
-/// Automatic mode selects slides only for an explicit presentation declaration.
+/// Automatic mode follows the source, as [`LayoutMode::of`] states. Document mode
+/// leaves out the slides of the source.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum LayoutMode {
     #[default]
     Automatic,
     Document,
     Presentation,
+}
+impl LayoutMode {
+    /// Returns the layout that the document configuration states, or else that
+    /// of a declared presentation, or else that of a document without slides.
+    /// Explicit slides alone select no layout.
+    pub fn of(document: &Document) -> Option<Self> {
+        match crate::properties::text(&document.properties, "layout").as_str() {
+            "document" => Some(Self::Document),
+            "presentation" => Some(Self::Presentation),
+            _ if document.presentation.declared => Some(Self::Presentation),
+            _ if omission::count(&document.content) == 0 => Some(Self::Document),
+            _ => None,
+        }
+    }
 }
 pub fn plan_with_layout(
     document: &Document,
@@ -103,10 +119,26 @@ pub fn plan_with_layout_and_fonts(
     mode: LayoutMode,
     fonts: Option<&dyn FontResolver>,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+    let mode = match mode {
+        LayoutMode::Automatic => LayoutMode::of(document).ok_or_else(|| {
+            RenderError::Invalid(
+                "a layout is required, since the source holds slides but declares no \
+                 presentation: state --layout document or --layout presentation, or state \
+                 #document(layout = ...) or declare #presentation() in the source"
+                    .into(),
+            )
+        })?,
+        stated => stated,
+    };
+    let presentation = mode == LayoutMode::Presentation;
+    let (document, omission) = if presentation {
+        (Cow::Borrowed(document), None)
+    } else {
+        omission::without_slides(document)
+    };
+    let document = document.as_ref();
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
-    let presentation = mode == LayoutMode::Presentation
-        || (mode == LayoutMode::Automatic && !document.presentation.properties.is_empty());
     let mut measurer = TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
@@ -126,6 +158,7 @@ pub fn plan_with_layout_and_fonts(
         images.prepare_all(&document.content);
         let output = plan_document_with_images(document, &mut measurer, &images)?;
         let mut warnings = support::warnings(document);
+        warnings.extend(omission);
         warnings.extend(
             images
                 .warnings

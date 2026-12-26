@@ -75,12 +75,15 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
 }
 pub(super) fn warnings(document: &Document, slides: &[Element]) -> BTreeSet<String> {
     let mut warnings = BTreeSet::new();
-    unknown(
-        &document.properties,
-        &["title", "default_font"],
-        "document",
-        &mut warnings,
-    );
+    // What a stated document declares is meant for its pages.
+    if !super::omission::is_stated_document(document) {
+        unknown(
+            &document.properties,
+            &["title", "default_font", "layout"],
+            "document",
+            &mut warnings,
+        );
+    }
     for (name, font) in &document.fonts {
         unknown(
             &font.properties,

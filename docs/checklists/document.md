@@ -6,6 +6,8 @@
 
 - [x] Named arguments only, no body; produce no visible content node.
 - [x] Document-wide configuration; repeated calls merge page and margin fields.
+- [x] `layout`: document or presentation; selects the layout of PDF and PNG output,
+  and with `document` keeps the text of the source out of a deck of explicit slides.
 - [x] `page.size`: named paper size; `page.width` and `page.height`: non-negative lengths; `page.orientation`: portrait or landscape.
 - [x] `margin.top`, `right`, `bottom`, `left`, `header`, `footer`, `gutter`: non-negative lengths.
 - [x] Retain authored arguments separately from normalized geometry in JSON.

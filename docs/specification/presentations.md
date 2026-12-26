@@ -114,11 +114,41 @@ A short introduction.
 The divider started this slide.
 ```
 
-PPTX always selects presentation mode. Native PDF/PNG selects it through an
-explicit presentation configuration or the caller's `presentation` layout mode.
-Bare Markdown in automatic or document mode stays an ordinary document; headings
-do not select a deck implicitly. A divider currently has no native document
-painting behavior and reports unsupported content in document mode.
+### Documents and slides in one source
+
+One source may hold a document and a presentation. DOCX is made of the document
+and PPTX of the presentation. The layout of native PDF/PNG is the first of these
+that applies:
+
+1. the layout mode of the caller, `document` or `presentation`;
+2. the `layout` that [`document`](document-configuration.md#layout) states;
+3. the presentation layout, if the source declares a `presentation`, with or
+   without arguments;
+4. the document layout, if the source holds no explicit slide.
+
+A source to which none applies holds explicit slides, and output reports an error
+that a layout is required. Bare Markdown is therefore an ordinary document:
+headings do not select a deck implicitly, and a divider is a rule across the text.
+
+A document consists of what stands outside the explicit slides, as if the slides
+were deleted from the source, and disregards the presentation declaration. A
+warning states the number of slides left out.
+
+A presentation consists of the explicit slides and of the implicit slides between
+them. If the source states `layout = "document"` and holds explicit slides, it
+consists of the explicit slides alone, and a warning states that the text is left
+out.
+
+```mote
+#document(layout = "document")
+#presentation(size = "wide")
+
+# Report
+
+This text is the document.
+
+#slide[This slide belongs to the presentation.]
+```
 
 Continue with [Named presentation layouts](presentation-layouts.md) for slots and reusable geometry.
 

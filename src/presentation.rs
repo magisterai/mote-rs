@@ -5,6 +5,7 @@ pub(crate) mod backgrounds;
 pub(crate) mod fields;
 pub(crate) mod images;
 pub(crate) mod layouts;
+pub(crate) mod omission;
 mod segmentation;
 mod stacks;
 pub(crate) mod support;
@@ -78,7 +79,9 @@ impl Deck {
                 ));
             }
         }
-        let mut slides = segmentation::slides(&document.content);
+        let (content, omission) = omission::without_text(document);
+        warnings.extend(omission);
+        let mut slides = segmentation::slides(&content);
         if slides.is_empty() {
             slides.push(Element {
                 source_name: None,

@@ -13,6 +13,17 @@ later or inside an evaluated body, as with font and style declarations.
 model. Repeated declarations merge their fields: a later field replaces the same
 field, while other earlier fields survive. This does not change earlier text.
 
+## Layout
+
+`layout` is exactly `"document"` or `"presentation"`. It states what a source is
+that may be read as either, and [selects the layout](presentations.md#documents-and-slides-in-one-source)
+of PDF and PNG output. An omitted layout stays omitted in the model, and follows
+from the presentation declaration and the slides of the source.
+
+```mote
+#document(layout = "document")
+```
+
 ## Page size and orientation
 
 `page.size` names a paper size. The supported names are `letter` (also

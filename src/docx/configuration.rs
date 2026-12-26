@@ -21,6 +21,7 @@ pub(super) fn section_geometry(
             "default_font",
             "default_size",
             "language",
+            "layout",
         ],
         "document",
     );

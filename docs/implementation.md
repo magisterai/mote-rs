@@ -831,6 +831,9 @@ the same geometry with deck theme colors and fonts.
 `pptx::emit_with_assets` generates editable slides with positioned text, pictures,
 tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
 once in `presentation`; editable serializers and native layout consume that state.
+`presentation::omission` divides a source that holds a document and slides: DOCX
+and the native document layout take the document without its slides, and the deck
+takes the explicit slides alone where the source states that it is a document.
 Shape XML, chart workbooks, image resources, font measurement and native painters
 reuse the document components. Text fitting computes shrink ratios and resized
 heights before serializing editable boxes. Source-relative font assets and image

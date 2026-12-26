@@ -53,20 +53,20 @@ fn presentation_declarations_slides_and_boxes_match_captured_models() {
         normalize_numbers(&mut actual);
         normalize_numbers(&mut expected);
         assert_eq!(actual, expected, "{case}");
-        assert!(
-            mote::docx::emit(&document).is_err(),
-            "{case} has no document output mapping"
-        );
-        assert!(
-            mote::render::plan_with_layout(
-                &document,
-                &resolver,
-                None,
-                mote::render::LayoutMode::Document
-            )
-            .is_err(),
-            "{case} needs presentation layout"
-        );
+        let slides = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+        let pages = mote::render::plan_with_layout(
+            &document,
+            &resolver,
+            None,
+            mote::render::LayoutMode::Document,
+        )
+        .unwrap();
+        for warnings in [slides.warnings, pages.warnings] {
+            assert!(
+                warnings.iter().any(|warning| warning.contains("left out")),
+                "{case}: a document leaves out the slides: {warnings:?}"
+            );
+        }
     }
 }
 
@@ -103,8 +103,140 @@ fn presentation_signatures_and_content_boundaries_are_explicit() {
     let document = mote::compile("#slide[] #slide[#box(position={width=1,height=1})[]]").unwrap();
     assert_eq!(document.warnings.len(), 2);
     let plain = mote::compile("#presentation()Plain text.").unwrap();
-    assert!(plain.presentation.properties.is_empty());
-    assert!(mote::docx::emit(&plain).is_ok());
+    assert!(plain.presentation.declared && plain.presentation.properties.is_empty());
+    assert_eq!(
+        plain.content.len(),
+        1,
+        "the text is no body of the declaration"
+    );
+}
+
+#[test]
+fn a_declaration_without_arguments_declares_a_presentation() {
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let deck = "# One\n\nText.\n\n# Two\n\n#slide[Three]";
+    for declaration in ["#presentation()", "#presentation(size='wide')"] {
+        let document = mote::compile(&format!("{declaration}\n{deck}")).unwrap();
+        let planned = mote::render::plan(&document, &resolver, None)
+            .unwrap()
+            .output;
+        assert_eq!(planned.pages.len(), 3, "{declaration}");
+        assert_eq!(
+            (planned.geometry.width, planned.geometry.height),
+            (960.0, 540.0),
+            "{declaration}"
+        );
+        let model: Value = serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
+        assert!(model.get("presentation").is_some(), "{declaration}");
+    }
+}
+
+#[test]
+fn a_source_states_or_implies_its_layout() {
+    use mote::render::LayoutMode::{self, Document, Presentation};
+    for (source, layout) in [
+        ("Text", Some(Document)),
+        ("Text\n\n#slide[Text]", None),
+        ("#presentation()\nText", Some(Presentation)),
+        ("#document(layout='presentation')\nText", Some(Presentation)),
+        (
+            "#document(layout='document')\n#presentation()\n#slide[Text]",
+            Some(Document),
+        ),
+        (
+            "#document(layout='document')\n#document(layout='presentation')",
+            Some(Presentation),
+        ),
+    ] {
+        let document = mote::compile(source).unwrap();
+        assert_eq!(LayoutMode::of(&document), layout, "{source}");
+        let resolver = FileAssetResolver::new(".").unwrap();
+        let widths = [(Document, 612.0), (Presentation, 960.0)];
+        for (mode, width) in widths {
+            let planned = mote::render::plan_with_layout(&document, &resolver, None, mode).unwrap();
+            assert_eq!(planned.output.geometry.width, width, "{source}: {mode:?}");
+        }
+        let planned = mote::render::plan(&document, &resolver, None);
+        match layout {
+            Some(layout) => {
+                let width = widths
+                    .into_iter()
+                    .find(|(mode, _)| *mode == layout)
+                    .unwrap()
+                    .1;
+                let planned = planned.unwrap();
+                assert_eq!(planned.output.geometry.width, width, "{source}");
+                let is_unknown = |warning: &String| warning.contains("document.layout");
+                assert!(!planned.warnings.iter().any(is_unknown), "{source}");
+            }
+            None => {
+                let error = planned.unwrap_err().to_string();
+                for remedy in ["--layout", "#document(layout", "#presentation()"] {
+                    assert!(error.contains(remedy), "{error}");
+                }
+            }
+        }
+    }
+    assert!(mote::compile("#document(layout='slides')").is_err());
+}
+
+/// The text of a stated document forms no slides beside explicit ones.
+#[test]
+fn a_presentation_leaves_out_the_text_of_a_stated_document() {
+    const SLIDES: &str = "#slide[One]\n\n@\n\n#slide[Two]";
+    const OMISSION: &str = "the text of the document is left out of the presentation";
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let pages = |document| {
+        let mode = mote::render::LayoutMode::Presentation;
+        let planned = mote::render::plan_with_layout(document, &resolver, None, mode).unwrap();
+        let package = mote::pptx::emit_with_warnings(document).unwrap();
+        assert_eq!(planned.warnings, package.warnings);
+        (planned.output.pages, package.bytes, package.warnings)
+    };
+    let stated = "#document(layout='document',margin={top=inch(2)})\n";
+    let text = "# Report\n\nText.[^1]\n\n[^1]: A note.";
+    let mixed = mote::compile(&format!("{stated}{}", SLIDES.replace('@', text))).unwrap();
+    let alone = mote::compile(&SLIDES.replace('@', "")).unwrap();
+    let (mixed, alone) = (pages(&mixed), pages(&alone));
+    assert_eq!((mixed.0, mixed.1), (alone.0, alone.1));
+    assert_eq!((mixed.2, alone.2), (vec![OMISSION.to_owned()], vec![]));
+    // Without explicit slides the text is all that there is to show.
+    let text = mote::compile(&format!("{stated}# One\n\n# Two")).unwrap();
+    let (slides, _, warnings) = pages(&text);
+    assert_eq!((slides.len(), warnings.len()), (2, 0));
+}
+
+/// The document of a source is what remains when its slides are deleted.
+#[test]
+fn a_document_disregards_the_deck_of_its_source() {
+    const SLIDE: &str = "#slide[#box(position={width=inch(4),height=inch(1)})[\
+                         #image(src='absent.png')]]";
+    let resolver = FileAssetResolver::new(".").unwrap();
+    for source in [
+        "# Report\n\nText.[^1]\n\n@\n\nMore.\n\n[^1]: A note.",
+        "@\n\n# Report\n\n@",
+        "#section[\nText.\n\n@\n\nMore.\n]",
+        "- One\n\n@\n\n- Two",
+        "@",
+    ] {
+        let mixed = format!("#presentation(size='wide')\n{}", source.replace('@', SLIDE));
+        let mixed = mote::compile(&mixed).unwrap();
+        let alone = mote::compile(&source.replace('@', "")).unwrap();
+        let count = source.matches('@').count();
+        let omission = match count {
+            1 => "1 slide is left out of the document".to_owned(),
+            _ => format!("{count} slides are left out of the document"),
+        };
+        let emit = |document| mote::docx::emit_with_assets(document, &resolver, None).unwrap();
+        assert_eq!(emit(&mixed).bytes, emit(&alone).bytes, "{source}");
+        assert_eq!(emit(&mixed).warnings, [omission.as_str()], "{source}");
+        let plan = |document| {
+            let mode = mote::render::LayoutMode::Document;
+            mote::render::plan_with_layout(document, &resolver, None, mode).unwrap()
+        };
+        assert_eq!(plan(&mixed).output, plan(&alone).output, "{source}");
+        assert_eq!(plan(&mixed).warnings, [omission.as_str()], "{source}");
+    }
 }
 
 #[test]

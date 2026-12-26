@@ -48,6 +48,10 @@ pub(super) fn apply(
             "columns" => {
                 apply_columns(&mut document.columns, argument.value.clone(), location)?;
             }
+            "layout" => {
+                let choices = ["document", "presentation"];
+                normalize_enum(argument.value.clone(), location, "layout", &choices)?;
+            }
             _ => {}
         }
         if name.starts_with("default_") || name == "language" {

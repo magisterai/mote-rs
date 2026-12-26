@@ -99,17 +99,17 @@ pub fn emit_with_assets(
     resolver: &dyn crate::source::AssetResolver,
     source_name: Option<&std::ffi::OsStr>,
 ) -> Result<GeneratedPackage, Error> {
+    let (document, omission) = crate::presentation::omission::without_slides(document);
+    let document = document.as_ref();
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
-    if !document.presentation.properties.is_empty() {
-        return Err(Error::Unsupported("presentation declarations".into()));
-    }
     diagnostics::begin();
     let styles = styles::Styles::new(document)?;
     let font_table = fonts::write_table(document)?;
     let styles_xml = styles.write()?;
     let mut state = document::DocumentState::default();
     state.resources.warnings = diagnostics::collect(document);
+    state.resources.warnings.extend(omission);
     state.resources.anchors = crate::references::Catalog::build(document);
     state.resources.images = crate::media::ImageCatalog::load(document, resolver, source_name);
     let body = document::write_document(document, &styles, &mut state)?;

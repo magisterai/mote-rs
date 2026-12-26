@@ -21,6 +21,9 @@
   image/table frames in which an image keeps its proportion, shared fitting and page-size-aware geometry.
 - [x] Implicit top-level Markdown slide separators and heading boundaries in
   presentation mode; explicit slides mixed with implicit segments.
+- [x] A document leaves out the explicit slides of its source and states their
+  number in a warning, in DOCX and in the native document layout. A source of
+  `layout = "document"` keeps its text out of the deck in the same way.
 
 Output supports explicit slides with positioned text, pictures, tables, shapes,
 connectors, [groups](group.md) and charts, plus automatic text, image, table and chart layout. Built-in and custom named layouts are supported.

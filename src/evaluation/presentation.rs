@@ -94,6 +94,7 @@ pub(super) fn apply(
         state.presentation.background_source_name = state.source_name().map(ToOwned::to_owned);
     }
     let presentation = &mut state.presentation;
+    presentation.declared = true;
     if let Some(value) = normalized.get("size") {
         presentation
             .size_properties

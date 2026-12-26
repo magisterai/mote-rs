@@ -21,12 +21,16 @@ pub fn plan_document_text(
     fn has_images(content: &[crate::model::Content]) -> bool {
         content.iter().any(|node|matches!(node,crate::model::Content::Element(element) if element.kind==ElementKind::Image || has_images(&element.children)))
     }
+    let (document, omission) = crate::presentation::omission::without_slides(document);
     if has_images(&document.content) {
         return Err(LayoutError::Unsupported(
             "image layout requires asset-aware render planning".into(),
         ));
     }
-    plan_document_with_images(document, measurer, &crate::media::ImageCatalog::default())
+    let images = crate::media::ImageCatalog::default();
+    let mut plan = plan_document_with_images(&document, measurer, &images)?;
+    plan.warnings.extend(omission);
+    Ok(plan)
 }
 
 pub(crate) fn plan_document_with_images(
@@ -34,11 +38,6 @@ pub(crate) fn plan_document_with_images(
     measurer: &mut TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
 ) -> Result<DocumentTextPlan, LayoutError> {
-    if !document.presentation.properties.is_empty() {
-        return Err(LayoutError::Unsupported(
-            "presentation output is not yet supported".into(),
-        ));
-    }
     super::sections::plan(document, measurer, images)
 }
 

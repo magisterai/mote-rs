@@ -2,6 +2,9 @@
   "page": {},
   "margin": {},
   "columns": {},
+  "presentation": {
+    "size": {}
+  },
   "fonts": [
     {
       "name": "body",
