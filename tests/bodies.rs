@@ -323,3 +323,75 @@ fn a_plan_tells_the_pages_without_a_body() {
     assert_eq!(without_body("#document(body=false)"), [true]);
     assert!(without_body("").is_empty());
 }
+
+/// Each text of a page without a body has the font, the size and the color of the
+/// styles of its document, and the measures of a slide where none is stated.
+#[test]
+fn the_styles_of_a_document_reach_all_text_of_its_pages() {
+    let looks = |declarations: &str| {
+        let content = "Paragraph\n\n- Item\n\n# Head\n\n#shape(position={x=pt(9),y=pt(9),width=pt(99),height=pt(40)})[- Shape]";
+        let (plan, warnings) = planned(&format!(
+            "{declarations}\n\n#section(body=false)[{content}]"
+        ));
+        assert!(warnings.is_empty(), "{warnings:?}");
+        let fragments = plan.pages[0]
+            .lines
+            .iter()
+            .flat_map(|line| &line.line.fragments);
+        fragments
+            .filter(|fragment| !fragment.text.trim().is_empty())
+            .map(|fragment| {
+                let style = &fragment.style;
+                (
+                    fragment.text.trim().to_owned(),
+                    style.measurement.size_points,
+                    style.color.clone(),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    let size = |looks: &[(String, f64, String)], text: &str| {
+        looks
+            .iter()
+            .find(|(shown, ..)| shown == text)
+            .unwrap_or_else(|| panic!("{text} in {looks:?}"))
+            .1
+    };
+    let styled = looks("#style \"Normal\" (run={size=pt(22),color='#cc0000'})");
+    assert!(
+        styled
+            .iter()
+            .all(|(_, _, color)| color.eq_ignore_ascii_case("CC0000")),
+        "{styled:?}"
+    );
+    let bare = looks("");
+    for (text, stated, unstated) in [
+        ("Paragraph", 22.0, 18.0),
+        ("Item", 22.0, 18.0),
+        ("Shape", 22.0, 18.0),
+        ("Head", 36.0, 36.0),
+    ] {
+        assert_eq!(
+            (size(&styled, text), size(&bare, text)),
+            (stated, unstated),
+            "{text}"
+        );
+    }
+    assert_eq!(size(&looks("#document(default_size=pt(14))"), "Item"), 14.0);
+}
+
+#[test]
+fn a_document_and_a_section_give_their_pages_a_background_and_a_layout() {
+    let slots = "#box(slot='title')[A]#box(slot='left')[B]#box(slot='right')[C]";
+    for source in [
+        format!("#document(body=false,background='#eef5ea',layout='two_column')\n{slots}"),
+        format!("#section(body=false,background='#eef5ea',layout='two_column')[{slots}]"),
+    ] {
+        let (plan, warnings) = planned(&source);
+        assert!(warnings.is_empty(), "{warnings:?}");
+        assert_eq!(text(&plan), [["A", "B", "C"]]);
+        let word = mote::docx::emit(&mote::compile(&source).unwrap()).unwrap();
+        assert!(part(&word, "word/header1.xml").contains("EEF5EA"));
+    }
+    assert!(mote::compile("#section(body=false)[#box(slot='title')[A]]").is_err());
+}

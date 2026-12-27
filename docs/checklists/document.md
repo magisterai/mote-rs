@@ -9,7 +9,8 @@
 - [x] `body`: boolean; false for [pages on which each thing stands where it is
   put](../specification/pages.md). A section may state its own.
 - [x] `background`: color or `color`, `src`, `fit` property table, on pages without
-  a body.
+  a body; `name`, `layout`, `duration` and `advance_after` as in a
+  [section](section.md).
 - [x] `page.size`: named paper size; `page.width` and `page.height`: non-negative lengths; `page.orientation`: portrait or landscape.
 - [x] `margin.top`, `right`, `bottom`, `left`, `header`, `footer`, `gutter`: non-negative lengths.
 - [x] Retain authored arguments separately from normalized geometry in JSON.

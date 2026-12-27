@@ -183,7 +183,12 @@ impl Deck {
                 area: Some(pages::area(&geometry)),
             });
         }
-        Self::build(document, drafts, "custom", Vec::new(), measurer)
+        let theme = if pages::is_deck(document) {
+            Theme::resolve(document)
+        } else {
+            Theme::of_styles(document)
+        };
+        Self::build(document, theme, drafts, "custom", Vec::new(), measurer)
     }
 
     fn of_segments(
@@ -228,17 +233,18 @@ impl Deck {
         };
         let drafts = slides.into_iter().map(draft).collect();
         warnings.extend(support::document_warnings(document));
-        Self::build(document, drafts, size_type, warnings, measurer)
+        let theme = Theme::resolve(document);
+        Self::build(document, theme, drafts, size_type, warnings, measurer)
     }
 
     fn build(
         document: &Document,
+        theme: Theme,
         drafts: Vec<Draft>,
         size_type: &'static str,
         mut warnings: Vec<String>,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<Self, String> {
-        let theme = Theme::resolve(document);
         let mut places = Vec::new();
         let mut slides = Vec::new();
         for Draft {
@@ -408,8 +414,42 @@ pub(crate) struct Theme {
     pub colors: [String; 12],
     pub heading: String,
     pub body: String,
+    /// The size of text where a style of the document states one, in points.
+    pub size: Option<f64>,
 }
 impl Theme {
+    /// The theme of the pages of a document, which have the text of its styles:
+    /// its font, color and size are those of `Normal`.
+    fn of_styles(document: &Document) -> Self {
+        let mut theme = Self::resolve(document);
+        let styles = crate::layout::LayoutStyleResolver::for_drawing_text(document);
+        let states_size = ["default_size", "size"]
+            .iter()
+            .any(|name| document.defaults.contains_key(*name));
+        let styled = |font: &str, color: &str, name: &str| {
+            let mut base = styles.default_text();
+            if !states_size {
+                base.measurement.size_points = 0.0;
+            }
+            base.measurement.font = font.into();
+            base.color = color.into();
+            styles
+                .drawing_paragraph(&base, &Properties::new(), name)
+                .text
+        };
+        let normal = styled(&theme.body, &theme.colors[0], "Normal");
+        let font = if normal.measurement.font == theme.body {
+            &theme.heading
+        } else {
+            &normal.measurement.font
+        };
+        theme.heading = styled(font, "", "Heading1").measurement.font;
+        theme.body = normal.measurement.font;
+        theme.colors[0] = normal.color;
+        theme.size = Some(normal.measurement.size_points).filter(|size| *size > 0.0);
+        theme
+    }
+
     /// The background that the theme gives every page, unless it is the white of
     /// the paper.
     pub(crate) fn stated_background(&self) -> Option<&String> {
@@ -437,6 +477,7 @@ impl Theme {
             .map(str::to_owned),
             heading: "Aptos Display".into(),
             body: "Aptos".into(),
+            size: None,
         };
         let declared = |names: &[&str]| {
             names.iter().find_map(|name| {

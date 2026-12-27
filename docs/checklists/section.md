@@ -3,6 +3,10 @@
 [Directive index](README.md) · [Standard inventory](attributes/sections-and-stories.md)
 
 - [x] One required block body, named arguments only, implicit content before and after explicit sections.
+- [x] `body`: boolean; false for [pages on which each thing stands where it is
+  put](../specification/pages.md). It inherits what the document states.
+- [x] `name`, `background`, `layout`, `duration`, `advance_after`: those of a
+  [slide](slide.md), on the pages of a section without a body.
 - [x] `page`, `margin`, `columns`: inherit document geometry and override named fields.
 - [x] `properties.start`: next_page, continuous, even_page, odd_page, next_column.
 - [x] `properties.vertical_alignment`: top, center, bottom, justified (both normalizes to justified).

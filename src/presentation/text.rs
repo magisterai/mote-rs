@@ -29,8 +29,9 @@ pub(crate) fn resolve(
     } else {
         String::new()
     };
-    base.measurement.size_points = if native { 18.0 } else { 0.0 };
-    base.implicit_size = native;
+    let implicit = if native { 18.0 } else { 0.0 };
+    base.measurement.size_points = theme.size.unwrap_or(implicit);
+    base.implicit_size = native && theme.size.is_none();
     base.word_line_height = Some(SLIDE_LINE_HEIGHT);
     base.color = if native {
         theme.colors[0].clone()

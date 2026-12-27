@@ -14,15 +14,7 @@ pub(super) fn section_geometry(
 ) -> Result<String, Error> {
     check_attributes(
         &document.properties,
-        &[
-            "page",
-            "margin",
-            "columns",
-            "default_font",
-            "default_size",
-            "language",
-            "body",
-        ],
+        &crate::presentation::pages::document_arguments(document),
         "document",
     );
     check_attributes(

@@ -59,6 +59,18 @@ stack disregards what has a place. On a page without a body, the stack consists 
 A stack that is higher than the area within the margins leaves it at the bottom.
 Its text is neither reduced nor cut off, and output reports a warning.
 
+## Text
+
+The styles of the document reach all text of a page without a body. The font, the
+size and the color of `Normal`, or else `default_font` and `default_size`, are those
+of its paragraphs and lists, of the labels of its charts and of the text of its
+boxes and shapes; its headings take the font of `Heading1`. PPTX states them as the
+fonts and the text color of its theme. Text without a stated size has 18 points, and
+the headings of the first three levels have 36, 28 and 24.
+
+A source that declares a [`presentation`](presentations.md) takes the fonts and the
+colors of its `theme` instead.
+
 ## Outputs
 
 PDF and PNG show all pages in their order, each at its size. DOCX holds a page

@@ -158,7 +158,15 @@ impl Layouts {
 }
 pub(crate) fn validate(document: &Document) -> Result<(), String> {
     let layouts = Layouts::resolve(&document.presentation, [12192000, 6858000])?;
-    layouts.validate_content(&document.content, false)?;
+    match super::pages::parts(document) {
+        // A section or the document may name the layout of its pages.
+        Some(pages) => {
+            for page in &pages {
+                layouts.validate_content(&page.content, false)?;
+            }
+        }
+        None => layouts.validate_content(&document.content, false)?,
+    }
     for section in &document.sections {
         layouts.validate_content(&section.header.content, false)?;
         layouts.validate_content(&section.footer.content, false)?;

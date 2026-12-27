@@ -38,15 +38,7 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
     let mut warnings = BTreeSet::new();
     unknown(
         &document.properties,
-        &[
-            "page",
-            "margin",
-            "columns",
-            "default_font",
-            "default_size",
-            "language",
-            "body",
-        ],
+        &crate::presentation::pages::document_arguments(document),
         "document",
         &mut warnings,
     );

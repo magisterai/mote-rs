@@ -11,6 +11,23 @@ use crate::{
 pub(crate) const PAGE_ARGUMENTS: [&str; 5] =
     ["name", "background", "layout", "duration", "advance_after"];
 
+/// The arguments of `document` that the pages of a source take.
+pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
+    let mut arguments = vec![
+        "page",
+        "margin",
+        "columns",
+        "default_font",
+        "default_size",
+        "language",
+        "body",
+    ];
+    if parts(document).is_some() {
+        arguments.extend(PAGE_ARGUMENTS);
+    }
+    arguments
+}
+
 /// Divides a document into its parts. Each page without a body is a section of
 /// its own, which holds one slide. Returns nothing where the whole document is
 /// text, and its sections are the parts.
