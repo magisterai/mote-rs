@@ -7,6 +7,7 @@ pub(crate) mod images;
 pub(crate) mod layouts;
 pub(crate) mod pages;
 mod segmentation;
+mod simplified;
 pub(crate) mod stacks;
 pub(crate) mod support;
 pub(crate) mod tables;
@@ -268,6 +269,8 @@ impl Deck {
     ) -> Result<Self, String> {
         let mut places = Vec::new();
         let mut slides = Vec::new();
+        let anchors = crate::references::Catalog::build(document);
+        let mut simplifications = std::collections::BTreeSet::new();
         for Draft {
             mut element,
             size,
@@ -275,6 +278,7 @@ impl Deck {
         } in drafts
         {
             pages::take_notes(&mut element);
+            simplified::simplify(&mut element.children, &anchors, &mut simplifications);
             let layouts = layouts::Layouts::resolve(&document.presentation, size)?;
             if let Some(resolved) = layouts.apply(&element)? {
                 element = resolved;
@@ -290,6 +294,7 @@ impl Deck {
             slides.push(element);
             places.push((size, area));
         }
+        warnings.extend(simplifications);
         warnings.extend(support::slide_warnings(&slides));
         let today = fields::current_date(document, &slides, &mut warnings);
         let [width, height] = places

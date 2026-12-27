@@ -517,3 +517,29 @@ fn a_style_for_the_text_raises_no_warning_on_the_other_pages() {
         }
     }
 }
+
+/// What needs a text to flow costs a page without a body a warning, and never the
+/// page.
+#[test]
+fn content_that_needs_a_text_does_not_stop_a_page() {
+    let content = "#label('head')\n# Head\n\nText#footnote[Note] and [^md], see #ref('head') or [above](#head) on \
+                   #ref('head', kind='page'), #bookmark('b')[marked].\n\n#figure(numbering={enabled=true})[\n\
+                   #table[#row[#cell[1#endnote[Note]]]]\n#caption[Caption]\n]\n\n#break(type='line')\n\n#break(type='column')\n\nEnd\n\n[^md]: Note";
+    for declaration in ["#document(body=false)", "#presentation()"] {
+        let source = format!("{declaration}\n\n{content}");
+        let (plan, warnings) = planned(&source);
+        let shown = text(&plan).concat().join("|");
+        for part in ["see Head or above on", "marked.", "1", "Caption", "End"] {
+            assert!(shown.contains(part), "{part} in {shown}");
+        }
+        for lost in ["footnote", "endnote", "label", "ref", "bookmark", "figure"] {
+            assert!(
+                warnings.iter().any(|warning| warning.starts_with(lost)),
+                "{lost} in {warnings:?}"
+            );
+        }
+        let document = mote::compile(&source).unwrap();
+        mote::docx::emit(&document).unwrap();
+        mote::pptx::emit(&document).unwrap();
+    }
+}
