@@ -707,15 +707,26 @@ recipient sees.
 
 ## Documents and slides
 
-A source that declares `#presentation(...)` is a deck, and every other source is
-a document. The PDF and PNG output follows the same rule, and `--layout` chooses
-explicitly:
+Every page of a source is one of two kinds. Text flows through a page **with a
+body**, and a page **without a body** holds what is put on it, as a slide does.
+A file may hold both, and each output takes what it can show:
+
+| Output | Pages with a body | Pages without a body |
+| --- | --- | --- |
+| PDF, PNG | Shown | Shown |
+| Word | Text that flows | Sections of one page, with each object at its place |
+| PowerPoint | Left out, with a warning | Slides |
+
+No output refuses a file for what it holds. A file of text alone becomes slides
+in PowerPoint, one for each heading of the first level, in automatic frames. For
+PDF and PNG, `--layout` asks for the same:
 
 ```sh
 mote --format png --layout presentation -o slides/ notes.md
 ```
 
-The command lays out a plain Markdown file as slides, in automatic frames.
+The guide to [slide decks](../guides/slides.md) shows how the pages of a deck are
+written.
 
 ## The loop of review
 
@@ -859,7 +870,7 @@ next tab stop. The `tabs` argument sets the stops of a paragraph:
 #paragraph[First line#line_break()Second line]
 ```
 
-`#break()` begins a new page.
+A line of three plus signs, `+++`, begins a new page, as `#break()` does.
 
 ## Fonts
 
@@ -1009,7 +1020,8 @@ Between the rules.
 Below the rule.
 ```
 
-In a deck, a `---` at the top level separates two slides.
+A line of three plus signs, `+++`, begins a new page instead. In a deck that declares
+`#presentation`, a `---` at the top level separates two slides.
 
 ## Definition lists
 
@@ -1300,7 +1312,7 @@ document keeps the order of the source.
 
 # Pages, headers and footers
 
-> Page size and margins, columns, sections, and the running headers and footers with page numbers.
+> Page size and margins, columns, sections, covers and other pages without a body, and the running headers and footers with page numbers.
 
 The `#document` declaration sets up the pages of a document. Headers and footers
 repeat on every page, and a **section** changes the setup for part of the
@@ -1387,9 +1399,19 @@ begins on a new page unless it states `properties = { start = "continuous" }`.
 
 ## Breaks and pagination
 
-`#break()` begins a new page. A paragraph or heading with `keep_with_next = true`
+A line of three plus signs, `+++`, begins a new page, as `#break()` does. A paragraph or heading with `keep_with_next = true`
 stays on the page of the block after it, and `page_break_before = true` begins a
 page.
+
+```mote
+#document(page = { width = inch(5), height = inch(2) }, margin = { top = inch(0.4), bottom = inch(0.4), left = inch(0.5), right = inch(0.5) })
+
+The first page.
+
++++
+
+The second page.
+```
 
 > [!NOTE]
 > A document has a single header and footer for all its pages: there are no
@@ -1415,6 +1437,31 @@ break. This is how to write a single-column title above a two-column body:
 ]
 ```
 
+## A cover, and other pages without a body
+
+Text flows through the pages of a document. A section with `body = false` has
+pages that hold only what is put on them: loose text is stacked within the
+margins, and an object with `x` and `y` stands at its place. A cover is such a
+page, and it can have a `background`.
+
+```mote
+#document(page = { width = inch(6), height = inch(4) }, margin = { top = inch(0.6), bottom = inch(0.6), left = inch(0.7), right = inch(0.7) })
+
+#section(body = false, background = "#14213d", margin = { top = inch(1.4) })[
+  # #span(color = "#ffffff")[Field notes]
+
+  #paragraph[#span(color = "#c8d3ea", size = pt(14))[The southern array, 2026]]
+
+  #shape(position = { x = inch(0), y = inch(3.7), width = inch(6), height = inch(0.3) }, fill = "#f08a3c")[]
+]
+
+The text begins on the page after the cover.
+```
+
+Each `+++` within the section begins another such page. A whole document of them
+is a [slide deck](slides.md) or, with one page, a
+[diagram](shapes.md#a-page-for-a-diagram).
+
 ## A custom page size
 
 Any page size is given by `page.width` and `page.height`. A small page suits a
@@ -1433,9 +1480,10 @@ card, a label or a figure for another document.
   [headers and footers](../agents/references/headers-and-footers.md)
   in the agent skill.
 - [Document configuration](../language/document-configuration.md),
-  [flow breaks](../language/flow-breaks.md) and
-  [sections and stories](../language/sections-and-stories.md) in the
-  language reference.
+  [flow breaks](../language/flow-breaks.md),
+  [sections and stories](../language/sections-and-stories.md) and
+  [pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md) in the language
+  reference.
 
 
 <!-- guides/notes-and-references.md -->
@@ -1674,42 +1722,142 @@ A chart on a slide goes in a box and takes the `text` color of the theme. On a s
 
 # Slide decks
 
-> Decks from Markdown or from positioned boxes and shapes, with themes, speaker notes and layouts.
+> Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
 
-The `#presentation` declaration makes a source a **deck**. The same language
-writes its slides, and the output is an editable PowerPoint file or PDF and PNG
-slides drawn by Mote.
+Text flows from page to page, and a document makes as many pages as its text
+needs. A slide is a page **without a body**: it holds what is put on it, and
+nothing runs on to the next. A deck is a series of such pages, and the output is
+an editable PowerPoint file, or PDF and PNG pages drawn by Mote.
 
 ![A title slide with a star and its transiting planet.](../assets/images/deck-1.png)
 ![A slide with three cards of figures.](../assets/images/deck-2.png)
 
 ## A deck from Markdown
 
-A `#slide` whose body holds loose content is laid out automatically, and a
-leading heading becomes its title.
+The argument `body = false` makes the pages of a document slides, and a line of
+three plus signs, `+++`, begins the next one.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 
-#slide(notes = "Open with the headline number.")[
-  # Quarterly review
+# Quarterly review
 
-  - Revenue rose by 12%.
-  - Two new markets.
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+- Hire two engineers.
+- Open the southern office.
+```
+
+What states no place is **stacked** within the margins, in its order. A line of
+`---` is a line across the slide, and a heading begins no slide: only `+++` does.
+
+The size `16:9` is 13.333 by 7.5 inches, and `4:3` is 10 by 7.5 inches. A
+`width` and a `height` give any other.
+
+> [!TIP]
+> A slide with more text than it holds is not reduced. The text runs past the
+> margin, and a warning says so. Begin another slide, or shorten the text.
+
+## Placed objects
+
+An object that states a `position` stands there, measured from the top-left
+corner of the slide. A **box** holds text, images, tables or charts, and shapes
+and lines stand beside boxes, as described in [Shapes and diagrams](shapes.md).
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+  # Results
 ]
-
-#slide[
-  # Next quarter
-
-  - Hire two engineers.
-  - Open the southern office.
+#box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+     fill = "#f8fafc", text = { size = pt(20), fit = "shrink" })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+#box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+  #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
 ]
 ```
 
-In a source that declares `#presentation`, each level-one heading also begins a
-slide, and a line of `---` between blank lines separates slides.
+Text that does not fit its box is cut off, with a warning. The argument
+`text = { fit = "shrink" }` reduces the text of a box until it fits.
 
-## The deck
+A slide may mix the two. The stack disregards what has a place, so that a
+picture can stand beside a list, and `wrap = "behind"` puts a shape behind the
+text:
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#shape(position = { x = inch(0), y = inch(0), width = inch(13.333), height = inch(2.4) }, fill = "#dbeafe", wrap = "behind")[]
+
+# The survey site
+
+- The array stands at 2,400 metres.
+- It records 118 clear nights a year.
+
+#box(position = { x = inch(7.6), y = inch(2.8), width = inch(4.8), height = inch(4) }, fit = "cover")[
+  #image("photo.png", alt = "The survey site")
+]
+```
+
+## Look, background and footer
+
+The styles of the document are those of its slides: the font, the size and the
+color of `Normal` reach every text, the lists and the labels of charts too. The
+`background` of the document holds for all slides, and a section gives its own
+slides another. A footer, and a page number in it, are written as in any
+document.
+
+```mote
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style "Normal" (run = { font = "Helvetica", size = pt(22), color = "#e8ecf6" })
+#style "Heading1" extends "Normal" (run = { size = pt(40), bold = true })
+#footer[#span(color = "#ffffff")[Meridian Transit Survey · #page_number()]]
+
+#section(background = "#c2581d", margin = { top = inch(2.8) })[
+  # One planet, three numbers
+]
+
+# What we measured
+
+- A radius of 2.2 Earths.
+- An orbit of 11.8 days.
+```
+
+A background is a color, or an object with the `src` of a picture and its `fit`.
+
+## Slides in a document
+
+The same argument on a section puts slides among the pages of a text. A report
+can begin with a cover, and show a drawing on a page of its own:
+
+```mote
+#section(body = false, background = "#1f3a5f", margin = { top = inch(3) })[
+  # #span(color = "#ffffff")[Annual report]
+]
+
+# Introduction
+
+This text has a body. It flows, and begins on the second page.
+```
+
+PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
+alone, and warns that it leaves the text out.
+
+## A deck with a theme
+
+The `#presentation` declaration is the older spelling of a deck, and still has
+what the pages of a document do not: a `theme` with the accent colors of charts,
+and the fields `footer`, `date` and `slide_number` of PowerPoint. In such a deck
+each slide is a `#slide`, or begins at a heading of the first level or a line of
+`---`.
 
 ```mote
 #presentation(
@@ -1720,7 +1868,7 @@ slide, and a line of `---` between blank lines separates slides.
   slide_number = true
 )
 
-#slide[
+#slide(notes = "Open with the headline number.")[
   # Results
 
   - Revenue rose by 12%.
@@ -1730,37 +1878,8 @@ slide, and a line of `---` between blank lines separates slides.
 - `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
 - `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
   `background` requires a light `text` color.
-- `footer`, `date` and `slide_number` add those fields to every slide.
-- The `notes` of a slide are its speaker notes.
-
-## Positioned slides
-
-A slide can instead place each object. A **box** holds text, images, tables or
-charts at a `position` measured from the top-left corner; a wide slide is 13.333
-by 7.5 inches.
-
-```mote
-#presentation(size = "wide")
-#slide[
-  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
-    #heading(level = 1)[Results]
-  ]
-  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
-       fill = "#f8fafc", text = { size = pt(20), fit = "shrink" })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
-    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
-  ]
-]
-```
-
-A slide holds either loose content or positioned objects, never both. Shapes and lines can be placed alongside boxes, as described in [Shapes and diagrams](shapes.md).
-
-> [!TIP]
-> Text that does not fit its box is cut off, with a warning. The argument
-> `text = { fit = "shrink" }` reduces the text of a box until it fits.
+- The `notes` of a slide are its speaker notes. A `#slide(notes = "...")[...]`
+  may also stand among the pages of a document without a body.
 
 ## Layouts
 
@@ -1852,7 +1971,8 @@ built-in layout and restyle its slots, and every slide that names it follows.
 ## Reference
 
 - [Slides](../agents/references/slides.md) in the agent skill.
-- [Presentations](../language/presentations.md) and
+- [Pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md),
+  [presentations](../language/presentations.md) and
   [presentation layouts](../language/presentation-layouts.md) in the
   language reference.
 
@@ -2084,7 +2204,7 @@ functions of `string` are not. A compilation can spend ten seconds in Lua, which
 
 # Shapes and diagrams
 
-> Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+> Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.
 
 A **shape** is editable geometry, with optional text, in a document or on a
 slide. A **line** connects two points or two shapes, and a **group** gathers
@@ -2112,7 +2232,22 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 ## In a document
 
 A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
-takes no room; the text does not wrap around it.
+takes no room; the text does not wrap around it. It lies in front of all text of
+its page, or behind it with `wrap = "behind"`:
+
+```mote
+#document(page = { width = inch(6), height = inch(2.4) }, margin = { top = inch(0.5), bottom = inch(0.5), left = inch(0.6), right = inch(0.6) })
+
+#shape(position = { x = inch(0.4), y = inch(0.4), width = inch(5.2), height = inch(0.58) }, fill = "#fde68a", wrap = "behind")[]
+
+This paragraph is read over a tinted area, which lies behind it and moves none
+of its lines.
+
+The next paragraph stands below the tint.
+```
+
+A line that stands alone is fixed as well, since its ends state its place. In a
+group, shapes and lines move with the text:
 
 ```mote
 The plan has two stages.
@@ -2131,28 +2266,26 @@ Both stages are funded.
 
 The objects of a group are measured from the corner of the group.
 
-## Connected diagrams
+## A page for a diagram
 
-An end of a line can name a shape and a side instead of a point. The line then
-meets the outline of the shape, and PowerPoint keeps it attached when the shape
-is moved.
+A diagram is a page without a body, as large as the drawing. An end of a line can
+name a shape and a side instead of a point. The line then meets the outline of
+the shape, and PowerPoint keeps it attached when the shape is moved.
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.6) })
+#document(body = false, page = { width = inch(10), height = inch(2.6) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) },
            text = { size = pt(14), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-    position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
-  #shape(name = "check", kind = "diamond",
-    position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
-  #shape(name = "store", kind = "cylinder",
-    position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
-  #line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-  #line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-]
+#shape(name = "receive", kind = "parallelogram",
+  position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
+#shape(name = "check", kind = "diamond",
+  position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
+#shape(name = "store", kind = "cylinder",
+  position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
+#line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+#line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
 ```
 
 The `arrow` is `triangle`, `stealth`, `diamond`, `oval` or `none`, or an object
@@ -2181,18 +2314,16 @@ A row without an end is a milestone, drawn as a diamond on its day.
 ## A gallery of kinds
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(4.2) })
+#document(body = false, page = { width = inch(10), height = inch(4.2) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) }, text = { size = pt(11), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
-                  { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
-                  { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
-                  { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
-                  { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
-                  { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
-    #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
-  }
-]
+#for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
+                { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
+                { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
+                { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
+                { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
+                { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
+  #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
+}
 ```
 
 The [shapes reference](../agents/references/shapes.md#kinds) lists
@@ -2202,15 +2333,13 @@ callouts, arcs and rings.
 ## Appearance
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.2) })
-#slide[
-  #shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
-  #shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
-  #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
-]
+#document(body = false, page = { width = inch(10), height = inch(2.2) })
+#shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
+#shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
+#shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
 ```
 
 ## Reference
@@ -2717,20 +2846,35 @@ to change, than one that repeats attributes on each element.
 Ordinary paragraphs take the defaults.
 ```
 
-## A slide deck
+## Pages with and without a body
 
-The `#presentation` declaration selects slide output. A `#slide` whose body holds
-loose content is laid out automatically, and a leading heading becomes its title.
+Text flows through a page **with a body**, which is the default, and makes as many
+pages as it needs. A page **without a body** holds what is put on it: a slide, a
+diagram or a cover. The argument `body = false` of `#document` or `#section` makes
+such pages, and a line of three plus signs, `+++`, begins the next page of either
+kind. A deck is a document of pages without a body.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  # Quarterly review
+#document(body = false, page = { size = "16:9" })
 
-  - Revenue rose by 12%.
-  - Two new markets.
-]
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+#shape(position = { x = inch(8), y = inch(2), width = inch(4), height = inch(1.5) }, fill = "#dbeafe")[Two engineers join in May.]
+
+- Open the southern office.
 ```
+
+What states no place is stacked within the margins, and an object with `x` and `y`
+stands at that place on its page. The page references are
+[slides](references/slides.md) for decks and
+[page setup](references/page-setup.md) for covers.
 
 ## Compiling
 
@@ -2748,7 +2892,7 @@ An error stops compilation and names the file, line and column. A warning is
 printed to standard error while the output is still written; each warning names
 an element or attribute that did not render as written, and should be resolved.
 The `--lua` option enables Lua expressions, which are disabled by default.
-PNG output writes one file for each page or slide, numbered from 1. Images and
+PNG output writes one file for each page, numbered from 1. Images and
 data files are found relative to the source file. A font that is not installed
 is substituted with a warning in PDF and PNG; a DOCX or PPTX file names the font
 and the machine that opens the file supplies it.
@@ -2758,10 +2902,13 @@ and the machine that opens the file supplies it.
 - A directive takes named arguments, and a positional value is usually an error.
 - A length without a unit is ambiguous: a bare page or margin number means
   twips, and a bare drawing size means EMUs.
-- In a document, a shape or a group with `x` and `y` is fixed on the page, and
-  body text does not wrap around it; one without them stands in the text. A box
-  belongs to a slide alone.
-- A slide holds either positioned boxes and shapes or loose content, never both.
+- A shape or a group with `x` and `y` is fixed on its page, in front of the text or
+  behind it with `wrap = "behind"`, and text does not wrap around it; one without
+  them stands in the text. A box belongs to a page without a body.
+- A line of `---` is drawn as a line, and a heading begins no page. A new page or
+  slide begins at `+++` or `#break()`.
+- A page without a body does not run on to another. Text beyond its margin is
+  reported by a warning, and belongs on a page of its own after `+++`.
 - Arithmetic and comparisons in an argument or a `#let`, and `#function`
   definitions, are Lua, and a source that uses them is compiled with `--lua`.
   The helpers `inch`, `pt`, `color`, `json` and `csv`, `#for` loops, `#if` on
@@ -2782,7 +2929,7 @@ requires each of the corresponding pages.
 - [Styles and fonts](references/styles-and-fonts.md): paragraph and character
   styles, inheritance, font declarations and font files.
 - [Page setup and sections](references/page-setup.md): page size, orientation,
-  margins, columns, sections and breaks.
+  margins, columns, sections, breaks, and pages without a body such as a cover.
 - [Headers and footers](references/headers-and-footers.md): running text, page
   numbers, and sections that change them.
 - [Lists](references/lists.md): bulleted, numbered, nested and task lists.
@@ -2795,12 +2942,12 @@ requires each of the corresponding pages.
 - [Charts](references/charts.md): column, bar, line, area, pie and doughnut charts,
   with their data, colors, legends, labels and axes.
 - [Shapes](references/shapes.md): rectangles, ellipses and other geometry with
-  fills, borders and text, lines and arrows, and groups, fixed on a page or a
-  slide or standing in the text of a document.
+  fills, borders and text, lines and arrows, and groups, fixed on a page, in front
+  of the text or behind it, or standing in the text of a document.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
-- [Slides](references/slides.md): deck settings, themes, speaker notes,
-  positioned boxes, built-in and custom slide layouts.
+- [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
+  common arrangements, themes, speaker notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,
@@ -2887,8 +3034,8 @@ the stops, each with a `position`, an `alignment` of `left`, `center`, `right` o
 #paragraph[First line#line_break()Second line]
 ```
 
-The directive `#break()` begins a new page, and `#break(type = "column")` a new
-column.
+A line of three plus signs, `+++`, begins a new page, as the directive `#break()`
+does, and `#break(type = "column")` begins a new column.
 
 ## Limits
 
@@ -3043,10 +3190,41 @@ Portrait text resumes on a new page.
 - The `page_numbering = { restart = true, start = 1 }` argument restarts the page
   numbers.
 
+## Pages without a body
+
+Text flows through the pages of a section, unless the section states
+`body = false`. Its pages then hold what is put on them: loose text is stacked
+within the margins, and an object with `x` and `y` stands at that place, measured
+from the corner of the page. A cover is such a page.
+
+```mote
+#footer[Page #page_number()]
+
+#section(body = false, background = "#14213d", margin = { top = inch(3) })[
+  # #span(color = "#ffffff")[Annual report]
+
+  #shape(position = { x = inch(0), y = inch(10), width = inch(8.5), height = inch(0.4) }, fill = "#f08a3c")[]
+]
+
+# Introduction
+
+The text begins on the page after the cover.
+```
+
+- The `background` is a color, or a table with an image `src` and a `fit` of
+  `stretch`, `cover` or `contain`. It is available on pages without a body.
+- A `+++` within the section begins another page of the same kind.
+- The header and the footer of the document appear on these pages as well; an empty
+  `#footer[]` in the section removes them.
+- The argument on `#document` makes every page such a page: a
+  [deck](slides.md), or a diagram on a page of its own size.
+- PPTX output holds only the pages without a body, and warns that the text is left
+  out.
+
 ## Breaks
 
-The directive `#break()` begins a new page, and `#break(type = "column")` a new
-column. A paragraph or heading with `page_break_before = true` begins a page, and
+A line of three plus signs, `+++`, begins a new page, as the directive `#break()`
+does, and `#break(type = "column")` begins a new column. A paragraph or heading with `page_break_before = true` begins a page, and
 `keep_with_next = true` keeps a paragraph or heading on the page of the block
 after it, whether a paragraph, a table, a chart or an image. The block that
 begins a page after a page break lies at the head of the page without the space
@@ -3067,8 +3245,9 @@ between two blocks.
 > Running text, page numbers, and sections that change them.
 
 A **header** and a **footer** are running text repeated on every page of a
-document. A slide deck instead uses the `footer`, `date` and `slide_number`
-arguments of `#presentation`.
+document, its pages without a body included. A deck that declares `#presentation`
+instead uses the `footer`, `date` and `slide_number` arguments of that
+declaration.
 
 ## Declaration
 
@@ -3581,10 +3760,9 @@ Office; a stated `minimum = 0` forces zero.
 
 > Rectangles, ellipses and other geometry with fills, borders and text, lines and arrows, and groups.
 
-A **shape** is positioned geometry with optional text, available in documents and
-on slides, and written `#shape(...)[text]`. A **line**, written `#line(...)`, is a
-straight connector with optional arrowheads, available on slides and within a
-group. A **group**, written `#group[...]`, gathers shapes, lines and groups into
+A **shape** is positioned geometry with optional text, available on every page, and
+written `#shape(...)[text]`. A **line**, written `#line(...)`, is a straight
+connector with optional arrowheads. A **group**, written `#group[...]`, gathers shapes, lines and groups into
 one drawing.
 
 ## A shape
@@ -3648,18 +3826,17 @@ Three arguments adjust particular kinds, and warn on any other kind.
   the band of a `frame`, or of the arc of a `block_arc`.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(kind = "rect_callout", tail = { x = inch(4), y = inch(3.2) },
-    position = { x = inch(1), y = inch(1), width = inch(2.4), height = inch(1.2) },
-    fill = "#fef3c7")[Churn fell here.]
-  #shape(kind = "pie", angles = { start = 270, end = 180 },
-    position = { x = inch(5), y = inch(1), width = inch(1.5), height = inch(1.5) },
-    fill = "#2563eb")
-  #shape(kind = "donut", thickness = pt(10),
-    position = { x = inch(7.5), y = inch(1), width = inch(1.5), height = inch(1.5) },
-    fill = "#059669")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(kind = "rect_callout", tail = { x = inch(4), y = inch(3.2) },
+  position = { x = inch(1), y = inch(1), width = inch(2.4), height = inch(1.2) },
+  fill = "#fef3c7")[Churn fell here.]
+#shape(kind = "pie", angles = { start = 270, end = 180 },
+  position = { x = inch(5), y = inch(1), width = inch(1.5), height = inch(1.5) },
+  fill = "#2563eb")
+#shape(kind = "donut", thickness = pt(10),
+  position = { x = inch(7.5), y = inch(1), width = inch(1.5), height = inch(1.5) },
+  fill = "#059669")
 ```
 
 ## Outlines
@@ -3673,17 +3850,16 @@ A coordinate is a share of the frame, not a length: `0 0` is its upper left corn
 and `1 1` its lower right corner.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
-    fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
-  #shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
-    fill = "#c2410c",
-    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
-  #shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
-    border = { width = pt(3), color = "#003a70" },
-    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
+  fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
+#shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
+  fill = "#c2410c",
+  outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+#shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
+  border = { width = pt(3), color = "#003a70" },
+  outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
 ```
 
 - The first shape is a slanted panel, the second a square with a square hole, and
@@ -3723,8 +3899,9 @@ The plan has two stages.
 
 In a document, a shape or a group **with** `x` and `y` is fixed: the coordinates
 are measured from the top-left corner of the page on which the directive falls,
-the object takes no room, and the text does not wrap around it. Such an object
-belongs in a margin or behind text with a low `opacity`.
+the object takes no room, and the text does not wrap around it. It covers the text
+of its page, wherever the source states it, unless `wrap = "behind"` puts it
+behind the text; `"in_front"` is the default.
 
 ```mote
 #paragraph[This line sits inside a highlighted band.]
@@ -3732,16 +3909,17 @@ belongs in a margin or behind text with a low `opacity`.
 #shape(
   position = { x = inch(1), y = inch(1), width = inch(6.5), height = pt(18) },
   fill = "#fde68a",
-  opacity = 35
+  wrap = "behind"
 )
 ```
 
-On a slide every object is placed: `x` and `y` are measured from the top-left
-corner of the slide, and are zero where omitted.
+On a [page without a body](page-setup.md#pages-without-a-body), a shape or a group
+without `x` and `y` is stacked beneath what stands before it. In a deck that
+declares `#presentation` it stands in the corner of the slide.
 
-A `#box` belongs to a slide alone, and a box in a document fails to compile. A
-framed passage in a document is a shape with text, and a table, an image or a
-chart stands in the text itself.
+A `#box` belongs to a page without a body, and a box in flowing text fails to
+compile. A framed passage in a text is a shape with text, and a table, an image or
+a chart stands in the text itself.
 
 ## Shape text
 
@@ -3760,40 +3938,38 @@ A table, image or page break inside a shape is omitted, with a warning.
 ## Lines and arrows
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #line(
-    from = { x = inch(1), y = inch(1) },
-    to = { x = inch(4), y = inch(2) },
-    border = { width = pt(2), color = "#28734f" },
-    arrow = "triangle",
-    cap = "round"
-  )
-]
+#document(body = false, page = { size = "16:9" })
+
+#line(
+  from = { x = inch(1), y = inch(1) },
+  to = { x = inch(4), y = inch(2) },
+  border = { width = pt(2), color = "#28734f" },
+  arrow = "triangle",
+  cap = "round"
+)
 ```
 
 The `arrow` argument is the marker at the end, one of `triangle`, `stealth`,
 `diamond`, `oval` and `none`, or a table `{ start = "oval", end = "triangle" }`
-giving both ends. The `cap` argument is `flat`, `round` or `square`. In a document
-a line is drawn within a group; a line that stands alone appears as the text
-`[line]`, with a warning.
+giving both ends. The `cap` argument is `flat`, `round` or `square`. A line that
+stands alone is fixed on its page, and a line of a group moves with the group.
 
-An end of a line may name a shape of the same slide or group instead of a point.
+An end of a line may name a shape of the same page or group instead of a point.
+On a page the shape must state `x` and `y`.
 The end then lies on the outline of the shape, at the connection site on the
 given `side` (`top`, `bottom`, `left` or `right`), however the shape is slanted,
 notched or turned, and PowerPoint keeps the line attached when the shape is
 moved. A `site` number selects one of the sites of the shape directly.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-    position = { x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8) })[Input]
-  #shape(name = "validate", kind = "chevron",
-    position = { x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8) })[Ship]
-  #line(from = { shape = "receive", side = "right" },
-    to = { shape = "validate", side = "left" }, arrow = "triangle")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(name = "receive", kind = "parallelogram",
+  position = { x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8) })[Input]
+#shape(name = "validate", kind = "chevron",
+  position = { x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8) })[Ship]
+#line(from = { shape = "receive", side = "right" },
+  to = { shape = "validate", side = "left" }, arrow = "triangle")
 ```
 
 
@@ -3889,14 +4065,101 @@ the rows, and the text, the rows and the bars are sized to the chart.
 
 > Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.
 
-A **deck** is a sequence of slides, declared by `#presentation`. A **slide** holds
-either loose content, which is laid out automatically, or positioned objects. A
-**box** is a positioned rectangle holding text, images, tables and charts, on a
-slide alone; a document accepts no box, and uses a [shape](shapes.md) instead. A
-**layout** is a named arrangement of **slots**, boxes whose position is
-given once and filled on each slide.
+A slide is a page **without a body**: it holds what is put on it, and nothing runs
+on to the next. A **deck** is a document of such pages. A **box** is a placed
+rectangle holding text, images, tables and charts, on a page without a body alone;
+flowing text uses a [shape](shapes.md) instead. A **layout** is a named arrangement
+of **slots**, boxes whose position is given once and filled on each slide.
 
 ## The deck
+
+```mote
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+#style "Normal" (run = { font = "Helvetica", size = pt(20), color = "#1f2633" })
+#style "Heading1" extends "Normal" (run = { size = pt(36), bold = true })
+#footer[Meridian Transit Survey · #page_number()]
+
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+- Hire two engineers.
+```
+
+- A line of three plus signs, `+++`, begins the next slide. A heading begins none,
+  and a line of `---` is drawn across the slide.
+- The `page.size` value is `16:9`, 13.333 by 7.5 inches, or `4:3`, 10 by 7.5
+  inches; `page.width` and `page.height` give any other size.
+- Loose content is stacked within the margins of the document, in its order. Text
+  that exceeds them runs on past the margin with a warning, and is never reduced.
+- The font, size and color of the style `Normal` reach all text of the slides, with
+  the lists and the labels of charts. A dark `background` requires a light color
+  there. Text without a stated size has 18 points.
+- The `background` is a color or a table with an image `src` and a `fit` of
+  `stretch`, `cover` or `contain`.
+- A `#section(background = ..., margin = ...)[...]` gives its own slides another
+  background, other margins or another footer. A section begins a slide, so that no
+  `+++` stands before or after it.
+- A slide with speaker notes is written `#slide(notes = "...")[...]`, and one with
+  effects as [animation](animation.md) describes.
+
+A section with `body = false` puts slides among the pages of a text, as described in
+[page setup](page-setup.md#pages-without-a-body). PDF, PNG and DOCX show both kinds
+of pages in their order; PPTX takes the slides and warns that the text is left out.
+
+## Placed objects
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+  # Results
+]
+#box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+     fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+#box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+  #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
+]
+```
+
+- Coordinates are measured from the top-left corner of the page, whatever its
+  margins are.
+- Placed objects and loose content may stand on one slide. The stack disregards what
+  has a place, so that both must be given room by the author.
+- A box accepts the appearance and `text` arguments of a shape, described in
+  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
+- An object is painted over those before it, and `wrap = "behind"` puts a shape, a
+  line or a group behind all others.
+- An image in a box is faded by the `opacity` of the image, as in
+  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
+  its picture.
+- A box may mix text with images, tables and charts. The pieces are stacked
+  down the box in their order: text takes the height of its lines, an image the
+  height of its proportion, and tables and charts share what remains. PowerPoint
+  receives the pieces as one group named after the box. A warning says when
+  the pieces exceed the box.
+- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
+  into one PowerPoint group, which is selected and moved as a unit there. A
+  `position = { x = inch(4), y = inch(1) }` displaces every object of the group, and
+  a `rotation = 15` turns the group clockwise about its centre, so that one
+  arrangement may be placed many times. A group without a position is stacked with
+  the loose content.
+  Text, headings and lists go in a box or a shape of the group, never loose in
+  the group itself.
+
+## A deck with a theme
+
+The `#presentation` declaration is the older spelling of a deck, and has what the
+pages of a document do not: a `theme` with the accent colors of charts, and the
+footer fields of PowerPoint.
 
 ```mote
 #presentation(
@@ -3908,7 +4171,7 @@ given once and filled on each slide.
 )
 
 #slide(notes = "Open with the headline number.")[
-  #heading(level = 1)[Quarterly review]
+  # Quarterly review
 
   - Revenue rose by 12%.
   - Two new markets.
@@ -3917,8 +4180,6 @@ given once and filled on each slide.
 
 - The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
   and `height`.
-- The `background` argument is a color or a table with an image `src` and a `fit`
-  of `stretch`, `cover` or `contain`.
 - The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
   `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
   The `text` color is the color of all text in boxes, shapes and charts that
@@ -3929,56 +4190,15 @@ given once and filled on each slide.
 - The `notes` argument of a slide gives the speaker notes, as plain text.
 - The `duration` argument of a slide and the `animate` argument of its objects
   are described in [animation](animation.md).
-
-A deck may also be written as Markdown: in a source with `#presentation`, each
-level-one heading begins a slide, and a line of `---` between blank lines
-separates slides.
-
-## Positioned slides
-
-```mote
-#presentation(size = "wide")
-#slide[
-  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
-    #heading(level = 1)[Results]
-  ]
-  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
-       fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
-    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
-  ]
-]
-```
-
-- Coordinates are measured from the top-left corner of the slide; a wide slide
-  is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.
-- A box accepts the appearance and `text` arguments of a shape, described in
-  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
-- An image in a box is faded by the `opacity` of the image, as in
-  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
-  its picture.
-- A box may mix text with images, tables and charts. The pieces are stacked
-  down the box in their order: text takes the height of its lines, an image the
-  height of its proportion, and tables and charts share what remains. PowerPoint
-  receives the pieces as one group named after the box. A warning says when
-  the pieces exceed the box.
-- Shapes and lines may stand beside boxes on a positioned slide.
-- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
-  into one PowerPoint group, which is selected and moved as a unit there. The
-  group without arguments moves nothing: each object keeps its own position on
-  the slide, and PDF and PNG draw the objects exactly as they draw them
-  ungrouped. A `position = { x = inch(4), y = inch(1) }` displaces every object
-  of the group, and a `rotation = 15` turns the group clockwise about its
-  centre, so that one arrangement may be placed many times.
-  Text, headings and lists go in a box or a shape of the group, never loose in
-  the group itself.
+- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
+  `+++` each begin a slide.
+- The body of a `#slide` with loose content is laid out in automatic frames, and a
+  leading heading becomes its title. An object without `x` and `y` stands in the
+  corner of such a slide.
 
 ## Common arrangements
 
-Each slide below is a complete arrangement for a wide slide. The positions are
+The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
@@ -4121,7 +4341,9 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
-- A slide holds loose content or positioned objects, never both.
+- Accent colors and the fields `date` and `slide_number` require `#presentation`.
+  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- All slides of a PPTX have the size of the first page without a body.
 - Layouts become ordinary positioned objects in the PPTX, not PowerPoint
   placeholders or slide masters.
 
@@ -9540,6 +9762,7 @@ Microsoft Word and PowerPoint visual review remains unreviewed.
 
 | Contracts and attributes | Output evidence | Current boundary |
 | --- | --- | --- |
+| [Pages without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md): `body` of a document and a section, page breaks, stacked and placed content, backgrounds, styles, headers and footers | [Bodies](https://github.com/magisterai/mote-rs/blob/master/tests/bodies.rs), the probes [pages without a body](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/pages-without-a-body.mote), [in PowerPoint](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/powerpoint-pages-without-a-body.mote) and [drawing layers](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/drawing-layers.mote) | PDF, PNG and DOCX hold all pages of a source, and PPTX those without a body. DOCX states each page as a section whose objects are anchored; its text lies within about a point of the native pages. A background requires a page without a body. |
 | [Presentation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/presentation.md), [slide](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md): canvas, theme, backgrounds, footer fields and slide boundaries | [Presentations](https://github.com/magisterai/mote-rs/blob/master/tests/presentations.rs), [PPTX](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit automatic/media cases | Native slides are painted independently from PPTX. Bare Markdown requires explicit presentation layout selection for PDF/PNG. Speaker notes remain package content. |
 | [Box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md): position, size, text defaults, margins, alignment, clip/shrink/resize, image fit, fill, border and shadow | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [editable text boxes](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), audit `slide-text`, `slide-table`, `slide-media-edges`, `slide-positioned-charts` | Boxes contain supported text, images, tables and charts, and report text that the frame cuts off; a box of several pieces is stacked down its frame and written to PPTX as a group. PPTX retains text-box shadows; native output omits them with a diagnostic while preserving box and text geometry. Loose charts receive separate automatic frames. Automatic charts keep one column when measured plots fit, then try a row-major grid. Insufficient space reports an error without adding slides. |
 | [Animation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md#animation): effects, start, duration, easing, the time of rendering, group offset and rotation | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [command line](https://github.com/magisterai/mote-rs/blob/master/tests/cli.rs), [scripting](https://github.com/magisterai/mote-rs/blob/master/tests/scripting.rs) | PPTX writes the effects as a timing tree, each starting with the slide after its delay. Native PDF and PNG draw the slide as authored, or as it stands at a stated time; a faint, enlarged or turned object is one layer, which PNG resamples. A value computed from `time` does not play in PowerPoint. |
@@ -10403,7 +10626,8 @@ the same geometry with deck theme colors and fonts.
 tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
 once in `presentation`; editable serializers and native layout consume that state.
 `presentation::pages` divides a source into its parts, text with a body and pages
-without one, and every output starts from them. `presentation::stacks` gives what has
+without one, and every output starts from them. The theme of such pages is that of
+the document's styles, and the one of a declared presentation otherwise. `presentation::stacks` gives what has
 no place on a page its place, `layout::sections` puts the planned pages among those
 of the text, and `docx::pages` anchors their objects in Word.
 Shape XML, chart workbooks, image resources, font measurement and native painters
@@ -10419,8 +10643,8 @@ with a warning and UTC fallback if the local time zone is unavailable. PPTX keep
 editable date/number fields and plain speaker notes; native slides paint the field
 values and omit notes. Notes use their own parts, relationships and master.
 
-The CLI accepts `--format pptx`. PDF/PNG selects slide layout for nonempty explicit
-presentation configuration, or with `--layout presentation`. `--layout document`
+The CLI accepts `--format pptx`. PDF/PNG selects slide layout for a declared
+presentation, or with `--layout presentation`. `--layout document`
 selects document flow explicitly; ordinary Markdown remains document content.
 Presentation mode segments top-level headings/dividers and explicit slides,
 then resolves automatic content frames or built-in/custom named layouts. Slots

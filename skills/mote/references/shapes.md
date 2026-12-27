@@ -1,9 +1,8 @@
 # Shapes
 
-A **shape** is positioned geometry with optional text, available in documents and
-on slides, and written `#shape(...)[text]`. A **line**, written `#line(...)`, is a
-straight connector with optional arrowheads, available on slides and within a
-group. A **group**, written `#group[...]`, gathers shapes, lines and groups into
+A **shape** is positioned geometry with optional text, available on every page, and
+written `#shape(...)[text]`. A **line**, written `#line(...)`, is a straight
+connector with optional arrowheads. A **group**, written `#group[...]`, gathers shapes, lines and groups into
 one drawing.
 
 ## A shape
@@ -67,18 +66,17 @@ Three arguments adjust particular kinds, and warn on any other kind.
   the band of a `frame`, or of the arc of a `block_arc`.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(kind = "rect_callout", tail = { x = inch(4), y = inch(3.2) },
-    position = { x = inch(1), y = inch(1), width = inch(2.4), height = inch(1.2) },
-    fill = "#fef3c7")[Churn fell here.]
-  #shape(kind = "pie", angles = { start = 270, end = 180 },
-    position = { x = inch(5), y = inch(1), width = inch(1.5), height = inch(1.5) },
-    fill = "#2563eb")
-  #shape(kind = "donut", thickness = pt(10),
-    position = { x = inch(7.5), y = inch(1), width = inch(1.5), height = inch(1.5) },
-    fill = "#059669")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(kind = "rect_callout", tail = { x = inch(4), y = inch(3.2) },
+  position = { x = inch(1), y = inch(1), width = inch(2.4), height = inch(1.2) },
+  fill = "#fef3c7")[Churn fell here.]
+#shape(kind = "pie", angles = { start = 270, end = 180 },
+  position = { x = inch(5), y = inch(1), width = inch(1.5), height = inch(1.5) },
+  fill = "#2563eb")
+#shape(kind = "donut", thickness = pt(10),
+  position = { x = inch(7.5), y = inch(1), width = inch(1.5), height = inch(1.5) },
+  fill = "#059669")
 ```
 
 ## Outlines
@@ -92,17 +90,16 @@ A coordinate is a share of the frame, not a length: `0 0` is its upper left corn
 and `1 1` its lower right corner.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
-    fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
-  #shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
-    fill = "#c2410c",
-    outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
-  #shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
-    border = { width = pt(3), color = "#003a70" },
-    outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(position = { x = inch(0), y = inch(0), width = inch(5), height = inch(7.5) },
+  fill = "#003a70", outline = "M 0 0 H 1 L 0.75 1 H 0 Z")
+#shape(position = { x = inch(6), y = inch(1), width = inch(2), height = inch(2) },
+  fill = "#c2410c",
+  outline = "M 0 0 H 1 V 1 H 0 Z M 0.25 0.25 H 0.75 V 0.75 H 0.25 Z")
+#shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(2) },
+  border = { width = pt(3), color = "#003a70" },
+  outline = "M 0 1 C 0.2 0 0.5 0 0.6 0.5 Q 0.8 1.2 1 0")
 ```
 
 - The first shape is a slanted panel, the second a square with a square hole, and
@@ -142,8 +139,9 @@ The plan has two stages.
 
 In a document, a shape or a group **with** `x` and `y` is fixed: the coordinates
 are measured from the top-left corner of the page on which the directive falls,
-the object takes no room, and the text does not wrap around it. Such an object
-belongs in a margin or behind text with a low `opacity`.
+the object takes no room, and the text does not wrap around it. It covers the text
+of its page, wherever the source states it, unless `wrap = "behind"` puts it
+behind the text; `"in_front"` is the default.
 
 ```mote
 #paragraph[This line sits inside a highlighted band.]
@@ -151,16 +149,17 @@ belongs in a margin or behind text with a low `opacity`.
 #shape(
   position = { x = inch(1), y = inch(1), width = inch(6.5), height = pt(18) },
   fill = "#fde68a",
-  opacity = 35
+  wrap = "behind"
 )
 ```
 
-On a slide every object is placed: `x` and `y` are measured from the top-left
-corner of the slide, and are zero where omitted.
+On a [page without a body](page-setup.md#pages-without-a-body), a shape or a group
+without `x` and `y` is stacked beneath what stands before it. In a deck that
+declares `#presentation` it stands in the corner of the slide.
 
-A `#box` belongs to a slide alone, and a box in a document fails to compile. A
-framed passage in a document is a shape with text, and a table, an image or a
-chart stands in the text itself.
+A `#box` belongs to a page without a body, and a box in flowing text fails to
+compile. A framed passage in a text is a shape with text, and a table, an image or
+a chart stands in the text itself.
 
 ## Shape text
 
@@ -179,38 +178,36 @@ A table, image or page break inside a shape is omitted, with a warning.
 ## Lines and arrows
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #line(
-    from = { x = inch(1), y = inch(1) },
-    to = { x = inch(4), y = inch(2) },
-    border = { width = pt(2), color = "#28734f" },
-    arrow = "triangle",
-    cap = "round"
-  )
-]
+#document(body = false, page = { size = "16:9" })
+
+#line(
+  from = { x = inch(1), y = inch(1) },
+  to = { x = inch(4), y = inch(2) },
+  border = { width = pt(2), color = "#28734f" },
+  arrow = "triangle",
+  cap = "round"
+)
 ```
 
 The `arrow` argument is the marker at the end, one of `triangle`, `stealth`,
 `diamond`, `oval` and `none`, or a table `{ start = "oval", end = "triangle" }`
-giving both ends. The `cap` argument is `flat`, `round` or `square`. In a document
-a line is drawn within a group; a line that stands alone appears as the text
-`[line]`, with a warning.
+giving both ends. The `cap` argument is `flat`, `round` or `square`. A line that
+stands alone is fixed on its page, and a line of a group moves with the group.
 
-An end of a line may name a shape of the same slide or group instead of a point.
+An end of a line may name a shape of the same page or group instead of a point.
+On a page the shape must state `x` and `y`.
 The end then lies on the outline of the shape, at the connection site on the
 given `side` (`top`, `bottom`, `left` or `right`), however the shape is slanted,
 notched or turned, and PowerPoint keeps the line attached when the shape is
 moved. A `site` number selects one of the sites of the shape directly.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-    position = { x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8) })[Input]
-  #shape(name = "validate", kind = "chevron",
-    position = { x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8) })[Ship]
-  #line(from = { shape = "receive", side = "right" },
-    to = { shape = "validate", side = "left" }, arrow = "triangle")
-]
+#document(body = false, page = { size = "16:9" })
+
+#shape(name = "receive", kind = "parallelogram",
+  position = { x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8) })[Input]
+#shape(name = "validate", kind = "chevron",
+  position = { x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8) })[Ship]
+#line(from = { shape = "receive", side = "right" },
+  to = { shape = "validate", side = "left" }, arrow = "triangle")
 ```

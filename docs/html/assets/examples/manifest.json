@@ -107,16 +107,20 @@
     "digest": "bcac5ba3c78f797c36a32fdb0056ffeaa41a4a27464b685f019c3a32f9bb26ca",
     "images": 3
   },
+  "agents-references-page-setup-4": {
+    "digest": "d6cbd74e38522553e12f586d6affb06b7d72dca5f07f8eec871a7f438b93e22b",
+    "images": 2
+  },
   "agents-references-shapes-1": {
     "digest": "ed7080b5aa530d9cdf22778c8b09be7c29009970814aa6544e6286586091a035",
     "images": 1
   },
   "agents-references-shapes-2": {
-    "digest": "c07ee85057e0a8cd05bce7f6220a8c5f3867ed4e431488922fb42fdef9f77be8",
+    "digest": "132dbb03dae1a07f8548b6ebbd619390fbb1b9330a5a647920f2dae7c79a3986",
     "images": 1
   },
   "agents-references-shapes-3": {
-    "digest": "402cc30c2d32527101d592f7ad300822348e6f59ae9c11b66860b4aa05edf65e",
+    "digest": "5bcecd175da6a1579b045a376b80a54e69b8fb267da0bb10b2ca297fa08b9ff6",
     "images": 1
   },
   "agents-references-shapes-4": {
@@ -124,30 +128,34 @@
     "images": 1
   },
   "agents-references-shapes-5": {
-    "digest": "3f05fe4992436e2fac75a84deca456b387d6a81276c1f2d5b01b126b3b1881fe",
+    "digest": "f4743db2bafa74a7eeae490148512a76e4d3417405c45cba83a87455c3e630d0",
     "images": 1
   },
   "agents-references-shapes-6": {
-    "digest": "e1428deb1152def4593ab6d62a261af5f42c39cfb35e385983b033bdbddff5e3",
+    "digest": "8bb3a41ff7238fcd475bf095ea7d3fcec861428adf5aab8beb9586f5b4fd0113",
     "images": 1
   },
   "agents-references-shapes-7": {
-    "digest": "4e67cab5fb809f782f61988df227c87bc4921c29d9290930371db917006b907d",
+    "digest": "31b4e637a9e9f4adf911afe57d610d2fbdd2c1972bba3f87952731cdf5bb6557",
     "images": 1
   },
   "agents-references-slides-1": {
-    "digest": "27030f8d2388b3663d50ea51bff9f443dc32b6d5e49e3a477f3e8cb10073dc25",
-    "images": 1
+    "digest": "93a01578f40c9205c3c6464482482dc446b5a35a685433318d094eed27f409e7",
+    "images": 2
   },
   "agents-references-slides-2": {
-    "digest": "a523aafe12a2626757ade674167ad06f3e95aaf9b44c80ea474aa15c7939c146",
+    "digest": "697206c660e714d03854e3467fd2e2f41f45cfd6b131f2057066efbd1c4f1ec4",
     "images": 1
   },
   "agents-references-slides-3": {
+    "digest": "efeb5f253211a767c637455041f8675e15d6c7e6bd00985f3fecfb7bcc76ae78",
+    "images": 1
+  },
+  "agents-references-slides-4": {
     "digest": "3cfd52953a85c91f76ba4598c8dc4a6d2407d86813659d6d847c60339fec0fe2",
     "images": 6
   },
-  "agents-references-slides-4": {
+  "agents-references-slides-5": {
     "digest": "63669d92c483c7d1cb30e45365526ccbc8f83a9c044499be365a100e87a746c9",
     "images": 2
   },
@@ -196,8 +204,8 @@
     "images": 1
   },
   "agents-skill-3": {
-    "digest": "a79149cc645d48d089f21f2695b2182af16301217a7051150a178b4b35fb8cb0",
-    "images": 1
+    "digest": "b456c158328ddac395c83b2095cdd2c30de29562daf08ee3e104d60b4199aff8",
+    "images": 2
   },
   "fundamentals-markdown-1": {
     "digest": "c88227bd97fd77469bf0be0fdb6b5b415a80a20ee1dfec082ef8ef8d4b6b9de4",
@@ -468,10 +476,18 @@
     "images": 3
   },
   "guides-pages-6": {
+    "digest": "20bce593148f928c607079d9e2efa011dc73ca9863e6d711ede39db378a6cf9c",
+    "images": 2
+  },
+  "guides-pages-7": {
     "digest": "47052c7a451e77d023a7f8aa12b5b92b2053ce2ff9d3b6627ffbdebd306b9899",
     "images": 1
   },
-  "guides-pages-7": {
+  "guides-pages-8": {
+    "digest": "62945191d5eca513f391fff7982df34d4f3894090068ae1abbc7275167854dfe",
+    "images": 2
+  },
+  "guides-pages-9": {
     "digest": "b3bcf78feff4d8fff48863d48363ec0254ead58f2b4923d502a05696809b411b",
     "images": 1
   },
@@ -480,51 +496,67 @@
     "images": 1
   },
   "guides-shapes-2": {
-    "digest": "78c00fd062bc9422d6751ae813d20c9be8dc75a5f705a9df79b3f3297c04f51a",
+    "digest": "9cb5a3823b863c2ad04fc7df16e2a9ed0be5358c651d47df2b2024bd4bd1abff",
     "images": 1
   },
   "guides-shapes-3": {
-    "digest": "6f369ccbcde9e7384e96a0a901b0fa30d98a860f711fc23def10e2aa8eab38d0",
+    "digest": "78c00fd062bc9422d6751ae813d20c9be8dc75a5f705a9df79b3f3297c04f51a",
     "images": 1
   },
   "guides-shapes-4": {
-    "digest": "d0356e3379dbb621b763fcfb6e7862d593c0338c9fbaae33e248e1e5137dca63",
+    "digest": "e3826beb846bf367c6a1992a90431cc86d7eebbd228ff6c2f82fc1ff26623b86",
     "images": 1
   },
   "guides-shapes-5": {
-    "digest": "04c2ecee050478a1824aec7029832a3ca0656e76d514beb710363e35947769d0",
+    "digest": "d0356e3379dbb621b763fcfb6e7862d593c0338c9fbaae33e248e1e5137dca63",
     "images": 1
   },
   "guides-shapes-6": {
-    "digest": "4c83125430df3d2c14ef83abbf1db7ddf7ac752b4e03b9ce582f5f17e98ff966",
+    "digest": "60e2c217c54ea069dedfd2bb87d7a9b7b5328193a2abc64b6f78d2742cf79ef3",
+    "images": 1
+  },
+  "guides-shapes-7": {
+    "digest": "8529f0104fb3c0a26baf7ac4052062c43269b528ea09f04373dc2aa23b5d951a",
     "images": 1
   },
   "guides-slides-1": {
-    "digest": "0f4f0a47f1e71441b95b4d56d7a754f94d2cc343ad5b6e87e61c1c16cb94a8ad",
+    "digest": "f43aef935aed5f2f2513a5e68e0e0d5cbbc47323c4f9e77db0dc152469be2926",
     "images": 2
   },
+  "guides-slides-10": {
+    "digest": "83701ce061e044d2e20a5cdf424e89629fe0b0cc7bca5ede32ccd63d00db72d1",
+    "images": 1
+  },
   "guides-slides-2": {
-    "digest": "9e39a5e80992c301513030483c21907c6c4e237df1f33db1c5c7dd5ca1ff7507",
+    "digest": "0ab7dba31b11551f4ea81cf2faab9b4e1ad59744611c102c988de8c0d4a5d9ff",
     "images": 1
   },
   "guides-slides-3": {
-    "digest": "0bc48cf65b054286b33d7c44b33dc44801bf98db61c73a98ec3d3ee744053214",
+    "digest": "86f94ae73a3250f98e0b93310217355a52ad5af93e7d597c7648062bd7f7d24d",
     "images": 1
   },
   "guides-slides-4": {
-    "digest": "afe7d6f32ef3482672af311594ac3438e66d693f9cc8decb22301e5969e8bde0",
-    "images": 1
+    "digest": "495b6225dea57c35b08bbbe469ee03591d94c24616b1cad366146f2fe53cf2aa",
+    "images": 2
   },
   "guides-slides-5": {
-    "digest": "d380920810eb96832ac72862631971d8c3afdc21e00ad3a1b86a60ce7b016157",
-    "images": 1
+    "digest": "c142b350876622c876993da0a1a4a86b454495baf0000ca31f6d27c20e33e7de",
+    "images": 2
   },
   "guides-slides-6": {
-    "digest": "e5a51a079d70bd925a115c158038b4fe977a3033765f4cd97eb27715130aa5fc",
+    "digest": "1d4589d478c876a1508af10bb9b2cd28551f05b4746a5f973a9d466a674f4bb0",
     "images": 1
   },
   "guides-slides-7": {
-    "digest": "83701ce061e044d2e20a5cdf424e89629fe0b0cc7bca5ede32ccd63d00db72d1",
+    "digest": "afe7d6f32ef3482672af311594ac3438e66d693f9cc8decb22301e5969e8bde0",
+    "images": 1
+  },
+  "guides-slides-8": {
+    "digest": "d380920810eb96832ac72862631971d8c3afdc21e00ad3a1b86a60ce7b016157",
+    "images": 1
+  },
+  "guides-slides-9": {
+    "digest": "e5a51a079d70bd925a115c158038b4fe977a3033765f4cd97eb27715130aa5fc",
     "images": 1
   },
   "guides-text-1": {

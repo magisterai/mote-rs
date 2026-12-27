@@ -95,17 +95,31 @@ to change, than one that repeats attributes on each element.</p>
 
 Ordinary paragraphs take the defaults.</code></pre></div>
 <div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/agents-skill-2-1.png" srcset="../assets/examples/agents-skill-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<h2 id="a-slide-deck">A slide deck<a class="anchor" href="#a-slide-deck" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The <code>#presentation</code> declaration selects slide output. A <code>#slide</code> whose body holds
-loose content is laid out automatically, and a leading heading becomes its title.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
-<span class="token-directive">#slide</span>[
-<span class="token-heading">  # Quarterly review</span>
+<h2 id="pages-with-and-without-a-body">Pages with and without a body<a class="anchor" href="#pages-with-and-without-a-body" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Text flows through a page <strong>with a body</strong>, which is the default, and makes as many
+pages as it needs. A page <strong>without a body</strong> holds what is put on it: a slide, a
+diagram or a cover. The argument <code>body = false</code> of <code>#document</code> or <code>#section</code> makes
+such pages, and a line of three plus signs, <code>+++</code>, begins the next page of either
+kind. A deck is a document of pages without a body.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 
-  - Revenue rose by 12%.
-  - Two new markets.
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/agents-skill-3-1.png" srcset="../assets/examples/agents-skill-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<span class="token-heading"># Quarterly review</span>
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+<span class="token-heading"># Next quarter</span>
+
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">8</span>), <span class="token-property">y</span> = inch(<span class="token-number">2</span>), <span class="token-property">width</span> = inch(<span class="token-number">4</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.5</span>) }, <span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>)[Two engineers join in May.]
+
+- Open the southern office.</code></pre></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/agents-skill-3-1.png" srcset="../assets/examples/agents-skill-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../assets/examples/agents-skill-3-2.png" srcset="../assets/examples/agents-skill-3-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>What states no place is stacked within the margins, and an object with <code>x</code> and <code>y</code>
+stands at that place on its page. The page references are
+<a href="references/slides.html">slides</a> for decks and
+<a href="references/page-setup.html">page setup</a> for covers.</p>
 <h2 id="compiling">Compiling<a class="anchor" href="#compiling" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">mote</span> report.mote <span class="token-property">--format</span> docx <span class="token-property">-o</span> report.docx
 <span class="token-function">mote</span> report.mote <span class="token-property">--format</span> pdf <span class="token-property">-o</span> report.pdf
@@ -118,7 +132,7 @@ loose content is laid out automatically, and a leading heading becomes its title
 printed to standard error while the output is still written; each warning names
 an element or attribute that did not render as written, and should be resolved.
 The <code>--lua</code> option enables Lua expressions, which are disabled by default.
-PNG output writes one file for each page or slide, numbered from 1. Images and
+PNG output writes one file for each page, numbered from 1. Images and
 data files are found relative to the source file. A font that is not installed
 is substituted with a warning in PDF and PNG; a DOCX or PPTX file names the font
 and the machine that opens the file supplies it.</p>
@@ -127,10 +141,13 @@ and the machine that opens the file supplies it.</p>
 <li>A directive takes named arguments, and a positional value is usually an error.</li>
 <li>A length without a unit is ambiguous: a bare page or margin number means
 twips, and a bare drawing size means EMUs.</li>
-<li>In a document, a shape or a group with <code>x</code> and <code>y</code> is fixed on the page, and
-body text does not wrap around it; one without them stands in the text. A box
-belongs to a slide alone.</li>
-<li>A slide holds either positioned boxes and shapes or loose content, never both.</li>
+<li>A shape or a group with <code>x</code> and <code>y</code> is fixed on its page, in front of the text or
+behind it with <code>wrap = "behind"</code>, and text does not wrap around it; one without
+them stands in the text. A box belongs to a page without a body.</li>
+<li>A line of <code>---</code> is drawn as a line, and a heading begins no page. A new page or
+slide begins at <code>+++</code> or <code>#break()</code>.</li>
+<li>A page without a body does not run on to another. Text beyond its margin is
+reported by a warning, and belongs on a page of its own after <code>+++</code>.</li>
 <li>Arithmetic and comparisons in an argument or a <code>#let</code>, and <code>#function</code>
 definitions, are Lua, and a source that uses them is compiled with <code>--lua</code>.
 The helpers <code>inch</code>, <code>pt</code>, <code>color</code>, <code>json</code> and <code>csv</code>, <code>#for</code> loops, <code>#if</code> on
@@ -150,7 +167,7 @@ indents, borders, inline formatting, line breaks, tabs and page breaks.</li>
 <li><a href="references/styles-and-fonts.html">Styles and fonts</a>: paragraph and character
 styles, inheritance, font declarations and font files.</li>
 <li><a href="references/page-setup.html">Page setup and sections</a>: page size, orientation,
-margins, columns, sections and breaks.</li>
+margins, columns, sections, breaks, and pages without a body such as a cover.</li>
 <li><a href="references/headers-and-footers.html">Headers and footers</a>: running text, page
 numbers, and sections that change them.</li>
 <li><a href="references/lists.html">Lists</a>: bulleted, numbered, nested and task lists.</li>
@@ -163,12 +180,12 @@ endnotes, hyperlinks, labels and cross-references to titles, numbers and pages.<
 <li><a href="references/charts.html">Charts</a>: column, bar, line, area, pie and doughnut charts,
 with their data, colors, legends, labels and axes.</li>
 <li><a href="references/shapes.html">Shapes</a>: rectangles, ellipses and other geometry with
-fills, borders and text, lines and arrows, and groups, fixed on a page or a
-slide or standing in the text of a document.</li>
+fills, borders and text, lines and arrows, and groups, fixed on a page, in front
+of the text or behind it, or standing in the text of a document.</li>
 <li><a href="references/gantt.html">Gantt charts</a>: dated tasks drawn as bars and
 milestones along a time axis, in a document or on a slide.</li>
-<li><a href="references/slides.html">Slides</a>: deck settings, themes, speaker notes,
-positioned boxes, built-in and custom slide layouts.</li>
+<li><a href="references/slides.html">Slides</a>: decks, placed boxes, backgrounds and footers,
+common arrangements, themes, speaker notes, built-in and custom layouts.</li>
 <li><a href="references/animation.html">Animation</a>: effects on slide objects, values
 computed from the time, stills at a time and frames for a video.</li>
 <li><a href="references/data.html">Data, conditions and loops</a>: bindings, JSON and CSV files,
@@ -180,7 +197,7 @@ functions, with the <code>--lua</code> option.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="index.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Mote for agents</span></a><a class="pager-next" href="references/text.html"><span class="pager-label">Next</span><span class="pager-title">Text and paragraphs<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/SKILL.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#syntax">Syntax</a></li><li class="toc-level-2"><a href="#a-document">A document</a></li><li class="toc-level-2"><a href="#styles-and-defaults">Styles and defaults</a></li><li class="toc-level-2"><a href="#a-slide-deck">A slide deck</a></li><li class="toc-level-2"><a href="#compiling">Compiling</a></li><li class="toc-level-2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#syntax">Syntax</a></li><li class="toc-level-2"><a href="#a-document">A document</a></li><li class="toc-level-2"><a href="#styles-and-defaults">Styles and defaults</a></li><li class="toc-level-2"><a href="#pages-with-and-without-a-body">Pages with and without a body</a></li><li class="toc-level-2"><a href="#compiling">Compiling</a></li><li class="toc-level-2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -251,20 +268,35 @@ to change, than one that repeats attributes on each element.
 Ordinary paragraphs take the defaults.
 ```
 
-## A slide deck
+## Pages with and without a body
 
-The `#presentation` declaration selects slide output. A `#slide` whose body holds
-loose content is laid out automatically, and a leading heading becomes its title.
+Text flows through a page **with a body**, which is the default, and makes as many
+pages as it needs. A page **without a body** holds what is put on it: a slide, a
+diagram or a cover. The argument `body = false` of `#document` or `#section` makes
+such pages, and a line of three plus signs, `+++`, begins the next page of either
+kind. A deck is a document of pages without a body.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  # Quarterly review
+#document(body = false, page = { size = "16:9" })
 
-  - Revenue rose by 12%.
-  - Two new markets.
-]
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+#shape(position = { x = inch(8), y = inch(2), width = inch(4), height = inch(1.5) }, fill = "#dbeafe")[Two engineers join in May.]
+
+- Open the southern office.
 ```
+
+What states no place is stacked within the margins, and an object with `x` and `y`
+stands at that place on its page. The page references are
+[slides](references/slides.md) for decks and
+[page setup](references/page-setup.md) for covers.
 
 ## Compiling
 
@@ -282,7 +314,7 @@ An error stops compilation and names the file, line and column. A warning is
 printed to standard error while the output is still written; each warning names
 an element or attribute that did not render as written, and should be resolved.
 The `--lua` option enables Lua expressions, which are disabled by default.
-PNG output writes one file for each page or slide, numbered from 1. Images and
+PNG output writes one file for each page, numbered from 1. Images and
 data files are found relative to the source file. A font that is not installed
 is substituted with a warning in PDF and PNG; a DOCX or PPTX file names the font
 and the machine that opens the file supplies it.
@@ -292,10 +324,13 @@ and the machine that opens the file supplies it.
 - A directive takes named arguments, and a positional value is usually an error.
 - A length without a unit is ambiguous: a bare page or margin number means
   twips, and a bare drawing size means EMUs.
-- In a document, a shape or a group with `x` and `y` is fixed on the page, and
-  body text does not wrap around it; one without them stands in the text. A box
-  belongs to a slide alone.
-- A slide holds either positioned boxes and shapes or loose content, never both.
+- A shape or a group with `x` and `y` is fixed on its page, in front of the text or
+  behind it with `wrap = "behind"`, and text does not wrap around it; one without
+  them stands in the text. A box belongs to a page without a body.
+- A line of `---` is drawn as a line, and a heading begins no page. A new page or
+  slide begins at `+++` or `#break()`.
+- A page without a body does not run on to another. Text beyond its margin is
+  reported by a warning, and belongs on a page of its own after `+++`.
 - Arithmetic and comparisons in an argument or a `#let`, and `#function`
   definitions, are Lua, and a source that uses them is compiled with `--lua`.
   The helpers `inch`, `pt`, `color`, `json` and `csv`, `#for` loops, `#if` on
@@ -316,7 +351,7 @@ requires each of the corresponding pages.
 - [Styles and fonts](references/styles-and-fonts.md): paragraph and character
   styles, inheritance, font declarations and font files.
 - [Page setup and sections](references/page-setup.md): page size, orientation,
-  margins, columns, sections and breaks.
+  margins, columns, sections, breaks, and pages without a body such as a cover.
 - [Headers and footers](references/headers-and-footers.md): running text, page
   numbers, and sections that change them.
 - [Lists](references/lists.md): bulleted, numbered, nested and task lists.
@@ -329,12 +364,12 @@ requires each of the corresponding pages.
 - [Charts](references/charts.md): column, bar, line, area, pie and doughnut charts,
   with their data, colors, legends, labels and axes.
 - [Shapes](references/shapes.md): rectangles, ellipses and other geometry with
-  fills, borders and text, lines and arrows, and groups, fixed on a page or a
-  slide or standing in the text of a document.
+  fills, borders and text, lines and arrows, and groups, fixed on a page, in front
+  of the text or behind it, or standing in the text of a document.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
-- [Slides](references/slides.md): deck settings, themes, speaker notes,
-  positioned boxes, built-in and custom slide layouts.
+- [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
+  common arrangements, themes, speaker notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,

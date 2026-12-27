@@ -45,13 +45,94 @@
 <p class="description">Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.</p>
 </header>
 <article class="prose">
-<p>A <strong>deck</strong> is a sequence of slides, declared by <code>#presentation</code>. A <strong>slide</strong> holds
-either loose content, which is laid out automatically, or positioned objects. A
-<strong>box</strong> is a positioned rectangle holding text, images, tables and charts, on a
-slide alone; a document accepts no box, and uses a <a href="shapes.html">shape</a> instead. A
-<strong>layout</strong> is a named arrangement of <strong>slots</strong>, boxes whose position is
-given once and filled on each slide.</p>
+<p>A slide is a page <strong>without a body</strong>: it holds what is put on it, and nothing runs
+on to the next. A <strong>deck</strong> is a document of such pages. A <strong>box</strong> is a placed
+rectangle holding text, images, tables and charts, on a page without a body alone;
+flowing text uses a <a href="shapes.html">shape</a> instead. A <strong>layout</strong> is a named arrangement
+of <strong>slots</strong>, boxes whose position is given once and filled on each slide.</p>
 <h2 id="the-deck">The deck<a class="anchor" href="#the-deck" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> }, <span class="token-property">background</span> = <span class="token-string">&quot;#ffffff&quot;</span>)
+<span class="token-directive">#style</span> <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">font</span> = <span class="token-string">&quot;Helvetica&quot;</span>, <span class="token-property">size</span> = pt(<span class="token-number">20</span>), <span class="token-property">color</span> = <span class="token-string">&quot;#1f2633&quot;</span> })
+<span class="token-directive">#style</span> <span class="token-string">&quot;Heading1&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">size</span> = pt(<span class="token-number">36</span>), <span class="token-property">bold</span> = <span class="token-constant">true</span> })
+<span class="token-directive">#footer</span>[Meridian Transit Survey · <span class="token-directive">#page_number</span>()]
+
+<span class="token-heading"># Quarterly review</span>
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+<span class="token-heading"># Next quarter</span>
+
+- Hire two engineers.</code></pre></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-1-1.png" srcset="../../assets/examples/agents-references-slides-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-1-2.png" srcset="../../assets/examples/agents-references-slides-1-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>A line of three plus signs, <code>+++</code>, begins the next slide. A heading begins none,
+and a line of <code>---</code> is drawn across the slide.</li>
+<li>The <code>page.size</code> value is <code>16:9</code>, 13.333 by 7.5 inches, or <code>4:3</code>, 10 by 7.5
+inches; <code>page.width</code> and <code>page.height</code> give any other size.</li>
+<li>Loose content is stacked within the margins of the document, in its order. Text
+that exceeds them runs on past the margin with a warning, and is never reduced.</li>
+<li>The font, size and color of the style <code>Normal</code> reach all text of the slides, with
+the lists and the labels of charts. A dark <code>background</code> requires a light color
+there. Text without a stated size has 18 points.</li>
+<li>The <code>background</code> is a color or a table with an image <code>src</code> and a <code>fit</code> of
+<code>stretch</code>, <code>cover</code> or <code>contain</code>.</li>
+<li>A <code>#section(background = ..., margin = ...)[...]</code> gives its own slides another
+background, other margins or another footer. A section begins a slide, so that no
+<code>+++</code> stands before or after it.</li>
+<li>A slide with speaker notes is written <code>#slide(notes = "...")[...]</code>, and one with
+effects as <a href="animation.html">animation</a> describes.</li>
+</ul>
+<p>A section with <code>body = false</code> puts slides among the pages of a text, as described in
+<a href="page-setup.html#pages-without-a-body">page setup</a>. PDF, PNG and DOCX show both kinds
+of pages in their order; PPTX takes the slides and warns that the text is left out.</p>
+<h2 id="placed-objects">Placed objects<a class="anchor" href="#placed-objects" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
+
+<span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[
+<span class="token-heading">  # Results</span>
+]
+<span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) },
+     fill = &quot;<span class="token-directive">#f8fafc</span>&quot;, margin = { left = pt(<span class="token-number">12</span>), right = pt(<span class="token-number">12</span>) }, text = { size = pt(<span class="token-number">20</span>), fit = &quot;shrink&quot; })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+<span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.8</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) })[
+  <span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data</span> = { <span class="token-property">categories</span> = { <span class="token-string">&quot;Q1&quot;</span>, <span class="token-string">&quot;Q2&quot;</span> }, <span class="token-property">series</span> = { { <span class="token-property">name</span> = <span class="token-string">&quot;Revenue&quot;</span>, <span class="token-property">values</span> = { <span class="token-number">10</span>, <span class="token-number">12</span> } } } })
+]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-2-1.png" srcset="../../assets/examples/agents-references-slides-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<ul>
+<li>Coordinates are measured from the top-left corner of the page, whatever its
+margins are.</li>
+<li>Placed objects and loose content may stand on one slide. The stack disregards what
+has a place, so that both must be given room by the author.</li>
+<li>A box accepts the appearance and <code>text</code> arguments of a shape, described in
+<a href="shapes.html">shapes</a>, including <code>fit = "shrink"</code> for text that must fit.</li>
+<li>An object is painted over those before it, and <code>wrap = "behind"</code> puts a shape, a
+line or a group behind all others.</li>
+<li>An image in a box is faded by the <code>opacity</code> of the image, as in
+<code>#image("logo.png", opacity = 0.4)</code>; the <code>opacity</code> of the box does not fade
+its picture.</li>
+<li>A box may mix text with images, tables and charts. The pieces are stacked
+down the box in their order: text takes the height of its lines, an image the
+height of its proportion, and tables and charts share what remains. PowerPoint
+receives the pieces as one group named after the box. A warning says when
+the pieces exceed the box.</li>
+<li>A <code>#group(name = "Card")[ ... ]</code> gathers boxes, shapes, lines and other groups
+into one PowerPoint group, which is selected and moved as a unit there. A
+<code>position = { x = inch(4), y = inch(1) }</code> displaces every object of the group, and
+a <code>rotation = 15</code> turns the group clockwise about its centre, so that one
+arrangement may be placed many times. A group without a position is stacked with
+the loose content.
+Text, headings and lists go in a box or a shape of the group, never loose in
+the group itself.</li>
+</ul>
+<h2 id="a-deck-with-a-theme">A deck with a theme<a class="anchor" href="#a-deck-with-a-theme" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>#presentation</code> declaration is the older spelling of a deck, and has what the
+pages of a document do not: a <code>theme</code> with the accent colors of charts, and the
+footer fields of PowerPoint.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(
   size = &quot;wide&quot;,
   background = &quot;<span class="token-directive">#ffffff</span>&quot;,
@@ -61,17 +142,15 @@ given once and filled on each slide.</p>
 )
 
 <span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Open with the headline number.&quot;</span>)[
-  <span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Quarterly review]
+<span class="token-heading">  # Quarterly review</span>
 
   - Revenue rose by 12%.
   - Two new markets.
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-1-1.png" srcset="../../assets/examples/agents-references-slides-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-3-1.png" srcset="../../assets/examples/agents-references-slides-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <ul>
 <li>The <code>size</code> argument is <code>wide</code> (16:9), <code>standard</code> (4:3), or a table of <code>width</code>
 and <code>height</code>.</li>
-<li>The <code>background</code> argument is a color or a table with an image <code>src</code> and a <code>fit</code>
-of <code>stretch</code>, <code>cover</code> or <code>contain</code>.</li>
 <li>The <code>theme</code> table gives <code>colors</code> (<code>accent1</code> to <code>accent6</code>, <code>text</code>, <code>background</code>,
 <code>hyperlink</code>) and <code>fonts</code> (<code>heading</code>, <code>body</code>), which charts and text inherit.
 The <code>text</code> color is the color of all text in boxes, shapes and charts that
@@ -82,52 +161,14 @@ slide; a slide may override or disable each one.</li>
 <li>The <code>notes</code> argument of a slide gives the speaker notes, as plain text.</li>
 <li>The <code>duration</code> argument of a slide and the <code>animate</code> argument of its objects
 are described in <a href="animation.html">animation</a>.</li>
-</ul>
-<p>A deck may also be written as Markdown: in a source with <code>#presentation</code>, each
-level-one heading begins a slide, and a line of <code>---</code> between blank lines
-separates slides.</p>
-<h2 id="positioned-slides">Positioned slides<a class="anchor" href="#positioned-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
-<span class="token-directive">#slide</span>[
-  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[
-    <span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Results]
-  ]
-  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) },
-       fill = &quot;<span class="token-directive">#f8fafc</span>&quot;, margin = { left = pt(<span class="token-number">12</span>), right = pt(<span class="token-number">12</span>) }, text = { size = pt(<span class="token-number">20</span>), fit = &quot;shrink&quot; })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.8</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.5</span>) })[
-    <span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data</span> = { <span class="token-property">categories</span> = { <span class="token-string">&quot;Q1&quot;</span>, <span class="token-string">&quot;Q2&quot;</span> }, <span class="token-property">series</span> = { { <span class="token-property">name</span> = <span class="token-string">&quot;Revenue&quot;</span>, <span class="token-property">values</span> = { <span class="token-number">10</span>, <span class="token-number">12</span> } } } })
-  ]
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-2-1.png" srcset="../../assets/examples/agents-references-slides-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<ul>
-<li>Coordinates are measured from the top-left corner of the slide; a wide slide
-is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.</li>
-<li>A box accepts the appearance and <code>text</code> arguments of a shape, described in
-<a href="shapes.html">shapes</a>, including <code>fit = "shrink"</code> for text that must fit.</li>
-<li>An image in a box is faded by the <code>opacity</code> of the image, as in
-<code>#image("logo.png", opacity = 0.4)</code>; the <code>opacity</code> of the box does not fade
-its picture.</li>
-<li>A box may mix text with images, tables and charts. The pieces are stacked
-down the box in their order: text takes the height of its lines, an image the
-height of its proportion, and tables and charts share what remains. PowerPoint
-receives the pieces as one group named after the box. A warning says when
-the pieces exceed the box.</li>
-<li>Shapes and lines may stand beside boxes on a positioned slide.</li>
-<li>A <code>#group(name = "Card")[ ... ]</code> gathers boxes, shapes, lines and other groups
-into one PowerPoint group, which is selected and moved as a unit there. The
-group without arguments moves nothing: each object keeps its own position on
-the slide, and PDF and PNG draw the objects exactly as they draw them
-ungrouped. A <code>position = { x = inch(4), y = inch(1) }</code> displaces every object
-of the group, and a <code>rotation = 15</code> turns the group clockwise about its
-centre, so that one arrangement may be placed many times.
-Text, headings and lists go in a box or a shape of the group, never loose in
-the group itself.</li>
+<li>Each slide is a <code>#slide</code>. Outside of one, a level-one heading, a line of <code>---</code> and a
+<code>+++</code> each begin a slide.</li>
+<li>The body of a <code>#slide</code> with loose content is laid out in automatic frames, and a
+leading heading becomes its title. An object without <code>x</code> and <code>y</code> stands in the
+corner of such a slide.</li>
 </ul>
 <h2 id="common-arrangements">Common arrangements<a class="anchor" href="#common-arrangements" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Each slide below is a complete arrangement for a wide slide. The positions are
+<p>The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>, <span class="token-property">footer</span> = <span class="token-string">&quot;Survey 2026&quot;</span>, <span class="token-property">slide_number</span> = <span class="token-constant">true</span>,
   field_text = { size = pt(<span class="token-number">11</span>), color = &quot;#475569&quot; })
@@ -206,7 +247,7 @@ the part to reuse; colors and fonts are left at their defaults.</p>
          text = { size = pt(<span class="token-number">18</span>), alignment = &quot;center&quot; })[<span class="token-directive">#entry.event</span>]
   }
 ]</code></pre></div>
-<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-3-1.png" srcset="../../assets/examples/agents-references-slides-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-2.png" srcset="../../assets/examples/agents-references-slides-3-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-3.png" srcset="../../assets/examples/agents-references-slides-3-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-4.png" srcset="../../assets/examples/agents-references-slides-3-4.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-5.png" srcset="../../assets/examples/agents-references-slides-3-5.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-6.png" srcset="../../assets/examples/agents-references-slides-3-6.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-4-1.png" srcset="../../assets/examples/agents-references-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-2.png" srcset="../../assets/examples/agents-references-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-3.png" srcset="../../assets/examples/agents-references-slides-4-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-4.png" srcset="../../assets/examples/agents-references-slides-4-4.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-5.png" srcset="../../assets/examples/agents-references-slides-4-5.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-6.png" srcset="../../assets/examples/agents-references-slides-4-6.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <ul>
 <li>A picture keeps its proportion in its box and is centered there; <code>fit = "cover"</code> fills the box and crops the excess, and <code>fit = "stretch"</code> distorts
 the picture to the box. A <code>width</code> or <code>height</code> on the image itself has no
@@ -255,14 +296,16 @@ layout and fills slots with <code>#box(slot = "name")</code>.</p>
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Summary]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;content&quot;</span>)[Both markets grew.]
 ]</code></pre></div>
-<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-4-1.png" srcset="../../assets/examples/agents-references-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-2.png" srcset="../../assets/examples/agents-references-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-5-1.png" srcset="../../assets/examples/agents-references-slides-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-5-2.png" srcset="../../assets/examples/agents-references-slides-5-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>A <code>#layout</code> declaration defines a custom layout: its body holds empty slot boxes
 with a <code>position</code>, a <code>kind</code> (<code>text</code>, <code>image</code>, <code>table</code>, <code>chart</code> or <code>content</code>) and
 default appearance, and <code>based_on</code> inherits the slots of another layout. A slot
 box on a slide may override any of the slot's properties.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>A slide holds loose content or positioned objects, never both.</li>
+<li>Accent colors and the fields <code>date</code> and <code>slide_number</code> require <code>#presentation</code>.
+Elsewhere a chart takes its <code>colors</code> argument, and a footer its <code>#page_number()</code>.</li>
+<li>All slides of a PPTX have the size of the first page without a body.</li>
 <li>Layouts become ordinary positioned objects in the PPTX, not PowerPoint
 placeholders or slide masters.</li>
 </ul>
@@ -270,7 +313,7 @@ placeholders or slide masters.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="gantt.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gantt charts</span></a><a class="pager-next" href="animation.html"><span class="pager-label">Next</span><span class="pager-title">Animation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#the-deck">The deck</a></li><li class="toc-level-2"><a href="#positioned-slides">Positioned slides</a></li><li class="toc-level-2"><a href="#common-arrangements">Common arrangements</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#the-deck">The deck</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#a-deck-with-a-theme">A deck with a theme</a></li><li class="toc-level-2"><a href="#common-arrangements">Common arrangements</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -282,14 +325,101 @@ placeholders or slide masters.</li>
 
 > Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.
 
-A **deck** is a sequence of slides, declared by `#presentation`. A **slide** holds
-either loose content, which is laid out automatically, or positioned objects. A
-**box** is a positioned rectangle holding text, images, tables and charts, on a
-slide alone; a document accepts no box, and uses a [shape](shapes.md) instead. A
-**layout** is a named arrangement of **slots**, boxes whose position is
-given once and filled on each slide.
+A slide is a page **without a body**: it holds what is put on it, and nothing runs
+on to the next. A **deck** is a document of such pages. A **box** is a placed
+rectangle holding text, images, tables and charts, on a page without a body alone;
+flowing text uses a [shape](shapes.md) instead. A **layout** is a named arrangement
+of **slots**, boxes whose position is given once and filled on each slide.
 
 ## The deck
+
+```mote
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+#style "Normal" (run = { font = "Helvetica", size = pt(20), color = "#1f2633" })
+#style "Heading1" extends "Normal" (run = { size = pt(36), bold = true })
+#footer[Meridian Transit Survey · #page_number()]
+
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+- Hire two engineers.
+```
+
+- A line of three plus signs, `+++`, begins the next slide. A heading begins none,
+  and a line of `---` is drawn across the slide.
+- The `page.size` value is `16:9`, 13.333 by 7.5 inches, or `4:3`, 10 by 7.5
+  inches; `page.width` and `page.height` give any other size.
+- Loose content is stacked within the margins of the document, in its order. Text
+  that exceeds them runs on past the margin with a warning, and is never reduced.
+- The font, size and color of the style `Normal` reach all text of the slides, with
+  the lists and the labels of charts. A dark `background` requires a light color
+  there. Text without a stated size has 18 points.
+- The `background` is a color or a table with an image `src` and a `fit` of
+  `stretch`, `cover` or `contain`.
+- A `#section(background = ..., margin = ...)[...]` gives its own slides another
+  background, other margins or another footer. A section begins a slide, so that no
+  `+++` stands before or after it.
+- A slide with speaker notes is written `#slide(notes = "...")[...]`, and one with
+  effects as [animation](animation.md) describes.
+
+A section with `body = false` puts slides among the pages of a text, as described in
+[page setup](page-setup.md#pages-without-a-body). PDF, PNG and DOCX show both kinds
+of pages in their order; PPTX takes the slides and warns that the text is left out.
+
+## Placed objects
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+  # Results
+]
+#box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+     fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+#box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+  #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
+]
+```
+
+- Coordinates are measured from the top-left corner of the page, whatever its
+  margins are.
+- Placed objects and loose content may stand on one slide. The stack disregards what
+  has a place, so that both must be given room by the author.
+- A box accepts the appearance and `text` arguments of a shape, described in
+  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
+- An object is painted over those before it, and `wrap = "behind"` puts a shape, a
+  line or a group behind all others.
+- An image in a box is faded by the `opacity` of the image, as in
+  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
+  its picture.
+- A box may mix text with images, tables and charts. The pieces are stacked
+  down the box in their order: text takes the height of its lines, an image the
+  height of its proportion, and tables and charts share what remains. PowerPoint
+  receives the pieces as one group named after the box. A warning says when
+  the pieces exceed the box.
+- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
+  into one PowerPoint group, which is selected and moved as a unit there. A
+  `position = { x = inch(4), y = inch(1) }` displaces every object of the group, and
+  a `rotation = 15` turns the group clockwise about its centre, so that one
+  arrangement may be placed many times. A group without a position is stacked with
+  the loose content.
+  Text, headings and lists go in a box or a shape of the group, never loose in
+  the group itself.
+
+## A deck with a theme
+
+The `#presentation` declaration is the older spelling of a deck, and has what the
+pages of a document do not: a `theme` with the accent colors of charts, and the
+footer fields of PowerPoint.
 
 ```mote
 #presentation(
@@ -301,7 +431,7 @@ given once and filled on each slide.
 )
 
 #slide(notes = "Open with the headline number.")[
-  #heading(level = 1)[Quarterly review]
+  # Quarterly review
 
   - Revenue rose by 12%.
   - Two new markets.
@@ -310,8 +440,6 @@ given once and filled on each slide.
 
 - The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
   and `height`.
-- The `background` argument is a color or a table with an image `src` and a `fit`
-  of `stretch`, `cover` or `contain`.
 - The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
   `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
   The `text` color is the color of all text in boxes, shapes and charts that
@@ -322,56 +450,15 @@ given once and filled on each slide.
 - The `notes` argument of a slide gives the speaker notes, as plain text.
 - The `duration` argument of a slide and the `animate` argument of its objects
   are described in [animation](animation.md).
-
-A deck may also be written as Markdown: in a source with `#presentation`, each
-level-one heading begins a slide, and a line of `---` between blank lines
-separates slides.
-
-## Positioned slides
-
-```mote
-#presentation(size = "wide")
-#slide[
-  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
-    #heading(level = 1)[Results]
-  ]
-  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
-       fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
-    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
-  ]
-]
-```
-
-- Coordinates are measured from the top-left corner of the slide; a wide slide
-  is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.
-- A box accepts the appearance and `text` arguments of a shape, described in
-  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
-- An image in a box is faded by the `opacity` of the image, as in
-  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
-  its picture.
-- A box may mix text with images, tables and charts. The pieces are stacked
-  down the box in their order: text takes the height of its lines, an image the
-  height of its proportion, and tables and charts share what remains. PowerPoint
-  receives the pieces as one group named after the box. A warning says when
-  the pieces exceed the box.
-- Shapes and lines may stand beside boxes on a positioned slide.
-- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
-  into one PowerPoint group, which is selected and moved as a unit there. The
-  group without arguments moves nothing: each object keeps its own position on
-  the slide, and PDF and PNG draw the objects exactly as they draw them
-  ungrouped. A `position = { x = inch(4), y = inch(1) }` displaces every object
-  of the group, and a `rotation = 15` turns the group clockwise about its
-  centre, so that one arrangement may be placed many times.
-  Text, headings and lists go in a box or a shape of the group, never loose in
-  the group itself.
+- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
+  `+++` each begin a slide.
+- The body of a `#slide` with loose content is laid out in automatic frames, and a
+  leading heading becomes its title. An object without `x` and `y` stands in the
+  corner of such a slide.
 
 ## Common arrangements
 
-Each slide below is a complete arrangement for a wide slide. The positions are
+The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
@@ -514,7 +601,9 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
-- A slide holds loose content or positioned objects, never both.
+- Accent colors and the fields `date` and `slide_number` require `#presentation`.
+  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- All slides of a PPTX have the size of the first page without a body.
 - Layouts become ordinary positioned objects in the PPTX, not PowerPoint
   placeholders or slide masters.
 

@@ -27,7 +27,7 @@ Mote is a document engine built for the way models already write. Any Markdown
 file is already a Mote document, and it produces a finished file as it stands. A
 separate set of defaults can then give it a typeface, a page size, spacing and a
 table style without touching the original text. Where one passage needs more,
-such as a styled introduction, a chart built from data or a positioned slide, a
+such as a styled introduction, a chart built from data or a page with a drawing, a
 short directive is added at that point and the rest of the document is left as
 it was. A few dozen lines take the place of a program, and changing a heading
 means changing one line. Mote is a single executable with nothing else to
@@ -211,15 +211,40 @@ The Word package receives both as native character styles, so a later edit to
 the style in Word changes every span that uses it. The right-aligned tab stop
 places the note number against the right margin.
 
-## Slides
+## Slides, covers and diagrams
 
-The `presentation` directive sets the canvas and the theme. A slide contains
-either loose content, which Mote arranges in automatic frames, or positioned
-objects: a `box` holds text, a `shape` draws an editable shape that may hold text
-of its own, and a `line` draws a connector. Each object takes a `position` on the
-slide, and the `notes` argument supplies the speaker notes. The second slide of
-the deck above reads as follows, with `flush` bound earlier to a table of zero
-margins and a `#set shape(...)` default centring the text in each shape:
+Text flows from page to page. A page without a body does not: it holds what is put
+on it, as a slide, a cover or a diagram does. The argument `body = false` makes
+such pages, for a whole document or for one section of it, and a line of `+++`
+begins the next page:
+
+```mote
+#document(body = false, page = {size = "16:9"})
+
+# Observing run summary
+
+- **118 clear nights**, with nine transits of MTS-0412 b.
+
++++
+
+# What comes next
+
+- Radial-velocity follow-up in spring 2027.
+
+#shape(position = {x = inch(8), y = inch(2), width = inch(4), height = inch(1.2)}, fill = "#dbeafe")[4.07 days]
+```
+
+Loose content is stacked within the margins, and an object with a `position` stands
+there. The same argument on a section puts a cover before a report, or a drawing on
+a page between its chapters. PDF, PNG and Word show all pages of a file, and
+PowerPoint takes those without a body as its slides.
+
+On such a page a `box` holds text, a `shape` draws an editable shape that may hold
+text of its own, and a `line` draws a connector. The deck above is written with the
+`presentation` directive, which adds a theme, and with a `#slide` for each page,
+whose `notes` argument supplies the speaker notes. Its second slide reads as
+follows, with `flush` bound earlier to a table of zero margins and a
+`#set shape(...)` default centring the text in each shape:
 
 ```mote
 #presentation(
@@ -416,16 +441,18 @@ A package that renders natively may still be rejected in part by Office: Word
 omits a chart whose markup violates its schema without reporting an error. The
 command `cargo xtask validate PACKAGE...` therefore checks every
 XML part of the editable output, including embedded workbooks, against the
-ECMA-376 schemas retained in the repository. All 95 catalogue cases validate.
+ECMA-376 schemas retained in the repository. All 114 catalogue cases validate.
 
 ## Status
 
 Mote is under active development, and its support is tracked for each attribute
-and output format. The implementation comprises some 52,000 lines of Rust and
-some 800 tests; the language is described in 36 specification chapters, and
-the support for each of 64 directives is inventoried against the OOXML
-standards. Complex-script shaping is not yet implemented. The previews above are native Mote output. A visual review in Microsoft
-Word and PowerPoint remains outstanding.
+and output format. The implementation comprises some 57,000 lines of Rust and
+some 860 tests; the language is described in 37 specification chapters, and
+the support for each of 65 directives is inventoried against the OOXML
+standards. The exports of Word and PowerPoint for 114 cases and 72 probes are
+recorded in the repository, and the native layout is compared with them line by
+line, as the [office comparison](tests/office/README.md) describes. Complex-script
+shaping is not yet implemented. The previews above are native Mote output.
 
 - [Documentation site](docs/html/index.html): the guides, the agent skill and the specification, with [llms.txt](docs/html/llms.txt) for a language model.
 - [Language specification](docs/specification/README.md): the syntax and semantics, introduced progressively.

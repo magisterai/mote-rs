@@ -834,7 +834,8 @@ the same geometry with deck theme colors and fonts.
 tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
 once in `presentation`; editable serializers and native layout consume that state.
 `presentation::pages` divides a source into its parts, text with a body and pages
-without one, and every output starts from them. `presentation::stacks` gives what has
+without one, and every output starts from them. The theme of such pages is that of
+the document's styles, and the one of a declared presentation otherwise. `presentation::stacks` gives what has
 no place on a page its place, `layout::sections` puts the planned pages among those
 of the text, and `docx::pages` anchors their objects in Word.
 Shape XML, chart workbooks, image resources, font measurement and native painters
@@ -850,8 +851,8 @@ with a warning and UTC fallback if the local time zone is unavailable. PPTX keep
 editable date/number fields and plain speaker notes; native slides paint the field
 values and omit notes. Notes use their own parts, relationships and master.
 
-The CLI accepts `--format pptx`. PDF/PNG selects slide layout for nonempty explicit
-presentation configuration, or with `--layout presentation`. `--layout document`
+The CLI accepts `--format pptx`. PDF/PNG selects slide layout for a declared
+presentation, or with `--layout presentation`. `--layout document`
 selects document flow explicitly; ordinary Markdown remains document content.
 Presentation mode segments top-level headings/dividers and explicit slides,
 then resolves automatic content frames or built-in/custom named layouts. Slots

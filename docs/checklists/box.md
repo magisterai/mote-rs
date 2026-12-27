@@ -4,7 +4,8 @@
 [Shapes and connectors](attributes/shapes-and-lines.md) ·
 [Presentation properties](attributes/presentations.md)
 
-- [x] Named arguments, block body and empty-box warnings.
+- [x] Named arguments, block body and empty-box warnings. A box stands on a page
+  without a body.
 - [x] `position`: x/y default to zero inches; width/height required; all four
   coordinates normalize non-negative lengths; preserve extra fields.
 - [x] `name`: text or number; `style`: retained text style hint.

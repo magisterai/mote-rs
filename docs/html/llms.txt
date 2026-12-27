@@ -23,16 +23,16 @@ Every page of this site is published as HTML and as Markdown at the same path: r
 - [Quotations, code and definitions](guides/blocks.md): Block quotations, literal code blocks, dividers and definition lists.
 - [Lists and tables](guides/lists-and-tables.md): Bulleted, numbered and task lists, Markdown and directive tables, merged cells, borders and table defaults.
 - [Images and figures](guides/images-and-figures.md): Images and their size, crop and transforms, and figures with numbered captions.
-- [Pages, headers and footers](guides/pages.md): Page size and margins, columns, sections, and the running headers and footers with page numbers.
+- [Pages, headers and footers](guides/pages.md): Page size and margins, columns, sections, covers and other pages without a body, and the running headers and footers with page numbers.
 - [Notes and references](guides/notes-and-references.md): Footnotes, endnotes, links, and cross-references to the titles, numbers and pages of labelled places.
 - [Charts](guides/charts.md): Editable column, bar, line, area, pie and doughnut charts, from inline data or a JSON file.
-- [Slide decks](guides/slides.md): Decks from Markdown or from positioned boxes and shapes, with themes, speaker notes and layouts.
+- [Slide decks](guides/slides.md): Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
 
 ## Guides · Going further
 
 - [Data, loops and conditions](guides/data.md): Bindings, JSON and CSV files, loops that generate rows and paragraphs, conditions, imports, and number and date formatting.
 - [Lua and functions](guides/lua.md): Arithmetic, comparison and string formatting in Lua expressions, and functions that return text, data or content.
-- [Shapes and diagrams](guides/shapes.md): Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+- [Shapes and diagrams](guides/shapes.md): Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.
 - [Animation and video](guides/animation.md): Effects on slide objects that play in PowerPoint, stills at a given time, and frames for a video.
 - [Mathematics](guides/mathematics.md): Inline and display equations in a bounded LaTeX grammar, editable in Word and PowerPoint.
 - [Metadata, fields and comments](guides/fields-and-comments.md): Document properties, checkboxes, Word fields and review comments.

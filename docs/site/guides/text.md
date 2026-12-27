@@ -83,7 +83,7 @@ next tab stop. The `tabs` argument sets the stops of a paragraph:
 #paragraph[First line#line_break()Second line]
 ```
 
-`#break()` begins a new page.
+A line of three plus signs, `+++`, begins a new page, as `#break()` does.
 
 ## Fonts
 

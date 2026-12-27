@@ -1,42 +1,142 @@
 ---
 title: Slide decks
-description: Decks from Markdown or from positioned boxes and shapes, with themes, speaker notes and layouts.
+description: Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
 ---
 
-The `#presentation` declaration makes a source a **deck**. The same language
-writes its slides, and the output is an editable PowerPoint file or PDF and PNG
-slides drawn by Mote.
+Text flows from page to page, and a document makes as many pages as its text
+needs. A slide is a page **without a body**: it holds what is put on it, and
+nothing runs on to the next. A deck is a series of such pages, and the output is
+an editable PowerPoint file, or PDF and PNG pages drawn by Mote.
 
 ![A title slide with a star and its transiting planet.](../../../readme/images/deck-1.png)
 ![A slide with three cards of figures.](../../../readme/images/deck-2.png)
 
 ## A deck from Markdown
 
-A `#slide` whose body holds loose content is laid out automatically, and a
-leading heading becomes its title.
+The argument `body = false` makes the pages of a document slides, and a line of
+three plus signs, `+++`, begins the next one.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 
-#slide(notes = "Open with the headline number.")[
-  # Quarterly review
+# Quarterly review
 
-  - Revenue rose by 12%.
-  - Two new markets.
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+- Hire two engineers.
+- Open the southern office.
+```
+
+What states no place is **stacked** within the margins, in its order. A line of
+`---` is a line across the slide, and a heading begins no slide: only `+++` does.
+
+The size `16:9` is 13.333 by 7.5 inches, and `4:3` is 10 by 7.5 inches. A
+`width` and a `height` give any other.
+
+> [!TIP]
+> A slide with more text than it holds is not reduced. The text runs past the
+> margin, and a warning says so. Begin another slide, or shorten the text.
+
+## Placed objects
+
+An object that states a `position` stands there, measured from the top-left
+corner of the slide. A **box** holds text, images, tables or charts, and shapes
+and lines stand beside boxes, as described in [Shapes and diagrams](shapes.md).
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+  # Results
 ]
-
-#slide[
-  # Next quarter
-
-  - Hire two engineers.
-  - Open the southern office.
+#box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+     fill = "#f8fafc", text = { size = pt(20), fit = "shrink" })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+#box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+  #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
 ]
 ```
 
-In a source that declares `#presentation`, each level-one heading also begins a
-slide, and a line of `---` between blank lines separates slides.
+Text that does not fit its box is cut off, with a warning. The argument
+`text = { fit = "shrink" }` reduces the text of a box until it fits.
 
-## The deck
+A slide may mix the two. The stack disregards what has a place, so that a
+picture can stand beside a list, and `wrap = "behind"` puts a shape behind the
+text:
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#shape(position = { x = inch(0), y = inch(0), width = inch(13.333), height = inch(2.4) }, fill = "#dbeafe", wrap = "behind")[]
+
+# The survey site
+
+- The array stands at 2,400 metres.
+- It records 118 clear nights a year.
+
+#box(position = { x = inch(7.6), y = inch(2.8), width = inch(4.8), height = inch(4) }, fit = "cover")[
+  #image("photo.png", alt = "The survey site")
+]
+```
+
+## Look, background and footer
+
+The styles of the document are those of its slides: the font, the size and the
+color of `Normal` reach every text, the lists and the labels of charts too. The
+`background` of the document holds for all slides, and a section gives its own
+slides another. A footer, and a page number in it, are written as in any
+document.
+
+```mote
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style "Normal" (run = { font = "Helvetica", size = pt(22), color = "#e8ecf6" })
+#style "Heading1" extends "Normal" (run = { size = pt(40), bold = true })
+#footer[#span(color = "#ffffff")[Meridian Transit Survey · #page_number()]]
+
+#section(background = "#c2581d", margin = { top = inch(2.8) })[
+  # One planet, three numbers
+]
+
+# What we measured
+
+- A radius of 2.2 Earths.
+- An orbit of 11.8 days.
+```
+
+A background is a color, or an object with the `src` of a picture and its `fit`.
+
+## Slides in a document
+
+The same argument on a section puts slides among the pages of a text. A report
+can begin with a cover, and show a drawing on a page of its own:
+
+```mote
+#section(body = false, background = "#1f3a5f", margin = { top = inch(3) })[
+  # #span(color = "#ffffff")[Annual report]
+]
+
+# Introduction
+
+This text has a body. It flows, and begins on the second page.
+```
+
+PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
+alone, and warns that it leaves the text out.
+
+## A deck with a theme
+
+The `#presentation` declaration is the older spelling of a deck, and still has
+what the pages of a document do not: a `theme` with the accent colors of charts,
+and the fields `footer`, `date` and `slide_number` of PowerPoint. In such a deck
+each slide is a `#slide`, or begins at a heading of the first level or a line of
+`---`.
 
 ```mote
 #presentation(
@@ -47,7 +147,7 @@ slide, and a line of `---` between blank lines separates slides.
   slide_number = true
 )
 
-#slide[
+#slide(notes = "Open with the headline number.")[
   # Results
 
   - Revenue rose by 12%.
@@ -57,37 +157,8 @@ slide, and a line of `---` between blank lines separates slides.
 - `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
 - `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
   `background` requires a light `text` color.
-- `footer`, `date` and `slide_number` add those fields to every slide.
-- The `notes` of a slide are its speaker notes.
-
-## Positioned slides
-
-A slide can instead place each object. A **box** holds text, images, tables or
-charts at a `position` measured from the top-left corner; a wide slide is 13.333
-by 7.5 inches.
-
-```mote
-#presentation(size = "wide")
-#slide[
-  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
-    #heading(level = 1)[Results]
-  ]
-  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
-       fill = "#f8fafc", text = { size = pt(20), fit = "shrink" })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
-    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
-  ]
-]
-```
-
-A slide holds either loose content or positioned objects, never both. Shapes and lines can be placed alongside boxes, as described in [Shapes and diagrams](shapes.md).
-
-> [!TIP]
-> Text that does not fit its box is cut off, with a warning. The argument
-> `text = { fit = "shrink" }` reduces the text of a box until it fits.
+- The `notes` of a slide are its speaker notes. A `#slide(notes = "...")[...]`
+  may also stand among the pages of a document without a body.
 
 ## Layouts
 
@@ -179,6 +250,7 @@ built-in layout and restyle its slots, and every slide that names it follows.
 ## Reference
 
 - [Slides](../../../skills/mote/references/slides.md) in the agent skill.
-- [Presentations](../../specification/presentations.md) and
+- [Pages with and without a body](../../specification/pages.md),
+  [presentations](../../specification/presentations.md) and
   [presentation layouts](../../specification/presentation-layouts.md) in the
   language reference.

@@ -2,14 +2,101 @@
 
 > Deck settings, themes, speaker notes, positioned boxes, built-in and custom slide layouts.
 
-A **deck** is a sequence of slides, declared by `#presentation`. A **slide** holds
-either loose content, which is laid out automatically, or positioned objects. A
-**box** is a positioned rectangle holding text, images, tables and charts, on a
-slide alone; a document accepts no box, and uses a [shape](shapes.md) instead. A
-**layout** is a named arrangement of **slots**, boxes whose position is
-given once and filled on each slide.
+A slide is a page **without a body**: it holds what is put on it, and nothing runs
+on to the next. A **deck** is a document of such pages. A **box** is a placed
+rectangle holding text, images, tables and charts, on a page without a body alone;
+flowing text uses a [shape](shapes.md) instead. A **layout** is a named arrangement
+of **slots**, boxes whose position is given once and filled on each slide.
 
 ## The deck
+
+```mote
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+#style "Normal" (run = { font = "Helvetica", size = pt(20), color = "#1f2633" })
+#style "Heading1" extends "Normal" (run = { size = pt(36), bold = true })
+#footer[Meridian Transit Survey · #page_number()]
+
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+- Hire two engineers.
+```
+
+- A line of three plus signs, `+++`, begins the next slide. A heading begins none,
+  and a line of `---` is drawn across the slide.
+- The `page.size` value is `16:9`, 13.333 by 7.5 inches, or `4:3`, 10 by 7.5
+  inches; `page.width` and `page.height` give any other size.
+- Loose content is stacked within the margins of the document, in its order. Text
+  that exceeds them runs on past the margin with a warning, and is never reduced.
+- The font, size and color of the style `Normal` reach all text of the slides, with
+  the lists and the labels of charts. A dark `background` requires a light color
+  there. Text without a stated size has 18 points.
+- The `background` is a color or a table with an image `src` and a `fit` of
+  `stretch`, `cover` or `contain`.
+- A `#section(background = ..., margin = ...)[...]` gives its own slides another
+  background, other margins or another footer. A section begins a slide, so that no
+  `+++` stands before or after it.
+- A slide with speaker notes is written `#slide(notes = "...")[...]`, and one with
+  effects as [animation](animation.md) describes.
+
+A section with `body = false` puts slides among the pages of a text, as described in
+[page setup](page-setup.md#pages-without-a-body). PDF, PNG and DOCX show both kinds
+of pages in their order; PPTX takes the slides and warns that the text is left out.
+
+## Placed objects
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
+  # Results
+]
+#box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
+     fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
+  - Revenue rose by 12%.
+  - Retention improved.
+]
+#box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
+  #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
+]
+```
+
+- Coordinates are measured from the top-left corner of the page, whatever its
+  margins are.
+- Placed objects and loose content may stand on one slide. The stack disregards what
+  has a place, so that both must be given room by the author.
+- A box accepts the appearance and `text` arguments of a shape, described in
+  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
+- An object is painted over those before it, and `wrap = "behind"` puts a shape, a
+  line or a group behind all others.
+- An image in a box is faded by the `opacity` of the image, as in
+  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
+  its picture.
+- A box may mix text with images, tables and charts. The pieces are stacked
+  down the box in their order: text takes the height of its lines, an image the
+  height of its proportion, and tables and charts share what remains. PowerPoint
+  receives the pieces as one group named after the box. A warning says when
+  the pieces exceed the box.
+- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
+  into one PowerPoint group, which is selected and moved as a unit there. A
+  `position = { x = inch(4), y = inch(1) }` displaces every object of the group, and
+  a `rotation = 15` turns the group clockwise about its centre, so that one
+  arrangement may be placed many times. A group without a position is stacked with
+  the loose content.
+  Text, headings and lists go in a box or a shape of the group, never loose in
+  the group itself.
+
+## A deck with a theme
+
+The `#presentation` declaration is the older spelling of a deck, and has what the
+pages of a document do not: a `theme` with the accent colors of charts, and the
+footer fields of PowerPoint.
 
 ```mote
 #presentation(
@@ -21,7 +108,7 @@ given once and filled on each slide.
 )
 
 #slide(notes = "Open with the headline number.")[
-  #heading(level = 1)[Quarterly review]
+  # Quarterly review
 
   - Revenue rose by 12%.
   - Two new markets.
@@ -30,8 +117,6 @@ given once and filled on each slide.
 
 - The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
   and `height`.
-- The `background` argument is a color or a table with an image `src` and a `fit`
-  of `stretch`, `cover` or `contain`.
 - The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
   `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
   The `text` color is the color of all text in boxes, shapes and charts that
@@ -42,56 +127,15 @@ given once and filled on each slide.
 - The `notes` argument of a slide gives the speaker notes, as plain text.
 - The `duration` argument of a slide and the `animate` argument of its objects
   are described in [animation](animation.md).
-
-A deck may also be written as Markdown: in a source with `#presentation`, each
-level-one heading begins a slide, and a line of `---` between blank lines
-separates slides.
-
-## Positioned slides
-
-```mote
-#presentation(size = "wide")
-#slide[
-  #box(position = { x = inch(0.6), y = inch(0.4), width = inch(12), height = inch(1) })[
-    #heading(level = 1)[Results]
-  ]
-  #box(position = { x = inch(0.6), y = inch(1.6), width = inch(5.8), height = inch(4.5) },
-       fill = "#f8fafc", margin = { left = pt(12), right = pt(12) }, text = { size = pt(20), fit = "shrink" })[
-    - Revenue rose by 12%.
-    - Retention improved.
-  ]
-  #box(position = { x = inch(6.8), y = inch(1.6), width = inch(5.8), height = inch(4.5) })[
-    #chart(kind = "column", data = { categories = { "Q1", "Q2" }, series = { { name = "Revenue", values = { 10, 12 } } } })
-  ]
-]
-```
-
-- Coordinates are measured from the top-left corner of the slide; a wide slide
-  is 13.333 by 7.5 inches, and a standard slide 10 by 7.5 inches.
-- A box accepts the appearance and `text` arguments of a shape, described in
-  [shapes](shapes.md), including `fit = "shrink"` for text that must fit.
-- An image in a box is faded by the `opacity` of the image, as in
-  `#image("logo.png", opacity = 0.4)`; the `opacity` of the box does not fade
-  its picture.
-- A box may mix text with images, tables and charts. The pieces are stacked
-  down the box in their order: text takes the height of its lines, an image the
-  height of its proportion, and tables and charts share what remains. PowerPoint
-  receives the pieces as one group named after the box. A warning says when
-  the pieces exceed the box.
-- Shapes and lines may stand beside boxes on a positioned slide.
-- A `#group(name = "Card")[ ... ]` gathers boxes, shapes, lines and other groups
-  into one PowerPoint group, which is selected and moved as a unit there. The
-  group without arguments moves nothing: each object keeps its own position on
-  the slide, and PDF and PNG draw the objects exactly as they draw them
-  ungrouped. A `position = { x = inch(4), y = inch(1) }` displaces every object
-  of the group, and a `rotation = 15` turns the group clockwise about its
-  centre, so that one arrangement may be placed many times.
-  Text, headings and lists go in a box or a shape of the group, never loose in
-  the group itself.
+- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
+  `+++` each begin a slide.
+- The body of a `#slide` with loose content is laid out in automatic frames, and a
+  leading heading becomes its title. An object without `x` and `y` stands in the
+  corner of such a slide.
 
 ## Common arrangements
 
-Each slide below is a complete arrangement for a wide slide. The positions are
+The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
@@ -234,7 +278,9 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
-- A slide holds loose content or positioned objects, never both.
+- Accent colors and the fields `date` and `slide_number` require `#presentation`.
+  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- All slides of a PPTX have the size of the first page without a body.
 - Layouts become ordinary positioned objects in the PPTX, not PowerPoint
   placeholders or slide masters.
 

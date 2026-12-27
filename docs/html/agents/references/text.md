@@ -74,8 +74,8 @@ the stops, each with a `position`, an `alignment` of `left`, `center`, `right` o
 #paragraph[First line#line_break()Second line]
 ```
 
-The directive `#break()` begins a new page, and `#break(type = "column")` a new
-column.
+A line of three plus signs, `+++`, begins a new page, as the directive `#break()`
+does, and `#break(type = "column")` begins a new column.
 
 ## Limits
 

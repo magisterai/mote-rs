@@ -70,7 +70,8 @@ Between the rules.
 Below the rule.
 ```
 
-In a deck, a `---` at the top level separates two slides.
+A line of three plus signs, `+++`, begins a new page instead. In a deck that declares
+`#presentation`, a `---` at the top level separates two slides.
 
 ## Definition lists
 

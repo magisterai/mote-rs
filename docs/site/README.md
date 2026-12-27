@@ -31,8 +31,8 @@ A fenced block of the language `cards` draws a grid of cards, one to a line, as
 draws a callout.
 
 Each `mote` example of a guide and of the skill is painted by the generator,
-and its output is shown beneath it: a page cropped to its marks, or a slide
-whole. The images are kept in `assets/examples/` with a manifest of the digest
+and its output is shown beneath it: a page cropped to its marks, or a page without
+a body whole. The images are kept in `assets/examples/` with a manifest of the digest
 of each source, and an unchanged example keeps its images; `cargo site
 --repaint` paints them all again, as after a change to the renderer. Words
 after `mote` on the opening fence direct an example: `lua` enables Lua,

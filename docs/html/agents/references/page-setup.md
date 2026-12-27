@@ -64,10 +64,41 @@ Portrait text resumes on a new page.
 - The `page_numbering = { restart = true, start = 1 }` argument restarts the page
   numbers.
 
+## Pages without a body
+
+Text flows through the pages of a section, unless the section states
+`body = false`. Its pages then hold what is put on them: loose text is stacked
+within the margins, and an object with `x` and `y` stands at that place, measured
+from the corner of the page. A cover is such a page.
+
+```mote
+#footer[Page #page_number()]
+
+#section(body = false, background = "#14213d", margin = { top = inch(3) })[
+  # #span(color = "#ffffff")[Annual report]
+
+  #shape(position = { x = inch(0), y = inch(10), width = inch(8.5), height = inch(0.4) }, fill = "#f08a3c")[]
+]
+
+# Introduction
+
+The text begins on the page after the cover.
+```
+
+- The `background` is a color, or a table with an image `src` and a `fit` of
+  `stretch`, `cover` or `contain`. It is available on pages without a body.
+- A `+++` within the section begins another page of the same kind.
+- The header and the footer of the document appear on these pages as well; an empty
+  `#footer[]` in the section removes them.
+- The argument on `#document` makes every page such a page: a
+  [deck](slides.md), or a diagram on a page of its own size.
+- PPTX output holds only the pages without a body, and warns that the text is left
+  out.
+
 ## Breaks
 
-The directive `#break()` begins a new page, and `#break(type = "column")` a new
-column. A paragraph or heading with `page_break_before = true` begins a page, and
+A line of three plus signs, `+++`, begins a new page, as the directive `#break()`
+does, and `#break(type = "column")` begins a new column. A paragraph or heading with `page_break_before = true` begins a page, and
 `keep_with_next = true` keeps a paragraph or heading on the page of the block
 after it, whether a paragraph, a table, a chart or an image. The block that
 begins a page after a page break lies at the head of the page without the space

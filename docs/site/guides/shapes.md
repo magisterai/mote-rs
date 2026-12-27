@@ -1,6 +1,6 @@
 ---
 title: Shapes and diagrams
-description: Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+description: Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.
 ---
 
 A **shape** is editable geometry, with optional text, in a document or on a
@@ -29,7 +29,22 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 ## In a document
 
 A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
-takes no room; the text does not wrap around it.
+takes no room; the text does not wrap around it. It lies in front of all text of
+its page, or behind it with `wrap = "behind"`:
+
+```mote
+#document(page = { width = inch(6), height = inch(2.4) }, margin = { top = inch(0.5), bottom = inch(0.5), left = inch(0.6), right = inch(0.6) })
+
+#shape(position = { x = inch(0.4), y = inch(0.4), width = inch(5.2), height = inch(0.58) }, fill = "#fde68a", wrap = "behind")[]
+
+This paragraph is read over a tinted area, which lies behind it and moves none
+of its lines.
+
+The next paragraph stands below the tint.
+```
+
+A line that stands alone is fixed as well, since its ends state its place. In a
+group, shapes and lines move with the text:
 
 ```mote
 The plan has two stages.
@@ -48,28 +63,26 @@ Both stages are funded.
 
 The objects of a group are measured from the corner of the group.
 
-## Connected diagrams
+## A page for a diagram
 
-An end of a line can name a shape and a side instead of a point. The line then
-meets the outline of the shape, and PowerPoint keeps it attached when the shape
-is moved.
+A diagram is a page without a body, as large as the drawing. An end of a line can
+name a shape and a side instead of a point. The line then meets the outline of
+the shape, and PowerPoint keeps it attached when the shape is moved.
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.6) })
+#document(body = false, page = { width = inch(10), height = inch(2.6) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) },
            text = { size = pt(14), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-    position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
-  #shape(name = "check", kind = "diamond",
-    position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
-  #shape(name = "store", kind = "cylinder",
-    position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
-  #line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-  #line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-]
+#shape(name = "receive", kind = "parallelogram",
+  position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
+#shape(name = "check", kind = "diamond",
+  position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
+#shape(name = "store", kind = "cylinder",
+  position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
+#line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+#line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
 ```
 
 The `arrow` is `triangle`, `stealth`, `diamond`, `oval` or `none`, or an object
@@ -98,18 +111,16 @@ A row without an end is a milestone, drawn as a diamond on its day.
 ## A gallery of kinds
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(4.2) })
+#document(body = false, page = { width = inch(10), height = inch(4.2) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) }, text = { size = pt(11), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
-                  { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
-                  { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
-                  { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
-                  { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
-                  { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
-    #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
-  }
-]
+#for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
+                { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
+                { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
+                { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
+                { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
+                { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
+  #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
+}
 ```
 
 The [shapes reference](../../../skills/mote/references/shapes.md#kinds) lists
@@ -119,15 +130,13 @@ callouts, arcs and rings.
 ## Appearance
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.2) })
-#slide[
-  #shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
-  #shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
-  #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
-]
+#document(body = false, page = { width = inch(10), height = inch(2.2) })
+#shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
+#shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
+#shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
 ```
 
 ## Reference

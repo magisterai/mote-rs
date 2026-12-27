@@ -1,6 +1,6 @@
 # Pages, headers and footers
 
-> Page size and margins, columns, sections, and the running headers and footers with page numbers.
+> Page size and margins, columns, sections, covers and other pages without a body, and the running headers and footers with page numbers.
 
 The `#document` declaration sets up the pages of a document. Headers and footers
 repeat on every page, and a **section** changes the setup for part of the
@@ -87,9 +87,19 @@ begins on a new page unless it states `properties = { start = "continuous" }`.
 
 ## Breaks and pagination
 
-`#break()` begins a new page. A paragraph or heading with `keep_with_next = true`
+A line of three plus signs, `+++`, begins a new page, as `#break()` does. A paragraph or heading with `keep_with_next = true`
 stays on the page of the block after it, and `page_break_before = true` begins a
 page.
+
+```mote
+#document(page = { width = inch(5), height = inch(2) }, margin = { top = inch(0.4), bottom = inch(0.4), left = inch(0.5), right = inch(0.5) })
+
+The first page.
+
++++
+
+The second page.
+```
 
 > [!NOTE]
 > A document has a single header and footer for all its pages: there are no
@@ -115,6 +125,31 @@ break. This is how to write a single-column title above a two-column body:
 ]
 ```
 
+## A cover, and other pages without a body
+
+Text flows through the pages of a document. A section with `body = false` has
+pages that hold only what is put on them: loose text is stacked within the
+margins, and an object with `x` and `y` stands at its place. A cover is such a
+page, and it can have a `background`.
+
+```mote
+#document(page = { width = inch(6), height = inch(4) }, margin = { top = inch(0.6), bottom = inch(0.6), left = inch(0.7), right = inch(0.7) })
+
+#section(body = false, background = "#14213d", margin = { top = inch(1.4) })[
+  # #span(color = "#ffffff")[Field notes]
+
+  #paragraph[#span(color = "#c8d3ea", size = pt(14))[The southern array, 2026]]
+
+  #shape(position = { x = inch(0), y = inch(3.7), width = inch(6), height = inch(0.3) }, fill = "#f08a3c")[]
+]
+
+The text begins on the page after the cover.
+```
+
+Each `+++` within the section begins another such page. A whole document of them
+is a [slide deck](slides.md) or, with one page, a
+[diagram](shapes.md#a-page-for-a-diagram).
+
 ## A custom page size
 
 Any page size is given by `page.width` and `page.height`. A small page suits a
@@ -133,9 +168,10 @@ card, a label or a figure for another document.
   [headers and footers](../agents/references/headers-and-footers.md)
   in the agent skill.
 - [Document configuration](../language/document-configuration.md),
-  [flow breaks](../language/flow-breaks.md) and
-  [sections and stories](../language/sections-and-stories.md) in the
-  language reference.
+  [flow breaks](../language/flow-breaks.md),
+  [sections and stories](../language/sections-and-stories.md) and
+  [pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md) in the language
+  reference.
 
 ---
 

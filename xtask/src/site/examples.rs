@@ -9,7 +9,8 @@
 //! cannot see; `cargo site --repaint` paints every example again.
 //!
 //! A page of a document is cropped to its marks, since an example of a few
-//! lines would otherwise show a page of blank paper. A slide is kept whole.
+//! lines would otherwise show a page of blank paper. A page without a body, such
+//! as a slide or a cover, is kept whole.
 
 use mote::{
     evaluation::EvaluationOptions,
@@ -94,7 +95,9 @@ impl Examples {
     /// Renders one example. A failure is recorded as a problem of the site,
     /// and the example is then shown without output.
     pub fn render(&mut self, name: &str, lua: bool, source: &str) -> Rendered {
-        let slides = source.contains("#presentation");
+        let slides = ["#presentation", "#document(body = false"]
+            .iter()
+            .any(|declaration| source.contains(declaration));
         let digest = format!(
             "{:x}",
             Sha256::digest(format!(
@@ -174,8 +177,9 @@ impl Examples {
         )
         .map_err(|error| error.to_string())?;
         let mut pages = Vec::new();
-        for page in painted.output.iter().take(MAXIMUM_PAGES) {
-            if slides {
+        let whole = planned.output.pages.iter().map(|page| page.without_body);
+        for (page, whole) in painted.output.iter().zip(whole).take(MAXIMUM_PAGES) {
+            if whole {
                 pages.push(page.bytes.clone());
             } else if let Some(cropped) = crop(&page.bytes)? {
                 pages.push(cropped);

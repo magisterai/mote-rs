@@ -5,6 +5,7 @@
 ## Content and attributes
 
 - [x] Block `break` with no positional arguments or body.
+- [x] Shorthand `+++`: at least three plus signs, alone on a line, for a page break.
 - [x] `type`: string, default `page`; page, column and line breaks.
 - [x] Shared `properties` merging and extra metadata retention; validate the outer
   type before applying an override.

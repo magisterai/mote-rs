@@ -27,15 +27,26 @@ recipient sees.
 
 ## Documents and slides
 
-A source that declares `#presentation(...)` is a deck, and every other source is
-a document. The PDF and PNG output follows the same rule, and `--layout` chooses
-explicitly:
+Every page of a source is one of two kinds. Text flows through a page **with a
+body**, and a page **without a body** holds what is put on it, as a slide does.
+A file may hold both, and each output takes what it can show:
+
+| Output | Pages with a body | Pages without a body |
+| --- | --- | --- |
+| PDF, PNG | Shown | Shown |
+| Word | Text that flows | Sections of one page, with each object at its place |
+| PowerPoint | Left out, with a warning | Slides |
+
+No output refuses a file for what it holds. A file of text alone becomes slides
+in PowerPoint, one for each heading of the first level, in automatic frames. For
+PDF and PNG, `--layout` asks for the same:
 
 ```sh
 mote --format png --layout presentation -o slides/ notes.md
 ```
 
-The command lays out a plain Markdown file as slides, in automatic frames.
+The guide to [slide decks](../guides/slides.md) shows how the pages of a deck are
+written.
 
 ## The loop of review
 

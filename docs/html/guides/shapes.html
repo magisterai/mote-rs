@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shapes and diagrams · Mote</title>
-<meta name="description" content="Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.">
+<meta name="description" content="Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.">
 <link rel="alternate" type="text/markdown" href="shapes.md" title="This page as Markdown">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
 <link rel="stylesheet" href="../assets/site.css">
@@ -42,7 +42,7 @@
 </div>
 </div>
 </div>
-<p class="description">Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.</p>
+<p class="description">Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.</p>
 </header>
 <article class="prose">
 <p>A <strong>shape</strong> is editable geometry, with optional text, in a document or on a
@@ -67,7 +67,19 @@ callouts, braces, stars and rings.</li>
 </ul>
 <h2 id="in-a-document">In a document<a class="anchor" href="#in-a-document" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A shape <strong>without</strong> <code>x</code> and <code>y</code> sits in the text flow between the surrounding paragraphs and moves with them. A shape <strong>with</strong> <code>x</code> and <code>y</code> is fixed on the page and
-takes no room; the text does not wrap around it.</p>
+takes no room; the text does not wrap around it. It lies in front of all text of
+its page, or behind it with <code>wrap = "behind"</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">6</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.4</span>) }, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">bottom</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">left</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">right</span> = inch(<span class="token-number">0.6</span>) })
+
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.2</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.58</span>) }, <span class="token-property">fill</span> = <span class="token-string">&quot;#fde68a&quot;</span>, <span class="token-property">wrap</span> = <span class="token-string">&quot;behind&quot;</span>)[]
+
+This paragraph is read over a tinted area, which lies behind it and moves none
+of its lines.
+
+The next paragraph stands below the tint.</code></pre></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-2-1.png" srcset="../assets/examples/guides-shapes-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>A line that stands alone is fixed as well, since its ends state its place. In a
+group, shapes and lines move with the text:</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote">The plan has two stages.
 
 <span class="token-directive">#group</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>)[
@@ -80,28 +92,26 @@ takes no room; the text does not wrap around it.</p>
 ]
 
 Both stages are funded.</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-2-1.png" srcset="../assets/examples/guides-shapes-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-3-1.png" srcset="../assets/examples/guides-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The objects of a group are measured from the corner of the group.</p>
-<h2 id="connected-diagrams">Connected diagrams<a class="anchor" href="#connected-diagrams" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>An end of a line can name a shape and a side instead of a point. The line then
-meets the outline of the shape, and PowerPoint keeps it attached when the shape
-is moved.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.6</span>) })
+<h2 id="a-page-for-a-diagram">A page for a diagram<a class="anchor" href="#a-page-for-a-diagram" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A diagram is a page without a body, as large as the drawing. An end of a line can
+name a shape and a side instead of a point. The line then meets the outline of
+the shape, and PowerPoint keeps it attached when the shape is moved.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.6</span>) })
 <span class="token-directive">#set</span> shape(<span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>, <span class="token-property">border</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span>, <span class="token-property">width</span> = pt(<span class="token-number">1</span>) },
            text = { size = pt(<span class="token-number">14</span>), alignment = &quot;center&quot;, vertical_alignment = &quot;center&quot; })
-<span class="token-directive">#slide</span>[
-  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;parallelogram&quot;</span>,
-    position = { x = inch(<span class="token-number">0.8</span>), y = inch(<span class="token-number">0.8</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1</span>) })[Input]
-  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;diamond&quot;</span>,
-    position = { x = inch(<span class="token-number">4</span>), y = inch(<span class="token-number">0.6</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1.4</span>) })[Valid?]
-  <span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;cylinder&quot;</span>,
-    position = { x = inch(<span class="token-number">7.4</span>), y = inch(<span class="token-number">0.7</span>), width = inch(<span class="token-number">1.6</span>), height = inch(<span class="token-number">1.2</span>) })[Store]
-  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
-    border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)
-  <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
-    border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-3-1.png" srcset="../assets/examples/guides-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;parallelogram&quot;</span>,
+  position = { x = inch(<span class="token-number">0.8</span>), y = inch(<span class="token-number">0.8</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1</span>) })[Input]
+<span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;diamond&quot;</span>,
+  position = { x = inch(<span class="token-number">4</span>), y = inch(<span class="token-number">0.6</span>), width = inch(<span class="token-number">2</span>), height = inch(<span class="token-number">1.4</span>) })[Valid?]
+<span class="token-directive">#shape</span>(<span class="token-property">name</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">kind</span> = <span class="token-string">&quot;cylinder&quot;</span>,
+  position = { x = inch(<span class="token-number">7.4</span>), y = inch(<span class="token-number">0.7</span>), width = inch(<span class="token-number">1.6</span>), height = inch(<span class="token-number">1.2</span>) })[Store]
+<span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;receive&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
+  border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)
+<span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;check&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;right&quot;</span> }, <span class="token-property">to</span> = { <span class="token-property">shape</span> = <span class="token-string">&quot;store&quot;</span>, <span class="token-property">side</span> = <span class="token-string">&quot;left&quot;</span> },
+  border = { color = &quot;#1e3a8a&quot;, width = pt(<span class="token-number">1.5</span>) }, arrow = &quot;triangle&quot;)</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-4-1.png" srcset="../assets/examples/guides-shapes-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The <code>arrow</code> is <code>triangle</code>, <code>stealth</code>, <code>diamond</code>, <code>oval</code> or <code>none</code>, or an object
 <code>{ start = "oval", end = "triangle" }</code> that gives both ends.</p>
 <h2 id="gantt-charts">Gantt charts<a class="anchor" href="#gantt-charts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -117,36 +127,32 @@ editable.</p>
 })
 
 <span class="token-directive">#gantt</span>(tasks, <span class="token-property">width</span> = inch(<span class="token-number">6.5</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>), <span class="token-property">today</span> = <span class="token-string">&quot;2026-03-10&quot;</span>)</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-4-1.png" srcset="../assets/examples/guides-shapes-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-5-1.png" srcset="../assets/examples/guides-shapes-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>A row without an end is a milestone, drawn as a diamond on its day.</p>
 <h2 id="a-gallery-of-kinds">A gallery of kinds<a class="anchor" href="#a-gallery-of-kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.2</span>) })
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.2</span>) })
 <span class="token-directive">#set</span> shape(<span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>, <span class="token-property">border</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span>, <span class="token-property">width</span> = pt(<span class="token-number">1</span>) }, <span class="token-property">text</span> = { <span class="token-property">size</span> = pt(<span class="token-number">11</span>), <span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>, <span class="token-property">vertical_alignment</span> = <span class="token-string">&quot;center&quot;</span> })
-<span class="token-directive">#slide</span>[
-  <span class="token-directive">#for</span> entry in { { kind = &quot;rectangle&quot;, x = 0.4, y = 0.4 }, { kind = &quot;round_rect&quot;, x = 2.8, y = 0.4 },
-                  { kind = &quot;ellipse&quot;, x = 5.2, y = 0.4 }, { kind = &quot;diamond&quot;, x = 7.6, y = 0.4 },
-                  { kind = &quot;hexagon&quot;, x = 0.4, y = 1.6 }, { kind = &quot;cylinder&quot;, x = 2.8, y = 1.6 },
-                  { kind = &quot;right_arrow&quot;, x = 5.2, y = 1.6 }, { kind = &quot;chevron&quot;, x = 7.6, y = 1.6 },
-                  { kind = &quot;terminator&quot;, x = 0.4, y = 2.8 }, { kind = &quot;document&quot;, x = 2.8, y = 2.8 },
-                  { kind = &quot;star5&quot;, x = 5.2, y = 2.8 }, { kind = &quot;cloud&quot;, x = 7.6, y = 2.8 } } {
-    <span class="token-directive">#shape</span>(<span class="token-property">kind</span> = entry.kind, <span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.x), <span class="token-property">y</span> = inch(entry.y), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[<span class="token-directive">#entry.kind</span>]
-  }
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-5-1.png" srcset="../assets/examples/guides-shapes-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<span class="token-directive">#for</span> entry in { { kind = &quot;rectangle&quot;, x = 0.4, y = 0.4 }, { kind = &quot;round_rect&quot;, x = 2.8, y = 0.4 },
+                { kind = &quot;ellipse&quot;, x = 5.2, y = 0.4 }, { kind = &quot;diamond&quot;, x = 7.6, y = 0.4 },
+                { kind = &quot;hexagon&quot;, x = 0.4, y = 1.6 }, { kind = &quot;cylinder&quot;, x = 2.8, y = 1.6 },
+                { kind = &quot;right_arrow&quot;, x = 5.2, y = 1.6 }, { kind = &quot;chevron&quot;, x = 7.6, y = 1.6 },
+                { kind = &quot;terminator&quot;, x = 0.4, y = 2.8 }, { kind = &quot;document&quot;, x = 2.8, y = 2.8 },
+                { kind = &quot;star5&quot;, x = 5.2, y = 2.8 }, { kind = &quot;cloud&quot;, x = 7.6, y = 2.8 } } {
+  <span class="token-directive">#shape</span>(<span class="token-property">kind</span> = entry.kind, <span class="token-property">position</span> = { <span class="token-property">x</span> = inch(entry.x), <span class="token-property">y</span> = inch(entry.y), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[<span class="token-directive">#entry.kind</span>]
+}</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-6-1.png" srcset="../assets/examples/guides-shapes-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The <a href="../agents/references/shapes.html#kinds">shapes reference</a> lists
 every kind, with the arguments <code>tail</code>, <code>angles</code> and <code>thickness</code> that adjust
 callouts, arcs and rings.</p>
 <h2 id="appearance">Appearance<a class="anchor" href="#appearance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>) })
-<span class="token-directive">#slide</span>[
-  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
-         fill = &quot;<span class="token-directive">#fef3c7</span>&quot;, border = { color = &quot;<span class="token-directive">#b45309</span>&quot;, width = pt(<span class="token-number">2</span>), style = &quot;dashed&quot; })[Dashed border]
-  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">3.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
-         fill = &quot;<span class="token-directive">#dcfce7</span>&quot;, shadow = { color = &quot;#000000&quot;, blur = pt(<span class="token-number">8</span>), distance = pt(<span class="token-number">4</span>), angle = 45, opacity = 35 })[Shadow]
-  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
-         fill = &quot;#2563eb&quot;, opacity = 50, rotation = 6, text = { color = &quot;<span class="token-directive">#ffffff</span>&quot; })[Turned, half opaque]
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-6-1.png" srcset="../assets/examples/guides-shapes-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.2</span>) })
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+       fill = &quot;<span class="token-directive">#fef3c7</span>&quot;, border = { color = &quot;<span class="token-directive">#b45309</span>&quot;, width = pt(<span class="token-number">2</span>), style = &quot;dashed&quot; })[Dashed border]
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">3.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+       fill = &quot;<span class="token-directive">#dcfce7</span>&quot;, shadow = { color = &quot;#000000&quot;, blur = pt(<span class="token-number">8</span>), distance = pt(<span class="token-number">4</span>), angle = 45, opacity = 35 })[Shadow]
+<span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">6.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">2.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>,
+       fill = &quot;#2563eb&quot;, opacity = 50, rotation = 6, text = { color = &quot;<span class="token-directive">#ffffff</span>&quot; })[Turned, half opaque]</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-7-1.png" srcset="../assets/examples/guides-shapes-7-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li><a href="../agents/references/shapes.html">Shapes</a> and
@@ -157,7 +163,7 @@ callouts, arcs and rings.</p>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="lua.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Lua and functions</span></a><a class="pager-next" href="animation.html"><span class="pager-label">Next</span><span class="pager-title">Animation and video<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/shapes.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-shape">A shape</a></li><li class="toc-level-2"><a href="#in-a-document">In a document</a></li><li class="toc-level-2"><a href="#connected-diagrams">Connected diagrams</a></li><li class="toc-level-2"><a href="#gantt-charts">Gantt charts</a></li><li class="toc-level-2"><a href="#a-gallery-of-kinds">A gallery of kinds</a></li><li class="toc-level-2"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-shape">A shape</a></li><li class="toc-level-2"><a href="#in-a-document">In a document</a></li><li class="toc-level-2"><a href="#a-page-for-a-diagram">A page for a diagram</a></li><li class="toc-level-2"><a href="#gantt-charts">Gantt charts</a></li><li class="toc-level-2"><a href="#a-gallery-of-kinds">A gallery of kinds</a></li><li class="toc-level-2"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -167,7 +173,7 @@ callouts, arcs and rings.</p>
 </div>
 <script type="text/markdown" id="page-markdown"># Shapes and diagrams
 
-> Editable shapes with text, lines and arrows that connect them, groups, and Gantt charts, in documents and on slides.
+> Editable shapes with text, lines and arrows that connect them, groups, diagrams and Gantt charts, in documents and on slides.
 
 A **shape** is editable geometry, with optional text, in a document or on a
 slide. A **line** connects two points or two shapes, and a **group** gathers
@@ -195,7 +201,22 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 ## In a document
 
 A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
-takes no room; the text does not wrap around it.
+takes no room; the text does not wrap around it. It lies in front of all text of
+its page, or behind it with `wrap = "behind"`:
+
+```mote
+#document(page = { width = inch(6), height = inch(2.4) }, margin = { top = inch(0.5), bottom = inch(0.5), left = inch(0.6), right = inch(0.6) })
+
+#shape(position = { x = inch(0.4), y = inch(0.4), width = inch(5.2), height = inch(0.58) }, fill = "#fde68a", wrap = "behind")[]
+
+This paragraph is read over a tinted area, which lies behind it and moves none
+of its lines.
+
+The next paragraph stands below the tint.
+```
+
+A line that stands alone is fixed as well, since its ends state its place. In a
+group, shapes and lines move with the text:
 
 ```mote
 The plan has two stages.
@@ -214,28 +235,26 @@ Both stages are funded.
 
 The objects of a group are measured from the corner of the group.
 
-## Connected diagrams
+## A page for a diagram
 
-An end of a line can name a shape and a side instead of a point. The line then
-meets the outline of the shape, and PowerPoint keeps it attached when the shape
-is moved.
+A diagram is a page without a body, as large as the drawing. An end of a line can
+name a shape and a side instead of a point. The line then meets the outline of
+the shape, and PowerPoint keeps it attached when the shape is moved.
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.6) })
+#document(body = false, page = { width = inch(10), height = inch(2.6) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) },
            text = { size = pt(14), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-    position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
-  #shape(name = "check", kind = "diamond",
-    position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
-  #shape(name = "store", kind = "cylinder",
-    position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
-  #line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-  #line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
-    border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
-]
+#shape(name = "receive", kind = "parallelogram",
+  position = { x = inch(0.8), y = inch(0.8), width = inch(2), height = inch(1) })[Input]
+#shape(name = "check", kind = "diamond",
+  position = { x = inch(4), y = inch(0.6), width = inch(2), height = inch(1.4) })[Valid?]
+#shape(name = "store", kind = "cylinder",
+  position = { x = inch(7.4), y = inch(0.7), width = inch(1.6), height = inch(1.2) })[Store]
+#line(from = { shape = "receive", side = "right" }, to = { shape = "check", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
+#line(from = { shape = "check", side = "right" }, to = { shape = "store", side = "left" },
+  border = { color = "#1e3a8a", width = pt(1.5) }, arrow = "triangle")
 ```
 
 The `arrow` is `triangle`, `stealth`, `diamond`, `oval` or `none`, or an object
@@ -264,18 +283,16 @@ A row without an end is a milestone, drawn as a diamond on its day.
 ## A gallery of kinds
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(4.2) })
+#document(body = false, page = { width = inch(10), height = inch(4.2) })
 #set shape(fill = "#dbeafe", border = { color = "#2563eb", width = pt(1) }, text = { size = pt(11), alignment = "center", vertical_alignment = "center" })
-#slide[
-  #for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
-                  { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
-                  { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
-                  { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
-                  { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
-                  { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
-    #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
-  }
-]
+#for entry in { { kind = "rectangle", x = 0.4, y = 0.4 }, { kind = "round_rect", x = 2.8, y = 0.4 },
+                { kind = "ellipse", x = 5.2, y = 0.4 }, { kind = "diamond", x = 7.6, y = 0.4 },
+                { kind = "hexagon", x = 0.4, y = 1.6 }, { kind = "cylinder", x = 2.8, y = 1.6 },
+                { kind = "right_arrow", x = 5.2, y = 1.6 }, { kind = "chevron", x = 7.6, y = 1.6 },
+                { kind = "terminator", x = 0.4, y = 2.8 }, { kind = "document", x = 2.8, y = 2.8 },
+                { kind = "star5", x = 5.2, y = 2.8 }, { kind = "cloud", x = 7.6, y = 2.8 } } {
+  #shape(kind = entry.kind, position = { x = inch(entry.x), y = inch(entry.y), width = inch(2), height = inch(1) })[#entry.kind]
+}
 ```
 
 The [shapes reference](../agents/references/shapes.md#kinds) lists
@@ -285,15 +302,13 @@ callouts, arcs and rings.
 ## Appearance
 
 ```mote
-#presentation(size = { width = inch(10), height = inch(2.2) })
-#slide[
-  #shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
-  #shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
-  #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
-         fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
-]
+#document(body = false, page = { width = inch(10), height = inch(2.2) })
+#shape(position = { x = inch(0.5), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#fef3c7", border = { color = "#b45309", width = pt(2), style = "dashed" })[Dashed border]
+#shape(position = { x = inch(3.7), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
+#shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
+       fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
 ```
 
 ## Reference

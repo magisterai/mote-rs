@@ -61,20 +61,35 @@ to change, than one that repeats attributes on each element.
 Ordinary paragraphs take the defaults.
 ```
 
-## A slide deck
+## Pages with and without a body
 
-The `#presentation` declaration selects slide output. A `#slide` whose body holds
-loose content is laid out automatically, and a leading heading becomes its title.
+Text flows through a page **with a body**, which is the default, and makes as many
+pages as it needs. A page **without a body** holds what is put on it: a slide, a
+diagram or a cover. The argument `body = false` of `#document` or `#section` makes
+such pages, and a line of three plus signs, `+++`, begins the next page of either
+kind. A deck is a document of pages without a body.
 
 ```mote
-#presentation(size = "wide")
-#slide[
-  # Quarterly review
+#document(body = false, page = { size = "16:9" })
 
-  - Revenue rose by 12%.
-  - Two new markets.
-]
+# Quarterly review
+
+- Revenue rose by 12%.
+- Two new markets.
+
++++
+
+# Next quarter
+
+#shape(position = { x = inch(8), y = inch(2), width = inch(4), height = inch(1.5) }, fill = "#dbeafe")[Two engineers join in May.]
+
+- Open the southern office.
 ```
+
+What states no place is stacked within the margins, and an object with `x` and `y`
+stands at that place on its page. The page references are
+[slides](references/slides.md) for decks and
+[page setup](references/page-setup.md) for covers.
 
 ## Compiling
 
@@ -92,7 +107,7 @@ An error stops compilation and names the file, line and column. A warning is
 printed to standard error while the output is still written; each warning names
 an element or attribute that did not render as written, and should be resolved.
 The `--lua` option enables Lua expressions, which are disabled by default.
-PNG output writes one file for each page or slide, numbered from 1. Images and
+PNG output writes one file for each page, numbered from 1. Images and
 data files are found relative to the source file. A font that is not installed
 is substituted with a warning in PDF and PNG; a DOCX or PPTX file names the font
 and the machine that opens the file supplies it.
@@ -102,10 +117,13 @@ and the machine that opens the file supplies it.
 - A directive takes named arguments, and a positional value is usually an error.
 - A length without a unit is ambiguous: a bare page or margin number means
   twips, and a bare drawing size means EMUs.
-- In a document, a shape or a group with `x` and `y` is fixed on the page, and
-  body text does not wrap around it; one without them stands in the text. A box
-  belongs to a slide alone.
-- A slide holds either positioned boxes and shapes or loose content, never both.
+- A shape or a group with `x` and `y` is fixed on its page, in front of the text or
+  behind it with `wrap = "behind"`, and text does not wrap around it; one without
+  them stands in the text. A box belongs to a page without a body.
+- A line of `---` is drawn as a line, and a heading begins no page. A new page or
+  slide begins at `+++` or `#break()`.
+- A page without a body does not run on to another. Text beyond its margin is
+  reported by a warning, and belongs on a page of its own after `+++`.
 - Arithmetic and comparisons in an argument or a `#let`, and `#function`
   definitions, are Lua, and a source that uses them is compiled with `--lua`.
   The helpers `inch`, `pt`, `color`, `json` and `csv`, `#for` loops, `#if` on
@@ -126,7 +144,7 @@ requires each of the corresponding pages.
 - [Styles and fonts](references/styles-and-fonts.md): paragraph and character
   styles, inheritance, font declarations and font files.
 - [Page setup and sections](references/page-setup.md): page size, orientation,
-  margins, columns, sections and breaks.
+  margins, columns, sections, breaks, and pages without a body such as a cover.
 - [Headers and footers](references/headers-and-footers.md): running text, page
   numbers, and sections that change them.
 - [Lists](references/lists.md): bulleted, numbered, nested and task lists.
@@ -139,12 +157,12 @@ requires each of the corresponding pages.
 - [Charts](references/charts.md): column, bar, line, area, pie and doughnut charts,
   with their data, colors, legends, labels and axes.
 - [Shapes](references/shapes.md): rectangles, ellipses and other geometry with
-  fills, borders and text, lines and arrows, and groups, fixed on a page or a
-  slide or standing in the text of a document.
+  fills, borders and text, lines and arrows, and groups, fixed on a page, in front
+  of the text or behind it, or standing in the text of a document.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
-- [Slides](references/slides.md): deck settings, themes, speaker notes,
-  positioned boxes, built-in and custom slide layouts.
+- [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
+  common arrangements, themes, speaker notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,
