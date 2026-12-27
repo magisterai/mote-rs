@@ -8,6 +8,8 @@ A group gathers positioned objects into one object, on a slide or in a document.
 [model tests](../../tests/presentations.rs), and its output by
 [slide rendering tests](../../tests/presentation_rendering.rs).
 
+- [x] `wrap`: in_front (the default) or behind the text of the page, for an object
+  with a place.
 - [x] Named arguments only; block body required.
 - [x] `name`: string or number, normalized to a string.
 - [x] Body: boxes, shapes, lines and groups only; other content is rejected.

@@ -398,70 +398,8 @@
       "diagnostic": "style \"Body\" cannot be based on itself"
     },
     {
-      "example": "document-configuration/1",
-      "model": "document-layout"
-    },
-    {
-      "example": "document-configuration/2",
-      "model": "document-configuration-1"
-    },
-    {
-      "example": "document-configuration/3",
-      "model": "document-configuration-2"
-    },
-    {
-      "example": "document-configuration/4",
-      "diagnostic": "no content body",
-      "invalid": "Document declarations do not accept bodies."
-    },
-    {
-      "example": "document-configuration/5",
-      "diagnostic": "page_size is not supported",
-      "invalid": "Page size belongs in the page object."
-    },
-    {
-      "example": "document-configuration/6",
-      "diagnostic": "page.orientation must be one of",
-      "invalid": "Orientation must be portrait or landscape."
-    },
-    {
-      "example": "document-configuration/7",
-      "diagnostic": "margin.top must be a non-negative length",
-      "invalid": "Margins must not be negative."
-    },
-    {
-      "example": "document-configuration/8",
-      "model": "document-columns"
-    },
-    {
-      "example": "document-configuration/9",
-      "model": "document-defaults"
-    },
-    {
       "example": "inline-text/16",
       "model": "inline-tab"
-    },
-    {
-      "example": "flow-breaks/1",
-      "model": "flow-breaks-1"
-    },
-    {
-      "example": "flow-breaks/2",
-      "model": "flow-breaks-2"
-    },
-    {
-      "example": "flow-breaks/3",
-      "model": "flow-breaks-3"
-    },
-    {
-      "example": "flow-breaks/4",
-      "diagnostic": "inline content cannot contain a block element",
-      "invalid": "Breaks are block content."
-    },
-    {
-      "example": "flow-breaks/5",
-      "diagnostic": "break accepts no positional arguments or content body",
-      "invalid": "Breaks do not accept bodies."
     },
     {
       "example": "tables/1",
@@ -470,10 +408,6 @@
     {
       "example": "tables/2",
       "model": "tables_2"
-    },
-    {
-      "example": "sections-and-stories/1",
-      "model": "sections-and-stories"
     },
     {
       "example": "anchors-and-references/1",
@@ -627,36 +561,6 @@
       "model": "charts-3"
     },
     {
-      "example": "presentations/3",
-      "model": "document-beside-presentation"
-    },
-    {
-      "example": "presentations/4",
-      "model": "presentation-example-1"
-    },
-    {
-      "example": "presentations/5",
-      "model": "presentation-example-2"
-    },
-    {
-      "example": "presentations/6",
-      "lua": true,
-      "model": "presentation-example-3"
-    },
-    {
-      "example": "presentations/7",
-      "diagnostic": "slide cannot mix",
-      "invalid": "An explicit slide cannot combine positioned boxes with loose content."
-    },
-    {
-      "example": "presentations/1",
-      "model": "presentations-1"
-    },
-    {
-      "example": "presentations/2",
-      "model": "presentations-2"
-    },
-    {
       "example": "formatting-attributes/14",
       "model": "formatting-attributes-14"
     },
@@ -694,14 +598,6 @@
     {
       "example": "semantic-formatting/1",
       "model": "semantic-formatting/1"
-    },
-    {
-      "example": "block-content/1",
-      "model": "block-content/1"
-    },
-    {
-      "example": "block-content/2",
-      "model": "block-content/2"
     },
     {
       "example": "scoped-defaults/1",
@@ -746,12 +642,127 @@
       "model": "annotations-1"
     },
     {
-      "example": "presentations/8",
+      "example": "document-configuration/1",
+      "model": "document-configuration-example-1"
+    },
+    {
+      "example": "document-configuration/2",
+      "model": "document-configuration-1"
+    },
+    {
+      "example": "document-configuration/3",
+      "model": "document-configuration-2"
+    },
+    {
+      "example": "document-configuration/4",
+      "diagnostic": "no content body",
+      "invalid": "Document declarations do not accept bodies."
+    },
+    {
+      "example": "document-configuration/5",
+      "diagnostic": "page_size is not supported",
+      "invalid": "Page size belongs in the page object."
+    },
+    {
+      "example": "document-configuration/6",
+      "diagnostic": "page.orientation must be one of",
+      "invalid": "Orientation must be portrait or landscape."
+    },
+    {
+      "example": "document-configuration/7",
+      "diagnostic": "margin.top must be a non-negative length",
+      "invalid": "Margins must not be negative."
+    },
+    {
+      "example": "document-configuration/8",
+      "model": "document-columns"
+    },
+    {
+      "example": "document-configuration/9",
+      "model": "document-defaults"
+    },
+    {
+      "example": "presentations/1",
+      "model": "presentations-1"
+    },
+    {
+      "example": "presentations/2",
+      "model": "presentations-2"
+    },
+    {
+      "example": "presentations/3",
+      "model": "presentation-example-1"
+    },
+    {
+      "example": "presentations/4",
+      "model": "presentation-example-2"
+    },
+    {
+      "example": "presentations/5",
+      "lua": true,
+      "model": "presentation-example-3"
+    },
+    {
+      "example": "presentations/6",
+      "model": "presentations-6"
+    },
+    {
+      "example": "presentations/7",
       "model": "presentations-groups"
     },
     {
-      "example": "presentations/9",
+      "example": "presentations/8",
       "model": "presentations-animation"
+    },
+    {
+      "example": "flow-breaks/1",
+      "model": "flow-breaks-1"
+    },
+    {
+      "example": "flow-breaks/2",
+      "model": "flow-breaks-example-2"
+    },
+    {
+      "example": "flow-breaks/3",
+      "model": "flow-breaks-2"
+    },
+    {
+      "example": "flow-breaks/4",
+      "model": "flow-breaks-3"
+    },
+    {
+      "example": "flow-breaks/5",
+      "diagnostic": "inline content cannot contain a block element",
+      "invalid": "Breaks are block content."
+    },
+    {
+      "example": "flow-breaks/6",
+      "diagnostic": "break accepts no positional arguments or content body",
+      "invalid": "Breaks do not accept bodies."
+    },
+    {
+      "example": "block-content/1",
+      "model": "block-content/1"
+    },
+    {
+      "example": "block-content/2",
+      "model": "block-content/2"
+    },
+    {
+      "example": "sections-and-stories/1",
+      "model": "sections-and-stories"
+    },
+    {
+      "example": "pages/1",
+      "model": "pages-1"
+    },
+    {
+      "example": "pages/2",
+      "model": "pages-2"
+    },
+    {
+      "example": "pages/3",
+      "model": "pages-3"
     }
   ],
   "models": {
@@ -13049,16 +13060,607 @@
         }
       ]
     },
-    "document-layout": {
+    "document-configuration-example-1": {
       "columns": {},
       "content": [],
       "document": {
-        "layout": "document"
+        "body": false
       },
       "margin": {},
       "page": {}
     },
-    "document-beside-presentation": {
+    "presentations-6": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Loose text."
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  },
+                  "x": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  },
+                  "y": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Positioned text."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "kind": "slide"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Loose text."
+                    }
+                  ],
+                  "kind": "paragraph"
+                },
+                {
+                  "attributes": {
+                    "position": {
+                      "height": {
+                        "text": "1in",
+                        "unit": "in",
+                        "value": 1.0
+                      },
+                      "width": {
+                        "text": "4in",
+                        "unit": "in",
+                        "value": 4.0
+                      },
+                      "x": {
+                        "text": "0in",
+                        "unit": "in",
+                        "value": 0.0
+                      },
+                      "y": {
+                        "text": "0in",
+                        "unit": "in",
+                        "value": 0.0
+                      }
+                    }
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Positioned text."
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "box"
+                }
+              ],
+              "kind": "slide"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "flow-breaks-example-2": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Before the page break."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "type": "page"
+          },
+          "category": "block",
+          "kind": "break"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After the page break."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Before the page break."
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "attributes": {
+                "type": "page"
+              },
+              "category": "block",
+              "kind": "break"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "After the page break."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-1": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "name": "file",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Mote file"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "name": "page",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "x": {
+                "text": "4in",
+                "unit": "in",
+                "value": 4.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Page"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "from": {
+              "shape": "file",
+              "side": "right",
+              "site": 3.0,
+              "x": {
+                "text": "216pt",
+                "unit": "pt",
+                "value": 216.0
+              },
+              "y": {
+                "text": "108pt",
+                "unit": "pt",
+                "value": 108.0
+              }
+            },
+            "to": {
+              "shape": "page",
+              "side": "left",
+              "site": 1.0,
+              "x": {
+                "text": "288pt",
+                "unit": "pt",
+                "value": 288.0
+              },
+              "y": {
+                "text": "108pt",
+                "unit": "pt",
+                "value": 108.0
+              }
+            }
+          },
+          "category": "block",
+          "kind": "line"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "height": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          },
+          "width": {
+            "text": "7in",
+            "unit": "in",
+            "value": 7.0
+          }
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          },
+          "width": {
+            "text": "7in",
+            "unit": "in",
+            "value": 7.0
+          }
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "name": "file",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Mote file"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "name": "page",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "x": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Page"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "from": {
+                  "shape": "file",
+                  "side": "right",
+                  "site": 3.0,
+                  "x": {
+                    "text": "216pt",
+                    "unit": "pt",
+                    "value": 216.0
+                  },
+                  "y": {
+                    "text": "108pt",
+                    "unit": "pt",
+                    "value": 108.0
+                  }
+                },
+                "to": {
+                  "shape": "page",
+                  "side": "left",
+                  "site": 1.0,
+                  "x": {
+                    "text": "288pt",
+                    "unit": "pt",
+                    "value": 288.0
+                  },
+                  "y": {
+                    "text": "108pt",
+                    "unit": "pt",
+                    "value": 108.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "line"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "height": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              },
+              "width": {
+                "text": "7in",
+                "unit": "in",
+                "value": 7.0
+              }
+            }
+          },
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-2": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "First text"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "type": "page"
+          },
+          "category": "block",
+          "kind": "break"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Second text"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "First text"
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "attributes": {
+                "type": "page"
+              },
+              "category": "block",
+              "kind": "break"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Second text"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-3": {
       "columns": {},
       "content": [
         {
@@ -13069,8 +13671,17 @@
           "category": "block",
           "children": [
             {
-              "kind": "text",
-              "text": "Report"
+              "attributes": {
+                "color": "#ffffff"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Annual report"
+                }
+              ],
+              "kind": "span"
             }
           ],
           "kind": "heading"
@@ -13080,43 +13691,14 @@
           "children": [
             {
               "kind": "text",
-              "text": "This text is the document."
+              "text": "This text has a body, and begins on the second page."
             }
           ],
           "kind": "paragraph"
-        },
-        {
-          "category": "block",
-          "children": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "This slide belongs to the presentation."
-                }
-              ],
-              "kind": "paragraph"
-            }
-          ],
-          "kind": "slide"
         }
       ],
-      "document": {
-        "layout": "document"
-      },
       "margin": {},
       "page": {},
-      "presentation": {
-        "properties": {
-          "size": "wide"
-        },
-        "size": {
-          "properties": {
-            "size": "wide"
-          }
-        }
-      },
       "sections": [
         {
           "columns": {},
@@ -13129,37 +13711,98 @@
               "category": "block",
               "children": [
                 {
-                  "kind": "text",
-                  "text": "Report"
-                }
-              ],
-              "kind": "heading"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "This text is the document."
-                }
-              ],
-              "kind": "paragraph"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
+                  "attributes": {
+                    "color": "#ffffff"
+                  },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
-                      "text": "This slide belongs to the presentation."
+                      "text": "Annual report"
                     }
                   ],
-                  "kind": "paragraph"
+                  "kind": "span"
                 }
               ],
-              "kind": "slide"
+              "kind": "heading"
+            }
+          ],
+          "explicit": true,
+          "footer": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Page "
+                },
+                {
+                  "category": "inline",
+                  "kind": "page_number"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {
+            "properties": {
+              "top": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              }
+            },
+            "top": {
+              "text": "3in",
+              "unit": "in",
+              "value": 3.0
+            }
+          },
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "background": "#1f3a5f",
+            "body": false,
+            "margin": {
+              "top": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              }
+            }
+          },
+          "section_properties": {}
+        },
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "This text has a body, and begins on the second page."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Page "
+                },
+                {
+                  "category": "inline",
+                  "kind": "page_number"
+                }
+              ],
+              "kind": "paragraph"
             }
           ],
           "footer_properties": {},

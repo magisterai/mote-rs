@@ -60,11 +60,16 @@ stands at the origin of its container. In a document, the place decides how the
 object stands:</p>
 <ul>
 <li>an object with a place is <strong>fixed</strong>: its coordinates are measured from the
-origin of the page on which it falls, and it takes no room in the text;</li>
+origin of the page on which it falls, and it takes no room in the text. It lies
+in front of the text of its page, wherever the source states it, or behind that
+text if <code>wrap</code> is <code>"behind"</code>; <code>"in_front"</code> is the default. A line is always
+fixed, since its ends state its place;</li>
 <li>an object without a place is <strong>set in the text</strong>: it stands between the blocks
 before and after it and takes the room of its frame, or of the smallest
 upright rectangle about its frame if the object is turned.</li>
 </ul>
+<p>On a page without a body, <code>wrap</code> states in the same way whether an object lies in
+front of the other content of its page or behind it.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
        kind = &quot;rounded&quot;, fill = &quot;<span class="token-directive">#e6f2ed</span>&quot;,
        border = {width = pt(<span class="token-number">1</span>), color = &quot;#28734f&quot;})[
@@ -232,8 +237,9 @@ aliases for <code>start</code> and <code>end</code>; an explicit canonical field
 <code>end_size</code>, and <code>end_length</code> supply individual values. Their <code>from_</code> and <code>to_</code>
 aliases normalize to <code>start_</code> and <code>end_</code>. Values <code>small</code>, <code>medium</code>, and <code>large</code>
 normalize to <code>sm</code>, <code>med</code>, and <code>lg</code>; the short forms are also accepted.</p>
-<p>A line belongs to a slide, or to a <a href="presentations.html#groups">group</a>; a document
-draws a line as an object of a group alone. Lua provides <code>document.shape</code> and <code>document.line</code> with
+<p>A line belongs to a page, or to a <a href="presentations.html#groups">group</a>. Its ends may
+name the shapes that stand beside it, which on a page must have a place of their
+own. Lua provides <code>document.shape</code> and <code>document.line</code> with
 the same argument and normalization rules. As with other Lua block constructors,
 explicitly construct paragraphs when the shape body requires paragraph structure.</p>
 </article>
@@ -270,10 +276,16 @@ stands at the origin of its container. In a document, the place decides how the
 object stands:
 
 - an object with a place is **fixed**: its coordinates are measured from the
-  origin of the page on which it falls, and it takes no room in the text;
+  origin of the page on which it falls, and it takes no room in the text. It lies
+  in front of the text of its page, wherever the source states it, or behind that
+  text if `wrap` is `"behind"`; `"in_front"` is the default. A line is always
+  fixed, since its ends state its place;
 - an object without a place is **set in the text**: it stands between the blocks
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.
+
+On a page without a body, `wrap` states in the same way whether an object lies in
+front of the other content of its page or behind it.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},
@@ -486,8 +498,9 @@ Shared `size` and `length` fields apply to markers. `start_size`, `start_length`
 aliases normalize to `start_` and `end_`. Values `small`, `medium`, and `large`
 normalize to `sm`, `med`, and `lg`; the short forms are also accepted.
 
-A line belongs to a slide, or to a [group](presentations.md#groups); a document
-draws a line as an object of a group alone. Lua provides `document.shape` and `document.line` with
+A line belongs to a page, or to a [group](presentations.md#groups). Its ends may
+name the shapes that stand beside it, which on a page must have a place of their
+own. Lua provides `document.shape` and `document.line` with
 the same argument and normalization rules. As with other Lua block constructors,
 explicitly construct paragraphs when the shape body requires paragraph structure.
 

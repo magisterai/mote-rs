@@ -36,8 +36,7 @@ Editable packages support explicit slides, page dimensions, themes and the
 positioned objects listed above. Native PDF/PNG uses the same resolved deck state
 and paints independently. Native output needs at least one resolved slide;
 a Markdown deck selects the presentation layout for PDF/PNG with a declaration,
-with or without arguments, with the `layout` of the document, or with the layout
-mode.
+with or without arguments, or with the layout mode.
 PowerPoint review remains pending; model acceptance alone does not establish
 output effects.
 

@@ -20,10 +20,16 @@ stands at the origin of its container. In a document, the place decides how the
 object stands:
 
 - an object with a place is **fixed**: its coordinates are measured from the
-  origin of the page on which it falls, and it takes no room in the text;
+  origin of the page on which it falls, and it takes no room in the text. It lies
+  in front of the text of its page, wherever the source states it, or behind that
+  text if `wrap` is `"behind"`; `"in_front"` is the default. A line is always
+  fixed, since its ends state its place;
 - an object without a place is **set in the text**: it stands between the blocks
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.
+
+On a page without a body, `wrap` states in the same way whether an object lies in
+front of the other content of its page or behind it.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},
@@ -236,8 +242,9 @@ Shared `size` and `length` fields apply to markers. `start_size`, `start_length`
 aliases normalize to `start_` and `end_`. Values `small`, `medium`, and `large`
 normalize to `sm`, `med`, and `lg`; the short forms are also accepted.
 
-A line belongs to a slide, or to a [group](presentations.md#groups); a document
-draws a line as an object of a group alone. Lua provides `document.shape` and `document.line` with
+A line belongs to a page, or to a [group](presentations.md#groups). Its ends may
+name the shapes that stand beside it, which on a page must have a place of their
+own. Lua provides `document.shape` and `document.line` with
 the same argument and normalization rules. As with other Lua block constructors,
 explicitly construct paragraphs when the shape body requires paragraph structure.
 

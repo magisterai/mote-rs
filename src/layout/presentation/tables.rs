@@ -1,5 +1,5 @@
 //! Fixed slide grids share formatting with editable DrawingML tables.
-mod borders;
+pub(crate) mod borders;
 use crate::{
     layout::{HighlightRectangle, LayoutError, PageOperation, TextPage, drawing_text, overflow},
     measurement::TextMeasurer,
@@ -147,7 +147,6 @@ pub(crate) fn place(
         table.bounds[0] as f64 / 12700.0,
         table.bounds[1] as f64 / 12700.0,
     ];
-    let default_fill = tinted(&theme.colors[4]);
     for (row_index, row) in table.grid.rows.iter().enumerate() {
         for (column, cell) in row.iter().enumerate() {
             let Some(cell) = cell
@@ -165,16 +164,7 @@ pub(crate) fn place(
                 columns[(column + cell.column_span).min(columns.len() - 1)] - columns[column],
                 rows[(row_index + cell.row_span).min(rows.len() - 1)] - rows[row_index],
             ];
-            let fill = color(format.cell.get("fill")).or_else(|| {
-                (!table.neutral_style).then(|| {
-                    if column == 0 && table.style.contains_key("first_column") {
-                        "2E67E8".into()
-                    } else {
-                        default_fill.clone()
-                    }
-                })
-            });
-            if let Some(color) = fill {
+            if let Some(color) = fill(&table, &format.cell, column, theme) {
                 page.operations
                     .push(PageOperation::Rectangle(HighlightRectangle {
                         x: bounds[0],
@@ -236,6 +226,24 @@ pub(crate) fn place(
     page.operations
         .extend(borders::operations(&table, origin, &columns, &rows));
     Ok(warnings)
+}
+/// The fill of a cell: the one it states, or that of the style which PowerPoint
+/// gives a table without one.
+pub(crate) fn fill(
+    table: &SlideTable,
+    cell: &Properties,
+    column: usize,
+    theme: &Theme,
+) -> Option<String> {
+    color(cell.get("fill")).or_else(|| {
+        (!table.neutral_style).then(|| {
+            if column == 0 && table.style.contains_key("first_column") {
+                "2E67E8".into()
+            } else {
+                tinted(&theme.colors[4])
+            }
+        })
+    })
 }
 fn offsets(lengths: &[i64]) -> Vec<f64> {
     let mut output = vec![0.0];

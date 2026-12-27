@@ -140,7 +140,7 @@ fn size(value: Value, span: Span) -> Result<Value, Diagnostic> {
         )),
     }
 }
-fn background(value: Value, span: Span) -> Result<Value, Diagnostic> {
+pub(super) fn background(value: Value, span: Span) -> Result<Value, Diagnostic> {
     if let Value::Object(mut fields) = value {
         for name in ["color", "src", "fit"] {
             if let Some(value) = fields.remove(name) {
@@ -402,17 +402,10 @@ pub(super) fn validate_children(
                 "group cannot contain a box assigned to a layout slot",
             ));
         }
-    } else if kind == ElementKind::Slide {
-        if children.iter().any(positioned) && children.iter().any(|child| !positioned(child)) {
-            return Err(Diagnostic::new(
-                span,
-                "slide cannot mix positioned objects and loose content",
-            ));
-        }
-    } else {
-        if children.iter().any(|child| matches!(child, Content::Element(element) if (element.is_block() || element.kind.is_table_part()) && !matches!(element.kind, ElementKind::Image | ElementKind::Table | ElementKind::Chart | ElementKind::Math | ElementKind::Paragraph | ElementKind::Heading | ElementKind::List | ElementKind::OrderedList | ElementKind::ListItem | ElementKind::Blockquote | ElementKind::Raw | ElementKind::DefinitionList | ElementKind::Term | ElementKind::Definition | ElementKind::Divider))) {
-            return Err(Diagnostic::new(span, "box accepts text flow, images, tables and charts"));
-        }
+    } else if kind != ElementKind::Slide
+        && children.iter().any(|child| matches!(child, Content::Element(element) if (element.is_block() || element.kind.is_table_part()) && !matches!(element.kind, ElementKind::Image | ElementKind::Table | ElementKind::Chart | ElementKind::Math | ElementKind::Paragraph | ElementKind::Heading | ElementKind::List | ElementKind::OrderedList | ElementKind::ListItem | ElementKind::Blockquote | ElementKind::Raw | ElementKind::DefinitionList | ElementKind::Term | ElementKind::Definition | ElementKind::Divider)))
+    {
+        return Err(Diagnostic::new(span, "box accepts text flow, images, tables and charts"));
     }
     Ok(())
 }

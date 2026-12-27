@@ -1,0 +1,41 @@
+#document(body = false, page = { size = "16:9" }, margin = { top = inch(0.6), left = inch(0.8), right = inch(0.8), bottom = inch(0.6) })
+# A heading
+
+Text before the shape, and a line after it.
+
+---
+
+#shape(position = { width = inch(3), height = inch(0.6) }, fill = "#e8eef7")[Without a place]
+
+| Name | Count |
+|---|---|
+| One | 1 |
+| Two | 2 |
+
+
+#shape(position = { x = inch(9), y = inch(1), width = inch(3), height = inch(1) }, fill = "#fde9d9")[Placed]
+
+The end of the stack.
++++
+#group(position = { x = inch(1), y = inch(1) })[
+  #shape(position = { x = 0, y = 0, width = inch(2), height = inch(1) }, fill = "#e8eef7")[Placed group]
+]
+
+#group[
+  #shape(position = { x = 0, y = 0, width = inch(2), height = inch(1) }, fill = "#eef5ea")[Stacked group]
+]
++++
+Paragraph 1. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 2. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 3. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 4. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 5. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 6. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+
+Paragraph 7. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. 
+

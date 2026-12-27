@@ -122,12 +122,16 @@ impl Parser<'_> {
                 let trimmed = line.trim_end();
                 let marker = trimmed.as_bytes().first().copied();
                 if trimmed.len() >= 3
-                    && matches!(marker, Some(b'-' | b'*' | b'_'))
+                    && matches!(marker, Some(b'-' | b'*' | b'_' | b'+'))
                     && trimmed.bytes().all(|byte| Some(byte) == marker)
                 {
                     self.position += line.len();
                     nodes.push(Node {
-                        kind: NodeKind::Divider,
+                        kind: if marker == Some(b'+') {
+                            NodeKind::PageBreak
+                        } else {
+                            NodeKind::Divider
+                        },
                         span: self.span(start),
                     });
                     continue;

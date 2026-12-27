@@ -207,10 +207,22 @@ pub(super) fn evaluate_section(
     check_body(call, span)?;
     state.declared_sections = true;
     let arguments = evaluate_named_arguments(&call.arguments, state)?;
-    let properties: Properties = arguments
+    let mut properties: Properties = arguments
         .iter()
         .map(|(name, argument)| (name.clone(), argument.value.clone()))
         .collect();
+    for name in crate::presentation::pages::PAGE_ARGUMENTS {
+        if let Some(argument) = arguments.get(name) {
+            let (value, span) = (argument.value.clone(), argument.span);
+            let value = super::presentation::normalize(
+                crate::model::ElementKind::Slide,
+                name,
+                value,
+                span,
+            )?;
+            properties.insert(name.into(), value);
+        }
+    }
     for name in properties.keys() {
         super::configuration::reject_flat_property(name, span)?;
         if matches!(
@@ -238,6 +250,11 @@ pub(super) fn evaluate_section(
         columns: state.columns.clone(),
         ..Default::default()
     };
+    if let Some(argument) = arguments.get("body") {
+        let value = normalize_boolean(argument.value.clone(), argument.span, "body")?;
+        section.body = Some(value == Value::Boolean(true));
+        section.properties.insert("body".into(), value);
+    }
     if let Some(value) = properties.get("page") {
         section
             .page

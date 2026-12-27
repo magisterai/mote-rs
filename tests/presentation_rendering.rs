@@ -249,8 +249,7 @@ fn native_layout_selection_preserves_document_mode_and_explicit_slide_boundaries
     );
     let pages =
         render::plan_with_layout(&slides, &resolver, None, render::LayoutMode::Document).unwrap();
-    assert_eq!(pages.output.geometry.width, 612.0);
-    assert_eq!(pages.warnings, ["2 slides are left out of the document"]);
+    assert_eq!(pages.output, deck.output);
     assert!(
         render::plan_with_layout(
             &mote::compile("#presentation()").unwrap(),

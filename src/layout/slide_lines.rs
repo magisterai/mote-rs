@@ -99,6 +99,16 @@ fn texts(
     texts
 }
 
+/// Returns the part of a single line of one text above its baseline.
+pub(crate) fn share_above(
+    style: &TextStyle,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<f64, LayoutError> {
+    let mut text = style.measurement.clone();
+    text.size_points = style.full_size();
+    ascent_share(&[text], measurer)
+}
+
 /// Returns the part of a single line above its baseline.
 ///
 /// PowerPoint divides six fifths of the size of each text between the ascender and

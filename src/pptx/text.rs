@@ -188,7 +188,17 @@ fn run_xml(
         return Ok(String::new());
     }
     let style = &run.style;
-    let mut output = String::from("<a:r><a:rPr lang=\"en-US\"");
+    // Every slide number has the same identifier, which need differ only among
+    // the kinds of a field.
+    let (begin, end) = if run.current_page_field.is_some() {
+        (
+            r#"<a:fld id="{5C9D7A36-1F0B-4C6E-9B52-6D6F74650001}" type="slidenum">"#,
+            "</a:fld>",
+        )
+    } else {
+        ("<a:r>", "</a:r>")
+    };
+    let mut output = format!("{begin}<a:rPr lang=\"en-US\"");
     if matches!(
         style.measurement.variant,
         FontVariant::Bold | FontVariant::BoldItalic
@@ -263,6 +273,7 @@ fn run_xml(
     output.push_str(&children.write());
     output.push_str("</a:rPr><a:t>");
     output.push_str(&escape(&run.text)?);
-    output.push_str("</a:t></a:r>");
+    output.push_str("</a:t>");
+    output.push_str(end);
     Ok(output)
 }

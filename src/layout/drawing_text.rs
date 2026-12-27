@@ -50,25 +50,22 @@ fn points(value: Option<&Value>, fallback: f64) -> f64 {
         .map(|value| value as f64 / 12700.0)
         .unwrap_or(fallback)
 }
-fn plan_paragraphs(
+/// The paragraphs of a frame as they are laid out: at a scale of their text, with
+/// the alignment of the frame and the spacing that the frame leaves them.
+pub(crate) fn within_frame(
     paragraphs: &[DrawingParagraph],
-    width: f64,
     alignment: &str,
     scale: f64,
     frame: TextFrame,
-    measurer: &mut TextMeasurer<'_>,
-) -> Result<(Vec<ParagraphText>, f64), LayoutError> {
+) -> Vec<DrawingParagraph> {
     let mut output = Vec::new();
-    let mut total = 0.0;
     let count = paragraphs.len();
     for (index, paragraph) in paragraphs.iter().enumerate() {
         let mut style = paragraph.style.clone();
         let mut runs = paragraph.runs.clone();
-        let slide = style.whole_point_baseline && !style.word_exact_baseline;
         for run in &mut runs {
-            let size = run.style.measurement.size_points;
-            if slide {
-                run.style.spacing = slide_spacing(size);
+            if is_slide(&style) {
+                run.style.spacing = slide_spacing(run.style.measurement.size_points);
             }
         }
         if matches!(frame, TextFrame::TableCell) {
@@ -103,6 +100,28 @@ fn plan_paragraphs(
                 }
             }
         }
+        output.push(DrawingParagraph {
+            style,
+            runs,
+            ..paragraph.clone()
+        });
+    }
+    output
+}
+fn is_slide(style: &super::ParagraphStyle) -> bool {
+    style.whole_point_baseline && !style.word_exact_baseline
+}
+fn plan_paragraphs(
+    paragraphs: &[DrawingParagraph],
+    width: f64,
+    alignment: &str,
+    scale: f64,
+    frame: TextFrame,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<(Vec<ParagraphText>, f64), LayoutError> {
+    let mut output = Vec::new();
+    let mut total = 0.0;
+    for DrawingParagraph { style, runs, .. } in within_frame(paragraphs, alignment, scale, frame) {
         let result = super::paragraphs::plan_resolved_paragraph(
             style,
             Default::default(),

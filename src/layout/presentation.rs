@@ -92,9 +92,9 @@ fn plan(
 ) -> Result<DocumentTextPlan, LayoutError> {
     deck.stack(document, measurer, images)
         .map_err(LayoutError::Unsupported)?;
-    let geometry = PageGeometry {
-        width: deck.width as f64 / 12700.0,
-        height: deck.height as f64 / 12700.0,
+    let geometry = |[width, height]: [i64; 2]| PageGeometry {
+        width: width as f64 / 12700.0,
+        height: height as f64 / 12700.0,
         margin_top: 0.0,
         margin_right: 0.0,
         margin_bottom: 0.0,
@@ -107,9 +107,11 @@ fn plan(
     };
     let mut pages = Vec::new();
     for (index, slide) in deck.slides.iter().enumerate() {
+        let geometry = geometry(slide.size);
         let mut page = TextPage {
             geometry: Some(geometry),
             page_number: index + 1,
+            without_body: true,
             ..Default::default()
         };
         let background = slide
@@ -133,7 +135,7 @@ fn plan(
         ]));
         if let Some(image) = &slide.background.image {
             images::place(
-                &slide.background.container(deck.width, deck.height),
+                &slide.background.container(slide.size[0], slide.size[1]),
                 image,
                 images::ImageContainer::Background,
                 images,
@@ -169,10 +171,30 @@ fn plan(
         pages.push(page);
     }
     Ok(DocumentTextPlan {
-        geometry,
+        geometry: geometry([deck.width, deck.height]),
         pages,
         warnings: deck.warnings,
     })
+}
+
+/// Plans the pages without a body among the parts of a document.
+pub(crate) fn plan_pages(
+    document: &Document,
+    parts: &[crate::model::Section],
+    numbers: &[usize],
+    total: usize,
+    measurer: &mut TextMeasurer<'_>,
+    resolver: &dyn crate::source::AssetResolver,
+    source_name: Option<&std::ffi::OsStr>,
+) -> Result<DocumentTextPlan, LayoutError> {
+    let deck = Deck::of_pages(document, parts, numbers, total, measurer)
+        .map_err(LayoutError::Unsupported)?;
+    let mut images = crate::media::ImageCatalog::load_selected(
+        crate::presentation::images::elements(&deck),
+        resolver,
+        source_name,
+    );
+    plan(document, measurer, deck, &mut images)
 }
 /// The setting in which the objects of a slide are placed.
 struct Placement<'deck, 'measurer> {

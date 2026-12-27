@@ -127,22 +127,7 @@ fn collect(
                     continue;
                 }
                 if element.kind == ElementKind::PageNumber {
-                    let text = element
-                        .attributes
-                        .get(super::fields::RESOLVED_TEXT)
-                        .map(crate::model::Value::to_text)
-                        .unwrap_or_else(|| "1".into());
-                    let mut run = TextRun::new(text, inherited.clone());
-                    if crate::properties::text(&element.attributes, "kind") != "total" {
-                        run.current_page_field = Some(super::CurrentPageField {
-                            identifier: crate::properties::number(
-                                &element.attributes,
-                                super::fields::IDENTIFIER,
-                            )
-                            .map(|number| number as usize),
-                        });
-                    }
-                    runs.push(run);
+                    runs.push(super::fields::run(element, inherited.clone()));
                     continue;
                 }
                 if element.kind == ElementKind::Checkbox {

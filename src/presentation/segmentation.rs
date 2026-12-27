@@ -13,7 +13,9 @@ pub(super) fn slides(content: &[Content]) -> Vec<Element> {
                 flush(&mut pending, &mut slides);
                 slides.push(element.clone());
             }
-            Content::Element(element) if element.kind == ElementKind::Divider => {
+            Content::Element(element)
+                if matches!(element.kind, ElementKind::Divider | ElementKind::Break) =>
+            {
                 flush(&mut pending, &mut slides);
             }
             Content::Element(element)

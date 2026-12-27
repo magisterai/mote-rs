@@ -21,7 +21,7 @@ pub(super) fn section_geometry(
             "default_font",
             "default_size",
             "language",
-            "layout",
+            "body",
         ],
         "document",
     );
@@ -50,6 +50,8 @@ pub(super) fn section_geometry(
         "a3" => (16838, 23811),
         "a4" => (11906, 16838),
         "a5" => (8391, 11906),
+        "16:9" | "wide" | "widescreen" => (19200, 10800),
+        "4:3" | "standard" => (14400, 10800),
         _ => (12240, 15840),
     };
     let mut width = distance(&document.page, "width", default_width)?;

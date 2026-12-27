@@ -13,21 +13,23 @@ later or inside an evaluated body, as with font and style declarations.
 model. Repeated declarations merge their fields: a later field replaces the same
 field, while other earlier fields survive. This does not change earlier text.
 
-## Layout
+## Body
 
-`layout` is exactly `"document"` or `"presentation"`. It states what a source is
-that may be read as either, and [selects the layout](presentations.md#documents-and-slides-in-one-source)
-of PDF and PNG output. An omitted layout stays omitted in the model, and follows
-from the presentation declaration and the slides of the source.
+`body` is a boolean, and true where it is omitted. Text flows through the pages of
+a document with a body, and makes as many of them as it needs. A document without
+one consists of [pages on which each thing stands where it is put](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md), such
+as the slides of a presentation or a diagram. A section may state its own `body`.
 
 ```mote
-#document(layout = "document")
+#document(body = false)
 ```
 
 ## Page size and orientation
 
 `page.size` names a paper size. The supported names are `letter` (also
-`us_letter`), `legal` (`us_legal`), `tabloid` (`ledger`), `a3`, `a4`, and `a5`.
+`us_letter`), `legal` (`us_legal`), `tabloid` (`ledger`), `a3`, `a4`, and `a5`, and
+for screens `16:9` (`wide`, `widescreen`) and `4:3` (`standard`), of 960 by 540 and
+720 by 540 points.
 Size names are case-insensitive when selecting paper. The original value remains
 in the model. An omitted or unrecognized size uses Letter dimensions unless
 explicit dimensions are supplied.

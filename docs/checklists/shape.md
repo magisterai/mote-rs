@@ -11,6 +11,8 @@ The [language model](../specification/drawings.md) is covered by
 and [value-domain](attributes/values.md) inventories. An unchecked standard
 property has no implied Mote argument or output support.
 
+- [x] `wrap`: in_front (the default) or behind the text of the page, for an object
+  with a place.
 - [x] Named arguments only; optional block body; no positional arguments.
 - [x] `position` required: `width`, `height`; optional `x`, `y`, of which one
   stated alone takes zero inches for the other. All coordinates and dimensions

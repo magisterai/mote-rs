@@ -1,0 +1,142 @@
+{
+  "package_sha256": "ea2fdefea8569aa2829f0fe796859a7c231571d33d2986bb4b3aa2c7a9cfe496",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 249.12,
+          "text": "The annual report",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 1 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.6,
+          "text": "Introduction",
+          "x": 72.0
+        },
+        {
+          "baseline": 109.68,
+          "text": "This text flows. It makes its own pages, and after it comes a page in landscape without a body.",
+          "x": 72.0
+        },
+        {
+          "baseline": 142.56,
+          "text": "A line stands above this paragraph.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 2 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "This is after a page break.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 3 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 612.0,
+      "lines": [
+        {
+          "baseline": 105.12,
+          "text": "A page of its own",
+          "x": 72.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "• one",
+          "x": 90.0
+        },
+        {
+          "baseline": 152.64,
+          "text": "• two",
+          "x": 90.0
+        },
+        {
+          "baseline": 186.72,
+          "text": "a",
+          "x": 79.68
+        },
+        {
+          "baseline": 186.72,
+          "text": "b",
+          "x": 403.68
+        },
+        {
+          "baseline": 215.52,
+          "text": "1",
+          "x": 79.68
+        },
+        {
+          "baseline": 215.52,
+          "text": "2",
+          "x": 403.68
+        },
+        {
+          "baseline": 571.44,
+          "text": "Page 4 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 792.0
+    },
+    {
+      "height": 612.0,
+      "lines": [
+        {
+          "baseline": 88.56,
+          "text": "A second page of the same section.",
+          "x": 72.0
+        },
+        {
+          "baseline": 571.44,
+          "text": "Page 5 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 792.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The text goes on here, on a page of the usual size.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 6 of 6",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

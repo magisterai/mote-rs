@@ -106,6 +106,10 @@ fn resolve_runs(
                     &style,
                 );
             }
+            ElementKind::PageNumber => {
+                output.push(crate::layout::fields::run(element, style));
+                continue;
+            }
             ElementKind::Tab | ElementKind::LineBreak => {
                 output.push(TextRun::new(
                     if element.kind == ElementKind::Tab {

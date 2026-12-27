@@ -560,6 +560,13 @@ fn evaluate_nodes(
                 attributes: Properties::new(),
                 children: Vec::new(),
             }),
+            NodeKind::PageBreak => Content::Element(Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Break,
+                attributes: Properties::from([("type".into(), Value::String("page".into()))]),
+                children: Vec::new(),
+            }),
             NodeKind::Table(rows) => tables::evaluate_markdown(rows, context, document)?,
             NodeKind::Text(text) => Content::Text(text.clone()),
             NodeKind::LineBreak { hard } => Content::Text(

@@ -12,6 +12,7 @@ pub(super) struct Drawing {
     pub anchors: Vec<String>,
     /// The first corner of the frame of a fixed shape, at which its anchors lie.
     origin: [f64; 2],
+    lies_behind: bool,
     /// The room that the drawing takes in the text, or nothing where the
     /// drawing is fixed on its page.
     pub flow: Option<Flow>,
@@ -80,6 +81,7 @@ impl Drawing {
             cut_off_text,
             anchors: Vec::new(),
             origin,
+            lies_behind: crate::drawings::lies_behind(element),
             flow: crate::drawings::flows(element).then(|| Flow {
                 width: right - left,
                 height: bottom - top,
@@ -98,7 +100,11 @@ impl Drawing {
     /// Paints a fixed drawing at the place on the page that its source states.
     pub fn place(&self, page: &mut TextPage) {
         page.place_anchors(&self.anchors, self.origin);
-        page.append_content(self.content.clone());
+        if self.lies_behind {
+            page.behind.push(self.content.clone());
+        } else {
+            page.in_front.push(self.content.clone());
+        }
     }
     /// Paints a drawing of the text with the corner of its frame at the top of
     /// its room in a column.

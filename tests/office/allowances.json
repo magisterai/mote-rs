@@ -375,6 +375,14 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/drawing-layers": {
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/east-asian-line-height": {
     "horizontal": 0.0,
     "marks": 0,
@@ -559,6 +567,14 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/pages-without-a-body": {
+    "horizontal": 0.5,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.0
+  },
   "probes/paragraph-borders": {
     "horizontal": 0.1,
     "marks": 59,
@@ -656,6 +672,14 @@
     "vertical": 1.0
   },
   "probes/powerpoint-list-markers": {
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-pages-without-a-body": {
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,

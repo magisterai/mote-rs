@@ -1,11 +1,11 @@
 //! Horizontal document rules with ordinary block spacing and flow.
 use super::{LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage, style_values};
 use crate::{
-    model::{Element, Value},
+    model::{Document, Element, ElementKind, Properties, Value},
     properties,
 };
 
-pub(super) struct Divider {
+pub(crate) struct Divider {
     pub width: f64,
     pub color: String,
     pub before: f64,
@@ -14,6 +14,32 @@ pub(super) struct Divider {
     pub clamped: bool,
 }
 impl Divider {
+    pub fn of(document: &Document, element: &Element) -> Self {
+        Self::prepare(element, &LayoutStyleResolver::new(document))
+    }
+    /// The divider as a line of a slide, from a place in drawing units.
+    pub fn line(&self, [left, top]: [i64; 2], width: i64) -> Element {
+        let middle = top + (self.width * 6350.0).round() as i64;
+        let end = |x: i64| {
+            Value::Object(Properties::from([
+                ("x".into(), Value::Number(x as f64)),
+                ("y".into(), Value::Number(middle as f64)),
+            ]))
+        };
+        let stroke = Properties::from([
+            ("width".into(), Value::Number(self.width * 12700.0)),
+            ("color".into(), Value::String(format!("#{}", self.color))),
+        ]);
+        Element {
+            kind: ElementKind::Line,
+            attributes: Properties::from([
+                ("from".into(), end(left)),
+                ("to".into(), end(left + width)),
+                ("border".into(), Value::Object(stroke)),
+            ]),
+            ..crate::presentation::pages::blank(Vec::new())
+        }
+    }
     pub fn prepare(element: &Element, styles: &LayoutStyleResolver<'_>) -> Self {
         let mut element = element.clone();
         element

@@ -139,7 +139,8 @@ pub(super) fn prepare_content(
                 }
                 builder.blocks.push(Block::Chart(Box::new(chart)));
             }
-            ElementKind::Shape | ElementKind::Group => {
+            // A line states its place by its ends.
+            ElementKind::Shape | ElementKind::Group | ElementKind::Line => {
                 let mut drawing =
                     super::drawings::Drawing::prepare(element, styles, builder.measurer)?;
                 drawing.anchors = std::mem::take(&mut builder.pending_anchors);
@@ -196,21 +197,6 @@ pub(super) fn prepare_content(
                     .or_insert(Value::String("center".into()));
                 paragraph.children = vec![Content::Element(element.clone())];
                 builder.paragraph(&paragraph)?;
-                if let Some(Block::Paragraph(paragraph)) = builder.blocks.last_mut() {
-                    paragraph.clear_fill_before = true;
-                    paragraph.clear_fill_after = true;
-                }
-                builder.flow_start = false;
-            }
-            ElementKind::Line => {
-                builder.pending_anchors.clear();
-                builder.paragraph(&Element {
-                    source_name: element.source_name.clone(),
-                    source_location: None,
-                    kind: ElementKind::Paragraph,
-                    attributes: Properties::new(),
-                    children: vec![Content::Text(super::fallbacks::text(element))],
-                })?;
                 if let Some(Block::Paragraph(paragraph)) = builder.blocks.last_mut() {
                     paragraph.clear_fill_before = true;
                     paragraph.clear_fill_after = true;

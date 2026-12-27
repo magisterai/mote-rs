@@ -27,6 +27,15 @@ pub(crate) fn ungrouped(content: &[Content]) -> Vec<Content> {
     output
 }
 
+/// How the text of a page and an object with a place pass each other.
+pub(crate) const WRAPS: [&str; 2] = ["in_front", "behind"];
+
+/// Reports whether an object lies behind the text of its page, and not in front
+/// of it.
+pub(crate) fn lies_behind(element: &Element) -> bool {
+    crate::properties::text(&element.attributes, "wrap") == "behind"
+}
+
 /// Reports whether a document sets an object in the text: a shape or a group
 /// whose position states no place. An object that states a place is fixed on
 /// its page.
@@ -34,6 +43,15 @@ pub(crate) fn flows(element: &Element) -> bool {
     matches!(element.kind, ElementKind::Shape | ElementKind::Group)
         && object(&element.attributes, "position")
             .is_none_or(|position| !position.contains_key("x") && !position.contains_key("y"))
+}
+
+/// Returns the width of the border of a picture in drawing units.
+pub(crate) fn border_width(attributes: &Properties) -> i64 {
+    object(attributes, "border")
+        .filter(|border| crate::properties::text(border, "style") != "none")
+        .map_or(0, |border| {
+            length_in_drawing_units(border.get("width")).unwrap_or(12700)
+        })
 }
 
 /// Returns the corner of a group within its container, in drawing units.

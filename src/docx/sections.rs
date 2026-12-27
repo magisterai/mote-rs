@@ -49,12 +49,17 @@ pub(super) fn write_story_blocks(
     Ok(blocks)
 }
 
+/// Writes the parts of a document, among which stand the planned pages without a
+/// body, or its sections where all of it is text.
 pub(super) fn write(
     document: &Document,
+    planned: Option<(&[Section], &mut super::pages::Pages)>,
+    measurer: &mut crate::measurement::TextMeasurer<'_>,
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
-    if document.sections.is_empty() {
+    let (parts, mut pages) = planned.unzip();
+    if parts.is_none() && document.sections.is_empty() {
         let mut body = write_blocks(&document.content, styles, state)?;
         close_final_table(&mut body);
         body.push_str(&configuration::section_properties(document)?);
@@ -63,21 +68,42 @@ pub(super) fn write(
     let mut body = String::new();
     let mut previous_header = false;
     let mut previous_footer = false;
-    for (index, section) in document.sections.iter().enumerate() {
-        body.push_str(&write_blocks(&section.content, styles, state)?);
+    let sections = parts.unwrap_or(&document.sections);
+    for (index, section) in sections.iter().enumerate() {
+        // The one paragraph of a page without a body anchors its objects.
+        let mut anchors = String::new();
+        let page = pages
+            .as_mut()
+            .filter(|_| section.body == Some(false))
+            .and_then(|pages| pages.next_slide());
+        if let Some((pages, page)) = pages.as_ref().zip(page.as_ref()) {
+            anchors = pages.write(page, index + 1, document, measurer, state)?;
+        } else {
+            body.push_str(&write_blocks(&section.content, styles, state)?);
+        }
         let mut prefix = String::new();
+        let mut has_background = false;
         for (kind, story, previous) in [
             ("header", &section.header, previous_header),
             ("footer", &section.footer, previous_footer),
         ] {
-            if !story.content.is_empty() || previous {
-                let relationship = write_story(kind, story, styles, state)?;
+            let background = page
+                .as_ref()
+                .zip(pages.as_ref())
+                .filter(|(page, pages)| kind == "header" && pages.has_background(page));
+            has_background |= background.is_some();
+            if !story.content.is_empty() || previous || background.is_some() {
+                let background = |state: &mut DocumentState| match background {
+                    Some((page, pages)) => pages.background(page, document, measurer, state),
+                    None => Ok(String::new()),
+                };
+                let relationship = write_story(kind, story, background, styles, state)?;
                 prefix.push_str(&format!(
                     r#"<w:{kind}Reference w:type="default" r:id="{relationship}"/>"#
                 ));
             }
         }
-        previous_header = !section.header.content.is_empty();
+        previous_header = !section.header.content.is_empty() || has_background;
         previous_footer = !section.footer.content.is_empty();
         if !section.start.is_empty() {
             let start = match section.start.as_str() {
@@ -100,7 +126,18 @@ pub(super) fn write(
         .map(|alignment| format!(r#"<w:vAlign w:val="{alignment}"/>"#))
         .unwrap_or_default();
         let properties = configuration::section_geometry(&geometry, &prefix, &numbering, &suffix)?;
-        if index + 1 == document.sections.len() {
+        if section.body == Some(false) {
+            let is_last = index + 1 == sections.len();
+            let (within, behind) = if is_last {
+                ("", properties.as_str())
+            } else {
+                (properties.as_str(), "")
+            };
+            body.push_str(&format!(
+                "<w:p><w:pPr>{}{within}</w:pPr>{anchors}</w:p>{behind}",
+                collapsed!()
+            ));
+        } else if index + 1 == sections.len() {
             close_final_table(&mut body);
             body.push_str(&properties);
         } else {
@@ -191,6 +228,7 @@ fn page_numbering(section: &Section) -> Result<String, Error> {
 fn write_story(
     kind: &'static str,
     story: &HeaderFooter,
+    background: impl FnOnce(&mut DocumentState) -> Result<String, Error>,
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
@@ -226,7 +264,18 @@ fn write_story(
                 .insert("style".into(), Value::String(style.into()));
         }
     }
-    let written = write_story_blocks(&content, styles, state);
+    let written = background(state).and_then(|background| {
+        let blocks = write_story_blocks(&content, styles, state)?;
+        // The background is anchored in the first paragraph, of which it is no
+        // text.
+        let end = blocks
+            .find("</w:pPr>")
+            .map(|start| start + "</w:pPr>".len());
+        Ok(match end.filter(|_| !background.is_empty()) {
+            Some(end) => format!("{}{background}{}", &blocks[..end], &blocks[end..]),
+            None => blocks,
+        })
+    });
     let relationships = state.resources.leave_story(parent)?;
     let content = format!(
         "{}<w:{tag}{}>{}</w:{tag}>",

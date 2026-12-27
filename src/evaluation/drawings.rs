@@ -19,6 +19,7 @@ pub(super) fn normalize(
         "name" => normalize_identifier(value, span, name).map(Value::String),
         "animate" => super::presentation::animation(value, span),
         "border" => images::normalize(name, value, span),
+        "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
         "opacity" => Ok(percent(value)),
         "corner_radius" | "thickness" if kind == ElementKind::Shape => {
             normalize_length(value, span, name)
@@ -367,10 +368,30 @@ fn arrows(value: Value, span: Span) -> Result<Value, Diagnostic> {
 }
 
 /// Places each end of a line that names a shape at a connection site of that
-/// shape. A line joins the shapes of its own slide or group, and the name must
-/// belong to one shape alone of its slide, or of the outermost group of a
-/// document, so that an editable connector may record the shape it joins.
+/// shape. A line joins the shapes of its own slide or group, or those that stand
+/// beside it between two page breaks, and the name must belong to one shape
+/// alone among them, so that an editable connector may record the shape it joins.
 pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
+    let begins = |node: &Content| {
+        matches!(node, Content::Element(element)
+            if matches!(element.kind, ElementKind::Break | ElementKind::Slide))
+    };
+    for beside in content.split_mut(begins) {
+        let is_joined = beside.iter().any(|node| {
+            matches!(node, Content::Element(element) if element.kind == ElementKind::Line
+            && ["from", "to"].iter().any(|end| {
+                crate::properties::object(&element.attributes, end)
+                    .is_some_and(|end| end.contains_key("shape"))
+            }))
+        });
+        if is_joined {
+            let mut names = BTreeMap::new();
+            count_names(beside, &mut names);
+            let mut page = crate::presentation::pages::blank(beside.to_vec());
+            join(&mut page, &names, true)?;
+            beside.clone_from_slice(&page.children);
+        }
+    }
     for node in content {
         let Content::Element(element) = node else {
             continue;
@@ -378,7 +399,7 @@ pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
         if matches!(element.kind, ElementKind::Slide | ElementKind::Group) {
             let mut names = BTreeMap::new();
             count_names(&element.children, &mut names);
-            join(element, &names)?;
+            join(element, &names, false)?;
         } else {
             connect(&mut element.children)?;
         }
@@ -404,14 +425,20 @@ fn count_names(content: &[Content], names: &mut BTreeMap<String, usize>) {
     }
 }
 
-fn join(container: &mut Element, names: &BTreeMap<String, usize>) -> Result<(), Diagnostic> {
-    let shapes: BTreeMap<String, Properties> = container
+/// Joins the lines of a container to its shapes. Those of a page need a place of
+/// their own, since the stack of the page places the others only in output.
+fn join(
+    container: &mut Element,
+    names: &BTreeMap<String, usize>,
+    is_page: bool,
+) -> Result<(), Diagnostic> {
+    let shapes: BTreeMap<String, Element> = container
         .children
         .iter()
         .filter_map(|node| match node {
             Content::Element(element) if element.kind == ElementKind::Shape => Some((
                 crate::properties::text(&element.attributes, "name"),
-                element.attributes.clone(),
+                element.clone(),
             )),
             _ => None,
         })
@@ -421,7 +448,7 @@ fn join(container: &mut Element, names: &BTreeMap<String, usize>) -> Result<(), 
             continue;
         };
         if element.kind == ElementKind::Group {
-            join(element, names)?;
+            join(element, names, false)?;
             continue;
         }
         if element.kind != ElementKind::Line {
@@ -448,7 +475,12 @@ fn join(container: &mut Element, names: &BTreeMap<String, usize>) -> Result<(), 
                 }
             };
             let shape = match (shapes.get(&name), names.get(&name)) {
-                (Some(shape), Some(1)) => shape,
+                (Some(shape), Some(1)) if is_page && crate::drawings::flows(shape) => {
+                    return Err(failure(format!(
+                        "line.{end} names shape {name:?}, whose position states no place"
+                    )));
+                }
+                (Some(shape), Some(1)) => &shape.attributes,
                 (Some(_), _) => {
                     return Err(failure(format!(
                         "line.{end} names shape {name:?}, which more than one shape bears"

@@ -37,9 +37,9 @@ warn; editable Word has its own minimum border width.
 A standalone run of at least three hyphens, asterisks or underscores is the
 Markdown form. The run is contiguous; trailing horizontal whitespace is allowed.
 Underlined headings take precedence when a preceding eligible text line exists.
-At the top level of a presentation, dividers separate slides. Inside an explicit
-slide's text content, they produce the supported text-rule fallback. Document
-layout paints a horizontal rule without changing layout mode.
+A divider is a line across the page, on pages with and
+[without a body](pages.md). At the top level of a declared `presentation`, dividers
+separate slides. Within a box, they produce the supported text-rule fallback.
 
 ## Definition lists
 

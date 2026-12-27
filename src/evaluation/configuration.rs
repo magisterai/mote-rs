@@ -33,7 +33,7 @@ pub(super) fn apply(
     arguments: std::collections::BTreeMap<String, super::expressions::EvaluatedArgument>,
     document: &mut super::EvaluationState<'_>,
 ) -> Result<(), Diagnostic> {
-    for (name, argument) in arguments {
+    for (name, mut argument) in arguments {
         let location = argument.span;
         reject_flat_property(&name, location)?;
         match name.as_str() {
@@ -48,9 +48,9 @@ pub(super) fn apply(
             "columns" => {
                 apply_columns(&mut document.columns, argument.value.clone(), location)?;
             }
-            "layout" => {
-                let choices = ["document", "presentation"];
-                normalize_enum(argument.value.clone(), location, "layout", &choices)?;
+            "body" => argument.value = normalize_boolean(argument.value, location, "body")?,
+            "background" => {
+                argument.value = super::presentation::background(argument.value, location)?;
             }
             _ => {}
         }

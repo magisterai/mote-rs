@@ -4,7 +4,7 @@
 [Presentation extensions](attributes/presentation-extensions.md)
 
 - [x] Block body required; an empty body creates an empty slide and a warning.
-- [x] Positioned boxes/shapes/lines/groups cannot mix with loose content in one slide.
+- [x] Positioned boxes/shapes/lines/groups lie upon loose content in one slide.
 - [x] `name`: text/number normalization; `notes`: speaker-note text.
 - [x] `background`: color or `color`, `src`, `fit` property table; replaces the
   complete deck background rather than merging image and color fields.
@@ -21,9 +21,9 @@
   image/table frames in which an image keeps its proportion, shared fitting and page-size-aware geometry.
 - [x] Implicit top-level Markdown slide separators and heading boundaries in
   presentation mode; explicit slides mixed with implicit segments.
-- [x] A document leaves out the explicit slides of its source and states their
-  number in a warning, in DOCX and in the native document layout. A source of
-  `layout = "document"` keeps its text out of the deck in the same way.
+- [x] The older spelling of a [section without a body](../specification/pages.md)
+  that has exactly one page: among text it is the next page, in DOCX and in the
+  native document layout.
 
 Output supports explicit slides with positioned text, pictures, tables, shapes,
 connectors, [groups](group.md) and charts, plus automatic text, image, table and chart layout. Built-in and custom named layouts are supported.

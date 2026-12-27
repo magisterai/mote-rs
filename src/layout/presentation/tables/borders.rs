@@ -8,6 +8,7 @@ use crate::{
         units,
     },
     properties::{number, object, text},
+    tables::GridCell,
 };
 use std::collections::BTreeMap;
 
@@ -18,98 +19,120 @@ struct Edge {
 }
 type Origin = (usize, usize);
 
+/// The border that a table or a cell states for a side of the cell.
+fn stated(
+    table: &SlideTable,
+    cell: &GridCell,
+    format: &Properties,
+    side: &str,
+) -> Option<Properties> {
+    let empty = Properties::new();
+    let borders = if !table.neutral_style && format.contains_key("fill") {
+        &empty
+    } else {
+        &table.borders
+    };
+    border_for_side(
+        object(format, "borders"),
+        borders,
+        side,
+        cell,
+        table.grid.rows.len(),
+        table.grid.column_count,
+    )
+}
+
+/// The edges of a table, of which two cells may state one.
+pub(crate) struct Edges<'table> {
+    table: &'table SlideTable,
+    edges: BTreeMap<Origin, [Edge; 4]>,
+}
+impl<'table> Edges<'table> {
+    pub fn of(table: &'table SlideTable) -> Self {
+        let mut edges = BTreeMap::<Origin, [Edge; 4]>::new();
+        for (row_index, row) in table.grid.rows.iter().enumerate() {
+            for (column, cell) in row.iter().enumerate() {
+                let Some(cell) = cell
+                    .as_ref()
+                    .filter(|cell| !cell.continuation && cell.origin_column == column)
+                else {
+                    continue;
+                };
+                let format = table.formats[row_index][column]
+                    .as_ref()
+                    .expect("origin format");
+                edges.insert(
+                    (row_index, column),
+                    ["top", "right", "bottom", "left"].map(|side| {
+                        let border = stated(table, cell, &format.cell, side);
+                        Edge {
+                            specified: border.is_some(),
+                            stroke: border.as_ref().and_then(stroke).or_else(|| {
+                                (border.is_none() && !table.neutral_style)
+                                    .then(|| stroke(&Properties::new()).unwrap())
+                            }),
+                        }
+                    }),
+                );
+            }
+        }
+        Self { table, edges }
+    }
+    fn origin(&self, row: Option<usize>, column: Option<usize>) -> Option<Origin> {
+        let cell = self.table.grid.rows.get(row?)?.get(column?)?.as_ref()?;
+        Some((cell.origin_row, cell.origin_column))
+    }
+    fn between(
+        &self,
+        [first, second]: [Option<Origin>; 2],
+        sides: [usize; 2],
+    ) -> Option<&PathStroke> {
+        if first.is_some() && first == second {
+            return None;
+        }
+        let edge = |origin: Option<Origin>, side: usize| {
+            self.edges.get(&origin?).map(|edges| &edges[side])
+        };
+        preferred(edge(first, sides[0]), edge(second, sides[1]))
+    }
+    /// The line above a row at a column, or below the last row.
+    pub fn above(&self, row: usize, column: usize) -> Option<&PathStroke> {
+        let cells = [row.checked_sub(1), Some(row)].map(|row| self.origin(row, Some(column)));
+        self.between(cells, [2, 0])
+    }
+    /// The line to the left of a column at a row, or behind the last column.
+    pub fn left_of(&self, row: usize, column: usize) -> Option<&PathStroke> {
+        let cells =
+            [column.checked_sub(1), Some(column)].map(|column| self.origin(Some(row), column));
+        self.between(cells, [1, 3])
+    }
+}
+
 pub(super) fn operations(
     table: &SlideTable,
     origin: [f64; 2],
     columns: &[f64],
     rows: &[f64],
 ) -> Vec<PageOperation> {
-    let mut edges = BTreeMap::<Origin, [Edge; 4]>::new();
-    for (row_index, row) in table.grid.rows.iter().enumerate() {
-        for (column, cell) in row.iter().enumerate() {
-            let Some(cell) = cell
-                .as_ref()
-                .filter(|cell| !cell.continuation && cell.origin_column == column)
-            else {
-                continue;
-            };
-            let format = table.formats[row_index][column]
-                .as_ref()
-                .expect("origin format");
-            let empty = Properties::new();
-            let borders = if !table.neutral_style && format.cell.contains_key("fill") {
-                &empty
-            } else {
-                &table.borders
-            };
-            edges.insert(
-                (row_index, column),
-                ["top", "right", "bottom", "left"].map(|side| {
-                    let border = border_for_side(
-                        object(&format.cell, "borders"),
-                        borders,
-                        side,
-                        cell,
-                        table.grid.rows.len(),
-                        table.grid.column_count,
-                    );
-                    Edge {
-                        specified: border.is_some(),
-                        stroke: border.as_ref().and_then(stroke).or_else(|| {
-                            (border.is_none() && !table.neutral_style)
-                                .then(|| stroke(&Properties::new()).unwrap())
-                        }),
-                    }
-                }),
-            );
-        }
-    }
-    let cell_origin = |row: usize, column: usize| {
-        table
-            .grid
-            .rows
-            .get(row)
-            .and_then(|row| row.get(column))
-            .and_then(Option::as_ref)
-            .map(|cell| (cell.origin_row, cell.origin_column))
-    };
-    let edge = |origin: Option<Origin>, side: usize| {
-        origin
-            .and_then(|origin| edges.get(&origin))
-            .map(|edges| &edges[side])
-    };
+    let edges = Edges::of(table);
     let mut paths = Vec::new();
     for (boundary, vertical) in rows.iter().enumerate() {
         for column in 0..table.grid.column_count {
-            let above = boundary
-                .checked_sub(1)
-                .and_then(|row| cell_origin(row, column));
-            let below = cell_origin(boundary, column);
-            if above.is_some() && above == below {
-                continue;
-            }
             append(
                 &mut paths,
                 [origin[0] + columns[column], origin[1] + vertical],
                 [origin[0] + columns[column + 1], origin[1] + vertical],
-                preferred(edge(above, 2), edge(below, 0)),
+                edges.above(boundary, column),
             );
         }
     }
     for (boundary, horizontal) in columns.iter().enumerate() {
         for row in 0..table.grid.rows.len() {
-            let left = boundary
-                .checked_sub(1)
-                .and_then(|column| cell_origin(row, column));
-            let right = cell_origin(row, boundary);
-            if left.is_some() && left == right {
-                continue;
-            }
             append(
                 &mut paths,
                 [origin[0] + horizontal, origin[1] + rows[row]],
                 [origin[0] + horizontal, origin[1] + rows[row + 1]],
-                preferred(edge(left, 1), edge(right, 3)),
+                edges.left_of(row, boundary),
             );
         }
     }

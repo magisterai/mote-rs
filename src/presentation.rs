@@ -5,9 +5,9 @@ pub(crate) mod backgrounds;
 pub(crate) mod fields;
 pub(crate) mod images;
 pub(crate) mod layouts;
-pub(crate) mod omission;
+pub(crate) mod pages;
 mod segmentation;
-mod stacks;
+pub(crate) mod stacks;
 pub(crate) mod support;
 pub(crate) mod tables;
 pub(crate) mod text;
@@ -29,35 +29,173 @@ pub(crate) struct Deck {
 }
 pub(crate) struct Slide {
     pub element: Element,
+    /// The width and the height of the page.
+    pub size: [i64; 2],
+    /// The area in which a page without a body stacks what has no place.
+    area: Option<[i64; 4]>,
+    /// The header and the footer, with the edge of the page to which each is
+    /// next and its distance from the edge.
+    stories: Vec<(Element, Edge, i64)>,
     pub background: backgrounds::Background,
     pub metadata: fields::SlideMetadata,
 }
+/// The size of the slides of a declared deck, and the name of the size in PPTX.
+#[derive(Clone, Copy)]
+struct DeckSize {
+    width: i64,
+    height: i64,
+    name: &'static str,
+}
+const WIDE: DeckSize = DeckSize {
+    width: 12192000,
+    height: 6858000,
+    name: "screen16x9",
+};
+fn deck_size(presentation: &crate::model::Presentation) -> Result<DeckSize, String> {
+    let dimension = |name: &str| {
+        presentation
+            .dimensions
+            .get(name)
+            .map(|value| units(Some(value)).ok_or_else(|| format!("invalid presentation {name}")))
+            .transpose()
+    };
+    let size = match (dimension("width")?, dimension("height")?) {
+        (Some(width), Some(height)) => DeckSize {
+            width,
+            height,
+            name: "custom",
+        },
+        _ if text(&presentation.properties, "size") == "standard" => DeckSize {
+            width: 9144000,
+            height: 6858000,
+            name: "screen4x3",
+        },
+        _ => WIDE,
+    };
+    if size.width <= 0 || size.height <= 0 {
+        return Err("presentation dimensions must be positive".into());
+    }
+    Ok(size)
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Edge {
+    Top,
+    Bottom,
+}
+/// A slide before its loose content has places.
+struct Draft {
+    element: Element,
+    size: [i64; 2],
+    /// The area in which loose content is stacked as it stands. Without one,
+    /// the content is divided among frames in which its text shrinks.
+    area: Option<[i64; 4]>,
+}
 impl Deck {
+    /// Resolves the slides of a source: its pages without a body, or else what
+    /// its boundaries divide into slides.
     pub fn resolve(
         document: &Document,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<Self, String> {
-        let properties = &document.presentation.properties;
-        let dimension = |name: &str| {
-            document
-                .presentation
-                .dimensions
-                .get(name)
-                .map(|value| {
-                    units(Some(value)).ok_or_else(|| format!("invalid presentation {name}"))
-                })
-                .transpose()
-        };
-        let width = dimension("width")?;
-        let height = dimension("height")?;
-        let (width, height, size_type) = match (width, height) {
-            (Some(width), Some(height)) => (width, height, "custom"),
-            _ if text(properties, "size") == "standard" => (9144000, 6858000, "screen4x3"),
-            _ => (12192000, 6858000, "screen16x9"),
-        };
-        if width <= 0 || height <= 0 {
-            return Err("presentation dimensions must be positive".into());
+        match pages::parts(document) {
+            Some(parts) if !pages::is_deck(document) => {
+                let count = parts.iter().filter(|part| part.body == Some(false)).count();
+                let numbers: Vec<_> = (1..=count).collect();
+                let mut deck = Self::of_pages(document, &parts, &numbers, count, measurer)?;
+                deck.add_stories(document, &parts)?;
+                if parts.iter().any(|part| part.body != Some(false)) {
+                    deck.warnings
+                        .push("the text of the document is left out of the presentation".into());
+                }
+                let sizes = deck.slides.iter().map(|slide| slide.size);
+                if sizes.clone().any(|size| size != [deck.width, deck.height]) {
+                    deck.warnings.push(
+                        "a presentation has one page size, and takes that of its first page".into(),
+                    );
+                }
+                Ok(deck)
+            }
+            _ => Self::of_segments(document, measurer),
         }
+    }
+
+    /// Gives the slides the headers and the footers of their pages, which the
+    /// layout of a document places by itself.
+    fn add_stories(
+        &mut self,
+        document: &Document,
+        parts: &[crate::model::Section],
+    ) -> Result<(), String> {
+        let pages = parts.iter().filter(|part| part.body == Some(false));
+        let total = self.slides.len();
+        for (index, (slide, part)) in self.slides.iter_mut().zip(pages).enumerate() {
+            let geometry = crate::layout::PageGeometry::from_section(part)
+                .map_err(|error| error.to_string())?;
+            for (edge, distance) in [
+                (Edge::Top, geometry.header_space),
+                (Edge::Bottom, geometry.footer_space),
+            ] {
+                if let Some(mut story) = pages::story(document, part, edge == Edge::Top) {
+                    let values = Default::default();
+                    crate::layout::fields::resolve(
+                        &mut story.children,
+                        index + 1,
+                        total,
+                        None,
+                        &values,
+                    );
+                    let distance = (distance * 12700.0).round() as i64;
+                    slide.stories.push((story, edge, distance));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Resolves the parts of a document that are pages without a body, of which
+    /// each has a number.
+    pub fn of_pages(
+        document: &Document,
+        parts: &[crate::model::Section],
+        numbers: &[usize],
+        total: usize,
+        measurer: &mut crate::measurement::TextMeasurer<'_>,
+    ) -> Result<Self, String> {
+        let mut drafts = Vec::new();
+        for part in parts.iter().filter(|part| part.body == Some(false)) {
+            let geometry = crate::layout::PageGeometry::from_section(part)
+                .map_err(|error| error.to_string())?;
+            let [crate::model::Content::Element(slide)] = part.content.as_slice() else {
+                continue;
+            };
+            let mut element = slide.clone();
+            crate::layout::fields::resolve(
+                &mut element.children,
+                numbers.get(drafts.len()).copied().unwrap_or(1),
+                total,
+                None,
+                &Default::default(),
+            );
+            drafts.push(Draft {
+                element,
+                size: [geometry.width, geometry.height]
+                    .map(|points| (points * 12700.0).round() as i64),
+                area: Some(pages::area(&geometry)),
+            });
+        }
+        Self::build(document, drafts, "custom", Vec::new(), measurer)
+    }
+
+    fn of_segments(
+        document: &Document,
+        measurer: &mut crate::measurement::TextMeasurer<'_>,
+    ) -> Result<Self, String> {
+        let properties = &document.presentation.properties;
+        let DeckSize {
+            width,
+            height,
+            name: size_type,
+        } = deck_size(&document.presentation)?;
         let mut warnings = Vec::new();
         for name in properties.keys() {
             if ![
@@ -79,49 +217,67 @@ impl Deck {
                 ));
             }
         }
-        let (content, omission) = omission::without_text(document);
-        warnings.extend(omission);
-        let mut slides = segmentation::slides(&content);
+        let mut slides = segmentation::slides(&document.content);
         if slides.is_empty() {
-            slides.push(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Slide,
-                attributes: Properties::new(),
-                children: Vec::new(),
-            });
+            slides.push(pages::blank(Vec::new()));
         }
-        let layouts = layouts::Layouts::resolve(&document.presentation, [width, height])?;
+        let draft = |element| Draft {
+            element,
+            size: [width, height],
+            area: None,
+        };
+        let drafts = slides.into_iter().map(draft).collect();
+        warnings.extend(support::document_warnings(document));
+        Self::build(document, drafts, size_type, warnings, measurer)
+    }
+
+    fn build(
+        document: &Document,
+        drafts: Vec<Draft>,
+        size_type: &'static str,
+        mut warnings: Vec<String>,
+        measurer: &mut crate::measurement::TextMeasurer<'_>,
+    ) -> Result<Self, String> {
         let theme = Theme::resolve(document);
-        for element in &mut slides {
-            if let Some(resolved) = layouts.apply(element)? {
-                *element = resolved;
-            } else {
-                element.children =
-                    automatic::elements(&element.children, [width, height], |chart, size| {
-                        crate::layout::charts::automatic_frame_fits(
-                            document, chart, &theme, size, measurer,
-                        )
-                        .map_err(|error| error.to_string())
-                    })?;
+        let mut places = Vec::new();
+        let mut slides = Vec::new();
+        for Draft {
+            mut element,
+            size,
+            area,
+        } in drafts
+        {
+            let layouts = layouts::Layouts::resolve(&document.presentation, size)?;
+            if let Some(resolved) = layouts.apply(&element)? {
+                element = resolved;
+            } else if area.is_none() {
+                element.children = automatic::elements(&element.children, size, |chart, size| {
+                    crate::layout::charts::automatic_frame_fits(
+                        document, chart, &theme, size, measurer,
+                    )
+                    .map_err(|error| error.to_string())
+                })?;
             }
-        }
-        for element in &mut slides {
             images::contain_by_default(&mut element.children);
+            slides.push(element);
+            places.push((size, area));
         }
         warnings.extend(support::warnings(document, &slides));
         let today = fields::current_date(document, &slides, &mut warnings);
-        let deck = Self {
+        let [width, height] = places
+            .first()
+            .map_or([12192000, 6858000], |(size, _)| *size);
+        Ok(Self {
             slides: slides
                 .into_iter()
-                .map(|element| {
-                    let background = backgrounds::Background::resolve(document, &element);
-                    let metadata = fields::SlideMetadata::resolve(document, &element, &today);
-                    Slide {
-                        metadata,
-                        element,
-                        background,
-                    }
+                .zip(places)
+                .map(|(element, (size, area))| Slide {
+                    metadata: fields::SlideMetadata::resolve(document, &element, &today),
+                    background: backgrounds::Background::resolve(document, &element),
+                    element,
+                    size,
+                    area,
+                    stories: Vec::new(),
                 })
                 .collect(),
             width,
@@ -130,8 +286,7 @@ impl Deck {
             theme,
             warnings,
             time: document.time,
-        };
-        Ok(deck)
+        })
     }
 }
 
@@ -145,31 +300,34 @@ impl Deck {
         measurer: &mut crate::measurement::TextMeasurer<'_>,
         images: &crate::media::ImageCatalog,
     ) -> Result<(), String> {
+        let mut measures = stacks::Measures {
+            document,
+            theme: &self.theme,
+            measurer,
+            images,
+        };
         for slide in &mut self.slides {
-            slide.element.children = stacks::elements(
-                std::mem::take(&mut slide.element.children),
-                &mut stacks::Measures {
-                    text_height: |text_box: &Element| {
-                        crate::layout::presentation::prepare_box(
-                            document,
-                            text_box,
-                            &self.theme,
-                            measurer,
-                        )
-                        .map(|prepared| (prepared.bounds[3] * 12700.0).ceil() as i64)
-                        .map_err(|error| error.to_string())
-                    },
-                    picture_proportion: |image: &Element| {
-                        let asset = images.get(image).ok()?;
-                        let [width, height] = images::Crop::resolve(&image.attributes).dimensions(
-                            f64::from(asset.natural_width),
-                            f64::from(asset.natural_height),
-                        );
-                        (width > 0.0 && height > 0.0).then_some(height / width)
-                    },
-                },
-                &mut self.warnings,
-            )?;
+            let mut content = std::mem::take(&mut slide.element.children);
+            // What is painted first lies behind the rest.
+            content.sort_by_key(|node| {
+                !matches!(node, crate::model::Content::Element(object)
+                    if crate::drawings::lies_behind(object))
+            });
+            if let Some(area) = slide.area {
+                content = stacks::page(content, area, &mut measures, &mut self.warnings)?;
+                for (mut story, edge, distance) in std::mem::take(&mut slide.stories) {
+                    let [left, _, width, _] = area;
+                    let height = stacks::fit_height(&mut story, [left, 0, width], &mut measures)?;
+                    let top = match edge {
+                        Edge::Top => distance,
+                        Edge::Bottom => slide.size[1] - distance - height,
+                    };
+                    let bounds = stacks::position([left, top, width, height]);
+                    story.attributes.insert("position".into(), bounds);
+                    content.push(crate::model::Content::Element(story));
+                }
+            }
+            slide.element.children = stacks::elements(content, &mut measures, &mut self.warnings)?;
         }
         Ok(())
     }
@@ -252,6 +410,12 @@ pub(crate) struct Theme {
     pub body: String,
 }
 impl Theme {
+    /// The background that the theme gives every page, unless it is the white of
+    /// the paper.
+    pub(crate) fn stated_background(&self) -> Option<&String> {
+        Some(&self.colors[1]).filter(|color| !color.eq_ignore_ascii_case("FFFFFF"))
+    }
+
     pub(crate) fn apply_chart_palette(&self, chart: &mut crate::charts::Chart) {
         let mut colors = self.colors[4..10].to_vec();
         colors.resize(colors.len().max(chart.colors.len()), String::new());

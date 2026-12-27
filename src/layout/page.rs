@@ -16,13 +16,43 @@ pub struct TextPage {
     pub geometry: Option<PageGeometry>,
     pub section_index: usize,
     pub page_number: usize,
+    /// Whether no text flows through the page, which holds what is put on it.
+    pub without_body: bool,
     pub lines: Vec<PlacedTextLine>,
     pub anchors: std::collections::BTreeMap<String, [f64; 2]>,
     pub operations: Vec<PageOperation>,
     /// Body-flow boundary after reserving space for notes on this page.
     pub note_body_bottom: Option<f64>,
+    /// The drawings with a place that lie behind the text of the page, and those
+    /// in front of it. A finished plan has them among its operations.
+    pub behind: Vec<TextPage>,
+    pub in_front: Vec<TextPage>,
 }
 impl TextPage {
+    /// Puts the drawings with a place behind and in front of the text, which the
+    /// whole page must hold before.
+    pub(super) fn compose(&mut self) {
+        if self.behind.is_empty() && self.in_front.is_empty() {
+            return;
+        }
+        let mut page = Self {
+            geometry: self.geometry,
+            section_index: self.section_index,
+            page_number: self.page_number,
+            note_body_bottom: self.note_body_bottom,
+            ..Self::default()
+        };
+        for drawing in std::mem::take(&mut self.behind) {
+            page.append_content(drawing);
+        }
+        let in_front = std::mem::take(&mut self.in_front);
+        page.append_content(std::mem::take(self));
+        for drawing in in_front {
+            page.append_content(drawing);
+        }
+        *self = page;
+    }
+
     /// Append drawing content without changing the receiving page's geometry,
     /// numbering or flow state. Text operations retain their local line identity.
     pub(crate) fn append_content(&mut self, page: Self) {
@@ -82,7 +112,7 @@ impl TextPage {
             )
     }
 }
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct DocumentTextPlan {
     pub geometry: PageGeometry,
     pub pages: Vec<TextPage>,

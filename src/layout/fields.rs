@@ -1,10 +1,38 @@
 //! Private, per-pass field values on cloned content. Authored models are never mutated.
-use crate::model::{Content, ElementKind, Value};
+use super::{CurrentPageField, TextRun, TextStyle};
+use crate::model::{Content, Element, ElementKind, Value};
 use std::collections::BTreeMap;
-pub(super) const RESOLVED_TEXT: &str = "__layout_field_text";
-pub(super) const IDENTIFIER: &str = "__layout_field_identifier";
+const RESOLVED_TEXT: &str = "__layout_field_text";
+const IDENTIFIER: &str = "__layout_field_identifier";
+/// The attributes that hold a resolved value, and that no source states.
+pub(crate) const RESOLVED: [&str; 2] = [RESOLVED_TEXT, IDENTIFIER];
 
-pub(super) fn resolve(
+/// The run of a page number, whose value was resolved before.
+pub(crate) fn run(element: &Element, style: TextStyle) -> TextRun {
+    let text = element
+        .attributes
+        .get(RESOLVED_TEXT)
+        .map(Value::to_text)
+        .unwrap_or_else(|| "1".into());
+    let mut run = TextRun::new(text, style);
+    if crate::properties::text(&element.attributes, "kind") != "total" {
+        run.current_page_field = Some(CurrentPageField {
+            identifier: crate::properties::number(&element.attributes, IDENTIFIER)
+                .map(|number| number as usize),
+        });
+    }
+    run
+}
+
+/// Whether some content states a page number.
+pub(crate) fn holds_page_number(content: &[Content]) -> bool {
+    content.iter().any(|node| {
+        matches!(node, Content::Element(element)
+            if element.kind == ElementKind::PageNumber || holds_page_number(&element.children))
+    })
+}
+
+pub(crate) fn resolve(
     content: &mut [Content],
     current: usize,
     total: usize,

@@ -86,6 +86,8 @@ struct PassResult {
     plan: DocumentTextPlan,
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
+    /// Whether each page has drawings behind or in front of its text.
+    layered: Vec<bool>,
 }
 #[derive(Default)]
 struct PassInputs {
@@ -109,10 +111,14 @@ fn remove_paragraph_run_attributes(content: &mut [Content]) {
 
 pub(super) fn plan(
     document: &Document,
+    parts: Option<&[Section]>,
+    planned: &DocumentTextPlan,
     measurer: &mut TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
 ) -> Result<DocumentTextPlan, LayoutError> {
-    let mut sections = if document.sections.is_empty() {
+    let mut sections = if let Some(parts) = parts {
+        parts.to_vec()
+    } else if document.sections.is_empty() {
         vec![Section {
             page: document.page.clone(),
             margin: document.margin.clone(),
@@ -124,6 +130,10 @@ pub(super) fn plan(
         document.sections.clone()
     };
     for section in &mut sections {
+        if !has_body(section) {
+            // The page is planned already.
+            section.content.clear();
+        }
         for content in [
             &mut section.content,
             &mut section.header.content,
@@ -137,7 +147,7 @@ pub(super) fn plan(
         ..Default::default()
     };
     for pass in 0..6 {
-        let mut result = plan_pass(document, &sections, measurer, images, &inputs)?;
+        let mut result = plan_pass(document, &sections, planned, measurer, images, &inputs)?;
         let stabilized = inputs.fields == result.fields
             && inputs.reference_pages == result.reference_pages
             && inputs.total == result.plan.pages.len().max(1);
@@ -154,6 +164,7 @@ pub(super) fn plan(
                 document,
                 measurer,
                 &result.reference_pages,
+                &result.layered,
             )?;
             super::references::finalize(&mut result.plan);
             return Ok(result.plan);
@@ -301,6 +312,7 @@ fn is_balanced(section: &Section, geometry: PageGeometry, next: Option<&Section>
 fn plan_pass(
     document: &Document,
     sections: &[Section],
+    planned: &DocumentTextPlan,
     measurer: &mut TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
     inputs: &PassInputs,
@@ -322,9 +334,29 @@ fn plan_pass(
     let mut numbering_offset: i64 = 0;
     let mut next_field = 0;
     let mut field_offsets = BTreeMap::new();
+    let mut planned = planned.pages.iter();
+    let last_text = sections.iter().rposition(has_body);
     for (section_index, section) in sections.iter().enumerate() {
         let geometry = PageGeometry::from_section(section)?;
+        let restart = crate::properties::number(&section.page_numbering, "start").or_else(|| {
+            crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
+        });
+        if !has_body(section) {
+            if let Some(number) = restart {
+                numbering_offset = number as i64 - (pages.len() as i64 + 1);
+            }
+            pages.push(TextPage {
+                geometry: Some(geometry),
+                section_index,
+                page_number: (pages.len() as i64 + 1 + numbering_offset).max(1) as usize,
+                without_body: true,
+                ..planned.next().cloned().unwrap_or_default()
+            });
+            continue;
+        }
+        let follows_page = section_index > 0 && !has_body(&sections[section_index - 1]);
         let new_page = pages.is_empty()
+            || follows_page
             || section.start != "continuous"
             || !same_page(geometry, previous_geometry)
             || cursor.y >= geometry.content_bottom();
@@ -345,9 +377,6 @@ fn plan_pass(
             cursor.current_top = (cursor.y + pending_spacing).max(geometry.margin_top);
             cursor.y = cursor.current_top - pending_spacing;
         }
-        let restart = crate::properties::number(&section.page_numbering, "start").or_else(|| {
-            crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
-        });
         if let Some(number) = restart {
             numbering_offset = number as i64 - cursor.page_number as i64;
         }
@@ -372,7 +401,9 @@ fn plan_pass(
             &mut numbers,
             false,
         )?;
-        let next = sections.get(section_index + 1);
+        let next = sections
+            .get(section_index + 1)
+            .filter(|next| has_body(next));
         let blocks = SectionBlocks {
             prepared: &prepared,
             geometry,
@@ -391,7 +422,7 @@ fn plan_pass(
             blocks.place(None, &mut notes, &mut placement)?
         }
         .separators;
-        if section_index + 1 == sections.len() {
+        if Some(section_index) == last_text {
             notes.place_endnotes(
                 &mut pages,
                 &mut cursor,
@@ -419,9 +450,15 @@ fn plan_pass(
         }
         previous_geometry = geometry;
     }
-    if document.sections.is_empty() && document.content.is_empty() {
+    // An empty document has no page, unless it states that no text flows through it.
+    if document.sections.is_empty() && document.content.is_empty() && document.body() {
         pages.clear();
     }
+    let layered: Vec<_> = pages
+        .iter()
+        .map(|page| !page.behind.is_empty() || !page.in_front.is_empty())
+        .collect();
+    pages.iter_mut().for_each(TextPage::compose);
     let mut fields = BTreeMap::new();
     for (page_index, page) in pages.iter().enumerate() {
         for fragment in page.text_lines().flat_map(|line| &line.fragments) {
@@ -448,7 +485,11 @@ fn plan_pass(
         },
         fields,
         reference_pages,
+        layered,
     })
+}
+fn has_body(section: &Section) -> bool {
+    section.body != Some(false)
 }
 fn same_page(first: PageGeometry, second: PageGeometry) -> bool {
     first.width == second.width && first.height == second.height

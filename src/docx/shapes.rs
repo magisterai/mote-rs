@@ -27,45 +27,59 @@ pub(super) fn write(
     if name.is_empty() {
         name = format!(
             "{} {identifier}",
-            if element.kind == ElementKind::Group {
-                "Group"
-            } else {
-                "Shape"
+            match element.kind {
+                ElementKind::Group => "Group",
+                ElementKind::Line => "Line",
+                _ => "Shape",
             }
         );
     }
     let name = xml::escape(&name)?;
     let (bookmarks, bookmark_identifiers) = super::references::start_pending(&mut state.resources)?;
-    let ([horizontal, vertical], [width, height], uri, graphic) =
-        if element.kind == ElementKind::Group {
-            let size = drawings::group_size(element);
-            (
-                drawings::group_corner(element),
-                size,
-                GROUP_URI,
-                format!(
-                    "<wpg:wgp><wpg:cNvGrpSpPr/>{}{}</wpg:wgp>",
-                    group_properties(element, [0, 0], size)?,
-                    members(element, styles, state)?
-                ),
-            )
-        } else {
-            let position = object(attributes, "position").cloned().unwrap_or_default();
-            let coordinate = |name: &str, fallback| length(&position, name, fallback);
-            let size = [
-                coordinate("width", 3657600)?,
-                coordinate("height", 1828800)?,
-            ];
-            (
-                [coordinate("x", 0)?, coordinate("y", 0)?],
-                size,
-                SHAPE_URI,
-                format!(
-                    "<wps:wsp><wps:cNvSpPr/>{}</wps:wsp>",
-                    shape(element, [0, 0, size[0], size[1]], styles, state)?
-                ),
-            )
-        };
+    let ([horizontal, vertical], [width, height], uri, graphic) = if element.kind
+        == ElementKind::Group
+    {
+        let size = drawings::group_size(element);
+        (
+            drawings::group_corner(element),
+            size,
+            GROUP_URI,
+            format!(
+                "<wpg:wgp><wpg:cNvGrpSpPr/>{}{}</wpg:wgp>",
+                group_properties(element, [0, 0], size)?,
+                members(element, styles, state)?
+            ),
+        )
+    } else if element.kind == ElementKind::Line {
+        let [left, top, right, bottom] = crate::presentation::extent(element).unwrap_or_default();
+        let own = crate::presentation::stacks::moved(element.clone(), [-left, -top]);
+        (
+            [left, top],
+            [right - left, bottom - top],
+            SHAPE_URI,
+            format!(
+                "<wps:wsp><wps:cNvCnPr/><wps:spPr>{}</wps:spPr><wps:bodyPr/></wps:wsp>",
+                crate::drawings::drawingml::connector(&own.attributes)
+                    .map_err(Error::InvalidValue)?
+            ),
+        )
+    } else {
+        let position = object(attributes, "position").cloned().unwrap_or_default();
+        let coordinate = |name: &str, fallback| length(&position, name, fallback);
+        let size = [
+            coordinate("width", 3657600)?,
+            coordinate("height", 1828800)?,
+        ];
+        (
+            [coordinate("x", 0)?, coordinate("y", 0)?],
+            size,
+            SHAPE_URI,
+            format!(
+                "<wps:wsp><wps:cNvSpPr/>{}</wps:wsp>",
+                shape(element, [0, 0, size[0], size[1]], styles, state)?
+            ),
+        )
+    };
     let bookmark_ends = super::references::end_pending(&bookmark_identifiers);
     // A fixed drawing takes no room in the text, and Word does not cut it off.
     let effect_extent = if drawings::flows(element) {
@@ -106,8 +120,9 @@ pub(super) fn write(
             r#"<w:p><w:pPr>{paragraph}</w:pPr>{bookmarks}{column_break}<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">{described}{graphic}</wp:inline></w:drawing></w:r>{bookmark_ends}</w:p>"#
         ));
     }
+    let behind = u8::from(drawings::lies_behind(element));
     Ok(format!(
-        r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr>{bookmarks}<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{horizontal}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>{described}<wp:wrapNone/>{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}</w:p>"#
+        r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr>{bookmarks}<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{horizontal}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>{described}<wp:wrapNone/>{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}</w:p>"#
     ))
 }
 

@@ -115,6 +115,7 @@ pub(super) fn validate_content(content: &[Content]) -> Result<(), String> {
                     | ElementKind::Divider
                     | ElementKind::Link
                     | ElementKind::LineBreak
+                    | ElementKind::PageNumber
                     | ElementKind::Tab
                     | ElementKind::List
                     | ElementKind::OrderedList

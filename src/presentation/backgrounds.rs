@@ -9,6 +9,9 @@ pub(crate) struct Background {
     pub fit: String,
 }
 impl Background {
+    pub fn is_stated(&self) -> bool {
+        self.color.is_some() || self.image.is_some()
+    }
     pub fn resolve(document: &Document, slide: &Element) -> Self {
         let value = slide
             .attributes

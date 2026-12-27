@@ -139,6 +139,10 @@ pub(crate) fn elements(deck: &super::Deck) -> impl Iterator<Item = &Element> {
                 Content::Element(element) if element.kind == ElementKind::Group => {
                     pictures(&element.children, output);
                 }
+                // A page without a body has yet to give the picture its place.
+                Content::Element(element) if element.kind == ElementKind::Image => {
+                    output.push(element);
+                }
                 _ => {}
             }
         }

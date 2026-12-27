@@ -1,0 +1,36 @@
+#footer[Page #page_number() of #page_number(kind = "total")]
+
+#section(body = false, background = "#1f3a5f", margin = { top = inch(3) })[
+# #span(color = "#ffffff")[The annual report]
+
+#shape(position = { x = inch(1), y = inch(9), width = inch(6.5), height = inch(0.1) }, fill = "#fde9d9")[]
+]
+
+# Introduction
+
+This text flows. It makes its own pages, and after it comes a page in landscape without a body.
+
+---
+
+A line stands above this paragraph.
+
++++
+
+This is after a page break.
+
+#section(body = false, page = { orientation = "landscape" })[
+# A page of its own
+
+- one
+- two
+
+| a | b |
+|---|---|
+| 1 | 2 |
+
++++
+
+A second page of the same section.
+]
+
+The text goes on here, on a page of the usual size.

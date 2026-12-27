@@ -18,6 +18,15 @@ before it.
 #paragraph[After the page break.]
 ```
 
+A standalone run of at least three plus signs is the short form of a page break.
+Trailing horizontal whitespace is allowed.
+
+```mote
+Before the page break.
++++
+After the page break.
+```
+
 The `columns` configuration is defined in Document configuration. A break does not
 create columns or change document geometry:
 

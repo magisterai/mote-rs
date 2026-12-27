@@ -125,6 +125,11 @@ pub fn normalize_style_name(name: &str) -> String {
 }
 
 impl Document {
+    /// Whether the text of the document flows through its pages, unless a
+    /// section states otherwise.
+    pub fn body(&self) -> bool {
+        self.properties.get("body") != Some(&Value::Boolean(false))
+    }
     /// An exact name takes precedence over a normalized match.
     pub fn find_style(&self, name: &str) -> Option<(&str, &StyleDeclaration)> {
         if let Some((identity, declaration)) = self.styles.get_key_value(name) {
@@ -177,6 +182,9 @@ pub struct PresentationLayoutSlot {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Section {
     pub explicit: bool,
+    /// Whether text flows through the pages of the section and makes as many as
+    /// it needs. Nothing inherits what the document states.
+    pub body: Option<bool>,
     pub properties: Properties,
     pub section_properties: Properties,
     /// May be synthesized when returning from a continuous explicit section.

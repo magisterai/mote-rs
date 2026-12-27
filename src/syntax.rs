@@ -36,6 +36,8 @@ pub enum NodeKind {
     },
     ParagraphBreak,
     Divider,
+    /// A line of three or more plus signs.
+    PageBreak,
     Heading {
         level: usize,
         marker: String,

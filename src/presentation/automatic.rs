@@ -14,13 +14,24 @@ pub(super) fn elements(
     [width, height]: [i64; 2],
     mut chart_fits: impl FnMut(&Element, [i64; 2]) -> Result<bool, String>,
 ) -> Result<Vec<Content>, String> {
-    let content: Vec<_> = content
+    // An object with a place keeps it, and lies upon the loose content.
+    let (placed, content): (Vec<_>, Vec<_>) = content
         .iter()
         .filter(|node| meaningful(node))
         .cloned()
-        .collect();
-    if content.iter().all(positioned) {
-        return Ok(content);
+        .partition(positioned);
+    let mut output = loose(&content, [width, height], &mut chart_fits)?;
+    output.extend(placed);
+    Ok(output)
+}
+
+fn loose(
+    content: &[Content],
+    [width, height]: [i64; 2],
+    chart_fits: &mut impl FnMut(&Element, [i64; 2]) -> Result<bool, String>,
+) -> Result<Vec<Content>, String> {
+    if content.is_empty() {
+        return Ok(Vec::new());
     }
     let content_width = (width - CONTENT_LEFT - CONTENT_RIGHT).max(1);
     let content_height = (height - CONTENT_TOP - CONTENT_BOTTOM).max(1);
@@ -34,7 +45,7 @@ pub(super) fn elements(
         ));
         &content[1..]
     } else {
-        content.as_slice()
+        content
     };
     let mut groups = Vec::new();
     let mut text = Vec::new();
@@ -95,7 +106,7 @@ pub(super) fn elements(
 pub(super) fn meaningful(content: &Content) -> bool {
     !matches!(content, Content::Text(text) if text.trim().is_empty())
 }
-fn positioned(content: &Content) -> bool {
+pub(super) fn positioned(content: &Content) -> bool {
     matches!(content, Content::Element(element) if matches!(element.kind, ElementKind::Box | ElementKind::Shape | ElementKind::Line | ElementKind::Group))
 }
 fn container(name: String, bounds: [i64; 4], children: Vec<Content>) -> Content {

@@ -45,7 +45,7 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
             "default_font",
             "default_size",
             "language",
-            "layout",
+            "body",
         ],
         "document",
         &mut warnings,
@@ -236,8 +236,7 @@ fn content(
         if drawing
             && matches!(
                 element.kind,
-                ElementKind::PageNumber
-                    | ElementKind::Label
+                ElementKind::Label
                     | ElementKind::Reference
                     | ElementKind::Bookmark
                     | ElementKind::Footnote
@@ -303,6 +302,7 @@ fn content(
                     "fill",
                     "border",
                     "rotation",
+                    "wrap",
                     "flip_horizontal",
                     "flip_vertical",
                     "opacity",
@@ -341,21 +341,13 @@ fn content(
                     attributes, &path, flattened, true, warnings,
                 ));
             }
-            // A document draws a line as an object of a group alone.
-            ElementKind::Line
-                if path
-                    .rsplit_once('[')
-                    .is_some_and(|(parent, _)| parent.ends_with(".group")) =>
-            {
-                allowed.extend(["from", "to", "border", "arrow", "cap", "opacity", "name"]);
-            }
             ElementKind::Line => {
-                warnings.insert(format!(
-                    "{path} uses a visible [line] fallback; document drawing geometry is omitted"
-                ));
+                allowed.extend([
+                    "from", "to", "border", "arrow", "cap", "opacity", "name", "wrap",
+                ]);
             }
             ElementKind::Group => {
-                allowed.extend(["name", "position", "rotation", "alignment"]);
+                allowed.extend(["name", "position", "rotation", "alignment", "wrap"]);
             }
             ElementKind::Paragraph
             | ElementKind::Heading
@@ -498,11 +490,7 @@ fn content(
             }
         } else if matches!(element.kind, ElementKind::Table | ElementKind::Cell) {
             table_fields(attributes, &path, warnings);
-        } else if element.kind == ElementKind::Line
-            && path
-                .rsplit_once('[')
-                .is_some_and(|(parent, _)| parent.ends_with(".group"))
-        {
+        } else if element.kind == ElementKind::Line {
             if let Some(Value::Object(border)) = attributes.get("border") {
                 unknown(
                     border,

@@ -264,7 +264,7 @@ fn validate_named_argument(
             Shape => match name {
                 "animate" => Some(ArgumentType::Collection),
                 "name" | "rotation" | "opacity" => Some(ArgumentType::NumberOrString),
-                "kind" | "outline" | "alignment" | "vertical_alignment" => {
+                "kind" | "outline" | "alignment" | "vertical_alignment" | "wrap" => {
                     Some(ArgumentType::String)
                 }
                 "position" | "border" | "margin" | "text" | "shadow" | "tail" | "angles" => {
@@ -279,7 +279,7 @@ fn validate_named_argument(
                 "name" | "rotation" => Some(ArgumentType::NumberOrString),
                 "animate" => Some(ArgumentType::Collection),
                 "position" => Some(ArgumentType::Object),
-                "alignment" => Some(ArgumentType::String),
+                "alignment" | "wrap" => Some(ArgumentType::String),
                 _ => None,
             },
             Line => match name {
@@ -287,7 +287,7 @@ fn validate_named_argument(
                 "name" | "opacity" => Some(ArgumentType::NumberOrString),
                 "from" | "to" | "border" => Some(ArgumentType::Object),
                 "arrow" => Some(ArgumentType::StringOrObject),
-                "cap" => Some(ArgumentType::String),
+                "cap" | "wrap" => Some(ArgumentType::String),
                 _ => None,
             },
             Footnote | Endnote => match name {
@@ -468,6 +468,7 @@ pub(super) fn normalize_attribute(
             "animate" => super::presentation::animation(value, span),
             "position" => super::drawings::group_position(value, span),
             "alignment" => normalize_enum(value, span, name, &["left", "center", "right"]),
+            "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
             "rotation" => value
                 .to_text()
                 .trim()

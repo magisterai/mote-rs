@@ -2,7 +2,9 @@
 
 [Specification index](README.md) · Previous: [Charts](charts.md)
 
-A presentation is a sequence of slides. Each slide has its own canvas and content.
+A presentation is a sequence of slides. This chapter defines the spelling with
+`presentation` and `slide`; [pages without a body](pages.md) express the same
+without them. Each slide has its own canvas and content.
 `presentation` declares deck defaults; `slide` creates an explicit slide; `box`
 places content in a rectangle. These declarations and elements are independent
 of document page margins and sections.
@@ -64,8 +66,8 @@ of the slide, at which `--frames` ends. It does not move a presentation on.
 presentation leaves the slide for the next without the act of a speaker.
 `field_text` replaces, member by member, the `field_text` of the deck.
 
-A slide contains either positioned boxes, shapes and lines, or loose content.
-Mixing positioned objects and loose content in one slide is invalid.
+A slide contains positioned boxes, shapes, lines and groups, or loose content, or
+both. Positioned objects lie upon loose content, which disregards them.
 
 Loose content receives automatic layout. A leading heading of any level occupies
 the title frame; the remaining consecutive text blocks share a content frame.
@@ -114,41 +116,11 @@ A short introduction.
 The divider started this slide.
 ```
 
-### Documents and slides in one source
-
-One source may hold a document and a presentation. DOCX is made of the document
-and PPTX of the presentation. The layout of native PDF/PNG is the first of these
-that applies:
-
-1. the layout mode of the caller, `document` or `presentation`;
-2. the `layout` that [`document`](document-configuration.md#layout) states;
-3. the presentation layout, if the source declares a `presentation`, with or
-   without arguments;
-4. the document layout, if the source holds no explicit slide.
-
-A source to which none applies holds explicit slides, and output reports an error
-that a layout is required. Bare Markdown is therefore an ordinary document:
-headings do not select a deck implicitly, and a divider is a rule across the text.
-
-A document consists of what stands outside the explicit slides, as if the slides
-were deleted from the source, and disregards the presentation declaration. A
-warning states the number of slides left out.
-
-A presentation consists of the explicit slides and of the implicit slides between
-them. If the source states `layout = "document"` and holds explicit slides, it
-consists of the explicit slides alone, and a warning states that the text is left
-out.
-
-```mote
-#document(layout = "document")
-#presentation(size = "wide")
-
-# Report
-
-This text is the document.
-
-#slide[This slide belongs to the presentation.]
-```
+PPTX always divides a source that is text alone in this way. PDF and PNG do so where
+the source declares a `presentation`, with or without arguments, or the caller
+selects the `presentation` layout mode. Otherwise a slide is a
+[page without a body](pages.md) among the others, and headings and dividers begin
+no page.
 
 Continue with [Named presentation layouts](presentation-layouts.md) for slots and reusable geometry.
 
@@ -239,8 +211,7 @@ slide and box constructors return typed block elements using the same validation
 #page
 ```
 
-The following is intentionally invalid: loose text cannot accompany a positioned
-box in the same slide.
+A positioned box may accompany loose text in the same slide.
 
 ```mote
 #slide[

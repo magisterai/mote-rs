@@ -189,29 +189,19 @@ fn a_group_with_a_place_is_fixed_about_its_corner_and_nests() {
 }
 
 #[test]
-fn a_line_is_drawn_within_a_group_and_not_alone() {
+fn a_line_is_drawn_within_a_group_and_alone() {
     let line = "#line(from={x=pt(0),y=pt(30)},to={x=pt(144),y=pt(30)},border={width=pt(2),color='#dc2626'},arrow='triangle')";
-    let (grouped, warnings) = planned(&format!("#group[{BAR}{line}]"));
-    assert!(warnings.is_empty(), "{warnings:?}");
-    assert!(
-        grouped.pages[0]
-            .operations
-            .iter()
-            .any(|operation| matches!(operation, PageOperation::Path(path) if !path.closed && path.stroke.is_some()))
-    );
-    let (alone, warnings) = planned(line);
-    assert!(
-        warnings
-            .iter()
-            .any(|warning| warning.contains("visible [line] fallback")),
-        "{warnings:?}"
-    );
-    assert!(
-        !alone.pages[0]
-            .operations
-            .iter()
-            .any(|operation| matches!(operation, PageOperation::Path(path) if !path.closed && path.stroke.is_some()))
-    );
+    for source in [&format!("#group[{BAR}{line}]"), line] {
+        let (plan, warnings) = planned(source);
+        assert!(warnings.is_empty(), "{warnings:?}");
+        assert!(
+            plan.pages[0]
+                .operations
+                .iter()
+                .any(|operation| matches!(operation, PageOperation::Path(path) if !path.closed && path.stroke.is_some())),
+            "{source}"
+        );
+    }
 }
 
 #[test]

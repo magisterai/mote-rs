@@ -10,10 +10,10 @@ use crate::{
     layout::{DocumentTextPlan, LayoutError, plan_document_with_images},
     measurement::{FontResolver, MeasurementError, SystemFontResolver, TextMeasurer},
     model::Document,
-    presentation::omission,
+    presentation::pages,
     source::AssetResolver,
 };
-use std::{borrow::Cow, ffi::OsStr, fmt};
+use std::{ffi::OsStr, fmt};
 
 #[derive(Debug)]
 pub enum RenderError {
@@ -80,8 +80,7 @@ pub fn plan_with_fonts(
     )
 }
 
-/// Automatic mode follows the source, as [`LayoutMode::of`] states. Document mode
-/// leaves out the slides of the source.
+/// Automatic mode follows the source, as [`LayoutMode::of`] states.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum LayoutMode {
     #[default]
@@ -90,16 +89,15 @@ pub enum LayoutMode {
     Presentation,
 }
 impl LayoutMode {
-    /// Returns the layout that the document configuration states, or else that
-    /// of a declared presentation, or else that of a document without slides.
-    /// Explicit slides alone select no layout.
-    pub fn of(document: &Document) -> Option<Self> {
-        match crate::properties::text(&document.properties, "layout").as_str() {
-            "document" => Some(Self::Document),
-            "presentation" => Some(Self::Presentation),
-            _ if document.presentation.declared => Some(Self::Presentation),
-            _ if omission::count(&document.content) == 0 => Some(Self::Document),
-            _ => None,
+    /// Returns the presentation layout for a source that declares a
+    /// presentation or consists of explicit slides, and the document layout for
+    /// any other. The latter places the parts of a source in their order,
+    /// whether text flows through them or not.
+    pub fn of(document: &Document) -> Self {
+        if pages::is_deck(document) {
+            Self::Presentation
+        } else {
+            Self::Document
         }
     }
 }
@@ -120,23 +118,11 @@ pub fn plan_with_layout_and_fonts(
     fonts: Option<&dyn FontResolver>,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
     let mode = match mode {
-        LayoutMode::Automatic => LayoutMode::of(document).ok_or_else(|| {
-            RenderError::Invalid(
-                "a layout is required, since the source holds slides but declares no \
-                 presentation: state --layout document or --layout presentation, or state \
-                 #document(layout = ...) or declare #presentation() in the source"
-                    .into(),
-            )
-        })?,
+        LayoutMode::Automatic => LayoutMode::of(document),
         stated => stated,
     };
-    let presentation = mode == LayoutMode::Presentation;
-    let (document, omission) = if presentation {
-        (Cow::Borrowed(document), None)
-    } else {
-        omission::without_slides(document)
-    };
-    let document = document.as_ref();
+    // A deck has no other pages than its slides.
+    let presentation = mode == LayoutMode::Presentation || pages::is_deck(document);
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
     let mut measurer = TextMeasurer::new(document, resolver, source_name);
@@ -154,11 +140,43 @@ pub fn plan_with_layout_and_fonts(
             std::collections::BTreeSet::new(),
         )
     } else {
+        let parts = pages::parts(document);
         let mut images = crate::media::ImageCatalog::load(document, resolver, source_name);
         images.prepare_all(&document.content);
-        let output = plan_document_with_images(document, &mut measurer, &images)?;
-        let mut warnings = support::warnings(document);
-        warnings.extend(omission);
+        // A page without a body that states its number is planned again once the
+        // text before it has made its pages.
+        let (mut numbers, mut total) = (Vec::new(), 1);
+        let (pages, output) = loop {
+            let pages = match &parts {
+                Some(parts) => crate::layout::presentation::plan_pages(
+                    document,
+                    parts,
+                    &numbers,
+                    total,
+                    &mut measurer,
+                    resolver,
+                    source_name,
+                )?,
+                None => DocumentTextPlan::default(),
+            };
+            let output = plan_document_with_images(
+                document,
+                parts.as_deref(),
+                &pages,
+                &mut measurer,
+                &images,
+            )?;
+            let planned = pages::numbers(parts.as_deref().unwrap_or_default(), &output);
+            if planned == numbers && total == output.pages.len() || planned.is_empty() {
+                break (pages, output);
+            }
+            (numbers, total) = (planned, output.pages.len());
+        };
+        let mut warnings = match &parts {
+            Some(parts) => support::warnings(&pages::text_of(document, parts)),
+            None => support::warnings(document),
+        };
+        warnings.extend(pages.warnings);
         warnings.extend(
             images
                 .warnings
@@ -195,6 +213,23 @@ pub fn plan_with_layout_and_fonts(
         output,
         warnings: warnings.into_iter().collect(),
     })
+}
+
+/// Returns the numbers of the pages without a body, where one of them states its
+/// number, and the number of all pages.
+pub(crate) fn page_numbers(
+    document: &Document,
+    parts: &[crate::model::Section],
+    resolver: &dyn AssetResolver,
+    source_name: Option<&OsStr>,
+    fonts: Option<&dyn FontResolver>,
+) -> Result<(Vec<usize>, usize), RenderError> {
+    if !pages::state_numbers(parts) {
+        return Ok((Vec::new(), 1));
+    }
+    let mode = LayoutMode::Document;
+    let plan = plan_with_layout_and_fonts(document, resolver, source_name, mode, fonts)?.output;
+    Ok((pages::numbers(parts, &plan), plan.pages.len()))
 }
 
 /// Returns the time in seconds at which the animation of a document ends:

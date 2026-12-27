@@ -24,13 +24,15 @@ pub(super) fn place(
     document: &Document,
     measurer: &mut TextMeasurer<'_>,
     reference_pages: &std::collections::BTreeMap<String, usize>,
+    layered: &[bool],
 ) -> Result<(), LayoutError> {
     let mut styles = LayoutStyleResolver::new(document);
     styles.reference_pages = reference_pages.clone();
     styles.measure_font_line_heights(measurer);
     let total = plan.pages.len().max(1);
-    for page in &mut plan.pages {
+    for (index, page) in plan.pages.iter_mut().enumerate() {
         let geometry = page.geometry.unwrap_or(plan.geometry);
+        let body = page.operations.len();
         let section = &sections[page.section_index];
         for (header, story) in [(true, &section.header), (false, &section.footer)] {
             let name = if header { "header" } else { "footer" };
@@ -75,6 +77,11 @@ pub(super) fn place(
                 });
                 top += height;
             }
+        }
+        // Word paints the header and the footer first, so that a drawing of the
+        // page covers them, even one that lies behind the text.
+        if layered.get(index) == Some(&true) {
+            page.operations.rotate_left(body);
         }
     }
     Ok(())

@@ -1,0 +1,194 @@
+{
+  "package_sha256": "42a0dda0869ce6418bc93cc1c9a079cfb751a9e8a1a85b2d51e5dcb3c9aac883",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 76.08,
+          "text": "A heading",
+          "x": 57.6
+        },
+        {
+          "baseline": 89.04,
+          "text": "Placed",
+          "x": 648.0
+        },
+        {
+          "baseline": 103.2,
+          "text": "Text before the shape, and a line after it.",
+          "x": 57.6
+        },
+        {
+          "baseline": 140.4,
+          "text": "Without a place",
+          "x": 57.6
+        },
+        {
+          "baseline": 194.4,
+          "text": "Name",
+          "x": 64.8
+        },
+        {
+          "baseline": 194.4,
+          "text": "Count",
+          "x": 487.2
+        },
+        {
+          "baseline": 223.2,
+          "text": "One",
+          "x": 64.8
+        },
+        {
+          "baseline": 223.2,
+          "text": "1",
+          "x": 487.2
+        },
+        {
+          "baseline": 252.0,
+          "text": "Two",
+          "x": 64.8
+        },
+        {
+          "baseline": 252.0,
+          "text": "2",
+          "x": 487.2
+        },
+        {
+          "baseline": 284.4,
+          "text": "The end of the stack.",
+          "x": 57.6
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 60.24,
+          "text": "Stacked group",
+          "x": 57.6
+        },
+        {
+          "baseline": 89.04,
+          "text": "Placed group",
+          "x": 72.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 60.24,
+          "text": "Paragraph 1. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 81.12,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 103.2,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 124.08,
+          "text": "Paragraph 2. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 146.16,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 168.24,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 189.12,
+          "text": "Paragraph 3. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 211.2,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 232.08,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 254.16,
+          "text": "Paragraph 4. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 276.24,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 297.12,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 319.2,
+          "text": "Paragraph 5. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 340.08,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 362.16,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 384.24,
+          "text": "Paragraph 6. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 405.12,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 427.2,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        },
+        {
+          "baseline": 448.08,
+          "text": "Paragraph 7. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The",
+          "x": 57.6
+        },
+        {
+          "baseline": 470.16,
+          "text": "quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox",
+          "x": 57.6
+        },
+        {
+          "baseline": 492.24,
+          "text": "jumps over the lazy dog.",
+          "x": 57.6
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

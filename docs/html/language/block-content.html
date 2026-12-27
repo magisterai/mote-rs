@@ -73,9 +73,9 @@ warn; editable Word has its own minimum border width.</p>
 <p>A standalone run of at least three hyphens, asterisks or underscores is the
 Markdown form. The run is contiguous; trailing horizontal whitespace is allowed.
 Underlined headings take precedence when a preceding eligible text line exists.
-At the top level of a presentation, dividers separate slides. Inside an explicit
-slide's text content, they produce the supported text-rule fallback. Document
-layout paints a horizontal rule without changing layout mode.</p>
+A divider is a line across the page, on pages with and
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md">without a body</a>. At the top level of a declared <code>presentation</code>, dividers
+separate slides. Within a box, they produce the supported text-rule fallback.</p>
 <h2 id="definition-lists">Definition lists<a class="anchor" href="#definition-lists" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><code>definition_list</code> requires one body containing only <code>term</code> and <code>definition</code>
 elements and separating whitespace. Child order is preserved; alternating pairs
@@ -159,9 +159,9 @@ warn; editable Word has its own minimum border width.
 A standalone run of at least three hyphens, asterisks or underscores is the
 Markdown form. The run is contiguous; trailing horizontal whitespace is allowed.
 Underlined headings take precedence when a preceding eligible text line exists.
-At the top level of a presentation, dividers separate slides. Inside an explicit
-slide's text content, they produce the supported text-rule fallback. Document
-layout paints a horizontal rule without changing layout mode.
+A divider is a line across the page, on pages with and
+[without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md). At the top level of a declared `presentation`, dividers
+separate slides. Within a box, they produce the supported text-rule fallback.
 
 ## Definition lists
 

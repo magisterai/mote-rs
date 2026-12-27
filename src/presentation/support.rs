@@ -73,17 +73,20 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
         }
     }
 }
+/// Reports what the document configuration states without an effect on the slides
+/// of a deck.
+pub(super) fn document_warnings(document: &Document) -> BTreeSet<String> {
+    let mut warnings = BTreeSet::new();
+    unknown(
+        &document.properties,
+        &["title", "default_font"],
+        "document",
+        &mut warnings,
+    );
+    warnings
+}
 pub(super) fn warnings(document: &Document, slides: &[Element]) -> BTreeSet<String> {
     let mut warnings = BTreeSet::new();
-    // What a stated document declares is meant for its pages.
-    if !super::omission::is_stated_document(document) {
-        unknown(
-            &document.properties,
-            &["title", "default_font", "layout"],
-            "document",
-            &mut warnings,
-        );
-    }
     for (name, font) in &document.fonts {
         unknown(
             &font.properties,
@@ -128,6 +131,15 @@ pub(super) fn warnings(document: &Document, slides: &[Element]) -> BTreeSet<Stri
     }
     for (index, slide) in slides.iter().enumerate() {
         inspect(slide, &format!("content[{index}].slide"), &mut warnings);
+        // A picture that no box holds has the size that it states.
+        for (place, node) in slide.children.iter().enumerate() {
+            if matches!(node, Content::Element(element) if element.kind == ElementKind::Image) {
+                let path = format!("content[{index}].slide[{place}].image");
+                for name in ["width", "height"] {
+                    warnings.remove(&unused_size(&path, name));
+                }
+            }
+        }
     }
     warnings
 }
@@ -141,6 +153,9 @@ fn content(nodes: &[Content], path: &str, warnings: &mut BTreeSet<String>) {
             );
         }
     }
+}
+fn unused_size(path: &str, name: &str) -> String {
+    format!("{path}.{name} has no effect on a slide: the box sets the size of its image")
 }
 const FIELD_TEXT: &[&str] = &["size", "color", "font", "bold", "italic"];
 
@@ -206,6 +221,10 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             }
         }
 
+        ElementKind::PageNumber => {
+            allowed.push("kind");
+            allowed.extend(crate::layout::fields::RESOLVED);
+        }
         ElementKind::Slide => allowed.extend([
             "name",
             "layout",
@@ -223,6 +242,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 "animate",
                 "name",
                 "slot",
+                "wrap",
                 "position",
                 "fill",
                 "border",
@@ -285,14 +305,21 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             }
         }
         ElementKind::Group => {
-            allowed.extend(["name", "animate", "rotation", "position", "alignment"]);
+            allowed.extend([
+                "name",
+                "animate",
+                "rotation",
+                "position",
+                "alignment",
+                "wrap",
+            ]);
             if crate::drawings::ungrouped(&element.children).is_empty() {
                 warnings.insert(format!("{path} is empty and is omitted"));
             }
         }
         ElementKind::Line => {
             allowed.extend([
-                "animate", "name", "from", "to", "border", "opacity", "cap", "arrow",
+                "animate", "name", "from", "to", "border", "opacity", "cap", "arrow", "wrap",
             ]);
             for name in ["from", "to"] {
                 if let Some(fields) = object(attributes, name) {
@@ -352,9 +379,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             for name in ["width", "height"] {
                 if attributes.contains_key(name) {
                     allowed.push(name);
-                    warnings.insert(format!(
-                        "{path}.{name} has no effect on a slide: the box sets the size of its image"
-                    ));
+                    warnings.insert(unused_size(path, name));
                 }
             }
             for (name, fields) in [

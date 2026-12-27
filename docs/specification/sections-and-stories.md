@@ -9,7 +9,8 @@ header and footer. Content outside an explicit section belongs to an implicit
 section. Document text defaults, font declarations and styles remain shared.
 
 `#section(page = {...}, margin = {...}, columns = {...})[content]` requires one
-block body and named arguments. The geometry objects use the fields defined in
+block body and named arguments. `body` states whether its text
+[flows through its pages](pages.md). The geometry objects use the fields defined in
 [Document configuration](document-configuration.md). A section inherits document
 geometry and overrides the fields it supplies. Its authored arguments remain in
 `properties`; its resolved geometry is stored separately.

@@ -19,6 +19,7 @@ mod math;
 mod notes;
 mod numbering;
 mod package;
+mod pages;
 mod paragraph_properties;
 mod paragraphs;
 mod references;
@@ -99,8 +100,18 @@ pub fn emit_with_assets(
     resolver: &dyn crate::source::AssetResolver,
     source_name: Option<&std::ffi::OsStr>,
 ) -> Result<GeneratedPackage, Error> {
-    let (document, omission) = crate::presentation::omission::without_slides(document);
-    let document = document.as_ref();
+    let fonts = crate::measurement::SystemFontResolver::new();
+    emit_with_fonts(document, resolver, source_name, Some(&fonts))
+}
+
+/// The fonts measure the text of pages without a body, whose objects stand at
+/// the places that every output gives them.
+pub fn emit_with_fonts(
+    document: &Document,
+    resolver: &dyn crate::source::AssetResolver,
+    source_name: Option<&std::ffi::OsStr>,
+    fonts: Option<&dyn crate::measurement::FontResolver>,
+) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
     diagnostics::begin();
@@ -109,10 +120,34 @@ pub fn emit_with_assets(
     let styles_xml = styles.write()?;
     let mut state = document::DocumentState::default();
     state.resources.warnings = diagnostics::collect(document);
-    state.resources.warnings.extend(omission);
     state.resources.anchors = crate::references::Catalog::build(document);
     state.resources.images = crate::media::ImageCatalog::load(document, resolver, source_name);
-    let body = document::write_document(document, &styles, &mut state)?;
+    let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
+    if let Some(fonts) = fonts {
+        measurer = measurer.with_font_resolver(fonts);
+    }
+    let parts = crate::presentation::pages::parts(document);
+    let mut pages = parts
+        .as_deref()
+        .map(|parts| {
+            let numbers =
+                crate::render::page_numbers(document, parts, resolver, source_name, fonts)
+                    .map_err(|error| Error::Unsupported(error.to_string()))?;
+            pages::Pages::plan(
+                document,
+                parts,
+                (&numbers.0, numbers.1),
+                &mut measurer,
+                resolver,
+                source_name,
+            )
+        })
+        .transpose()?;
+    let planned = parts.as_deref().zip(pages.as_mut());
+    let body = document::write_document(document, planned, &mut measurer, &styles, &mut state)?;
+    if let Some(pages) = pages {
+        state.resources.warnings.extend(pages.warnings);
+    }
     notes::write_parts(&styles, &mut state)?;
     comments::write_part(&styles, &mut state)?;
     let bytes = package::write(

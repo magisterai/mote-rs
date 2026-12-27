@@ -52,7 +52,8 @@
 header and footer. Content outside an explicit section belongs to an implicit
 section. Document text defaults, font declarations and styles remain shared.</p>
 <p><code>#section(page = {...}, margin = {...}, columns = {...})[content]</code> requires one
-block body and named arguments. The geometry objects use the fields defined in
+block body and named arguments. <code>body</code> states whether its text
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md">flows through its pages</a>. The geometry objects use the fields defined in
 <a href="document-configuration.html">Document configuration</a>. A section inherits document
 geometry and overrides the fields it supplies. Its authored arguments remain in
 <code>properties</code>; its resolved geometry is stored separately.</p>
@@ -115,7 +116,8 @@ header and footer. Content outside an explicit section belongs to an implicit
 section. Document text defaults, font declarations and styles remain shared.
 
 `#section(page = {...}, margin = {...}, columns = {...})[content]` requires one
-block body and named arguments. The geometry objects use the fields defined in
+block body and named arguments. `body` states whether its text
+[flows through its pages](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md). The geometry objects use the fields defined in
 [Document configuration](document-configuration.md). A section inherits document
 geometry and overrides the fields it supplies. Its authored arguments remain in
 `properties`; its resolved geometry is stored separately.

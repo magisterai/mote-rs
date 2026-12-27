@@ -141,7 +141,7 @@ fn drawing_text_reports_omitted_content_and_unrotated_link_hit_areas() {
     let document = mote::compile(
         "#shape(position={width=inch(3),height=inch(2)},rotation=30)[\
         #paragraph[#link('https://example.com')[Linked]]\
-        #table[#row[#cell[Omitted]]]#paragraph[Field #page_number()]\
+        #table[#row[#cell[Omitted]]]#paragraph[#bookmark(name='mark')[Marked]]\
         ]",
     )
     .unwrap();

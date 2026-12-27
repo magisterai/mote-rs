@@ -14,10 +14,12 @@ pub(super) struct DocumentState {
 
 pub(super) fn write_document(
     document: &Document,
+    planned: Option<(&[crate::model::Section], &mut super::pages::Pages)>,
+    measurer: &mut crate::measurement::TextMeasurer<'_>,
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
-    let body = super::sections::write(document, styles, state)?;
+    let body = super::sections::write(document, planned, measurer, styles, state)?;
     Ok(format!(
         r#"{}<w:document{attributes}><w:body>{body}</w:body></w:document>"#,
         xml::HEADER,
@@ -152,25 +154,7 @@ pub(super) fn write_blocks(
                 at_flow_start = false;
                 continue;
             }
-            ElementKind::Line => {
-                state
-                    .resources
-                    .warnings
-                    .push("DOCX omits standalone line geometry".into());
-                if !state.resources.pending_bookmarks.is_empty() {
-                    body.push_str(&paragraphs::write(
-                        &Default::default(),
-                        &[],
-                        styles,
-                        None,
-                        false,
-                        &mut state.resources,
-                    )?);
-                }
-                at_flow_start = false;
-                continue;
-            }
-            ElementKind::Shape | ElementKind::Group => {
+            ElementKind::Shape | ElementKind::Group | ElementKind::Line => {
                 body.push_str(&super::shapes::write(
                     element,
                     styles,
