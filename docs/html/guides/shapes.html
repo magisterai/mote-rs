@@ -93,7 +93,10 @@ group, shapes and lines move with the text:</p>
 
 Both stages are funded.</code></pre></div>
 <div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-shapes-3-1.png" srcset="../assets/examples/guides-shapes-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<p>The objects of a group are measured from the corner of the group.</p>
+<p>The objects of a group are measured from the corner of the group, and move with it. A
+group without a place of its own stands in the text, or is stacked on a page without a
+body. To group objects that are placed on a page without moving them, give the group the
+corner of the page: <code>position = { x = inch(0), y = inch(0) }</code>.</p>
 <h2 id="a-page-for-a-diagram">A page for a diagram<a class="anchor" href="#a-page-for-a-diagram" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A diagram is a page without a body, as large as the drawing. An end of a line can
 name a shape and a side instead of a point. The line then meets the outline of
@@ -233,7 +236,10 @@ The plan has two stages.
 Both stages are funded.
 ```
 
-The objects of a group are measured from the corner of the group.
+The objects of a group are measured from the corner of the group, and move with it. A
+group without a place of its own stands in the text, or is stacked on a page without a
+body. To group objects that are placed on a page without moving them, give the group the
+corner of the page: `position = { x = inch(0), y = inch(0) }`.
 
 ## A page for a diagram
 

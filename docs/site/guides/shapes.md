@@ -61,7 +61,10 @@ The plan has two stages.
 Both stages are funded.
 ```
 
-The objects of a group are measured from the corner of the group.
+The objects of a group are measured from the corner of the group, and move with it. A
+group without a place of its own stands in the text, or is stacked on a page without a
+body. To group objects that are placed on a page without moving them, give the group the
+corner of the page: `position = { x = inch(0), y = inch(0) }`.
 
 ## A page for a diagram
 

@@ -87,7 +87,9 @@ of pages in their order; PPTX takes the slides and warns that the text is left o
   `position = { x = inch(4), y = inch(1) }` displaces every object of the group, and
   a `rotation = 15` turns the group clockwise about its centre, so that one
   arrangement may be placed many times. A group without a position is stacked with
-  the loose content.
+  the loose content, and its objects are measured from the place it takes there. A group
+  that is to leave placed objects where they are states
+  `position = { x = inch(0), y = inch(0) }`.
   Text, headings and lists go in a box or a shape of the group, never loose in
   the group itself.
 
