@@ -98,6 +98,10 @@ the text it governs.
 The page is A4.
 ```
 
+Text flows from page to page, and a line of `+++` begins a new one. A document can also
+consist of pages that hold only what is put on them, as slides do; the guide to
+[pages](../guides/pages.md#a-cover-and-other-pages-without-a-body) introduces them.
+
 The form `#client` inserts the value bound to the name `client`. The [Values](values.md) page covers the kinds of value.
 
 ## Escapes

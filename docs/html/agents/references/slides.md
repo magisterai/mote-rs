@@ -279,6 +279,8 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
+- Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
+  leaves them out, or shows their text alone, with a warning.
 - Accent colors and the fields `date` and `slide_number` require `#presentation`.
   Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
 - All slides of a PPTX have the size of the first page without a body.

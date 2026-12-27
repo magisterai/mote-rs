@@ -183,9 +183,9 @@ A **layout** is a named arrangement of **slots**. A slide names its layout and
 fills each slot with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
@@ -197,17 +197,18 @@ The built-in layouts are `title_slide`, `title_and_content`, `section_header`,
 `blank`. A `#layout` declaration defines a custom layout, which can be
 `based_on` another.
 
-## A dark, themed slide
+## A dark slide
 
-The theme carries the colors and fonts of a deck, and a `#set shape(...)`
+The style `Normal` carries the color and the font of a deck, and a `#set shape(...)`
 default formats every shape. Cards are shapes with text.
 
 ```mote
-#presentation(size = "wide", background = "#0b1226",
-  theme = { colors = { text = "#e8ecf6", accent1 = "#f08a3c" } })
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style "Normal" (run = { color = "#e8ecf6" })
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
-#slide(notes = "Three numbers.")[
+#section[
+  #speaker_notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },
@@ -231,8 +232,8 @@ A picture keeps its proportion in its box; `fit = "cover"` fills the box and
 crops the excess. The `text` of a box sizes a table within it.
 
 ```mote
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture and a table]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.6), height = inch(4.8) }, fit = "cover")[
@@ -253,12 +254,12 @@ A `#layout` declaration names an arrangement once. It can be `based_on` a
 built-in layout and restyle its slots, and every slide that names it follows.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#14213d", text = { color = "#ffffff" })
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew, and the southern office opened.]
 ]

@@ -96,8 +96,8 @@ quarter of the chart, and <code>text_size</code> the size of the text.</li>
 the rows, and the text, the rows and the bars are sized to the chart.</p>
 <h2 id="on-a-slide">On a slide<a class="anchor" href="#on-a-slide" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#import</span>(<span class="token-string">&quot;components/gantt&quot;</span>)
-<span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
-<span class="token-directive">#slide</span>[
+<span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
+<span class="token-directive">#section</span>[
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.9</span>) })[# Delivery plan]
   <span class="token-directive">#gantt</span>({
     { task = &quot;Pilot&quot;, start = &quot;2026-03-02&quot;, finish = &quot;2026-04-10&quot; },
@@ -190,8 +190,8 @@ the rows, and the text, the rows and the bars are sized to the chart.
 
 ```mote lua
 #import("components/gantt")
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(0.9) })[# Delivery plan]
   #gantt({
     { task = "Pilot", start = "2026-03-02", finish = "2026-04-10" },

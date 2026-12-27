@@ -85,9 +85,10 @@ let pages = render::emit_png(&amp;document, &amp;resolver, None, &amp;PngOptions
 for page in &amp;pages.output {
     std::fs::write(format!(&quot;report-{}.png&quot;, page.number), &amp;page.bytes)?;
 }</code></pre></div>
-<p>A deck is written by <code>mote::pptx::emit_with_assets</code>. The function
-<code>render::plan_with_layout</code> lays out a document as pages or as slides, as the
-command-line option <code>--layout</code> does.</p>
+<p>Slides are written by <code>mote::pptx::emit_with_assets</code>, which takes the pages without a
+body of any document. The function <code>render::plan_with_layout</code> lays out a document as
+pages or as slides, as the command-line option <code>--layout</code> does. In a plan, the field
+<code>without_body</code> of a page tells which kind it is.</p>
 <h2 id="confined-and-unconfined-files">Confined and unconfined files<a class="anchor" href="#confined-and-unconfined-files" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A source reads images, data, fonts and imports through an <strong>asset resolver</strong>.</p>
 <ul>
@@ -175,9 +176,10 @@ for page in &pages.output {
 }
 ```
 
-A deck is written by `mote::pptx::emit_with_assets`. The function
-`render::plan_with_layout` lays out a document as pages or as slides, as the
-command-line option `--layout` does.
+Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
+body of any document. The function `render::plan_with_layout` lays out a document as
+pages or as slides, as the command-line option `--layout` does. In a plan, the field
+`without_body` of a page tells which kind it is.
 
 ## Confined and unconfined files
 

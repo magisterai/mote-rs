@@ -449,7 +449,7 @@ Mote is under active development, and its support is tracked for each attribute
 and output format. The implementation comprises some 57,000 lines of Rust and
 some 870 tests; the language is described in 37 specification chapters, and
 the support for each of 66 directives is inventoried against the OOXML
-standards. The exports of Word and PowerPoint for 114 cases and 72 probes are
+standards. The exports of Word and PowerPoint for 114 cases and 73 probes are
 recorded in the repository, and the native layout is compared with them line by
 line, as the [office comparison](tests/office/README.md) describes. Complex-script
 shaping is not yet implemented. The previews above are native Mote output.

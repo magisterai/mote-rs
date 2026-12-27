@@ -22,6 +22,9 @@ A measured result[^method].
 The directives place the note at the point of citation. The Markdown form
 `[^name]` cites a note defined anywhere in the document on a line of its own.
 
+Notes belong to flowing text. On a slide or a cover, which has no foot of a page, a note
+is left out with a warning.
+
 ## Links
 
 ```mote

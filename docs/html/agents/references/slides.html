@@ -304,6 +304,8 @@ default appearance, and <code>based_on</code> inherits the slots of another layo
 box on a slide may override any of the slot's properties.</p>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
+<li>Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
+leaves them out, or shows their text alone, with a warning.</li>
 <li>Accent colors and the fields <code>date</code> and <code>slide_number</code> require <code>#presentation</code>.
 Elsewhere a chart takes its <code>colors</code> argument, and a footer its <code>#page_number()</code>.</li>
 <li>All slides of a PPTX have the size of the first page without a body.</li>
@@ -603,6 +605,8 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
+- Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
+  leaves them out, or shows their text alone, with a warning.
 - Accent colors and the fields `date` and `slide_number` require `#presentation`.
   Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
 - All slides of a PPTX have the size of the first page without a body.

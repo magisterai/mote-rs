@@ -55,7 +55,7 @@ the source file.</p>
 <tr><td><code>--format FORMAT</code></td><td><code>json</code>, the default, <code>docx</code>, <code>pptx</code>, <code>pdf</code> or <code>png</code>.</td></tr>
 <tr><td><code>-o</code>, <code>--output PATH</code></td><td>The output file. Required for every format except JSON, which is written to standard output when no path is given.</td></tr>
 <tr><td><code>--dpi N</code></td><td>The PNG resolution, from 1 to 9600; the default is 72.</td></tr>
-<tr><td><code>--layout document|presentation</code></td><td>The layout of PDF and PNG output. Without it, a source that declares <code>#presentation</code> is laid out as slides and any other as pages.</td></tr>
+<tr><td><code>--layout document|presentation</code></td><td>The layout of PDF and PNG output. Without it, a source that declares <code>#presentation</code> is laid out as slides, and any other as its pages with and without a body. The value <code>presentation</code> turns a file of text into slides at its headings.</td></tr>
 <tr><td><code>--lua</code></td><td>Enables Lua expressions and <code>#function</code> definitions, which are otherwise rejected.</td></tr>
 <tr><td><code>--lua-timeout DURATION</code></td><td>The time that all Lua of one run can take, such as <code>500ms</code>, <code>10s</code> or <code>2m</code>. The default is <code>10s</code>; a negative value removes the limit.</td></tr>
 <tr><td><code>--today DATE</code></td><td>The date that the binding <code>today</code> holds, as <code>YYYY-MM-DD</code>. Without it, the local date.</td></tr>
@@ -77,7 +77,7 @@ the source file.</p>
 <span class="token-function">cat</span> defaults.mote notes.md <span class="token-keyword">|</span> <span class="token-function">mote</span> <span class="token-property">--format</span> docx <span class="token-property">-o</span> notes.docx <span class="token-property">-</span>
 <span class="token-function">mote</span> <span class="token-property">--lua</span> <span class="token-property">--lua-timeout</span> 2s <span class="token-property">--format</span> docx <span class="token-property">-o</span> summary.docx summary.mote</code></pre></div>
 <h2 id="png-file-names">PNG file names<a class="anchor" href="#png-file-names" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>PNG output writes one image for each page or slide. The path <code>-o pages/note</code>
+<p>PNG output writes one image for each page, and a slide is a page. The path <code>-o pages/note</code>
 produces <code>pages/note-1.png</code>, <code>pages/note-2.png</code> and so on, and a directory path
 produces <code>page-1.png</code> within it. With <code>--frames</code>, the number of the frame comes
 first: <code>frame-0001.png</code>, or <code>frame-0001-2.png</code> for the second slide of a deck.</p>
@@ -124,7 +124,7 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides and any other as pages. |
+| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides, and any other as its pages with and without a body. The value `presentation` turns a file of text into slides at its headings. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
@@ -150,7 +150,7 @@ mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
 
 ## PNG file names
 
-PNG output writes one image for each page or slide. The path `-o pages/note`
+PNG output writes one image for each page, and a slide is a page. The path `-o pages/note`
 produces `pages/note-1.png`, `pages/note-2.png` and so on, and a directory path
 produces `page-1.png` within it. With `--frames`, the number of the frame comes
 first: `frame-0001.png`, or `frame-0001-2.png` for the second slide of a deck.

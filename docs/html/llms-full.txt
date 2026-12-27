@@ -9,7 +9,7 @@
 
 > Mote turns Markdown, extended where needed by short directives, into editable Word and PowerPoint files and into PDF and PNG pages.
 
-Mote is a document engine. A source file is Markdown. Where Markdown is not enough, you add a **directive** such as `#chart(...)` or `#slide[...]`. A single executable compiles the source to an editable
+Mote is a document engine. A source file is Markdown. Where Markdown is not enough, you add a **directive** such as `#chart(...)` or `#shape(...)[...]`. A single executable compiles the source to an editable
 Word document or PowerPoint deck, or lays out its pages itself as PDF and PNG.
 
 ![A one-page research note produced by Mote, with a light curve, a two-column body, a table and a histogram.](assets/images/report-1.png)
@@ -308,6 +308,10 @@ the text it governs.
 The page is A4.
 ```
 
+Text flows from page to page, and a line of `+++` begins a new one. A document can also
+consist of pages that hold only what is put on them, as slides do; the guide to
+[pages](../guides/pages.md#a-cover-and-other-pages-without-a-body) introduces them.
+
 The form `#client` inserts the value bound to the name `client`. The [Values](values.md) page covers the kinds of value.
 
 ## Escapes
@@ -401,8 +405,12 @@ any source.
 | `> quoted` | `#blockquote[quoted]` |
 | `![alt](photo.png)` | `#image("photo.png", alt = "alt")` |
 | `---` | `#divider()` |
+| `+++` | `#break()`, a new page |
 | A fenced code block | `#raw("...", language = "text", preserve_space = true)` |
 | A pipe table | `#table[#row[#cell[...]]]` |
+
+The line `+++` is the one form in the table that Markdown itself does not know. It stands
+alone on its line, as `---` does.
 
 ## Lists
 
@@ -612,6 +620,19 @@ captions; a declaration of one of these names sets its formatting. Every style
 becomes a named style in the Word document, so that the recipient can restyle
 the whole document in Word.
 
+The styles are those of every page. On a slide, a cover or a diagram, the font, the
+size and the color of `Normal` reach the lists, the headings and the labels of charts
+as well, so that a dark `background` needs a light color there and nothing more:
+
+```mote
+#document(body = false, page = { width = inch(6), height = inch(2.6) }, margin = { top = inch(0.4), bottom = inch(0.3), left = inch(0.5), right = inch(0.5) }, background = "#0b1226")
+#style "Normal" (run = { size = pt(16), color = "#e8ecf6" })
+
+# Observing run
+
+- Nine transits recorded.
+```
+
 ## Character styles
 
 A **character style** formats a run of text within a paragraph. It is declared
@@ -717,7 +738,9 @@ A file may hold both, and each output takes what it can show:
 | Word | Text that flows | Sections of one page, with each object at its place |
 | PowerPoint | Left out, with a warning | Slides |
 
-No output refuses a file for what it holds. A file of text alone becomes slides
+No output refuses a file for what it holds. What a page cannot show costs a warning: a
+footnote, for one, is left out of a slide, which has no text whose foot could hold it.
+A file of text alone becomes slides
 in PowerPoint, one for each heading of the first level, in automatic frames. For
 PDF and PNG, `--layout` asks for the same:
 
@@ -1527,6 +1550,9 @@ A measured result[^method].
 The directives place the note at the point of citation. The Markdown form
 `[^name]` cites a note defined anywhere in the document on a line of its own.
 
+Notes belong to flowing text. On a slide or a cover, which has no foot of a page, a note
+is left out with a warning.
+
 ## Links
 
 ```mote
@@ -1712,19 +1738,21 @@ comparable.
 
 ## Charts on slides
 
-A chart on a slide goes in a box and takes the `text` color of the theme. On a slide, set the labels to 14 points or more.
+A chart on a slide takes the font and the color of the style `Normal`, as all text
+there does. It is stacked with the rest of the slide, or stands in a box at a place of
+its own. Set the labels to 14 points or more, since a slide is read from afar.
 
 ```mote
-#presentation(size = "wide", background = "#0b1226", theme = { colors = { text = "#e8ecf6" } })
-#slide[
-  #box(position = { x = inch(0.8), y = inch(0.6), width = inch(11.7), height = inch(6.2) })[
-    #chart(kind = "column", title = "Clear hours", text = { size = pt(16) },
-           colors = { "#f08a3c", "#7f9cff" }, legend = "bottom",
-           data = { categories = { "May", "Jun", "Jul" }, series = {
-             { name = "North", values = { 118, 136, 142 } },
-             { name = "South", values = { 110, 124, 134 } } } })
-  ]
-]
+#document(body = false, page = { size = "16:9" }, margin = { top = inch(0.6), bottom = inch(0.5), left = inch(0.8), right = inch(0.8) }, background = "#0b1226")
+#style "Normal" (run = { size = pt(20), color = "#e8ecf6" })
+
+# Clear hours
+
+#chart(kind = "column", text = { size = pt(16) }, width = inch(11.7), height = inch(5),
+       colors = { "#f08a3c", "#7f9cff" }, legend = "bottom",
+       data = { categories = { "May", "Jun", "Jul" }, series = {
+         { name = "North", values = { 118, 136, 142 } },
+         { name = "South", values = { 110, 124, 134 } } } })
 ```
 
 ## Reference
@@ -1921,9 +1949,9 @@ A **layout** is a named arrangement of **slots**. A slide names its layout and
 fills each slot with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
@@ -1935,17 +1963,18 @@ The built-in layouts are `title_slide`, `title_and_content`, `section_header`,
 `blank`. A `#layout` declaration defines a custom layout, which can be
 `based_on` another.
 
-## A dark, themed slide
+## A dark slide
 
-The theme carries the colors and fonts of a deck, and a `#set shape(...)`
+The style `Normal` carries the color and the font of a deck, and a `#set shape(...)`
 default formats every shape. Cards are shapes with text.
 
 ```mote
-#presentation(size = "wide", background = "#0b1226",
-  theme = { colors = { text = "#e8ecf6", accent1 = "#f08a3c" } })
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style "Normal" (run = { color = "#e8ecf6" })
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
-#slide(notes = "Three numbers.")[
+#section[
+  #speaker_notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },
@@ -1969,8 +1998,8 @@ A picture keeps its proportion in its box; `fit = "cover"` fills the box and
 crops the excess. The `text` of a box sizes a table within it.
 
 ```mote
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture and a table]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.6), height = inch(4.8) }, fit = "cover")[
@@ -1991,12 +2020,12 @@ A `#layout` declaration names an arrangement once. It can be `based_on` a
 built-in layout and restyle its slots, and every slide that names it follows.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#14213d", text = { color = "#ffffff" })
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew, and the southern office opened.]
 ]
@@ -2397,11 +2426,11 @@ frames of a video.
 ## Effects
 
 ```mote
-#presentation(size = "wide")
-#slide(duration = 4)[
+#document(body = false, page = { size = "16:9" })
+#section(duration = 4)[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        animate = { effect = "fade_in", duration = 1 })[
-    #heading(level = 1)[Results]
+    # Results
   ]
   #line(from = { x = inch(0.7), y = inch(1.6) }, to = { x = inch(12.7), y = inch(1.6) },
         animate = { effect = "wipe_in", from = "left", start = 0.5, duration = 1 })
@@ -2416,7 +2445,8 @@ frames of a video.
   `disappear`, `move`, `scale` or `rotate`.
 - `start` and `duration` are seconds, and `easing` is `linear`, `ease_in`,
   `ease_out` or `ease_in_out`.
-- The `duration` of a slide is the length of its animation.
+- The `duration` of a section, or of a `#slide`, is the length of the animation of
+  each of its slides.
 
 ## Stills and frames
 
@@ -2435,6 +2465,9 @@ check of a layout. A render with `--time` checks one moment.
 The binding `time` holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from `time` moves in the
 frames of a video, though PowerPoint receives it as fixed.
+
+The older declaration of a deck, `#presentation`, takes a `render_at`: the moment that
+a still without `--time` shows.
 
 ```mote lua
 #presentation(size = "wide", render_at = 2)
@@ -2597,7 +2630,7 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides and any other as pages. |
+| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides, and any other as its pages with and without a body. The value `presentation` turns a file of text into slides at its headings. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
@@ -2623,7 +2656,7 @@ mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
 
 ## PNG file names
 
-PNG output writes one image for each page or slide. The path `-o pages/note`
+PNG output writes one image for each page, and a slide is a page. The path `-o pages/note`
 produces `pages/note-1.png`, `pages/note-2.png` and so on, and a directory path
 produces `page-1.png` within it. With `--frames`, the number of the frame comes
 first: `frame-0001.png`, or `frame-0001-2.png` for the second slide of a deck.
@@ -2699,9 +2732,10 @@ for page in &pages.output {
 }
 ```
 
-A deck is written by `mote::pptx::emit_with_assets`. The function
-`render::plan_with_layout` lays out a document as pages or as slides, as the
-command-line option `--layout` does.
+Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
+body of any document. The function `render::plan_with_layout` lays out a document as
+pages or as slides, as the command-line option `--layout` does. In a plan, the field
+`without_body` of a page tells which kind it is.
 
 ## Confined and unconfined files
 
@@ -4075,8 +4109,8 @@ the rows, and the text, the rows and the bars are sized to the chart.
 
 ```mote lua
 #import("components/gantt")
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(0.9) })[# Delivery plan]
   #gantt({
     { task = "Pilot", start = "2026-03-02", finish = "2026-04-10" },
@@ -4377,6 +4411,8 @@ box on a slide may override any of the slot's properties.
 
 ## Limits
 
+- Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
+  leaves them out, or shows their text alone, with a warning.
 - Accent colors and the fields `date` and `slide_number` require `#presentation`.
   Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
 - All slides of a PPTX have the size of the first page without a body.
@@ -4398,8 +4434,8 @@ which the source is rendered, so that any value may be computed from it.
 ## Effects
 
 ```mote
-#presentation(size = "wide")
-#slide(duration = 5)[
+#document(body = false, page = { size = "16:9" })
+#section(duration = 5)[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        animate = { effect = "fade_in", duration = 1 })[
     #heading(level = 1)[Results]
@@ -4411,9 +4447,9 @@ which the source is rendered, so that any value may be computed from it.
            { effect = "move", by = { x = inch(8) }, start = 1, duration = 2, easing = "ease_in_out" },
            { effect = "move", by = { y = inch(2) }, start = 3, duration = 1 },
          })
-  #group(name = "Card", animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
-    #shape(position = { x = inch(0.7), y = inch(4.5), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
-    #box(position = { x = inch(0.9), y = inch(4.7), width = inch(3.6), height = inch(1) })[Retention improved.]
+  #group(name = "Card", position = { x = inch(0.7), y = inch(4.5) }, animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
+    #shape(position = { x = inch(0), y = inch(0), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
+    #box(position = { x = inch(0.2), y = inch(0.2), width = inch(3.6), height = inch(1) })[Retention improved.]
   ]
 ]
 ```
@@ -4442,7 +4478,8 @@ which the source is rendered, so that any value may be computed from it.
   a `scale` with the same `start` make one motion.
 - An effect on a group acts on the group as one object, so that a faint group
   does not show one part through another.
-- The `duration` of a slide is the length of its animation, at which `--frames`
+- The `duration` of a section, or of a `#slide`, is the length of its
+  animation, at which `--frames`
   ends; it does not move PowerPoint on. A slide that must advance by itself
   states `advance_after`, a number of seconds; without it the speaker advances
   the slide.
@@ -4812,7 +4849,8 @@ Status: initial draft.
     geometry, custom declarations, inheritance and property overrides.
 
 29. [Pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md): text that makes its pages, pages on
-    which things stand where they are put, page breaks and stacking.
+    which things stand where they are put, page breaks, stacking, backgrounds and
+    speaker notes.
 
 30. [Semantic text formatting](semantic-formatting.md): underline patterns, strike,
     highlights, small capitals and script baselines.
@@ -8162,9 +8200,9 @@ becomes a paragraph.
 
 The **place** of an object is the pair `x` and `y` of its position. A position
 that states one of them takes zero inches for the other; a position that states
-neither keeps neither. On a slide, and within a group, an object without a place
-stands at the origin of its container. In a document, the place decides how the
-object stands:
+neither keeps neither. Within a group, and on a slide of a declared
+[presentation](presentations.md), an object without a place stands at the origin of its
+container. Elsewhere the place decides how the object stands:
 
 - an object with a place is **fixed**: its coordinates are measured from the
   origin of the page on which it falls, and it takes no room in the text. It lies
@@ -8352,7 +8390,7 @@ shape rules. `cap` accepts `flat`, `round`, or `square`.
       arrow = "triangle", cap = "round")
 ```
 
-An end may instead name a shape of the same slide or group with `shape`, and a
+An end may instead name a shape of the same page or group with `shape`, and a
 `side` of it, `top`, `bottom`, `left` or `right`, or a `site` number. The end
 then lies at a connection site of the shape: one of the points that the
 DrawingML definition of its kind gives, at which a connector meets the
@@ -8364,19 +8402,19 @@ sites where none faces so; a `site` counts the sites from zero in the order of
 the definition. The site turns and flips with the shape. Normalization replaces the
 end with the `x` and `y` of the site and records the number of the site
 beside `shape`, so that an editable connector stays attached to the shape. The
-name must belong to one shape alone of the slide, or of the outermost group of
-a document; a name that no shape of the slide or group of the line bears, an
+name must belong to one shape alone of the page, or of the outermost group of
+a text; a name that no shape of the page or group of the line bears, an
 end with both `shape` and `x` or `y`, and a site that does not exist are errors.
 
 ```mote
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-         position = {x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8)})
-  #shape(name = "validate", kind = "chevron",
-         position = {x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8)})
-  #line(from = {shape = "receive", side = "right"},
-        to = {shape = "validate", side = "left"}, arrow = "triangle")
-]
+#document(body = false)
+
+#shape(name = "receive", kind = "parallelogram",
+       position = {x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8)})
+#shape(name = "validate", kind = "chevron",
+       position = {x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8)})
+#line(from = {shape = "receive", side = "right"},
+      to = {shape = "validate", side = "left"}, arrow = "triangle")
 ```
 
 `arrow` may be a string selecting the end marker, or an object containing
@@ -8467,7 +8505,8 @@ instead supplies `text` together with optional formatting: `size` (a length),
 name). An omitted field keeps the default title formatting.
 
 Chart text defaults to the body typeface and the text colour: Aptos and black in
-a Word document, and the theme's body font and dark text colour on a slide. The
+text that flows, and the font and the colour of the [text of the page](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#text) on
+a page without a body. The
 default sizes are those of the chart style that Office gives a new chart: 14
 points for the chart title, 10 points for an axis title and 9 points for a
 label. Editable output writes the typeface, the colour and the size into the
@@ -8589,8 +8628,8 @@ point; an authored color or width replaces the corresponding default. The
 category axis is a line of the same color and width, the value axis has no line,
 and neither axis has tick marks. An axis label takes the chart's text color with
 its luminance scaled to 65% and raised by 35%, which is `#595959` for black text;
-a document chart uses black text, and a slide chart uses the deck's `text` theme
-color.
+a chart in flowing text uses black, and one on a page without a body the color of the
+text there.
 
 ## Legend and labels
 

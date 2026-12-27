@@ -98,6 +98,17 @@ every output.
 This text has a body, and begins on the second page.
 ```
 
+## What needs a text
+
+Some content has a meaning only where text flows. On a page without a body it is
+simplified, and a warning names it:
+
+- a footnote and an endnote are left out;
+- a reference shows its text and is no link, and one to a page number is left out;
+- a label is no target, and a bookmark is the text that it holds;
+- a figure is what it holds, and its caption a paragraph without a number;
+- a line break between blocks is an empty line, and a column break has no effect.
+
 ## Backgrounds
 
 `background` is a color, or an object with the `src` of a picture and its `fit`, on a

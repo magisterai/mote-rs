@@ -15,9 +15,9 @@ becomes a paragraph.
 
 The **place** of an object is the pair `x` and `y` of its position. A position
 that states one of them takes zero inches for the other; a position that states
-neither keeps neither. On a slide, and within a group, an object without a place
-stands at the origin of its container. In a document, the place decides how the
-object stands:
+neither keeps neither. Within a group, and on a slide of a declared
+[presentation](presentations.md), an object without a place stands at the origin of its
+container. Elsewhere the place decides how the object stands:
 
 - an object with a place is **fixed**: its coordinates are measured from the
   origin of the page on which it falls, and it takes no room in the text. It lies
@@ -205,7 +205,7 @@ shape rules. `cap` accepts `flat`, `round`, or `square`.
       arrow = "triangle", cap = "round")
 ```
 
-An end may instead name a shape of the same slide or group with `shape`, and a
+An end may instead name a shape of the same page or group with `shape`, and a
 `side` of it, `top`, `bottom`, `left` or `right`, or a `site` number. The end
 then lies at a connection site of the shape: one of the points that the
 DrawingML definition of its kind gives, at which a connector meets the
@@ -217,19 +217,19 @@ sites where none faces so; a `site` counts the sites from zero in the order of
 the definition. The site turns and flips with the shape. Normalization replaces the
 end with the `x` and `y` of the site and records the number of the site
 beside `shape`, so that an editable connector stays attached to the shape. The
-name must belong to one shape alone of the slide, or of the outermost group of
-a document; a name that no shape of the slide or group of the line bears, an
+name must belong to one shape alone of the page, or of the outermost group of
+a text; a name that no shape of the page or group of the line bears, an
 end with both `shape` and `x` or `y`, and a site that does not exist are errors.
 
 ```mote
-#slide[
-  #shape(name = "receive", kind = "parallelogram",
-         position = {x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8)})
-  #shape(name = "validate", kind = "chevron",
-         position = {x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8)})
-  #line(from = {shape = "receive", side = "right"},
-        to = {shape = "validate", side = "left"}, arrow = "triangle")
-]
+#document(body = false)
+
+#shape(name = "receive", kind = "parallelogram",
+       position = {x = inch(1), y = inch(2), width = inch(1.8), height = inch(0.8)})
+#shape(name = "validate", kind = "chevron",
+       position = {x = inch(4), y = inch(2), width = inch(1.8), height = inch(0.8)})
+#line(from = {shape = "receive", side = "right"},
+      to = {shape = "validate", side = "left"}, arrow = "triangle")
 ```
 
 `arrow` may be a string selecting the end marker, or an object containing

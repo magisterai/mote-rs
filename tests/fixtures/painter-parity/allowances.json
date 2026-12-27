@@ -68,6 +68,7 @@
   "probes/long-document-times": 0.001,
   "probes/mixed-line-height": 0.0,
   "probes/nested-table-cell-end": 0.0,
+  "probes/page-backgrounds": 0.0,
   "probes/page-break": 0.0,
   "probes/page-foot": 0.0,
   "probes/pages-without-a-body": 0.0,

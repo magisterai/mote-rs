@@ -71,13 +71,23 @@ An ordinary paragraph takes the style Normal.</code></pre></div>
 captions; a declaration of one of these names sets its formatting. Every style
 becomes a named style in the Word document, so that the recipient can restyle
 the whole document in Word.</p>
+<p>The styles are those of every page. On a slide, a cover or a diagram, the font, the
+size and the color of <code>Normal</code> reach the lists, the headings and the labels of charts
+as well, so that a dark <code>background</code> needs a light color there and nothing more:</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">6</span>), <span class="token-property">height</span> = inch(<span class="token-number">2.6</span>) }, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">0.4</span>), <span class="token-property">bottom</span> = inch(<span class="token-number">0.3</span>), <span class="token-property">left</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">right</span> = inch(<span class="token-number">0.5</span>) }, <span class="token-property">background</span> = <span class="token-string">&quot;#0b1226&quot;</span>)
+<span class="token-directive">#style</span> <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">size</span> = pt(<span class="token-number">16</span>), <span class="token-property">color</span> = <span class="token-string">&quot;#e8ecf6&quot;</span> })
+
+<span class="token-heading"># Observing run</span>
+
+- Nine transits recorded.</code></pre></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-styles-2-1.png" srcset="../assets/examples/fundamentals-styles-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="character-styles">Character styles<a class="anchor" href="#character-styles" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <strong>character style</strong> formats a run of text within a paragraph. It is declared
 with <code>type = "character"</code> and applied to a <code>#span</code>:</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Brand&quot;</span> (<span class="token-property">type</span> = <span class="token-string">&quot;character&quot;</span>, <span class="token-property">run</span> = { <span class="token-property">bold</span> = <span class="token-constant">true</span>, <span class="token-property">color</span> = <span class="token-string">&quot;#14213d&quot;</span> })
 
 The survey is run by <span class="token-directive">#span</span> <span class="token-string">&quot;Brand&quot;</span>[Meridian].</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-styles-2-1.png" srcset="../assets/examples/fundamentals-styles-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-styles-3-1.png" srcset="../assets/examples/fundamentals-styles-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="defaults-for-every-element-of-a-kind">Defaults for every element of a kind<a class="anchor" href="#defaults-for-every-element-of-a-kind" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <code>#set</code> directive gives properties to every following element of one kind,
 including elements written in Markdown. A paragraph written as plain text, a
@@ -93,7 +103,7 @@ Every paragraph is followed by ten points.
 | Target | Status |
 | --- | --- |
 | MTS-0412 b | Candidate |</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-styles-3-1.png" srcset="../assets/examples/fundamentals-styles-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-styles-4-1.png" srcset="../assets/examples/fundamentals-styles-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>Defaults apply from the point at which they are declared. A default declared
 inside a body ends with that body, and an argument written on an element
 overrides the default; nested objects merge field by field.</p>
@@ -164,6 +174,19 @@ Certain names are built in. The style `Normal` underlies every paragraph,
 captions; a declaration of one of these names sets its formatting. Every style
 becomes a named style in the Word document, so that the recipient can restyle
 the whole document in Word.
+
+The styles are those of every page. On a slide, a cover or a diagram, the font, the
+size and the color of `Normal` reach the lists, the headings and the labels of charts
+as well, so that a dark `background` needs a light color there and nothing more:
+
+```mote
+#document(body = false, page = { width = inch(6), height = inch(2.6) }, margin = { top = inch(0.4), bottom = inch(0.3), left = inch(0.5), right = inch(0.5) }, background = "#0b1226")
+#style "Normal" (run = { size = pt(16), color = "#e8ecf6" })
+
+# Observing run
+
+- Nine transits recorded.
+```
 
 ## Character styles
 

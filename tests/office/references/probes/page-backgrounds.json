@@ -1,0 +1,111 @@
+{
+  "package_sha256": "2fca7a5358ef42b3c4cd8a2f42a817b96f4ae3b3590526b06f9fb304e6bb6bd8",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.6,
+          "text": "A tinted document",
+          "x": 72.0
+        },
+        {
+          "baseline": 109.68,
+          "text": "The quick brown fox jumps over the lazy dog, and the text runs on from one line to the next",
+          "x": 72.0
+        },
+        {
+          "baseline": 125.04,
+          "text": "while the paper behind it has a tint.",
+          "x": 72.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "More text on this page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 1",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The second page has the tint as well.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 2",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "A dark section of two columns, whose text is",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "white so that it can be read. The quick",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "brown fox jumps over the lazy dog.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 3",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.56,
+          "text": "A page without a body.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 4",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The tint returns with the text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 751.44,
+          "text": "Page 5",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

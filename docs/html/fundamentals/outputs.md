@@ -37,7 +37,9 @@ A file may hold both, and each output takes what it can show:
 | Word | Text that flows | Sections of one page, with each object at its place |
 | PowerPoint | Left out, with a warning | Slides |
 
-No output refuses a file for what it holds. A file of text alone becomes slides
+No output refuses a file for what it holds. What a page cannot show costs a warning: a
+footnote, for one, is left out of a slide, which has no text whose foot could hold it.
+A file of text alone becomes slides
 in PowerPoint, one for each heading of the first level, in automatic frames. For
 PDF and PNG, `--layout` asks for the same:
 

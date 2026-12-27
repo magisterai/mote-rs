@@ -50,8 +50,8 @@ seconds from the moment the slide is first shown. An <strong>effect</strong> cha
 object over an interval of that clock. The <strong>binding <code>time</code></strong> holds the time at
 which the source is rendered, so that any value may be computed from it.</p>
 <h2 id="effects">Effects<a class="anchor" href="#effects" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
-<span class="token-directive">#slide</span>(<span class="token-property">duration</span> = <span class="token-number">5</span>)[
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
+<span class="token-directive">#section</span>(<span class="token-property">duration</span> = <span class="token-number">5</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        animate = { effect = &quot;fade_in&quot;, duration = 1 })[
     <span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Results]
@@ -63,9 +63,9 @@ which the source is rendered, so that any value may be computed from it.</p>
            { effect = &quot;move&quot;, by = { x = inch(<span class="token-number">8</span>) }, start = 1, duration = 2, easing = &quot;ease_in_out&quot; },
            { effect = &quot;move&quot;, by = { y = inch(<span class="token-number">2</span>) }, start = 3, duration = 1 },
          })
-  <span class="token-directive">#group</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Card&quot;</span>, <span class="token-property">animate</span> = { { <span class="token-property">effect</span> = <span class="token-string">&quot;fade_in&quot;</span>, <span class="token-property">start</span> = <span class="token-number">2</span> }, { <span class="token-property">effect</span> = <span class="token-string">&quot;fade_out&quot;</span>, <span class="token-property">start</span> = <span class="token-number">4</span> } })[
-    <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">4.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">4</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#dcfce7&quot;</span>)
-    <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">4.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">3.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[Retention improved.]
+  <span class="token-directive">#group</span>(<span class="token-property">name</span> = <span class="token-string">&quot;Card&quot;</span>, <span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">4.5</span>) }, <span class="token-property">animate</span> = { { <span class="token-property">effect</span> = <span class="token-string">&quot;fade_in&quot;</span>, <span class="token-property">start</span> = <span class="token-number">2</span> }, { <span class="token-property">effect</span> = <span class="token-string">&quot;fade_out&quot;</span>, <span class="token-property">start</span> = <span class="token-number">4</span> } })[
+    <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0</span>), <span class="token-property">y</span> = inch(<span class="token-number">0</span>), <span class="token-property">width</span> = inch(<span class="token-number">4</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;round_rect&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#dcfce7&quot;</span>)
+    <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.2</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) })[Retention improved.]
   ]
 ]</code></pre></div>
 <div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-animation-1-1.png" srcset="../../assets/examples/agents-references-animation-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
@@ -94,7 +94,8 @@ is the whole object with a <code>wipe_in</code>, as the line above.</li>
 a <code>scale</code> with the same <code>start</code> make one motion.</li>
 <li>An effect on a group acts on the group as one object, so that a faint group
 does not show one part through another.</li>
-<li>The <code>duration</code> of a slide is the length of its animation, at which <code>--frames</code>
+<li>The <code>duration</code> of a section, or of a <code>#slide</code>, is the length of its
+animation, at which <code>--frames</code>
 ends; it does not move PowerPoint on. A slide that must advance by itself
 states <code>advance_after</code>, a number of seconds; without it the speaker advances
 the slide.</li>
@@ -187,8 +188,8 @@ which the source is rendered, so that any value may be computed from it.
 ## Effects
 
 ```mote
-#presentation(size = "wide")
-#slide(duration = 5)[
+#document(body = false, page = { size = "16:9" })
+#section(duration = 5)[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        animate = { effect = "fade_in", duration = 1 })[
     #heading(level = 1)[Results]
@@ -200,9 +201,9 @@ which the source is rendered, so that any value may be computed from it.
            { effect = "move", by = { x = inch(8) }, start = 1, duration = 2, easing = "ease_in_out" },
            { effect = "move", by = { y = inch(2) }, start = 3, duration = 1 },
          })
-  #group(name = "Card", animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
-    #shape(position = { x = inch(0.7), y = inch(4.5), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
-    #box(position = { x = inch(0.9), y = inch(4.7), width = inch(3.6), height = inch(1) })[Retention improved.]
+  #group(name = "Card", position = { x = inch(0.7), y = inch(4.5) }, animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
+    #shape(position = { x = inch(0), y = inch(0), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
+    #box(position = { x = inch(0.2), y = inch(0.2), width = inch(3.6), height = inch(1) })[Retention improved.]
   ]
 ]
 ```
@@ -231,7 +232,8 @@ which the source is rendered, so that any value may be computed from it.
   a `scale` with the same `start` make one motion.
 - An effect on a group acts on the group as one object, so that a faint group
   does not show one part through another.
-- The `duration` of a slide is the length of its animation, at which `--frames`
+- The `duration` of a section, or of a `#slide`, is the length of its
+  animation, at which `--frames`
   ends; it does not move PowerPoint on. A slide that must advance by itself
   states `advance_after`, a number of seconds; without it the speaker advances
   the slide.

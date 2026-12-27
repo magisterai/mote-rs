@@ -11,11 +11,11 @@ frames of a video.
 ## Effects
 
 ```mote
-#presentation(size = "wide")
-#slide(duration = 4)[
+#document(body = false, page = { size = "16:9" })
+#section(duration = 4)[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        animate = { effect = "fade_in", duration = 1 })[
-    #heading(level = 1)[Results]
+    # Results
   ]
   #line(from = { x = inch(0.7), y = inch(1.6) }, to = { x = inch(12.7), y = inch(1.6) },
         animate = { effect = "wipe_in", from = "left", start = 0.5, duration = 1 })
@@ -30,7 +30,8 @@ frames of a video.
   `disappear`, `move`, `scale` or `rotate`.
 - `start` and `duration` are seconds, and `easing` is `linear`, `ease_in`,
   `ease_out` or `ease_in_out`.
-- The `duration` of a slide is the length of its animation.
+- The `duration` of a section, or of a `#slide`, is the length of the animation of
+  each of its slides.
 
 ## Stills and frames
 
@@ -49,6 +50,9 @@ check of a layout. A render with `--time` checks one moment.
 The binding `time` holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from `time` moves in the
 frames of a video, though PowerPoint receives it as fixed.
+
+The older declaration of a deck, `#presentation`, takes a `render_at`: the moment that
+a still without `--time` shows.
 
 ```mote lua
 #presentation(size = "wide", render_at = 2)

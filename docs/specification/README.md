@@ -79,7 +79,8 @@ Status: initial draft.
     geometry, custom declarations, inheritance and property overrides.
 
 29. [Pages with and without a body](pages.md): text that makes its pages, pages on
-    which things stand where they are put, page breaks and stacking.
+    which things stand where they are put, page breaks, stacking, backgrounds and
+    speaker notes.
 
 30. [Semantic text formatting](semantic-formatting.md): underline patterns, strike,
     highlights, small capitals and script baselines.

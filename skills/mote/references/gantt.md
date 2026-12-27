@@ -61,8 +61,8 @@ the rows, and the text, the rows and the bars are sized to the chart.
 
 ```mote lua
 #import("components/gantt")
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(0.9) })[# Delivery plan]
   #gantt({
     { task = "Pilot", start = "2026-03-02", finish = "2026-04-10" },

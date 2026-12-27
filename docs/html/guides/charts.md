@@ -134,19 +134,21 @@ comparable.
 
 ## Charts on slides
 
-A chart on a slide goes in a box and takes the `text` color of the theme. On a slide, set the labels to 14 points or more.
+A chart on a slide takes the font and the color of the style `Normal`, as all text
+there does. It is stacked with the rest of the slide, or stands in a box at a place of
+its own. Set the labels to 14 points or more, since a slide is read from afar.
 
 ```mote
-#presentation(size = "wide", background = "#0b1226", theme = { colors = { text = "#e8ecf6" } })
-#slide[
-  #box(position = { x = inch(0.8), y = inch(0.6), width = inch(11.7), height = inch(6.2) })[
-    #chart(kind = "column", title = "Clear hours", text = { size = pt(16) },
-           colors = { "#f08a3c", "#7f9cff" }, legend = "bottom",
-           data = { categories = { "May", "Jun", "Jul" }, series = {
-             { name = "North", values = { 118, 136, 142 } },
-             { name = "South", values = { 110, 124, 134 } } } })
-  ]
-]
+#document(body = false, page = { size = "16:9" }, margin = { top = inch(0.6), bottom = inch(0.5), left = inch(0.8), right = inch(0.8) }, background = "#0b1226")
+#style "Normal" (run = { size = pt(20), color = "#e8ecf6" })
+
+# Clear hours
+
+#chart(kind = "column", text = { size = pt(16) }, width = inch(11.7), height = inch(5),
+       colors = { "#f08a3c", "#7f9cff" }, legend = "bottom",
+       data = { categories = { "May", "Jun", "Jul" }, series = {
+         { name = "North", values = { 118, 136, 142 } },
+         { name = "South", values = { 110, 124, 134 } } } })
 ```
 
 ## Reference

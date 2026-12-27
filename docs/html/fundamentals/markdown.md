@@ -62,8 +62,12 @@ any source.
 | `> quoted` | `#blockquote[quoted]` |
 | `![alt](photo.png)` | `#image("photo.png", alt = "alt")` |
 | `---` | `#divider()` |
+| `+++` | `#break()`, a new page |
 | A fenced code block | `#raw("...", language = "text", preserve_space = true)` |
 | A pipe table | `#table[#row[#cell[...]]]` |
+
+The line `+++` is the one form in the table that Markdown itself does not know. It stands
+alone on its line, as `---` does.
 
 ## Lists
 

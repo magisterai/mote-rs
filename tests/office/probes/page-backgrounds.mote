@@ -1,0 +1,25 @@
+#document(background = "#fdf6e3")
+#footer[Page #page_number()]
+# A tinted document
+
+The quick brown fox jumps over the lazy dog, and the text runs on from one line to the next while the paper behind it has a tint.
+
+#shape(position = { x = inch(4), y = inch(2), width = inch(3), height = inch(1) }, fill = "#d6e4f7", wrap = "behind")[]
+
+More text on this page.
+
++++
+
+The second page has the tint as well.
+
+#section(background = "#1f3a5f", columns = { count = 2 })[
+#span(color = "#ffffff")[A dark section of two columns, whose text is white so that it can be read. The quick brown fox jumps over the lazy dog.]
+]
+
+
+#section(body = false, background = "#eef5ea")[
+A page without a body.
+
+]
+
+The tint returns with the text.

@@ -20,7 +20,7 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides and any other as pages. |
+| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides, and any other as its pages with and without a body. The value `presentation` turns a file of text into slides at its headings. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
@@ -46,7 +46,7 @@ mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
 
 ## PNG file names
 
-PNG output writes one image for each page or slide. The path `-o pages/note`
+PNG output writes one image for each page, and a slide is a page. The path `-o pages/note`
 produces `pages/note-1.png`, `pages/note-2.png` and so on, and a directory path
 produces `page-1.png` within it. With `--frames`, the number of the frame comes
 first: `frame-0001.png`, or `frame-0001-2.png` for the second slide of a deck.

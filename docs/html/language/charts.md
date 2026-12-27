@@ -67,7 +67,8 @@ instead supplies `text` together with optional formatting: `size` (a length),
 name). An omitted field keeps the default title formatting.
 
 Chart text defaults to the body typeface and the text colour: Aptos and black in
-a Word document, and the theme's body font and dark text colour on a slide. The
+text that flows, and the font and the colour of the [text of the page](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#text) on
+a page without a body. The
 default sizes are those of the chart style that Office gives a new chart: 14
 points for the chart title, 10 points for an axis title and 9 points for a
 label. Editable output writes the typeface, the colour and the size into the
@@ -189,8 +190,8 @@ point; an authored color or width replaces the corresponding default. The
 category axis is a line of the same color and width, the value axis has no line,
 and neither axis has tick marks. An axis label takes the chart's text color with
 its luminance scaled to 65% and raised by 35%, which is `#595959` for black text;
-a document chart uses black text, and a slide chart uses the deck's `text` theme
-color.
+a chart in flowing text uses black, and one on a page without a body the color of the
+text there.
 
 ## Legend and labels
 

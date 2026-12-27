@@ -93,10 +93,13 @@ any source.</p>
 <tr><td><code>&gt; quoted</code></td><td><code>#blockquote[quoted]</code></td></tr>
 <tr><td><code>![alt](photo.png)</code></td><td><code>#image("photo.png", alt = "alt")</code></td></tr>
 <tr><td><code>---</code></td><td><code>#divider()</code></td></tr>
+<tr><td><code>+++</code></td><td><code>#break()</code>, a new page</td></tr>
 <tr><td>A fenced code block</td><td><code>#raw("...", language = "text", preserve_space = true)</code></td></tr>
 <tr><td>A pipe table</td><td><code>#table[#row[#cell[...]]]</code></td></tr>
 </tbody></table>
 </div>
+<p>The line <code>+++</code> is the one form in the table that Markdown itself does not know. It stands
+alone on its line, as <code>---</code> does.</p>
 <h2 id="lists">Lists<a class="anchor" href="#lists" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A Markdown list and its directive form produce the same list. The directive form
 is longer, and is the one that accepts formatting.</p>
@@ -227,8 +230,12 @@ any source.
 | `> quoted` | `#blockquote[quoted]` |
 | `![alt](photo.png)` | `#image("photo.png", alt = "alt")` |
 | `---` | `#divider()` |
+| `+++` | `#break()`, a new page |
 | A fenced code block | `#raw("...", language = "text", preserve_space = true)` |
 | A pipe table | `#table[#row[#cell[...]]]` |
+
+The line `+++` is the one form in the table that Markdown itself does not know. It stands
+alone on its line, as `---` does.
 
 ## Lists
 

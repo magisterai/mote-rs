@@ -190,9 +190,9 @@ each slide is a <code>#slide</code>, or begins at a heading of the first level o
 <h2 id="layouts">Layouts<a class="anchor" href="#layouts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <strong>layout</strong> is a named arrangement of <strong>slots</strong>. A slide names its layout and
 fills each slot with <code>#box(slot = "name")</code>.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 
-<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;two_column&quot;</span>)[
+<span class="token-directive">#section</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;two_column&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Two markets]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;left&quot;</span>)[North grew by 12%.]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;right&quot;</span>)[South grew by 4%.]
@@ -202,14 +202,15 @@ fills each slot with <code>#box(slot = "name")</code>.</p>
 <code>two_column</code>, <code>comparison</code>, <code>image_and_caption</code>, <code>chart_and_caption</code> and
 <code>blank</code>. A <code>#layout</code> declaration defines a custom layout, which can be
 <code>based_on</code> another.</p>
-<h2 id="a-dark-themed-slide">A dark, themed slide<a class="anchor" href="#a-dark-themed-slide" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The theme carries the colors and fonts of a deck, and a <code>#set shape(...)</code>
+<h2 id="a-dark-slide">A dark slide<a class="anchor" href="#a-dark-slide" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The style <code>Normal</code> carries the color and the font of a deck, and a <code>#set shape(...)</code>
 default formats every shape. Cards are shapes with text.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>, <span class="token-property">background</span> = <span class="token-string">&quot;#0b1226&quot;</span>,
-  theme = { colors = { text = &quot;<span class="token-directive">#e8ecf6</span>&quot;, accent1 = &quot;<span class="token-directive">#f08a3c</span>&quot; } })
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> }, <span class="token-property">background</span> = <span class="token-string">&quot;#0b1226&quot;</span>)
+<span class="token-directive">#style</span> <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#e8ecf6&quot;</span> })
 <span class="token-directive">#set</span> shape(<span class="token-property">text</span> = { <span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>, <span class="token-property">vertical_alignment</span> = <span class="token-string">&quot;center&quot;</span> })
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Three numbers.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#speaker_notes</span>[Three numbers.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.5</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.1</span>) },
        text = { size = pt(<span class="token-number">36</span>), bold = true, color = &quot;<span class="token-directive">#ffffff</span>&quot; })[The planet in three numbers]
   <span class="token-directive">#for</span> card in { { x = 0.9, figure = &quot;2.2&quot;, label = &quot;Earth radii&quot;, fill = &quot;#16204a&quot; },
@@ -228,8 +229,8 @@ entry.</p>
 <h2 id="pictures-and-tables-on-slides">Pictures and tables on slides<a class="anchor" href="#pictures-and-tables-on-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A picture keeps its proportion in its box; <code>fit = "cover"</code> fills the box and
 crops the excess. The <code>text</code> of a box sizes a table within it.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
-<span class="token-directive">#slide</span>[
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
+<span class="token-directive">#section</span>[
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[A picture and a table]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.6</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.8</span>) }, <span class="token-property">fit</span> = <span class="token-string">&quot;cover&quot;</span>)[
@@ -246,12 +247,12 @@ crops the excess. The <code>text</code> of a box sizes a table within it.</p>
 <h2 id="a-custom-layout">A custom layout<a class="anchor" href="#a-custom-layout" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <code>#layout</code> declaration names an arrangement once. It can be <code>based_on</code> a
 built-in layout and restyle its slots, and every slide that names it follows.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 <span class="token-directive">#layout</span>(<span class="token-property">name</span> = <span class="token-string">&quot;report&quot;</span>, <span class="token-property">based_on</span> = <span class="token-string">&quot;title_and_content&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#14213d&quot;</span>, <span class="token-property">text</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#ffffff&quot;</span> })
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;report&quot;</span>)[
+<span class="token-directive">#section</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;report&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Summary]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;content&quot;</span>)[Both markets grew, and the southern office opened.]
 ]</code></pre></div>
@@ -268,7 +269,7 @@ language reference.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="charts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Charts</span></a><a class="pager-next" href="data.html"><span class="pager-label">Next</span><span class="pager-title">Data, loops and conditions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-deck-from-markdown">A deck from Markdown</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#look-background-and-footer">Look, background and footer</a></li><li class="toc-level-2"><a href="#speaker-notes">Speaker notes</a></li><li class="toc-level-2"><a href="#slides-in-a-document">Slides in a document</a></li><li class="toc-level-2"><a href="#a-deck-with-a-theme">A deck with a theme</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#a-dark-themed-slide">A dark, themed slide</a></li><li class="toc-level-2"><a href="#pictures-and-tables-on-slides">Pictures and tables on slides</a></li><li class="toc-level-2"><a href="#a-custom-layout">A custom layout</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-deck-from-markdown">A deck from Markdown</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#look-background-and-footer">Look, background and footer</a></li><li class="toc-level-2"><a href="#speaker-notes">Speaker notes</a></li><li class="toc-level-2"><a href="#slides-in-a-document">Slides in a document</a></li><li class="toc-level-2"><a href="#a-deck-with-a-theme">A deck with a theme</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#a-dark-slide">A dark slide</a></li><li class="toc-level-2"><a href="#pictures-and-tables-on-slides">Pictures and tables on slides</a></li><li class="toc-level-2"><a href="#a-custom-layout">A custom layout</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -461,9 +462,9 @@ A **layout** is a named arrangement of **slots**. A slide names its layout and
 fills each slot with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
@@ -475,17 +476,18 @@ The built-in layouts are `title_slide`, `title_and_content`, `section_header`,
 `blank`. A `#layout` declaration defines a custom layout, which can be
 `based_on` another.
 
-## A dark, themed slide
+## A dark slide
 
-The theme carries the colors and fonts of a deck, and a `#set shape(...)`
+The style `Normal` carries the color and the font of a deck, and a `#set shape(...)`
 default formats every shape. Cards are shapes with text.
 
 ```mote
-#presentation(size = "wide", background = "#0b1226",
-  theme = { colors = { text = "#e8ecf6", accent1 = "#f08a3c" } })
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style "Normal" (run = { color = "#e8ecf6" })
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
-#slide(notes = "Three numbers.")[
+#section[
+  #speaker_notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },
@@ -509,8 +511,8 @@ A picture keeps its proportion in its box; `fit = "cover"` fills the box and
 crops the excess. The `text` of a box sizes a table within it.
 
 ```mote
-#presentation(size = "wide")
-#slide[
+#document(body = false, page = { size = "16:9" })
+#section[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture and a table]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.6), height = inch(4.8) }, fit = "cover")[
@@ -531,12 +533,12 @@ A `#layout` declaration names an arrangement once. It can be `based_on` a
 built-in layout and restyle its slots, and every slide that names it follows.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#14213d", text = { color = "#ffffff" })
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew, and the southern office opened.]
 ]

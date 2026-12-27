@@ -35,6 +35,19 @@ captions; a declaration of one of these names sets its formatting. Every style
 becomes a named style in the Word document, so that the recipient can restyle
 the whole document in Word.
 
+The styles are those of every page. On a slide, a cover or a diagram, the font, the
+size and the color of `Normal` reach the lists, the headings and the labels of charts
+as well, so that a dark `background` needs a light color there and nothing more:
+
+```mote
+#document(body = false, page = { width = inch(6), height = inch(2.6) }, margin = { top = inch(0.4), bottom = inch(0.3), left = inch(0.5), right = inch(0.5) }, background = "#0b1226")
+#style "Normal" (run = { size = pt(16), color = "#e8ecf6" })
+
+# Observing run
+
+- Nine transits recorded.
+```
+
 ## Character styles
 
 A **character style** formats a run of text within a paragraph. It is declared

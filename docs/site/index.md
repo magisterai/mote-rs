@@ -3,7 +3,7 @@ title: Introduction
 description: Mote turns Markdown, extended where needed by short directives, into editable Word and PowerPoint files and into PDF and PNG pages.
 ---
 
-Mote is a document engine. A source file is Markdown. Where Markdown is not enough, you add a **directive** such as `#chart(...)` or `#slide[...]`. A single executable compiles the source to an editable
+Mote is a document engine. A source file is Markdown. Where Markdown is not enough, you add a **directive** such as `#chart(...)` or `#shape(...)[...]`. A single executable compiles the source to an editable
 Word document or PowerPoint deck, or lays out its pages itself as PDF and PNG.
 
 ![A one-page research note produced by Mote, with a light curve, a two-column body, a table and a histogram.](../../readme/images/report-1.png)

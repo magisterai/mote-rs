@@ -10,8 +10,8 @@ which the source is rendered, so that any value may be computed from it.
 ## Effects
 
 ```mote
-#presentation(size = "wide")
-#slide(duration = 5)[
+#document(body = false, page = { size = "16:9" })
+#section(duration = 5)[
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        animate = { effect = "fade_in", duration = 1 })[
     #heading(level = 1)[Results]
@@ -23,9 +23,9 @@ which the source is rendered, so that any value may be computed from it.
            { effect = "move", by = { x = inch(8) }, start = 1, duration = 2, easing = "ease_in_out" },
            { effect = "move", by = { y = inch(2) }, start = 3, duration = 1 },
          })
-  #group(name = "Card", animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
-    #shape(position = { x = inch(0.7), y = inch(4.5), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
-    #box(position = { x = inch(0.9), y = inch(4.7), width = inch(3.6), height = inch(1) })[Retention improved.]
+  #group(name = "Card", position = { x = inch(0.7), y = inch(4.5) }, animate = { { effect = "fade_in", start = 2 }, { effect = "fade_out", start = 4 } })[
+    #shape(position = { x = inch(0), y = inch(0), width = inch(4), height = inch(2) }, kind = "round_rect", fill = "#dcfce7")
+    #box(position = { x = inch(0.2), y = inch(0.2), width = inch(3.6), height = inch(1) })[Retention improved.]
   ]
 ]
 ```
@@ -54,7 +54,8 @@ which the source is rendered, so that any value may be computed from it.
   a `scale` with the same `start` make one motion.
 - An effect on a group acts on the group as one object, so that a faint group
   does not show one part through another.
-- The `duration` of a slide is the length of its animation, at which `--frames`
+- The `duration` of a section, or of a `#slide`, is the length of its
+  animation, at which `--frames`
   ends; it does not move PowerPoint on. A slide that must advance by itself
   states `advance_after`, a number of seconds; without it the speaker advances
   the slide.
