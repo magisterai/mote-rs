@@ -41,7 +41,7 @@
           "category": "block",
           "children": [
             {
-              "kind": "strong",
+              "kind": "emphasis",
               "category": "inline",
               "children": [
                 {
@@ -236,7 +236,7 @@
       "category": "block",
       "children": [
         {
-          "kind": "strong",
+          "kind": "emphasis",
           "category": "inline",
           "children": [
             {

@@ -198,12 +198,12 @@ fn table_style_storage_normalizes_geometry_regions_and_banding() {
 #[test]
 fn table_style_storage_rejects_invalid_normalized_fields() {
     for properties in [
-        "width=-1",
+        "width=pt(-1)",
         "cell_padding=1",
         "layout=\"wide\"",
         "alignment=\"Center\"",
         "cell=false",
-        "cell={margin={left=-1}}",
+        "cell={margin={left=pt(-1)}}",
         "cell={no_wrap=1}",
         "cell={vertical_alignment=\"baseline\"}",
         "first_row=false",

@@ -68,6 +68,46 @@ pub(super) fn normalize_boolean(
     }
 }
 
+/// A length in which a bare number would count the smallest units of an Office
+/// file, thousands of which make a point. None but zero can be meant.
+pub(super) fn normalize_measure(
+    value: Value,
+    span: Span,
+    property: &str,
+) -> Result<Value, Diagnostic> {
+    require_unit(&value, span, property)?;
+    normalize_length(value, span, property)
+}
+
+/// The places of the tab stops of a paragraph, in any of their forms.
+pub(super) fn validate_tabs(value: &Value, span: Span) -> Result<(), Diagnostic> {
+    match value {
+        Value::Object(fields) => ["position", "pos", "left", "center", "right", "decimal"]
+            .iter()
+            .filter_map(|name| Some((name, fields.get(*name)?)))
+            .try_for_each(|(name, value)| require_unit(value, span, &format!("tabs.{name}"))),
+        Value::Array(stops) => stops.iter().try_for_each(|stop| validate_tabs(stop, span)),
+        _ => Ok(()),
+    }
+}
+
+fn require_unit(value: &Value, span: Span, property: &str) -> Result<(), Diagnostic> {
+    let Some(number) = numeric_value(value).filter(|number| *number != 0.0) else {
+        return Ok(());
+    };
+    let example = if matches!(property, "line_spacing" | "spacing.line") {
+        format!(
+            "pt(14); a multiple is spacing = {{ line = {{ rule = \"multiple\", value = {number} }} }}"
+        )
+    } else {
+        format!("pt({number}) or inch({number})")
+    };
+    Err(Diagnostic::new(
+        span,
+        format!("{property} needs a unit, as in {example}"),
+    ))
+}
+
 pub(super) fn normalize_length(
     value: Value,
     span: Span,

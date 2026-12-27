@@ -18,8 +18,16 @@
           "attributes": {
             "kind": "rectangle",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -39,8 +47,16 @@
           "attributes": {
             "kind": "rectangle",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -60,8 +76,16 @@
           "attributes": {
             "kind": "round_rect",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -81,8 +105,16 @@
           "attributes": {
             "kind": "round_rect",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -102,8 +134,16 @@
           "attributes": {
             "kind": "ellipse",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -123,8 +163,16 @@
           "attributes": {
             "kind": "ellipse",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -144,8 +192,16 @@
           "attributes": {
             "kind": "triangle",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -165,8 +221,16 @@
           "attributes": {
             "kind": "diamond",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -186,8 +250,16 @@
           "attributes": {
             "kind": "hexagon",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -207,8 +279,16 @@
           "attributes": {
             "kind": "chevron",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -228,8 +308,16 @@
           "attributes": {
             "kind": "cloud",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -249,8 +337,16 @@
           "attributes": {
             "kind": "parallelogram",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -270,8 +366,16 @@
           "attributes": {
             "kind": "trapezoid",
             "position": {
-              "height": 36,
-              "width": 72,
+              "height": {
+                "text": "0.00283pt",
+                "unit": "pt",
+                "value": 0.00283
+              },
+              "width": {
+                "text": "0.00567pt",
+                "unit": "pt",
+                "value": 0.00567
+              },
               "x": {
                 "text": "0in",
                 "unit": "in",
@@ -295,8 +399,16 @@
       "attributes": {
         "kind": "rectangle",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -316,8 +428,16 @@
       "attributes": {
         "kind": "rectangle",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -337,8 +457,16 @@
       "attributes": {
         "kind": "round_rect",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -358,8 +486,16 @@
       "attributes": {
         "kind": "round_rect",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -379,8 +515,16 @@
       "attributes": {
         "kind": "ellipse",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -400,8 +544,16 @@
       "attributes": {
         "kind": "ellipse",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -421,8 +573,16 @@
       "attributes": {
         "kind": "triangle",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -442,8 +602,16 @@
       "attributes": {
         "kind": "diamond",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -463,8 +631,16 @@
       "attributes": {
         "kind": "hexagon",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -484,8 +660,16 @@
       "attributes": {
         "kind": "chevron",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -505,8 +689,16 @@
       "attributes": {
         "kind": "cloud",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -526,8 +718,16 @@
       "attributes": {
         "kind": "parallelogram",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",
@@ -547,8 +747,16 @@
       "attributes": {
         "kind": "trapezoid",
         "position": {
-          "height": 36,
-          "width": 72,
+          "height": {
+            "text": "0.00283pt",
+            "unit": "pt",
+            "value": 0.00283
+          },
+          "width": {
+            "text": "0.00567pt",
+            "unit": "pt",
+            "value": 0.00567
+          },
           "x": {
             "text": "0in",
             "unit": "in",

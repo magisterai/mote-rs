@@ -9,7 +9,7 @@ use crate::{
 
 pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, Diagnostic> {
     match name {
-        "width" | "height" => normalize_length(value, span, name),
+        "width" | "height" => normalize_measure(value, span, name),
         "alignment" => normalize_enum(value, span, name, ALIGNMENTS),
         "spacing" => normalize_length_map(value, span, name),
         "rotation" => Ok(Value::String(
@@ -32,7 +32,7 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
                         | ("effects", "brightness" | "contrast" | "transparency")
                         | ("border", "opacity") => percent_text(value),
                         ("effects", "grayscale") => normalize_boolean(value, span, &field)?,
-                        ("border", "width") => normalize_length(value, span, &field)?,
+                        ("border", "width") => normalize_measure(value, span, &field)?,
                         ("border", "color") => normalize_color(value, span, &field)?,
                         ("border", "style") => normalize_enum(
                             value,
@@ -93,7 +93,7 @@ fn placement(value: Value, span: Span) -> Result<Value, Diagnostic> {
         .into_iter()
         .map(|(name, value)| {
             let value = match name.as_str() {
-                "width" | "height" | "x" | "y" => normalize_length(value, span, &name)?,
+                "width" | "height" | "x" | "y" => normalize_measure(value, span, &name)?,
                 "margin" => normalize_length_map(value, span, &name)?,
                 "align" => normalize_enum(value, span, &name, ALIGNMENTS)?,
                 "type" => normalize_enum(value, span, &name, &["inline", "anchor", "floating"])?,
@@ -135,7 +135,7 @@ fn axis(value: Value, span: Span, axis_name: &str) -> Result<Value, Diagnostic> 
         .into_iter()
         .map(|(name, value)| {
             let value = match name.as_str() {
-                "offset" => normalize_length(value, span, &name)?,
+                "offset" => normalize_measure(value, span, &name)?,
                 "alignment" => normalize_enum(
                     value,
                     span,

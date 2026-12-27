@@ -5,6 +5,7 @@ use crate::{
     properties::{number, object, text},
 };
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn write(
     element: &Element,
     document: &Document,
@@ -13,6 +14,7 @@ pub(super) fn write(
     warnings: &mut Vec<String>,
     next_shape: &mut usize,
     relationships: &mut Vec<Relationship>,
+    is_title: bool,
 ) -> Result<String, Error> {
     let attributes = &element.attributes;
     let [horizontal, vertical, width, mut height] =
@@ -75,8 +77,14 @@ pub(super) fn write(
         theme,
         relationships,
     )?;
+    // The outline and a screen reader find the title of a slide by its placeholder.
+    let nonvisual = if is_title {
+        r#"<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr>"#
+    } else {
+        r#"<p:cNvSpPr txBox="1"/><p:nvPr/>"#
+    };
     Ok(format!(
-        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}{line}{shadow}</p:spPr><p:txBody>{body}<a:lstStyle/>{content}</p:txBody></p:sp>"#
+        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/>{nonvisual}</p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}{line}{shadow}</p:spPr><p:txBody>{body}<a:lstStyle/>{content}</p:txBody></p:sp>"#
     ))
 }
 pub(super) fn solid_fill(color: &str, opacity: Option<f64>) -> String {

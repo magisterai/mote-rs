@@ -47,7 +47,7 @@
         "top": 100.8,
         "height": 21.599999999999998,
         "x": 50.4,
-        "width": 359.15400000000005,
+        "width": 353.14200000000005,
         "fragments": [
           {
             "text": "A ",
@@ -88,40 +88,40 @@
             "text": "emphasis",
             "x": 239.472,
             "baseline": 117.8,
-            "advance": 83.034,
+            "advance": 77.022,
             "size": 18
           },
           {
             "text": " ",
-            "x": 322.506,
+            "x": 316.49399999999997,
             "baseline": 117.8,
             "advance": 5.004,
             "size": 18
           },
           {
             "text": "and ",
-            "x": 327.51,
+            "x": 321.498,
             "baseline": 117.8,
             "advance": 35.028,
             "size": 18
           },
           {
             "text": "a ",
-            "x": 362.538,
+            "x": 356.526,
             "baseline": 117.8,
             "advance": 15.012,
             "size": 18
           },
           {
             "text": "link",
-            "x": 377.55,
+            "x": 371.538,
             "baseline": 117.8,
             "advance": 27,
             "size": 18
           },
           {
             "text": ".",
-            "x": 404.55,
+            "x": 398.538,
             "baseline": 117.8,
             "advance": 5.004,
             "size": 18
@@ -137,8 +137,8 @@
     },
     {
       "kind": "decoration",
-      "start": 377.55,
-      "end": 404.55,
+      "start": 371.538,
+      "end": 398.538,
       "y": 119.3,
       "width": 1.0,
       "color": "2563EB",

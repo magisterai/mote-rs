@@ -186,6 +186,7 @@ pub(super) fn write(
         output.push_str("<p:spTree>");
         output.push_str(super::GROUP);
         output.push_str(&picture);
+        let title = crate::presentation::title(&slide.element);
         let mut items = Vec::new();
         super::groups::items(
             &slide.element.children,
@@ -348,6 +349,7 @@ pub(super) fn write(
                 &mut deck.warnings,
                 &mut next_shape,
                 &mut relations,
+                title.is_some_and(|title| std::ptr::eq(title, element)),
             )?);
         }
         output.push_str(&super::fields::write(

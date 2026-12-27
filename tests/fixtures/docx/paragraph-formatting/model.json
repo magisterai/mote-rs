@@ -157,9 +157,21 @@
           "category": "block",
           "attributes": {
             "alignment": "justify",
-            "line_spacing": 240,
-            "spacing_after": "3",
-            "spacing_before": 2
+            "line_spacing": {
+              "text": "12pt",
+              "unit": "pt",
+              "value": 12.0
+            },
+            "spacing_after": {
+              "text": "0.15pt",
+              "unit": "pt",
+              "value": 0.15
+            },
+            "spacing_before": {
+              "text": "0.1pt",
+              "unit": "pt",
+              "value": 0.1
+            }
           },
           "children": [
             {
@@ -388,9 +400,21 @@
       "category": "block",
       "attributes": {
         "alignment": "justify",
-        "line_spacing": 240,
-        "spacing_after": "3",
-        "spacing_before": 2
+        "line_spacing": {
+          "text": "12pt",
+          "unit": "pt",
+          "value": 12.0
+        },
+        "spacing_after": {
+          "text": "0.15pt",
+          "unit": "pt",
+          "value": 0.15
+        },
+        "spacing_before": {
+          "text": "0.1pt",
+          "unit": "pt",
+          "value": 0.1
+        }
       },
       "children": [
         {

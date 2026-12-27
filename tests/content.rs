@@ -19,8 +19,21 @@ fn emphasis_and_strong_forms_preserve_nested_inline_structure() {
         ("**_Both_**", "#paragraph[#strong[#emphasis[Both]]]"),
         ("_**Both**_", "#paragraph[#emphasis[#strong[Both]]]"),
         (
-            "__bold__ and *bold*",
-            "#paragraph[#strong[bold] and #strong[bold]]",
+            "__bold__ and *italic*",
+            "#paragraph[#strong[bold] and #emphasis[italic]]",
+        ),
+        ("***Both***", "#paragraph[#strong[#emphasis[Both]]]"),
+        (
+            "***a** b* and ***a* b**",
+            "#paragraph[#emphasis[#strong[a] b] and #strong[#emphasis[a] b]]",
+        ),
+        (
+            "*a **b*** and _a __b___ and **a *b***",
+            "#paragraph[#emphasis[a #strong[b]] and #emphasis[a #strong[b]] and #strong[a #emphasis[b]]]",
+        ),
+        (
+            "*a **b** c* and **a *b* c**",
+            "#paragraph[#emphasis[a #strong[b] c] and #strong[a #emphasis[b] c]]",
         ),
         (r"\_literal\_", "#paragraph[\\_literal\\_]"),
     ] {

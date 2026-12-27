@@ -105,7 +105,7 @@ pub(super) fn apply_columns(
                 columns.count = Some(column_count(&value, span)?);
                 value
             }
-            "gap" => normalize_length(value, span, &property)?,
+            "gap" => normalize_measure(value, span, &property)?,
             "separator" | "equal_width" => normalize_boolean(value, span, &property)?,
             _ => value,
         };
@@ -145,7 +145,7 @@ pub(super) fn normalize_geometry(
         .map(|(name, value)| {
             let property = format!("{group}.{name}");
             let value = if group == "margin" || matches!(name.as_str(), "width" | "height") {
-                normalize_length(value, span, &property)?
+                normalize_measure(value, span, &property)?
             } else if name == "orientation" {
                 normalize_enum(value, span, &property, &["portrait", "landscape"])?
             } else {

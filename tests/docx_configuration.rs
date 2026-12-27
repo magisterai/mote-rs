@@ -45,10 +45,10 @@ fn named_sizes_and_aliases_map_to_expected_twips() {
 #[test]
 fn portrait_preserves_explicit_dimensions_and_landscape_swaps_only_when_needed() {
     for (orientation, authored_width, authored_height, width, height) in [
-        ("portrait", 1000, 500, "1000", "500"),
-        ("landscape", 1000, 500, "1000", "500"),
-        ("landscape", 500, 1000, "1000", "500"),
-        ("landscape", 0, 0, "0", "0"),
+        ("portrait", "pt(50)", "pt(25)", "1000", "500"),
+        ("landscape", "pt(50)", "pt(25)", "1000", "500"),
+        ("landscape", "pt(25)", "pt(50)", "1000", "500"),
+        ("landscape", "0", "0", "0", "0"),
     ] {
         let package = support::package(&format!(
             "#document(page = {{ width = {authored_width}, height = {authored_height}, orientation = \"{orientation}\" }})"
@@ -72,7 +72,7 @@ fn configuration_names_without_a_word_mapping_warn() {
         ),
         ("#document(page = { code = 1 })", "document.page.code"),
         (
-            "#document(margin = { inside = 20 })",
+            "#document(margin = { inside = pt(1) })",
             "document.margin.inside",
         ),
         (
@@ -80,7 +80,7 @@ fn configuration_names_without_a_word_mapping_warn() {
             "document.page_numbering",
         ),
         (
-            "#document(columns = { count = 2, widths = { 1000, 2000 } })",
+            "#document(columns = { count = 2, widths = { pt(50), pt(100) } })",
             "document.columns.widths",
         ),
     ] {
@@ -99,7 +99,7 @@ fn configuration_names_without_a_word_mapping_warn() {
 #[test]
 fn overflow_fails_without_partial_packages() {
     for source in [
-        "#document(page = { width = 999999999999 })",
+        "#document(page = { width = pt(999999999999) })",
         "#document(margin = { top = inch(999999999999) })",
     ] {
         let document = mote::compile(source).unwrap();
@@ -119,8 +119,8 @@ fn explicit_column_count_controls_output_and_omitted_gap_stays_omitted() {
     for (fields, expected_count, expected_gap) in [
         ("count = 1", Some("1"), None),
         ("count = 2, gap = 0", Some("2"), Some("0")),
-        ("count = 2, gap = 0.5", Some("2"), Some("1")),
-        ("gap = 400, separator = true", None, None),
+        ("count = 2, gap = pt(0.025)", Some("2"), Some("1")),
+        ("gap = pt(20), separator = true", None, None),
     ] {
         let package = support::package(&format!("#document(columns = {{ {fields} }})"));
         let document = roxmltree::Document::parse(&package["word/document.xml"]).unwrap();

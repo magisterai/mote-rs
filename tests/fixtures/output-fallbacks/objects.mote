@@ -1,5 +1,5 @@
 #label("line")
-#line(from={x=0,y=0},to={x=72,y=72})
+#line(from={x=0,y=0},to={x=pt(0.00567),y=pt(0.00567)})
 After the omitted connector.
 #table[
 #row[

@@ -148,8 +148,9 @@ pub(super) fn normalize_style_property(
                 .map(Value::Object)
         }
         "table" => normalize_table_group(value, span, TableGroup::Table),
-        "size" | "spacing_before" | "spacing_after" | "line_spacing" | "first_line_indent"
-        | "hanging_indent" => normalize_length(value, span, name),
+        "size" => normalize_length(value, span, name),
+        "spacing_before" | "spacing_after" | "line_spacing" | "first_line_indent"
+        | "hanging_indent" => normalize_measure(value, span, name),
         "color" | "fill" | "background" | "highlight" => normalize_color(value, span, name),
         "bold" | "italic" | "underline" | "small_caps" | "keep_with_next" | "keep_together"
         | "page_break_before" | "widow_control" => normalize_boolean(value, span, name),
@@ -196,7 +197,7 @@ pub(super) fn normalize_table_group(
         .map(|(name, value)| {
             let value = match (group, name.as_str()) {
                 (TableGroup::Table, "width" | "indent" | "cell_spacing") => {
-                    normalize_length(value, span, &name)?
+                    normalize_measure(value, span, &name)?
                 }
                 (TableGroup::Table, "layout") => {
                     normalize_enum(value, span, &name, &["auto", "autofit", "fixed"])?

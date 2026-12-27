@@ -30,8 +30,8 @@ impl Measures<'_, '_> {
             .map(|prepared| (prepared.bounds[3] * 12700.0).ceil() as i64)
             .map_err(|error| error.to_string())
     }
-    /// Where the first or the last line of a box stands, in points.
-    pub fn baseline(&mut self, text_box: &Element, is_first: bool) -> Result<f64, String> {
+    /// Where the lines of a box stand, in points.
+    pub fn baselines(&mut self, text_box: &Element) -> Result<Vec<f64>, String> {
         let prepared = crate::layout::presentation::prepare_box(
             self.document,
             text_box,
@@ -39,9 +39,8 @@ impl Measures<'_, '_> {
             self.measurer,
         )
         .map_err(|error| error.to_string())?;
-        let mut lines = prepared.fitted.page.text_lines();
-        let line = if is_first { lines.next() } else { lines.last() };
-        Ok(line.map_or(0.0, |line| line.baseline))
+        let lines = prepared.fitted.page.text_lines();
+        Ok(lines.map(|line| line.baseline).collect())
     }
     /// The height of the rows of a table, each as low as its text allows.
     fn table_height(&mut self, table: &Element, width: i64) -> Result<i64, String> {
@@ -344,6 +343,7 @@ pub(super) fn page(
     }
     let [left, mut top, width, height] = area;
     let bottom = top + height;
+    let mut has_title = false;
     let mut output = Vec::new();
     for part in parts {
         let piece = match part {
@@ -389,6 +389,21 @@ pub(super) fn page(
                 // The box is as high as its text, which nothing cuts off.
                 let mut text_box = boxed(&piece, area);
                 let taken = fit_height(&mut text_box, [left, top, width], measures)?;
+                // A title has a box of its own, and the text stays where it is.
+                if !has_title && super::is_heading(&piece[0]) && piece.len() > 1 {
+                    let lines = measures.baselines(&text_box)?;
+                    let mut title = boxed(&piece[..1], area);
+                    fit_height(&mut title, [left, top, width], measures)?;
+                    text_box = boxed(&piece[1..], area);
+                    let rest = fit_height(&mut text_box, [left, top, width], measures)?;
+                    let below = lines.get(measures.baselines(&title)?.len());
+                    output.push(Content::Element(title));
+                    let own = measures.baselines(&text_box)?;
+                    let offset = below.zip(own.first()).map_or(0.0, |(line, own)| line - own);
+                    let bounds = position([left, top + units(offset), width, rest]);
+                    text_box.attributes.insert("position".into(), bounds);
+                }
+                has_title |= super::is_heading(&piece[0]);
                 (text_box, taken)
             }
         };

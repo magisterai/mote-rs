@@ -55,7 +55,7 @@
     },
     {
       "id": "style-013",
-      "source": "#paragraph(spacing_before = 12)[Ordinary #strong[bold] #emphasis[italic] text.]"
+      "source": "#paragraph(spacing_before = pt(0.6))[Ordinary #strong[bold] #emphasis[italic] text.]"
     },
     {
       "id": "style-014",

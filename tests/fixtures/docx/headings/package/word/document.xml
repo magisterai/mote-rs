@@ -26,8 +26,8 @@
       </w:r>
       <w:r>
         <w:rPr>
-          <w:b/>
-          <w:bCs/>
+          <w:i/>
+          <w:iCs/>
         </w:rPr>
         <w:t xml:space="preserve">emphasized</w:t>
       </w:r>

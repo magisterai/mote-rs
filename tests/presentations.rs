@@ -70,29 +70,31 @@ fn presentation_signatures_and_content_boundaries_are_explicit() {
         "#presentation('wide')",
         "#presentation()[Body]",
         "#presentation(size='a4')",
-        "#presentation(size={width=-1})",
-        "#presentation(width=-1)",
+        "#presentation(size={width=pt(-1)})",
+        "#presentation(width=pt(-1))",
         "#presentation(theme=true)",
         "#presentation(background={fit='tile'})",
         "#presentation(footer=1)",
-        "#presentation(width=true,properties={width=1})",
+        "#presentation(width=true,properties={width=pt(1)})",
         "#slide",
         "#slide(notes=3)[Text]",
-        "#box(position={width=1,height=1})",
+        "#box(position={width=pt(1),height=pt(1)})",
         "#box[Text]",
-        "#box(position={width=1})[Text]",
-        "#box(position={width=1,height=1},alignment='middle')[Text]",
-        "#box(position={width=1,height=1},text={fit='expand'})[Text]",
+        "#box(position={width=pt(1)})[Text]",
+        "#box(position={width=pt(1),height=pt(1)},alignment='middle')[Text]",
+        "#box(position={width=pt(1),height=pt(1)},text={fit='expand'})[Text]",
         "#slide(layout='title')[Text]",
         "#box(slot='title')[Text]",
     ] {
         assert!(mote::compile(source).is_err(), "{source}");
     }
     assert!(
-        mote::compile("#box(position={width=1,height=1})[Text #image(src='image.png')]").is_ok(),
+        mote::compile("#box(position={width=pt(1),height=pt(1)})[Text #image(src='image.png')]")
+            .is_ok(),
         "a box holds text and an image together"
     );
-    let document = mote::compile("#slide[] #slide[#box(position={width=1,height=1})[]]").unwrap();
+    let document =
+        mote::compile("#slide[] #slide[#box(position={width=pt(1),height=pt(1)})[]]").unwrap();
     assert_eq!(document.warnings.len(), 2);
     let plain = mote::compile("#presentation()Plain text.").unwrap();
     assert!(plain.presentation.declared && plain.presentation.properties.is_empty());

@@ -166,7 +166,11 @@
                         "value": 3
                       }
                     },
-                    "line_spacing": 1.2,
+                    "line_spacing": {
+                      "text": "0.06pt",
+                      "unit": "pt",
+                      "value": 0.06
+                    },
                     "spacing": {
                       "after": {
                         "text": "8pt",
@@ -200,7 +204,7 @@
                       "text": " "
                     },
                     {
-                      "kind": "strong",
+                      "kind": "emphasis",
                       "category": "inline",
                       "children": [
                         {
@@ -653,7 +657,11 @@
                     "value": 3
                   }
                 },
-                "line_spacing": 1.2,
+                "line_spacing": {
+                  "text": "0.06pt",
+                  "unit": "pt",
+                  "value": 0.06
+                },
                 "spacing": {
                   "after": {
                     "text": "8pt",
@@ -687,7 +695,7 @@
                   "text": " "
                 },
                 {
-                  "kind": "strong",
+                  "kind": "emphasis",
                   "category": "inline",
                   "children": [
                     {

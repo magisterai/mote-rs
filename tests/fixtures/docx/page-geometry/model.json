@@ -12,7 +12,11 @@
         "unit": "twip",
         "value": 120
       },
-      "header": 500,
+      "header": {
+        "text": "25pt",
+        "unit": "pt",
+        "value": 25.0
+      },
       "left": {
         "text": "1in",
         "unit": "in",
@@ -61,7 +65,11 @@
       "unit": "in",
       "value": 1
     },
-    "header": 500,
+    "header": {
+      "text": "25pt",
+      "unit": "pt",
+      "value": 25.0
+    },
     "footer": {
       "text": "36pt",
       "unit": "pt",
@@ -88,7 +96,11 @@
         "unit": "twip",
         "value": 120
       },
-      "header": 500,
+      "header": {
+        "text": "25pt",
+        "unit": "pt",
+        "value": 25.0
+      },
       "left": {
         "text": "1in",
         "unit": "in",
@@ -138,7 +150,11 @@
           "unit": "in",
           "value": 1
         },
-        "header": 500,
+        "header": {
+          "text": "25pt",
+          "unit": "pt",
+          "value": 25.0
+        },
         "footer": {
           "text": "36pt",
           "unit": "pt",
@@ -165,7 +181,11 @@
             "unit": "twip",
             "value": 120
           },
-          "header": 500,
+          "header": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
           "left": {
             "text": "1in",
             "unit": "in",

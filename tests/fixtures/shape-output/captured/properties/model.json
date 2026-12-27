@@ -37,7 +37,11 @@
                 "unit": "pt",
                 "value": 4
               },
-              "top": 2
+              "top": {
+                "text": "0.00016pt",
+                "unit": "pt",
+                "value": 0.00016
+              }
             },
             "name": "7",
             "opacity": "90",
@@ -231,7 +235,11 @@
             "unit": "pt",
             "value": 4
           },
-          "top": 2
+          "top": {
+            "text": "0.00016pt",
+            "unit": "pt",
+            "value": 0.00016
+          }
         },
         "name": "7",
         "opacity": "90",

@@ -40,7 +40,11 @@ impl Parser<'_> {
                 break;
             }
             match boundary {
-                MarkupBoundary::Delimited(marker) if self.starts_with(marker) => {
+                MarkupBoundary::Delimited(marker)
+                    if self.starts_with(marker)
+                        && !(matches!(marker, "*" | "_")
+                            && self.marker_run(self.position) == 2) =>
+                {
                     self.position += marker.len();
                     break;
                 }
@@ -284,7 +288,7 @@ impl Parser<'_> {
                         span: self.span(start),
                     });
                 }
-                '*' if self.starts_with("**") => {
+                '*' if self.starts_with("**") && !self.emphasis_encloses_strong() => {
                     self.position += 2;
                     let body = self.parse_markup(MarkupBoundary::Delimited("**"))?;
                     nodes.push(Node {
@@ -292,7 +296,7 @@ impl Parser<'_> {
                         span: self.span(start),
                     });
                 }
-                '_' if self.starts_with("__") => {
+                '_' if self.starts_with("__") && !self.emphasis_encloses_strong() => {
                     self.position += 2;
                     let body = self.parse_markup(MarkupBoundary::Delimited("__"))?;
                     nodes.push(Node {
@@ -305,11 +309,7 @@ impl Parser<'_> {
                     let marker = if character == '*' { "*" } else { "_" };
                     let body = self.parse_markup(MarkupBoundary::Delimited(marker))?;
                     nodes.push(Node {
-                        kind: if character == '*' {
-                            NodeKind::Strong(body)
-                        } else {
-                            NodeKind::Emphasis(body)
-                        },
+                        kind: NodeKind::Emphasis(body),
                         span: self.span(start),
                     });
                 }
@@ -389,6 +389,39 @@ impl Parser<'_> {
         self.depth -= 1;
         self.closing_delimiter = previous_delimiter;
         Ok(nodes)
+    }
+
+    /// The number of equal characters from a position on. Two asterisks within
+    /// emphasis begin or end strong text, and do not end the emphasis.
+    fn marker_run(&self, position: usize) -> usize {
+        let mut characters = self.source[position..].chars();
+        let Some(marker) = characters.next() else {
+            return 0;
+        };
+        1 + characters
+            .take_while(|character| *character == marker)
+            .count()
+    }
+
+    /// Whether the three markers at the position open emphasis about strong
+    /// text, as in `***a** b*`, for the strong text then ends first.
+    fn emphasis_encloses_strong(&self) -> bool {
+        if self.marker_run(self.position) != 3 {
+            return false;
+        }
+        let bytes = self.source.as_bytes();
+        let marker = bytes[self.position];
+        let mut position = self.position + 3;
+        while position < bytes.len() {
+            if bytes[position] == b'\\' {
+                position += 2;
+            } else if bytes[position] == marker {
+                return self.marker_run(position) == 2;
+            } else {
+                position += 1;
+            }
+        }
+        false
     }
 
     fn has_closing_marker(&self, marker: &str) -> bool {

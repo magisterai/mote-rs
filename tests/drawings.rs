@@ -47,18 +47,18 @@ fn drawing_models_match_captured_attributes_and_lua_constructors() {
 fn geometry_and_marker_errors_are_rejected_before_output() {
     for source in [
         "#shape()",
-        "#shape(position={width=10})",
-        "#shape(position={height=10})",
-        "#shape(position={width=-1,height=10})",
-        "#shape(position={width=10,height=10},kind='star')",
-        "#shape(position={width=10,height=10},text={fit='expand'})",
-        "#shape(position={width=10,height=10},shadow={blur=-1})",
+        "#shape(position={width=pt(10)})",
+        "#shape(position={height=pt(10)})",
+        "#shape(position={width=pt(-1),height=pt(10)})",
+        "#shape(position={width=pt(10),height=pt(10)},kind='star')",
+        "#shape(position={width=pt(10),height=pt(10)},text={fit='expand'})",
+        "#shape(position={width=pt(10),height=pt(10)},shadow={blur=pt(-1)})",
         "#line()",
-        "#line(from={x=0,y=0},to={x=1})",
-        "#line(from={x=0,y=0},to={x=1,y=1})[body]",
-        "#line(from={x=0,y=0},to={x=1,y=1},arrow={size='huge'})",
-        "#line(from={x=0,y=0},to={x=1,y=1},arrow='circle')",
-        "#line(from={x=0,y=0},to={x=1,y=1},cap='triangle')",
+        "#line(from={x=0,y=0},to={x=pt(1)})",
+        "#line(from={x=0,y=0},to={x=pt(1),y=pt(1)})[body]",
+        "#line(from={x=0,y=0},to={x=pt(1),y=pt(1)},arrow={size='huge'})",
+        "#line(from={x=0,y=0},to={x=pt(1),y=pt(1)},arrow='circle')",
+        "#line(from={x=0,y=0},to={x=pt(1),y=pt(1)},cap='triangle')",
     ] {
         assert!(mote::compile(source).is_err(), "{source}");
     }
@@ -66,7 +66,7 @@ fn geometry_and_marker_errors_are_rejected_before_output() {
 
 #[test]
 fn overrides_and_unknown_metadata_do_not_invent_drawing_semantics() {
-    let source = "#shape(position={width=10,height=20},kind='oval',properties={kind='rect'},border={metadata='retained'},highlight='#abc')";
+    let source = "#shape(position={width=pt(10),height=pt(20)},kind='oval',properties={kind='rect'},border={metadata='retained'},highlight='#abc')";
     let document = mote::compile(source).unwrap();
     let mote::model::Content::Element(shape) = &document.content[0] else {
         panic!("missing shape")

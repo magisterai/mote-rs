@@ -46,7 +46,7 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
     match name {
         "kind" => normalize_enum(value, span, name, KINDS),
         "title" => title(value, span),
-        "width" | "height" => normalize_length(value, span, name),
+        "width" | "height" => normalize_measure(value, span, name),
         "legend" => legend(value, span),
         "axis" => axis(value, span),
         "colors" => colors(value, span),
@@ -216,7 +216,7 @@ fn border(value: Value, span: Span) -> Result<Value, Diagnostic> {
                 let normalized = match name.as_str() {
                     "enabled" => normalize_boolean(value, span, "border.enabled"),
                     "color" => normalize_color(value, span, "border.color"),
-                    "width" => normalize_length(value, span, "border.width"),
+                    "width" => normalize_measure(value, span, "border.width"),
                     _ => Ok(value),
                 }?;
                 Ok((name, normalized))
@@ -244,7 +244,7 @@ fn appearance(group: &str, value: Value, span: Span) -> Result<Value, Diagnostic
                     normalize_color(value, span, &path)
                 }
                 ("plot_area", "border") => border(value, span),
-                ("gridlines", "width") => normalize_length(value, span, &path),
+                ("gridlines", "width") => normalize_measure(value, span, &path),
                 ("gridlines", "major" | "minor")
                 | (
                     "data_labels",

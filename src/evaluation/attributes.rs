@@ -499,7 +499,7 @@ pub(super) fn normalize_attribute(
         PageNumber if name == "kind" => normalize_enum(value, span, name, &["current", "total"]),
         Paragraph | Heading => match name {
             "spacing_before" | "spacing_after" | "line_spacing" => {
-                normalize_length(value, span, name)
+                normalize_measure(value, span, name)
             }
             "spacing" => normalize_spacing(value, span),
             "indent" => normalize_length_map(value, span, name),
@@ -508,6 +508,7 @@ pub(super) fn normalize_attribute(
             }
             "fill" => normalize_color(value, span, name),
             "border" => normalize_border_spaces(value, span),
+            "tabs" => validate_tabs(&value, span).map(|()| value),
             "outline_level" => normalize_integer(value, span, name, 0),
             "alignment" => normalize_enum(value, span, name, ALIGNMENTS),
             "level" if kind == Heading => normalize_integer(value, span, "heading level", 1),
@@ -516,7 +517,7 @@ pub(super) fn normalize_attribute(
         },
         Divider => match name {
             "color" => normalize_color(value, span, name),
-            "width" => normalize_length(value, span, name),
+            "width" => normalize_measure(value, span, name),
             "spacing" => normalize_length_map(value, span, name),
             _ => Ok(value),
         },
@@ -618,7 +619,7 @@ pub(super) fn normalize_length_map(
     require_object(value, span, property)?
         .into_iter()
         .map(|(name, value)| {
-            let value = normalize_length(value, span, &format!("{property}.{name}"))?;
+            let value = normalize_measure(value, span, &format!("{property}.{name}"))?;
             Ok((name, value))
         })
         .collect::<Result<Properties, Diagnostic>>()
@@ -632,7 +633,7 @@ fn normalize_spacing(value: Value, span: Span) -> Result<Value, Diagnostic> {
             let value = if matches!(name.as_str(), "line" | "line_spacing") {
                 normalize_line_spacing(value, span)?
             } else {
-                normalize_length(value, span, "spacing")?
+                normalize_measure(value, span, "spacing")?
             };
             Ok((name, value))
         })
@@ -642,7 +643,7 @@ fn normalize_spacing(value: Value, span: Span) -> Result<Value, Diagnostic> {
 
 fn normalize_line_spacing(value: Value, span: Span) -> Result<Value, Diagnostic> {
     if !matches!(value, Value::Object(_)) {
-        return normalize_length(value, span, "spacing.line");
+        return normalize_measure(value, span, "spacing.line");
     }
     let mut fields = require_object(value, span, "spacing.line")?;
     let rule = fields
@@ -669,7 +670,7 @@ fn normalize_line_spacing(value: Value, span: Span) -> Result<Value, Diagnostic>
                 })?,
         )
     } else {
-        normalize_length(value, span, "spacing.line.value")?
+        normalize_measure(value, span, "spacing.line.value")?
     };
     fields.insert("rule".into(), rule);
     fields.insert("value".into(), value);

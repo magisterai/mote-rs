@@ -90,7 +90,7 @@ fn section_and_story_validation_is_explicit() {
         "#footer()",
         "#header(2)[]",
         "#header(unknown=1)[]",
-        "#header(height=-1)[]",
+        "#header(height=pt(-1))[]",
         "#footer(distance=-1)[]",
         "#header(properties=1)[]",
         "#section(page_width=1)[]",

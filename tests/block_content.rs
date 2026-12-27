@@ -113,7 +113,7 @@ fn block_attribute_and_markdown_contracts_are_explicit() {
         "#raw(language=12)",
         "#raw(preserve_space=\"yes\")",
         "#raw[#heading[block]]",
-        "#divider(width=-1)",
+        "#divider(width=pt(-1))",
         "#divider(color=\"bad\")",
         "#definition_list(style=12)[]",
         "#definition(style=12)[body]",

@@ -98,7 +98,7 @@ Unknown orientation values are invalid:
 Negative margins are invalid:
 
 ```mote
-#document(margin = { top = -1 })
+#document(margin = { top = pt(-1) })
 ```
 
 Explicit sections and header/footer content will be defined separately. These declarations establish geometry, not pagination or a

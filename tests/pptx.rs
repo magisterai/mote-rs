@@ -452,3 +452,60 @@ fn a_signed_shadow_direction_becomes_a_positive_angle() {
     );
     assert!(slide.contains(r#" dir="16200000""#), "{slide}");
 }
+
+fn archive(source: &str) -> zip::ZipArchive<Cursor<Vec<u8>>> {
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let package =
+        mote::pptx::emit_with_assets(&mote::compile(source).unwrap(), &resolver, None).unwrap();
+    zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap()
+}
+
+fn part(archive: &mut zip::ZipArchive<Cursor<Vec<u8>>>, name: &str) -> Option<String> {
+    let mut xml = String::new();
+    archive
+        .by_name(name)
+        .ok()?
+        .read_to_string(&mut xml)
+        .unwrap();
+    Some(xml)
+}
+
+fn slides(source: &str) -> Vec<String> {
+    let mut archive = archive(source);
+    (1..)
+        .map_while(|number| part(&mut archive, &format!("ppt/slides/slide{number}.xml")))
+        .collect()
+}
+
+#[test]
+fn the_first_heading_of_a_slide_is_its_title_and_no_slide_has_two() {
+    let titled = slides(
+        "#section(body=false)[# First\n\nText\n\n## Second]
+#section(body=false)[#box(position={x=pt(9),y=pt(9),width=pt(90),height=pt(40)})[# Placed]]
+#slide(layout=\"title_slide\")[#box(slot=\"title\")[Plain]#box(slot=\"subtitle\")[Text]]",
+    );
+    assert_eq!(titled.len(), 3);
+    for (slide, title) in titled.iter().zip(["First", "Placed", "Plain"]) {
+        assert_eq!(slide.matches(r#"<p:ph type="title"/>"#).count(), 1);
+        let after = slide.split_once(r#"<p:ph type="title"/>"#).unwrap().1;
+        let shape = after.split_once("</p:sp>").unwrap().0;
+        assert!(shape.contains(&format!("<a:t>{title}</a:t>")), "{shape}");
+    }
+    let untitled = slides("#section(body=false)[Only text]");
+    assert!(!untitled[0].contains("<p:ph"));
+}
+
+#[test]
+fn a_cover_takes_the_font_and_color_of_the_text_beside_it() {
+    let cover = "#section(body=false)[# Cover]";
+    let with_text = format!("{cover}\n#section()[Text of the report.]");
+    assert_eq!(slides(cover), slides(&with_text), "the size stays");
+    let theme = |source: &str| part(&mut archive(source), "ppt/theme/theme1.xml").unwrap();
+    let beside = theme(&with_text);
+    assert_eq!(
+        beside.matches(r#"<a:latin typeface="Helvetica"/>"#).count(),
+        2
+    );
+    assert!(beside.contains(r#"<a:dk1><a:srgbClr val="000000"/></a:dk1>"#));
+    assert!(!theme(cover).contains("Helvetica"));
+}

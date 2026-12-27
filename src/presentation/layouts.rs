@@ -92,6 +92,11 @@ impl Layouts {
                     element.attributes = slot.properties.clone();
                     merge(&mut element.attributes, &authored.attributes);
                     element.attributes.remove("slot");
+                    // The objects of a slide are listed under the names of their slots.
+                    element
+                        .attributes
+                        .entry("name".into())
+                        .or_insert_with(|| crate::model::Value::String(slot.name.clone()));
                     children.push(Content::Element(element));
                 }
                 None if slot.required => {

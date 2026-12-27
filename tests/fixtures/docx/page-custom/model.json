@@ -6,8 +6,16 @@
         "unit": "twip",
         "value": 0
       },
-      "left": 0.5,
-      "right": "0.49",
+      "left": {
+        "text": "0.025pt",
+        "unit": "pt",
+        "value": 0.025
+      },
+      "right": {
+        "text": "0.0245pt",
+        "unit": "pt",
+        "value": 0.0245
+      },
       "top": 0
     },
     "page": {
@@ -43,21 +51,37 @@
   },
   "margin": {
     "top": 0,
-    "right": "0.49",
+    "right": {
+      "text": "0.0245pt",
+      "unit": "pt",
+      "value": 0.0245
+    },
     "bottom": {
       "text": "0twip",
       "unit": "twip",
       "value": 0
     },
-    "left": 0.5,
+    "left": {
+      "text": "0.025pt",
+      "unit": "pt",
+      "value": 0.025
+    },
     "properties": {
       "bottom": {
         "text": "0twip",
         "unit": "twip",
         "value": 0
       },
-      "left": 0.5,
-      "right": "0.49",
+      "left": {
+        "text": "0.025pt",
+        "unit": "pt",
+        "value": 0.025
+      },
+      "right": {
+        "text": "0.0245pt",
+        "unit": "pt",
+        "value": 0.0245
+      },
       "top": 0
     }
   },
@@ -84,21 +108,37 @@
       },
       "margin": {
         "top": 0,
-        "right": "0.49",
+        "right": {
+          "text": "0.0245pt",
+          "unit": "pt",
+          "value": 0.0245
+        },
         "bottom": {
           "text": "0twip",
           "unit": "twip",
           "value": 0
         },
-        "left": 0.5,
+        "left": {
+          "text": "0.025pt",
+          "unit": "pt",
+          "value": 0.025
+        },
         "properties": {
           "bottom": {
             "text": "0twip",
             "unit": "twip",
             "value": 0
           },
-          "left": 0.5,
-          "right": "0.49",
+          "left": {
+            "text": "0.025pt",
+            "unit": "pt",
+            "value": 0.025
+          },
+          "right": {
+            "text": "0.0245pt",
+            "unit": "pt",
+            "value": 0.0245
+          },
           "top": 0
         }
       },

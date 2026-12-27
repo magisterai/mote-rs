@@ -161,7 +161,7 @@ fn an_array_result_supplies_a_chart_and_the_rows_of_a_table() {
 fn a_result_called_in_content_is_inserted_as_content() {
     let callout =
         "#function callout(title, body)\n  return {document.strong(title), \": \", body}\nend\n";
-    let expected = "paragraph(strong('Note')': Figures are 'strong('unaudited')'.')";
+    let expected = "paragraph(strong('Note')': Figures are 'emphasis('unaudited')'.')";
     assert_eq!(
         outline(
             &compile(&format!(
@@ -177,7 +177,7 @@ fn a_result_called_in_content_is_inserted_as_content() {
     assert_eq!(
         outline(
             &compile(
-                "#function parts()\n  return {document.strong(\"Note\"), \": Figures are \"}\nend\n#function unaudited()\n  return {parts(), document.strong(\"unaudited\"), \".\"}\nend\n#let(note = unaudited())\n#paragraph[#note]"
+                "#function parts()\n  return {document.strong(\"Note\"), \": Figures are \"}\nend\n#function unaudited()\n  return {parts(), document.emphasis(\"unaudited\"), \".\"}\nend\n#let(note = unaudited())\n#paragraph[#note]"
             )
             .unwrap()
             .content

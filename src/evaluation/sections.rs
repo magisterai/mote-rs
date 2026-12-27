@@ -256,7 +256,7 @@ pub(super) fn story_properties(
             properties.insert(name.into(), argument.value.clone());
         }
         if let Some(value) = properties.get(name).cloned() {
-            properties.insert(name.into(), normalize_length(value, span, name)?);
+            properties.insert(name.into(), normalize_measure(value, span, name)?);
         }
     }
     Ok(properties)

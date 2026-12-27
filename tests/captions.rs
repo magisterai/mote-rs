@@ -93,7 +93,7 @@ fn captions_and_figures_reject_invalid_structure_and_attributes() {
         "#caption(numbering={enabled=\"maybe\"})[Text]",
         "#caption(numbering={restart=\"maybe\"})[Text]",
         "#caption(numbering=2)[Text]",
-        "#figure(placement={width=-1})[Text]",
+        "#figure(placement={width=pt(-1)})[Text]",
         "#figure(placement={type=\"unknown\"})[Text]",
         "#figure(placement={horizontal={relative_to=\"line\"}})[Text]",
         "#figure(placement={vertical={relative_to=\"column\"}})[Text]",

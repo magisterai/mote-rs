@@ -21,7 +21,7 @@ pub(super) fn normalize(
             "padding is not supported for cells; use margin",
         )),
         (ElementKind::Cell, "width") | (ElementKind::Row, "height") => {
-            normalize_length(value, span, name)
+            normalize_measure(value, span, name)
         }
         (ElementKind::Cell, "colspan" | "rowspan") => normalize_integer(value, span, name, 1),
         (ElementKind::Row, "repeat_header" | "cant_split") => normalize_boolean(value, span, name),

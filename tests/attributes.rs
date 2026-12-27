@@ -49,9 +49,9 @@ fn length(value: f64, unit: &str) -> JsonValue {
 fn paragraph_attributes_preserve_structure_and_normalize_values() {
     let actual = attributes(
         r##"#paragraph(
-        style="Body", alignment="justify", spacing_before="40", spacing_after=pt(8), line_spacing="14pt",
+        style="Body", alignment="justify", spacing_before="2pt", spacing_after=pt(8), line_spacing="14pt",
         spacing={before="2pt",after=0,line={rule="multiple",value="1.15"}},
-        indent={left="18pt",right=pt(3),first_line=20,hanging="0"},
+        indent={left="18pt",right=pt(3),first_line=pt(1),hanging="0"},
         border={all={style="single",size=8,width=pt(1),space=1,color="#ABC"},bottom="none"},
         fill=" #AbC ", tabs={{position=inch(1),alignment="right",leader="dot"},{position="24pt",alignment="left"}},
         keep_with_next="true",keep_together=false,page_break_before="0",widow_control=true,outline_level="2"
@@ -61,9 +61,9 @@ fn paragraph_attributes_preserve_structure_and_normalize_values() {
     assert_eq!(
         actual,
         json!({
-            "style":"Body","alignment":"justify","spacing_before":"40","spacing_after":length(8.0,"pt"),"line_spacing":length(14.0,"pt"),
+            "style":"Body","alignment":"justify","spacing_before":length(2.0,"pt"),"spacing_after":length(8.0,"pt"),"line_spacing":length(14.0,"pt"),
             "spacing":{"before":length(2.0,"pt"),"after":0.0,"line":{"rule":"multiple","value":1.15}},
-            "indent":{"left":length(18.0,"pt"),"right":length(3.0,"pt"),"first_line":20.0,"hanging":"0"},
+            "indent":{"left":length(18.0,"pt"),"right":length(3.0,"pt"),"first_line":length(1.0,"pt"),"hanging":"0"},
             "border":{"all":{"style":"single","size":8.0,"width":length(1.0,"pt"),"space":1.0,"color":"#ABC"},"bottom":"none"},
             "fill":"#aabbcc","tabs":[{"position":length(1.0,"in"),"alignment":"right","leader":"dot"},{"position":"24pt","alignment":"left"}],
             "keep_with_next":true,"keep_together":false,"page_break_before":false,"widow_control":true,"outline_level":2.0
@@ -417,9 +417,9 @@ fn invalid_normalized_values_and_argument_types_fail_with_diagnostics() {
         "#paragraph(spacing={line={rule=\"exact\"}})[Text]",
         "#paragraph(spacing={line={rule=\"multiple\",value=0}})[Text]",
         "#paragraph(spacing={line={rule=\"multiple\",value=pt(2)}})[Text]",
-        "#paragraph(spacing={line={rule=\"exact\",value=-1}})[Text]",
+        "#paragraph(spacing={line={rule=\"exact\",value=pt(-1)}})[Text]",
         "#paragraph(spacing={line={rule=\"single\",value=1}})[Text]",
-        "#paragraph(indent={left=-1})[Text]",
+        "#paragraph(indent={left=pt(-1)})[Text]",
         "#paragraph(outline_level=-1)[Text]",
         "#paragraph(properties={})[Text]",
         "#heading(numbering={format=\"bullet\"})[Text]",
@@ -442,7 +442,7 @@ fn retained_metadata_is_accepted_without_claiming_a_formatting_effect() {
         "#strong(font=true)[Text]",
         "#emphasis(size=pt(-1))[Text]",
         "#strong(color=\"red\")[Text]",
-        "#paragraph(indent={unknown=1})[Text]",
+        "#paragraph(indent={unknown=pt(1)})[Text]",
         "#paragraph(border={top={size=-1}})[Text]",
         "#paragraph(border={insideH=\"single\"})[Text]",
         "#paragraph(border={all={shadow=true}})[Text]",
@@ -454,6 +454,47 @@ fn retained_metadata_is_accepted_without_claiming_a_formatting_effect() {
         "#blockquote(alignment=\"Center\")[Text]",
         "#line_break(properties={style=\"Named\"})",
         "#strong(kerning=2)[Text]",
+    ] {
+        assert!(compile(source).is_ok(), "{source}");
+    }
+}
+
+#[test]
+fn a_length_without_a_unit_is_an_error_that_names_the_property() {
+    for (source, property) in [
+        ("#paragraph(spacing_before=12)[Text]", "spacing_before"),
+        ("#paragraph(spacing_before=\"12\")[Text]", "spacing_before"),
+        ("#paragraph(indent={left=12})[Text]", "indent.left"),
+        ("#paragraph(tabs={right=12})[Text]", "tabs.right"),
+        ("#paragraph(tabs={{position=12}})[Text]", "tabs.position"),
+        ("#document(margin={left=12})", "margin.left"),
+        ("#document(page={width=12})", "page.width"),
+        ("#document(columns={count=2,gap=12})", "columns.gap"),
+        ("#image(\"a.png\",width=12)", "width"),
+        (
+            "#shape(position={width=12,height=pt(12)})",
+            "position.width",
+        ),
+        ("#table(width=12)[#row[#cell[Text]]]", "width"),
+        ("#divider(width=12)", "width"),
+    ] {
+        let error = compile(source).expect_err(source);
+        assert_eq!(
+            error.message,
+            format!("{property} needs a unit, as in pt(12) or inch(12)"),
+            "{source}"
+        );
+    }
+    let error = compile("#paragraph(line_spacing=1.2)[Text]").unwrap_err();
+    assert_eq!(
+        error.message,
+        "line_spacing needs a unit, as in pt(14); a multiple is spacing = { line = { rule = \"multiple\", value = 1.2 } }"
+    );
+    for source in [
+        "#paragraph(tabs={{position=pt(12),fill=1}})[Text]",
+        "#paragraph(spacing_before=0,indent={left=0},tabs={{position=0}})[Text]",
+        "#paragraph(spacing={line={rule=\"multiple\",value=1.5}})[Text]",
+        "#span(size=12)[Text]",
     ] {
         assert!(compile(source).is_ok(), "{source}");
     }

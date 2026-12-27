@@ -121,7 +121,11 @@
             "plot_area": {
               "border": {
                 "enabled": false,
-                "width": 12700
+                "width": {
+                  "text": "1pt",
+                  "unit": "pt",
+                  "value": 1.0
+                }
               },
               "color": "#dddddd",
               "fill": "#eeeeee"
@@ -241,7 +245,11 @@
         "plot_area": {
           "border": {
             "enabled": false,
-            "width": 12700
+            "width": {
+              "text": "1pt",
+              "unit": "pt",
+              "value": 1.0
+            }
           },
           "color": "#dddddd",
           "fill": "#eeeeee"

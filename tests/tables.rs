@@ -106,7 +106,7 @@ fn table_structure_and_attribute_errors_are_local() {
         "#table[][]",
         "#cell(colspan=0)[]",
         "#cell(rowspan=1.5)[]",
-        "#cell(width=-1)[]",
+        "#cell(width=pt(-1))[]",
         "#cell(vertical_alignment=\"left\")[]",
         "#cell(text_direction=\"up\")[]",
         "#row(repeat_header=4)[]",

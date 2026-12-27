@@ -77,7 +77,7 @@ pub(super) fn apply(
         .into_iter()
         .map(|(name, (value, span))| {
             let value = match name.as_str() {
-                "width" | "height" => normalize_length(value, span, &name)?,
+                "width" | "height" => normalize_measure(value, span, &name)?,
                 "size" => size(value, span)?,
                 "background" => background(value, span)?,
                 "theme" => theme(value, span)?,

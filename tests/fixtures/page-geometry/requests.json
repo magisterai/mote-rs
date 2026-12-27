@@ -63,7 +63,7 @@
     },
     {
       "id": "page-015",
-      "source": "#document(page = {width = 12000, height = \"16000\"})\n#paragraph[Geometry]"
+      "source": "#document(page = {width = pt(600), height = \"800pt\"})\n#paragraph[Geometry]"
     },
     {
       "id": "page-016",

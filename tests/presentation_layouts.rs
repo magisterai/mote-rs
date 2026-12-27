@@ -78,8 +78,8 @@ fn optional_slots_keep_authored_models_and_layout_order_in_outputs() {
 fn custom_declarations_preserve_order_and_explicit_optional_overrides() {
     let document = compile(r#"
 #layout(name="derived",based_on="base")[#box(slot="title",required=false)#box(slot="old",remove=true)]
-#layout(name="base")[#box(slot="superseded",position={width=1,height=1})]
-#layout(name="base",based_on="blank")[#box(slot="title",kind="text",required=true,position={width=1,height=1})#box(slot="old",kind="any",position={width=1,height=1})]
+#layout(name="base")[#box(slot="superseded",position={width=pt(1),height=pt(1)})]
+#layout(name="base",based_on="blank")[#box(slot="title",kind="text",required=true,position={width=pt(1),height=pt(1)})#box(slot="old",kind="any",position={width=pt(1),height=pt(1)})]
 #slide(layout="derived")[]
 "#).unwrap();
     let declarations = &document.presentation.layouts;
@@ -124,7 +124,7 @@ fn invalid_custom_declarations_and_assignments_fail_before_output() {
             "must not contain content",
         ),
         (
-            "#layout(name='custom')[#box(slot='',position={width=1,height=1})]",
+            "#layout(name='custom')[#box(slot='',position={width=pt(1),height=pt(1)})]",
             "non-empty slot",
         ),
         (
@@ -156,7 +156,7 @@ fn invalid_custom_declarations_and_assignments_fail_before_output() {
             "only valid in layout declarations",
         ),
         (
-            "#box(kind='text',position={width=1,height=1})[Text]",
+            "#box(kind='text',position={width=pt(1),height=pt(1)})[Text]",
             "only valid in layout declarations",
         ),
         (

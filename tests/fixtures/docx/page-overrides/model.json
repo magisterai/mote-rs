@@ -35,9 +35,17 @@
       "value": 20
     },
     "right": 0,
-    "left": 900,
+    "left": {
+      "text": "45pt",
+      "unit": "pt",
+      "value": 45.0
+    },
     "properties": {
-      "left": 900,
+      "left": {
+        "text": "45pt",
+        "unit": "pt",
+        "value": 45.0
+      },
       "right": 0,
       "top": {
         "text": "20pt",
@@ -74,9 +82,17 @@
           "value": 20
         },
         "right": 0,
-        "left": 900,
+        "left": {
+          "text": "45pt",
+          "unit": "pt",
+          "value": 45.0
+        },
         "properties": {
-          "left": 900,
+          "left": {
+            "text": "45pt",
+            "unit": "pt",
+            "value": 45.0
+          },
           "right": 0,
           "top": {
             "text": "20pt",

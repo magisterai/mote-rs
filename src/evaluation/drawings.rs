@@ -22,7 +22,7 @@ pub(super) fn normalize(
         "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
         "opacity" => Ok(percent(value)),
         "corner_radius" | "thickness" if kind == ElementKind::Shape => {
-            normalize_length(value, span, name)
+            normalize_measure(value, span, name)
         }
         "tail" if kind == ElementKind::Shape => attributes::normalize_length_map(value, span, name),
         "angles" if kind == ElementKind::Shape => angles(value, span),
@@ -128,7 +128,7 @@ fn place(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
         if let Some(value) = fields.remove(name) {
             fields.insert(
                 name.into(),
-                normalize_length(value, span, &format!("position.{name}"))?,
+                normalize_measure(value, span, &format!("position.{name}"))?,
             );
         }
     }
@@ -206,7 +206,7 @@ fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
             .ok_or_else(|| Diagnostic::new(span, format!("line.{name} requires {coordinate}")))?;
         fields.insert(
             coordinate.into(),
-            normalize_length(value, span, &format!("{name}.{coordinate}"))?,
+            normalize_measure(value, span, &format!("{name}.{coordinate}"))?,
         );
     }
     Ok(Value::Object(fields))
@@ -243,7 +243,7 @@ fn shadow(value: Value, span: Span) -> Result<Value, Diagnostic> {
         .map(|(name, value)| {
             let value = match name.as_str() {
                 "color" => normalize_color(value, span, &name)?,
-                "blur" | "distance" => normalize_length(value, span, &name)?,
+                "blur" | "distance" => normalize_measure(value, span, &name)?,
                 "opacity" => percent(value),
                 "angle" => Value::String(value.to_text().trim().trim_end_matches("deg").into()),
                 _ => value,

@@ -352,7 +352,13 @@ impl Deck {
                     let [left, _, width, _] = area;
                     let height =
                         stacks::fit_height(&mut story.text, [left, 0, width], &mut measures)?;
-                    let own = measures.baseline(&story.text, story.is_header)?;
+                    let own = measures.baselines(&story.text)?;
+                    let own = if story.is_header {
+                        own.first()
+                    } else {
+                        own.last()
+                    };
+                    let own = own.copied().unwrap_or(story.baseline);
                     let top = ((story.baseline - own) * 12700.0).round() as i64;
                     let bounds = stacks::position([left, top, width, height]);
                     story.text.attributes.insert("position".into(), bounds);
@@ -363,6 +369,29 @@ impl Deck {
         }
         Ok(())
     }
+}
+
+/// The box that holds the title of a slide: the first that is named so, or
+/// that holds a heading and nothing else.
+pub(crate) fn title(slide: &Element) -> Option<&Element> {
+    let is_title = |element: &&Element| {
+        let mut content = element
+            .children
+            .iter()
+            .filter(|node| automatic::meaningful(node));
+        let is_heading = content.next().is_some_and(is_heading) && content.next().is_none();
+        element.kind == ElementKind::Box
+            && (is_heading || text(&element.attributes, "name") == "title")
+    };
+    let elements = slide.children.iter().filter_map(|node| match node {
+        crate::model::Content::Element(element) => Some(element),
+        crate::model::Content::Text(_) => None,
+    });
+    elements.into_iter().find(is_title)
+}
+
+fn is_heading(node: &crate::model::Content) -> bool {
+    matches!(node, crate::model::Content::Element(element) if element.kind == ElementKind::Heading)
 }
 
 /// Returns the left, top, right and bottom, in drawing units, of the smallest
@@ -449,6 +478,14 @@ impl Theme {
     fn of_styles(document: &Document) -> Self {
         let mut theme = Self::resolve(document);
         let styles = crate::layout::LayoutStyleResolver::for_drawing_text(document);
+        // A page beside a text looks as the text does where no style is stated.
+        let has_text = pages::parts(document)
+            .is_some_and(|parts| parts.iter().any(|part| part.body != Some(false)));
+        if has_text {
+            theme.body = styles.default_text().measurement.font;
+            theme.heading.clone_from(&theme.body);
+            theme.colors[0] = "000000".into();
+        }
         let states_size = ["default_size", "size"]
             .iter()
             .any(|name| document.defaults.contains_key(*name));

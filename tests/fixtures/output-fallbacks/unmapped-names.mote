@@ -1,8 +1,8 @@
-#document(note = "draft", page = { code = 1 }, margin = { inside = 20 }, columns = { count = 1, widths = { 1000 } })
+#document(note = "draft", page = { code = 1 }, margin = { inside = pt(1) }, columns = { count = 1, widths = { 1000 } })
 #font(name = "Body", latin = "Helvetica", pitch = "fixed")
 #style(name = "Lead", based_on = "Absent", next = "Absent", bold = true, run = { glow = true }, paragraph = { shadow = true })
 
-#paragraph(style = "Lead", custom = true, spacing = { extra = 1 }, indent = { start = pt(4) }, border = { top = { style = "single", sheen = 1 } }, tabs = { { position = inch(1), fill = 1 } })[Paragraph with #span(custom = true, style = "Absent")[a span], #strong(size = pt(12))[strong], #emphasis(font = "Arial")[emphasis], #underline(depth = 1)[underline], #strike(properties = { future = true })[strike], #code(color = "#123456")[code], a tab#tab(note = 1)and #link("https://example.com", rel = "next")[a link].]
+#paragraph(style = "Lead", custom = true, spacing = { extra = pt(0.05) }, indent = { start = pt(4) }, border = { top = { style = "single", sheen = 1 } }, tabs = { { position = inch(1), fill = 1 } })[Paragraph with #span(custom = true, style = "Absent")[a span], #strong(size = pt(12))[strong], #emphasis(font = "Arial")[emphasis], #underline(depth = 1)[underline], #strike(properties = { future = true })[strike], #code(color = "#123456")[code], a tab#tab(note = 1)and #link("https://example.com", rel = "next")[a link].]
 
 #paragraph(style = "Absent")[A paragraph in an undeclared style.]
 

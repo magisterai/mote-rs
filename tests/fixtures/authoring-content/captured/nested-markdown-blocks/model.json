@@ -64,7 +64,7 @@
                           "text": "Quoted "
                         },
                         {
-                          "kind": "strong",
+                          "kind": "emphasis",
                           "category": "inline",
                           "children": [
                             {
@@ -200,7 +200,7 @@
                   "text": "Quoted "
                 },
                 {
-                  "kind": "strong",
+                  "kind": "emphasis",
                   "category": "inline",
                   "children": [
                     {
@@ -253,7 +253,7 @@
                       "text": "Quoted "
                     },
                     {
-                      "kind": "strong",
+                      "kind": "emphasis",
                       "category": "inline",
                       "children": [
                         {
@@ -378,7 +378,7 @@
               "text": "Quoted "
             },
             {
-              "kind": "strong",
+              "kind": "emphasis",
               "category": "inline",
               "children": [
                 {

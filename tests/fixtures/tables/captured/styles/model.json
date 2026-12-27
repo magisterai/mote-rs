@@ -161,7 +161,11 @@
         "layout": "fixed",
         "paragraph": {
           "spacing": {
-            "line": 1.2
+            "line": {
+              "text": "0.06pt",
+              "unit": "pt",
+              "value": 0.06
+            }
           }
         },
         "text": {
@@ -243,7 +247,11 @@
           "layout": "fixed",
           "paragraph": {
             "spacing": {
-              "line": 1.2
+              "line": {
+                "text": "0.06pt",
+                "unit": "pt",
+                "value": 0.06
+              }
             }
           },
           "text": {

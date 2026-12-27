@@ -24,8 +24,8 @@
       "sha256": "f33f0a7027225b1847f1aa4c34c833de90289f041d8b005c9563e16ea7298196"
     },
     "word/document.xml": {
-      "path": "parts/7b824b661b282675017dec858b1bb69e61da610e49b4845eed36363d9e0d3859.xml",
-      "sha256": "7b824b661b282675017dec858b1bb69e61da610e49b4845eed36363d9e0d3859"
+      "path": "parts/69de9ef8ddb9c25b8b18356706bf99f97f98e12ab0f458fcd848430be76d1902.xml",
+      "sha256": "69de9ef8ddb9c25b8b18356706bf99f97f98e12ab0f458fcd848430be76d1902"
     },
     "word/fontTable.xml": {
       "path": "parts/0fb4198f04b3bf733cffa5e6a0f184d979ea1c14387128312a3a0e379ad93bc8.xml",
@@ -47,14 +47,14 @@
   "pages": [
     {
       "path": "page-1.png",
-      "sha256": "2225e9d56748b2e6f4f65fe05fe6e1c76526cf71fc17ec532603200784b281d9",
+      "sha256": "64a5d3b023e0179de7c4c96c63ab5341a46d5e7dfe7684a4126fa2e3e3e46018",
       "maximum": 46,
       "mean": 10.05,
       "outliers": 0
     },
     {
       "path": "page-2.png",
-      "sha256": "c140e8318484c7ba67e3aa0163d41225fb0e5fbb3634a694505f1da9d977caa6",
+      "sha256": "282334a2d253347692e1c9960129b4cae1100e16630a30b939a3eda010e59128",
       "maximum": 41,
       "mean": 6.95,
       "outliers": 0
@@ -63,6 +63,6 @@
   "warnings": [],
   "text_geometry": {
     "path": "text-geometry.json",
-    "sha256": "43852f5d555c2c029d14ead454822eec14547f10071daea658cf5088e3148a47"
+    "sha256": "f7699ff6d3b6ba20d4894f8c2eac37302fe9ca1b8f74422f20a2be09fd45d395"
   }
 }

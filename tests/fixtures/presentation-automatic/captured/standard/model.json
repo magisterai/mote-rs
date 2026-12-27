@@ -90,7 +90,7 @@
                   "text": ", "
                 },
                 {
-                  "kind": "strong",
+                  "kind": "emphasis",
                   "category": "inline",
                   "children": [
                     {
@@ -304,7 +304,7 @@
               "text": ", "
             },
             {
-              "kind": "strong",
+              "kind": "emphasis",
               "category": "inline",
               "children": [
                 {

@@ -4,7 +4,7 @@ use serde_json::json;
 #[test]
 fn geometry_merges_but_authored_arguments_replace_whole_groups() {
     let document = compile(
-        r#"#document(page = { size = "a4", width = "6in" }, margin = { left = 20 })
+        r#"#document(page = { size = "a4", width = "6in" }, margin = { left = pt(1) })
 #paragraph[Before]
 #document(page = { height = "9in" }, margin = { top = 0 })"#,
     )
@@ -13,7 +13,7 @@ fn geometry_merges_but_authored_arguments_replace_whole_groups() {
     assert_eq!(output["document"]["page"], json!({"height":"9in"}));
     assert_eq!(output["page"]["properties"]["width"]["text"], "6in");
     assert_eq!(output["page"]["properties"]["size"], "a4");
-    assert_eq!(output["margin"]["left"], 20.0);
+    assert_eq!(output["margin"]["left"]["text"], "1pt");
     assert_eq!(output["margin"]["top"], 0.0);
     assert_eq!(output["sections"][0]["page"], output["page"]);
     assert_eq!(output["sections"][0]["margin"], output["margin"]);
@@ -65,16 +65,16 @@ fn invalid_configuration_reports_source_located_diagnostics() {
         "#document(page = 1)",
         "#document(margin = false)",
         "#document(page = {})",
-        "#document(page = { width = -1 })",
+        "#document(page = { width = pt(-1) })",
         "#document(page = { height = true })",
         "#document(page = { orientation = \"Landscape\" })",
         "#document(margin = { top = \"-1pt\" })",
         "#document(margin = { unknown = true })",
         "#document(page_size = \"a4\")",
         "#document(orientation = \"portrait\")",
-        "#document(page_width = 10)",
-        "#document(margin_top = 10)",
-        "#document(column_gap = 10)",
+        "#document(page_width = pt(10))",
+        "#document(margin_top = pt(10))",
+        "#document(column_gap = pt(10))",
         "#document(columns = { count = 0 })",
     ] {
         let error = compile(source).expect_err(source);
@@ -119,7 +119,7 @@ fn invalid_columns_are_rejected_before_model_construction() {
         "{ count = true }",
         "{ count = \"2.5\" }",
         "{ count = \"2.0\" }",
-        "{ gap = -1 }",
+        "{ gap = pt(-1) }",
         "{ separator = 1 }",
         "{ separator = \"yes\" }",
         "{ equal_width = 0 }",
