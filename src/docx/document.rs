@@ -14,7 +14,7 @@ pub(super) struct DocumentState {
 
 pub(super) fn write_document(
     document: &Document,
-    planned: Option<(&[crate::model::Section], &mut super::pages::Pages)>,
+    planned: Option<super::pages::Planned<'_>>,
     measurer: &mut crate::measurement::TextMeasurer<'_>,
     styles: &Styles<'_>,
     state: &mut DocumentState,

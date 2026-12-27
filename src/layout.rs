@@ -22,7 +22,7 @@ pub(crate) mod references;
 mod sections;
 mod slide_lines;
 mod spacing;
-mod stories;
+pub(crate) mod stories;
 mod tables;
 mod tolerances;
 pub use decorations::{DecorationKind, HighlightRectangle, TextDecoration, Wave};

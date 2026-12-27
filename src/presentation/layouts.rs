@@ -149,7 +149,9 @@ impl Layouts {
             let named_slide = element.kind == ElementKind::Slide
                 && !text(&element.attributes, "layout").is_empty();
             if named_slide {
-                self.apply(element)?;
+                let mut slide = element.clone();
+                super::pages::take_notes(&mut slide);
+                self.apply(&slide)?;
             }
             self.validate_content(&element.children, named_slide)?;
         }

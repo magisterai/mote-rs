@@ -38,7 +38,9 @@ Second text
 ```
 
 A page without a body may be empty, so that a break at the end of a source is
-followed by an empty page.
+followed by an empty page. A break that ends a section adds none, whether a directive
+ends the section or the next section does, since that section begins a page itself.
+A break after a section does add one.
 
 ## Places
 
@@ -95,6 +97,42 @@ every output.
 
 This text has a body, and begins on the second page.
 ```
+
+## Backgrounds
+
+`background` is a color, or an object with the `src` of a picture and its `fit`, on a
+document or on a section. That of a section replaces that of the document. It fills
+each page of the section to its edges and lies behind all that stands there, on pages
+of either kind. DOCX places it in the header of the section, behind the text.
+
+```mote
+#document(background = "#fdf6e3")
+
+This text stands on tinted paper.
+
+#section(background = "#1f3a5f")[
+  #span(color = "#ffffff")[This section is dark.]
+]
+```
+
+## Speaker notes
+
+`speaker_notes` has one block body and no arguments. It stands on a page without a
+body, takes no room there, and holds what is said while the page is shown. PPTX writes
+the text of its blocks, a paragraph for each, as the notes of the slide. Several on one
+page follow each other, after the `notes` of a `slide`. PDF and PNG show none, and DOCX
+leaves them out with a warning. Text with a body runs on past its pages, so that notes
+in it belong to none: they are left out with a warning.
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+# Results
+
+#speaker_notes[Begin with the headline number, and pause.]
+```
+
+## Arguments of a slide
 
 A section without a body also takes `name`, `background`, `layout`, `duration` and
 `advance_after` as a [slide](presentations.md#slides) does, and its pages share

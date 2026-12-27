@@ -39,6 +39,7 @@ pub(super) const ELEMENT_NAMES: &[&str] = &[
     "term",
     "definition",
     "divider",
+    "speaker_notes",
     "footnote",
     "endnote",
     "page_number",
@@ -126,6 +127,7 @@ impl Signature {
             | ElementKind::Figure
             | ElementKind::Footnote
             | ElementKind::Endnote
+            | ElementKind::SpeakerNotes
             | ElementKind::Definition => ContentMode::Block,
             ElementKind::DefinitionList => ContentMode::Structural,
             _ => ContentMode::Inline,

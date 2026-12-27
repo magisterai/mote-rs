@@ -426,7 +426,7 @@ fn validate_named_argument(
                 "url" | "title" | "tooltip" | "target" => Some(ArgumentType::String),
                 _ => None,
             },
-            Strong | Emphasis | LineBreak | Tab => None,
+            Strong | Emphasis | LineBreak | Tab | SpeakerNotes => None,
             Break if name == "type" => Some(ArgumentType::String),
             Break | Term => None,
         }

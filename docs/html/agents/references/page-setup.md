@@ -86,7 +86,8 @@ The text begins on the page after the cover.
 ```
 
 - The `background` is a color, or a table with an image `src` and a `fit` of
-  `stretch`, `cover` or `contain`. It is available on pages without a body.
+  `stretch`, `cover` or `contain`. Sections with a body and the document take one as
+  well, which lies behind each of their pages.
 - A `+++` within the section begins another page of the same kind.
 - The header and the footer of the document appear on these pages as well; an empty
   `#footer[]` in the section removes them.

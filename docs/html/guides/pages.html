@@ -144,7 +144,7 @@ break. This is how to write a single-column title above a two-column body:</p>
 <p>Text flows through the pages of a document. A section with <code>body = false</code> has
 pages that hold only what is put on them: loose text is stacked within the
 margins, and an object with <code>x</code> and <code>y</code> stands at its place. A cover is such a
-page, and it can have a <code>background</code>.</p>
+page.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">6</span>), <span class="token-property">height</span> = inch(<span class="token-number">4</span>) }, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">bottom</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">left</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">right</span> = inch(<span class="token-number">0.7</span>) })
 
 <span class="token-directive">#section</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">background</span> = <span class="token-string">&quot;#14213d&quot;</span>, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">1.4</span>) })[
@@ -160,6 +160,18 @@ The text begins on the page after the cover.</code></pre></div>
 <p>Each <code>+++</code> within the section begins another such page. A whole document of them
 is a <a href="slides.html">slide deck</a> or, with one page, a
 <a href="shapes.html#a-page-for-a-diagram">diagram</a>.</p>
+<h2 id="a-background">A background<a class="anchor" href="#a-background" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The <code>background</code> of the document lies behind every page, and that of a section
+replaces it there. It is a color, or an object with the <code>src</code> of a picture and its
+<code>fit</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">background</span> = <span class="token-string">&quot;#fdf6e3&quot;</span>, <span class="token-property">page</span> = { <span class="token-property">width</span> = inch(<span class="token-number">5</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) }, <span class="token-property">margin</span> = { <span class="token-property">top</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">bottom</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">left</span> = inch(<span class="token-number">0.6</span>), <span class="token-property">right</span> = inch(<span class="token-number">0.6</span>) })
+
+This text stands on tinted paper.
+
+<span class="token-directive">#section</span>(<span class="token-property">background</span> = <span class="token-string">&quot;#1f3a5f&quot;</span>)[
+  <span class="token-directive">#span</span>(<span class="token-property">color</span> = <span class="token-string">&quot;#ffffff&quot;</span>)[A dark section begins on a page of its own.]
+]</code></pre></div>
+<div class="example-output example-pages example-many"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-pages-9-1.png" srcset="../assets/examples/guides-pages-9-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../assets/examples/guides-pages-9-2.png" srcset="../assets/examples/guides-pages-9-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="a-custom-page-size">A custom page size<a class="anchor" href="#a-custom-page-size" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Any page size is given by <code>page.width</code> and <code>page.height</code>. A small page suits a
 card, a label or a figure for another document.</p>
@@ -167,7 +179,7 @@ card, a label or a figure for another document.</p>
 
 <span class="token-directive">#paragraph</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>)[<span class="token-directive">#span</span>(<span class="token-property">size</span> = pt(<span class="token-number">16</span>), <span class="token-property">bold</span> = <span class="token-constant">true</span>)[Ada Lovelace]]
 <span class="token-directive">#paragraph</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>)[Analyst · Meridian Transit Survey]</code></pre></div>
-<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-pages-9-1.png" srcset="../assets/examples/guides-pages-9-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-pages-10-1.png" srcset="../assets/examples/guides-pages-10-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li><a href="../agents/references/page-setup.html">Page setup</a> and
@@ -183,7 +195,7 @@ reference.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="images-and-figures.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Images and figures</span></a><a class="pager-next" href="notes-and-references.html"><span class="pager-label">Next</span><span class="pager-title">Notes and references<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/pages.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#size-and-margins">Size and margins</a></li><li class="toc-level-2"><a href="#columns">Columns</a></li><li class="toc-level-2"><a href="#headers-and-footers">Headers and footers</a></li><li class="toc-level-2"><a href="#sections">Sections</a></li><li class="toc-level-2"><a href="#breaks-and-pagination">Breaks and pagination</a></li><li class="toc-level-2"><a href="#a-section-on-the-same-page">A section on the same page</a></li><li class="toc-level-2"><a href="#a-cover-and-other-pages-without-a-body">A cover, and other pages without a body</a></li><li class="toc-level-2"><a href="#a-custom-page-size">A custom page size</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#size-and-margins">Size and margins</a></li><li class="toc-level-2"><a href="#columns">Columns</a></li><li class="toc-level-2"><a href="#headers-and-footers">Headers and footers</a></li><li class="toc-level-2"><a href="#sections">Sections</a></li><li class="toc-level-2"><a href="#breaks-and-pagination">Breaks and pagination</a></li><li class="toc-level-2"><a href="#a-section-on-the-same-page">A section on the same page</a></li><li class="toc-level-2"><a href="#a-cover-and-other-pages-without-a-body">A cover, and other pages without a body</a></li><li class="toc-level-2"><a href="#a-background">A background</a></li><li class="toc-level-2"><a href="#a-custom-page-size">A custom page size</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -323,7 +335,7 @@ break. This is how to write a single-column title above a two-column body:
 Text flows through the pages of a document. A section with `body = false` has
 pages that hold only what is put on them: loose text is stacked within the
 margins, and an object with `x` and `y` stands at its place. A cover is such a
-page, and it can have a `background`.
+page.
 
 ```mote
 #document(page = { width = inch(6), height = inch(4) }, margin = { top = inch(0.6), bottom = inch(0.6), left = inch(0.7), right = inch(0.7) })
@@ -342,6 +354,22 @@ The text begins on the page after the cover.
 Each `+++` within the section begins another such page. A whole document of them
 is a [slide deck](slides.md) or, with one page, a
 [diagram](shapes.md#a-page-for-a-diagram).
+
+## A background
+
+The `background` of the document lies behind every page, and that of a section
+replaces it there. It is a color, or an object with the `src` of a picture and its
+`fit`.
+
+```mote
+#document(background = "#fdf6e3", page = { width = inch(5), height = inch(2) }, margin = { top = inch(0.5), bottom = inch(0.5), left = inch(0.6), right = inch(0.6) })
+
+This text stands on tinted paper.
+
+#section(background = "#1f3a5f")[
+  #span(color = "#ffffff")[A dark section begins on a page of its own.]
+]
+```
 
 ## A custom page size
 

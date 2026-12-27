@@ -103,7 +103,7 @@ fn loose(
     Err("automatic slide content does not fit; use positioned boxes, a larger slide, or fewer charts".into())
 }
 
-pub(super) fn meaningful(content: &Content) -> bool {
+pub(crate) fn meaningful(content: &Content) -> bool {
     !matches!(content, Content::Text(text) if text.trim().is_empty())
 }
 pub(super) fn positioned(content: &Content) -> bool {

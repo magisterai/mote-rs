@@ -146,7 +146,7 @@ pub fn plan_with_layout_and_fonts(
         // A page without a body that states its number is planned again once the
         // text before it has made its pages.
         let (mut numbers, mut total) = (Vec::new(), 1);
-        let (pages, output) = loop {
+        let (pages, mut output) = loop {
             let pages = match &parts {
                 Some(parts) => crate::layout::presentation::plan_pages(
                     document,
@@ -172,11 +172,21 @@ pub fn plan_with_layout_and_fonts(
             }
             (numbers, total) = (planned, output.pages.len());
         };
+        let sections = pages::sections(document);
+        let painted = lay_backgrounds(
+            document,
+            parts.as_deref().unwrap_or(&sections),
+            &mut output.pages,
+            &mut measurer,
+            resolver,
+            source_name,
+        )?;
         let mut warnings = match &parts {
             Some(parts) => support::warnings(&pages::text_of(document, parts)),
             None => support::warnings(document),
         };
         warnings.extend(pages.warnings);
+        warnings.extend(painted);
         warnings.extend(
             images
                 .warnings
@@ -213,6 +223,43 @@ pub fn plan_with_layout_and_fonts(
         output,
         warnings: warnings.into_iter().collect(),
     })
+}
+
+/// Lays the background of each section behind the pages of its text, and returns
+/// the warnings of what could not be painted.
+fn lay_backgrounds(
+    document: &Document,
+    sections: &[crate::model::Section],
+    pages: &mut [crate::layout::TextPage],
+    measurer: &mut TextMeasurer<'_>,
+    resolver: &dyn AssetResolver,
+    source_name: Option<&OsStr>,
+) -> Result<Vec<String>, RenderError> {
+    let backdrops = pages::backdrops(document, sections);
+    let stated: Vec<_> = backdrops.iter().flatten().cloned().collect();
+    if stated.is_empty() {
+        return Ok(Vec::new());
+    }
+    let planned = crate::layout::presentation::plan_pages(
+        document,
+        &stated,
+        &[],
+        1,
+        measurer,
+        resolver,
+        source_name,
+    )?;
+    let mut backgrounds = planned.pages.into_iter();
+    let backgrounds: Vec<_> = backdrops
+        .iter()
+        .map(|backdrop| backdrop.as_ref().and_then(|_| backgrounds.next()))
+        .collect();
+    for page in pages.iter_mut().filter(|page| !page.without_body) {
+        if let Some(Some(background)) = backgrounds.get(page.section_index) {
+            page.lay_upon(background.clone());
+        }
+    }
+    Ok(planned.warnings)
 }
 
 /// Returns the numbers of the pages without a body, where one of them states its

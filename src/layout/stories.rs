@@ -5,7 +5,7 @@ use super::{
 };
 use crate::{
     measurement::TextMeasurer,
-    model::{Content, Document, Element, ElementKind, Section, Unit, Value},
+    model::{Content, Document, Element, ElementKind, HeaderFooter, Section, Unit, Value},
 };
 struct StoryLine {
     line: TextLine,
@@ -35,47 +35,19 @@ pub(super) fn place(
         let body = page.operations.len();
         let section = &sections[page.section_index];
         for (header, story) in [(true, &section.header), (false, &section.footer)] {
-            let name = if header { "header" } else { "footer" };
-            let style_name = if header { "Header" } else { "Footer" };
-            let mut lines = measure(
-                &story.content,
-                style_name,
-                geometry,
-                page.page_number,
-                total,
-                &styles,
-                measurer,
-            )?;
-            let available = if header {
-                geometry.margin_top - geometry.header_space
-            } else {
-                geometry.margin_bottom - geometry.footer_space
-            };
-            let count = fitting_line_count(&lines, available);
-            if count < lines.len() {
+            let place = (geometry, page.page_number, total);
+            let (lines, is_whole) = placed(story, header, place, &styles, measurer)?;
+            if !is_whole {
+                let name = if header { "header" } else { "footer" };
                 plan.warnings.push(format!(
                     "{name} content exceeds its reserved area; trailing lines are omitted"
                 ));
             }
-            lines.truncate(count);
-            let height: f64 = lines.iter().map(StoryLine::height).sum();
-            let mut top = if header {
-                geometry.header_space
-            } else {
-                geometry.height - geometry.footer_space - height
-            };
             for mut line in lines {
-                let height = line.height();
-                line.line
-                    .translate(geometry.margin_left, top + line.leading);
                 for fragment in &mut line.line.fragments {
                     fragment.anchors.clear();
                 }
-                page.push_line(PlacedTextLine {
-                    top: top + line.leading,
-                    line: line.line,
-                });
-                top += height;
+                page.push_line(line);
             }
         }
         // Word paints the header and the footer first, so that a drawing of the
@@ -85,6 +57,67 @@ pub(super) fn place(
         }
     }
     Ok(())
+}
+
+/// The lines of a header or a footer at their places on a page, whose number and
+/// the number of all pages are given, and whether they are all of its lines.
+fn placed(
+    story: &HeaderFooter,
+    is_header: bool,
+    (geometry, page_number, total): (super::PageGeometry, usize, usize),
+    styles: &LayoutStyleResolver<'_>,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<(Vec<PlacedTextLine>, bool), LayoutError> {
+    let style_name = if is_header { "Header" } else { "Footer" };
+    let mut lines = measure(
+        &story.content,
+        style_name,
+        geometry,
+        page_number,
+        total,
+        styles,
+        measurer,
+    )?;
+    let available = if is_header {
+        geometry.margin_top - geometry.header_space
+    } else {
+        geometry.margin_bottom - geometry.footer_space
+    };
+    let count = fitting_line_count(&lines, available);
+    let is_whole = count == lines.len();
+    lines.truncate(count);
+    let height: f64 = lines.iter().map(StoryLine::height).sum();
+    let mut top = if is_header {
+        geometry.header_space
+    } else {
+        geometry.height - geometry.footer_space - height
+    };
+    let place = |mut line: StoryLine| {
+        let height = line.height();
+        line.line
+            .translate(geometry.margin_left, top + line.leading);
+        let placed = PlacedTextLine {
+            top: top + line.leading,
+            line: line.line,
+        };
+        top += height;
+        placed
+    };
+    Ok((lines.into_iter().map(place).collect(), is_whole))
+}
+
+/// Where the lines of a header or a footer stand on a page.
+pub(crate) fn baselines(
+    story: &HeaderFooter,
+    is_header: bool,
+    place: (super::PageGeometry, usize, usize),
+    document: &Document,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<Vec<f64>, LayoutError> {
+    let mut styles = LayoutStyleResolver::new(document);
+    styles.measure_font_line_heights(measurer);
+    let (lines, _) = placed(story, is_header, place, &styles, measurer)?;
+    Ok(lines.iter().map(|line| line.line.baseline).collect())
 }
 
 /// Word begins the body below a header taller than its margin and ends it above

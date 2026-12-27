@@ -395,3 +395,125 @@ fn a_document_and_a_section_give_their_pages_a_background_and_a_layout() {
     }
     assert!(mote::compile("#section(body=false)[#box(slot='title')[A]]").is_err());
 }
+
+/// A page break that ends a section makes no empty page where the next page is
+/// begun by a section, or by the end of the section itself.
+#[test]
+fn a_page_break_at_the_end_of_a_section_makes_no_empty_page() {
+    let count = |source: &str| planned(source).0.pages.len();
+    for (source, pages) in [
+        ("a\n\n+++\n\n#section(body=false)[b]", 2),
+        ("a\n\n#break()\n\n#section[b]", 2),
+        ("#section[a\n\n+++\n]\n\nb", 2),
+        ("#section[a]\n\n+++\n\n#section[b]", 2),
+        ("a\n\n+++\n\n+++\n\n#section[b]", 3),
+        // What follows a section, and the end of a source, keep their page.
+        ("#section[a]\n\n+++\n\nb", 3),
+        ("#document(body=false)\na\n\n+++\n", 2),
+        // A section that continues a page begins on the one after the break.
+        (
+            "a\n\n+++\n\n#section(properties={start='continuous'})[b]",
+            2,
+        ),
+    ] {
+        assert_eq!(count(source), pages, "{source}");
+    }
+}
+
+#[test]
+fn the_background_of_a_section_lies_behind_its_text() {
+    let source = "#document(background='#fdf6e3')\n#header[Head]\n#shape(position={x=pt(9),y=pt(9),width=pt(9),height=pt(9)},fill='#111111',wrap='behind')[]\n\nOne\n\n+++\n\nTwo\n\n#section(background='#1f3a5f')[Three]";
+    let (plan, warnings) = planned(source);
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let first = |page: &mote::layout::TextPage| match &page.operations[0] {
+        PageOperation::Rectangle(paper) => (paper.width, paper.color.clone()),
+        other => panic!("{other:?}"),
+    };
+    let backgrounds: Vec<_> = plan.pages.iter().map(first).collect();
+    let width = plan.geometry.width;
+    assert_eq!(
+        backgrounds,
+        [
+            (width, "FDF6E3".into()),
+            (width, "FDF6E3".into()),
+            (width, "1F3A5F".into())
+        ]
+    );
+    let word = mote::docx::emit(&mote::compile(source).unwrap()).unwrap();
+    for (header, color) in [
+        ("word/header1.xml", "FDF6E3"),
+        ("word/header2.xml", "1F3A5F"),
+    ] {
+        let header = part(&word, header);
+        assert!(
+            header.contains(color) && header.contains("behindDoc=\"1\"") && header.contains("Head"),
+            "{header}"
+        );
+    }
+}
+
+#[test]
+fn speaker_notes_belong_to_the_page_on_which_they_stand() {
+    let source = "#document(body=false)\nOne\n\n#speaker_notes[First.\n\n- A\n- *B*]\n\n+++\n\nTwo\n\n+++\n\n#slide(notes='Stated')[Three #speaker_notes[Written]]";
+    let document = mote::compile(source).unwrap();
+    let (plan, warnings) = planned(source);
+    assert!(warnings.is_empty(), "{warnings:?}");
+    assert_eq!(text(&plan), [["One"], ["Two"], ["Three"]]);
+    let slides = mote::pptx::emit(&document).unwrap();
+    for (name, notes) in [
+        ("ppt/notesSlides/notesSlide1.xml", &["First.", "A", "B"][..]),
+        ("ppt/notesSlides/notesSlide2.xml", &["Stated", "Written"]),
+    ] {
+        let written = part(&slides, name);
+        for note in notes {
+            assert!(
+                written.contains(&format!("<a:t>{note}</a:t>")),
+                "{note} in {written}"
+            );
+        }
+    }
+    let resolver = FileAssetResolver::from_current_directory().unwrap();
+    let word = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+    assert!(
+        word.warnings
+            .iter()
+            .any(|warning| warning.contains("speaker notes")),
+        "{:?}",
+        word.warnings
+    );
+    // Text has no page of which they could be the notes.
+    let lost = mote::compile("Text.\n\n#speaker_notes[Lost.]\n\nMore.").unwrap();
+    assert_eq!(lost.warnings.len(), 1);
+    assert_eq!(
+        lost.warnings[0].location("Text.\n\n#speaker_notes[Lost.]\n\nMore."),
+        (3, 1)
+    );
+    assert_eq!(
+        text(&planned("Text.\n\n#speaker_notes[Lost.]\n\nMore.").0),
+        [["Text.", "More."]]
+    );
+}
+
+/// A style serves the text of a document and its pages without a body alike, and no
+/// output finds fault with what only one of them uses.
+#[test]
+fn a_style_for_the_text_raises_no_warning_on_the_other_pages() {
+    let style = "#style \"Heading2\" (paragraph={keep_with_next=true})\n";
+    for content in [
+        "Text",
+        "Text\n\n#section(body=false,background='#eeeeee')[Page]",
+    ] {
+        for background in ["", "#document(background='#fdf6e3')\n"] {
+            let source = format!("{style}{background}{content}");
+            assert!(
+                planned(&source).1.is_empty(),
+                "{source}: {:?}",
+                planned(&source).1
+            );
+            let resolver = FileAssetResolver::from_current_directory().unwrap();
+            let word =
+                mote::docx::emit_with_assets(&mote::compile(&source).unwrap(), &resolver, None);
+            assert!(word.unwrap().warnings.is_empty(), "{source}");
+        }
+    }
+}

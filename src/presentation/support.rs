@@ -85,7 +85,9 @@ pub(super) fn document_warnings(document: &Document) -> BTreeSet<String> {
     );
     warnings
 }
-pub(super) fn warnings(document: &Document, slides: &[Element]) -> BTreeSet<String> {
+/// Reports what the fonts and the styles of a deck state without an effect upon
+/// slides. The styles of a document with text serve the text as well.
+pub(super) fn style_warnings(document: &Document) -> BTreeSet<String> {
     let mut warnings = BTreeSet::new();
     for (name, font) in &document.fonts {
         unknown(
@@ -129,6 +131,10 @@ pub(super) fn warnings(document: &Document, slides: &[Element]) -> BTreeSet<Stri
     if let Some(fields) = object(&document.presentation.properties, "field_text") {
         unknown(fields, FIELD_TEXT, "presentation.field_text", &mut warnings);
     }
+    warnings
+}
+pub(super) fn slide_warnings(slides: &[Element]) -> BTreeSet<String> {
+    let mut warnings = BTreeSet::new();
     for (index, slide) in slides.iter().enumerate() {
         inspect(slide, &format!("content[{index}].slide"), &mut warnings);
         // A picture that no box holds has the size that it states.

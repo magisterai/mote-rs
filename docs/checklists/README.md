@@ -59,6 +59,7 @@ their concepts before using them in examples.
 | `superscript` | [Superscript](superscript.md) | Specified and tested; see the checklist for output limits. |
 | `raw` | [Literal block content](raw.md) | Specified and tested; see the checklist for output limits. |
 | `divider` | [Horizontal dividers](divider.md) | Specified and tested; see the checklist for output limits. |
+| `speaker_notes` | [Speaker notes](speaker-notes.md) | Specified and tested; see the checklist for output limits. |
 | `definition_list` | [Definition lists](definition-list.md) | Specified and tested; see the checklist for output limits. |
 | `term` | [Definition terms](term.md) | Specified and tested; see the checklist for output limits. |
 | `definition` | [Definitions](definition.md) | Specified and tested; see the checklist for output limits. |

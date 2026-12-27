@@ -130,7 +130,7 @@ break. This is how to write a single-column title above a two-column body:
 Text flows through the pages of a document. A section with `body = false` has
 pages that hold only what is put on them: loose text is stacked within the
 margins, and an object with `x` and `y` stands at its place. A cover is such a
-page, and it can have a `background`.
+page.
 
 ```mote
 #document(page = { width = inch(6), height = inch(4) }, margin = { top = inch(0.6), bottom = inch(0.6), left = inch(0.7), right = inch(0.7) })
@@ -149,6 +149,22 @@ The text begins on the page after the cover.
 Each `+++` within the section begins another such page. A whole document of them
 is a [slide deck](slides.md) or, with one page, a
 [diagram](shapes.md#a-page-for-a-diagram).
+
+## A background
+
+The `background` of the document lies behind every page, and that of a section
+replaces it there. It is a color, or an object with the `src` of a picture and its
+`fit`.
+
+```mote
+#document(background = "#fdf6e3", page = { width = inch(5), height = inch(2) }, margin = { top = inch(0.5), bottom = inch(0.5), left = inch(0.6), right = inch(0.6) })
+
+This text stands on tinted paper.
+
+#section(background = "#1f3a5f")[
+  #span(color = "#ffffff")[A dark section begins on a page of its own.]
+]
+```
 
 ## A custom page size
 

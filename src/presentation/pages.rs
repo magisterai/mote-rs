@@ -21,6 +21,7 @@ pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
         "default_size",
         "language",
         "body",
+        "background",
     ];
     if parts(document).is_some() {
         arguments.extend(PAGE_ARGUMENTS);
@@ -35,18 +36,7 @@ pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
     if is_deck(document) {
         return Some(slides_of(document));
     }
-    let implicit = Section {
-        page: document.page.clone(),
-        margin: document.margin.clone(),
-        columns: document.columns.clone(),
-        content: document.content.clone(),
-        ..Default::default()
-    };
-    let sections = if document.sections.is_empty() {
-        std::slice::from_ref(&implicit)
-    } else {
-        &document.sections
-    };
+    let sections = sections(document);
     let has_body = |section: &Section| section.body.unwrap_or(document.body());
     if sections
         .iter()
@@ -55,7 +45,7 @@ pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
         return None;
     }
     let mut parts: Vec<Section> = Vec::new();
-    for section in sections {
+    for section in sections.iter() {
         let first = parts.len();
         if has_body(section) {
             for run in section
@@ -82,7 +72,7 @@ pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
                 }
             }
         } else {
-            for segment in section.content.split(is_page_break) {
+            for segment in section.content.split(Content::is_page_break) {
                 let slides = segment.iter().any(is_slide);
                 for run in segment
                     .split_inclusive(is_slide)
@@ -104,6 +94,73 @@ pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
         }
     }
     Some(parts)
+}
+
+/// The sections of a document, of which one that states none is a single one.
+pub(crate) fn sections(document: &Document) -> std::borrow::Cow<'_, [Section]> {
+    if !document.sections.is_empty() {
+        return std::borrow::Cow::Borrowed(&document.sections);
+    }
+    std::borrow::Cow::Owned(vec![Section {
+        page: document.page.clone(),
+        margin: document.margin.clone(),
+        columns: document.columns.clone(),
+        content: document.content.clone(),
+        ..Default::default()
+    }])
+}
+
+/// What lies behind the pages of the sections through which text flows: an empty
+/// page with the background, for each section that has one.
+pub(crate) fn backdrops(document: &Document, sections: &[Section]) -> Vec<Option<Section>> {
+    let backdrop = |section: &Section| {
+        let is_stated = section.properties.contains_key("background")
+            || document.properties.contains_key("background");
+        (is_stated && section.body.unwrap_or(document.body()) && !is_deck(document)).then(|| {
+            let plain = Section {
+                properties: section.properties.clone(),
+                page: section.page.clone(),
+                margin: section.margin.clone(),
+                ..Default::default()
+            };
+            page(document, &plain, blank(Vec::new()))
+        })
+    };
+    sections.iter().map(backdrop).collect()
+}
+
+/// Takes the notes from a page, which become its attribute: a paragraph for each
+/// block of their text.
+pub(crate) fn take_notes(slide: &mut Element) {
+    let mut paragraphs = vec![text(&slide.attributes, "notes")];
+    slide.children.retain(|node| match node {
+        Content::Element(notes) if notes.kind == ElementKind::SpeakerNotes => {
+            collect_paragraphs(&notes.children, &mut paragraphs);
+            false
+        }
+        _ => true,
+    });
+    paragraphs.retain(|paragraph| !paragraph.trim().is_empty());
+    if !paragraphs.is_empty() {
+        let notes = Value::String(paragraphs.join("\n\n"));
+        slide.attributes.insert("notes".into(), notes);
+    }
+}
+
+fn collect_paragraphs(content: &[Content], paragraphs: &mut Vec<String>) {
+    for node in content {
+        match node {
+            Content::Element(element)
+                if matches!(
+                    element.kind,
+                    ElementKind::List | ElementKind::OrderedList | ElementKind::Blockquote
+                ) =>
+            {
+                collect_paragraphs(&element.children, paragraphs);
+            }
+            _ => paragraphs.push(crate::tables::plain_text(std::slice::from_ref(node))),
+        }
+    }
 }
 
 /// Returns the slides of a deck in the older spelling as pages.
@@ -198,11 +255,6 @@ fn split_last_slide(run: &[Content]) -> impl Iterator<Item = &[Content]> {
 
 fn is_slide(node: &Content) -> bool {
     matches!(node, Content::Element(element) if element.kind == ElementKind::Slide)
-}
-
-fn is_page_break(node: &Content) -> bool {
-    matches!(node, Content::Element(element)
-        if element.kind == ElementKind::Break && text(&element.attributes, "type") != "column")
 }
 
 pub(crate) fn blank(children: Vec<Content>) -> Element {

@@ -65,7 +65,7 @@ pub fn check_examples(pages: &[PathBuf]) -> usize {
                 "{label}: {:?}",
                 painted.warnings
             );
-            let warnings = if source.contains("#presentation") {
+            let mut warnings = if source.contains("#presentation") {
                 mote::pptx::emit_with_assets(&document, &resolver, None)
                     .unwrap_or_else(|error| panic!("{label}: {error}"))
                     .warnings
@@ -74,6 +74,8 @@ pub fn check_examples(pages: &[PathBuf]) -> usize {
                     .unwrap_or_else(|error| panic!("{label}: {error}"))
                     .warnings
             };
+            // An example of notes is right, though Word has no place for them.
+            warnings.retain(|warning| !warning.starts_with("DOCX leaves out speaker notes"));
             assert!(warnings.is_empty(), "{label}: {warnings:?}");
             count += 1;
         }

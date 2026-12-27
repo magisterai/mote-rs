@@ -53,6 +53,12 @@ impl TextPage {
         *self = page;
     }
 
+    /// Puts a page behind all that this one holds.
+    pub(crate) fn lay_upon(&mut self, backdrop: Self) {
+        self.behind.push(backdrop);
+        self.compose();
+    }
+
     /// Append drawing content without changing the receiving page's geometry,
     /// numbering or flow state. Text operations retain their local line identity.
     pub(crate) fn append_content(&mut self, page: Self) {

@@ -325,6 +325,8 @@ pub enum ElementKind {
     Tab,
     Break,
     Divider,
+    /// What is said while a page without a body is shown.
+    SpeakerNotes,
     List,
     OrderedList,
     ListItem,
@@ -377,6 +379,7 @@ impl ElementKind {
             Self::Tab,
             Self::Break,
             Self::Divider,
+            Self::SpeakerNotes,
             Self::List,
             Self::OrderedList,
             Self::ListItem,
@@ -431,6 +434,7 @@ impl ElementKind {
             Self::Tab => "tab",
             Self::Break => "break",
             Self::Divider => "divider",
+            Self::SpeakerNotes => "speaker_notes",
             Self::List => "list",
             Self::OrderedList => "ordered_list",
             Self::ListItem => "list_item",
@@ -471,6 +475,15 @@ impl ElementKind {
                 | Self::LineBreak
                 | Self::Tab
         )
+    }
+}
+
+impl Content {
+    /// Whether the node begins a new page.
+    pub(crate) fn is_page_break(&self) -> bool {
+        matches!(self, Self::Element(element)
+            if element.kind == ElementKind::Break
+                && !matches!(element.attributes.get("type").map(Value::to_text).as_deref(), Some("column" | "line")))
     }
 }
 

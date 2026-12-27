@@ -763,6 +763,14 @@
     {
       "example": "pages/3",
       "model": "pages-3"
+    },
+    {
+      "example": "pages/4",
+      "model": "pages-4"
+    },
+    {
+      "example": "pages/5",
+      "model": "pages-5"
     }
   ],
   "models": {
@@ -13809,6 +13817,196 @@
           "header_properties": {},
           "margin": {},
           "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-4": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text stands on tinted paper."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "color": "#ffffff"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "This section is dark."
+                }
+              ],
+              "kind": "span"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "document": {
+        "background": "#fdf6e3"
+      },
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "This text stands on tinted paper."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        },
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "color": "#ffffff"
+                  },
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "This section is dark."
+                    }
+                  ],
+                  "kind": "span"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "background": "#1f3a5f"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-5": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Results"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Begin with the headline number, and pause."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "speaker_notes"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "level": 1.0,
+                "marker": "#"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Results"
+                }
+              ],
+              "kind": "heading"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Begin with the headline number, and pause."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "speaker_notes"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
           "page_numbering": {},
           "section_properties": {}
         }

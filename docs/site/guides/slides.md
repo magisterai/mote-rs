@@ -112,6 +112,25 @@ document.
 
 A background is a color, or an object with the `src` of a picture and its `fit`.
 
+## Speaker notes
+
+What `#speaker_notes` holds is said and not shown. The notes belong to the slide on
+which they stand, and PowerPoint has them beneath it.
+
+```mote
+#document(body = false, page = { size = "16:9" })
+
+# Quarterly review
+
+- Revenue rose by 12%.
+
+#speaker_notes[
+  Open with the headline number, and pause.
+
+  The two new markets come on the next slide.
+]
+```
+
 ## Slides in a document
 
 The same argument on a section puts slides among the pages of a text. A report
@@ -157,8 +176,7 @@ each slide is a `#slide`, or begins at a heading of the first level or a line of
 - `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
 - `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
   `background` requires a light `text` color.
-- The `notes` of a slide are its speaker notes. A `#slide(notes = "...")[...]`
-  may also stand among the pages of a document without a body.
+- The `notes` of a slide are its speaker notes, as `#speaker_notes` are.
 
 ## Layouts
 

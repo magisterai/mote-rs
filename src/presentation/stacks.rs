@@ -30,6 +30,19 @@ impl Measures<'_, '_> {
             .map(|prepared| (prepared.bounds[3] * 12700.0).ceil() as i64)
             .map_err(|error| error.to_string())
     }
+    /// Where the first or the last line of a box stands, in points.
+    pub fn baseline(&mut self, text_box: &Element, is_first: bool) -> Result<f64, String> {
+        let prepared = crate::layout::presentation::prepare_box(
+            self.document,
+            text_box,
+            self.theme,
+            self.measurer,
+        )
+        .map_err(|error| error.to_string())?;
+        let mut lines = prepared.fitted.page.text_lines();
+        let line = if is_first { lines.next() } else { lines.last() };
+        Ok(line.map_or(0.0, |line| line.baseline))
+    }
     /// The height of the rows of a table, each as low as its text allows.
     fn table_height(&mut self, table: &Element, width: i64) -> Result<i64, String> {
         let attributes = Properties::from([("position".into(), position([0, 0, width, 1]))]);

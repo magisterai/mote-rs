@@ -53,7 +53,8 @@ size, including inherited background and slide fields. An explicit empty
 
 `slide` requires one block body and has no positional arguments. An empty body
 creates an empty slide and a warning. `name` accepts text or a number and becomes
-text. `notes` is speaker-note text. Background, footer, date and slide-number
+text. `notes` is speaker-note text, which
+[`speaker_notes`](pages.md#speaker-notes) also states as content of the slide. Background, footer, date and slide-number
 properties override deck defaults; an explicit slide background replaces the
 whole deck background, including an inherited image. False suppresses an inherited
 footer, date or slide number. `footer=true` uses the declared deck footer text;

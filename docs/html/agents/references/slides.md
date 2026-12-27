@@ -40,10 +40,11 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - The `background` is a color or a table with an image `src` and a `fit` of
   `stretch`, `cover` or `contain`.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
-  background, other margins or another footer. A section begins a slide, so that no
-  `+++` stands before or after it.
-- A slide with speaker notes is written `#slide(notes = "...")[...]`, and one with
-  effects as [animation](animation.md) describes.
+  background, other margins or another footer. A section begins a slide, and what
+  follows it another, so that no `+++` stands after it.
+- A `#speaker_notes[...]` gives the notes of the slide on which it stands. It takes no
+  room there, and PowerPoint shows the notes beneath the slide.
+- The effects of objects are described in [animation](animation.md).
 
 A section with `body = false` puts slides among the pages of a text, as described in
 [page setup](page-setup.md#pages-without-a-body). PDF, PNG and DOCX show both kinds

@@ -53,13 +53,12 @@ pub(super) fn write_story_blocks(
 /// body, or its sections where all of it is text.
 pub(super) fn write(
     document: &Document,
-    planned: Option<(&[Section], &mut super::pages::Pages)>,
+    mut planned: Option<super::pages::Planned<'_>>,
     measurer: &mut crate::measurement::TextMeasurer<'_>,
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
-    let (parts, mut pages) = planned.unzip();
-    if parts.is_none() && document.sections.is_empty() {
+    if planned.is_none() && document.sections.is_empty() {
         let mut body = write_blocks(&document.content, styles, state)?;
         close_final_table(&mut body);
         body.push_str(&configuration::section_properties(document)?);
@@ -68,15 +67,26 @@ pub(super) fn write(
     let mut body = String::new();
     let mut previous_header = false;
     let mut previous_footer = false;
-    let sections = parts.unwrap_or(&document.sections);
+    let sections = planned
+        .as_ref()
+        .map_or(&document.sections[..], |planned| planned.parts);
     for (index, section) in sections.iter().enumerate() {
         // The one paragraph of a page without a body anchors its objects.
         let mut anchors = String::new();
-        let page = pages
+        let page = planned
             .as_mut()
             .filter(|_| section.body == Some(false))
-            .and_then(|pages| pages.next_slide());
-        if let Some((pages, page)) = pages.as_ref().zip(page.as_ref()) {
+            .and_then(|planned| planned.pages.next_slide());
+        let backdrop = planned
+            .as_mut()
+            .filter(|planned| planned.backdrops[index].is_some())
+            .and_then(|planned| planned.backgrounds.next_slide());
+        // The page or what lies behind the text, with what it is written from.
+        let behind = planned.as_ref().and_then(|planned| {
+            let page = page.as_ref().map(|page| (page, &planned.pages));
+            page.or_else(|| Some((backdrop.as_ref()?, &planned.backgrounds)))
+        });
+        if let Some((page, pages)) = behind.filter(|_| page.is_some()) {
             anchors = pages.write(page, index + 1, document, measurer, state)?;
         } else {
             body.push_str(&write_blocks(&section.content, styles, state)?);
@@ -87,10 +97,8 @@ pub(super) fn write(
             ("header", &section.header, previous_header),
             ("footer", &section.footer, previous_footer),
         ] {
-            let background = page
-                .as_ref()
-                .zip(pages.as_ref())
-                .filter(|(page, pages)| kind == "header" && pages.has_background(page));
+            let background =
+                behind.filter(|(page, pages)| kind == "header" && pages.has_background(page));
             has_background |= background.is_some();
             if !story.content.is_empty() || previous || background.is_some() {
                 let background = |state: &mut DocumentState| match background {

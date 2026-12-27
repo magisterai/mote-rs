@@ -4,7 +4,7 @@ use super::{
 };
 use crate::{
     diagnostics::{Diagnostic, Span},
-    model::{Content, Document, HeaderFooter, Properties, Section, Value},
+    model::{Content, Document, ElementKind, HeaderFooter, Properties, Section, Value},
     syntax::Call,
 };
 use std::ops::{Deref, DerefMut};
@@ -127,11 +127,74 @@ impl EvaluationState<'_> {
                     &self.bindings,
                 );
             }
+            end_sections(&mut self.document);
         } else {
             self.document.sections.clear();
         }
+        self.leave_out_notes();
         self.document
     }
+
+    /// Text runs on past its pages, so that no notes belong to one of them.
+    fn leave_out_notes(&mut self) {
+        if crate::presentation::pages::is_deck(&self.document) {
+            return;
+        }
+        let body = self.document.body();
+        let mut left_out = Vec::new();
+        let sections = self.document.sections.iter_mut();
+        let texts: Vec<_> = sections
+            .filter(|section| section.body.unwrap_or(body))
+            .map(|section| &mut section.content)
+            .collect();
+        let whole = (texts.is_empty() && body).then_some(&mut self.document.content);
+        for content in texts.into_iter().chain(whole) {
+            content.retain(|node| match node {
+                Content::Element(element) if element.kind == ElementKind::SpeakerNotes => {
+                    left_out.push(element.source_location.clone());
+                    false
+                }
+                _ => true,
+            });
+        }
+        for location in left_out {
+            let span = location.map_or(Span { start: 0, end: 0 }, |location| location.span);
+            self.warn(Diagnostic::new(
+                span,
+                "speaker notes belong to a page without a body, and are left out of a text",
+            ));
+        }
+    }
+}
+
+/// A page break that ends a section makes no empty page where the next section
+/// begins one of its own, or where a directive ends the section.
+fn end_sections(document: &mut Document) {
+    let count = document.sections.len();
+    for index in 0..count {
+        let continues = document
+            .sections
+            .get(index + 1)
+            .is_some_and(|next| matches!(next.start.as_str(), "continuous" | "next_column"));
+        let section = &mut document.sections[index];
+        if continues || !section.explicit && index + 1 == count {
+            continue;
+        }
+        let last = section
+            .content
+            .iter()
+            .rposition(crate::presentation::automatic::meaningful);
+        if let Some(last) = last.filter(|last| section.content[*last].is_page_break()) {
+            section.content.remove(last);
+        }
+    }
+    document.sections.retain(|section| {
+        section.explicit
+            || section
+                .content
+                .iter()
+                .any(crate::presentation::automatic::meaningful)
+    });
 }
 fn check_body(call: &Call, span: Span) -> Result<(), Diagnostic> {
     if call.bodies.len() != 1

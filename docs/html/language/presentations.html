@@ -88,7 +88,8 @@ size, including inherited background and slide fields. An explicit empty
 <h2 id="explicit-slides">Explicit slides<a class="anchor" href="#explicit-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><code>slide</code> requires one block body and has no positional arguments. An empty body
 creates an empty slide and a warning. <code>name</code> accepts text or a number and becomes
-text. <code>notes</code> is speaker-note text. Background, footer, date and slide-number
+text. <code>notes</code> is speaker-note text, which
+<a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#speaker-notes"><code>speaker_notes</code></a> also states as content of the slide. Background, footer, date and slide-number
 properties override deck defaults; an explicit slide background replaces the
 whole deck background, including an inherited image. False suppresses an inherited
 footer, date or slide number. <code>footer=true</code> uses the declared deck footer text;
@@ -382,7 +383,8 @@ size, including inherited background and slide fields. An explicit empty
 
 `slide` requires one block body and has no positional arguments. An empty body
 creates an empty slide and a warning. `name` accepts text or a number and becomes
-text. `notes` is speaker-note text. Background, footer, date and slide-number
+text. `notes` is speaker-note text, which
+[`speaker_notes`](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#speaker-notes) also states as content of the slide. Background, footer, date and slide-number
 properties override deck defaults; an explicit slide background replaces the
 whole deck background, including an inherited image. False suppresses an inherited
 footer, date or slide number. `footer=true` uses the declared deck footer text;

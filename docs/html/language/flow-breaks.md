@@ -27,6 +27,9 @@ Before the page break.
 After the page break.
 ```
 
+A page break that ends a section makes no empty page where the next section begins one
+of its own. The rule is that of [pages](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#page-breaks).
+
 The `columns` configuration is defined in Document configuration. A break does not
 create columns or change document geometry:
 

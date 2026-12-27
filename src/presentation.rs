@@ -1,6 +1,6 @@
 //! Resolved deck geometry and defaults shared by editable and native slides.
 pub(crate) mod animation;
-mod automatic;
+pub(crate) mod automatic;
 pub(crate) mod backgrounds;
 pub(crate) mod fields;
 pub(crate) mod images;
@@ -35,7 +35,7 @@ pub(crate) struct Slide {
     area: Option<[i64; 4]>,
     /// The header and the footer, with the edge of the page to which each is
     /// next and its distance from the edge.
-    stories: Vec<(Element, Edge, i64)>,
+    stories: Vec<Story>,
     pub background: backgrounds::Background,
     pub metadata: fields::SlideMetadata,
 }
@@ -77,10 +77,13 @@ fn deck_size(presentation: &crate::model::Presentation) -> Result<DeckSize, Stri
     }
     Ok(size)
 }
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Edge {
-    Top,
-    Bottom,
+/// A header or a footer of a slide.
+pub(crate) struct Story {
+    text: Element,
+    is_header: bool,
+    /// Where the first line of a header or the last line of a footer stands, as
+    /// a document places it.
+    baseline: f64,
 }
 /// A slide before its loose content has places.
 struct Draft {
@@ -102,7 +105,7 @@ impl Deck {
                 let count = parts.iter().filter(|part| part.body == Some(false)).count();
                 let numbers: Vec<_> = (1..=count).collect();
                 let mut deck = Self::of_pages(document, &parts, &numbers, count, measurer)?;
-                deck.add_stories(document, &parts)?;
+                deck.add_stories(document, &parts, measurer)?;
                 if parts.iter().any(|part| part.body != Some(false)) {
                     deck.warnings
                         .push("the text of the document is left out of the presentation".into());
@@ -125,27 +128,37 @@ impl Deck {
         &mut self,
         document: &Document,
         parts: &[crate::model::Section],
+        measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<(), String> {
         let pages = parts.iter().filter(|part| part.body == Some(false));
         let total = self.slides.len();
         for (index, (slide, part)) in self.slides.iter_mut().zip(pages).enumerate() {
             let geometry = crate::layout::PageGeometry::from_section(part)
                 .map_err(|error| error.to_string())?;
-            for (edge, distance) in [
-                (Edge::Top, geometry.header_space),
-                (Edge::Bottom, geometry.footer_space),
-            ] {
-                if let Some(mut story) = pages::story(document, part, edge == Edge::Top) {
-                    let values = Default::default();
+            for (is_header, story) in [(true, &part.header), (false, &part.footer)] {
+                let place = (geometry, index + 1, total);
+                let baselines =
+                    crate::layout::stories::baselines(story, is_header, place, document, measurer)
+                        .map_err(|error| error.to_string())?;
+                let baseline = if is_header {
+                    baselines.first()
+                } else {
+                    baselines.last()
+                };
+                let text = pages::story(document, part, is_header);
+                if let (Some(mut text), Some(baseline)) = (text, baseline) {
                     crate::layout::fields::resolve(
-                        &mut story.children,
+                        &mut text.children,
                         index + 1,
                         total,
                         None,
-                        &values,
+                        &Default::default(),
                     );
-                    let distance = (distance * 12700.0).round() as i64;
-                    slide.stories.push((story, edge, distance));
+                    slide.stories.push(Story {
+                        text,
+                        is_header,
+                        baseline: *baseline,
+                    });
                 }
             }
         }
@@ -188,7 +201,14 @@ impl Deck {
         } else {
             Theme::of_styles(document)
         };
-        Self::build(document, theme, drafts, "custom", Vec::new(), measurer)
+        let is_deck = pages::parts(document)
+            .is_some_and(|parts| parts.iter().all(|part| part.body == Some(false)));
+        let warnings = if is_deck {
+            support::style_warnings(document).into_iter().collect()
+        } else {
+            Vec::new()
+        };
+        Self::build(document, theme, drafts, "custom", warnings, measurer)
     }
 
     fn of_segments(
@@ -233,6 +253,7 @@ impl Deck {
         };
         let drafts = slides.into_iter().map(draft).collect();
         warnings.extend(support::document_warnings(document));
+        warnings.extend(support::style_warnings(document));
         let theme = Theme::resolve(document);
         Self::build(document, theme, drafts, size_type, warnings, measurer)
     }
@@ -253,6 +274,7 @@ impl Deck {
             area,
         } in drafts
         {
+            pages::take_notes(&mut element);
             let layouts = layouts::Layouts::resolve(&document.presentation, size)?;
             if let Some(resolved) = layouts.apply(&element)? {
                 element = resolved;
@@ -268,7 +290,7 @@ impl Deck {
             slides.push(element);
             places.push((size, area));
         }
-        warnings.extend(support::warnings(document, &slides));
+        warnings.extend(support::slide_warnings(&slides));
         let today = fields::current_date(document, &slides, &mut warnings);
         let [width, height] = places
             .first()
@@ -321,16 +343,15 @@ impl Deck {
             });
             if let Some(area) = slide.area {
                 content = stacks::page(content, area, &mut measures, &mut self.warnings)?;
-                for (mut story, edge, distance) in std::mem::take(&mut slide.stories) {
+                for mut story in std::mem::take(&mut slide.stories) {
                     let [left, _, width, _] = area;
-                    let height = stacks::fit_height(&mut story, [left, 0, width], &mut measures)?;
-                    let top = match edge {
-                        Edge::Top => distance,
-                        Edge::Bottom => slide.size[1] - distance - height,
-                    };
+                    let height =
+                        stacks::fit_height(&mut story.text, [left, 0, width], &mut measures)?;
+                    let own = measures.baseline(&story.text, story.is_header)?;
+                    let top = ((story.baseline - own) * 12700.0).round() as i64;
                     let bounds = stacks::position([left, top, width, height]);
-                    story.attributes.insert("position".into(), bounds);
-                    content.push(crate::model::Content::Element(story));
+                    story.text.attributes.insert("position".into(), bounds);
+                    content.push(crate::model::Content::Element(story.text));
                 }
             }
             slide.element.children = stacks::elements(content, &mut measures, &mut self.warnings)?;

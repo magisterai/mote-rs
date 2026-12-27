@@ -240,9 +240,9 @@ a page between its chapters. PDF, PNG and Word show all pages of a file, and
 PowerPoint takes those without a body as its slides.
 
 On such a page a `box` holds text, a `shape` draws an editable shape that may hold
-text of its own, and a `line` draws a connector. The deck above is written with the
-`presentation` directive, which adds a theme, and with a `#slide` for each page,
-whose `notes` argument supplies the speaker notes. Its second slide reads as
+text of its own, and a `line` draws a connector. Its `#speaker_notes` are said and not
+shown. The deck above is written with the `presentation` directive, which adds a
+theme, and with a `#slide` for each page, whose `notes` argument supplies the notes. Its second slide reads as
 follows, with `flush` bound earlier to a table of zero margins and a
 `#set shape(...)` default centring the text in each shape:
 
@@ -447,8 +447,8 @@ ECMA-376 schemas retained in the repository. All 114 catalogue cases validate.
 
 Mote is under active development, and its support is tracked for each attribute
 and output format. The implementation comprises some 57,000 lines of Rust and
-some 860 tests; the language is described in 37 specification chapters, and
-the support for each of 65 directives is inventoried against the OOXML
+some 870 tests; the language is described in 37 specification chapters, and
+the support for each of 66 directives is inventoried against the OOXML
 standards. The exports of Word and PowerPoint for 114 cases and 72 probes are
 recorded in the repository, and the native layout is compared with them line by
 line, as the [office comparison](tests/office/README.md) describes. Complex-script

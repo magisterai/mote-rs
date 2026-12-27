@@ -31,6 +31,16 @@ struct Writer<'page, 'fonts> {
     state: &'page mut DocumentState,
 }
 
+/// The parts of a document that are not all text, and what is planned of them.
+pub(super) struct Planned<'parts> {
+    pub parts: &'parts [Section],
+    /// The pages of the parts without a body.
+    pub pages: Pages,
+    /// What lies behind the pages of the others, for each part that has it.
+    pub backdrops: &'parts [Option<Section>],
+    pub backgrounds: Pages,
+}
+
 impl Pages {
     pub fn plan(
         document: &Document,
@@ -55,6 +65,15 @@ impl Pages {
             .map_err(Error::Unsupported)?;
         let mut warnings = deck.warnings;
         warnings.extend(images.warnings.iter().cloned());
+        if deck
+            .slides
+            .iter()
+            .any(|slide| !slide.metadata.notes.is_empty())
+        {
+            warnings.push(
+                "DOCX leaves out speaker notes, for which a page of Word has no place".into(),
+            );
+        }
         Ok(Self {
             slides: deck.slides.into_iter(),
             theme: deck.theme,

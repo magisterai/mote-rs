@@ -126,28 +126,40 @@ pub fn emit_with_fonts(
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
-    let parts = crate::presentation::pages::parts(document);
-    let mut pages = parts
-        .as_deref()
-        .map(|parts| {
-            let numbers =
-                crate::render::page_numbers(document, parts, resolver, source_name, fonts)
-                    .map_err(|error| Error::Unsupported(error.to_string()))?;
+    let whole = crate::presentation::pages::sections(document);
+    let divided = crate::presentation::pages::parts(document);
+    let parts = divided.as_deref().unwrap_or(&whole);
+    let backdrops = crate::presentation::pages::backdrops(document, parts);
+    let stated: Vec<_> = backdrops.iter().flatten().cloned().collect();
+    let mut planned = None;
+    if divided.is_some() || !stated.is_empty() {
+        let (numbers, total) =
+            crate::render::page_numbers(document, parts, resolver, source_name, fonts)
+                .map_err(|error| Error::Unsupported(error.to_string()))?;
+        let mut plan = |parts: &[crate::model::Section], numbers: &[usize]| {
+            let numbers = (numbers, total);
             pages::Pages::plan(
                 document,
                 parts,
-                (&numbers.0, numbers.1),
+                numbers,
                 &mut measurer,
                 resolver,
                 source_name,
             )
-        })
-        .transpose()?;
-    let planned = parts.as_deref().zip(pages.as_mut());
-    let body = document::write_document(document, planned, &mut measurer, &styles, &mut state)?;
-    if let Some(pages) = pages {
-        state.resources.warnings.extend(pages.warnings);
+        };
+        planned = Some(pages::Planned {
+            parts,
+            pages: plan(parts, &numbers)?,
+            backdrops: &backdrops,
+            backgrounds: plan(&stated, &[])?,
+        });
     }
+    if let Some(planned) = &mut planned {
+        let warnings = &mut state.resources.warnings;
+        warnings.append(&mut planned.pages.warnings);
+        warnings.append(&mut planned.backgrounds.warnings);
+    }
+    let body = document::write_document(document, planned, &mut measurer, &styles, &mut state)?;
     notes::write_parts(&styles, &mut state)?;
     comments::write_part(&styles, &mut state)?;
     let bytes = package::write(
