@@ -69,7 +69,9 @@ size and the color of `Normal`, or else `default_font` and `default_size`, are t
 of its paragraphs and lists, of the labels of its charts and of the text of its
 boxes and shapes; its headings take the font of `Heading1`. PPTX states them as the
 fonts and the text color of its theme. Text without a stated size has 18 points, and
-the headings of the first three levels have 36, 28 and 24.
+the headings of the first three levels have 36, 28 and 24. In the stack, a heading
+stands as far above the text below it as one piece above another, unless the heading or
+its style states a spacing.
 
 Where no style states a font or a color, a source that also has text with a body gives
 its other pages the look of that text, Helvetica in black, so that a cover matches its

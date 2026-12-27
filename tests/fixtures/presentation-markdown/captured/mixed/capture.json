@@ -62,16 +62,16 @@
       "sha256": "c7d48b1e3d2ebf07e0ca612b7d677e3e7e81769d020b0411b580e5f1cd8f268c"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/76ffaeea092c68c57fd781def88421c42d60b5bcc1e8cd40e1d218f03bb8ed23.xml",
-      "sha256": "76ffaeea092c68c57fd781def88421c42d60b5bcc1e8cd40e1d218f03bb8ed23"
+      "path": "captured/parts/10d4697f7c246ed0b430a6fdc8bb93c3e730b8eedd7ee92e2756c8cbd6873b0d.xml",
+      "sha256": "10d4697f7c246ed0b430a6fdc8bb93c3e730b8eedd7ee92e2756c8cbd6873b0d"
     },
     "ppt/slides/slide2.xml": {
-      "path": "captured/parts/09de4c06f719e027153754028c61bbbc030c3dde4a7ce5cf1201ebb500f43489.xml",
-      "sha256": "09de4c06f719e027153754028c61bbbc030c3dde4a7ce5cf1201ebb500f43489"
+      "path": "captured/parts/d262b28197b3aaa2de6aa470799300979e451b0a95993add1af27598abf38385.xml",
+      "sha256": "d262b28197b3aaa2de6aa470799300979e451b0a95993add1af27598abf38385"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/e273c3023830be8d7770634fd2dcd3c8af9c62d62ffe311d16d4346551da9ab2.xml",
-      "sha256": "e273c3023830be8d7770634fd2dcd3c8af9c62d62ffe311d16d4346551da9ab2"
+      "path": "captured/parts/61800a264e4ea80b94e23e77ae0c601310214442c34fcb95f4f18d7cb73ef1dd.xml",
+      "sha256": "61800a264e4ea80b94e23e77ae0c601310214442c34fcb95f4f18d7cb73ef1dd"
     },
     "ppt/tableStyles.xml": {
       "path": "captured/parts/eeab2b2783c9f2d1cb550147000113548dcf41147afd9c795ab5e566159eefce.xml",
@@ -86,10 +86,10 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "b312410e8d3397718635089aed6e2a0f48307e788d10a92bbf2c3e2b6923bcb9",
+  "geometry_sha256": "400baf2faf2501cafdc38e7c38eb531548610d8dd53e408867b36af2bf0c3c4a",
   "native_png_files": {
-    "reference-1.png": "66545a5d4b1e2167c45b913bba5fc3f9146cd7c130401ee44c8a248eae42f006",
-    "reference-2.png": "492e01bf629e6c38a139d114ca69936c37511dc9d8d1dbc22b7efe7ed9829cf2",
-    "reference-3.png": "5e5d1989092fb02edd99b6e237a144a70fec4f3c8c2324e859e36034ddf48d72"
+    "reference-1.png": "483e35f7cff141f4a19a0863f06f5b943494893da2abb3934cd3a9c7cda94c37",
+    "reference-2.png": "c05d7dd9d03ea30e0d18ba561c044998a04dd72968d6677c8669f5543ec5d33e",
+    "reference-3.png": "7ab7de2a9dadf0c0c9b20681f12c9d8eedc8eca8264dd5694df054d44ef5e4d4"
   }
 }

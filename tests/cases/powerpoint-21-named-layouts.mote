@@ -63,7 +63,7 @@
 ]
 
 #section(layout = "title_and_content")[
-  #notes[The title and content slots should align to the ordinary automatic-layout margins.]
+  #notes[The title and content slots should stand above the footer.]
   #box(slot = "title", margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(34), bold = true)[Title And Content]
   ]
@@ -80,13 +80,13 @@
 ]
 
 #section(layout = "section_header", background = "#172033")[
-  #notes[Slide metadata overrides the deck defaults on a layout-backed slide.]
+  #notes[A section with a layout may still state its own background and footer.]
   #footer[]
   #box(slot = "title", alignment = "center", vertical_alignment = "middle")[
     #span(font = "display", size = pt(42), bold = true, color = "#ffffff")[A deliberate section transition]
   ]
   #box(slot = "subtitle", alignment = "center", vertical_alignment = "middle")[
-    #span(size = pt(20), color = "#93c5fd")[Background, footer, and numbering still obey slide precedence.]
+    #span(size = pt(20), color = "#93c5fd")[This section has a background of its own, and no footer.]
   ]
 ]
 
@@ -172,12 +172,12 @@
 ]
 
 #section(layout = "evidence_pair")[
-  #notes[This custom layout inherits title and left slots, removes right, adds a typed chart slot, and supplies slide-level metadata.]
+  #notes[This custom layout inherits title and left slots, removes right, adds a typed chart slot, and supplies a background.]
   #box(slot = "title")[Derived Layout: Evidence Pair]
   #box(slot = "left")[
     #span(size = pt(20), bold = true, color = "#0e7490")[Inherited and refined]
     #line_break()
-    #span(size = pt(17))[The title and narrative retain the built-in two-column geometry. The layout supplies styling, a background, and a different footer.]
+    #span(size = pt(17))[The title and narrative retain the built-in two-column geometry. The layout supplies the styling and the background.]
   ]
   #box(slot = "evidence")[
     #chart(

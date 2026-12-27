@@ -13,8 +13,8 @@
 ]
 
 #section(background = "#f8fafc")[
-  #footer[May 2026 #page_number()]
-  # Slide Overrides
+  #footer[May 2026 · Slide #page_number()]
+  # A Section With Its Own Footer
 
-  The footer is suppressed here while the fixed date remains visible.
+  This section states another background and another footer than the document.
 ]

@@ -21,7 +21,7 @@ Cases may deliberately exercise unsupported values; inspect their warning manife
 | `powerpoint-plain-markdown-deck` | Presentation | 2 | [plain markdown deck](powerpoint-01-plain-markdown-deck.mote) |
 | `powerpoint-explicit-boxes` | Presentation | 1 | [explicit boxes](powerpoint-02-explicit-boxes.mote) |
 | `powerpoint-slide-features-links` | Presentation | 2 | [slide features links](powerpoint-03-slide-features-links.mote) |
-| `powerpoint-standard-auto-layout` | Presentation | 2 | [standard auto layout](powerpoint-14-standard-auto-layout.mote) |
+| `powerpoint-standard-stacked-content` | Presentation | 2 | [standard stacked content](powerpoint-14-standard-stacked-content.mote) |
 | `powerpoint-markdown-core` | Presentation | 3 | [markdown core](powerpoint-23-markdown-core.mote) |
 | `powerpoint-default-style` | Presentation | 3 | [default style](powerpoint-27-default-style.mote) |
 
@@ -126,7 +126,7 @@ Cases may deliberately exercise unsupported values; inspect their warning manife
 | `word-image-content` | Document | 3 | [image content](word-76-image-content.mote) |
 | `word-shape-outlines` | Document | 2 | [shape outlines](word-77-shape-outlines.mote) |
 | `powerpoint-shapes-lines` | Presentation | 2 | [shapes lines](powerpoint-07-shapes-lines.mote) |
-| `powerpoint-theme-text-tables-charts` | Presentation | 1 | [theme text tables charts](powerpoint-09-theme-text-tables-charts.mote) |
+| `powerpoint-text-tables-charts` | Presentation | 1 | [text tables charts](powerpoint-09-text-tables-charts.mote) |
 | `powerpoint-chart-properties` | Presentation | 3 | [chart properties](powerpoint-10-chart-properties.mote) |
 | `powerpoint-chart-exhaustive` | Presentation | 10 | [chart exhaustive](powerpoint-11-chart-exhaustive.mote) |
 | `powerpoint-chart-defaults` | Presentation | 2 | [chart defaults](powerpoint-12-chart-defaults.mote) |

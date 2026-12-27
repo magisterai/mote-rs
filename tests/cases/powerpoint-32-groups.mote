@@ -37,7 +37,7 @@
 
   #box(position = { x = inch(7.2), y = inch(3.4), width = inch(5.4), height = inch(2.0) },
        text = { size = pt(16), color = "#334155" })[
-    The flow is a second group, and its connector a group within it. A group
-    leaves every object where its own position puts it.
+    The flow is a second group, and its connector a group within it. The parts
+    are measured from the corner of the group, here that of the slide.
   ]
 ]

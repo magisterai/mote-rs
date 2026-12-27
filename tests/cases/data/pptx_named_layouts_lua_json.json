@@ -9,7 +9,6 @@
     "name": "json_evidence",
     "based_on": "blank",
     "background": "#faf5ff",
-    "footer": "Layout metadata loaded from JSON",
     "title": {
       "name": "title",
       "kind": "text",
@@ -39,7 +38,7 @@
   "slide": {
     "title": "Lua And JSON Drive A Typed Layout",
     "kicker": "One source, three independent outputs",
-    "summary": "JSON supplies slot names, types, geometry, colors, margins, and layout-level metadata. Lua reshapes row-oriented values into an editable chart while native PDF and PNG paint the same resolved slide.",
+    "summary": "JSON supplies slot names, types, geometry, colors, margins, and the background of the layout. Lua reshapes row-oriented values into an editable chart while native PDF and PNG paint the same resolved slide.",
     "chart_title": "Resolved Objects By Output",
     "series_name": "Objects",
     "series": [

@@ -8,7 +8,8 @@ content using `box(slot="name")[...]`, without repeating its position.
 
 ## Built-in layouts
 
-Built-ins adapt to the size of the page. Their slots use shrinking text
+Built-ins adapt to the size of the page, and end 60 points above its lower edge, where
+the footer stands. Their slots use shrinking text
 fit by default. All built-in slots are optional: an omitted slot emits no object.
 
 | Layout | Slots in output order |

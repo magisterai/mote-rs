@@ -9,7 +9,8 @@ pub(super) fn layouts([width, height]: [i64; 2]) -> BTreeMap<String, Layout> {
     let content_left = 50.4;
     let content_top = 100.8;
     let content_width = width - 100.8;
-    let content_height = height - 136.8;
+    // The slots end above a footer that stands where a document has it.
+    let content_height = height - content_top - 60.0;
     let title = [content_left, 28.8, content_width, 57.6];
     let content = [content_left, content_top, content_width, content_height];
     let gap = width * 0.025;

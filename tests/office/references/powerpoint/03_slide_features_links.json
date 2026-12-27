@@ -1,5 +1,5 @@
 {
-  "package_sha256": "473b7aea0fdcf692cace13b2120ae97cd578179da3988ce7f6870f28227a34fe",
+  "package_sha256": "9225ec7455b05b85e5b5a77a32de2244cdf8b7111907ea974be3ece3a0da0f12",
   "pages": [
     {
       "height": 540.0,
@@ -10,27 +10,27 @@
           "x": 72.0
         },
         {
-          "baseline": 132.0,
+          "baseline": 138.96,
           "text": "Review the dashboard before the meeting.",
           "x": 72.0
         },
         {
-          "baseline": 164.64,
+          "baseline": 171.84,
           "text": "Owner",
           "x": 79.2
         },
         {
-          "baseline": 164.64,
+          "baseline": 171.84,
           "text": "Status",
           "x": 657.51
         },
         {
-          "baseline": 193.44,
+          "baseline": 200.64,
           "text": "Product",
           "x": 79.2
         },
         {
-          "baseline": 193.44,
+          "baseline": 200.64,
           "text": "Ready",
           "x": 659.87
         },
@@ -47,17 +47,17 @@
       "lines": [
         {
           "baseline": 104.88,
-          "text": "Slide Overrides",
+          "text": "A Section W ith Its Own Footer",
           "x": 72.0
         },
         {
-          "baseline": 132.0,
-          "text": "The footer is suppressed here while the fixed date remains visible.",
+          "baseline": 138.96,
+          "text": "This section states another background and another footer than the document.",
           "x": 72.0
         },
         {
           "baseline": 498.96,
-          "text": "May 2026 2",
+          "text": "May 2026 · Slide 2",
           "x": 72.0
         }
       ],

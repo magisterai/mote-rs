@@ -29,6 +29,7 @@
     outline = "M 0 0 L 1 0 L 0.8 1 L 0 1 Z")[Turned and flipped]
   #shape(name = "slanted", position = { x = inch(0.4), y = inch(4.6), width = inch(2.4), height = inch(1.6) },
     fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) },
+    text = { size = pt(16), alignment = "center", vertical_alignment = "center", margin = { left = inch(0.4), right = inch(0.4) } },
     outline = "M 0.2 0 L 1 0 L 0.8 1 L 0 1 Z")[Joined by its sides]
   #shape(name = "next", position = { x = inch(5.0), y = inch(4.6), width = inch(2.0), height = inch(1.2) },
     fill = "#dbeafe",
@@ -46,7 +47,7 @@
 #section[
   #shape(position = { x = inch(0), y = inch(0), width = inch(4.4), height = inch(7.5) },
     fill = "#003a70",
-    text = { color = "#ffffff", size = pt(20), vertical_alignment = "bottom", margin = { left = inch(0.4), bottom = inch(0.4) } },
+    text = { color = "#ffffff", size = pt(20), vertical_alignment = "bottom", margin = { left = inch(0.4), right = inch(1.4), bottom = inch(0.4) } },
     outline = "M 0 0 H 1 L 0.7 1 H 0 Z")[A panel over the height of the slide]
   #shape(position = { x = inch(0.4), y = inch(0.5), width = inch(2.6), height = inch(1.2) },
     fill = "#f59e0b",

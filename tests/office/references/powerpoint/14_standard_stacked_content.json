@@ -1,0 +1,133 @@
+{
+  "package_sha256": "6023986d8034cbee774cc487d5704b4f50d7f8e21d79309cf3a509ebb158c3bf",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 104.88,
+          "text": "Content Is Stacked W ithin The",
+          "x": 72.0
+        },
+        {
+          "baseline": 148.08,
+          "text": "Margins",
+          "x": 72.0
+        },
+        {
+          "baseline": 181.92,
+          "text": "A slide of 10 by 7.5 inches has narrower lines than a wide one. This",
+          "x": 72.0
+        },
+        {
+          "baseline": 203.04,
+          "text": "deliberately long sentence must wrap before the right margin.",
+          "x": 72.0
+        },
+        {
+          "baseline": 236.64,
+          "text": "W orkstream",
+          "x": 79.2
+        },
+        {
+          "baseline": 236.64,
+          "text": "Current state",
+          "x": 271.2
+        },
+        {
+          "baseline": 236.64,
+          "text": "Next decision",
+          "x": 463.2
+        },
+        {
+          "baseline": 265.44,
+          "text": "Document layout",
+          "x": 79.2
+        },
+        {
+          "baseline": 265.44,
+          "text": "Stable",
+          "x": 271.2
+        },
+        {
+          "baseline": 265.44,
+          "text": "Preserve parity",
+          "x": 463.2
+        },
+        {
+          "baseline": 294.24,
+          "text": "Slide layout",
+          "x": 79.2
+        },
+        {
+          "baseline": 294.24,
+          "text": "Stacked",
+          "x": 271.2
+        },
+        {
+          "baseline": 294.24,
+          "text": "Verify 4:3 geometry",
+          "x": 463.2
+        },
+        {
+          "baseline": 323.04,
+          "text": "Review catalogue",
+          "x": 79.2
+        },
+        {
+          "baseline": 323.04,
+          "text": "Automated",
+          "x": 271.2
+        },
+        {
+          "baseline": 323.04,
+          "text": "Inspect meaningful",
+          "x": 463.2
+        },
+        {
+          "baseline": 343.92,
+          "text": "differences",
+          "x": 463.2
+        },
+        {
+          "baseline": 498.96,
+          "text": "Mote standard-slide geometry 1",
+          "x": 72.0
+        }
+      ],
+      "width": 720.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 104.88,
+          "text": "Text And Pictures Follow One Another",
+          "x": 72.0
+        },
+        {
+          "baseline": 138.96,
+          "text": "• Titles, prose, lists and pictures keep their order.",
+          "x": 90.0
+        },
+        {
+          "baseline": 160.08,
+          "text": "• The footer stands below them, in the margin.",
+          "x": 90.0
+        },
+        {
+          "baseline": 181.92,
+          "text": "• A picture has its own size, and none covers another.",
+          "x": 90.0
+        },
+        {
+          "baseline": 498.96,
+          "text": "Mote standard-slide geometry 2",
+          "x": 72.0
+        }
+      ],
+      "width": 720.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

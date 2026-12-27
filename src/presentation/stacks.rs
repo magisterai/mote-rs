@@ -355,7 +355,10 @@ pub(super) fn page(
                 output.push(node);
                 continue;
             }
-            Part::Piece(piece) => piece,
+            Part::Piece(mut piece) => {
+                part_headings(&mut piece, measures.document);
+                piece
+            }
         };
         let (object, taken) = match piece.as_slice() {
             [Content::Element(drawing)] if crate::drawings::flows(drawing) => {
@@ -418,6 +421,46 @@ pub(super) fn page(
         warnings.push("the content of a page exceeds its margins; begin another page with +++, or make it shorter".into());
     }
     Ok(output)
+}
+
+/// Parts a heading from the text below it as far as one piece from another, unless
+/// the heading or its style says how far.
+fn part_headings(piece: &mut [Content], document: &Document) {
+    let states = |properties: &Properties| {
+        ["spacing", "spacing_after"]
+            .iter()
+            .any(|name| properties.contains_key(*name))
+    };
+    let styles = crate::layout::LayoutStyleResolver::for_drawing_text(document);
+    let Some((_, above)) = piece.split_last_mut() else {
+        return;
+    };
+    for node in above {
+        let Content::Element(heading) = node else {
+            continue;
+        };
+        if heading.kind != ElementKind::Heading || states(&heading.attributes) {
+            continue;
+        }
+        let level = text(&heading.attributes, "level");
+        let own = text(&heading.attributes, "style");
+        let name = if own.is_empty() {
+            format!("Heading{}", if level.is_empty() { "1" } else { &level })
+        } else {
+            own
+        };
+        let is_stated = document.find_style(&name).is_some_and(|(_, style)| {
+            states(&style.properties) || object(&style.properties, "paragraph").is_some_and(states)
+        });
+        let inherited = styles.drawing_paragraph(&Default::default(), &heading.attributes, &name);
+        if !is_stated && inherited.spacing_after == 0.0 {
+            let gap = Value::Length {
+                value: PIECE_GAP as f64 / 12700.0,
+                unit: crate::model::Unit::Point,
+            };
+            heading.attributes.insert("spacing_after".into(), gap);
+        }
+    }
 }
 
 /// Gives a box the height of its text, from a place and at a width.

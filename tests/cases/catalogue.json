@@ -716,10 +716,10 @@
     "required_fonts": []
   },
   {
-    "identifier": "powerpoint-theme-text-tables-charts",
+    "identifier": "powerpoint-text-tables-charts",
     "application": "powerpoint",
-    "name": "09_theme_text_tables_charts",
-    "source": "powerpoint-09-theme-text-tables-charts.mote",
+    "name": "09_text_tables_charts",
+    "source": "powerpoint-09-text-tables-charts.mote",
     "group": "media",
     "evaluation": "static",
     "pages": 1,
@@ -766,10 +766,10 @@
     "required_fonts": []
   },
   {
-    "identifier": "powerpoint-standard-auto-layout",
+    "identifier": "powerpoint-standard-stacked-content",
     "application": "powerpoint",
-    "name": "14_standard_auto_layout",
-    "source": "powerpoint-14-standard-auto-layout.mote",
+    "name": "14_standard_stacked_content",
+    "source": "powerpoint-14-standard-stacked-content.mote",
     "group": "fundamentals",
     "evaluation": "static",
     "pages": 2,

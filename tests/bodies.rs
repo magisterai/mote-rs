@@ -548,3 +548,64 @@ fn content_that_needs_a_text_does_not_stop_a_page() {
         mote::pptx::emit(&document).unwrap();
     }
 }
+
+#[test]
+fn a_heading_stands_apart_from_the_text_below_it_unless_its_style_says_how_far() {
+    let distance = |declarations: &str| {
+        let source =
+            format!("#document(body=false)\n{declarations}\n# Title\n\nText\n\n## Smaller\n\nMore");
+        let (plan, _) = planned(&source);
+        let baselines: Vec<_> = plan.pages[0]
+            .text_lines()
+            .map(|line| line.baseline)
+            .collect();
+        [baselines[1] - baselines[0], baselines[3] - baselines[2]]
+    };
+    let stated = |after: &str| {
+        let style = |level| {
+            format!("#style(name='Heading{level}',paragraph={{spacing={{after=pt({after})}}}})\n")
+        };
+        distance(&(style(1) + &style(2)))
+    };
+    let (usual, none, wide) = (distance(""), stated("0"), stated("20"));
+    for index in 0..2 {
+        assert!(
+            (usual[index] - none[index] - 7.2).abs() < 0.6,
+            "{usual:?} {none:?}"
+        );
+        assert!(
+            (wide[index] - none[index] - 20.0).abs() < 0.6,
+            "{wide:?} {none:?}"
+        );
+    }
+}
+
+#[test]
+fn a_footer_stands_below_the_slots_of_every_layout() {
+    for (layout, slot) in [
+        ("title_and_content", "content"),
+        ("two_column", "right"),
+        ("comparison", "left"),
+        ("image_and_caption", "caption"),
+        ("chart_and_caption", "caption"),
+    ] {
+        for size in ["16:9", "4:3"] {
+            let source = format!(
+                "#document(body=false,page={{size='{size}'}})\n#footer[Footer]\n#section(layout='{layout}')[#box(slot='{slot}',vertical_alignment='bottom')[Last]]"
+            );
+            let (plan, warnings) = planned(&source);
+            assert!(warnings.is_empty(), "{warnings:?}");
+            let bottom = |text: &str| {
+                let mut lines = plan.pages[0].text_lines();
+                let line = lines
+                    .find(|line| line.fragments[0].text.contains(text))
+                    .unwrap();
+                [line.baseline - line.height, line.baseline]
+            };
+            assert!(
+                bottom("Last")[1] + 4.0 < bottom("Footer")[0],
+                "{layout} {size}"
+            );
+        }
+    }
+}

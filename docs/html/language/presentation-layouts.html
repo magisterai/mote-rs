@@ -49,7 +49,8 @@
 rectangle with a content type and default box properties. The slide supplies
 content using <code>box(slot="name")[...]</code>, without repeating its position.</p>
 <h2 id="built-in-layouts">Built-in layouts<a class="anchor" href="#built-in-layouts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>Built-ins adapt to the size of the page. Their slots use shrinking text
+<p>Built-ins adapt to the size of the page, and end 60 points above its lower edge, where
+the footer stands. Their slots use shrinking text
 fit by default. All built-in slots are optional: an omitted slot emits no object.</p>
 <div class="table-wrap"><table><thead><tr><th>Layout</th><th>Slots in output order</th></tr></thead><tbody>
 <tr><td><code>blank</code></td><td>None</td></tr>
@@ -188,7 +189,8 @@ content using `box(slot="name")[...]`, without repeating its position.
 
 ## Built-in layouts
 
-Built-ins adapt to the size of the page. Their slots use shrinking text
+Built-ins adapt to the size of the page, and end 60 points above its lower edge, where
+the footer stands. Their slots use shrinking text
 fit by default. All built-in slots are optional: an omitted slot emits no object.
 
 | Layout | Slots in output order |

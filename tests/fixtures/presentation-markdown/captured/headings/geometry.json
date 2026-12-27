@@ -72,7 +72,7 @@
         72.0,
         72.0,
         816.0,
-        43.2
+        50.4
       ],
       "kind": "text",
       "line": {
@@ -101,51 +101,51 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "kind": "text",
       "line": {
         "fragments": [
           {
             "advance": 17.01,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "A ",
             "x": 72.0
           },
           {
             "advance": 87.048,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "paragraph ",
             "x": 89.01
           },
           {
             "advance": 35.028,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "and ",
             "x": 176.058
           },
           {
             "advance": 15.012,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "a ",
             "x": 211.086
           },
           {
             "advance": 27.0,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "list.",
             "x": 226.098
           }
         ],
         "height": 21.599999999999998,
-        "top": 115.0,
+        "top": 122.0,
         "width": 181.098,
         "x": 72.0
       }
@@ -153,48 +153,48 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "kind": "text",
       "line": {
         "fragments": [
           {
             "advance": 6.3,
-            "baseline": 153.0,
+            "baseline": 160.0,
             "size": 18.0,
             "text": "•",
             "x": 72.0
           },
           {
             "advance": 34.992,
-            "baseline": 153.0,
+            "baseline": 160.0,
             "size": 18.0,
             "text": "First",
             "x": 90.0
           }
         ],
         "height": 21.599999999999998,
-        "top": 136.6,
+        "top": 143.6,
         "width": 52.992,
         "x": 72.0
       }
     },
     {
-      "baseline": 174.832,
+      "baseline": 181.832,
       "checked": true,
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "font_size": 18.0,
       "kind": "marker",
       "slot": [
         72.0,
-        158.2,
+        165.2,
         18.0,
         21.599999999999998
       ]
@@ -202,23 +202,23 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "kind": "text",
       "line": {
         "fragments": [
           {
             "advance": 61.038,
-            "baseline": 175.0,
+            "baseline": 182.0,
             "size": 18.0,
             "text": "Second",
             "x": 95.00399999999999
           }
         ],
         "height": 21.599999999999998,
-        "top": 158.2,
+        "top": 165.2,
         "width": 84.042,
         "x": 72.0
       }
@@ -226,37 +226,37 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "kind": "text",
       "line": {
         "fragments": [
           {
             "advance": 28.0,
-            "baseline": 206.0,
+            "baseline": 213.0,
             "size": 28.0,
             "text": "A ",
             "x": 72.0
           },
           {
             "advance": 105.84,
-            "baseline": 206.0,
+            "baseline": 213.0,
             "size": 28.0,
             "text": "smaller ",
             "x": 100.0
           },
           {
             "advance": 107.352,
-            "baseline": 206.0,
+            "baseline": 213.0,
             "size": 28.0,
             "text": "heading",
             "x": 205.84
           }
         ],
         "height": 33.6,
-        "top": 179.79999999999998,
+        "top": 186.79999999999998,
         "width": 241.192,
         "x": 72.0
       }
@@ -264,51 +264,51 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
-        120.0
+        127.2
       ],
       "kind": "text",
       "line": {
         "fragments": [
           {
             "advance": 34.002,
-            "baseline": 230.0,
+            "baseline": 244.0,
             "size": 18.0,
             "text": "Still ",
             "x": 72.0
           },
           {
             "advance": 25.02,
-            "baseline": 230.0,
+            "baseline": 244.0,
             "size": 18.0,
             "text": "on ",
             "x": 106.00200000000001
           },
           {
             "advance": 30.024,
-            "baseline": 230.0,
+            "baseline": 244.0,
             "size": 18.0,
             "text": "the ",
             "x": 131.022
           },
           {
             "advance": 49.014,
-            "baseline": 230.0,
+            "baseline": 244.0,
             "size": 18.0,
             "text": "same ",
             "x": 161.046
           },
           {
             "advance": 42.012,
-            "baseline": 230.0,
+            "baseline": 244.0,
             "size": 18.0,
             "text": "slide.",
             "x": 210.06
           }
         ],
         "height": 21.599999999999998,
-        "top": 213.39999999999998,
+        "top": 227.59999999999997,
         "width": 180.072,
         "x": 72.0
       }
@@ -330,7 +330,7 @@
         72.0,
         72.0,
         816.0,
-        43.2
+        50.4
       ],
       "kind": "text",
       "line": {
@@ -359,7 +359,7 @@
     {
       "clip": [
         72.0,
-        115.0,
+        122.0,
         816.0,
         21.6
       ],
@@ -368,21 +368,21 @@
         "fragments": [
           {
             "advance": 44.01,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "Final ",
             "x": 72.0
           },
           {
             "advance": 87.048,
-            "baseline": 132.0,
+            "baseline": 139.0,
             "size": 18.0,
             "text": "paragraph.",
             "x": 116.00999999999999
           }
         ],
         "height": 21.599999999999998,
-        "top": 115.0,
+        "top": 122.0,
         "width": 131.058,
         "x": 72.0
       }

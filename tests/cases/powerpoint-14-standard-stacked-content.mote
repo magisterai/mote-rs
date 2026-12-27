@@ -1,0 +1,22 @@
+#document(body = false, page = { size = "4:3" }, background = "#ffffff")
+#footer[Mote standard-slide geometry #page_number()]
+
+# Content Is Stacked Within The Margins
+
+A slide of 10 by 7.5 inches has narrower lines than a wide one. This deliberately long sentence must wrap before the right margin.
+
+| Workstream | Current state | Next decision |
+| --- | --- | --- |
+| Document layout | Stable | Preserve parity |
+| Slide layout | Stacked | Verify 4:3 geometry |
+| Review catalogue | Automated | Inspect meaningful differences |
+
++++
+
+# Text And Pictures Follow One Another
+
+- Titles, prose, lists and pictures keep their order.
+- The footer stands below them, in the margin.
+- A picture has its own size, and none covers another.
+
+![Mote reference mark](assets/mote-logo.png)

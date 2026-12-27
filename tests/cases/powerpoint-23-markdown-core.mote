@@ -30,7 +30,7 @@ This deck starts from markdown. Text should be editable, and the body should ali
 
 1. Start from markdown.
 2. Add progressive defaults.
-   - Footer
-   - Date
-   - Slide number
+   - Styles
+   - A footer
+   - Page numbers
 3. Switch to explicit boxes when composition matters.

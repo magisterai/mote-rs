@@ -1,5 +1,5 @@
 {
-  "package_sha256": "24a874dfb2623c5017fc8db972d4185a2af70a23ef2a47e534ca0650c1feccd1",
+  "package_sha256": "2ca23b5a22b6676c9f1ba6651a323a14fe0a22d89beaf49f1bffbdad701316a0",
   "pages": [
     {
       "height": 540.0,
@@ -80,9 +80,14 @@
           "x": 770.2
         },
         {
-          "baseline": 348.24,
-          "text": "Joined by its sides",
-          "x": 28.8
+          "baseline": 384.48,
+          "text": "Joined by its",
+          "x": 73.43
+        },
+        {
+          "baseline": 403.68,
+          "text": "sides",
+          "x": 96.82
         }
       ],
       "width": 960.0
@@ -92,12 +97,12 @@
       "lines": [
         {
           "baseline": 481.2,
-          "text": "A panel over the height of the",
+          "text": "A panel over the",
           "x": 28.8
         },
         {
           "baseline": 505.2,
-          "text": "slide",
+          "text": "height of the slide",
           "x": 28.8
         }
       ],

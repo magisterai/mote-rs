@@ -60,8 +60,8 @@
       "sha256": "6dc5d01625493370660a5a7f0d9197ffbf91b9b50fe15702a96884876c7745e0"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/89d9fcf9b6653dc86d666f6eb212f18af1e227d13fa2a287b399946c251604f0.xml",
-      "sha256": "89d9fcf9b6653dc86d666f6eb212f18af1e227d13fa2a287b399946c251604f0"
+      "path": "captured/parts/c28401def1a594114c4fa4b67b0e165aba944de7cac0b2bdf11ab88d564471a7.xml",
+      "sha256": "c28401def1a594114c4fa4b67b0e165aba944de7cac0b2bdf11ab88d564471a7"
     },
     "ppt/slides/slide2.xml": {
       "path": "captured/parts/4b060b5f5b2a59fc6c95e99414422ef3a9a8d3b2b6e63b995fc1a0aec9ee2cef.xml",
@@ -87,7 +87,7 @@
   "pages": [
     {
       "path": "reference-1.png",
-      "sha256": "39d38a5dc296e1cf864506ac53ae24fe91252b192eedaa32e125d971af41c2a3",
+      "sha256": "b72cd98b3e6d8ad085fe2207057939a9a5b060c30c9bb07f5b886ecaba56a5ad",
       "maximum": 47,
       "mean": 0.771,
       "outliers": 0

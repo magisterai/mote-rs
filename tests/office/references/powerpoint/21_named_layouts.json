@@ -1,5 +1,5 @@
 {
-  "package_sha256": "1184a35c0c1594b8a5250f07db2e089b3f839c912b351ef1c9f633a5210a7e47",
+  "package_sha256": "7cb829352a590936b0de159e73eb7498be73a573d0e05901f89791d09980c6fa",
   "pages": [
     {
       "height": 540.0,
@@ -84,8 +84,8 @@
         },
         {
           "baseline": 302.88,
-          "text": "Background, footer, and numbering still obey slide precedence.",
-          "x": 208.88
+          "text": "This section has a background of its own, and no footer.",
+          "x": 242.44
         }
       ],
       "width": 960.0
@@ -145,27 +145,27 @@
           "x": 50.4
         },
         {
-          "baseline": 129.6,
+          "baseline": 128.16,
           "text": "Before",
           "x": 230.76
         },
         {
-          "baseline": 129.6,
+          "baseline": 128.16,
           "text": "After",
           "x": 679.52
         },
         {
-          "baseline": 186.96,
+          "baseline": 184.32,
           "text": "Manual coordinates repeated on every slide.",
           "x": 66.4
         },
         {
-          "baseline": 186.96,
+          "baseline": 184.32,
           "text": "Named slots carry shared geometry and remain",
           "x": 508.0
         },
         {
-          "baseline": 207.84,
+          "baseline": 205.2,
           "text": "explicitly overridable.",
           "x": 508.0
         },
@@ -186,7 +186,7 @@
           "x": 50.4
         },
         {
-          "baseline": 478.56,
+          "baseline": 456.72,
           "text": "The complete image stays centered above a separate editable caption.",
           "x": 237.75
         },
@@ -217,67 +217,67 @@
           "x": 56.9
         },
         {
-          "baseline": 152.88,
+          "baseline": 151.2,
           "text": "11",
           "x": 756.49
         },
         {
-          "baseline": 184.8,
+          "baseline": 181.44,
           "text": "10",
           "x": 56.9
         },
         {
-          "baseline": 229.92,
+          "baseline": 223.44,
           "text": "8",
           "x": 61.71
         },
         {
-          "baseline": 243.12,
+          "baseline": 234.96,
           "text": "7",
           "x": 484.31
         },
         {
-          "baseline": 275.04,
+          "baseline": 265.2,
           "text": "6",
           "x": 61.71
         },
         {
-          "baseline": 319.92,
+          "baseline": 306.96,
           "text": "4",
           "x": 61.71
         },
         {
-          "baseline": 333.12,
+          "baseline": 318.48,
           "text": "3",
           "x": 209.72
         },
         {
-          "baseline": 365.04,
+          "baseline": 348.72,
           "text": "2",
           "x": 61.71
         },
         {
-          "baseline": 410.16,
+          "baseline": 390.48,
           "text": "0",
           "x": 61.71
         },
         {
-          "baseline": 421.92,
+          "baseline": 402.24,
           "text": "Draft",
           "x": 202.33
         },
         {
-          "baseline": 421.92,
+          "baseline": 402.24,
           "text": "Review",
           "x": 472.89
         },
         {
-          "baseline": 421.92,
+          "baseline": 402.24,
           "text": "Published",
           "x": 741.86
         },
         {
-          "baseline": 478.56,
+          "baseline": 456.72,
           "text": "One slot owns chart geometry; another owns the editable explanatory line.",
           "x": 225.35
         },
@@ -339,12 +339,12 @@
         },
         {
           "baseline": 174.72,
-          "text": "geometry. The layout supplies styling, a background,",
+          "text": "geometry. The layout supplies the styling and the",
           "x": 66.4
         },
         {
           "baseline": 194.88,
-          "text": "and a different footer.",
+          "text": "background.",
           "x": 66.4
         },
         {

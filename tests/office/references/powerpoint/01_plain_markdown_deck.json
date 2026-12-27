@@ -1,5 +1,5 @@
 {
-  "package_sha256": "fa94b1a489a8ee3e0481ad255aadb0f0c1e722774b9650bd285372e0f6ceafda",
+  "package_sha256": "8bc663261b9d96ee4efc9825ed6949e1ef5a137264d100f35afd5041df30d1fc",
   "pages": [
     {
       "height": 540.0,
@@ -10,12 +10,12 @@
           "x": 72.0
         },
         {
-          "baseline": 132.0,
+          "baseline": 138.96,
           "text": "• ARR grew 18%",
           "x": 90.0
         },
         {
-          "baseline": 152.88,
+          "baseline": 160.08,
           "text": "• Churn declined",
           "x": 90.0
         }
