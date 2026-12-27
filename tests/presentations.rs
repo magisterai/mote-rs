@@ -55,35 +55,26 @@ fn presentation_declarations_slides_and_boxes_match_captured_models() {
         assert_eq!(actual, expected, "{case}");
         // A document holds the slides of a deck as pages.
         mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
-        let [pages, slides] = [
-            mote::render::LayoutMode::Document,
-            mote::render::LayoutMode::Presentation,
-        ]
-        .map(|mode| mote::render::plan_with_layout(&document, &resolver, None, mode).unwrap());
-        assert_eq!(pages.output, slides.output, "{case}");
+        mote::render::plan(&document, &resolver, None).unwrap();
     }
 }
 
 #[test]
 fn presentation_signatures_and_content_boundaries_are_explicit() {
     for source in [
-        "#presentation('wide')",
-        "#presentation()[Body]",
-        "#presentation(size='a4')",
-        "#presentation(size={width=pt(-1)})",
-        "#presentation(width=pt(-1))",
-        "#presentation(theme=true)",
-        "#presentation(background={fit='tile'})",
-        "#presentation(footer=1)",
-        "#presentation(width=true,properties={width=pt(1)})",
-        "#slide",
-        "#slide(notes=3)[Text]",
+        "#presentation()",
+        "#slide[Text]",
+        "#document(page={width=pt(-1)})",
+        "#document(background={fit='tile'})",
+        "#section(body=false)",
+        "#section(title={})[Text]",
+        "#notes",
         "#box(position={width=pt(1),height=pt(1)})",
         "#box[Text]",
         "#box(position={width=pt(1)})[Text]",
         "#box(position={width=pt(1),height=pt(1)},alignment='middle')[Text]",
         "#box(position={width=pt(1),height=pt(1)},text={fit='expand'})[Text]",
-        "#slide(layout='title')[Text]",
+        "#section(body=false,layout='title')[Text]",
         "#box(slot='title')[Text]",
     ] {
         assert!(mote::compile(source).is_err(), "{source}");
@@ -94,50 +85,20 @@ fn presentation_signatures_and_content_boundaries_are_explicit() {
         "a box holds text and an image together"
     );
     let document =
-        mote::compile("#slide[] #slide[#box(position={width=pt(1),height=pt(1)})[]]").unwrap();
-    assert_eq!(document.warnings.len(), 2);
-    let plain = mote::compile("#presentation()Plain text.").unwrap();
-    assert!(plain.presentation.declared && plain.presentation.properties.is_empty());
-    assert_eq!(
-        plain.content.len(),
-        1,
-        "the text is no body of the declaration"
-    );
-}
-
-#[test]
-fn a_declaration_without_arguments_declares_a_presentation() {
-    let resolver = FileAssetResolver::new(".").unwrap();
-    let deck = "# One\n\nText.\n\n# Two\n\n#slide[Three]";
-    for declaration in ["#presentation()", "#presentation(size='wide')"] {
-        let document = mote::compile(&format!("{declaration}\n{deck}")).unwrap();
-        let planned = mote::render::plan(&document, &resolver, None)
-            .unwrap()
-            .output;
-        assert_eq!(planned.pages.len(), 3, "{declaration}");
-        assert_eq!(
-            (planned.geometry.width, planned.geometry.height),
-            (960.0, 540.0),
-            "{declaration}"
-        );
-        let model: Value = serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
-        assert!(model.get("presentation").is_some(), "{declaration}");
-    }
+        mote::compile("#section(body=false)[#box(position={width=pt(1),height=pt(1)})[]]").unwrap();
+    assert_eq!(document.warnings.len(), 1);
 }
 
 #[test]
 fn groups_hold_positioned_objects_and_nothing_else() {
     let document = mote::compile(
-        "#slide[#group(name=7)[\
+        "#section(body=false)[#group(name=7)[\
          #shape(position={width=pt(40),height=pt(20)})\
          #group[#line(from={x=pt(0),y=pt(0)},to={x=pt(10),y=pt(10)})]\
          #box(position={width=pt(40),height=pt(20)})[Text]]]",
     )
     .unwrap();
-    let Content::Element(slide) = &document.content[0] else {
-        panic!("a slide is an element");
-    };
-    let [Content::Element(group)] = slide.children.as_slice() else {
+    let [Content::Element(group)] = document.content.as_slice() else {
         panic!("the slide holds one group");
     };
     assert_eq!(group.kind, ElementKind::Group);
@@ -157,14 +118,11 @@ fn groups_hold_positioned_objects_and_nothing_else() {
     );
 
     let document = mote::compile(
-        "#slide[\n#group[\n#box(position={width=pt(200),height=pt(200)})[\n\
+        "#section(body=false)[\n#group[\n#box(position={width=pt(200),height=pt(200)})[\n\
          ## Heading\n\nA paragraph.\n\n- first\n- second\n\n> A quotation.\n]\n]\n]",
     )
     .unwrap();
-    let Content::Element(slide) = &document.content[0] else {
-        panic!("a slide is an element");
-    };
-    let [Content::Element(group)] = slide.children.as_slice() else {
+    let [Content::Element(group)] = document.content.as_slice() else {
         panic!("the slide holds one group");
     };
     let [Content::Element(text_box)] = group.children.as_slice() else {
@@ -190,19 +148,19 @@ fn groups_hold_positioned_objects_and_nothing_else() {
 
     for (source, message) in [
         (
-            "#slide[#group[#paragraph[Text]]]",
+            "#section(body=false)[#group[#paragraph[Text]]]",
             "group accepts only boxes, shapes, lines and groups; text belongs in a box or a shape",
         ),
         (
-            "#slide[#group[Loose text]]",
+            "#section(body=false)[#group[Loose text]]",
             "group accepts only boxes, shapes, lines and groups; text belongs in a box or a shape",
         ),
         (
-            "#slide(layout='title')[#group[#box(slot='title')[Title]]]",
+            "#section(body=false,layout='title')[#group[#box(slot='title')[Title]]]",
             "group cannot contain a box assigned to a layout slot",
         ),
         (
-            "#slide[#group('Card')[#shape(position={width=pt(4),height=pt(4)})]]",
+            "#section(body=false)[#group('Card')[#shape(position={width=pt(4),height=pt(4)})]]",
             "unexpected positional argument",
         ),
     ] {
@@ -213,21 +171,26 @@ fn groups_hold_positioned_objects_and_nothing_else() {
 
 #[test]
 fn effects_times_and_displacements_are_normalized_and_checked() {
-    let source = "#presentation(render_at=1.5)\
-         #slide(duration=4)[\
+    let source = "#document(body=false,page={size='16:9'})\
+         #section(duration=4)[\
          #shape(position={width=pt(40),height=pt(20)},animate={\
          {effect='fade_in'},\
          {effect='move',by={x=pt(30)},start=1,duration=2,easing='ease_in_out'}})[At #time]\
          #group(position={x=pt(5),y=pt(-5)},rotation='15deg',animate={effect='rotate',by=90})[\
          #line(from={x=pt(0),y=pt(0)},to={x=pt(10),y=pt(10)},animate={effect='disappear',start=2})]]";
-    let document = mote::compile(source).unwrap();
+    let document = mote::compile_with_options(
+        source,
+        EvaluationOptions {
+            time: Some(1.5),
+            ..Default::default()
+        },
+    )
+    .unwrap();
     assert_eq!(document.time, Some(1.5));
     let mut model: Value = serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
     normalize_numbers(&mut model);
-    assert_eq!(model["presentation"]["properties"]["render_at"], 1.5);
-    let slide = &model["content"][0];
-    assert_eq!(slide["attributes"]["duration"], 4.0);
-    let shape = &slide["children"][0];
+    assert_eq!(model["sections"][0]["properties"]["duration"], 4.0);
+    let shape = &model["content"][0];
     assert_eq!(
         shape["attributes"]["animate"],
         serde_json::json!([
@@ -242,7 +205,7 @@ fn effects_times_and_displacements_are_normalized_and_checked() {
         ])
     );
     assert_eq!(shape["children"][0]["children"][1]["text"], "1.5");
-    let group = &slide["children"][1];
+    let group = &model["content"][1];
     assert_eq!(group["attributes"]["rotation"], 15.0);
     assert_eq!(group["attributes"]["position"]["y"]["value"], -5.0);
     assert_eq!(
@@ -271,16 +234,8 @@ fn effects_times_and_displacements_are_normalized_and_checked() {
     let (time, model) = timed("The time is #time.", None);
     assert_eq!(time, None);
     assert!(model.contains(r#""text": "0""#), "{model}");
-    assert!(
-        !timed("The time is #time.", Some(2.0))
-            .1
-            .contains("presentation")
-    );
-    assert_eq!(timed("#presentation(render_at=0)", None).0, Some(0.0));
-    assert_eq!(timed("#presentation(render_at=.5)", None).0, Some(0.5));
-
     let object = |arguments: &str| {
-        format!("#slide[#shape(position={{width=pt(4),height=pt(4)}},{arguments})]")
+        format!("#section(body=false)[#shape(position={{width=pt(4),height=pt(4)}},{arguments})]")
     };
     for (source, message) in [
         (
@@ -313,20 +268,15 @@ fn effects_times_and_displacements_are_normalized_and_checked() {
             "animate scale to must be a positive number",
         ),
         (
-            "#slide(duration=-1)[]".to_owned(),
-            "slide duration must be a number of seconds, not negative",
+            "#section(body=false,duration=-1)[]".to_owned(),
+            "duration must be a number of seconds, not negative",
         ),
         (
-            "#slide(advance_after='soon')[]".to_owned(),
-            "slide advance_after must be a number of seconds, not negative",
-        ),
-        ("#presentation(render_at='end')".to_owned(), "render_at"),
-        (
-            "#slide(field_text={size=pt(-1)})[]".to_owned(),
-            "field_text.size",
+            "#section(body=false,advance_after='soon')[]".to_owned(),
+            "advance_after must be a number of seconds, not negative",
         ),
         (
-            "#slide[#group(rotation='quarter')[#shape(position={width=pt(4),height=pt(4)})]]"
+            "#section(body=false)[#group(rotation='quarter')[#shape(position={width=pt(4),height=pt(4)})]]"
                 .to_owned(),
             "group rotation must be a number of degrees",
         ),

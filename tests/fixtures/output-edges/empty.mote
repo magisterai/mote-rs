@@ -1,1 +1,1 @@
-#presentation(width=pt(320),height=pt(200),background="#dbeafe")
+#document(body=false,page={width=pt(320),height=pt(200)},background="#dbeafe")

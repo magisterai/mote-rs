@@ -1,5 +1,5 @@
 {
-  "package_sha256": "642ff9396f491188be008a100f29af709414d6f7d914e42bba384576d7d7a650",
+  "package_sha256": "169e09870bebfd1c40232eb332e851621093144222208d0de938bb8afdce5567",
   "pages": [
     {
       "height": 540.0,
@@ -45,14 +45,9 @@
           "x": 73.2
         },
         {
-          "baseline": 518.88,
-          "text": "Mote presentation international text",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote presentation international text 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -111,18 +106,13 @@
           "x": 447.48
         },
         {
-          "baseline": 518.88,
-          "text": "Mote presentation international text",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote presentation international text 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

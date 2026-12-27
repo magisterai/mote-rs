@@ -29,8 +29,7 @@ frames of a video.
   `disappear`, `move`, `scale` or `rotate`.
 - `start` and `duration` are seconds, and `easing` is `linear`, `ease_in`,
   `ease_out` or `ease_in_out`.
-- The `duration` of a section, or of a `#slide`, is the length of the animation of
-  each of its slides.
+- The `duration` of a section is the length of the animation of each of its slides.
 
 ## Stills and frames
 
@@ -50,14 +49,11 @@ The binding `time` holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from `time` moves in the
 frames of a video, though PowerPoint receives it as fixed.
 
-The older declaration of a deck, `#presentation`, takes a `render_at`: the moment that
-a still without `--time` shows.
-
 ```mote lua
-#presentation(size = "wide", render_at = 2)
+#document(body = false, page = { size = "16:9" })
 #let(height = math.min(time / 2, 1) * 3)
 
-#slide(duration = 2)[
+#section(duration = 2)[
   #shape(position = { x = inch(1), y = inch(6.5 - height), width = inch(1.6), height = inch(height + 0.05) }, fill = "#38bdf8")
 ]
 ```

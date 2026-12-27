@@ -3,9 +3,7 @@
 > Running text, page numbers, and sections that change them.
 
 A **header** and a **footer** are running text repeated on every page of a
-document, its pages without a body included. A deck that declares `#presentation`
-instead uses the `footer`, `date` and `slide_number` arguments of that
-declaration.
+document, its pages without a body included.
 
 ## Declaration
 

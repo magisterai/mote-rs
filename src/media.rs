@@ -3,7 +3,7 @@ mod decoding;
 pub(crate) mod sampling;
 mod transforms;
 use crate::{
-    model::{Content, Document, Element, ElementKind, Properties},
+    model::{Content, Element, ElementKind, Properties, Section},
     source::{AssetRequest, AssetResolver, CachingAssetResolver},
 };
 use std::{
@@ -41,15 +41,19 @@ struct PreparedEntry {
     image: Result<Arc<PreparedImage>, String>,
 }
 impl ImageCatalog {
+    /// Loads the images of the sections through which text flows, and those of
+    /// every header and footer. A page without a body loads its own.
     pub fn load(
-        document: &Document,
+        sections: &[Section],
         resolver: &dyn AssetResolver,
         source_name: Option<&OsStr>,
     ) -> Self {
         let resolver = CachingAssetResolver::new(resolver);
         let mut catalog = Self::default();
-        catalog.collect(&document.content, &resolver, source_name);
-        for section in &document.sections {
+        for section in sections {
+            if section.body != Some(false) {
+                catalog.collect(&section.content, &resolver, source_name);
+            }
             catalog.collect(&section.header.content, &resolver, source_name);
             catalog.collect(&section.footer.content, &resolver, source_name);
         }

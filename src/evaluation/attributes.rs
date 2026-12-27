@@ -206,12 +206,10 @@ fn validate_named_argument(
     } else {
         match kind {
             Slide => match name {
-                "name" => Some(ArgumentType::NumberOrString),
-                "layout" | "notes" => Some(ArgumentType::String),
+                "title" => Some(ArgumentType::NumberOrString),
+                "layout" => Some(ArgumentType::String),
                 "background" => Some(ArgumentType::ColorOrObject),
-                "footer" | "date" | "slide_number" => Some(ArgumentType::Boolean),
                 "duration" | "advance_after" => Some(ArgumentType::NumberOrString),
-                "field_text" => Some(ArgumentType::Object),
                 _ => None,
             },
             Box => match name {
@@ -426,7 +424,7 @@ fn validate_named_argument(
                 "url" | "title" | "tooltip" | "target" => Some(ArgumentType::String),
                 _ => None,
             },
-            Strong | Emphasis | LineBreak | Tab | SpeakerNotes => None,
+            Strong | Emphasis | LineBreak | Tab | Notes => None,
             Break if name == "type" => Some(ArgumentType::String),
             Break | Term => None,
         }

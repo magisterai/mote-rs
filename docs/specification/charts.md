@@ -91,9 +91,8 @@ not a property table is a type error.
 
 A chart without a title has no title area: editable output marks the automatic
 title as deleted, and native output gives the space to the plot. `width` and `height`
-use the established non-negative length rules; explicit units avoid ambiguity
-between output coordinate systems. Chart dimensions default to 6 inches by 3.5
-inches; unitless drawing dimensions use EMUs (914,400 per inch).
+use the established non-negative length rules. Chart dimensions default to 6 inches
+by 3.5 inches.
 `background` accepts a hex color.
 
 `colors` accepts an array of colors or a property table of colors. Every member

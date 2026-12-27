@@ -82,8 +82,11 @@ there. Text without a stated size has 18 points.</li>
 <li>A <code>#section(background = ..., margin = ...)[...]</code> gives its own slides another
 background, other margins or another footer. A section begins a slide, and what
 follows it another, so that no <code>+++</code> stands after it.</li>
-<li>A <code>#speaker_notes[...]</code> gives the notes of the slide on which it stands. It takes no
-room there, and PowerPoint shows the notes beneath the slide.</li>
+<li>The first heading of a slide is its title in PowerPoint. A slide without one takes
+the <code>title</code> of its section, as in <code>#section(title = "The site")[...]</code>, which names the
+slide and is not shown.</li>
+<li>A <code>#notes[...]</code> gives the notes of the slide on which it stands. It takes no room
+there, and PowerPoint shows the notes beneath the slide.</li>
 <li>The effects of objects are described in <a href="animation.html">animation</a>.</li>
 </ul>
 <p>A section with <code>body = false</code> puts slides among the pages of a text, as described in
@@ -132,58 +135,22 @@ that is to leave placed objects where they are states
 Text, headings and lists go in a box or a shape of the group, never loose in
 the group itself.</li>
 </ul>
-<h2 id="a-deck-with-a-theme">A deck with a theme<a class="anchor" href="#a-deck-with-a-theme" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The <code>#presentation</code> declaration is the older spelling of a deck, and has what the
-pages of a document do not: a <code>theme</code> with the accent colors of charts, and the
-footer fields of PowerPoint.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(
-  size = &quot;wide&quot;,
-  background = &quot;<span class="token-directive">#ffffff</span>&quot;,
-  theme = { colors = { accent1 = &quot;#2563eb&quot;, text = &quot;#1f2633&quot; }, fonts = { heading = &quot;Helvetica&quot;, body = &quot;Helvetica&quot; } },
-  footer = &quot;Meridian Transit Survey&quot;,
-  slide_number = true
-)
-
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Open with the headline number.&quot;</span>)[
-<span class="token-heading">  # Quarterly review</span>
-
-  - Revenue rose by 12%.
-  - Two new markets.
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-3-1.png" srcset="../../assets/examples/agents-references-slides-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<ul>
-<li>The <code>size</code> argument is <code>wide</code> (16:9), <code>standard</code> (4:3), or a table of <code>width</code>
-and <code>height</code>.</li>
-<li>The <code>theme</code> table gives <code>colors</code> (<code>accent1</code> to <code>accent6</code>, <code>text</code>, <code>background</code>,
-<code>hyperlink</code>) and <code>fonts</code> (<code>heading</code>, <code>body</code>), which charts and text inherit.
-The <code>text</code> color is the color of all text in boxes, shapes and charts that
-sets none of its own, so a dark <code>background</code> requires a light <code>text</code>. The
-<code>heading</code> font is used by headings and the <code>body</code> font by all other text.</li>
-<li>The <code>footer</code>, <code>date</code> and <code>slide_number</code> arguments add those fields to every
-slide; a slide may override or disable each one.</li>
-<li>The <code>notes</code> argument of a slide gives the speaker notes, as plain text.</li>
-<li>The <code>duration</code> argument of a slide and the <code>animate</code> argument of its objects
-are described in <a href="animation.html">animation</a>.</li>
-<li>Each slide is a <code>#slide</code>. Outside of one, a level-one heading, a line of <code>---</code> and a
-<code>+++</code> each begin a slide.</li>
-<li>The body of a <code>#slide</code> with loose content is laid out in automatic frames, and a
-leading heading becomes its title. An object without <code>x</code> and <code>y</code> stands in the
-corner of such a slide.</li>
-</ul>
 <h2 id="common-arrangements">Common arrangements<a class="anchor" href="#common-arrangements" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
+<p>Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>, <span class="token-property">footer</span> = <span class="token-string">&quot;Survey 2026&quot;</span>, <span class="token-property">slide_number</span> = <span class="token-constant">true</span>,
-  field_text = { size = pt(<span class="token-number">11</span>), color = &quot;#475569&quot; })
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
+<span class="token-directive">#footer</span>[Survey 2026 <span class="token-directive">#page_number</span>()]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A title slide: a large title above a subtitle.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[A title slide: a large title above a subtitle.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2.4</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.5</span>) },
        text = { size = pt(<span class="token-number">54</span>), bold = true, vertical_alignment = &quot;bottom&quot; })[The first flight]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">4</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.3</span>), <span class="token-property">height</span> = inch(<span class="token-number">0.9</span>) },
        text = { size = pt(<span class="token-number">26</span>) })[An evening talk]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A picture beside text, with a credit beneath the picture.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[A picture beside text, with a credit beneath the picture.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[A picture beside text]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">4.6</span>) })[
@@ -198,7 +165,8 @@ the part to reuse; colors and fonts are left at their defaults.</p>
   ]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Two pictures side by side, each with a caption.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[Two pictures side by side, each with a caption.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[Two pictures]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">5.8</span>), <span class="token-property">height</span> = inch(<span class="token-number">3.8</span>) }, <span class="token-property">fit</span> = <span class="token-string">&quot;cover&quot;</span>)[
@@ -213,7 +181,8 @@ the part to reuse; colors and fonts are left at their defaults.</p>
        text = { size = pt(<span class="token-number">20</span>) })[The second vehicle, 2018.]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A chart across the whole slide.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[A chart across the whole slide.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[A chart]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">5.1</span>) })[
@@ -222,7 +191,8 @@ the part to reuse; colors and fonts are left at their defaults.</p>
   ]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A table, its text sized by the box.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[A table, its text sized by the box.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[A table]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">1.8</span>), <span class="token-property">width</span> = inch(<span class="token-number">10</span>), <span class="token-property">height</span> = inch(<span class="token-number">3</span>) },
@@ -234,7 +204,8 @@ the part to reuse; colors and fonts are left at their defaults.</p>
   ]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;A timeline: a line, a marker for each date, and labels.&quot;</span>)[
+<span class="token-directive">#section</span>[
+  <span class="token-directive">#notes</span>[A timeline: a line, a marker for each date, and labels.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.5</span>), <span class="token-property">width</span> = inch(<span class="token-number">12</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>) },
        text = { size = pt(<span class="token-number">40</span>), bold = true })[A timeline]
   <span class="token-directive">#line</span>(<span class="token-property">from</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">3.8</span>) }, <span class="token-property">to</span> = { <span class="token-property">x</span> = inch(<span class="token-number">12.3</span>), <span class="token-property">y</span> = inch(<span class="token-number">3.8</span>) },
@@ -250,7 +221,7 @@ the part to reuse; colors and fonts are left at their defaults.</p>
          text = { size = pt(<span class="token-number">18</span>), alignment = &quot;center&quot; })[<span class="token-directive">#entry.event</span>]
   }
 ]</code></pre></div>
-<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-4-1.png" srcset="../../assets/examples/agents-references-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-2.png" srcset="../../assets/examples/agents-references-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-3.png" srcset="../../assets/examples/agents-references-slides-4-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-4.png" srcset="../../assets/examples/agents-references-slides-4-4.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-5.png" srcset="../../assets/examples/agents-references-slides-4-5.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-6.png" srcset="../../assets/examples/agents-references-slides-4-6.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-3-1.png" srcset="../../assets/examples/agents-references-slides-3-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-2.png" srcset="../../assets/examples/agents-references-slides-3-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-3.png" srcset="../../assets/examples/agents-references-slides-3-3.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-4.png" srcset="../../assets/examples/agents-references-slides-3-4.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-5.png" srcset="../../assets/examples/agents-references-slides-3-5.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-3-6.png" srcset="../../assets/examples/agents-references-slides-3-6.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <ul>
 <li>A picture keeps its proportion in its box and is centered there; <code>fit = "cover"</code> fills the box and crops the excess, and <code>fit = "stretch"</code> distorts
 the picture to the box. A <code>width</code> or <code>height</code> on the image itself has no
@@ -267,11 +238,9 @@ and white borders by default. The declaration
 <code>#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })</code>
 before the slides gives every table that fill and those borders, which a
 dark deck requires.</li>
-<li>The <code>field_text</code> argument of the deck, or of one slide, sets the <code>size</code>,
-<code>color</code>, <code>font</code>, <code>bold</code> and <code>italic</code> of the footer, date and slide number.
-The footer stands at the bottom left and the slide number at the bottom
-right, so the lowest half inch of a slide is best left free.</li>
-<li>The declarations of a deck, <code>#presentation</code>, <code>#style</code>, <code>#layout</code> and
+<li>The footer stands in the lower margin, in the style <code>Footer</code>, so the lowest inch of a
+slide is best left free where there is one.</li>
+<li>The declarations of a deck, <code>#document</code>, <code>#style</code>, <code>#layout</code> and
 <code>#function</code>, stand before the first slide. A <code>#style "Heading1" (...)</code>
 declaration formats every level-one heading of the deck.</li>
 <li>The previews are the check: each slide is rendered to PNG and looked at for
@@ -284,22 +253,22 @@ overflow, overlap and empty areas.</li>
 <code>right_title</code>, <code>right</code>), <code>image_and_caption</code> (<code>title</code>, <code>image</code>, <code>caption</code>),
 <code>chart_and_caption</code> (<code>title</code>, <code>chart</code>, <code>caption</code>) and <code>blank</code>. A slide names its
 layout and fills slots with <code>#box(slot = "name")</code>.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>)
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 <span class="token-directive">#layout</span>(<span class="token-property">name</span> = <span class="token-string">&quot;report&quot;</span>, <span class="token-property">based_on</span> = <span class="token-string">&quot;title_and_content&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#eff6ff&quot;</span>, <span class="token-property">text</span> = { <span class="token-property">color</span> = <span class="token-string">&quot;#2563eb&quot;</span> })
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;two_column&quot;</span>)[
+<span class="token-directive">#section</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;two_column&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Two markets]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;left&quot;</span>)[North grew by 12%.]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;right&quot;</span>)[South grew by 4%.]
 ]
 
-<span class="token-directive">#slide</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;report&quot;</span>)[
+<span class="token-directive">#section</span>(<span class="token-property">layout</span> = <span class="token-string">&quot;report&quot;</span>)[
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Summary]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;content&quot;</span>)[Both markets grew.]
 ]</code></pre></div>
-<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-5-1.png" srcset="../../assets/examples/agents-references-slides-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-5-2.png" srcset="../../assets/examples/agents-references-slides-5-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-slides-4-1.png" srcset="../../assets/examples/agents-references-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-slides-4-2.png" srcset="../../assets/examples/agents-references-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>A <code>#layout</code> declaration defines a custom layout: its body holds empty slot boxes
 with a <code>position</code>, a <code>kind</code> (<code>text</code>, <code>image</code>, <code>table</code>, <code>chart</code> or <code>content</code>) and
 default appearance, and <code>based_on</code> inherits the slots of another layout. A slot
@@ -308,17 +277,16 @@ box on a slide may override any of the slot's properties.</p>
 <ul>
 <li>Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
 leaves them out, or shows their text alone, with a warning.</li>
-<li>Accent colors and the fields <code>date</code> and <code>slide_number</code> require <code>#presentation</code>.
-Elsewhere a chart takes its <code>colors</code> argument, and a footer its <code>#page_number()</code>.</li>
+<li>A deck has no theme: a chart takes its <code>colors</code> argument, and text its styles.</li>
 <li>All slides of a PPTX have the size of the first page without a body.</li>
-<li>Layouts become ordinary positioned objects in the PPTX, not PowerPoint
-placeholders or slide masters.</li>
+<li>Layouts become ordinary positioned objects in the PPTX, not slide masters. The title
+and the footer alone are placeholders of PowerPoint.</li>
 </ul>
 </article>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="gantt.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gantt charts</span></a><a class="pager-next" href="animation.html"><span class="pager-label">Next</span><span class="pager-title">Animation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#the-deck">The deck</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#a-deck-with-a-theme">A deck with a theme</a></li><li class="toc-level-2"><a href="#common-arrangements">Common arrangements</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#the-deck">The deck</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#common-arrangements">Common arrangements</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#limits">Limits</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -370,8 +338,11 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
   background, other margins or another footer. A section begins a slide, and what
   follows it another, so that no `+++` stands after it.
-- A `#speaker_notes[...]` gives the notes of the slide on which it stands. It takes no
-  room there, and PowerPoint shows the notes beneath the slide.
+- The first heading of a slide is its title in PowerPoint. A slide without one takes
+  the `title` of its section, as in `#section(title = "The site")[...]`, which names the
+  slide and is not shown.
+- A `#notes[...]` gives the notes of the slide on which it stands. It takes no room
+  there, and PowerPoint shows the notes beneath the slide.
 - The effects of objects are described in [animation](animation.md).
 
 A section with `body = false` puts slides among the pages of a text, as described in
@@ -423,64 +394,25 @@ of pages in their order; PPTX takes the slides and warns that the text is left o
   Text, headings and lists go in a box or a shape of the group, never loose in
   the group itself.
 
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and has what the
-pages of a document do not: a `theme` with the accent colors of charts, and the
-footer fields of PowerPoint.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Quarterly review
-
-  - Revenue rose by 12%.
-  - Two new markets.
-]
-```
-
-- The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
-  and `height`.
-- The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
-  `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
-  The `text` color is the color of all text in boxes, shapes and charts that
-  sets none of its own, so a dark `background` requires a light `text`. The
-  `heading` font is used by headings and the `body` font by all other text.
-- The `footer`, `date` and `slide_number` arguments add those fields to every
-  slide; a slide may override or disable each one.
-- The `notes` argument of a slide gives the speaker notes, as plain text.
-- The `duration` argument of a slide and the `animate` argument of its objects
-  are described in [animation](animation.md).
-- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
-  `+++` each begin a slide.
-- The body of a `#slide` with loose content is laid out in automatic frames, and a
-  leading heading becomes its title. An object without `x` and `y` stands in the
-  corner of such a slide.
-
 ## Common arrangements
 
-The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
+Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
-#presentation(size = "wide", footer = "Survey 2026", slide_number = true,
-  field_text = { size = pt(11), color = "#475569" })
+#document(body = false, page = { size = "16:9" })
+#footer[Survey 2026 #page_number()]
 
-#slide(notes = "A title slide: a large title above a subtitle.")[
+#section[
+  #notes[A title slide: a large title above a subtitle.]
   #box(position = { x = inch(1), y = inch(2.4), width = inch(11.3), height = inch(1.5) },
        text = { size = pt(54), bold = true, vertical_alignment = "bottom" })[The first flight]
   #box(position = { x = inch(1), y = inch(4), width = inch(11.3), height = inch(0.9) },
        text = { size = pt(26) })[An evening talk]
 ]
 
-#slide(notes = "A picture beside text, with a credit beneath the picture.")[
+#section[
+  #notes[A picture beside text, with a credit beneath the picture.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture beside text]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(4.6) })[
@@ -495,7 +427,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "Two pictures side by side, each with a caption.")[
+#section[
+  #notes[Two pictures side by side, each with a caption.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[Two pictures]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(3.8) }, fit = "cover")[
@@ -510,7 +443,8 @@ the part to reuse; colors and fonts are left at their defaults.
        text = { size = pt(20) })[The second vehicle, 2018.]
 ]
 
-#slide(notes = "A chart across the whole slide.")[
+#section[
+  #notes[A chart across the whole slide.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A chart]
   #box(position = { x = inch(0.7), y = inch(1.6), width = inch(12), height = inch(5.1) })[
@@ -519,7 +453,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A table, its text sized by the box.")[
+#section[
+  #notes[A table, its text sized by the box.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A table]
   #box(position = { x = inch(1.7), y = inch(1.8), width = inch(10), height = inch(3) },
@@ -531,7 +466,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A timeline: a line, a marker for each date, and labels.")[
+#section[
+  #notes[A timeline: a line, a marker for each date, and labels.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A timeline]
   #line(from = { x = inch(1), y = inch(3.8) }, to = { x = inch(12.3), y = inch(3.8) },
@@ -565,11 +501,9 @@ the part to reuse; colors and fonts are left at their defaults.
   `#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })`
   before the slides gives every table that fill and those borders, which a
   dark deck requires.
-- The `field_text` argument of the deck, or of one slide, sets the `size`,
-  `color`, `font`, `bold` and `italic` of the footer, date and slide number.
-  The footer stands at the bottom left and the slide number at the bottom
-  right, so the lowest half inch of a slide is best left free.
-- The declarations of a deck, `#presentation`, `#style`, `#layout` and
+- The footer stands in the lower margin, in the style `Footer`, so the lowest inch of a
+  slide is best left free where there is one.
+- The declarations of a deck, `#document`, `#style`, `#layout` and
   `#function`, stand before the first slide. A `#style "Heading1" (...)`
   declaration formats every level-one heading of the deck.
 - The previews are the check: each slide is rendered to PNG and looked at for
@@ -585,18 +519,18 @@ The built-in layouts are `title_slide` (`title`, `subtitle`), `title_and_content
 layout and fills slots with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#eff6ff", text = { color = "#2563eb" })
 ]
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew.]
 ]
@@ -611,11 +545,10 @@ box on a slide may override any of the slot's properties.
 
 - Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
   leaves them out, or shows their text alone, with a warning.
-- Accent colors and the fields `date` and `slide_number` require `#presentation`.
-  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- A deck has no theme: a chart takes its `colors` argument, and text its styles.
 - All slides of a PPTX have the size of the first page without a body.
-- Layouts become ordinary positioned objects in the PPTX, not PowerPoint
-  placeholders or slide masters.
+- Layouts become ordinary positioned objects in the PPTX, not slide masters. The title
+  and the footer alone are placeholders of PowerPoint.
 
 ---
 

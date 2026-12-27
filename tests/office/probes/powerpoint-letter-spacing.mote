@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(10), width = pt(300), height = pt(60) })[#span(font = "Arial", size = pt(8))[AVAVAV To#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(330), y = pt(10), width = pt(300), height = pt(60) })[#span(font = "Aptos", size = pt(8))[AVAVAV To#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(640), y = pt(10), width = pt(300), height = pt(60) })[#span(font = "Calibri", size = pt(8))[AVAVAV To#span(color = "#dc2626")[x]]]
@@ -27,7 +27,7 @@
   #box(position = { x = pt(640), y = pt(444), width = pt(300), height = pt(60) })[#span(font = "Calibri", size = pt(36))[AVAVAV To#span(color = "#dc2626")[x]]]
 ]
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Aptos", size = pt(22))[Total#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(170), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Aptos", size = pt(22))[**Total**#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(330), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Aptos", size = pt(22))[PowerPoint#span(color = "#dc2626")[x]]]
@@ -54,7 +54,7 @@
   #box(position = { x = pt(790), y = pt(385), width = pt(150), height = pt(60) })[#span(font = "Aptos", size = pt(22))[**“A”**#span(color = "#dc2626")[x]]]
 ]
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Calibri", size = pt(22))[Total#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(170), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Calibri", size = pt(22))[**Total**#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(330), y = pt(10), width = pt(150), height = pt(60) })[#span(font = "Calibri", size = pt(22))[PowerPoint#span(color = "#dc2626")[x]]]
@@ -81,7 +81,7 @@
   #box(position = { x = pt(790), y = pt(385), width = pt(150), height = pt(60) })[#span(font = "Calibri", size = pt(22))[**“A”**#span(color = "#dc2626")[x]]]
 ]
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(10), width = pt(440), height = pt(60) })[#span(font = "Arial", size = pt(40))[AVAV#superscript[AVAV]#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(480), y = pt(10), width = pt(440), height = pt(60) })[#span(font = "Arial", size = pt(14))[AVAV#superscript[AVAV]#span(color = "#dc2626")[x]]]
   #box(position = { x = pt(20), y = pt(90), width = pt(440), height = pt(60) })[#span(font = "Arial", size = pt(40))[AVAV#span(size = pt(30))[AVAV]#span(color = "#dc2626")[x]]]

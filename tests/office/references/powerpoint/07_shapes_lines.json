@@ -1,5 +1,5 @@
 {
-  "package_sha256": "ce2ee02bdcf03a6f9f93e1151b2c7f9e03a58eb15f3d915c529969accdfa03d3",
+  "package_sha256": "b0758570da198bb0ebd37f09c0fdaede440bcbadafbc9b8b3953403cdb91aae5",
   "pages": [
     {
       "height": 540.0,
@@ -35,14 +35,9 @@
           "x": 560.79
         },
         {
-          "baseline": 518.88,
-          "text": "Mote PPTX shapes and lines",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote PPTX shapes and lines 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -81,18 +76,13 @@
           "x": 346.56
         },
         {
-          "baseline": 518.88,
-          "text": "Mote PPTX shapes and lines",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote PPTX shapes and lines 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

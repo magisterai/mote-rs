@@ -36,12 +36,10 @@ fn text_box_shadows_preserve_native_layout_and_report_the_output_limit() {
     );
 
     let mut without_shadows = document.clone();
-    for content in &mut without_shadows.content {
-        if let mote::model::Content::Element(slide) = content {
-            for content in &mut slide.children {
-                if let mote::model::Content::Element(element) = content {
-                    element.attributes.remove("shadow");
-                }
+    for section in &mut without_shadows.sections {
+        for content in &mut section.content {
+            if let mote::model::Content::Element(element) = content {
+                element.attributes.remove("shadow");
             }
         }
     }
@@ -61,13 +59,11 @@ fn text_box_shadows_preserve_native_layout_and_report_the_output_limit() {
 #[test]
 fn invisible_text_box_shadows_do_not_report_a_native_omission() {
     let document = mote::compile(
-        "#slide[#box(position={width=pt(200),height=pt(100)},shadow={opacity=0})[Text]]",
+        "#section(body=false)[#box(position={width=pt(200),height=pt(100)},shadow={opacity=0})[Text]]",
     )
     .unwrap();
     let resolver = FileAssetResolver::new(".").unwrap();
-    let rendered =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let rendered = render::plan(&document, &resolver, None).unwrap();
     assert!(
         !rendered
             .warnings
@@ -133,13 +129,9 @@ fn compare_captured_slides(directory: &str, cases: &[(&str, u8, f64, usize)]) {
         )
         .unwrap();
         let original = document.clone();
-        let plan = render::plan_with_layout(
-            &document,
-            &resolver,
-            Some(path.as_os_str()),
-            render::LayoutMode::Presentation,
-        )
-        .unwrap();
+        let fonts = mote::measurement::SystemFontResolver::new();
+        let plan = render::plan_slides(&document, &resolver, Some(path.as_os_str()), Some(&fonts))
+            .unwrap();
         assert_eq!(document, original);
         let geometry = presentation_capture::projection(&plan.output);
         if capture::refreshing() {
@@ -235,27 +227,24 @@ fn native_layout_selection_preserves_document_mode_and_explicit_slide_boundaries
         ),
         (612.0, 792.0)
     );
-    let forced =
-        render::plan_with_layout(&report, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let forced = render::plan_slides(&report, &resolver, None, None).unwrap();
     assert_eq!(forced.output.pages.len(), 1);
     assert_eq!(forced.output.geometry.width, 960.0);
-    let slides = mote::compile("#presentation(size='standard')#slide[]#slide[]").unwrap();
+    let slides =
+        mote::compile("#document(body=false,page={size='4:3'})#section[]#section[]").unwrap();
     let deck = render::plan(&slides, &resolver, None).unwrap();
     assert_eq!(deck.output.pages.len(), 2);
     assert_eq!(
         (deck.output.geometry.width, deck.output.geometry.height),
         (720.0, 540.0)
     );
-    let pages =
-        render::plan_with_layout(&slides, &resolver, None, render::LayoutMode::Document).unwrap();
+    let pages = render::plan(&slides, &resolver, None).unwrap();
     assert_eq!(pages.output, deck.output);
     assert!(
-        render::plan_with_layout(
-            &mote::compile("#presentation()").unwrap(),
+        render::plan(
+            &mote::compile("#document(body=false,page={size=\"16:9\"})").unwrap(),
             &resolver,
-            None,
-            render::LayoutMode::Presentation
+            None
         )
         .is_ok()
     );
@@ -264,11 +253,9 @@ fn native_layout_selection_preserves_document_mode_and_explicit_slide_boundaries
 #[test]
 fn presentation_output_reports_unsupported_retained_properties_and_structures() {
     let resolver = FileAssetResolver::new(".").unwrap();
-    let document = mote::compile("#slide[#box(position={width=inch(3),height=inch(2),extra=1},rotation=30,text={language='fr'})[#paragraph(keep_with_next=true)[Text]]]").unwrap();
+    let document = mote::compile("#section(body=false)[#box(position={width=inch(3),height=inch(2),extra=1},rotation=30,text={language='fr'})[#paragraph(keep_with_next=true)[Text]]]").unwrap();
     for warnings in [
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap()
-            .warnings,
+        render::plan(&document, &resolver, None).unwrap().warnings,
         mote::pptx::emit_with_warnings(&document).unwrap().warnings,
     ] {
         for field in [
@@ -289,13 +276,13 @@ fn presentation_output_reports_unsupported_retained_properties_and_structures() 
 fn markdown_heading_syntax_on_a_slide_is_not_an_unsupported_property() {
     let resolver = FileAssetResolver::new(".").unwrap();
     let markdown =
-        mote::compile("#slide[\n# Title\n\nUnderlined\n==========\n\nBody text.\n]").unwrap();
-    let custom = mote::compile("#slide[#heading(level=1, marker=\"custom\")[Title]]").unwrap();
+        mote::compile("#section(body=false)[\n# Title\n\nUnderlined\n==========\n\nBody text.\n]")
+            .unwrap();
+    let custom =
+        mote::compile("#section(body=false)[#heading(level=1, marker=\"custom\")[Title]]").unwrap();
     for (document, warned) in [(markdown, false), (custom, true)] {
         for warnings in [
-            render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-                .unwrap()
-                .warnings,
+            render::plan(&document, &resolver, None).unwrap().warnings,
             mote::pptx::emit_with_warnings(&document).unwrap().warnings,
         ] {
             assert_eq!(
@@ -305,24 +292,6 @@ fn markdown_heading_syntax_on_a_slide_is_not_an_unsupported_property() {
             );
         }
     }
-}
-
-#[test]
-fn slide_layout_does_not_load_document_header_assets() {
-    let document =
-        mote::compile("#header[#image(src='unused.png')]#presentation(size='wide')#slide[]")
-            .unwrap();
-    let resolver =
-        |_: mote::source::AssetRequest<'_>| -> std::io::Result<mote::source::ResolvedAsset> {
-            panic!("presentation requested an unused document asset");
-        };
-    for mode in [
-        render::LayoutMode::Automatic,
-        render::LayoutMode::Presentation,
-    ] {
-        render::plan_with_layout_and_fonts(&document, &resolver, None, mode, None).unwrap();
-    }
-    mote::pptx::emit_with_fonts(&document, &resolver, None, None).unwrap();
 }
 
 #[test]
@@ -344,7 +313,7 @@ fn slide_pictures_cache_source_relative_assets_and_freeze_them_before_painting()
             bytes: include_bytes!("fixtures/images/assets/pattern.png").to_vec(),
         })
     };
-    let document = mote::compile("#presentation(width=pt(200),height=pt(200))#slide[        #box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',width=pt(400),height=pt(300),alignment='right',spacing={before=pt(50)})]        #box(position={x=pt(100),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',rotation=30)]]").unwrap();
+    let document = mote::compile("#document(body=false,page={width=pt(200),height=pt(200)})#section[        #box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',width=pt(400),height=pt(300),alignment='right',spacing={before=pt(50)})]        #box(position={x=pt(100),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',rotation=30)]]").unwrap();
     let source_name = Some(OsStr::new("memory:slides"));
     mote::pptx::emit_with_fonts(&document, &resolver, source_name, None).unwrap();
     assert_eq!(calls.get(), 1);
@@ -443,12 +412,10 @@ fn the_png_painter_ends_a_line_with_the_cap_it_states() {
     // points wide; at 72 dots per inch a pixel is one point.
     let painted = |cap: &str, [x, y]: [usize; 2]| {
         let document = mote::compile(&format!(
-            "#slide[#line(from={{x=pt(20),y=pt(40)}},to={{x=pt(100),y=pt(40)}},border={{color='#000000',width=pt(10)}},cap='{cap}')]"
+            "#section(body=false)[#line(from={{x=pt(20),y=pt(40)}},to={{x=pt(100),y=pt(40)}},border={{color='#000000',width=pt(10)}},cap='{cap}')]"
         ))
         .unwrap();
-        let plan =
-            render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-                .unwrap();
+        let plan = render::plan(&document, &resolver, None).unwrap();
         assert!(
             render::paint_pdf(&plan.output)
                 .unwrap()
@@ -522,7 +489,7 @@ fn background_assets_share_the_picture_cache_and_overrides_avoid_unused_sources(
             bytes: include_bytes!("fixtures/images/assets/pattern.png").to_vec(),
         })
     };
-    let document = mote::compile("#presentation(width=pt(200),height=pt(200),background={src='unused'})#slide(background={src='picture',fit='contain'})[#box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture')]]#slide(background='#ffffff')[]").unwrap();
+    let document = mote::compile("#document(body=false,page={width=pt(200),height=pt(200)},background={src='unused'})#section(background={src='picture',fit='contain'})[#box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture')]]#section(background='#ffffff')[]").unwrap();
     let source_name = Some(OsStr::new("memory:slides"));
     mote::pptx::emit_with_fonts(&document, &resolver, source_name, None).unwrap();
     assert_eq!(calls.get(), 1);
@@ -621,7 +588,7 @@ fn markdown_boundaries_do_not_change_document_mode_or_split_nested_headings() {
         1
     );
     assert_eq!(
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
+        render::plan_slides(&document, &resolver, None, None)
             .unwrap()
             .output
             .pages
@@ -630,11 +597,11 @@ fn markdown_boundaries_do_not_change_document_mode_or_split_nested_headings() {
     );
     for source in [
         "---\n\n---\n\n# Title\n\n---",
-        "#slide[#heading(level=1)[One]#heading(level=1)[Two]]",
+        "#section(body=false)[#heading(level=1)[One]#heading(level=1)[Two]]",
     ] {
         let document = mote::compile(source).unwrap();
         assert_eq!(
-            render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
+            render::plan(&document, &resolver, None)
                 .unwrap()
                 .output
                 .pages
@@ -643,10 +610,7 @@ fn markdown_boundaries_do_not_change_document_mode_or_split_nested_headings() {
         );
     }
     let document = mote::compile("# First\n\n---\n\n# Second").unwrap();
-    let planned =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Document)
-            .unwrap()
-            .output;
+    let planned = render::plan(&document, &resolver, None).unwrap().output;
     assert_eq!(planned.pages.len(), 1);
     assert!(
         planned.pages[0]
@@ -721,67 +685,6 @@ fn object_frames(xml: &str, object_name: &str) -> Vec<[f64; 4]> {
 }
 
 #[test]
-fn automatic_charts_use_a_readable_grid_or_report_insufficient_space() {
-    let resolver = FileAssetResolver::new(".").unwrap();
-    let chart = "#chart(kind='column',title='Values',legend=false,data={categories={'A','B'},values={1,2}})";
-    for (width, height, count, columns) in [(640, 480, 4, 2), (720, 720, 2, 1)] {
-        let document = mote::compile(&format!(
-            "#presentation(width=pt({width}),height=pt({height}))#slide[{}]",
-            chart.repeat(count)
-        ))
-        .unwrap();
-        let plan = render::plan(&document, &resolver, None).unwrap();
-        assert_eq!(plan.output.pages.len(), 1);
-        let xml = slide_xml(mote::pptx::emit(&document).unwrap());
-        let frames = object_frames(&xml, "graphicFrame");
-        assert_eq!(frames.len(), count);
-        for (index, frame) in frames.iter().enumerate() {
-            assert!(frame[2] >= 120.0 && frame[3] >= 120.0);
-            if index >= columns {
-                assert!(frame[1] > frames[index - columns][1]);
-            }
-            if index % columns > 0 {
-                assert!(frame[0] > frames[index - 1][0]);
-                assert_eq!(frame[1], frames[index - 1][1]);
-            }
-        }
-        let titles: Vec<_> = plan.output.pages[0]
-            .lines
-            .iter()
-            .filter(|line| {
-                line.line
-                    .fragments
-                    .iter()
-                    .map(|fragment| fragment.text.as_str())
-                    .collect::<String>()
-                    == "Values"
-            })
-            .collect();
-        assert_eq!(titles.len(), count);
-        for (title, frame) in titles.iter().zip(frames) {
-            assert!(title.top >= frame[1] && title.top + title.line.height <= frame[1] + frame[3]);
-            assert!(title.line.fragments[0].x >= frame[0]);
-        }
-    }
-    let document = mote::compile(&format!(
-        "#presentation(width=pt(200),height=pt(160))#slide[{chart}]"
-    ))
-    .unwrap();
-    assert!(
-        render::plan(&document, &resolver, None)
-            .unwrap_err()
-            .to_string()
-            .contains("automatic slide content does not fit")
-    );
-    assert!(
-        mote::pptx::emit(&document)
-            .unwrap_err()
-            .to_string()
-            .contains("automatic slide content does not fit")
-    );
-}
-
-#[test]
 fn cropped_contain_and_cover_preserve_the_cropped_aspect_ratio() {
     use mote::layout::PageOperation;
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/presentation-images");
@@ -821,18 +724,12 @@ fn image_opacity_fades_pictures_in_editable_and_native_output() {
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
     let slide = |arguments: &str| {
         mote::compile(&format!(
-            "#presentation(width=pt(96),height=pt(64))#slide[#box(position={{width=pt(96),height=pt(64)}},fit='stretch')[#image('pattern.png'{arguments})]]"
+            "#document(body=false,page={{width=pt(96),height=pt(64)}})#section[#box(position={{width=pt(96),height=pt(64)}},fit='stretch')[#image('pattern.png'{arguments})]]"
         ))
         .unwrap()
     };
     let painted = |arguments: &str| {
-        let plan = render::plan_with_layout(
-            &slide(arguments),
-            &resolver,
-            None,
-            render::LayoutMode::Presentation,
-        )
-        .unwrap();
+        let plan = render::plan(&slide(arguments), &resolver, None).unwrap();
         assert_eq!(plan.warnings, Vec::<String>::new(), "{arguments}");
         assert!(
             render::paint_pdf(&plan.output)
@@ -861,13 +758,12 @@ fn image_opacity_fades_pictures_in_editable_and_native_output() {
     }
     // Two pictures of one source that differ only in opacity are prepared apart.
     let pair = mote::compile(
-        "#presentation(width=pt(200),height=pt(64))#slide[\
+        "#document(body=false,page={width=pt(200),height=pt(64)})#section[\
          #box(position={width=pt(96),height=pt(64)})[#image('pattern.png')]\
          #box(position={x=pt(100),width=pt(96),height=pt(64)})[#image('pattern.png',opacity=0.4)]]",
     )
     .unwrap();
-    let plan =
-        render::plan_with_layout(&pair, &resolver, None, render::LayoutMode::Presentation).unwrap();
+    let plan = render::plan(&pair, &resolver, None).unwrap();
     let pictures: Vec<_> = plan.output.pages[0]
         .operations
         .iter()
@@ -898,16 +794,14 @@ fn a_stated_corner_radius_gives_rounded_rectangles_of_any_size_the_same_corner()
     use mote::layout::PageOperation;
     let resolver = FileAssetResolver::new(".").unwrap();
     let document = mote::compile(
-        "#presentation(width=pt(400),height=pt(300))#slide[\
+        "#document(body=false,page={width=pt(400),height=pt(300)})#section[\
          #shape(position={x=pt(10),y=pt(10),width=pt(300),height=pt(200)},kind='round_rect',corner_radius=pt(6),fill='#336699')\
          #shape(position={x=pt(10),y=pt(220),width=pt(60),height=pt(20)},kind='rounded',corner_radius=pt(6),fill='#336699')\
          #shape(position={x=pt(100),y=pt(220),width=pt(60),height=pt(20)},kind='round_rect',corner_radius=pt(40),fill='#336699')\
          #shape(position={x=pt(200),y=pt(220),width=pt(60),height=pt(24)},kind='round_rect',fill='#336699')]",
     )
     .unwrap();
-    let plan =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let plan = render::plan(&document, &resolver, None).unwrap();
     assert_eq!(plan.warnings, Vec::<String>::new());
     // A rounded rectangle begins where its left edge meets the top-left corner.
     let corners: Vec<f64> = plan.output.pages[0]
@@ -949,25 +843,18 @@ fn a_stated_corner_radius_gives_rounded_rectangles_of_any_size_the_same_corner()
     );
 
     let misplaced = mote::compile(
-        "#slide[#shape(position={width=pt(60),height=pt(20)},kind='ellipse',corner_radius=pt(6))]",
+        "#section(body=false)[#shape(position={width=pt(60),height=pt(20)},kind='ellipse',corner_radius=pt(6))]",
     )
     .unwrap();
     for warnings in [
-        render::plan_with_layout(
-            &misplaced,
-            &resolver,
-            None,
-            render::LayoutMode::Presentation,
-        )
-        .unwrap()
-        .warnings,
+        render::plan(&misplaced, &resolver, None).unwrap().warnings,
         mote::pptx::emit_with_warnings(&misplaced).unwrap().warnings,
     ] {
         assert_eq!(warnings.len(), 1);
         assert!(warnings[0].ends_with(".corner_radius has an effect only on a round_rect shape"));
     }
     assert!(
-        mote::compile("#slide[#shape(position={width=pt(60),height=pt(20)},corner_radius=pt(-6))]")
+        mote::compile("#section(body=false)[#shape(position={width=pt(60),height=pt(20)},corner_radius=pt(-6))]")
             .is_err()
     );
 }
@@ -983,18 +870,15 @@ fn groups_become_powerpoint_group_shapes_and_leave_native_pictures_unchanged() {
     ];
     let deck = |body: String| {
         mote::compile(&format!(
-            "#presentation(width=pt(200),height=pt(150))#slide[{body}]"
+            "#document(body=false,page={{width=pt(200),height=pt(150)}})#section[{body}]"
         ))
         .unwrap()
     };
     let grouped = deck(format!(
-        "#group(name='Card & frame')[{}{}#group[{}{}]]",
+        "#group(name='Card & frame',position={{x=pt(0)}})[{}{}#group[{}{}]]",
         objects[0], objects[1], objects[2], objects[3]
     ));
-    let plan = |document: &mote::model::Document| {
-        render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap()
-    };
+    let plan = |document: &mote::model::Document| render::plan(document, &resolver, None).unwrap();
     let grouped_plan = plan(&grouped);
     assert_eq!(grouped_plan.warnings, Vec::<String>::new());
     let single = deck(objects.concat());
@@ -1068,9 +952,10 @@ fn groups_become_powerpoint_group_shapes_and_leave_native_pictures_unchanged() {
         .collect();
     assert_eq!(identifiers.len(), 7);
 
-    let empty =
-        mote::compile("#slide[#group[#group[]]#shape(position={width=pt(4),height=pt(4)})]")
-            .unwrap();
+    let empty = mote::compile(
+        "#section(body=false)[#group[#group[]]#shape(position={width=pt(4),height=pt(4)})]",
+    )
+    .unwrap();
     let package = mote::pptx::emit_with_warnings(&empty).unwrap();
     assert!(!slide_xml(package.bytes).contains("<p:grpSp>"));
     for warnings in [package.warnings, plan(&empty).warnings] {
@@ -1086,14 +971,11 @@ fn a_box_of_several_pieces_becomes_a_group_stacked_down_its_frame() {
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
     let deck = |body: &str| {
         mote::compile(&format!(
-            "#presentation(width=pt(400),height=pt(300))#slide[{body}]"
+            "#document(body=false,page={{width=pt(400),height=pt(300)}})#section[{body}]"
         ))
         .unwrap()
     };
-    let plan = |document: &mote::model::Document| {
-        render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap()
-    };
+    let plan = |document: &mote::model::Document| render::plan(document, &resolver, None).unwrap();
     let pieces = [
         "#paragraph[Caption]",
         "#table[#row[#cell[A]#cell[B]]]",
@@ -1140,7 +1022,7 @@ fn a_box_of_several_pieces_becomes_a_group_stacked_down_its_frame() {
         format!("position={{x=pt({x}),y=pt({y}),width=pt({width}),height=pt({height})}}")
     };
     let explicit = deck(&format!(
-        "#group(name='Card')[\
+        "#group(name='Card',position={{x=pt(0)}})[\
          #shape(kind='rect',{},fill='#dcfce7')\
          #box({},text={{size=pt(14)}})[{}]\
          #box({})[{}]\
@@ -1176,7 +1058,7 @@ fn a_box_of_several_pieces_becomes_a_group_stacked_down_its_frame() {
     );
 
     let error = mote::compile(
-        "#slide(layout='title_and_content')[#box(slot='title')[\
+        "#section(body=false,layout='title_and_content')[#box(slot='title')[\
          #paragraph[Title]#table[#row[#cell[A]]]]]",
     )
     .unwrap_err();
@@ -1191,7 +1073,7 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
     let deck = |objects: &str, time| {
         mote::compile_with_options(
-            &format!("#presentation(width=pt(200),height=pt(150))#slide(duration=4,advance_after=6)[{objects}]"),
+            &format!("#document(body=false,page={{width=pt(200),height=pt(150)}})#section(duration=4,advance_after=6)[{objects}]"),
             mote::evaluation::EvaluationOptions {
                 time,
                 ..Default::default()
@@ -1200,9 +1082,7 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
         .unwrap()
     };
     let operations = |document: &mote::model::Document| {
-        let planned =
-            render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-                .unwrap();
+        let planned = render::plan(document, &resolver, None).unwrap();
         assert_eq!(planned.warnings, Vec::<String>::new());
         planned.output.pages[0].operations.clone()
     };
@@ -1238,10 +1118,10 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
             "#box(name='Late',position={{x=pt(120),y=pt(10),width=pt(60),height=pt(20)}}{animate})[Late]"
         )
     };
-    let turned = card(",rotation=15");
+    let turned = card(",position={x=pt(0)},rotation=15");
     let animated = [
         mover("x=pt(20),y=pt(10)", moves),
-        card(fades),
+        card(&format!(",position={{x=pt(0)}}{fades}")),
         spinner(turns),
         rule(",animate={effect='disappear',start=1}"),
         late(",animate={effect='appear',start=2}"),
@@ -1328,9 +1208,7 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
 
     // A group fades as one object: the lower shape does not show through the upper.
     let pixel = |document: &mote::model::Document, [x, y]: [usize; 2]| {
-        let planned =
-            render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-                .unwrap();
+        let planned = render::plan(document, &resolver, None).unwrap();
         render::paint_pdf(&planned.output).unwrap();
         let page = &render::paint_png(&planned.output, &render::PngOptions::default())
             .unwrap()
@@ -1442,8 +1320,10 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
     let still = mote::pptx::emit_with_warnings(&deck(&authored, None)).unwrap();
     assert!(!slide_xml(still.bytes).contains("<p:timing>"));
     // A duration alone leaves the advance of a slide to the speaker.
-    let timed =
-        mote::compile("#slide(duration=4)[#shape(position={width=pt(4),height=pt(4)})]").unwrap();
+    let timed = mote::compile(
+        "#section(body=false,duration=4)[#shape(position={width=pt(4),height=pt(4)})]",
+    )
+    .unwrap();
     let package = mote::pptx::emit_with_warnings(&timed).unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     assert!(!slide_xml(package.bytes).contains("<p:transition"));
@@ -1461,12 +1341,10 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
     let plan = |source: &str| {
         let document = mote::compile(&format!(
-            "#presentation(width=pt(400),height=pt(300))\n{source}"
+            "#document(body=false,page={{width=pt(400),height=pt(300)}})\n{source}"
         ))
         .unwrap();
-        let planned =
-            render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-                .unwrap();
+        let planned = render::plan(&document, &resolver, None).unwrap();
         let package = mote::pptx::emit_with_fonts(&document, &resolver, None, None).unwrap();
         (planned, package.warnings, slide_xml(package.bytes))
     };
@@ -1474,7 +1352,7 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
     // An image keeps its proportion in a box that states no fit.
     let picture = |fit: &str| {
         let (planned, warnings, xml) = plan(&format!(
-            "#slide[#box(position={{x=pt(20),y=pt(20),width=pt(300),height=pt(100)}}{fit})[#image('pattern.png')]]"
+            "#section(body=false)[#box(position={{x=pt(20),y=pt(20),width=pt(300),height=pt(100)}}{fit})[#image('pattern.png')]]"
         ));
         assert_eq!(planned.warnings, Vec::<String>::new());
         assert_eq!(warnings, Vec::<String>::new());
@@ -1495,7 +1373,7 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
     assert_eq!(picture(",fit='stretch'").1, [[20.0, 20.0, 300.0, 100.0]]);
 
     let (planned, warnings, _) = plan(
-        "#slide[#box(position={width=pt(300),height=pt(100)})[#image('pattern.png',width=pt(40))]]",
+        "#section(body=false)[#box(position={width=pt(300),height=pt(100)})[#image('pattern.png',width=pt(40))]]",
     );
     for warnings in [planned.warnings, warnings] {
         assert_eq!(
@@ -1510,7 +1388,7 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
     // what the box leaves unstated, and they reach a table within the box.
     let (planned, warnings, xml) = plan(
         "#style \"Normal\" (run={size=pt(14),color='#aa0000'})\n\
-         #slide[\n\
+         #section(body=false)[\n\
          #box(position={x=pt(10),y=pt(10),width=pt(380),height=pt(60)},text={size=pt(30)})[Sized by the box]\n\
          #box(position={x=pt(10),y=pt(80),width=pt(380),height=pt(60)})[Sized by the style]\n\
          #box(position={x=pt(10),y=pt(150),width=pt(380),height=pt(120)},text={size=pt(22),color='#0000aa'})[\n\
@@ -1560,66 +1438,10 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
 }
 
 #[test]
-fn the_footer_fields_take_the_field_text_of_the_deck_and_of_the_slide() {
+fn unknown_members_of_effects_and_displacements_warn_and_still_render() {
     let document = mote::compile(
-        "#presentation(width=pt(400),height=pt(300),footer='Foot',slide_number=true,\
-         field_text={size=pt(14),color='#f59e0b',bold=true})\
-         #slide[#shape(position={width=pt(4),height=pt(4)})]\
-         #slide(field_text={color='#38bdf8',italic=true,font='Georgia'})[\
-         #shape(position={width=pt(4),height=pt(4)})]",
-    )
-    .unwrap();
-    let package = mote::pptx::emit_with_warnings(&document).unwrap();
-    assert_eq!(package.warnings, Vec::<String>::new());
-    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package.bytes)).unwrap();
-    let mut slide = |number: usize| {
-        use std::io::Read;
-        let mut xml = String::new();
-        archive
-            .by_name(&format!("ppt/slides/slide{number}.xml"))
-            .unwrap()
-            .read_to_string(&mut xml)
-            .unwrap();
-        xml
-    };
-    assert_eq!(
-        slide(1)
-            .matches(r#"<a:rPr lang="en-US" sz="1400" b="1"><a:solidFill><a:srgbClr val="F59E0B"/></a:solidFill></a:rPr>"#)
-            .count(),
-        2
-    );
-    assert_eq!(
-        slide(2)
-            .matches(r#"<a:rPr lang="en-US" sz="1400" b="1" i="1"><a:solidFill><a:srgbClr val="38BDF8"/></a:solidFill><a:latin typeface="Georgia"/></a:rPr>"#)
-            .count(),
-        2
-    );
-    let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
-    let planned =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
-    assert_eq!(planned.warnings, Vec::<String>::new());
-    for (page, color) in planned.output.pages.iter().zip(["F59E0B", "38BDF8"]) {
-        let fields: Vec<_> = page
-            .lines
-            .iter()
-            .flat_map(|line| &line.line.fragments)
-            .map(|fragment| {
-                (
-                    fragment.style.measurement.size_points,
-                    fragment.style.color.as_str(),
-                )
-            })
-            .collect();
-        assert_eq!(fields, [(14.0, color), (14.0, color)]);
-    }
-}
-
-#[test]
-fn unknown_members_of_effects_displacements_and_field_text_warn_and_still_render() {
-    let document = mote::compile(
-        "#presentation(footer='F',field_text={size=pt(12),weight=700})\
-         #slide(field_text={shade='dark'})[\
+        "#document(body=false,page={size='16:9'})\
+         #section[\
          #shape(position={x=pt(10),y=pt(10),width=pt(40),height=pt(20)},fill='#2563eb',animate={\
          {effect='fade_in',to=2},\
          {effect='move',by={x=pt(10),z=pt(10)},from='left'},\
@@ -1630,17 +1452,14 @@ fn unknown_members_of_effects_displacements_and_field_text_warn_and_still_render
     .unwrap();
     let package = mote::pptx::emit_with_warnings(&document).unwrap();
     let expected = [
-        "content[0].slide.field_text.shade",
         "content[0].slide[0].shape.animate[0].to",
         "content[0].slide[0].shape.animate[1].by.z",
         "content[0].slide[0].shape.animate[1].from",
         "content[0].slide[0].shape.animate[2].duration",
         "content[0].slide[1].group.position.depth",
-        "presentation.field_text.weight",
     ]
     .map(|path| format!("{path} is retained without a presentation output effect"));
     assert_eq!(package.warnings, expected);
     let xml = slide_xml(package.bytes);
     assert_eq!(xml.matches("presetID=").count(), 3);
-    assert!(xml.contains(r#"sz="1200""#));
 }

@@ -1,5 +1,5 @@
-#presentation(width=pt(480),height=pt(320),background="#f1f5f9")
-#slide[
+#document(body=false,page={width=pt(480),height=pt(320)},background="#f1f5f9")
+#section[
   #box(position={x=pt(15),y=pt(20),width=pt(140),height=pt(120)},fit="contain")[#image("../images/assets/pattern.png",name="Picture 0",alt="Alternative & text",title="Title",description="Description <image>")]
   #box(position={x=pt(170),y=pt(20),width=pt(140),height=pt(120)},fit="contain")[#image("../images/assets/pattern.jpeg",name="Picture 1",alt="Alternative & text",title="Title",description="Description <image>")]
   #box(position={x=pt(325),y=pt(20),width=pt(140),height=pt(120)},fit="contain")[#image("../images/assets/pattern.gif",name="Picture 2",alt="Alternative & text",title="Title",description="Description <image>")]

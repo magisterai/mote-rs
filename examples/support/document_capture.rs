@@ -40,12 +40,7 @@ pub fn capture_sources(requests: &Value) -> Result<Value, Box<dyn Error>> {
         if request["system_fonts"].as_bool() == Some(true) {
             measurer = measurer.with_font_resolver(&fonts);
         }
-        let planned = if request["layout"] == "presentation" {
-            mote::layout::plan_presentation(&document, &mut measurer)
-        } else {
-            plan_document_text(&document, &mut measurer)
-        };
-        let result = match planned {
+        let result = match plan_document_text(&document, &mut measurer) {
             Ok(plan) => {
                 json!({"id":identity,"pages":pages_value(&plan, requests["include_operations"].as_bool().unwrap_or(false))})
             }

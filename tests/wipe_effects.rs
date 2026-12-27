@@ -7,7 +7,7 @@ const WHITE: [u8; 3] = [255, 255, 255];
 
 fn deck(objects: &str, time: Option<f64>) -> mote::model::Document {
     mote::compile_with_options(
-        &format!("#presentation(width=pt(200),height=pt(150))#slide[{objects}]"),
+        &format!("#document(body=false,page={{width=pt(200),height=pt(150)}})#section[{objects}]"),
         mote::evaluation::EvaluationOptions {
             time,
             ..Default::default()
@@ -26,9 +26,7 @@ fn bar(arguments: &str) -> String {
 
 fn operations(document: &mote::model::Document) -> Vec<PageOperation> {
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
-    let planned =
-        render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let planned = render::plan(document, &resolver, None).unwrap();
     assert_eq!(planned.warnings, Vec::<String>::new());
     planned.output.pages[0].operations.clone()
 }
@@ -55,9 +53,7 @@ fn part_in_view(operations: &[PageOperation], extent: [f64; 4]) -> [f64; 4] {
 
 fn pixel(document: &mote::model::Document, [x, y]: [usize; 2]) -> [u8; 3] {
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
-    let planned =
-        render::plan_with_layout(document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let planned = render::plan(document, &resolver, None).unwrap();
     render::paint_pdf(&planned.output).unwrap();
     let page = &render::paint_png(&planned.output, &render::PngOptions::default())
         .unwrap()
@@ -74,7 +70,7 @@ fn pixel(document: &mote::model::Document, [x, y]: [usize; 2]) -> [u8; 3] {
 #[test]
 fn a_wipe_takes_an_edge_and_no_other_effect_does() {
     let document = mote::compile(&format!(
-        "#presentation(width=pt(200),height=pt(150))#slide[{}{}]",
+        "#document(body=false,page={{width=pt(200),height=pt(150)}})#section[{}{}]",
         bar(",animate={effect='wipe_in'}"),
         bar(",animate={{effect='wipe_in',from='top',duration=2},\
              {effect='wipe_out',from='bottom',start=3,easing='ease_out'}}")
@@ -82,7 +78,7 @@ fn a_wipe_takes_an_edge_and_no_other_effect_does() {
     .unwrap();
     let model: serde_json::Value =
         serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
-    let shapes = &model["content"][0]["children"];
+    let shapes = &model["content"];
     assert_eq!(
         shapes[0]["attributes"]["animate"],
         serde_json::json!([{"effect": "wipe_in"}])
@@ -99,7 +95,7 @@ fn a_wipe_takes_an_edge_and_no_other_effect_does() {
         for effect in ["wipe_in", "wipe_out"] {
             let source = bar(&format!(",animate={{effect='{effect}',from='{edge}'}}"));
             assert!(
-                mote::compile(&format!("#slide[{source}]")).is_ok(),
+                mote::compile(&format!("#section(body=false)[{source}]")).is_ok(),
                 "{source}"
             );
         }
@@ -119,7 +115,10 @@ fn a_wipe_takes_an_edge_and_no_other_effect_does() {
             "animate duration must be a number of seconds, not negative",
         ),
     ] {
-        let source = format!("#slide[{}]", bar(&format!(",animate={animate}")));
+        let source = format!(
+            "#section(body=false)[{}]",
+            bar(&format!(",animate={animate}"))
+        );
         let error = mote::compile(&source).unwrap_err().to_string();
         assert!(error.contains(message), "{source}: {error}");
     }
@@ -240,7 +239,7 @@ fn a_wipe_cuts_a_line_and_a_moved_and_enlarged_object_in_its_own_coordinates() {
     }
 
     // A group is wiped as one object over the extent of its members.
-    let group = "#group(animate={effect='wipe_in',from='bottom',duration=2})[\
+    let group = "#group(position={x=pt(0)},animate={effect='wipe_in',from='bottom',duration=2})[\
                  #shape(position={x=pt(20),y=pt(20),width=pt(40),height=pt(40)},fill='#0000ff')\
                  #shape(position={x=pt(100),y=pt(60),width=pt(40),height=pt(60)},fill='#0000ff')]";
     let half = deck(group, Some(1.0));
@@ -437,7 +436,7 @@ fn frames_end_with_the_latest_wipe() {
         .spawn()
         .unwrap();
     let source = format!(
-        "#presentation(width=pt(200),height=pt(150))#slide[{}]",
+        "#document(body=false,page={{width=pt(200),height=pt(150)}})#section[{}]",
         bar(",animate={effect='wipe_in',start=1,duration=1}")
     );
     child

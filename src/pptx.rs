@@ -1,7 +1,6 @@
 //! Editable PresentationML packages for explicit slides and positioned content.
 mod boxes;
 mod charts;
-mod fields;
 mod groups;
 mod notes;
 mod package;
@@ -10,7 +9,10 @@ mod shapes;
 mod tables;
 mod text;
 mod timing;
-use crate::{model::Document, presentation::Deck};
+use crate::{
+    model::Document,
+    presentation::{Deck, pages},
+};
 use std::fmt;
 
 #[derive(Debug)]
@@ -68,6 +70,8 @@ pub fn emit_with_fonts(
     fonts: Option<&dyn crate::measurement::FontResolver>,
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document).map_err(|error| Error(error.to_string()))?;
+    let document = pages::slides_of(document);
+    let document = &*pages::with_font(&document);
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);

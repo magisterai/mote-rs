@@ -18,7 +18,7 @@ holds content.
 - Braces enclose both a property object, `{ before = pt(6), after = pt(6) }`, and
   an array, `{ "Q1", "Q2" }`.
 - Markdown is valid wherever content is: `#` headings, paragraphs separated by
-  blank lines, `**strong**`, `_emphasis_`, `` `code` ``, `- ` and `1. ` lists,
+  blank lines, `**strong**`, `*emphasis*`, `` `code` ``, `- ` and `1. ` lists,
   `> ` quotations and pipe tables. Directives and Markdown may be mixed freely.
 - The escapes `\#`, `\*`, `\]` and `\\` produce the literal characters in text.
 
@@ -115,8 +115,8 @@ and the machine that opens the file supplies it.
 ## Common mistakes
 
 - A directive takes named arguments, and a positional value is usually an error.
-- A length without a unit is ambiguous: a bare page or margin number means
-  twips, and a bare drawing size means EMUs.
+- A length without a unit is an error, except zero and the size of text, which counts
+  points.
 - A shape or a group with `x` and `y` is fixed on its page, in front of the text or
   behind it with `wrap = "behind"`, and text does not wrap around it; one without
   them stands in the text. A box belongs to a page without a body.
@@ -162,7 +162,7 @@ requires each of the corresponding pages.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
 - [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
-  common arrangements, themes, speaker notes, built-in and custom layouts.
+  common arrangements, titles, notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,

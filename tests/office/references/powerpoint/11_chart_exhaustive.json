@@ -1,5 +1,5 @@
 {
-  "package_sha256": "2571a38d6aa4e5fbbe409a7ec01df05a6e96e2b9ab5b596d49d3bf387db4c48b",
+  "package_sha256": "07daf86b9a19a60e9403372bff0008f05d771509d1a0e8885cab4f4e4c74af7e",
   "pages": [
     {
       "height": 540.0,
@@ -160,14 +160,9 @@
           "x": 448.68
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -311,14 +306,9 @@
           "x": 484.07
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -487,14 +477,9 @@
           "x": 523.39
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "3",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 3",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -663,14 +648,9 @@
           "x": 455.27
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "4",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 4",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -859,14 +839,9 @@
           "x": 670.81
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "5",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 5",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -960,14 +935,9 @@
           "x": 645.44
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "6",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 6",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -1171,14 +1141,9 @@
           "x": 678.05
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "7",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 7",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -1432,14 +1397,9 @@
           "x": 733.29
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "8",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 8",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -1613,14 +1573,9 @@
           "x": 651.64
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "9",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 9",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -1879,18 +1834,13 @@
           "x": 653.5
         },
         {
-          "baseline": 518.88,
-          "text": "Mote exhaustive chart check",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "10",
-          "x": 905.98
+          "baseline": 498.96,
+          "text": "Mote exhaustive chart check 10",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

@@ -1,5 +1,5 @@
 {
-  "source_sha256": "8b774e380f91e61f9ec166682151a9ce3f8255d8d7a98f2607e09ceb82d09d83",
+  "source_sha256": "e96f6cb5b16c3cd13cf863a683ef7af036954ce27e3c2e8bba4fb4845d1b7464",
   "assets": {
     "../measurements/fonts/SourceSans3-Regular.ttf": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f",
     "../measurements/fonts/SourceSans3-Bold.ttf": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a",
@@ -35,8 +35,8 @@
       "sha256": "7d478b1617302bdf6b85bf7b25ba0c1e53cdfa83867afbb617b7cb6cc4e29de9"
     },
     "ppt/presentation.xml": {
-      "path": "captured/parts/8e50c9c23a27fe408973358f1c205b598eb69e218559f30616b14e4964421bec.xml",
-      "sha256": "8e50c9c23a27fe408973358f1c205b598eb69e218559f30616b14e4964421bec"
+      "path": "captured/parts/339f61e8142fbdc08d07ba05afa2e94ad5884906f3de5789a5c7e6645dcc3623.xml",
+      "sha256": "339f61e8142fbdc08d07ba05afa2e94ad5884906f3de5789a5c7e6645dcc3623"
     },
     "ppt/slideLayouts/_rels/slideLayout1.xml.rels": {
       "path": "captured/parts/d870e5b1929e28c09916452072c7cbe08ef6ec528c3cf95727dae087693a730a.xml",
@@ -59,8 +59,8 @@
       "sha256": "3b49afbbf0d21abd543b28a5acaa8308b935d0d19c5a99dc74504602a098c3d0"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/d3c9a66da6f342470520378df7d08f8a22a3367af39f55190fdf5393415435fc.xml",
-      "sha256": "d3c9a66da6f342470520378df7d08f8a22a3367af39f55190fdf5393415435fc"
+      "path": "captured/parts/22bf23f86e115a7c8ead4fb9835e20539967654455af1e88c8308d36741c78fa.xml",
+      "sha256": "22bf23f86e115a7c8ead4fb9835e20539967654455af1e88c8308d36741c78fa"
     },
     "ppt/tableStyles.xml": {
       "path": "captured/parts/eeab2b2783c9f2d1cb550147000113548dcf41147afd9c795ab5e566159eefce.xml",
@@ -123,8 +123,8 @@
       }
     }
   },
-  "geometry_sha256": "1f60a9c1f84acbeada91e9dbe6737ab5e091a83c8a3e3cd11fdbca5928a86101",
+  "geometry_sha256": "aa09f105a615af14d1e73de56148a7bd3c575836b85cf64e51087c0b15994a81",
   "native_png_files": {
-    "reference-1.png": "d7ac7d1a6e99d132e36f30b09b4cd15a4cc005bf80904747b12cba9183486c73"
+    "reference-1.png": "82a0cc771c81b1b9c5d7ccc6932093a40813f317235b4164a227baa547d87a94"
   }
 }

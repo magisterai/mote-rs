@@ -26,7 +26,7 @@ Every page of this site is published as HTML and as Markdown at the same path: r
 - [Pages, headers and footers](guides/pages.md): Page size and margins, columns, sections, covers and other pages without a body, and the running headers and footers with page numbers.
 - [Notes and references](guides/notes-and-references.md): Footnotes, endnotes, links, and cross-references to the titles, numbers and pages of labelled places.
 - [Charts](guides/charts.md): Editable column, bar, line, area, pie and doughnut charts, from inline data or a JSON file.
-- [Slide decks](guides/slides.md): Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
+- [Slide decks](guides/slides.md): Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.
 
 ## Guides · Going further
 

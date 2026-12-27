@@ -40,8 +40,11 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
   background, other margins or another footer. A section begins a slide, and what
   follows it another, so that no `+++` stands after it.
-- A `#speaker_notes[...]` gives the notes of the slide on which it stands. It takes no
-  room there, and PowerPoint shows the notes beneath the slide.
+- The first heading of a slide is its title in PowerPoint. A slide without one takes
+  the `title` of its section, as in `#section(title = "The site")[...]`, which names the
+  slide and is not shown.
+- A `#notes[...]` gives the notes of the slide on which it stands. It takes no room
+  there, and PowerPoint shows the notes beneath the slide.
 - The effects of objects are described in [animation](animation.md).
 
 A section with `body = false` puts slides among the pages of a text, as described in
@@ -93,64 +96,25 @@ of pages in their order; PPTX takes the slides and warns that the text is left o
   Text, headings and lists go in a box or a shape of the group, never loose in
   the group itself.
 
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and has what the
-pages of a document do not: a `theme` with the accent colors of charts, and the
-footer fields of PowerPoint.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Quarterly review
-
-  - Revenue rose by 12%.
-  - Two new markets.
-]
-```
-
-- The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
-  and `height`.
-- The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
-  `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
-  The `text` color is the color of all text in boxes, shapes and charts that
-  sets none of its own, so a dark `background` requires a light `text`. The
-  `heading` font is used by headings and the `body` font by all other text.
-- The `footer`, `date` and `slide_number` arguments add those fields to every
-  slide; a slide may override or disable each one.
-- The `notes` argument of a slide gives the speaker notes, as plain text.
-- The `duration` argument of a slide and the `animate` argument of its objects
-  are described in [animation](animation.md).
-- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
-  `+++` each begin a slide.
-- The body of a `#slide` with loose content is laid out in automatic frames, and a
-  leading heading becomes its title. An object without `x` and `y` stands in the
-  corner of such a slide.
-
 ## Common arrangements
 
-The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
+Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
-#presentation(size = "wide", footer = "Survey 2026", slide_number = true,
-  field_text = { size = pt(11), color = "#475569" })
+#document(body = false, page = { size = "16:9" })
+#footer[Survey 2026 #page_number()]
 
-#slide(notes = "A title slide: a large title above a subtitle.")[
+#section[
+  #notes[A title slide: a large title above a subtitle.]
   #box(position = { x = inch(1), y = inch(2.4), width = inch(11.3), height = inch(1.5) },
        text = { size = pt(54), bold = true, vertical_alignment = "bottom" })[The first flight]
   #box(position = { x = inch(1), y = inch(4), width = inch(11.3), height = inch(0.9) },
        text = { size = pt(26) })[An evening talk]
 ]
 
-#slide(notes = "A picture beside text, with a credit beneath the picture.")[
+#section[
+  #notes[A picture beside text, with a credit beneath the picture.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture beside text]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(4.6) })[
@@ -165,7 +129,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "Two pictures side by side, each with a caption.")[
+#section[
+  #notes[Two pictures side by side, each with a caption.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[Two pictures]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(3.8) }, fit = "cover")[
@@ -180,7 +145,8 @@ the part to reuse; colors and fonts are left at their defaults.
        text = { size = pt(20) })[The second vehicle, 2018.]
 ]
 
-#slide(notes = "A chart across the whole slide.")[
+#section[
+  #notes[A chart across the whole slide.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A chart]
   #box(position = { x = inch(0.7), y = inch(1.6), width = inch(12), height = inch(5.1) })[
@@ -189,7 +155,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A table, its text sized by the box.")[
+#section[
+  #notes[A table, its text sized by the box.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A table]
   #box(position = { x = inch(1.7), y = inch(1.8), width = inch(10), height = inch(3) },
@@ -201,7 +168,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A timeline: a line, a marker for each date, and labels.")[
+#section[
+  #notes[A timeline: a line, a marker for each date, and labels.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A timeline]
   #line(from = { x = inch(1), y = inch(3.8) }, to = { x = inch(12.3), y = inch(3.8) },
@@ -235,11 +203,9 @@ the part to reuse; colors and fonts are left at their defaults.
   `#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })`
   before the slides gives every table that fill and those borders, which a
   dark deck requires.
-- The `field_text` argument of the deck, or of one slide, sets the `size`,
-  `color`, `font`, `bold` and `italic` of the footer, date and slide number.
-  The footer stands at the bottom left and the slide number at the bottom
-  right, so the lowest half inch of a slide is best left free.
-- The declarations of a deck, `#presentation`, `#style`, `#layout` and
+- The footer stands in the lower margin, in the style `Footer`, so the lowest inch of a
+  slide is best left free where there is one.
+- The declarations of a deck, `#document`, `#style`, `#layout` and
   `#function`, stand before the first slide. A `#style "Heading1" (...)`
   declaration formats every level-one heading of the deck.
 - The previews are the check: each slide is rendered to PNG and looked at for
@@ -255,18 +221,18 @@ The built-in layouts are `title_slide` (`title`, `subtitle`), `title_and_content
 layout and fills slots with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#eff6ff", text = { color = "#2563eb" })
 ]
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew.]
 ]
@@ -281,8 +247,7 @@ box on a slide may override any of the slot's properties.
 
 - Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
   leaves them out, or shows their text alone, with a warning.
-- Accent colors and the fields `date` and `slide_number` require `#presentation`.
-  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- A deck has no theme: a chart takes its `colors` argument, and text its styles.
 - All slides of a PPTX have the size of the first page without a body.
-- Layouts become ordinary positioned objects in the PPTX, not PowerPoint
-  placeholders or slide masters.
+- Layouts become ordinary positioned objects in the PPTX, not slide masters. The title
+  and the footer alone are placeholders of PowerPoint.

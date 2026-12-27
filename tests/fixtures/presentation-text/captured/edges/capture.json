@@ -1,5 +1,5 @@
 {
-  "source_sha256": "22c72007cc8d7f0752674a3cf77ba8823b017fe1da2af3b404ab3386de2d59be",
+  "source_sha256": "a5976d24edd5cd24537de9a3c4a70b984f566e7416af3a671fd3ad774da655df",
   "assets": {},
   "parts": {
     "[Content_Types].xml": {
@@ -27,8 +27,8 @@
       "sha256": "7d478b1617302bdf6b85bf7b25ba0c1e53cdfa83867afbb617b7cb6cc4e29de9"
     },
     "ppt/presentation.xml": {
-      "path": "captured/parts/12f72dcf72e88db47a48e7efb246bd4d314d2f0401737f1a9a1d5b70af215298.xml",
-      "sha256": "12f72dcf72e88db47a48e7efb246bd4d314d2f0401737f1a9a1d5b70af215298"
+      "path": "captured/parts/612c56fef3b9090226f395c825826d4e347aa513eb8893d2b774320a40bb06e8.xml",
+      "sha256": "612c56fef3b9090226f395c825826d4e347aa513eb8893d2b774320a40bb06e8"
     },
     "ppt/slideLayouts/_rels/slideLayout1.xml.rels": {
       "path": "captured/parts/d870e5b1929e28c09916452072c7cbe08ef6ec528c3cf95727dae087693a730a.xml",

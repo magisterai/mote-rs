@@ -1,686 +1,697 @@
 {
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
+  "content": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          },
+          "y": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
         {
-          "kind": "slide",
           "category": "block",
           "children": [
             {
-              "kind": "box",
+              "kind": "text",
+              "text": "Opening"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
               "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "3in",
-                    "unit": "in",
-                    "value": 3
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  }
-                }
-              },
               "children": [
                 {
-                  "kind": "paragraph",
                   "category": "block",
                   "children": [
                     {
                       "kind": "text",
-                      "text": "Opening"
+                      "text": "First"
                     }
-                  ]
-                },
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "category": "block",
+              "children": [
                 {
-                  "kind": "list",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "list_item",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "First"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Second"
-                            }
-                          ]
-                        }
-                      ]
+                      "kind": "text",
+                      "text": "Second"
                     }
-                  ]
-                },
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "list"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
                 {
-                  "kind": "blockquote",
-                  "category": "block",
+                  "kind": "text",
+                  "text": "Context"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "blockquote"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fill": "#059669",
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "x": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          },
+          "y": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          }
+        }
+      },
+      "category": "block",
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "from": {
+          "x": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "y": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          }
+        },
+        "to": {
+          "x": {
+            "text": "7in",
+            "unit": "in",
+            "value": 7.0
+          },
+          "y": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          }
+        }
+      },
+      "category": "block",
+      "kind": "line"
+    },
+    {
+      "attributes": {
+        "level": 1.0,
+        "marker": "#"
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Heading"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Loose content."
+        }
+      ],
+      "kind": "paragraph"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          },
+          "y": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "data": {
+              "values": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            }
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          },
+          "y": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "image.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "2in",
+            "unit": "in",
+            "value": 2.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          },
+          "y": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
-                          "text": "Context"
+                          "text": "Cell"
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "cell"
                 }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#059669",
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "x": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  },
-                  "y": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  }
-                }
-              }
-            },
-            {
-              "kind": "line",
-              "category": "block",
-              "attributes": {
-                "from": {
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "y": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  }
-                },
-                "to": {
-                  "x": {
-                    "text": "7in",
-                    "unit": "in",
-                    "value": 7
-                  },
-                  "y": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  }
-                }
-              }
+              ],
+              "kind": "row"
             }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 1,
-                "marker": "#"
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Heading"
-                }
-              ]
-            },
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Loose content."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "3in",
-                    "unit": "in",
-                    "value": 3
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "data": {
-                      "values": [
-                        1,
-                        2,
-                        3
-                      ]
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "3in",
-                    "unit": "in",
-                    "value": 3
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "image.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  },
-                  "y": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Cell"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          ],
+          "kind": "table"
         }
-      ]
+      ],
+      "kind": "box"
     }
   ],
-  "content": [
+  "document": {
+    "body": false,
+    "page": {
+      "size": "16:9"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "16:9"
+    }
+  },
+  "sections": [
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "3in",
                 "unit": "in",
-                "value": 3
+                "value": 3.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               },
               "y": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Opening"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "list",
               "category": "block",
               "children": [
                 {
-                  "kind": "list_item",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "First"
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 },
                 {
-                  "kind": "list_item",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "Second"
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 }
-              ]
+              ],
+              "kind": "list"
             },
             {
-              "kind": "blockquote",
               "category": "block",
               "children": [
                 {
-                  "kind": "paragraph",
                   "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Context"
                     }
-                  ]
+                  ],
+                  "kind": "paragraph"
                 }
-              ]
+              ],
+              "kind": "blockquote"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#059669",
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "x": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               },
               "y": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               }
             }
-          }
+          },
+          "category": "block",
+          "kind": "shape"
         },
         {
-          "kind": "line",
-          "category": "block",
           "attributes": {
             "from": {
               "x": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "y": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               }
             },
             "to": {
               "x": {
                 "text": "7in",
                 "unit": "in",
-                "value": 7
+                "value": 7.0
               },
               "y": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               }
             }
-          }
+          },
+          "category": "block",
+          "kind": "line"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "heading",
-          "category": "block",
           "attributes": {
-            "level": 1,
+            "level": 1.0,
             "marker": "#"
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Heading"
             }
-          ]
+          ],
+          "kind": "heading"
         },
         {
-          "kind": "paragraph",
           "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Loose content."
             }
-          ]
+          ],
+          "kind": "paragraph"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "3in",
                 "unit": "in",
-                "value": 3
+                "value": 3.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               },
               "y": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "data": {
                   "values": [
-                    1,
-                    2,
-                    3
+                    1.0,
+                    2.0,
+                    3.0
                   ]
                 }
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "3in",
                 "unit": "in",
-                "value": 3
+                "value": 3.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               },
               "y": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "image.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "2in",
                 "unit": "in",
-                "value": 2
+                "value": 2.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               },
               "y": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "table",
               "category": "block",
               "children": [
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Cell"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 }
-              ]
+              ],
+              "kind": "table"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

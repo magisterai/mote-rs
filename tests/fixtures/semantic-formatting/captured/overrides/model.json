@@ -1,21 +1,153 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          }
+        },
+        "text": {
+          "font": "body",
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "H"
+            },
+            {
+              "attributes": {
+                "color": "#2563eb",
+                "size": {
+                  "text": "24pt",
+                  "unit": "pt",
+                  "value": 24.0
+                }
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "2"
+                }
+              ],
+              "kind": "subscript"
+            },
+            {
+              "kind": "text",
+              "text": "O and x"
+            },
+            {
+              "attributes": {
+                "size": {
+                  "text": "18pt",
+                  "unit": "pt",
+                  "value": 18.0
+                }
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "2"
+                }
+              ],
+              "kind": "superscript"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "size": {
+                  "text": "24pt",
+                  "unit": "pt",
+                  "value": 24.0
+                }
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Larger capitals"
+                }
+              ],
+              "kind": "small_caps"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "attributes": {
+                "color": "#166534",
+                "fill": "#bbf7d0"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "green"
+                }
+              ],
+              "kind": "highlight"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -26,190 +158,38 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "480pt",
-                    "unit": "pt",
-                    "value": 480
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  }
-                },
-                "text": {
-                  "font": "body",
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "H"
-                    },
-                    {
-                      "kind": "subscript",
-                      "category": "inline",
-                      "attributes": {
-                        "color": "#2563eb",
-                        "size": {
-                          "text": "24pt",
-                          "unit": "pt",
-                          "value": 24
-                        }
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "2"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "O and x"
-                    },
-                    {
-                      "kind": "superscript",
-                      "category": "inline",
-                      "attributes": {
-                        "size": {
-                          "text": "18pt",
-                          "unit": "pt",
-                          "value": 18
-                        }
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "2"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "small_caps",
-                      "category": "inline",
-                      "attributes": {
-                        "size": {
-                          "text": "24pt",
-                          "unit": "pt",
-                          "value": 24
-                        }
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Larger capitals"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": " and "
-                    },
-                    {
-                      "kind": "highlight",
-                      "category": "inline",
-                      "attributes": {
-                        "color": "#166534",
-                        "fill": "#bbf7d0"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "green"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "480pt",
                 "unit": "pt",
-                "value": 480
+                "value": 480.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               }
             },
             "text": {
@@ -217,13 +197,13 @@
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -231,98 +211,111 @@
                   "text": "H"
                 },
                 {
-                  "kind": "subscript",
-                  "category": "inline",
                   "attributes": {
                     "color": "#2563eb",
                     "size": {
                       "text": "24pt",
                       "unit": "pt",
-                      "value": 24
+                      "value": 24.0
                     }
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "2"
                     }
-                  ]
+                  ],
+                  "kind": "subscript"
                 },
                 {
                   "kind": "text",
                   "text": "O and x"
                 },
                 {
-                  "kind": "superscript",
-                  "category": "inline",
                   "attributes": {
                     "size": {
                       "text": "18pt",
                       "unit": "pt",
-                      "value": 18
+                      "value": 18.0
                     }
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "2"
                     }
-                  ]
+                  ],
+                  "kind": "superscript"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
-                  "kind": "small_caps",
-                  "category": "inline",
                   "attributes": {
                     "size": {
                       "text": "24pt",
                       "unit": "pt",
-                      "value": 24
+                      "value": 24.0
                     }
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Larger capitals"
                     }
-                  ]
+                  ],
+                  "kind": "small_caps"
                 },
                 {
                   "kind": "text",
                   "text": " and "
                 },
                 {
-                  "kind": "highlight",
-                  "category": "inline",
                   "attributes": {
                     "color": "#166534",
                     "fill": "#bbf7d0"
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "green"
                     }
-                  ]
+                  ],
+                  "kind": "highlight"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

@@ -152,8 +152,7 @@ Accepted metadata does not imply a formatting effect or output support.
 Within one declaration, a field in `paragraph` or `run` overrides its flat
 counterpart in that group. An object-valued field replaces that flat field as a
 whole at this step. Both authored forms remain stored. Colors, booleans, and
-standalone unit-bearing lengths normalize; unitless values retain the shared
-value rules. Flat `spacing`/`indent` objects and flat `outline_level` retain their
+standalone unit-bearing lengths normalize. Flat `spacing`/`indent` objects and flat `outline_level` retain their
 authored value forms without additional validation. Their counterparts inside `paragraph`
 normalize under the paragraph rules.
 

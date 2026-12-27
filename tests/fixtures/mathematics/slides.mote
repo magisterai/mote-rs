@@ -1,5 +1,5 @@
-#presentation(size="standard")
-#slide[
+#document(body=false,page={size="4:3"})
+#section[
 #box(position={x=inch(0.5),y=inch(0.5),width=inch(9),height=inch(6)})[
 Inline $x^2 + y_1$ and \(e^{i\pi}+1=0\).
 #math("\\frac{a}{b} + \\sqrt{x} + \\sum_{i=1}^{n}i",display=true,size=pt(20))

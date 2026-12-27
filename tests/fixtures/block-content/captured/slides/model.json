@@ -1,21 +1,174 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          }
+        },
+        "text": {
+          "font": "body",
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Before the literal block."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "language": "text",
+            "preserve_space": true
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "  two leading spaces\n\tand a tab\n\nlast line\n"
+            }
+          ],
+          "kind": "raw"
+        },
+        {
+          "attributes": {
+            "preserve_space": true
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "  alpha\n\n  beta\tend"
+            }
+          ],
+          "kind": "raw"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "API"
+                }
+              ],
+              "kind": "term"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Application programming interface."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "definition"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Second term"
+                }
+              ],
+              "kind": "term"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "First paragraph."
+                    }
+                  ],
+                  "kind": "paragraph"
+                },
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Second paragraph."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "definition"
+            }
+          ],
+          "kind": "definition_list"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After the definitions."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "kind": "divider"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -25,211 +178,38 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "480pt",
-                    "unit": "pt",
-                    "value": 480
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  }
-                },
-                "text": {
-                  "font": "body",
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Before the literal block."
-                    }
-                  ]
-                },
-                {
-                  "kind": "raw",
-                  "category": "block",
-                  "attributes": {
-                    "language": "text",
-                    "preserve_space": true
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "  two leading spaces\n\tand a tab\n\nlast line\n"
-                    }
-                  ]
-                },
-                {
-                  "kind": "raw",
-                  "category": "block",
-                  "attributes": {
-                    "preserve_space": true
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "  alpha\n\n  beta\tend"
-                    }
-                  ]
-                },
-                {
-                  "kind": "definition_list",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "term",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "API"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "definition",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Application programming interface."
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "term",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Second term"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "definition",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "First paragraph."
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Second paragraph."
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "After the definitions."
-                    }
-                  ]
-                },
-                {
-                  "kind": "divider",
-                  "category": "block"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "480pt",
                 "unit": "pt",
-                "value": 480
+                "value": 480.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               }
             },
             "text": {
@@ -237,133 +217,146 @@
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Before the literal block."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "raw",
-              "category": "block",
               "attributes": {
                 "language": "text",
                 "preserve_space": true
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "  two leading spaces\n\tand a tab\n\nlast line\n"
                 }
-              ]
+              ],
+              "kind": "raw"
             },
             {
-              "kind": "raw",
-              "category": "block",
               "attributes": {
                 "preserve_space": true
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "  alpha\n\n  beta\tend"
                 }
-              ]
+              ],
+              "kind": "raw"
             },
             {
-              "kind": "definition_list",
               "category": "block",
               "children": [
                 {
-                  "kind": "term",
                   "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "API"
                     }
-                  ]
+                  ],
+                  "kind": "term"
                 },
                 {
-                  "kind": "definition",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "Application programming interface."
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "definition"
                 },
                 {
-                  "kind": "term",
                   "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Second term"
                     }
-                  ]
+                  ],
+                  "kind": "term"
                 },
                 {
-                  "kind": "definition",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "First paragraph."
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     },
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "Second paragraph."
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "definition"
                 }
-              ]
+              ],
+              "kind": "definition_list"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "After the definitions."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "divider",
-              "category": "block"
+              "category": "block",
+              "kind": "divider"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "08b1afd59d88e6bf8010d61a33797b94897cee99aeec6f89be10fe6379d91643",
+  "package_sha256": "fe32158291dea77d0cc66d9832d4d769d23cdbaec2a44ce22b9f6719efa2f210",
   "pages": [
     {
       "height": 540.0,
@@ -145,18 +145,13 @@
           "x": 806.14
         },
         {
-          "baseline": 518.88,
-          "text": "Layout metadata loaded from JSON",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote Lua + JSON named-layout conformance 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

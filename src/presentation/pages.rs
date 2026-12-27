@@ -7,11 +7,12 @@ use crate::{
     properties::text,
 };
 
-/// The arguments of a section that concern a page without a body.
+/// The arguments of a section that concern the pages without a body in it.
 pub(crate) const PAGE_ARGUMENTS: [&str; 5] =
-    ["name", "background", "layout", "duration", "advance_after"];
+    ["title", "background", "layout", "duration", "advance_after"];
 
-/// The arguments of `document` that the pages of a source take.
+/// The arguments of `document` that the pages of a source take. A title is that
+/// of a single page.
 pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
     let mut arguments = vec![
         "page",
@@ -24,7 +25,7 @@ pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
         "background",
     ];
     if parts(document).is_some() {
-        arguments.extend(PAGE_ARGUMENTS);
+        arguments.extend(&PAGE_ARGUMENTS[1..]);
     }
     arguments
 }
@@ -33,67 +34,81 @@ pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
 /// its own, which holds one slide. Returns nothing where the whole document is
 /// text, and its sections are the parts.
 pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
-    if is_deck(document) {
-        return Some(slides_of(document));
-    }
     let sections = sections(document);
     let has_body = |section: &Section| section.body.unwrap_or(document.body());
-    if sections
-        .iter()
-        .all(|section| has_body(section) && !section.content.iter().any(is_slide))
-    {
+    if sections.iter().all(has_body) {
         return None;
     }
-    let mut parts: Vec<Section> = Vec::new();
+    let mut parts = Vec::new();
     for section in sections.iter() {
-        let first = parts.len();
         if has_body(section) {
-            for run in section
-                .content
-                .split_inclusive(is_slide)
-                .flat_map(split_last_slide)
-            {
-                if let [Content::Element(slide)] = run
-                    && slide.kind == ElementKind::Slide
-                {
-                    parts.push(page(document, section, slide.clone()));
-                } else if run.iter().any(super::automatic::meaningful) {
-                    let continues = parts.len() == first
-                        && parts.last().is_none_or(|part| part.body != Some(false));
-                    parts.push(Section {
-                        content: run.to_vec(),
-                        start: if continues {
-                            section.start.clone()
-                        } else {
-                            String::new()
-                        },
-                        ..section.clone()
-                    });
-                }
-            }
-        } else {
-            for segment in section.content.split(Content::is_page_break) {
-                let slides = segment.iter().any(is_slide);
-                for run in segment
-                    .split_inclusive(is_slide)
-                    .flat_map(split_last_slide)
-                    .chain(segment.is_empty().then_some(segment))
-                {
-                    if let [Content::Element(slide)] = run
-                        && slide.kind == ElementKind::Slide
-                    {
-                        parts.push(page(document, section, slide.clone()));
-                    } else if !slides || run.iter().any(super::automatic::meaningful) {
-                        parts.push(page(document, section, blank(run.to_vec())));
-                    }
-                }
-            }
+            parts.push(section.clone());
+            continue;
         }
-        for part in parts.iter_mut().skip(first + 1) {
-            part.page_numbering = Properties::new();
+        for (index, content) in section.content.split(Content::is_page_break).enumerate() {
+            let mut part = page(document, section, content, index == 0);
+            if index > 0 {
+                part.page_numbering = Properties::new();
+            }
+            parts.push(part);
         }
     }
     Some(parts)
+}
+
+/// A document as PPTX holds it. One that is text alone is divided into pages without
+/// a body: one for each heading of the first level and for each page break.
+pub(crate) fn slides_of(document: &Document) -> std::borrow::Cow<'_, Document> {
+    if parts(document).is_some() {
+        return std::borrow::Cow::Borrowed(document);
+    }
+    let begins_page = |node: &Content| {
+        matches!(node, Content::Element(element) if element.kind == ElementKind::Heading
+            && matches!(text(&element.attributes, "level").as_str(), "" | "1"))
+    };
+    let mut pages = Vec::new();
+    for section in sections(document).iter() {
+        let mut page = Section {
+            body: Some(false),
+            page: Properties::from([("size".into(), Value::String("16:9".into()))]),
+            content: Vec::new(),
+            ..section.clone()
+        };
+        let segments = section.content.split(Content::is_page_break);
+        for content in segments.flat_map(|segment| segment.chunk_by(|_, next| !begins_page(next))) {
+            if content.iter().any(Content::is_meaningful) {
+                page.content = content.to_vec();
+                pages.push(page.clone());
+                page.properties.remove("title");
+            }
+        }
+        if pages.is_empty() {
+            pages.push(page);
+        }
+    }
+    std::borrow::Cow::Owned(Document {
+        sections: pages,
+        ..document.clone()
+    })
+}
+
+/// A document without any text with a body states the font of a slide for all that it
+/// shows, its headers and footers too, where it states none itself.
+pub(crate) fn with_font(document: &Document) -> std::borrow::Cow<'_, Document> {
+    let is_deck =
+        parts(document).is_some_and(|parts| parts.iter().all(|part| part.body == Some(false)));
+    if !is_deck || document.defaults.contains_key("default_font") {
+        return std::borrow::Cow::Borrowed(document);
+    }
+    let declared = ["body", "default"]
+        .into_iter()
+        .find(|name| document.fonts.contains_key(*name));
+    let mut document = document.clone();
+    document.defaults.insert(
+        "default_font".into(),
+        Value::String(declared.unwrap_or(super::BODY_FONT).into()),
+    );
+    std::borrow::Cow::Owned(document)
 }
 
 /// The sections of a document, of which one that states none is a single one.
@@ -116,35 +131,31 @@ pub(crate) fn backdrops(document: &Document, sections: &[Section]) -> Vec<Option
     let backdrop = |section: &Section| {
         let is_stated = section.properties.contains_key("background")
             || document.properties.contains_key("background");
-        (is_stated && section.body.unwrap_or(document.body()) && !is_deck(document)).then(|| {
+        (is_stated && section.body.unwrap_or(document.body())).then(|| {
             let plain = Section {
-                properties: section.properties.clone(),
-                page: section.page.clone(),
-                margin: section.margin.clone(),
-                ..Default::default()
+                header: Default::default(),
+                footer: Default::default(),
+                ..section.clone()
             };
-            page(document, &plain, blank(Vec::new()))
+            page(document, &plain, &[], false)
         })
     };
     sections.iter().map(backdrop).collect()
 }
 
-/// Takes the notes from a page, which become its attribute: a paragraph for each
-/// block of their text.
-pub(crate) fn take_notes(slide: &mut Element) {
-    let mut paragraphs = vec![text(&slide.attributes, "notes")];
+/// Takes the notes from a page, and returns their text: a paragraph for each of
+/// their blocks.
+pub(crate) fn take_notes(slide: &mut Element) -> String {
+    let mut paragraphs = Vec::new();
     slide.children.retain(|node| match node {
-        Content::Element(notes) if notes.kind == ElementKind::SpeakerNotes => {
+        Content::Element(notes) if notes.kind == ElementKind::Notes => {
             collect_paragraphs(&notes.children, &mut paragraphs);
             false
         }
         _ => true,
     });
     paragraphs.retain(|paragraph| !paragraph.trim().is_empty());
-    if !paragraphs.is_empty() {
-        let notes = Value::String(paragraphs.join("\n\n"));
-        slide.attributes.insert("notes".into(), notes);
-    }
+    paragraphs.join("\n\n")
 }
 
 fn collect_paragraphs(content: &[Content], paragraphs: &mut Vec<String>) {
@@ -161,32 +172,6 @@ fn collect_paragraphs(content: &[Content], paragraphs: &mut Vec<String>) {
             _ => paragraphs.push(crate::tables::plain_text(std::slice::from_ref(node))),
         }
     }
-}
-
-/// Returns the slides of a deck in the older spelling as pages.
-fn slides_of(document: &Document) -> Vec<Section> {
-    let mut slides = super::segmentation::slides(&document.content);
-    if slides.is_empty() {
-        slides.push(blank(Vec::new()));
-    }
-    let size = super::deck_size(&document.presentation).unwrap_or(super::WIDE);
-    let length = |units: i64| Value::Length {
-        value: units as f64 / 12700.0,
-        unit: Unit::Point,
-    };
-    let page = Properties::from([
-        ("width".into(), length(size.width)),
-        ("height".into(), length(size.height)),
-    ]);
-    slides
-        .into_iter()
-        .map(|slide| Section {
-            body: Some(false),
-            page: page.clone(),
-            content: vec![Content::Element(slide)],
-            ..Default::default()
-        })
-        .collect()
 }
 
 /// Returns the document of the parts through which text flows.
@@ -226,37 +211,6 @@ pub(crate) fn numbers(parts: &[Section], plan: &crate::layout::DocumentTextPlan)
         .collect()
 }
 
-/// Whether a source is a deck in the older spelling: it declares a presentation,
-/// or holds explicit slides and nothing else, and states of no part that it has
-/// no body.
-pub(crate) fn is_deck(document: &Document) -> bool {
-    let states_body = document.properties.contains_key("body")
-        || document
-            .sections
-            .iter()
-            .any(|section| section.body.is_some());
-    let mut content = document
-        .content
-        .iter()
-        .filter(|node| super::automatic::meaningful(node))
-        .peekable();
-    document.presentation.declared
-        || !states_body && content.peek().is_some() && content.all(is_slide)
-}
-
-/// Separates the slide that ends a run from what stands before it.
-fn split_last_slide(run: &[Content]) -> impl Iterator<Item = &[Content]> {
-    let (before, slide) = match run.split_last() {
-        Some((last, before)) if is_slide(last) => (before, std::slice::from_ref(last)),
-        _ => (run, [].as_slice()),
-    };
-    [before, slide].into_iter().filter(|part| !part.is_empty())
-}
-
-fn is_slide(node: &Content) -> bool {
-    matches!(node, Content::Element(element) if element.kind == ElementKind::Slide)
-}
-
 pub(crate) fn blank(children: Vec<Content>) -> Element {
     Element {
         source_name: None,
@@ -267,27 +221,37 @@ pub(crate) fn blank(children: Vec<Content>) -> Element {
     }
 }
 
-/// The section of one page, whose slide takes the page arguments that it does
-/// not state itself from the section, or else from the document.
-fn page(document: &Document, section: &Section, mut slide: Element) -> Section {
+/// The section of one page, whose slide takes the page arguments from the
+/// section, or else from the document. The first page of a section has its title.
+fn page(document: &Document, section: &Section, content: &[Content], is_first: bool) -> Section {
+    let mut slide = blank(content.to_vec());
     for name in PAGE_ARGUMENTS {
-        let stated = section
-            .properties
-            .get(name)
-            .or_else(|| document.properties.get(name));
-        if let Some(value) = stated
-            && !slide.attributes.contains_key(name)
-        {
+        let stated = section.properties.get(name);
+        let stated = match name {
+            "title" => stated.filter(|_| is_first),
+            // That of the document gives way to the background of a layout.
+            "background" => stated,
+            _ => stated.or_else(|| document.properties.get(name)),
+        };
+        if let Some(value) = stated {
             slide.attributes.insert(name.into(), value.clone());
         }
     }
-    Section {
+    slide.source_name = section.background_source_name.clone();
+    let mut page = Section {
         body: Some(false),
         columns: Default::default(),
         content: vec![Content::Element(slide)],
         start: String::new(),
         ..section.clone()
+    };
+    // A page on which the margins leave no room, as that of a small diagram, has
+    // none.
+    if PageGeometry::from_section(&page).is_err() {
+        let sides = ["top", "right", "bottom", "left", "header", "footer"];
+        page.margin = sides.map(|side| (side.into(), Value::Number(0.0))).into();
     }
+    page
 }
 
 /// The area within the margins of a page, in drawing units.

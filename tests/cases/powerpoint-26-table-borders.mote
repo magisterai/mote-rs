@@ -1,13 +1,8 @@
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
 
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote presentation table border diagnostics",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote presentation table border diagnostics #page_number()]
 
 #style(
   name = "BorderDiagnostic",
@@ -49,7 +44,8 @@
 
 #set table(style = "BorderDiagnostic")
 
-#slide(notes = "Baseline table-level outside and inside borders with no direct-cell conflicts. Review edge weight, continuity, corners, and alignment across PowerPoint, PDF, and PNG.")[
+#section[
+  #notes[Baseline table-level outside and inside borders with no direct-cell conflicts. Review edge weight, continuity, corners, and alignment across PowerPoint, PDF, and PNG.]
   #box(
     position = { x = inch(0.65), y = inch(0.3), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -102,7 +98,8 @@
 
 #set table(style = "ConflictDiagnostic")
 
-#slide(notes = "Each mini-table authors two competing values on one shared edge. The labels describe inputs only; compare the resolved result across PowerPoint, PDF, and PNG without assuming precedence.")[
+#section[
+  #notes[Each mini-table authors two competing values on one shared edge. The labels describe inputs only; compare the resolved result across PowerPoint, PDF, and PNG without assuming precedence.]
   #box(
     position = { x = inch(0.65), y = inch(0.3), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -280,7 +277,8 @@
   ]
 ]
 
-#slide(notes = "Three controls isolate absent, outside-only, and inside-only borders. The merged table separately checks that spans do not introduce duplicate, missing, or shifted edge segments.")[
+#section[
+  #notes[Three controls isolate absent, outside-only, and inside-only borders. The merged table separately checks that spans do not introduce duplicate, missing, or shifted edge segments.]
   #box(
     position = { x = inch(0.65), y = inch(0.3), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

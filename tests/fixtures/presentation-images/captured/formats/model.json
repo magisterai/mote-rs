@@ -1,575 +1,567 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f1f5f9",
-      "height": {
-        "text": "320pt",
-        "unit": "pt",
-        "value": 320
-      },
-      "width": {
-        "text": "480pt",
-        "unit": "pt",
-        "value": 480
-      }
-    },
-    "size": {
-      "width": {
-        "text": "480pt",
-        "unit": "pt",
-        "value": 480
-      },
-      "height": {
-        "text": "320pt",
-        "unit": "pt",
-        "value": 320
-      },
-      "properties": {
-        "height": {
-          "text": "320pt",
-          "unit": "pt",
-          "value": 320
-        },
-        "width": {
-          "text": "480pt",
-          "unit": "pt",
-          "value": 480
-        }
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 0",
-                    "src": "../images/assets/pattern.png",
-                    "title": "Title"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "170pt",
-                    "unit": "pt",
-                    "value": 170
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 1",
-                    "src": "../images/assets/pattern.jpeg",
-                    "title": "Title"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "325pt",
-                    "unit": "pt",
-                    "value": 325
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 2",
-                    "src": "../images/assets/pattern.gif",
-                    "title": "Title"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "165pt",
-                    "unit": "pt",
-                    "value": 165
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 3",
-                    "src": "../images/assets/gray.jpeg",
-                    "title": "Title"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "170pt",
-                    "unit": "pt",
-                    "value": 170
-                  },
-                  "y": {
-                    "text": "165pt",
-                    "unit": "pt",
-                    "value": 165
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 4",
-                    "src": "../images/assets/cmyk.jpeg",
-                    "title": "Title"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "120pt",
-                    "unit": "pt",
-                    "value": 120
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "325pt",
-                    "unit": "pt",
-                    "value": 325
-                  },
-                  "y": {
-                    "text": "165pt",
-                    "unit": "pt",
-                    "value": 165
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "alt": "Alternative \u0026 text",
-                    "description": "Description \u003cimage\u003e",
-                    "name": "Picture 5",
-                    "src": "../images/assets/subframe.gif",
-                    "title": "Title"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
       "category": "block",
       "children": [
         {
-          "kind": "box",
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 0",
+            "src": "../images/assets/pattern.png",
+            "title": "Title"
+          },
           "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "170pt",
+            "unit": "pt",
+            "value": 170.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 1",
+            "src": "../images/assets/pattern.jpeg",
+            "title": "Title"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "325pt",
+            "unit": "pt",
+            "value": 325.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 2",
+            "src": "../images/assets/pattern.gif",
+            "title": "Title"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "165pt",
+            "unit": "pt",
+            "value": 165.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 3",
+            "src": "../images/assets/gray.jpeg",
+            "title": "Title"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "170pt",
+            "unit": "pt",
+            "value": 170.0
+          },
+          "y": {
+            "text": "165pt",
+            "unit": "pt",
+            "value": 165.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 4",
+            "src": "../images/assets/cmyk.jpeg",
+            "title": "Title"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "120pt",
+            "unit": "pt",
+            "value": 120.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "325pt",
+            "unit": "pt",
+            "value": 325.0
+          },
+          "y": {
+            "text": "165pt",
+            "unit": "pt",
+            "value": 165.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alt": "Alternative & text",
+            "description": "Description <image>",
+            "name": "Picture 5",
+            "src": "../images/assets/subframe.gif",
+            "title": "Title"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#f1f5f9",
+    "body": false,
+    "page": {
+      "height": {
+        "text": "320pt",
+        "unit": "pt",
+        "value": 320.0
+      },
+      "width": {
+        "text": "480pt",
+        "unit": "pt",
+        "value": 480.0
+      }
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "320pt",
+        "unit": "pt",
+        "value": 320.0
+      },
+      "width": {
+        "text": "480pt",
+        "unit": "pt",
+        "value": 480.0
+      }
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 0",
                 "src": "../images/assets/pattern.png",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "170pt",
                 "unit": "pt",
-                "value": 170
+                "value": 170.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 1",
                 "src": "../images/assets/pattern.jpeg",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "325pt",
                 "unit": "pt",
-                "value": 325
+                "value": 325.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 2",
                 "src": "../images/assets/pattern.gif",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "165pt",
                 "unit": "pt",
-                "value": 165
+                "value": 165.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 3",
                 "src": "../images/assets/gray.jpeg",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "170pt",
                 "unit": "pt",
-                "value": 170
+                "value": 170.0
               },
               "y": {
                 "text": "165pt",
                 "unit": "pt",
-                "value": 165
+                "value": 165.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 4",
                 "src": "../images/assets/cmyk.jpeg",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "120pt",
                 "unit": "pt",
-                "value": 120
+                "value": 120.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "325pt",
                 "unit": "pt",
-                "value": 325
+                "value": 325.0
               },
               "y": {
                 "text": "165pt",
                 "unit": "pt",
-                "value": 165
+                "value": 165.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
-                "alt": "Alternative \u0026 text",
-                "description": "Description \u003cimage\u003e",
+                "alt": "Alternative & text",
+                "description": "Description <image>",
                 "name": "Picture 5",
                 "src": "../images/assets/subframe.gif",
                 "title": "Title"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "320pt",
+            "unit": "pt",
+            "value": 320.0
+          },
+          "width": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

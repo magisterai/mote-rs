@@ -87,7 +87,7 @@ pub(super) fn write(
             page.or_else(|| Some((backdrop.as_ref()?, &planned.backgrounds)))
         });
         if let Some((page, pages)) = behind.filter(|_| page.is_some()) {
-            anchors = pages.write(page, index + 1, document, measurer, state)?;
+            anchors = pages.write(page, document, measurer, state)?;
         } else {
             body.push_str(&write_blocks(&section.content, styles, state)?);
         }
@@ -98,7 +98,7 @@ pub(super) fn write(
             ("footer", &section.footer, previous_footer),
         ] {
             let background =
-                behind.filter(|(page, pages)| kind == "header" && pages.has_background(page));
+                behind.filter(|(page, _)| kind == "header" && page.background.is_stated());
             has_background |= background.is_some();
             if !story.content.is_empty() || previous || background.is_some() {
                 let background = |state: &mut DocumentState| match background {

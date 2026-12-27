@@ -1,142 +1,114 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard",
-      "slide_number": true
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "fonts": [
+  "content": [
     {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Data-driven layouts"
+        }
+      ],
+      "kind": "box"
     },
     {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
+      "attributes": {
+        "slot": "chart"
+      },
+      "category": "block",
+      "children": [
         {
-          "kind": "slide",
-          "category": "block",
           "attributes": {
-            "layout": "styled"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
+            "colors": [
+              "#2563eb"
+            ],
+            "data": {
+              "categories": [
+                "North",
+                "South"
+              ],
+              "series": [
                 {
-                  "kind": "text",
-                  "text": "Data-driven layouts"
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0
+                  ]
                 }
               ]
             },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "chart"
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "colors": [
-                      "#2563eb"
-                    ],
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "line"
-                  }
-                }
-              ]
-            }
-          ]
+            "kind": "line"
+          },
+          "category": "block",
+          "kind": "chart"
         }
-      ]
+      ],
+      "kind": "box"
     }
   ],
-  "content": [
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "fonts": [
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "styled"
-      },
-      "children": [
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Data-driven layouts"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "chart"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "colors": [
                   "#2563eb"
@@ -150,18 +122,55 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25
+                        12.0,
+                        25.0
                       ]
                     }
                   ]
                 },
                 "kind": "line"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "JSON footer"
+            },
+            {
+              "kind": "text",
+              "text": " "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "styled"
+      },
+      "section_properties": {}
     }
   ]
 }

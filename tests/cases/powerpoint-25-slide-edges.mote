@@ -1,12 +1,7 @@
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  footer = false,
-  date = false,
-  slide_number = false
-)
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide(notes = "Full-weight edge diagnostic. Every 3 point stroke centerline is inset 1.5 points, so its outer ink edge lands exactly on the 960 by 540 point canvas boundary without clipping.")[
+#section[
+  #notes[Full-weight edge diagnostic. Every 3 point stroke centerline is inset 1.5 points, so its outer ink edge lands exactly on the 960 by 540 point canvas boundary without clipping.]
   #shape(
     kind = "rect",
     position = { x = pt(1.5), y = pt(1.5), width = pt(957), height = pt(537) },
@@ -60,7 +55,8 @@
   ]
 ]
 
-#slide(notes = "Clipped-centerline diagnostic. Every 3 point stroke centerline sits exactly on the 960 by 540 point canvas boundary, so the outer 1.5 points are intentionally clipped and a half-width edge is expected.")[
+#section[
+  #notes[Clipped-centerline diagnostic. Every 3 point stroke centerline sits exactly on the 960 by 540 point canvas boundary, so the outer 1.5 points are intentionally clipped and a half-width edge is expected.]
   #shape(
     kind = "rect",
     position = { x = pt(0), y = pt(0), width = pt(960), height = pt(540) },

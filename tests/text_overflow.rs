@@ -25,14 +25,11 @@ fn overflow_warnings(warnings: &[String]) -> Vec<String> {
 }
 
 fn slide_plan(objects: &str) -> (DocumentTextPlan, Vec<String>) {
-    let document = mote::compile(&format!("#presentation(size='wide')#slide[{objects}]")).unwrap();
-    let planned = render::plan_with_layout(
-        &document,
-        &resolver(),
-        None,
-        render::LayoutMode::Presentation,
-    )
+    let document = mote::compile(&format!(
+        "#document(body=false,page={{size='16:9'}})#section[{objects}]"
+    ))
     .unwrap();
+    let planned = render::plan(&document, &resolver(), None).unwrap();
     (planned.output, planned.warnings)
 }
 
@@ -40,7 +37,10 @@ fn slide_plan(objects: &str) -> (DocumentTextPlan, Vec<String>) {
 /// the editable package reports the same overflow.
 fn slide_warnings(objects: &str) -> Vec<String> {
     let native = overflow_warnings(&slide_plan(objects).1);
-    let document = mote::compile(&format!("#presentation(size='wide')#slide[{objects}]")).unwrap();
+    let document = mote::compile(&format!(
+        "#document(body=false,page={{size='16:9'}})#section[{objects}]"
+    ))
+    .unwrap();
     let package = mote::pptx::emit_with_assets(&document, &resolver(), None).unwrap();
     assert_eq!(overflow_warnings(&package.warnings), native, "{objects}");
     native
@@ -230,32 +230,6 @@ fn rotated_text_too_long_for_its_slide_table_cell_warns() {
 }
 
 #[test]
-fn a_footer_too_long_for_its_native_frame_warns() {
-    let warnings = |footer: &str| {
-        let document = mote::compile(&format!(
-            "#presentation(size='wide',footer='{footer}')#slide[#box(position={{x=inch(1),y=inch(1),width=inch(4),height=inch(1)}})[Body]]"
-        ))
-        .unwrap();
-        let planned = render::plan_with_layout(
-            &document,
-            &resolver(),
-            None,
-            render::LayoutMode::Presentation,
-        )
-        .unwrap();
-        overflow_warnings(&planned.warnings)
-    };
-    assert_eq!(
-        warnings(&"A footer of very many words ".repeat(6)),
-        [
-            "the footer of content[0].slide exceeds its frame; shorten the text or reduce \
-             field_text.size"
-        ]
-    );
-    assert_eq!(warnings("Quarterly review"), Vec::<String>::new());
-}
-
-#[test]
 fn a_document_shape_warns_once_where_its_text_passes_its_frame() {
     let shape = |arguments: &str, height: &str, text: &str| {
         format!(
@@ -342,7 +316,10 @@ fn slide_xml(bytes: Vec<u8>) -> String {
 }
 
 fn package_xml(objects: &str) -> String {
-    let document = mote::compile(&format!("#presentation(size='wide')#slide[{objects}]")).unwrap();
+    let document = mote::compile(&format!(
+        "#document(body=false,page={{size='16:9'}})#section[{objects}]"
+    ))
+    .unwrap();
     slide_xml(
         mote::pptx::emit_with_assets(&document, &resolver(), None)
             .unwrap()
@@ -436,15 +413,10 @@ fn a_centred_markdown_column_is_centred_on_a_slide_in_both_outputs() {
              | :--- | :---: | ---: |\n\
              | Saturn V | 1967 | 140 |\n\
              | Falcon 9 | 2015 | 22.8 |\n]";
-        let source = format!("#presentation(size='wide'){declaration}#slide[{objects}]");
+        let source =
+            format!("#document(body=false,page={{size='16:9'}}){declaration}#section[{objects}]");
         let document = mote::compile(&source).unwrap();
-        let planned = render::plan_with_layout(
-            &document,
-            &resolver(),
-            None,
-            render::LayoutMode::Presentation,
-        )
-        .unwrap();
+        let planned = render::plan(&document, &resolver(), None).unwrap();
         // The middle column runs from 4 to 7 inches.
         let centre = 5.5 * 72.0;
         let mut centred = 0;

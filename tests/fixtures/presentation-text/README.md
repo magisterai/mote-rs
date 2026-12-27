@@ -25,9 +25,8 @@ The formatting case deliberately includes a numeric line spacing of 1.2 twips.
 Its overlapping lines exercise a subpixel highlight band; the geometry is fixed.
 The `edges` case intentionally extends a box beyond the canvas.
 
-Native output requires at least one explicit slide. `#slide[]` creates a blank
-slide. The declaration-only `empty` source retains package coverage; it does not
-have a native capture. Text-box shadows are retained in PPTX and omitted with a
+The `empty` source, a document without a body and without content, is one blank slide;
+it does not have a native capture. Text-box shadows are retained in PPTX and omitted with a
 diagnostic in native output. The `shadows` source covers default and explicit
 effects, zero opacity, the retained `enabled` flag, text without a fill, shrink
 and resize fitting, and canvas-edge clipping. Its two PDF pages match the captured

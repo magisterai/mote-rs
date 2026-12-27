@@ -1,149 +1,139 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#ffffff",
-      "size": "wide"
-    },
-    "size": {
-      "properties": {
-        "size": "wide"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "name": "Lua slide"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  }
-                },
-                "text": {
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "From Lua"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
-      "category": "block",
       "attributes": {
-        "name": "Lua slide"
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "6in",
+            "unit": "in",
+            "value": 6.0
+          },
+          "x": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          },
+          "y": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          }
+        },
+        "text": {
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
       },
+      "category": "block",
       "children": [
         {
-          "kind": "box",
+          "attributes": {
+            "level": 1.0
+          },
           "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "From Lua"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#ffffff",
+    "body": false,
+    "page": {
+      "size": "16:9"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "16:9"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "6in",
                 "unit": "in",
-                "value": 6
+                "value": 6.0
               },
               "x": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               },
               "y": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               }
             },
             "text": {
               "size": {
                 "text": "24pt",
                 "unit": "pt",
-                "value": 24
+                "value": 24.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "From Lua"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "title": "Lua slide"
+      },
+      "section_properties": {}
     }
   ]
 }

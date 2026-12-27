@@ -34,15 +34,8 @@ pub fn to_json(document: &Document) -> Result<String, serde_json::Error> {
     if !document.properties.is_empty() {
         output["document"] = properties_as_json(&document.properties)?;
     }
-    if document.presentation.declared {
-        let presentation = &document.presentation;
-        let mut value = json!({"size":{}});
-        copy_nonempty_properties(&mut value, &presentation.properties)?;
-        copy_nonempty_properties(&mut value["size"], &presentation.size_properties)?;
-        for name in ["width", "height"] {
-            copy_nonempty_field(&mut value["size"], &presentation.dimensions, name)?;
-        }
-        output["presentation"] = value;
+    if !document.notes.is_empty() {
+        output["notes"] = contents_as_json(&document.notes)?;
     }
     if !document.imports.is_empty() {
         output["imports"] = json!(
@@ -209,6 +202,9 @@ fn value_as_json(value: &Value) -> Result<JsonValue, serde_json::Error> {
     })
 }
 
+fn contents_as_json(content: &[Content]) -> Result<JsonValue, serde_json::Error> {
+    content.iter().map(content_as_json).collect()
+}
 fn section_as_json(section: &crate::model::Section) -> Result<JsonValue, serde_json::Error> {
     let mut output = json!({
         "section_properties": {}, "page_numbering": {}, "page": {}, "margin": {}, "columns": {},
@@ -217,6 +213,9 @@ fn section_as_json(section: &crate::model::Section) -> Result<JsonValue, serde_j
     });
     if section.explicit {
         output["explicit"] = json!(true);
+    }
+    if !section.notes.is_empty() {
+        output["notes"] = contents_as_json(&section.notes)?;
     }
     if !section.properties.is_empty() {
         output["properties"] = properties_as_json(&section.properties)?;

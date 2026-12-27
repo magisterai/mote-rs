@@ -1,5 +1,5 @@
 {
-  "package_sha256": "25582c95b215e988e546dcdc52b42a770d71690eb0181402ff1a7853910c5d69",
+  "package_sha256": "3f86c4b713d30d86cb4587c60c1d1c1ff2278644d7153a98933e1e285323531f",
   "pages": [
     {
       "height": 540.0,
@@ -115,14 +115,9 @@
           "x": 775.8
         },
         {
-          "baseline": 518.88,
-          "text": "Mote presentation table border diagnostics",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote presentation table border diagnostics 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -231,14 +226,9 @@
           "x": 663.2
         },
         {
-          "baseline": 518.88,
-          "text": "Mote presentation table border diagnostics",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote presentation table border diagnostics 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -362,18 +352,13 @@
           "x": 556.71
         },
         {
-          "baseline": 518.88,
-          "text": "Mote presentation table border diagnostics",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "3",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote presentation table border diagnostics 3",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

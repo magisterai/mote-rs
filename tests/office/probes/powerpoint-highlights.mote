@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = pt(10), y = pt(20), width = pt(300), height = pt(120) })[#paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even0]]]
 
 #paragraph(font = "Arial", size = pt(18), spacing = { line = { rule = "multiple", value = 1.0 } })[#highlight(fill = "#ffff00")[#span(font = "Arial", size = pt(18))[even4]]]]

@@ -1,5 +1,171 @@
 {
-  "presentation": {
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Custom dimensions"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "left"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Proportional left frame."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "right"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Proportional right frame."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "width": {
+            "text": "500pt",
+            "unit": "pt",
+            "value": 500.0
+          },
+          "x": {
+            "text": "12pt",
+            "unit": "pt",
+            "value": 12.0
+          },
+          "y": {
+            "text": "200pt",
+            "unit": "pt",
+            "value": 200.0
+          }
+        },
+        "slot": "subtitle",
+        "text": {
+          "alignment": "right"
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Overridden position, absent title."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Lua slot assignment"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "409.789pt",
+        "unit": "pt",
+        "value": 409.789
+      },
+      "width": {
+        "text": "613.123pt",
+        "unit": "pt",
+        "value": 613.123
+      }
+    }
+  },
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
     "properties": {
       "height": {
         "text": "409.789pt",
@@ -11,320 +177,119 @@
         "unit": "pt",
         "value": 613.123
       }
-    },
-    "size": {
-      "width": {
-        "text": "613.123pt",
-        "unit": "pt",
-        "value": 613.123
-      },
-      "height": {
-        "text": "409.789pt",
-        "unit": "pt",
-        "value": 409.789
-      },
-      "properties": {
-        "height": {
-          "text": "409.789pt",
-          "unit": "pt",
-          "value": 409.789
-        },
-        "width": {
-          "text": "613.123pt",
-          "unit": "pt",
-          "value": 613.123
-        }
-      }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "two_column"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Custom dimensions"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "left"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Proportional left frame."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "right"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Proportional right frame."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "title_slide"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "width": {
-                    "text": "500pt",
-                    "unit": "pt",
-                    "value": 500
-                  },
-                  "x": {
-                    "text": "12pt",
-                    "unit": "pt",
-                    "value": 12
-                  },
-                  "y": {
-                    "text": "200pt",
-                    "unit": "pt",
-                    "value": 200
-                  }
-                },
-                "slot": "subtitle",
-                "text": {
-                  "alignment": "right"
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Overridden position, absent title."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "section_header"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Lua slot assignment"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "two_column"
-      },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Custom dimensions"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "left"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Proportional left frame."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "right"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Proportional right frame."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "409.789pt",
+            "unit": "pt",
+            "value": 409.789
+          },
+          "width": {
+            "text": "613.123pt",
+            "unit": "pt",
+            "value": 613.123
+          }
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "two_column"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "title_slide"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "width": {
                 "text": "500pt",
                 "unit": "pt",
-                "value": 500
+                "value": 500.0
               },
               "x": {
                 "text": "12pt",
                 "unit": "pt",
-                "value": 12
+                "value": 12.0
               },
               "y": {
                 "text": "200pt",
                 "unit": "pt",
-                "value": 200
+                "value": 200.0
               }
             },
             "slot": "subtitle",
@@ -332,51 +297,95 @@
               "alignment": "right"
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Overridden position, absent title."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "409.789pt",
+            "unit": "pt",
+            "value": 409.789
+          },
+          "width": {
+            "text": "613.123pt",
+            "unit": "pt",
+            "value": 613.123
+          }
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "title_slide"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "section_header"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Lua slot assignment"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "409.789pt",
+            "unit": "pt",
+            "value": 409.789
+          },
+          "width": {
+            "text": "613.123pt",
+            "unit": "pt",
+            "value": 613.123
+          }
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "section_header"
+      },
+      "section_properties": {}
     }
   ]
 }

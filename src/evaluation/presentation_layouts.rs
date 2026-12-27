@@ -150,7 +150,7 @@ pub(super) fn apply(
         properties,
         slots,
     };
-    let layouts = &mut state.presentation.layouts;
+    let layouts = &mut state.layouts;
     if let Some(existing) = layouts
         .iter_mut()
         .find(|existing| existing.name == declaration.name)

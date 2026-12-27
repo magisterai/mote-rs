@@ -59,7 +59,7 @@ holds content.</p>
 <li>Braces enclose both a property object, <code>{ before = pt(6), after = pt(6) }</code>, and
 an array, <code>{ "Q1", "Q2" }</code>.</li>
 <li>Markdown is valid wherever content is: <code>#</code> headings, paragraphs separated by
-blank lines, <code>**strong**</code>, <code>_emphasis_</code>, <code>`code`</code>, <code>- </code> and <code>1. </code> lists,
+blank lines, <code>**strong**</code>, <code>*emphasis*</code>, <code>`code`</code>, <code>- </code> and <code>1. </code> lists,
 <code>&gt; </code> quotations and pipe tables. Directives and Markdown may be mixed freely.</li>
 <li>The escapes <code>\#</code>, <code>\*</code>, <code>\]</code> and <code>\\</code> produce the literal characters in text.</li>
 </ul>
@@ -139,8 +139,8 @@ and the machine that opens the file supplies it.</p>
 <h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li>A directive takes named arguments, and a positional value is usually an error.</li>
-<li>A length without a unit is ambiguous: a bare page or margin number means
-twips, and a bare drawing size means EMUs.</li>
+<li>A length without a unit is an error, except zero and the size of text, which counts
+points.</li>
 <li>A shape or a group with <code>x</code> and <code>y</code> is fixed on its page, in front of the text or
 behind it with <code>wrap = "behind"</code>, and text does not wrap around it; one without
 them stands in the text. A box belongs to a page without a body.</li>
@@ -185,7 +185,7 @@ of the text or behind it, or standing in the text of a document.</li>
 <li><a href="references/gantt.html">Gantt charts</a>: dated tasks drawn as bars and
 milestones along a time axis, in a document or on a slide.</li>
 <li><a href="references/slides.html">Slides</a>: decks, placed boxes, backgrounds and footers,
-common arrangements, themes, speaker notes, built-in and custom layouts.</li>
+common arrangements, titles, notes, built-in and custom layouts.</li>
 <li><a href="references/animation.html">Animation</a>: effects on slide objects, values
 computed from the time, stills at a time and frames for a video.</li>
 <li><a href="references/data.html">Data, conditions and loops</a>: bindings, JSON and CSV files,
@@ -225,7 +225,7 @@ holds content.
 - Braces enclose both a property object, `{ before = pt(6), after = pt(6) }`, and
   an array, `{ "Q1", "Q2" }`.
 - Markdown is valid wherever content is: `#` headings, paragraphs separated by
-  blank lines, `**strong**`, `_emphasis_`, `` `code` ``, `- ` and `1. ` lists,
+  blank lines, `**strong**`, `*emphasis*`, `` `code` ``, `- ` and `1. ` lists,
   `> ` quotations and pipe tables. Directives and Markdown may be mixed freely.
 - The escapes `\#`, `\*`, `\]` and `\\` produce the literal characters in text.
 
@@ -322,8 +322,8 @@ and the machine that opens the file supplies it.
 ## Common mistakes
 
 - A directive takes named arguments, and a positional value is usually an error.
-- A length without a unit is ambiguous: a bare page or margin number means
-  twips, and a bare drawing size means EMUs.
+- A length without a unit is an error, except zero and the size of text, which counts
+  points.
 - A shape or a group with `x` and `y` is fixed on its page, in front of the text or
   behind it with `wrap = "behind"`, and text does not wrap around it; one without
   them stands in the text. A box belongs to a page without a body.
@@ -369,7 +369,7 @@ requires each of the corresponding pages.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
 - [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
-  common arrangements, themes, speaker notes, built-in and custom layouts.
+  common arrangements, titles, notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,

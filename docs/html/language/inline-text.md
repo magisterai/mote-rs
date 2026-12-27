@@ -18,16 +18,16 @@ inside its body.
 ```
 
 Only “this” is emphasized. Enclosing text in single underscores is the Markdown
-form and produces the same content:
+form and produces the same content, as single asterisks do:
 
 ```mote
 Read _this_ carefully.
 ```
 
-Use `\_` for a literal underscore. An opening emphasis delimiter requires a
-closing delimiter. Mote uses underscores for emphasis; a single asterisk pair
-requests strong text. Double asterisks and double underscores also request strong
-text. The examples use double asterisks for strong text consistently.
+Use `\_` for a literal underscore and `\*` for a literal asterisk. An opening
+delimiter requires a closing one. A single asterisk or underscore requests emphasis,
+and two request strong text. The examples use underscores for emphasis and double
+asterisks for strong text consistently.
 
 Emphasis and strong text can be nested. The inner span retains the formatting
 request of the outer span, so the following word requests both bold and italic:

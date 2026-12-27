@@ -59,7 +59,7 @@ their concepts before using them in examples.
 | `superscript` | [Superscript](superscript.md) | Specified and tested; see the checklist for output limits. |
 | `raw` | [Literal block content](raw.md) | Specified and tested; see the checklist for output limits. |
 | `divider` | [Horizontal dividers](divider.md) | Specified and tested; see the checklist for output limits. |
-| `speaker_notes` | [Speaker notes](speaker-notes.md) | Specified and tested; see the checklist for output limits. |
+| `notes` | [Notes](notes.md) | Specified and tested; see the checklist for output limits. |
 | `definition_list` | [Definition lists](definition-list.md) | Specified and tested; see the checklist for output limits. |
 | `term` | [Definition terms](term.md) | Specified and tested; see the checklist for output limits. |
 | `definition` | [Definitions](definition.md) | Specified and tested; see the checklist for output limits. |
@@ -98,9 +98,7 @@ their concepts before using them in examples.
 | `blockquote` | [Block quote](blockquote.md) | Block body, quote lines, scoped formatting attributes. |
 | `image` | [Image](image.md) | Block media and placement. |
 | `link` | [Link](link.md) | External inline destinations and metadata. |
-| `presentation` | [Presentation](presentation.md) | Deck properties, normalized dimensions, overrides and Lua declarations. |
 | `layout` | [Reusable presentation layouts](layout.md) | Layout names, inheritance, typed slots and defaults. |
-| `slide` | [Slide](slide.md) | Explicit bodies, positioned/loose content rules, appearance and metadata. |
 | `box` | [Box](box.md) | Positioned content, text/appearance properties and child validation. |
 | `chart` | [Chart](chart.md) | Typed data and appearance; editable document charts and native chart geometry. |
 | `shape` | [Shape](shape.md) | Positioned shape geometry, appearance and text. |
@@ -152,7 +150,7 @@ directive can exist before those definitions; its tasks remain unchecked.
 - [x] Shared value rules for colors, font names and aliases, named styles, and
   boolean normalization. Preserve the distinction between omitted and explicit
   values.
-- [x] Length validation and model storage, including unitless values and retained
+- [x] Length validation, which requires a unit, and model storage, including retained
   flat/nested spacing fields; physical resolution remains layout work.
 - [x] Explicit style resolution, inheritance, and direct-attribute precedence.
   Keep authored references separate from resolved properties; report missing

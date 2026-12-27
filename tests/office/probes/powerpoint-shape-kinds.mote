@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide[
+#section[
   #shape(kind = "rectangle", position = { x = pt(36), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[01]
   #shape(kind = "round_rect", position = { x = pt(186), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[02]
   #shape(kind = "ellipse", position = { x = pt(336), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[03]
@@ -27,7 +27,7 @@
   #shape(kind = "plus", position = { x = pt(786), y = pt(408), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[24]
 ]
 
-#slide[
+#section[
   #shape(kind = "right_arrow", position = { x = pt(36), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[25]
   #shape(kind = "left_arrow", position = { x = pt(186), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[26]
   #shape(kind = "up_arrow", position = { x = pt(336), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[27]
@@ -54,7 +54,7 @@
   #shape(kind = "lightning_bolt", position = { x = pt(786), y = pt(408), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[48]
 ]
 
-#slide[
+#section[
   #shape(kind = "rect_callout", position = { x = pt(36), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, tail = { x = pt(126), y = pt(148) }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[49]
   #shape(kind = "round_rect_callout", position = { x = pt(186), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, tail = { x = pt(174), y = pt(66) }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[50]
   #shape(kind = "ellipse_callout", position = { x = pt(336), y = pt(36), width = pt(132), height = pt(100) }, fill = "#c8e5d6", border = { width = pt(1.5), color = "#28734f" }, tail = { x = pt(356), y = pt(22) }, text = { size = pt(9), alignment = "center", vertical_alignment = "center" })[51]

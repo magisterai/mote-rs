@@ -58,7 +58,7 @@ const BORDER: &str = "border = { width = pt(4), color = \"#1d4ed8\" }";
 fn a_border_lies_beyond_the_edges_of_a_picture() {
     let document = picture(BORDER);
     let slide = format!(
-        "#presentation(size = \"wide\")\n#slide[#box(position = {{ x = pt(50), y = pt(50), width = pt(100), height = pt(60) }}, fit = \"stretch\")[{document}]]"
+        "#document(body = false, page = {{ size = \"16:9\" }})\n#section[#box(position = {{ x = pt(50), y = pt(50), width = pt(100), height = pt(60) }}, fit = \"stretch\")[{document}]]"
     );
     for source in [document, slide] {
         let ([left, top, width, height], border) = bordered(&source);
@@ -114,7 +114,7 @@ fn paths(plan: &mote::layout::DocumentTextPlan) -> Vec<&PaintedPath> {
 
 fn arrow(border: &str, arrow: &str) -> String {
     format!(
-        "#presentation(size = \"wide\")\n#slide[#line(from = {{ x = pt(20), y = pt(100) }}, to = {{ x = pt(220), y = pt(100) }}, border = {{ color = \"#1d4ed8\", {border} }}, cap = \"round\", arrow = {arrow})]"
+        "#document(body = false, page = {{ size = \"16:9\" }})\n#section[#line(from = {{ x = pt(20), y = pt(100) }}, to = {{ x = pt(220), y = pt(100) }}, border = {{ color = \"#1d4ed8\", {border} }}, cap = \"round\", arrow = {arrow})]"
     )
 }
 
@@ -188,7 +188,7 @@ fn rules(source: &str) -> Vec<[f64; 2]> {
 
 fn on_a_slide(text: &str) -> String {
     format!(
-        "#presentation(size = \"wide\")\n#slide[#box(position = {{ x = pt(50), y = pt(50), width = pt(300), height = pt(300) }})[{text}]]"
+        "#document(body = false, page = {{ size = \"16:9\" }})\n#section[#box(position = {{ x = pt(50), y = pt(50), width = pt(300), height = pt(300) }})[{text}]]"
     )
 }
 
@@ -325,7 +325,7 @@ fn a_highlight_is_one_band_across_scripts_and_sizes() {
 fn a_highlight_of_a_slide_is_as_high_as_a_single_line() {
     let marked = |multiple: &str| {
         let bands = highlights(&format!(
-            "#presentation(size = \"wide\")\n#slide()[#box(position = {{ x = pt(20), y = pt(20), width = \
+            "#document(body = false, page = {{ size = \"16:9\" }})\n#section[#box(position = {{ x = pt(20), y = pt(20), width = \
              pt(300), height = pt(200) }})[#paragraph(font = \"Helvetica\", size = pt(20), \
              spacing = {{ line = {{ rule = \"multiple\", value = {multiple} }} }})[#highlight(\
              fill = \"#ffff00\")[text #superscript[high]]]]]"

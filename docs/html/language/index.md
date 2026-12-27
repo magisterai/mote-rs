@@ -74,15 +74,15 @@ Status: initial draft.
 
 26. [Charts](charts.md): chart data, kinds, dimensions, appearance, legends and labels.
 
-27. [Presentations and positioned boxes](presentations.md): deck declarations,
-    explicit slides, positioned content and text properties.
+27. [Presentations and positioned boxes](presentations.md): positioned content, groups
+    and animation.
 
 28. [Named presentation layouts](presentation-layouts.md): typed slots, built-in
     geometry, custom declarations, inheritance and property overrides.
 
 29. [Pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md): text that makes its pages, pages on
-    which things stand where they are put, page breaks, stacking, backgrounds and
-    speaker notes.
+    which things stand where they are put, page breaks, stacking, backgrounds,
+    titles and notes.
 
 30. [Semantic text formatting](semantic-formatting.md): underline patterns, strike,
     highlights, small capitals and script baselines.

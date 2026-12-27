@@ -1,5 +1,5 @@
-#presentation(size="wide",background="#fff")
-#slide(name="Opening")[
+#document(body=false,page={size="16:9"},background="#fff")
+#section(title="Opening")[
 #box(position={x=inch(1),y=inch(1),width=inch(6),height=inch(1)})[
 #heading(level=1)[Quarterly review]
 ]
@@ -7,4 +7,4 @@
 Revenue increased by #span(bold=true,color="#2563eb")[12%].
 ]
 ]
-#slide(name=2)[]
+#section(title=2)[]

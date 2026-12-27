@@ -120,18 +120,11 @@ fn forward_note_definitions_share_the_document_and_retain_their_source() {
 }
 
 #[test]
-fn sources_share_the_rendering_time_and_honor_later_deck_declarations() {
-    for (declaration, time, expected_time, expected_text) in [
-        ("", None, None, "0"),
-        ("", Some(2.5), Some(2.5), "2.5"),
-        ("#presentation(render_at=0)", None, Some(0.0), "0"),
-        ("#presentation(render_at=1.5)", None, Some(1.5), "1.5"),
-        ("#presentation(render_at=1.5)", Some(2.5), Some(2.5), "2.5"),
-    ] {
+fn sources_share_the_rendering_time() {
+    for (time, expected_text) in [(None, "0"), (Some(2.5), "2.5")] {
         let document = mote::compile_sources_with_options(
             &[
                 source("first.mote", "#paragraph[First #time]"),
-                source("declaration.mote", declaration),
                 source("last.mote", "#paragraph[Last #time]"),
             ],
             EvaluationOptions {
@@ -140,7 +133,7 @@ fn sources_share_the_rendering_time_and_honor_later_deck_declarations() {
             },
         )
         .unwrap();
-        assert_eq!(document.time, expected_time);
+        assert_eq!(document.time, time);
         let content: Vec<_> = document
             .content
             .iter()

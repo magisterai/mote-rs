@@ -50,12 +50,8 @@ impl Pages {
         resolver: &dyn AssetResolver,
         source_name: Option<&OsStr>,
     ) -> Result<Self, Error> {
-        let mut deck = if crate::presentation::pages::is_deck(document) {
-            Deck::resolve(document, measurer)
-        } else {
-            Deck::of_pages(document, parts, numbers, total, measurer)
-        }
-        .map_err(Error::Unsupported)?;
+        let mut deck =
+            Deck::of_pages(document, parts, numbers, total).map_err(Error::Unsupported)?;
         let images = ImageCatalog::load_selected(
             crate::presentation::images::elements(&deck),
             resolver,
@@ -65,15 +61,6 @@ impl Pages {
             .map_err(Error::Unsupported)?;
         let mut warnings = deck.warnings;
         warnings.extend(images.warnings.iter().cloned());
-        if deck
-            .slides
-            .iter()
-            .any(|slide| !slide.metadata.notes.is_empty())
-        {
-            warnings.push(
-                "DOCX leaves out speaker notes, for which a page of Word has no place".into(),
-            );
-        }
         Ok(Self {
             slides: deck.slides.into_iter(),
             theme: deck.theme,
@@ -84,10 +71,6 @@ impl Pages {
 
     pub fn next_slide(&mut self) -> Option<Slide> {
         self.slides.next()
-    }
-
-    pub fn has_background(&self, slide: &Slide) -> bool {
-        slide.background.is_stated() || self.theme.stated_background().is_some()
     }
 
     /// Writes the runs that anchor the background of a page. They belong into
@@ -127,7 +110,6 @@ impl Pages {
     pub fn write(
         &self,
         slide: &Slide,
-        number: usize,
         document: &Document,
         measurer: &mut TextMeasurer<'_>,
         state: &mut DocumentState,
@@ -144,12 +126,6 @@ impl Pages {
                 None => writer.top_object(element)?,
             };
             anchors.push_str(&object.anchor(layer, false));
-            layer += 1024;
-        }
-        for field in slide.metadata.fields(number) {
-            let size = slide.size.map(|length| length as f64 / 12700.0);
-            let field = field.native_box(size, &slide.metadata.text);
-            anchors.push_str(&writer.top_object(&field)?.anchor(layer, false));
             layer += 1024;
         }
         Ok(anchors)

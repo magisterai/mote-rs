@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = inch(0.5), y = inch(6.3), width = inch(12), height = inch(0.9) }, text = { size = pt(12) })[A dash is four widths long and a dot one, with three widths after each. A round end lies within that length. The border of a table begins half its width before the corner.]
   #box(position = { x = inch(0.5), y = inch(0.5), width = inch(3), height = inch(1.4) }, border = { color = "#1d4ed8", width = pt(4), style = "dotted" })[Box]
   #box(position = { x = inch(4.2), y = inch(0.5), width = inch(3), height = inch(1.4) }, border = { color = "#1d4ed8", width = pt(4), style = "dashed" })[Box]

@@ -1,38 +1,38 @@
 {
-  "package_sha256": "5a62016197173e6eca2c9ba1c209ea22bf2317bef4017ce278bfa4ef210ae04b",
+  "package_sha256": "cfa3d1ae4d36caae7b0dbc5ddfaea6ff9339e5ca6ff92ce921a4420e68264253",
   "pages": [
     {
       "height": 540.0,
       "lines": [
         {
-          "baseline": 58.8,
+          "baseline": 102.0,
           "text": "Quarterly delivery review",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 123.84,
+          "baseline": 145.92,
           "text": "Style sample · Demonstration data",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 174.72,
+          "baseline": 197.04,
           "text": "The same visual language, sized for a presentation.",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 217.68,
-          "text": "• Give each slide one clear purpose.",
-          "x": 68.4
+          "baseline": 244.08,
+          "text": "•Give each slide one clear purpose.",
+          "x": 72.0
         },
         {
-          "baseline": 239.76,
-          "text": "• Keep body text large enough to read at a distance.",
-          "x": 68.4
+          "baseline": 270.96,
+          "text": "•Keep body text large enough to read at a distance.",
+          "x": 72.0
         },
         {
-          "baseline": 261.84,
-          "text": "• Use a restrained palette and consistent alignment.",
-          "x": 68.4
+          "baseline": 296.88,
+          "text": "•Use a restrained palette and consistent alignment.",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -41,129 +41,129 @@
       "height": 540.0,
       "lines": [
         {
-          "baseline": 58.8,
+          "baseline": 102.0,
           "text": "Delivery by workstream",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 140.64,
+          "baseline": 154.56,
           "text": "W orkstream",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 140.64,
+          "baseline": 154.56,
           "text": "Completed",
-          "x": 378.17
+          "x": 378.22
         },
         {
-          "baseline": 140.64,
+          "baseline": 154.56,
           "text": "Planned",
-          "x": 617.38
+          "x": 606.63
         },
         {
-          "baseline": 140.64,
+          "baseline": 154.56,
           "text": "On time",
-          "x": 835.05
+          "x": 813.5
         },
         {
-          "baseline": 207.84,
+          "baseline": 192.0,
           "text": "Research",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 207.84,
+          "baseline": 192.0,
           "text": "18",
-          "x": 450.7
+          "x": 450.75
         },
         {
-          "baseline": 207.84,
+          "baseline": 192.0,
           "text": "20",
-          "x": 665.5
+          "x": 654.75
         },
         {
-          "baseline": 207.84,
+          "baseline": 192.0,
           "text": "90%",
-          "x": 865.43
+          "x": 843.88
         },
         {
-          "baseline": 275.04,
+          "baseline": 229.68,
           "text": "Design",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 275.04,
+          "baseline": 229.68,
           "text": "24",
-          "x": 450.7
+          "x": 450.75
         },
         {
-          "baseline": 275.04,
+          "baseline": 229.68,
           "text": "24",
-          "x": 665.5
+          "x": 654.75
         },
         {
-          "baseline": 275.04,
+          "baseline": 229.68,
           "text": "100%",
-          "x": 855.8
+          "x": 834.25
         },
         {
-          "baseline": 342.24,
+          "baseline": 267.36,
           "text": "Engineering",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 342.24,
+          "baseline": 267.36,
           "text": "42",
-          "x": 450.7
+          "x": 450.75
         },
         {
-          "baseline": 342.24,
+          "baseline": 267.36,
           "text": "48",
-          "x": 665.5
+          "x": 654.75
         },
         {
-          "baseline": 342.24,
+          "baseline": 267.36,
           "text": "88%",
-          "x": 865.43
+          "x": 843.88
         },
         {
-          "baseline": 409.44,
+          "baseline": 304.8,
           "text": "Quality",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 409.44,
+          "baseline": 304.8,
           "text": "31",
-          "x": 450.7
+          "x": 450.75
         },
         {
-          "baseline": 409.44,
+          "baseline": 304.8,
           "text": "34",
-          "x": 665.5
+          "x": 654.75
         },
         {
-          "baseline": 409.44,
+          "baseline": 304.8,
           "text": "91%",
-          "x": 865.43
+          "x": 843.88
         },
         {
-          "baseline": 476.64,
+          "baseline": 342.48,
           "text": "Operations",
-          "x": 60.4
+          "x": 82.0
         },
         {
-          "baseline": 476.64,
+          "baseline": 342.48,
           "text": "16",
-          "x": 450.7
+          "x": 450.75
         },
         {
-          "baseline": 476.64,
+          "baseline": 342.48,
           "text": "18",
-          "x": 665.5
+          "x": 654.75
         },
         {
-          "baseline": 476.64,
+          "baseline": 342.48,
           "text": "89%",
-          "x": 865.43
+          "x": 843.88
         }
       ],
       "width": 960.0

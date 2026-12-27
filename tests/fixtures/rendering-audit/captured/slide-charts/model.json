@@ -1,59 +1,259 @@
 {
-  "presentation": {
-    "properties": {
-      "height": {
-        "text": "480pt",
-        "unit": "pt",
-        "value": 480
-      },
-      "theme": {
-        "colors": {
-          "accent1": "#2563eb",
-          "accent2": "#dc2626"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "category_axis": {
+          "title": "Category"
         },
-        "fonts": {
-          "major": "body",
-          "minor": "body"
+        "data": {
+          "categories": [
+            "Long category A",
+            "Long category B",
+            "Zero"
+          ],
+          "series": [
+            {
+              "name": "First series",
+              "values": [
+                12.0,
+                -8.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Second series",
+              "values": [
+                6.0,
+                -4.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "data_labels": {
+          "position": "ctr",
+          "value": true
+        },
+        "kind": "percent_stacked_bar",
+        "legend": {
+          "position": "b"
+        },
+        "position": {
+          "height": {
+            "text": "210pt",
+            "unit": "pt",
+            "value": 210.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "12pt",
+            "unit": "pt",
+            "value": 12.0
+          },
+          "y": {
+            "text": "18pt",
+            "unit": "pt",
+            "value": 18.0
+          }
+        },
+        "title": "Signed percentages",
+        "value_axis": {
+          "title": "Share"
         }
       },
-      "width": {
-        "text": "640pt",
-        "unit": "pt",
-        "value": 640
-      }
+      "category": "block",
+      "kind": "chart"
     },
-    "size": {
-      "width": {
-        "text": "640pt",
-        "unit": "pt",
-        "value": 640
+    {
+      "attributes": {
+        "data": {
+          "categories": [
+            "North",
+            "South",
+            "West"
+          ],
+          "series": [
+            {
+              "name": "Regions",
+              "values": [
+                12.0,
+                8.0,
+                5.0
+              ]
+            }
+          ]
+        },
+        "data_labels": {
+          "category": true,
+          "percentage": true,
+          "position": "outEnd"
+        },
+        "kind": "doughnut",
+        "legend": {
+          "position": "r"
+        },
+        "position": {
+          "height": {
+            "text": "210pt",
+            "unit": "pt",
+            "value": 210.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "328pt",
+            "unit": "pt",
+            "value": 328.0
+          },
+          "y": {
+            "text": "18pt",
+            "unit": "pt",
+            "value": 18.0
+          }
+        },
+        "title": "Distribution"
       },
+      "category": "block",
+      "kind": "chart"
+    },
+    {
+      "attributes": {
+        "data": {
+          "categories": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "series": [
+            {
+              "name": "Trend",
+              "values": [
+                -10.0,
+                0.0,
+                16.0
+              ]
+            }
+          ]
+        },
+        "data_labels": {
+          "position": "t",
+          "value": true
+        },
+        "kind": "line",
+        "legend": false,
+        "position": {
+          "height": {
+            "text": "215pt",
+            "unit": "pt",
+            "value": 215.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "12pt",
+            "unit": "pt",
+            "value": 12.0
+          },
+          "y": {
+            "text": "248pt",
+            "unit": "pt",
+            "value": 248.0
+          }
+        },
+        "title": "Crossing zero"
+      },
+      "category": "block",
+      "kind": "chart"
+    },
+    {
+      "attributes": {
+        "data": {
+          "categories": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "series": [
+            {
+              "name": "Base",
+              "values": [
+                8.0,
+                12.0,
+                6.0
+              ]
+            },
+            {
+              "name": "Added",
+              "values": [
+                4.0,
+                3.0,
+                5.0
+              ]
+            }
+          ]
+        },
+        "kind": "stacked_area",
+        "legend": {
+          "position": "t"
+        },
+        "position": {
+          "height": {
+            "text": "215pt",
+            "unit": "pt",
+            "value": 215.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "328pt",
+            "unit": "pt",
+            "value": 328.0
+          },
+          "y": {
+            "text": "248pt",
+            "unit": "pt",
+            "value": 248.0
+          }
+        },
+        "title": "Area totals"
+      },
+      "category": "block",
+      "kind": "chart"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
       "height": {
         "text": "480pt",
         "unit": "pt",
-        "value": 480
+        "value": 480.0
       },
-      "properties": {
-        "height": {
-          "text": "480pt",
-          "unit": "pt",
-          "value": 480
-        },
-        "width": {
-          "text": "640pt",
-          "unit": "pt",
-          "value": 640
-        }
+      "width": {
+        "text": "640pt",
+        "unit": "pt",
+        "value": 640.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -64,272 +264,26 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "480pt",
+        "unit": "pt",
+        "value": 480.0
+      },
+      "width": {
+        "text": "640pt",
+        "unit": "pt",
+        "value": 640.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "background": "#f8fafc"
-          },
-          "children": [
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "category_axis": {
-                  "title": "Category"
-                },
-                "data": {
-                  "categories": [
-                    "Long category A",
-                    "Long category B",
-                    "Zero"
-                  ],
-                  "series": [
-                    {
-                      "name": "First series",
-                      "values": [
-                        12,
-                        -8,
-                        0
-                      ]
-                    },
-                    {
-                      "name": "Second series",
-                      "values": [
-                        6,
-                        -4,
-                        0
-                      ]
-                    }
-                  ]
-                },
-                "data_labels": {
-                  "position": "ctr",
-                  "value": true
-                },
-                "kind": "percent_stacked_bar",
-                "legend": {
-                  "position": "b"
-                },
-                "position": {
-                  "height": {
-                    "text": "210pt",
-                    "unit": "pt",
-                    "value": 210
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "12pt",
-                    "unit": "pt",
-                    "value": 12
-                  },
-                  "y": {
-                    "text": "18pt",
-                    "unit": "pt",
-                    "value": 18
-                  }
-                },
-                "title": "Signed percentages",
-                "value_axis": {
-                  "title": "Share"
-                }
-              }
-            },
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "data": {
-                  "categories": [
-                    "North",
-                    "South",
-                    "West"
-                  ],
-                  "series": [
-                    {
-                      "name": "Regions",
-                      "values": [
-                        12,
-                        8,
-                        5
-                      ]
-                    }
-                  ]
-                },
-                "data_labels": {
-                  "category": true,
-                  "percentage": true,
-                  "position": "outEnd"
-                },
-                "kind": "doughnut",
-                "legend": {
-                  "position": "r"
-                },
-                "position": {
-                  "height": {
-                    "text": "210pt",
-                    "unit": "pt",
-                    "value": 210
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "328pt",
-                    "unit": "pt",
-                    "value": 328
-                  },
-                  "y": {
-                    "text": "18pt",
-                    "unit": "pt",
-                    "value": 18
-                  }
-                },
-                "title": "Distribution"
-              }
-            },
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "data": {
-                  "categories": [
-                    "One",
-                    "Two",
-                    "Three"
-                  ],
-                  "series": [
-                    {
-                      "name": "Trend",
-                      "values": [
-                        -10,
-                        0,
-                        16
-                      ]
-                    }
-                  ]
-                },
-                "data_labels": {
-                  "position": "t",
-                  "value": true
-                },
-                "kind": "line",
-                "legend": false,
-                "position": {
-                  "height": {
-                    "text": "215pt",
-                    "unit": "pt",
-                    "value": 215
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "12pt",
-                    "unit": "pt",
-                    "value": 12
-                  },
-                  "y": {
-                    "text": "248pt",
-                    "unit": "pt",
-                    "value": 248
-                  }
-                },
-                "title": "Crossing zero"
-              }
-            },
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "data": {
-                  "categories": [
-                    "One",
-                    "Two",
-                    "Three"
-                  ],
-                  "series": [
-                    {
-                      "name": "Base",
-                      "values": [
-                        8,
-                        12,
-                        6
-                      ]
-                    },
-                    {
-                      "name": "Added",
-                      "values": [
-                        4,
-                        3,
-                        5
-                      ]
-                    }
-                  ]
-                },
-                "kind": "stacked_area",
-                "legend": {
-                  "position": "t"
-                },
-                "position": {
-                  "height": {
-                    "text": "215pt",
-                    "unit": "pt",
-                    "value": 215
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "328pt",
-                    "unit": "pt",
-                    "value": 328
-                  },
-                  "y": {
-                    "text": "248pt",
-                    "unit": "pt",
-                    "value": 248
-                  }
-                },
-                "title": "Area totals"
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "background": "#f8fafc"
-      },
-      "children": [
-        {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "category_axis": {
               "title": "Category"
@@ -344,17 +298,17 @@
                 {
                   "name": "First series",
                   "values": [
-                    12,
-                    -8,
-                    0
+                    12.0,
+                    -8.0,
+                    0.0
                   ]
                 },
                 {
                   "name": "Second series",
                   "values": [
-                    6,
-                    -4,
-                    0
+                    6.0,
+                    -4.0,
+                    0.0
                   ]
                 }
               ]
@@ -371,33 +325,33 @@
               "height": {
                 "text": "210pt",
                 "unit": "pt",
-                "value": 210
+                "value": 210.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "12pt",
                 "unit": "pt",
-                "value": 12
+                "value": 12.0
               },
               "y": {
                 "text": "18pt",
                 "unit": "pt",
-                "value": 18
+                "value": 18.0
               }
             },
             "title": "Signed percentages",
             "value_axis": {
               "title": "Share"
             }
-          }
+          },
+          "category": "block",
+          "kind": "chart"
         },
         {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "data": {
               "categories": [
@@ -409,9 +363,9 @@
                 {
                   "name": "Regions",
                   "values": [
-                    12,
-                    8,
-                    5
+                    12.0,
+                    8.0,
+                    5.0
                   ]
                 }
               ]
@@ -429,30 +383,30 @@
               "height": {
                 "text": "210pt",
                 "unit": "pt",
-                "value": 210
+                "value": 210.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "328pt",
                 "unit": "pt",
-                "value": 328
+                "value": 328.0
               },
               "y": {
                 "text": "18pt",
                 "unit": "pt",
-                "value": 18
+                "value": 18.0
               }
             },
             "title": "Distribution"
-          }
+          },
+          "category": "block",
+          "kind": "chart"
         },
         {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "data": {
               "categories": [
@@ -464,9 +418,9 @@
                 {
                   "name": "Trend",
                   "values": [
-                    -10,
-                    0,
-                    16
+                    -10.0,
+                    0.0,
+                    16.0
                   ]
                 }
               ]
@@ -481,30 +435,30 @@
               "height": {
                 "text": "215pt",
                 "unit": "pt",
-                "value": 215
+                "value": 215.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "12pt",
                 "unit": "pt",
-                "value": 12
+                "value": 12.0
               },
               "y": {
                 "text": "248pt",
                 "unit": "pt",
-                "value": 248
+                "value": 248.0
               }
             },
             "title": "Crossing zero"
-          }
+          },
+          "category": "block",
+          "kind": "chart"
         },
         {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "data": {
               "categories": [
@@ -516,17 +470,17 @@
                 {
                   "name": "Base",
                   "values": [
-                    8,
-                    12,
-                    6
+                    8.0,
+                    12.0,
+                    6.0
                   ]
                 },
                 {
                   "name": "Added",
                   "values": [
-                    4,
-                    3,
-                    5
+                    4.0,
+                    3.0,
+                    5.0
                   ]
                 }
               ]
@@ -539,28 +493,53 @@
               "height": {
                 "text": "215pt",
                 "unit": "pt",
-                "value": 215
+                "value": 215.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "328pt",
                 "unit": "pt",
-                "value": 328
+                "value": 328.0
               },
               "y": {
                 "text": "248pt",
                 "unit": "pt",
-                "value": 248
+                "value": 248.0
               }
             },
             "title": "Area totals"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          },
+          "width": {
+            "text": "640pt",
+            "unit": "pt",
+            "value": 640.0
           }
         }
-      ]
+      },
+      "page_numbering": {},
+      "properties": {
+        "background": "#f8fafc"
+      },
+      "section_properties": {}
     }
   ]
 }

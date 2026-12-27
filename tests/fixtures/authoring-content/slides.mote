@@ -1,5 +1,5 @@
-#presentation(size="standard")
-#slide[
+#document(body=false,page={size="4:3"})
+#section[
 #box(position={x=pt(30),y=pt(30),width=pt(660),height=pt(450)},text={size=pt(20)})[
 Markdown heading
 ===============

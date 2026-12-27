@@ -166,23 +166,22 @@ pub(crate) fn native(subject: &Subject) -> Result<Native, String> {
     )
     .map_err(|error| format!("{}: {}", subject.key, error.message))?;
     let failure = |error: &dyn std::fmt::Display| format!("{}: {error}", subject.key);
-    let (package, layout) = match subject.application {
+    let fonts = mote::measurement::SystemFontResolver::new();
+    let (package, plan) = match subject.application {
         Application::Word => (
             mote::docx::emit_with_assets(&document, &resolver, Some(name))
                 .map_err(|error| failure(&error))?
                 .bytes,
-            render::LayoutMode::Document,
+            render::plan(&document, &resolver, Some(name)),
         ),
         Application::PowerPoint => (
             mote::pptx::emit_with_assets(&document, &resolver, Some(name))
                 .map_err(|error| failure(&error))?
                 .bytes,
-            render::LayoutMode::Presentation,
+            render::plan_slides(&document, &resolver, Some(name), Some(&fonts)),
         ),
     };
-    let plan = render::plan_with_layout(&document, &resolver, Some(name), layout)
-        .map_err(|error| failure(&error))?
-        .output;
+    let plan = plan.map_err(|error| failure(&error))?.output;
     Ok(Native { package, plan })
 }
 

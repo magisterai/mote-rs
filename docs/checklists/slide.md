@@ -1,39 +1,32 @@
-# Slide
+# Page without a body
 
 [Directive index](README.md) · [Presentation properties](attributes/presentations.md) ·
 [Presentation extensions](attributes/presentation-extensions.md)
 
-- [x] Block body required; an empty body creates an empty slide and a warning.
-- [x] Positioned boxes/shapes/lines/groups lie upon loose content in one slide.
-- [x] `name`: text/number normalization; `notes`: speaker-note text.
-- [x] `background`: color or `color`, `src`, `fit` property table; replaces the
-  complete deck background rather than merging image and color fields.
-- [x] `footer`, `date`, `slide_number`: slide overrides, including false to suppress.
+- [x] `body = false` on a [document](document.md) or a [section](section.md); an empty
+  page is a slide.
+- [x] `title` of a section: the title of its first page. Otherwise the first heading, or
+  the slot `title`. PPTX writes it as a placeholder, above the edge where the page does
+  not show it.
+- [x] `background`: color or `color`, `src`, `fit` property table; that of a section
+  replaces that of a layout, and that of a layout the one of the document.
 - [x] `layout`: trimmed name, built-in/custom resolution and typed slots; see
   the [layout checklist](layout.md).
-- [x] `properties` overrides, retained metadata and Lua construction.
-- [x] `field_text`: replaces the deck `field_text` member by member.
 - [x] `duration`: a number of seconds, not negative, which `--frames` takes as
   an end. It writes nothing to PPTX.
 - [x] `advance_after`: a number of seconds, not negative. PPTX writes it as the
   time after which the slide advances by itself.
-- [x] Automatic loose-content layout: a leading heading, grouped text, separate
-  image/table frames in which an image keeps its proportion, shared fitting and page-size-aware geometry.
-- [x] Implicit top-level Markdown slide separators and heading boundaries in
-  presentation mode; explicit slides mixed with implicit segments.
-- [x] The older spelling of a [section without a body](../specification/pages.md)
-  that has exactly one page: among text it is the next page, in DOCX and in the
-  native document layout.
+- [x] The [header](header.md) and the [footer](footer.md) of the section. PPTX writes
+  the footer as a placeholder with a live page number.
+- [x] [Notes](notes.md).
+- [x] Loose content is stacked within the margins, and placed objects stand where they
+  are put. Margins that leave no room are disregarded.
+- [x] PPTX divides a source of text alone at its headings of the first level and its
+  page breaks.
+- [ ] The date field of PowerPoint, hidden slides, masters, themes and transition
+  effects.
 
-Output supports explicit slides with positioned text, pictures, tables, shapes,
-connectors, [groups](group.md) and charts, plus automatic text, image, table and chart layout. Built-in and custom named layouts are supported.
-Speaker notes are plain PPTX metadata. Footer text, dates and slide numbers render
-in editable and native output, with independent suppression on each slide.
-Master/layout inheritance, hidden slides, transition effects and extension
-properties remain inventoried and unsupported unless mapped above.
-PowerPoint review remains pending.
-
-The [language definition](../specification/presentations.md) and
+The [language definition](../specification/pages.md) and
 [model tests](../../tests/presentations.rs) cover checked contracts.
 
 ## Animation
@@ -58,8 +51,7 @@ cover the model and the output of `wipe_in` and `wipe_out`.
 - [x] `by` of `move`: a displacement of signed `x` and `y` lengths. `by` of
   `rotate`: clockwise degrees. `to` of `scale`: a positive factor.
 - [x] The binding `time`: the time of rendering in seconds, in Mote and in Lua.
-- [x] `render_at` of the [presentation](presentation.md), and the `--time`
-  option, which takes precedence over it.
+- [x] The `--time` option of the command line.
 - [x] `--frames RATE`, with `--from` and `--to`: numbered PNG frames.
 - [ ] Effects started by a click, repetition, reversal, triggers, curved paths,
   colour changes, builds by paragraph and sound have no Mote argument. The
@@ -89,23 +81,11 @@ which holds effects and a displaced group, and its export is recorded among the
 
 DOCX has no animation; a document shape is written as authored.
 
-Background-image output inventory: source-relative loading, inherited deck
-backgrounds, whole-value slide overrides, color fallback, contain/cover/stretch
-placement, clipping and foreground layering. Missing sources must retain the
-background color and warn. These effects have
-[editable and native captures](../../tests/fixtures/presentation-backgrounds/README.md);
-PowerPoint review remains pending.
+Backgrounds have [editable and native captures](../../tests/fixtures/presentation-backgrounds/README.md):
+source-relative loading, color fallback, contain/cover/stretch placement, clipping and
+foreground layering. A missing source retains the background color and warns.
 
-Footer and notes output inventory: inherited footer text, `footer=true` using
-that text, fixed and automatic dates, one-based slide-number fields, independent
-false overrides, field geometry/alignment, editable field identifiers and cached
-text, plain speaker-note text, slide/notes/master relationships and notes counts.
-Automatic dates use the local calendar at generation time. Notes remain package
-metadata and do not paint onto slides.
-[Editable and native captures](../../tests/fixtures/presentation-fields/README.md)
-cover these effects, including independent overrides and combined slide content.
-PowerPoint review remains pending.
-
-Automatic layout has [editable and native captures](../../tests/fixtures/presentation-automatic/README.md) for standard, wide and custom canvases. PowerPoint review remains pending.
-
-[Markdown deck captures](../../tests/fixtures/presentation-markdown/README.md) cover implicit boundaries, explicit/implicit mixtures and document-mode isolation.
+[Footers and notes](../../tests/fixtures/presentation-fields/README.md), the
+[stacking of loose content](../../tests/fixtures/presentation-automatic/README.md) and the
+[division of Markdown](../../tests/fixtures/presentation-markdown/README.md) have
+captures of their own.

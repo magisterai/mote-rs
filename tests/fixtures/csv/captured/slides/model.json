@@ -1,21 +1,251 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          },
+          "width": {
+            "text": "660pt",
+            "unit": "pt",
+            "value": 660.0
+          },
+          "x": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        },
+        "text": {
+          "font": "body",
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Ada, A."
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text",
+              "text": "12"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text",
+              "text": "second"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Two\nlines"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text",
+              "text": "A \"quote\""
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text",
+              "text": "extra"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text",
+              "text": "last"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Short"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text",
+              "text": " / "
+            },
+            {
+              "kind": "text"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "North"
+            },
+            {
+              "kind": "text",
+              "text": ": "
+            },
+            {
+              "kind": "text",
+              "text": "15"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "South"
+            },
+            {
+              "kind": "text",
+              "text": ": "
+            },
+            {
+              "kind": "text",
+              "text": "21"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Library"
+            },
+            {
+              "kind": "text",
+              "text": ": "
+            },
+            {
+              "kind": "text",
+              "text": "17"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Again "
+            },
+            {
+              "kind": "text",
+              "text": "North"
+            },
+            {
+              "kind": "text",
+              "text": ": "
+            },
+            {
+              "kind": "text",
+              "text": "15"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Again "
+            },
+            {
+              "kind": "text",
+              "text": "South"
+            },
+            {
+              "kind": "text",
+              "text": ": "
+            },
+            {
+              "kind": "text",
+              "text": "21"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -28,288 +258,38 @@
   "imports": [
     "${fixture}/shared/loader.mote"
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "480pt",
-                    "unit": "pt",
-                    "value": 480
-                  },
-                  "width": {
-                    "text": "660pt",
-                    "unit": "pt",
-                    "value": 660
-                  },
-                  "x": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                },
-                "text": {
-                  "font": "body",
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Ada, A."
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "12"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "second"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Two\nlines"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "A \"quote\""
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "extra"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "last"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Short"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " / "
-                    },
-                    {
-                      "kind": "text"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "North"
-                    },
-                    {
-                      "kind": "text",
-                      "text": ": "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "15"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "South"
-                    },
-                    {
-                      "kind": "text",
-                      "text": ": "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "21"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Library"
-                    },
-                    {
-                      "kind": "text",
-                      "text": ": "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "17"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Again "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "North"
-                    },
-                    {
-                      "kind": "text",
-                      "text": ": "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "15"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Again "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "South"
-                    },
-                    {
-                      "kind": "text",
-                      "text": ": "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "21"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "480pt",
                 "unit": "pt",
-                "value": 480
+                "value": 480.0
               },
               "width": {
                 "text": "660pt",
                 "unit": "pt",
-                "value": 660
+                "value": 660.0
               },
               "x": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             },
             "text": {
@@ -317,13 +297,13 @@
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -353,10 +333,10 @@
                   "kind": "text",
                   "text": "second"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -387,10 +367,10 @@
                   "kind": "text",
                   "text": "last"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -418,10 +398,10 @@
                 {
                   "kind": "text"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -436,10 +416,10 @@
                   "kind": "text",
                   "text": "15"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -454,10 +434,10 @@
                   "kind": "text",
                   "text": "21"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -472,10 +452,10 @@
                   "kind": "text",
                   "text": "17"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -494,10 +474,10 @@
                   "kind": "text",
                   "text": "15"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -516,11 +496,24 @@
                   "kind": "text",
                   "text": "21"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

@@ -70,12 +70,9 @@ pub(super) fn generate(repository: &Path, case: &ReviewCase) -> ReviewResult<Rev
             (package.bytes, package.warnings)
         }
     };
-    let plan = render::plan_with_layout(
-        &document,
-        &resolver,
-        Some(path.as_os_str()),
-        case.application.layout(),
-    )?;
+    let plan = case
+        .application
+        .plan(&document, &resolver, path.as_os_str())?;
     if plan.output.pages.len() != case.page_count {
         return Err(format!(
             "{}: expected {} pages, found {}",

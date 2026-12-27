@@ -1,6 +1,6 @@
 ---
 title: Slide decks
-description: Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
+description: Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.
 ---
 
 Text flows from page to page, and a document makes as many pages as its text
@@ -92,7 +92,7 @@ The styles of the document are those of its slides: the font, the size and the
 color of `Normal` reach every text, the lists and the labels of charts too. The
 `background` of the document holds for all slides, and a section gives its own
 slides another. A footer, and a page number in it, are written as in any
-document.
+document, and PowerPoint has it as the footer of the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" }, background = "#0b1226")
@@ -112,10 +112,14 @@ document.
 
 A background is a color, or an object with the `src` of a picture and its `fit`.
 
-## Speaker notes
+## Titles and notes
 
-What `#speaker_notes` holds is said and not shown. The notes belong to the slide on
-which they stand, and PowerPoint has them beneath it.
+The first heading of a slide is its title in PowerPoint, which names the slide in the
+outline and for a screen reader. A slide without a heading, or with one that says too
+little, takes the `title` of its section, which is not shown on the slide.
+
+What `#notes` holds is noted and never printed. On a slide it is what the speaker says,
+and PowerPoint has it beneath the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" })
@@ -124,12 +128,18 @@ which they stand, and PowerPoint has them beneath it.
 
 - Revenue rose by 12%.
 
-#speaker_notes[
+#notes[
   Open with the headline number, and pause.
 
   The two new markets come on the next slide.
 ]
+
+#section(title = "The survey site")[
+  #image("photo.png", alt = "The survey site")
+]
 ```
+
+Notes in a text belong to its section, or to the document, and no output shows them.
 
 ## Slides in a document
 
@@ -148,35 +158,6 @@ This text has a body. It flows, and begins on the second page.
 
 PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
 alone, and warns that it leaves the text out.
-
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and still has
-what the pages of a document do not: a `theme` with the accent colors of charts,
-and the fields `footer`, `date` and `slide_number` of PowerPoint. In such a deck
-each slide is a `#slide`, or begins at a heading of the first level or a line of
-`---`.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Results
-
-  - Revenue rose by 12%.
-]
-```
-
-- `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
-- `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
-  `background` requires a light `text` color.
-- The `notes` of a slide are its speaker notes, as `#speaker_notes` are.
 
 ## Layouts
 
@@ -209,7 +190,7 @@ default formats every shape. Cards are shapes with text.
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
 #section[
-  #speaker_notes[Three numbers.]
+  #notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },

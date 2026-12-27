@@ -1,55 +1,402 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f8fafc",
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "theme": {
-        "colors": {
-          "accent1": "#2563eb"
-        }
-      },
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      }
-    },
-    "size": {
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      },
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "properties": {
-        "height": {
-          "text": "400pt",
-          "unit": "pt",
-          "value": 400
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "fill": "#dbeafe",
+        "kind": "ellipse",
+        "position": {
+          "height": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "width": {
+            "text": "165pt",
+            "unit": "pt",
+            "value": 165.0
+          },
+          "x": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
         },
-        "width": {
-          "text": "600pt",
-          "unit": "pt",
-          "value": 600
+        "text": {
+          "fit": "shrink",
+          "margin": {
+            "left": {
+              "text": "3pt",
+              "unit": "pt",
+              "value": 3.0
+            },
+            "right": {
+              "text": "3pt",
+              "unit": "pt",
+              "value": 3.0
+            }
+          },
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
         }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text shrinks into the ellipse."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "fill": "#dcfce7",
+        "kind": "round_rect",
+        "position": {
+          "height": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "width": {
+            "text": "165pt",
+            "unit": "pt",
+            "value": 165.0
+          },
+          "x": {
+            "text": "220pt",
+            "unit": "pt",
+            "value": 220.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        },
+        "text": {
+          "fit": "resize_shape",
+          "size": {
+            "text": "18pt",
+            "unit": "pt",
+            "value": 18.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text grows the text area over several lines and preserves the native shape outline."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "fill": "#fef3c7",
+        "kind": "rectangle",
+        "position": {
+          "height": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "width": {
+            "text": "160pt",
+            "unit": "pt",
+            "value": 160.0
+          },
+          "x": {
+            "text": "420pt",
+            "unit": "pt",
+            "value": 420.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        },
+        "text": {
+          "fit": "clip",
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text clips inside its original rectangle at the bottom."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "fill": "#e0e7ff",
+        "kind": "rectangle",
+        "position": {
+          "height": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "width": {
+            "text": "250pt",
+            "unit": "pt",
+            "value": 250.0
+          },
+          "x": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          },
+          "y": {
+            "text": "220pt",
+            "unit": "pt",
+            "value": 220.0
+          }
+        },
+        "text": {
+          "paragraph": {
+            "spacing_after": {
+              "text": "3pt",
+              "unit": "pt",
+              "value": 3.0
+            }
+          },
+          "size": {
+            "text": "16pt",
+            "unit": "pt",
+            "value": 16.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "bold": true,
+                "color": "#2563eb"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Bold"
+                }
+              ],
+              "kind": "span"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "attributes": {
+                "url": "https://example.com"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "linked"
+                }
+              ],
+              "kind": "link"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "First"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Second"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "list"
+        }
+      ],
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "fill": "#fce7f3",
+        "kind": "hexagon",
+        "position": {
+          "height": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "width": {
+            "text": "250pt",
+            "unit": "pt",
+            "value": 250.0
+          },
+          "x": {
+            "text": "320pt",
+            "unit": "pt",
+            "value": 320.0
+          },
+          "y": {
+            "text": "220pt",
+            "unit": "pt",
+            "value": 220.0
+          }
+        },
+        "text": {
+          "alignment": "right",
+          "margin": {
+            "bottom": {
+              "text": "10pt",
+              "unit": "pt",
+              "value": 10.0
+            },
+            "right": {
+              "text": "12pt",
+              "unit": "pt",
+              "value": 12.0
+            },
+            "top": {
+              "text": "5pt",
+              "unit": "pt",
+              "value": 5.0
+            }
+          },
+          "size": {
+            "text": "16pt",
+            "unit": "pt",
+            "value": 16.0
+          },
+          "vertical_alignment": "bottom"
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Bottom right"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "highlight": "#fef08a",
+                "underline": true
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Highlighted"
+                }
+              ],
+              "kind": "span"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "shape"
+    }
+  ],
+  "document": {
+    "background": "#f8fafc",
+    "body": false,
+    "page": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -59,408 +406,26 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#dbeafe",
-                "kind": "ellipse",
-                "position": {
-                  "height": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "width": {
-                    "text": "165pt",
-                    "unit": "pt",
-                    "value": 165
-                  },
-                  "x": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                },
-                "text": {
-                  "fit": "shrink",
-                  "margin": {
-                    "left": {
-                      "text": "3pt",
-                      "unit": "pt",
-                      "value": 3
-                    },
-                    "right": {
-                      "text": "3pt",
-                      "unit": "pt",
-                      "value": 3
-                    }
-                  },
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "This text shrinks into the ellipse."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#dcfce7",
-                "kind": "round_rect",
-                "position": {
-                  "height": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "width": {
-                    "text": "165pt",
-                    "unit": "pt",
-                    "value": 165
-                  },
-                  "x": {
-                    "text": "220pt",
-                    "unit": "pt",
-                    "value": 220
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                },
-                "text": {
-                  "fit": "resize_shape",
-                  "size": {
-                    "text": "18pt",
-                    "unit": "pt",
-                    "value": 18
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "This text grows the text area over several lines and preserves the native shape outline."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#fef3c7",
-                "kind": "rectangle",
-                "position": {
-                  "height": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "width": {
-                    "text": "160pt",
-                    "unit": "pt",
-                    "value": 160
-                  },
-                  "x": {
-                    "text": "420pt",
-                    "unit": "pt",
-                    "value": 420
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                },
-                "text": {
-                  "fit": "clip",
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "This text clips inside its original rectangle at the bottom."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#e0e7ff",
-                "kind": "rectangle",
-                "position": {
-                  "height": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "width": {
-                    "text": "250pt",
-                    "unit": "pt",
-                    "value": 250
-                  },
-                  "x": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  },
-                  "y": {
-                    "text": "220pt",
-                    "unit": "pt",
-                    "value": 220
-                  }
-                },
-                "text": {
-                  "paragraph": {
-                    "spacing_after": {
-                      "text": "3pt",
-                      "unit": "pt",
-                      "value": 3
-                    }
-                  },
-                  "size": {
-                    "text": "16pt",
-                    "unit": "pt",
-                    "value": 16
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "span",
-                      "category": "inline",
-                      "attributes": {
-                        "bold": true,
-                        "color": "#2563eb"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Bold"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": " and "
-                    },
-                    {
-                      "kind": "link",
-                      "category": "inline",
-                      "attributes": {
-                        "url": "https://example.com"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "linked"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "kind": "list",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "First"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Second"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#fce7f3",
-                "kind": "hexagon",
-                "position": {
-                  "height": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "width": {
-                    "text": "250pt",
-                    "unit": "pt",
-                    "value": 250
-                  },
-                  "x": {
-                    "text": "320pt",
-                    "unit": "pt",
-                    "value": 320
-                  },
-                  "y": {
-                    "text": "220pt",
-                    "unit": "pt",
-                    "value": 220
-                  }
-                },
-                "text": {
-                  "alignment": "right",
-                  "margin": {
-                    "bottom": {
-                      "text": "10pt",
-                      "unit": "pt",
-                      "value": 10
-                    },
-                    "right": {
-                      "text": "12pt",
-                      "unit": "pt",
-                      "value": 12
-                    },
-                    "top": {
-                      "text": "5pt",
-                      "unit": "pt",
-                      "value": 5
-                    }
-                  },
-                  "size": {
-                    "text": "16pt",
-                    "unit": "pt",
-                    "value": 16
-                  },
-                  "vertical_alignment": "bottom"
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Bottom right"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "span",
-                      "category": "inline",
-                      "attributes": {
-                        "highlight": "#fef08a",
-                        "underline": true
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Highlighted"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#dbeafe",
             "kind": "ellipse",
@@ -468,22 +433,22 @@
               "height": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "width": {
                 "text": "165pt",
                 "unit": "pt",
-                "value": 165
+                "value": 165.0
               },
               "x": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             },
             "text": {
@@ -492,37 +457,37 @@
                 "left": {
                   "text": "3pt",
                   "unit": "pt",
-                  "value": 3
+                  "value": 3.0
                 },
                 "right": {
                   "text": "3pt",
                   "unit": "pt",
-                  "value": 3
+                  "value": 3.0
                 }
               },
               "size": {
                 "text": "24pt",
                 "unit": "pt",
-                "value": 24
+                "value": 24.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "This text shrinks into the ellipse."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "shape"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#dcfce7",
             "kind": "round_rect",
@@ -530,22 +495,22 @@
               "height": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "width": {
                 "text": "165pt",
                 "unit": "pt",
-                "value": 165
+                "value": 165.0
               },
               "x": {
                 "text": "220pt",
                 "unit": "pt",
-                "value": 220
+                "value": 220.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             },
             "text": {
@@ -553,26 +518,26 @@
               "size": {
                 "text": "18pt",
                 "unit": "pt",
-                "value": 18
+                "value": 18.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "This text grows the text area over several lines and preserves the native shape outline."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "shape"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#fef3c7",
             "kind": "rectangle",
@@ -580,22 +545,22 @@
               "height": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "width": {
                 "text": "160pt",
                 "unit": "pt",
-                "value": 160
+                "value": 160.0
               },
               "x": {
                 "text": "420pt",
                 "unit": "pt",
-                "value": 420
+                "value": 420.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             },
             "text": {
@@ -603,26 +568,26 @@
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "This text clips inside its original rectangle at the bottom."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "shape"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#e0e7ff",
             "kind": "rectangle",
@@ -630,22 +595,22 @@
               "height": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "width": {
                 "text": "250pt",
                 "unit": "pt",
-                "value": 250
+                "value": 250.0
               },
               "x": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               },
               "y": {
                 "text": "220pt",
                 "unit": "pt",
-                "value": 220
+                "value": 220.0
               }
             },
             "text": {
@@ -653,101 +618,101 @@
                 "spacing_after": {
                   "text": "3pt",
                   "unit": "pt",
-                  "value": 3
+                  "value": 3.0
                 }
               },
               "size": {
                 "text": "16pt",
                 "unit": "pt",
-                "value": 16
+                "value": 16.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
-                  "kind": "span",
-                  "category": "inline",
                   "attributes": {
                     "bold": true,
                     "color": "#2563eb"
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Bold"
                     }
-                  ]
+                  ],
+                  "kind": "span"
                 },
                 {
                   "kind": "text",
                   "text": " and "
                 },
                 {
-                  "kind": "link",
-                  "category": "inline",
                   "attributes": {
                     "url": "https://example.com"
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "linked"
                     }
-                  ]
+                  ],
+                  "kind": "link"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "list",
               "category": "block",
               "children": [
                 {
-                  "kind": "list_item",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "First"
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 },
                 {
-                  "kind": "list_item",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "paragraph",
                       "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "Second"
                         }
-                      ]
+                      ],
+                      "kind": "paragraph"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 }
-              ]
+              ],
+              "kind": "list"
             }
-          ]
+          ],
+          "kind": "shape"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#fce7f3",
             "kind": "hexagon",
@@ -755,22 +720,22 @@
               "height": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "width": {
                 "text": "250pt",
                 "unit": "pt",
-                "value": 250
+                "value": 250.0
               },
               "x": {
                 "text": "320pt",
                 "unit": "pt",
-                "value": 320
+                "value": 320.0
               },
               "y": {
                 "text": "220pt",
                 "unit": "pt",
-                "value": 220
+                "value": 220.0
               }
             },
             "text": {
@@ -779,61 +744,83 @@
                 "bottom": {
                   "text": "10pt",
                   "unit": "pt",
-                  "value": 10
+                  "value": 10.0
                 },
                 "right": {
                   "text": "12pt",
                   "unit": "pt",
-                  "value": 12
+                  "value": 12.0
                 },
                 "top": {
                   "text": "5pt",
                   "unit": "pt",
-                  "value": 5
+                  "value": 5.0
                 }
               },
               "size": {
                 "text": "16pt",
                 "unit": "pt",
-                "value": 16
+                "value": 16.0
               },
               "vertical_alignment": "bottom"
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Bottom right"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
-                  "kind": "span",
-                  "category": "inline",
                   "attributes": {
                     "highlight": "#fef08a",
                     "underline": true
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Highlighted"
                     }
-                  ]
+                  ],
+                  "kind": "span"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "shape"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

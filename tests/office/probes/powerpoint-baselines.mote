@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(20), width = pt(280), height = pt(230) })[#span(font = "Aptos", size = pt(20))[A paragraph in Aptos that wraps upon several lines of its frame, and ends here.]\
 #span(font = "Aptos", size = pt(20))[After a break.]
 
@@ -27,7 +27,7 @@
 #span(font = "Verdana", size = pt(28))[Another one]]
 ]
 
-#slide()[
+#section[
   #box(position = { x = pt(20), y = pt(20), width = pt(450), height = pt(160) })[#span(font = "Arial", size = pt(20))[Arial] #span(font = "Arial", size = pt(40))[Arial]\
 #span(font = "Arial", size = pt(20))[The next line]]
   #box(position = { x = pt(490), y = pt(20), width = pt(450), height = pt(160) })[#span(font = "Courier New", size = pt(20))[Courier New] #span(font = "Courier New", size = pt(40))[Courier New]\

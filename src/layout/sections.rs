@@ -330,7 +330,10 @@ fn plan_pass(
     let mut cursor = FlowCursor::default();
     let mut pending_spacing = 0.0;
     let mut warnings = notes.warnings.clone();
-    let mut previous_geometry = PageGeometry::from_document(document)?;
+    let mut previous_geometry = match sections.first() {
+        Some(section) => PageGeometry::from_section(section)?,
+        None => PageGeometry::from_document(document)?,
+    };
     let mut numbering_offset: i64 = 0;
     let mut next_field = 0;
     let mut field_offsets = BTreeMap::new();

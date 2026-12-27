@@ -154,13 +154,7 @@ fn raw_run_properties_are_native_and_slide_controls_with_word_limits() {
     let fragment = &planned.output.pages[0].lines[0].line.fragments[0];
     assert_eq!(fragment.style.measurement.size_points, 18.0);
     assert_eq!(fragment.style.color, "2563EB");
-    let planned = mote::render::plan_with_layout(
-        &document,
-        &resolver,
-        None,
-        mote::render::LayoutMode::Presentation,
-    )
-    .unwrap();
+    let planned = mote::render::plan(&document, &resolver, None).unwrap();
     assert!(
         planned
             .warnings

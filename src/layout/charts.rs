@@ -126,34 +126,6 @@ pub(crate) fn plan_slide(
         measurer,
     )
 }
-/// Automatic frames reserve a real plot after measured titles, axes and legends.
-pub(crate) fn automatic_frame_fits(
-    document: &crate::model::Document,
-    element: &Element,
-    theme: &crate::presentation::Theme,
-    size: [i64; 2],
-    measurer: &mut TextMeasurer<'_>,
-) -> Result<bool, LayoutError> {
-    let chart = Chart::from_element(element)
-        .map_err(|error| LayoutError::Unsupported(error.to_string()))?;
-    let mut measurement = ChartMeasurement::new(
-        presentation_font(document, theme),
-        &theme.colors[0],
-        measurer,
-    );
-    let layout = measurement.measure_layout(
-        &chart,
-        Rectangle::new(0.0, 0.0, size[0] as f64 / 12700.0, size[1] as f64 / 12700.0),
-    )?;
-    let minimum = if matches!(chart.kind.as_str(), "pie" | "doughnut") {
-        96.0
-    } else {
-        72.0
-    };
-    Ok(layout.plot.width >= minimum && layout.plot.height >= minimum)
-}
-
-// Automatic frame selection and native painting must measure the same typeface.
 pub(crate) fn presentation_font<'theme>(
     document: &crate::model::Document,
     theme: &'theme crate::presentation::Theme,

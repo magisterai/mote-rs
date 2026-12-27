@@ -18,7 +18,6 @@ pub(super) const ELEMENT_NAMES: &[&str] = &[
     "image",
     "shape",
     "chart",
-    "slide",
     "box",
     "line",
     "group",
@@ -39,7 +38,7 @@ pub(super) const ELEMENT_NAMES: &[&str] = &[
     "term",
     "definition",
     "divider",
-    "speaker_notes",
+    "notes",
     "footnote",
     "endnote",
     "page_number",
@@ -118,7 +117,6 @@ impl Signature {
             ElementKind::List | ElementKind::OrderedList => ContentMode::ListBody,
             ElementKind::Table | ElementKind::Row => ContentMode::Structural,
             ElementKind::Shape
-            | ElementKind::Slide
             | ElementKind::Box
             | ElementKind::Group
             | ElementKind::Cell
@@ -127,7 +125,7 @@ impl Signature {
             | ElementKind::Figure
             | ElementKind::Footnote
             | ElementKind::Endnote
-            | ElementKind::SpeakerNotes
+            | ElementKind::Notes
             | ElementKind::Definition => ContentMode::Block,
             ElementKind::DefinitionList => ContentMode::Structural,
             _ => ContentMode::Inline,
@@ -430,19 +428,16 @@ impl PreparedElement {
         }
         if matches!(
             kind,
-            ElementKind::Shape | ElementKind::Slide | ElementKind::Box | ElementKind::Group
+            ElementKind::Shape | ElementKind::Box | ElementKind::Group
         ) {
             children.retain(|child| !matches!(child,Content::Text(text) if text.trim().is_empty()));
         }
         if kind == ElementKind::Group {
             super::presentation::validate_children(kind, &children, span)?;
         }
-        if matches!(kind, ElementKind::Slide | ElementKind::Box) {
+        if kind == ElementKind::Box {
             super::presentation::validate_children(kind, &children, span)?;
-            if children.is_empty()
-                && !(kind == ElementKind::Box
-                    && !crate::properties::text(&self.attributes, "slot").is_empty())
-            {
+            if children.is_empty() && crate::properties::text(&self.attributes, "slot").is_empty() {
                 state.warn(Diagnostic::new(
                     span,
                     format!(

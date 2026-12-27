@@ -1,11 +1,12 @@
 #font(name="body",latin="Source Sans 3",files={regular="../measurements/fonts/SourceSans3-Regular.ttf",bold="../measurements/fonts/SourceSans3-Bold.ttf"})
 #font(name="heading",latin="Source Sans 3",files={regular="../measurements/fonts/SourceSans3-Regular.ttf",bold="../measurements/fonts/SourceSans3-Bold.ttf"})
-#presentation(size="standard",footer="Mixed slides",slide_number=true)
+#document(body=false,page={size="4:3"})
+#footer[Mixed slides #page_number()]
 # Before
 
 Implicit text.
 
-#slide(name="Explicit")[
+#section(title="Explicit")[
   #heading(level=1)[First heading stays here]
   #heading(level=1)[Second heading stays here]
   Explicit content.

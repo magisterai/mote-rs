@@ -1,25 +1,201 @@
 {
-  "presentation": {
-    "properties": {
-      "background": {
-        "fit": "stretch",
-        "src": "asset.png"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "slot": "body"
       },
-      "size": "standard"
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Imported preset"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "attributes": {
+            "style": "ImportedBody"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Library data"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
     },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "80pt",
+            "unit": "pt",
+            "value": 80.0
+          },
+          "width": {
+            "text": "80pt",
+            "unit": "pt",
+            "value": 80.0
+          },
+          "x": {
+            "text": "50pt",
+            "unit": "pt",
+            "value": 50.0
+          },
+          "y": {
+            "text": "190pt",
+            "unit": "pt",
+            "value": 190.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "height": {
+              "text": "32pt",
+              "unit": "pt",
+              "value": 32.0
+            },
+            "src": "asset.png",
+            "width": {
+              "text": "32pt",
+              "unit": "pt",
+              "value": 32.0
+            }
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "80pt",
+            "unit": "pt",
+            "value": 80.0
+          },
+          "width": {
+            "text": "80pt",
+            "unit": "pt",
+            "value": 80.0
+          },
+          "x": {
+            "text": "160pt",
+            "unit": "pt",
+            "value": 160.0
+          },
+          "y": {
+            "text": "190pt",
+            "unit": "pt",
+            "value": 190.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "height": {
+              "text": "32pt",
+              "unit": "pt",
+              "value": 32.0
+            },
+            "src": "asset.png",
+            "width": {
+              "text": "32pt",
+              "unit": "pt",
+              "value": 32.0
+            }
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "440pt",
+            "unit": "pt",
+            "value": 440.0
+          },
+          "width": {
+            "text": "640pt",
+            "unit": "pt",
+            "value": 640.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          }
+        },
+        "text": {
+          "font": "body",
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "style": "ImportedBody"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Deck background from the imported declaration."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": {
+      "fit": "stretch",
+      "src": "asset.png"
+    },
+    "body": false,
+    "page": {
+      "size": "4:3"
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../../measurements/fonts/SourceSans3-Bold.ttf",
@@ -29,402 +205,192 @@
       }
     }
   ],
-  "styles": [
-    {
-      "name": "ImportedBody",
-      "type": "paragraph",
-      "font": "body",
-      "properties": {
-        "color": "#2563eb",
-        "font": "body",
-        "size": {
-          "text": "12pt",
-          "unit": "pt",
-          "value": 12
-        }
-      }
-    }
-  ],
   "imports": [
     "${fixture}/shared/preset.mote",
     "${fixture}/shared/nested/data.mote",
     "${fixture}/shared/deck.mote"
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "ImportedLayout"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "body"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Imported preset"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "attributes": {
-                    "style": "ImportedBody"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Library data"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "80pt",
-                    "unit": "pt",
-                    "value": 80
-                  },
-                  "width": {
-                    "text": "80pt",
-                    "unit": "pt",
-                    "value": 80
-                  },
-                  "x": {
-                    "text": "50pt",
-                    "unit": "pt",
-                    "value": 50
-                  },
-                  "y": {
-                    "text": "190pt",
-                    "unit": "pt",
-                    "value": 190
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "height": {
-                      "text": "32pt",
-                      "unit": "pt",
-                      "value": 32
-                    },
-                    "src": "asset.png",
-                    "width": {
-                      "text": "32pt",
-                      "unit": "pt",
-                      "value": 32
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "80pt",
-                    "unit": "pt",
-                    "value": 80
-                  },
-                  "width": {
-                    "text": "80pt",
-                    "unit": "pt",
-                    "value": 80
-                  },
-                  "x": {
-                    "text": "160pt",
-                    "unit": "pt",
-                    "value": 160
-                  },
-                  "y": {
-                    "text": "190pt",
-                    "unit": "pt",
-                    "value": 190
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "height": {
-                      "text": "32pt",
-                      "unit": "pt",
-                      "value": 32
-                    },
-                    "src": "asset.png",
-                    "width": {
-                      "text": "32pt",
-                      "unit": "pt",
-                      "value": 32
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "440pt",
-                    "unit": "pt",
-                    "value": 440
-                  },
-                  "width": {
-                    "text": "640pt",
-                    "unit": "pt",
-                    "value": 640
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  }
-                },
-                "text": {
-                  "font": "body",
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "attributes": {
-                    "style": "ImportedBody"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Deck background from the imported declaration."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "ImportedLayout"
-      },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "body"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Imported preset"
                 }
-              ]
+              ],
+              "kind": "heading"
             },
             {
-              "kind": "paragraph",
-              "category": "block",
               "attributes": {
                 "style": "ImportedBody"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Library data"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "80pt",
                 "unit": "pt",
-                "value": 80
+                "value": 80.0
               },
               "width": {
                 "text": "80pt",
                 "unit": "pt",
-                "value": 80
+                "value": 80.0
               },
               "x": {
                 "text": "50pt",
                 "unit": "pt",
-                "value": 50
+                "value": 50.0
               },
               "y": {
                 "text": "190pt",
                 "unit": "pt",
-                "value": 190
+                "value": 190.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "height": {
                   "text": "32pt",
                   "unit": "pt",
-                  "value": 32
+                  "value": 32.0
                 },
                 "src": "asset.png",
                 "width": {
                   "text": "32pt",
                   "unit": "pt",
-                  "value": 32
+                  "value": 32.0
                 }
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "80pt",
                 "unit": "pt",
-                "value": 80
+                "value": 80.0
               },
               "width": {
                 "text": "80pt",
                 "unit": "pt",
-                "value": 80
+                "value": 80.0
               },
               "x": {
                 "text": "160pt",
                 "unit": "pt",
-                "value": 160
+                "value": 160.0
               },
               "y": {
                 "text": "190pt",
                 "unit": "pt",
-                "value": 190
+                "value": 190.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "height": {
                   "text": "32pt",
                   "unit": "pt",
-                  "value": 32
+                  "value": 32.0
                 },
                 "src": "asset.png",
                 "width": {
                   "text": "32pt",
                   "unit": "pt",
-                  "value": 32
+                  "value": 32.0
                 }
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "body": false,
+        "layout": "ImportedLayout"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "440pt",
                 "unit": "pt",
-                "value": 440
+                "value": 440.0
               },
               "width": {
                 "text": "640pt",
                 "unit": "pt",
-                "value": 640
+                "value": 640.0
               },
               "x": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               },
               "y": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               }
             },
             "text": {
@@ -432,27 +398,59 @@
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
-              "category": "block",
               "attributes": {
                 "style": "ImportedBody"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Deck background from the imported declaration."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "body": false
+      },
+      "section_properties": {}
+    }
+  ],
+  "styles": [
+    {
+      "font": "body",
+      "name": "ImportedBody",
+      "properties": {
+        "color": "#2563eb",
+        "font": "body",
+        "size": {
+          "text": "12pt",
+          "unit": "pt",
+          "value": 12.0
+        }
+      },
+      "type": "paragraph"
     }
   ]
 }

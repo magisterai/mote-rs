@@ -1,9 +1,5 @@
 //! Editable review sources remain executable without storing rendered expectations.
-use mote::{
-    evaluation::EvaluationOptions,
-    render::{self, LayoutMode},
-    source::FileAssetResolver,
-};
+use mote::{evaluation::EvaluationOptions, render, source::FileAssetResolver};
 use std::{
     fs,
     io::{Cursor, Read},
@@ -128,12 +124,13 @@ fn check_case(
             ..Default::default()
         },
     )?;
-    let layout = if case["application"] == "word" {
-        LayoutMode::Document
+    let is_word = case["application"] == "word";
+    let plan = if is_word {
+        render::plan(&document, resolver, Some(source.as_os_str()))
     } else {
-        LayoutMode::Presentation
-    };
-    let plan = render::plan_with_layout(&document, resolver, Some(source.as_os_str()), layout)?;
+        let fonts = mote::measurement::SystemFontResolver::new();
+        render::plan_slides(&document, resolver, Some(source.as_os_str()), Some(&fonts))
+    }?;
     let expected = case["pages"].as_u64().unwrap() as usize;
     if plan.output.pages.len() != expected {
         return Err(format!(
@@ -142,11 +139,10 @@ fn check_case(
         )
         .into());
     }
-    let package = match layout {
-        LayoutMode::Document => {
-            mote::docx::emit_with_assets(&document, resolver, Some(source.as_os_str()))?.bytes
-        }
-        _ => mote::pptx::emit_with_assets(&document, resolver, Some(source.as_os_str()))?.bytes,
+    let package = if is_word {
+        mote::docx::emit_with_assets(&document, resolver, Some(source.as_os_str()))?.bytes
+    } else {
+        mote::pptx::emit_with_assets(&document, resolver, Some(source.as_os_str()))?.bytes
     };
     let mut archive = zip::ZipArchive::new(Cursor::new(package))?;
     for index in 0..archive.len() {

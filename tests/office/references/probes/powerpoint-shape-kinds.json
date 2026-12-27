@@ -1,5 +1,5 @@
 {
-  "package_sha256": "b24e33a7e555d239bd21554b8f5cade347cdb8027ffc512f1fba895802315bc6",
+  "package_sha256": "2168040ae04778e76341cbabf847f0438f24acac2056f7f94555b9557449c5bc",
   "pages": [
     {
       "height": 540.0,
@@ -305,5 +305,5 @@
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

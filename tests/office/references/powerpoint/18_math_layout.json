@@ -1,5 +1,5 @@
 {
-  "package_sha256": "f3a10810043dcfd1affe8111060c6b7f6b1b934bbe34fff0cc41165dd1f2e600",
+  "package_sha256": "10969767feb68f31f17839f52503b389aa2bcb534de5eca7fff9a6f683d8718e",
   "pages": [
     {
       "height": 540.0,
@@ -65,19 +65,9 @@
           "x": 409.9
         },
         {
-          "baseline": 518.88,
-          "text": "Mote math notation",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote math notation 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -176,23 +166,13 @@
           "x": 443.96
         },
         {
-          "baseline": 518.88,
-          "text": "Mote math notation",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote math notation 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

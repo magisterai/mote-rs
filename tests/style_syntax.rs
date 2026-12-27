@@ -3,7 +3,7 @@ use mote::{
     evaluation::EvaluationOptions,
     formatting::StyleResolver,
     model::{Document, StyleKind, Value},
-    render::{self, LayoutMode},
+    render,
     source::{AssetRequest, FileAssetResolver, ResolvedAsset},
     syntax::{self, ExpressionKind, NodeKind},
 };
@@ -382,11 +382,9 @@ fn compare_generated_output(named: &Document, call: &Document) {
             package_support::compare_xml(&actual, &call_parts[&name], &name);
         }
     }
-    for mode in [LayoutMode::Document, LayoutMode::Presentation] {
-        let named_plan =
-            render::plan_with_layout_and_fonts(named, &resolver, None, mode, None).unwrap();
-        let call_plan =
-            render::plan_with_layout_and_fonts(call, &resolver, None, mode, None).unwrap();
+    for plan in [render::plan_with_fonts, render::plan_slides] {
+        let named_plan = plan(named, &resolver, None, None).unwrap();
+        let call_plan = plan(call, &resolver, None, None).unwrap();
         assert!(!named_plan.output.pages.is_empty());
         assert_eq!(named_plan.output, call_plan.output);
         assert_eq!(named_plan.warnings, call_plan.warnings);

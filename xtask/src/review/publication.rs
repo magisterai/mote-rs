@@ -203,13 +203,10 @@ mod tests {
                 },
             )
             .unwrap();
-            let plan = mote::render::plan_with_layout(
-                &document,
-                &resolver,
-                Some(source_path.as_os_str()),
-                case.application.layout(),
-            )
-            .unwrap();
+            let plan = case
+                .application
+                .plan(&document, &resolver, source_path.as_os_str())
+                .unwrap();
             assert_eq!(plan.output.pages.len(), case.page_count, "{identifier}");
             for (name, bytes) in &artifacts.native_files {
                 assert_eq!(

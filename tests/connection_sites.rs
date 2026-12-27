@@ -57,7 +57,7 @@ const KINDS: [&str; 49] = [
 ];
 
 fn deck(objects: &str) -> String {
-    format!("#presentation(size = \"wide\")\n#slide[\n{objects}\n]\n")
+    format!("#document(body = false, page = {{ size = \"16:9\" }})\n#section[\n{objects}\n]\n")
 }
 
 /// A path that native output fills: its points, and whether it is closed.
@@ -68,9 +68,7 @@ type Outline = (Vec<[f64; 2]>, bool);
 fn outlines_and_starts(source: &str) -> (Vec<Outline>, Vec<[f64; 2]>) {
     let document = mote::compile(source).unwrap();
     let resolver = FileAssetResolver::new(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
-    let plan =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let plan = render::plan(&document, &resolver, None).unwrap();
     let mut outlines = Vec::new();
     let mut starts = Vec::new();
     for operation in &plan.output.pages[0].operations {
@@ -158,7 +156,7 @@ fn a_side_takes_the_site_that_faces_it_nearest_its_middle() {
     let document = mote::compile(&source).unwrap();
     let json: serde_json::Value =
         serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
-    let line = &json["content"][0]["children"][2]["attributes"];
+    let line = &json["content"][2]["attributes"];
     // The right site of the parallelogram lies an eighth of its height within
     // the frame, and the left site of the chevron at its notch.
     assert_eq!(line["from"]["x"]["text"], "194.4pt");

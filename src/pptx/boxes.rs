@@ -14,7 +14,7 @@ pub(super) fn write(
     warnings: &mut Vec<String>,
     next_shape: &mut usize,
     relationships: &mut Vec<Relationship>,
-    is_title: bool,
+    placeholder: Option<&str>,
 ) -> Result<String, Error> {
     let attributes = &element.attributes;
     let [horizontal, vertical, width, mut height] =
@@ -77,14 +77,35 @@ pub(super) fn write(
         theme,
         relationships,
     )?;
-    // The outline and a screen reader find the title of a slide by its placeholder.
-    let nonvisual = if is_title {
-        r#"<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr>"#
-    } else {
-        r#"<p:cNvSpPr txBox="1"/><p:nvPr/>"#
+    // PowerPoint measures the mark that ends a paragraph too. That of a title would be in
+    // the font of headings, and set its line higher than in a text box.
+    let content = match placeholder {
+        Some(_) => content.replace(
+            super::text::PARAGRAPH_END,
+            r#"<a:endParaRPr lang="en-US"><a:latin typeface="+mn-lt"/></a:endParaRPr>"#,
+        ),
+        None => content,
     };
+    let nonvisual = placeholder.map_or_else(
+        || r#"<p:cNvSpPr txBox="1"/><p:nvPr/>"#.into(),
+        |placeholder| {
+            format!(
+                r#"<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph {placeholder}/></p:nvPr>"#
+            )
+        },
+    );
     Ok(format!(
         r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/>{nonvisual}</p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}{line}{shadow}</p:spPr><p:txBody>{body}<a:lstStyle/>{content}</p:txBody></p:sp>"#
+    ))
+}
+/// The title of a slide that shows none, above its upper edge, where PowerPoint
+/// puts a hidden title itself.
+pub(super) fn hidden_title(title: &str, next_shape: &mut usize) -> Result<String, Error> {
+    let identifier = *next_shape;
+    *next_shape += 1;
+    let title = escape(title)?;
+    Ok(format!(
+        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="-914400"/><a:ext cx="9144000" cy="731520"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US"/><a:t>{title}</a:t></a:r></a:p></p:txBody></p:sp>"#
     ))
 }
 pub(super) fn solid_fill(color: &str, opacity: Option<f64>) -> String {

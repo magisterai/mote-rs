@@ -1,55 +1,326 @@
 {
-  "presentation": {
-    "properties": {
-      "height": {
-        "text": "540pt",
-        "unit": "pt",
-        "value": 540
-      },
-      "theme": {
-        "fonts": {
-          "major": "body",
-          "minor": "body"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "335pt",
+            "unit": "pt",
+            "value": 335.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "65pt",
+            "unit": "pt",
+            "value": 65.0
+          }
         }
       },
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      }
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "First category",
+                "Second category"
+              ],
+              "series": [
+                {
+                  "name": "Northern regional contribution",
+                  "values": [
+                    2.0,
+                    3.0
+                  ]
+                },
+                {
+                  "name": "Southern regional contribution",
+                  "values": [
+                    4.0,
+                    2.0
+                  ]
+                },
+                {
+                  "name": "Western regional contribution",
+                  "values": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column",
+            "legend": {
+              "position": "t"
+            },
+            "title": "Legend top"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
     },
-    "size": {
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "335pt",
+            "unit": "pt",
+            "value": 335.0
+          },
+          "x": {
+            "text": "370pt",
+            "unit": "pt",
+            "value": 370.0
+          },
+          "y": {
+            "text": "65pt",
+            "unit": "pt",
+            "value": 65.0
+          }
+        }
       },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "First category",
+                "Second category"
+              ],
+              "series": [
+                {
+                  "name": "Northern regional contribution",
+                  "values": [
+                    2.0,
+                    3.0
+                  ]
+                },
+                {
+                  "name": "Southern regional contribution",
+                  "values": [
+                    4.0,
+                    2.0
+                  ]
+                },
+                {
+                  "name": "Western regional contribution",
+                  "values": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column",
+            "legend": {
+              "position": "b"
+            },
+            "title": "Legend bottom"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "335pt",
+            "unit": "pt",
+            "value": 335.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "65pt",
+            "unit": "pt",
+            "value": 65.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "First category",
+                "Second category"
+              ],
+              "series": [
+                {
+                  "name": "Northern regional contribution",
+                  "values": [
+                    2.0,
+                    3.0
+                  ]
+                },
+                {
+                  "name": "Southern regional contribution",
+                  "values": [
+                    4.0,
+                    2.0
+                  ]
+                },
+                {
+                  "name": "Western regional contribution",
+                  "values": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column",
+            "legend": {
+              "position": "l"
+            },
+            "title": "Legend left"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "335pt",
+            "unit": "pt",
+            "value": 335.0
+          },
+          "x": {
+            "text": "370pt",
+            "unit": "pt",
+            "value": 370.0
+          },
+          "y": {
+            "text": "65pt",
+            "unit": "pt",
+            "value": 65.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "First category",
+                "Second category"
+              ],
+              "series": [
+                {
+                  "name": "Northern regional contribution",
+                  "values": [
+                    2.0,
+                    3.0
+                  ]
+                },
+                {
+                  "name": "Southern regional contribution",
+                  "values": [
+                    4.0,
+                    2.0
+                  ]
+                },
+                {
+                  "name": "Western regional contribution",
+                  "values": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column",
+            "legend": {
+              "position": "r"
+            },
+            "title": "Legend right"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
       "height": {
         "text": "540pt",
         "unit": "pt",
-        "value": 540
+        "value": 540.0
       },
-      "properties": {
-        "height": {
-          "text": "540pt",
-          "unit": "pt",
-          "value": 540
-        },
-        "width": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
-        }
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -60,367 +331,53 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "540pt",
+        "unit": "pt",
+        "value": 540.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "400pt",
-                    "unit": "pt",
-                    "value": 400
-                  },
-                  "width": {
-                    "text": "335pt",
-                    "unit": "pt",
-                    "value": 335
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "65pt",
-                    "unit": "pt",
-                    "value": 65
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "First category",
-                        "Second category"
-                      ],
-                      "series": [
-                        {
-                          "name": "Northern regional contribution",
-                          "values": [
-                            2,
-                            3
-                          ]
-                        },
-                        {
-                          "name": "Southern regional contribution",
-                          "values": [
-                            4,
-                            2
-                          ]
-                        },
-                        {
-                          "name": "Western regional contribution",
-                          "values": [
-                            3,
-                            4
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "column",
-                    "legend": {
-                      "position": "t"
-                    },
-                    "title": "Legend top"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "400pt",
-                    "unit": "pt",
-                    "value": 400
-                  },
-                  "width": {
-                    "text": "335pt",
-                    "unit": "pt",
-                    "value": 335
-                  },
-                  "x": {
-                    "text": "370pt",
-                    "unit": "pt",
-                    "value": 370
-                  },
-                  "y": {
-                    "text": "65pt",
-                    "unit": "pt",
-                    "value": 65
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "First category",
-                        "Second category"
-                      ],
-                      "series": [
-                        {
-                          "name": "Northern regional contribution",
-                          "values": [
-                            2,
-                            3
-                          ]
-                        },
-                        {
-                          "name": "Southern regional contribution",
-                          "values": [
-                            4,
-                            2
-                          ]
-                        },
-                        {
-                          "name": "Western regional contribution",
-                          "values": [
-                            3,
-                            4
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "column",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "Legend bottom"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "400pt",
-                    "unit": "pt",
-                    "value": 400
-                  },
-                  "width": {
-                    "text": "335pt",
-                    "unit": "pt",
-                    "value": 335
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "65pt",
-                    "unit": "pt",
-                    "value": 65
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "First category",
-                        "Second category"
-                      ],
-                      "series": [
-                        {
-                          "name": "Northern regional contribution",
-                          "values": [
-                            2,
-                            3
-                          ]
-                        },
-                        {
-                          "name": "Southern regional contribution",
-                          "values": [
-                            4,
-                            2
-                          ]
-                        },
-                        {
-                          "name": "Western regional contribution",
-                          "values": [
-                            3,
-                            4
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "column",
-                    "legend": {
-                      "position": "l"
-                    },
-                    "title": "Legend left"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "400pt",
-                    "unit": "pt",
-                    "value": 400
-                  },
-                  "width": {
-                    "text": "335pt",
-                    "unit": "pt",
-                    "value": 335
-                  },
-                  "x": {
-                    "text": "370pt",
-                    "unit": "pt",
-                    "value": 370
-                  },
-                  "y": {
-                    "text": "65pt",
-                    "unit": "pt",
-                    "value": 65
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "First category",
-                        "Second category"
-                      ],
-                      "series": [
-                        {
-                          "name": "Northern regional contribution",
-                          "values": [
-                            2,
-                            3
-                          ]
-                        },
-                        {
-                          "name": "Southern regional contribution",
-                          "values": [
-                            4,
-                            2
-                          ]
-                        },
-                        {
-                          "name": "Western regional contribution",
-                          "values": [
-                            3,
-                            4
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "column",
-                    "legend": {
-                      "position": "r"
-                    },
-                    "title": "Legend right"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "400pt",
                 "unit": "pt",
-                "value": 400
+                "value": 400.0
               },
               "width": {
                 "text": "335pt",
                 "unit": "pt",
-                "value": 335
+                "value": 335.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "65pt",
                 "unit": "pt",
-                "value": 65
+                "value": 65.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "value": {
@@ -436,22 +393,22 @@
                     {
                       "name": "Northern regional contribution",
                       "values": [
-                        2,
-                        3
+                        2.0,
+                        3.0
                       ]
                     },
                     {
                       "name": "Southern regional contribution",
                       "values": [
-                        4,
-                        2
+                        4.0,
+                        2.0
                       ]
                     },
                     {
                       "name": "Western regional contribution",
                       "values": [
-                        3,
-                        4
+                        3.0,
+                        4.0
                       ]
                     }
                   ]
@@ -461,41 +418,41 @@
                   "position": "t"
                 },
                 "title": "Legend top"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "400pt",
                 "unit": "pt",
-                "value": 400
+                "value": 400.0
               },
               "width": {
                 "text": "335pt",
                 "unit": "pt",
-                "value": 335
+                "value": 335.0
               },
               "x": {
                 "text": "370pt",
                 "unit": "pt",
-                "value": 370
+                "value": 370.0
               },
               "y": {
                 "text": "65pt",
                 "unit": "pt",
-                "value": 65
+                "value": 65.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "value": {
@@ -511,22 +468,22 @@
                     {
                       "name": "Northern regional contribution",
                       "values": [
-                        2,
-                        3
+                        2.0,
+                        3.0
                       ]
                     },
                     {
                       "name": "Southern regional contribution",
                       "values": [
-                        4,
-                        2
+                        4.0,
+                        2.0
                       ]
                     },
                     {
                       "name": "Western regional contribution",
                       "values": [
-                        3,
-                        4
+                        3.0,
+                        4.0
                       ]
                     }
                   ]
@@ -536,47 +493,66 @@
                   "position": "b"
                 },
                 "title": "Legend bottom"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "400pt",
                 "unit": "pt",
-                "value": 400
+                "value": 400.0
               },
               "width": {
                 "text": "335pt",
                 "unit": "pt",
-                "value": 335
+                "value": 335.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "65pt",
                 "unit": "pt",
-                "value": 65
+                "value": 65.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "value": {
@@ -592,22 +568,22 @@
                     {
                       "name": "Northern regional contribution",
                       "values": [
-                        2,
-                        3
+                        2.0,
+                        3.0
                       ]
                     },
                     {
                       "name": "Southern regional contribution",
                       "values": [
-                        4,
-                        2
+                        4.0,
+                        2.0
                       ]
                     },
                     {
                       "name": "Western regional contribution",
                       "values": [
-                        3,
-                        4
+                        3.0,
+                        4.0
                       ]
                     }
                   ]
@@ -617,41 +593,41 @@
                   "position": "l"
                 },
                 "title": "Legend left"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "400pt",
                 "unit": "pt",
-                "value": 400
+                "value": 400.0
               },
               "width": {
                 "text": "335pt",
                 "unit": "pt",
-                "value": 335
+                "value": 335.0
               },
               "x": {
                 "text": "370pt",
                 "unit": "pt",
-                "value": 370
+                "value": 370.0
               },
               "y": {
                 "text": "65pt",
                 "unit": "pt",
-                "value": 65
+                "value": 65.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "value": {
@@ -667,22 +643,22 @@
                     {
                       "name": "Northern regional contribution",
                       "values": [
-                        2,
-                        3
+                        2.0,
+                        3.0
                       ]
                     },
                     {
                       "name": "Southern regional contribution",
                       "values": [
-                        4,
-                        2
+                        4.0,
+                        2.0
                       ]
                     },
                     {
                       "name": "Western regional contribution",
                       "values": [
-                        3,
-                        4
+                        3.0,
+                        4.0
                       ]
                     }
                   ]
@@ -692,11 +668,34 @@
                   "position": "r"
                 },
                 "title": "Legend right"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

@@ -58,14 +58,7 @@ pub(super) fn call(
     }
     if matches!(
         name,
-        "metadata"
-            | "document"
-            | "presentation"
-            | "layout"
-            | "font"
-            | "style"
-            | "header"
-            | "footer"
+        "metadata" | "document" | "layout" | "font" | "style" | "header" | "footer"
     ) {
         return declaration(name, arguments, span, state);
     }
@@ -186,9 +179,7 @@ fn declaration(
                 "{name} accepts named arguments only"
             )));
         }
-        if name == "presentation" {
-            crate::evaluation::presentation::apply(named, state).map_err(mlua::Error::external)?;
-        } else if name == "metadata" {
+        if name == "metadata" {
             crate::evaluation::configuration::apply_metadata(named, state);
         } else if name == "document" {
             crate::evaluation::configuration::apply(named, state).map_err(mlua::Error::external)?;

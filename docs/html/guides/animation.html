@@ -69,8 +69,7 @@ or a list of them.</li>
 <code>disappear</code>, <code>move</code>, <code>scale</code> or <code>rotate</code>.</li>
 <li><code>start</code> and <code>duration</code> are seconds, and <code>easing</code> is <code>linear</code>, <code>ease_in</code>,
 <code>ease_out</code> or <code>ease_in_out</code>.</li>
-<li>The <code>duration</code> of a section, or of a <code>#slide</code>, is the length of the animation of
-each of its slides.</li>
+<li>The <code>duration</code> of a section is the length of the animation of each of its slides.</li>
 </ul>
 <h2 id="stills-and-frames">Stills and frames<a class="anchor" href="#stills-and-frames" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="code-block"><div class="code-header"><span class="code-language">Shell</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-sh"><span class="token-function">mote</span> deck.mote <span class="token-property">--format</span> pptx <span class="token-property">-o</span> deck.pptx             <span class="token-comment"> # the effects play in PowerPoint</span>
@@ -83,12 +82,10 @@ check of a layout. A render with <code>--time</code> checks one moment.</p>
 <p>The binding <code>time</code> holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from <code>time</code> moves in the
 frames of a video, though PowerPoint receives it as fixed.</p>
-<p>The older declaration of a deck, <code>#presentation</code>, takes a <code>render_at</code>: the moment that
-a still without <code>--time</code> shows.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(<span class="token-property">size</span> = <span class="token-string">&quot;wide&quot;</span>, <span class="token-property">render_at</span> = <span class="token-number">2</span>)
+<div class="code-block"><div class="code-header"><span class="code-language">Mote · --lua</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 <span class="token-directive">#let</span>(<span class="token-property">height</span> = math.min(time / <span class="token-number">2</span>, <span class="token-number">1</span>) * <span class="token-number">3</span>)
 
-<span class="token-directive">#slide</span>(<span class="token-property">duration</span> = <span class="token-number">2</span>)[
+<span class="token-directive">#section</span>(<span class="token-property">duration</span> = <span class="token-number">2</span>)[
   <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">6.5</span> - height), <span class="token-property">width</span> = inch(<span class="token-number">1.6</span>), <span class="token-property">height</span> = inch(height + <span class="token-number">0.05</span>) }, <span class="token-property">fill</span> = <span class="token-string">&quot;#38bdf8&quot;</span>)
 ]</code></pre></div>
 <div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-animation-2-1.png" srcset="../assets/examples/guides-animation-2-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
@@ -141,8 +138,7 @@ frames of a video.
   `disappear`, `move`, `scale` or `rotate`.
 - `start` and `duration` are seconds, and `easing` is `linear`, `ease_in`,
   `ease_out` or `ease_in_out`.
-- The `duration` of a section, or of a `#slide`, is the length of the animation of
-  each of its slides.
+- The `duration` of a section is the length of the animation of each of its slides.
 
 ## Stills and frames
 
@@ -162,14 +158,11 @@ The binding `time` holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from `time` moves in the
 frames of a video, though PowerPoint receives it as fixed.
 
-The older declaration of a deck, `#presentation`, takes a `render_at`: the moment that
-a still without `--time` shows.
-
 ```mote lua
-#presentation(size = "wide", render_at = 2)
+#document(body = false, page = { size = "16:9" })
 #let(height = math.min(time / 2, 1) * 3)
 
-#slide(duration = 2)[
+#section(duration = 2)[
   #shape(position = { x = inch(1), y = inch(6.5 - height), width = inch(1.6), height = inch(height + 0.05) }, fill = "#38bdf8")
 ]
 ```

@@ -1,11 +1,6 @@
 #import("fonts.mote")
-#presentation(
-  size = "wide", background = "#0b1226",
-  theme = {
-    fonts = {heading = "Source Serif 4", body = "Source Sans 3"},
-    colors = {text = "#e8ecf6", accent1 = "#f08a3c", accent2 = "#7f9cff"}
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style(name = "Normal", run = { color = "#e8ecf6" })
 
 #let(transit = json("transit.json"))
 #let(flush = {top = pt(0), right = pt(0), bottom = pt(0), left = pt(0)})
@@ -21,7 +16,8 @@
   alignment = "center", vertical_alignment = "middle"
 )
 
-#slide(notes = "Open with the discovery itself: a small planet crossing a small, nearby star.")[
+#section[
+  #notes[Open with the discovery itself: a small planet crossing a small, nearby star.]
   #for star in stars {
     #shape(kind = "ellipse", fill = "#ffffff", opacity = 70,
            position = {x = inch(star.x), y = inch(star.y), width = inch(star.size), height = inch(star.size)})[]
@@ -49,7 +45,8 @@
   ]
 ]
 
-#slide(notes = "Three numbers. The third is why the planet is called temperate.")[
+#section[
+  #notes[Three numbers. The third is why the planet is called temperate.]
   #box(position = {x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1)}, margin = flush,
        text = {font = "Source Serif 4", size = pt(36), bold = true, color = "#ffffff"})[
     MTS-0412 b in three numbers
@@ -71,7 +68,8 @@
   ]
 ]
 
-#slide(notes = "Each orange point is a model of the transit; the grey points are the binned data.")[
+#section[
+  #notes[Each orange point is a model of the transit; the grey points are the binned data.]
   #box(position = {x = inch(0.9), y = inch(0.7), width = inch(3.9), height = inch(1.8)}, margin = flush,
        text = {font = "Source Serif 4", size = pt(34), bold = true, color = "#ffffff"})[
     A dip of a quarter of one percent
@@ -93,7 +91,8 @@
 
 #set line(border = {color = "#5d6b94", width = pt(2)}, arrow = {to = "triangle", size = "medium"})
 
-#slide(notes = "Close on the catalogue and on the next season's plan.")[
+#section[
+  #notes[Close on the catalogue and on the next season's plan.]
   #box(position = {x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1)}, margin = flush,
        text = {font = "Source Serif 4", size = pt(36), bold = true, color = "#ffffff"})[
     48 candidates, and what comes next

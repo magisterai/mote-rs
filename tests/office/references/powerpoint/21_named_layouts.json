@@ -1,5 +1,5 @@
 {
-  "package_sha256": "30d8a2fd0e382289008b7297f630dca5491b8eea368b69c64581fa8f2e7051e9",
+  "package_sha256": "1184a35c0c1594b8a5250f07db2e089b3f839c912b351ef1c9f633a5210a7e47",
   "pages": [
     {
       "height": 540.0,
@@ -15,14 +15,9 @@
           "x": 263.62
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -41,14 +36,9 @@
           "x": 155.95
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -77,14 +67,9 @@
           "x": 86.4
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "3",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 3",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -144,14 +129,9 @@
           "x": 508.0
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "5",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 5",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -190,14 +170,9 @@
           "x": 508.0
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "6",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 6",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -216,14 +191,9 @@
           "x": 237.75
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "7",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 7",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -312,14 +282,9 @@
           "x": 225.35
         },
         {
-          "baseline": 518.88,
-          "text": "Mote named-layout conformance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "8",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 8",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -443,14 +408,9 @@
           "x": 828.7
         },
         {
-          "baseline": 518.88,
-          "text": "Custom layout inheritance",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "9",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote named-layout conformance 9",
+          "x": 72.0
         }
       ],
       "width": 960.0

@@ -2,7 +2,7 @@
 use mote::{
     layout::{DocumentTextPlan, PlacedTextLine, TextPage},
     model::Document,
-    render::{self, LayoutMode},
+    render,
     source::FileAssetResolver,
 };
 use std::{
@@ -12,23 +12,22 @@ use std::{
 };
 
 fn case(name: &str) -> (Document, DocumentTextPlan) {
-    case_with_layout(name, LayoutMode::Presentation)
+    case_in(name, true)
 }
 
-fn case_with_layout(name: &str, layout: LayoutMode) -> (Document, DocumentTextPlan) {
+fn case_in(name: &str, slides: bool) -> (Document, DocumentTextPlan) {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/cases");
     let path = root.join(format!("{name}.mote"));
     let resolver = FileAssetResolver::new(&root).unwrap();
     let document = mote::compile(&fs::read_to_string(&path).unwrap()).unwrap();
-    let plan = render::plan_with_layout_and_fonts(
-        &document,
-        &resolver,
-        Some(path.as_os_str()),
-        layout,
-        None,
-    )
-    .unwrap()
-    .output;
+    let plan = if slides {
+        render::plan_slides
+    } else {
+        render::plan_with_fonts
+    };
+    let plan = plan(&document, &resolver, Some(path.as_os_str()), None)
+        .unwrap()
+        .output;
     (document, plan)
 }
 
@@ -72,8 +71,8 @@ fn package_part(bytes: Vec<u8>, name: &str) -> String {
 
 #[test]
 fn markdown_delimiters_align_columns_in_documents_and_slides() {
-    for layout in [LayoutMode::Document, LayoutMode::Presentation] {
-        let (document, plan) = case_with_layout("markdown-table-alignment", layout);
+    for slides in [false, true] {
+        let (document, plan) = case_in("markdown-table-alignment", slides);
         assert_eq!(plan.pages.len(), 1);
         for (column, names) in [
             ["Left", "Contract", "Invoice", "Credit"],
@@ -101,15 +100,15 @@ fn markdown_delimiters_align_columns_in_documents_and_slides() {
                 close(*anchor, anchors[0], name);
             }
         }
-        let (xml, namespace, property, attribute, alignments) = match layout {
-            LayoutMode::Document => (
+        let (xml, namespace, property, attribute, alignments) = match slides {
+            false => (
                 package_part(mote::docx::emit(&document).unwrap(), "word/document.xml"),
                 "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
                 "jc",
                 "val",
                 ["left", "center", "right"],
             ),
-            _ => (
+            true => (
                 slide(&document, 1),
                 "http://schemas.openxmlformats.org/drawingml/2006/main",
                 "pPr",

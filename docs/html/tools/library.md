@@ -55,8 +55,9 @@ for page in &pages.output {
 ```
 
 Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
-body of any document. The function `render::plan_with_layout` lays out a document as
-pages or as slides, as the command-line option `--layout` does. In a plan, the field
+body of any document, and divides one that is text alone. The function
+`render::plan` lays out the pages of a document, and `render::plan_slides` those that
+its presentation has. In a plan, the field
 `without_body` of a page tells which kind it is.
 
 ## Confined and unconfined files

@@ -33,8 +33,8 @@ new capabilities should justify a separate crate through a substantial boundary.
 | [docx](https://github.com/magisterai/mote-rs/blob/master/src/docx.rs) | Editable Word output, with separate document flow, list/numbering, properties, styles, fonts, XML and package modules. |
 | [drawings](https://github.com/magisterai/mote-rs/blob/master/src/drawings.rs) | Shared drawing text, shape/connector XML and physical unit conversion. |
 | [charts](https://github.com/magisterai/mote-rs/blob/master/src/charts.rs) | Resolved chart data and appearance, editable chart XML and embedded workbooks. |
-| [presentation](https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs) | Deck dimensions, segmentation, automatic frames, named layout resolution, themes, backgrounds, slide metadata and shared object semantics. |
-| [pptx](https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs) | Editable slide packages, masters, themes, positioned objects, chart workbooks, footer fields and speaker notes. |
+| [presentation](https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs) | Pages without a body: division, stacking, named layout resolution, backgrounds, titles, notes and shared object semantics. |
+| [pptx](https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs) | Editable slide packages, masters, positioned objects, chart workbooks, footers, titles and notes. |
 | [json](https://github.com/magisterai/mote-rs/blob/master/src/json.rs) | Deterministic model inspection. |
 | [main](https://github.com/magisterai/mote-rs/blob/master/src/main.rs) | Command-line arguments, input/output, and diagnostic reporting. |
 
@@ -77,7 +77,7 @@ operation variants must participate in the exhaustive translation and painter
 matches. PDF and PNG consume the completed plan without repaginating it.
 
 Chart measurement owns font measurement and text fitting; it has no page or
-drawing-operation buffer. Both automatic frame selection and chart planning use
+drawing-operation buffer. Chart planning uses
 its measured plot, title and legend layout. The chart planner then emits ordered
 operations into a page fragment. This keeps fitting decisions independent of
 painting while preserving one set of geometry rules.
@@ -102,9 +102,7 @@ repeated sources are evaluated again, and diagnostics retain their source identi
 The Markdown note definitions are collected across all sources before evaluation.
 The date binding and import search paths follow the same evaluation options as
 a single source.
-The rendering time is shared across the sources; a later deck declaration of
-`render_at` causes every source to be evaluated again at that time unless an
-explicit time was supplied.
+The rendering time is shared across the sources.
 The tests in `tests/multiple_sources.rs` cover these guarantees.
 
 `source::load_source` loads a single named input through an `AssetResolver` and
@@ -644,9 +642,7 @@ paths cannot be used as output destinations, including generated PNG page names.
 ### Time and animation
 
 A document carries the time at which it is rendered. The evaluator binds `time`
-to it before any source is read, and evaluates a deck a second time where the
-deck states a `render_at` and no time was given, since only an evaluation
-discovers that statement. Each frame of `--frames` is a complete evaluation and
+to it before any source is read. Each frame of `--frames` is a complete evaluation and
 layout at its own time, so that a value computed from `time` changes with the
 effects.
 
@@ -826,7 +822,7 @@ supported labels. Chart labels, signed percentage stacks and mismatched data
 lengths retain the limits recorded in the [chart checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md).
 Native table-cell charts use a visible `[chart]` or `[chart: title]` fallback
 with a diagnostic. Positioned presentation charts use
-the same geometry with deck theme colors and fonts.
+the same geometry with the font and the text color of the styles.
 
 ## Presentations
 
@@ -834,8 +830,9 @@ the same geometry with deck theme colors and fonts.
 tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
 once in `presentation`; editable serializers and native layout consume that state.
 `presentation::pages` divides a source into its parts, text with a body and pages
-without one, and every output starts from them. The theme of such pages is that of
-the document's styles, and the one of a declared presentation otherwise. `presentation::stacks` gives what has
+without one, and every output starts from them. A source that is text alone is divided
+for PPTX. The fonts and the text color of such pages are those of
+the document's styles. `presentation::stacks` gives what has
 no place on a page its place, `layout::sections` puts the planned pages among those
 of the text, and `docx::pages` anchors their objects in Word.
 Shape XML, chart workbooks, image resources, font measurement and native painters
@@ -843,23 +840,18 @@ reuse the document components. Text fitting computes shrink ratios and resized
 heights before serializing editable boxes. Source-relative font assets and image
 resources use the existing resolver and cache.
 
-Background images support contain, cover and stretch beneath foreground objects;
-a slide override replaces the entire deck background. Footer text, fixed or
-automatic dates and slide numbers occupy fixed footer frames and can be suppressed
-independently per slide. Automatic dates use the local calendar once per output,
-with a warning and UTC fallback if the local time zone is unavailable. PPTX keeps
-editable date/number fields and plain speaker notes; native slides paint the field
-values and omit notes. Notes use their own parts, relationships and master.
+Background images support contain, cover and stretch beneath foreground objects; the
+background of a section replaces that of its layout, and that of the layout the one of
+the document. The header and the footer of a page stand on the baselines that the
+document layout gives them. PPTX writes the footer and the title as placeholders, and
+plain notes with their own parts, relationships and master.
 
-The CLI accepts `--format pptx`. PDF/PNG selects slide layout for a declared
-presentation, or with `--layout presentation`. `--layout document`
-selects document flow explicitly; ordinary Markdown remains document content.
-Presentation mode segments top-level headings/dividers and explicit slides,
-then resolves automatic content frames or built-in/custom named layouts. Slots
+The CLI accepts `--format pptx`. A page may take the slots of a built-in or custom
+named layout. Slots
 materialize in layout order, followed by ordinary positioned objects. Layout
 inheritance resolves iteratively, with recursive property overrides, typed and
 required slots, removals and layout-level metadata. The authored model remains
-unchanged. `#slide[]` creates a blank slide. Text-box shadows use the shared
+unchanged. Text-box shadows use the shared
 DrawingML effect writer in PPTX. Native PDF/PNG preserves box geometry and text
 fitting while omitting the shadow with a diagnostic. Retained properties without
 an effect warn after inherited properties resolve.
@@ -880,7 +872,7 @@ chart workbooks, plus ordered native geometry and independent PNG output. The
 [chart](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-charts/README.md),
 [background](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-backgrounds/README.md) and
 [field/notes](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-fields/README.md),
-[automatic layout](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md),
+[stacked content](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md),
 [Markdown decks](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-markdown/README.md),
 [built-in layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-layouts/README.md) and
 [custom layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-custom/README.md) capture guides record

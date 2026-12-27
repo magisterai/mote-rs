@@ -1,14 +1,10 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote PPTX text autofit with margins",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote PPTX text autofit with margins #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 
-#slide(notes = "This slide compares clipping, shrinking, and shape resizing text overflow modes.")[
+#section[
+  #notes[This slide compares clipping, shrinking, and shape resizing text overflow modes.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -105,7 +101,8 @@
   ]
 ]
 
-#slide(notes = "This slide compares explicit exact-point line spacing and paragraph before/after spacing using identical text.")[
+#section[
+  #notes[This slide compares explicit exact-point line spacing and paragraph before/after spacing using identical text.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

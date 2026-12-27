@@ -52,9 +52,8 @@ which the source is rendered, so that any value may be computed from it.
   a `scale` with the same `start` make one motion.
 - An effect on a group acts on the group as one object, so that a faint group
   does not show one part through another.
-- The `duration` of a section, or of a `#slide`, is the length of its
-  animation, at which `--frames`
-  ends; it does not move PowerPoint on. A slide that must advance by itself
+- The `duration` of a section is the length of the animation of its slides, at which
+  `--frames` ends; it does not move PowerPoint on. A slide that must advance by itself
   states `advance_after`, a number of seconds; without it the speaker advances
   the slide.
 - An object without `fade_in` or `appear` is in view from the start, at its
@@ -63,7 +62,7 @@ which the source is rendered, so that any value may be computed from it.
 ## Values computed from the time
 
 ```mote lua
-#presentation(size = "wide", render_at = 2)
+#document(body = false, page = { size = "16:9" })
 
 #function eased(from, to, start, duration)
   local progress = math.min(math.max((time - start) / duration, 0), 1)
@@ -73,7 +72,7 @@ end
 
 #let(revenue = math.floor(eased(0, 1280, 0, 2.5)), height = 0.05 + eased(0, 3, 0.5, 1.5))
 
-#slide(duration = 3)[
+#section(duration = 3)[
   #box(position = { x = inch(0.7), y = inch(0.6), width = inch(8), height = inch(1.6) },
        text = { size = pt(72), bold = true })[\$#revenue m]
   #shape(position = { x = inch(1), y = inch(6.5 - height), width = inch(1.6), height = inch(height) }, fill = "#38bdf8")
@@ -82,8 +81,7 @@ end
 
 - The binding `time` is a number in Mote and in Lua. A text, a size, a position
   or a color may depend on it.
-- The value of `time` is that of the `--time` option, otherwise the `render_at`
-  of the deck, otherwise 0.
+- The value of `time` is that of the `--time` option, otherwise 0.
 - A function such as `eased` above carries a value from one number to another
   over an interval; the effects need no such function.
 
@@ -97,7 +95,7 @@ mote deck.mote --format png --frames 30 -o frame          # frame-0001.png, fram
 mote deck.mote --format png --frames 30 --from 1 --to 2 --dpi 144 -o frame
 ```
 
-- A render without `--time` and without `render_at` shows every object as
+- A render without `--time` shows every object as
   authored, with the effects disregarded. Such a render is the proper check of
   the layout of a slide; a render with `--time` checks one moment of its
   animation.

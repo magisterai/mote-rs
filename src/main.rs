@@ -9,7 +9,7 @@ use mote::source::{
     AssetRequest, CachingAssetResolver, FileAssetResolver, SourceFile, load_source,
 };
 
-const HELP: &str = "Usage: mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [--dpi 72] [--time SECONDS] [--frames RATE [--from SECONDS] [--to SECONDS]] [--today DATE] [--import-path DIRECTORY]... [SOURCE|-]\n\nEvaluate Mote source and generate JSON, DOCX, PPTX, PDF or PNG pages.\nRead UTF-8 source from SOURCE, or standard input when omitted or '-'.\nDOCX, PPTX, PDF and PNG require an output path.\nPNG writes PREFIX-1.png, PREFIX-2.png, ... at the requested DPI (default 72).\n--time SECONDS renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then.\n--frames RATE writes PNG frames PREFIX-0001.png, PREFIX-0002.png, ... at RATE frames a second, from --from (default 0) to --to (default the end of the animation).\n--today DATE sets the date that the binding `today` holds (default the local date).\n--import-path DIRECTORY adds a directory searched for an import that is not found beside its source; repeatable.\n--layout document|presentation selects native layout explicitly.\nWithout --layout, an explicit presentation declaration selects slide layout.\n--lua enables Lua expressions (disabled by default).\n--lua-timeout DURATION sets the shared budget (default 10s; negative disables).\nThe command trusts its source: a path in the source, relative or absolute, is read wherever it leads. A service that compiles untrusted source uses the library with a confined resolver.\nUnsupported native structure produces an error. PPTX holds the pages without a body as slides; a source of text alone is divided at its headings.\n";
+const HELP: &str = "Usage: mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [--dpi 72] [--time SECONDS] [--frames RATE [--from SECONDS] [--to SECONDS]] [--today DATE] [--import-path DIRECTORY]... [SOURCE|-]\n\nEvaluate Mote source and generate JSON, DOCX, PPTX, PDF or PNG pages.\nRead UTF-8 source from SOURCE, or standard input when omitted or '-'.\nDOCX, PPTX, PDF and PNG require an output path.\nPNG writes PREFIX-1.png, PREFIX-2.png, ... at the requested DPI (default 72).\n--time SECONDS renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then.\n--frames RATE writes PNG frames PREFIX-0001.png, PREFIX-0002.png, ... at RATE frames a second, from --from (default 0) to --to (default the end of the animation).\n--today DATE sets the date that the binding `today` holds (default the local date).\n--import-path DIRECTORY adds a directory searched for an import that is not found beside its source; repeatable.\n--lua enables Lua expressions (disabled by default).\n--lua-timeout DURATION sets the shared budget (default 10s; negative disables).\nThe command trusts its source: a path in the source, relative or absolute, is read wherever it leads. A service that compiles untrusted source uses the library with a confined resolver.\nUnsupported native structure produces an error. PPTX holds the pages without a body as slides; a source of text alone is divided at its page breaks and its headings of the first level.\n";
 
 fn main() -> ExitCode {
     match run_command() {
@@ -28,7 +28,6 @@ fn run_command() -> Result<(), String> {
     let mut format = String::from("json");
     let mut output_path: Option<OsString> = None;
     let mut dots_per_inch = None;
-    let mut layout = mote::render::LayoutMode::Automatic;
     let mut enable_lua = false;
     let mut lua_timeout = Some(std::time::Duration::from_secs(10));
     let mut today = None;
@@ -79,17 +78,6 @@ fn run_command() -> Result<(), String> {
                     })
                     .ok_or("--format requires 'json', 'docx', 'pptx', 'pdf' or 'png'")?;
             }
-            Some("--layout" | "-layout") => {
-                layout = match arguments
-                    .next()
-                    .and_then(|value| value.into_string().ok())
-                    .as_deref()
-                {
-                    Some("document") => mote::render::LayoutMode::Document,
-                    Some("presentation") => mote::render::LayoutMode::Presentation,
-                    _ => return Err("--layout requires 'document' or 'presentation'".into()),
-                };
-            }
             Some("--lua" | "-lua") => enable_lua = true,
             Some("--lua-timeout" | "-lua-timeout") => {
                 let duration = arguments
@@ -128,9 +116,6 @@ fn run_command() -> Result<(), String> {
             "{} output requires --output or -o",
             format.to_uppercase()
         ));
-    }
-    if layout != mote::render::LayoutMode::Automatic && !matches!(format.as_str(), "pdf" | "png") {
-        return Err("--layout applies only to PDF or PNG output".into());
     }
     if dots_per_inch.is_some() && format != "png" {
         return Err("--dpi applies only to PNG output".into());
@@ -234,7 +219,7 @@ fn run_command() -> Result<(), String> {
             if frame > 0 {
                 document = compile(Some(from + frame as f64 / rate), false)?;
             }
-            let planned = mote::render::plan_with_layout(&document, &resolver, source_name, layout)
+            let planned = mote::render::plan(&document, &resolver, source_name)
                 .map_err(|error| format!("{name}: {error}"))?;
             let rendered = mote::render::paint_png(
                 &planned.output,
@@ -259,7 +244,7 @@ fn run_command() -> Result<(), String> {
     }
     let document = compile(time, true)?;
     let bytes = if matches!(format.as_str(), "pdf" | "png") {
-        let planned = mote::render::plan_with_layout(&document, &resolver, source_name, layout)
+        let planned = mote::render::plan(&document, &resolver, source_name)
             .map_err(|error| format!("{name}: {error}"))?;
         print_warnings(&name, &planned.warnings)?;
         if format == "png" {

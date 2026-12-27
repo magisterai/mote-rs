@@ -1,145 +1,10 @@
-//! Deck declarations and explicit slide/box attribute contracts.
-use super::{
-    attributes, drawings,
-    expressions::{EvaluatedArgument, evaluate_named_arguments},
-    values::*,
-};
+//! The attribute contracts of pages without a body, and of boxes.
+use super::{drawings, values::*};
 use crate::{
     diagnostics::{Diagnostic, Span},
     model::{Content, ElementKind, Properties, Value},
-    syntax::Call,
 };
-use std::collections::BTreeMap;
 
-pub(super) fn evaluate(
-    call: &Call,
-    span: Span,
-    state: &mut super::EvaluationState<'_>,
-) -> Result<(), Diagnostic> {
-    if !call.bodies.is_empty()
-        || call
-            .arguments
-            .iter()
-            .any(|argument| argument.name.is_none())
-    {
-        return Err(Diagnostic::new(
-            span,
-            "presentation accepts named arguments and no content body",
-        ));
-    }
-    let arguments = evaluate_named_arguments(&call.arguments, state)?;
-    apply(arguments, state)
-}
-
-pub(super) fn apply(
-    mut arguments: BTreeMap<String, EvaluatedArgument>,
-    state: &mut super::EvaluationState<'_>,
-) -> Result<(), Diagnostic> {
-    for (name, argument) in &arguments {
-        let valid = match name.as_str() {
-            "size" => matches!(argument.value, Value::String(_) | Value::Object(_)),
-            "width" | "height" => matches!(
-                argument.value,
-                Value::Number(_) | Value::String(_) | Value::Length { .. }
-            ),
-            "background" => matches!(
-                argument.value,
-                Value::String(_) | Value::Color(_) | Value::Object(_)
-            ),
-            "footer" | "date" | "slide_number" => {
-                matches!(argument.value, Value::String(_) | Value::Boolean(_))
-            }
-            "theme" | "properties" | "field_text" => matches!(argument.value, Value::Object(_)),
-            "render_at" => matches!(argument.value, Value::Number(_)),
-            _ => true,
-        };
-        if !valid {
-            return Err(Diagnostic::new(
-                argument.span,
-                format!("invalid presentation {name} argument type"),
-            ));
-        }
-    }
-    let overrides = arguments.remove("properties");
-    let mut fields: BTreeMap<_, _> = arguments
-        .into_iter()
-        .map(|(name, argument)| (name, (argument.value, argument.span)))
-        .collect();
-    if let Some(argument) = overrides {
-        for (name, value) in require_object(argument.value, argument.span, "properties")? {
-            if name != "properties" {
-                let span = argument.fields.get(&name).copied().unwrap_or(argument.span);
-                fields.insert(name, (value, span));
-            }
-        }
-    }
-    let normalized: Properties = fields
-        .into_iter()
-        .map(|(name, (value, span))| {
-            let value = match name.as_str() {
-                "width" | "height" => normalize_measure(value, span, &name)?,
-                "size" => size(value, span)?,
-                "background" => background(value, span)?,
-                "theme" => theme(value, span)?,
-                "footer" | "date" => text_or_boolean(value, span, &name)?,
-                "slide_number" => normalize_boolean(value, span, &name)?,
-                "render_at" => seconds(value, span, "presentation render_at")?,
-                "field_text" => field_text(value, span)?,
-                _ => value,
-            };
-            Ok((name, value))
-        })
-        .collect::<Result<_, Diagnostic>>()?;
-    if normalized.contains_key("background") {
-        state.presentation.background_source_name = state.source_name().map(ToOwned::to_owned);
-    }
-    let presentation = &mut state.presentation;
-    presentation.declared = true;
-    if let Some(value) = normalized.get("size") {
-        presentation
-            .size_properties
-            .insert("size".into(), value.clone());
-        if let Value::Object(fields) = value {
-            for name in ["width", "height"] {
-                if let Some(value) = fields.get(name) {
-                    presentation.dimensions.insert(name.into(), value.clone());
-                }
-            }
-        }
-    }
-    for name in ["width", "height"] {
-        if let Some(value) = normalized.get(name) {
-            presentation.dimensions.insert(name.into(), value.clone());
-            presentation
-                .size_properties
-                .insert(name.into(), value.clone());
-        }
-    }
-    presentation.properties.extend(normalized);
-    Ok(())
-}
-fn size(value: Value, span: Span) -> Result<Value, Diagnostic> {
-    match value {
-        Value::Object(_) => attributes::normalize_length_map(value, span, "presentation.size"),
-        Value::String(text) => Ok(Value::String(
-            match text.trim() {
-                "wide" | "widescreen" | "16:9" => "wide",
-                "standard" | "4:3" => "standard",
-                _ => {
-                    return Err(Diagnostic::new(
-                        span,
-                        "presentation size must be wide, standard or a dimension table",
-                    ));
-                }
-            }
-            .into(),
-        )),
-        _ => Err(Diagnostic::new(
-            span,
-            "presentation size must be a string or property table",
-        )),
-    }
-}
 pub(super) fn background(value: Value, span: Span) -> Result<Value, Diagnostic> {
     if let Value::Object(mut fields) = value {
         for name in ["color", "src", "fit"] {
@@ -162,61 +27,6 @@ pub(super) fn background(value: Value, span: Span) -> Result<Value, Diagnostic> 
         normalize_color(value, span, "background")
     }
 }
-fn theme(value: Value, span: Span) -> Result<Value, Diagnostic> {
-    let mut fields = require_object(value, span, "theme")?;
-    if let Some(Value::Object(colors)) = fields.get_mut("colors") {
-        for name in [
-            "background",
-            "text",
-            "dark1",
-            "light1",
-            "dark2",
-            "light2",
-            "accent1",
-            "accent2",
-            "accent3",
-            "accent4",
-            "accent5",
-            "accent6",
-            "hyperlink",
-            "followed_hyperlink",
-        ] {
-            if let Some(value) = colors.remove(name) {
-                colors.insert(name.into(), normalize_color(value, span, name)?);
-            }
-        }
-    }
-    if let Some(Value::Object(fonts)) = fields.get_mut("fonts") {
-        for name in ["heading", "body", "major", "minor"] {
-            if let Some(value) = fonts.remove(name) {
-                fonts.insert(
-                    name.into(),
-                    Value::String(normalize_identifier(value, span, name)?),
-                );
-            }
-        }
-    }
-    Ok(Value::Object(fields))
-}
-/// Normalizes the formatting of the footer, the date and the slide number.
-pub(super) fn field_text(value: Value, span: Span) -> Result<Value, Diagnostic> {
-    require_object(value, span, "field_text")?
-        .into_iter()
-        .map(|(name, value)| {
-            let value = match name.as_str() {
-                "size" => normalize_length(value, span, "field_text.size")?,
-                "color" => normalize_color(value, span, "field_text.color")?,
-                "bold" | "italic" => normalize_boolean(value, span, &name)?,
-                "font" => Value::String(value.to_text()),
-                // An unknown member is retained, and the output reports it.
-                _ => value,
-            };
-            Ok((name, value))
-        })
-        .collect::<Result<Properties, Diagnostic>>()
-        .map(Value::Object)
-}
-
 /// Admits a time or a duration: a finite number of seconds, not negative.
 pub(super) fn seconds(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
     match value {
@@ -320,17 +130,6 @@ pub(super) fn displacement(value: Value, span: Span) -> Result<Value, Diagnostic
     Ok(Value::Object(fields))
 }
 
-fn text_or_boolean(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
-    if matches!(value, Value::String(_) | Value::Boolean(_)) {
-        Ok(value)
-    } else {
-        Err(Diagnostic::new(
-            span,
-            format!("{name} must be a string or boolean"),
-        ))
-    }
-}
-
 pub(super) fn normalize(
     kind: ElementKind,
     name: &str,
@@ -339,17 +138,14 @@ pub(super) fn normalize(
 ) -> Result<Value, Diagnostic> {
     if kind == ElementKind::Slide {
         return match name {
-            "name" => normalize_identifier(value, span, name).map(Value::String),
+            "title" => normalize_identifier(value, span, name).map(Value::String),
             "background" => background(value, span),
-            "footer" | "date" => text_or_boolean(value, span, name),
-            "slide_number" => normalize_boolean(value, span, name),
-            "duration" => seconds(value, span, "slide duration"),
-            "advance_after" => seconds(value, span, "slide advance_after"),
-            "field_text" => field_text(value, span),
+            "duration" => seconds(value, span, name),
+            "advance_after" => seconds(value, span, name),
             "layout" => {
                 let name = normalize_identifier(value, span, name)?;
                 if name.trim().is_empty() {
-                    return Err(Diagnostic::new(span, "slide layout must not be empty"));
+                    return Err(Diagnostic::new(span, "layout must not be empty"));
                 }
                 Ok(Value::String(name.trim().into()))
             }

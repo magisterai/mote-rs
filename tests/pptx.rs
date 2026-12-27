@@ -141,7 +141,7 @@ fn compare_package(bytes: &[u8], manifest: &Value, root: &Path, context: &str) {
 #[test]
 fn text_box_shadows_use_editable_drawing_effects() {
     let document = mote::compile(
-        r##"#slide[#box(position={width=inch(2),height=inch(1)},shadow={color="#000"})[Text]]"##,
+        r##"#section(body=false)[#box(position={width=inch(2),height=inch(1)},shadow={color="#000"})[Text]]"##,
     )
     .unwrap();
     let bytes = mote::pptx::emit(&document).unwrap();
@@ -170,7 +170,7 @@ fn text_box_shadows_use_editable_drawing_effects() {
 #[test]
 fn link_titles_and_tooltips_become_editable_screen_tips() {
     let document = mote::compile(
-        r##"#slide[#box(position={width=inch(4),height=inch(1)})[See [the site](https://example.com "Survey") and #link("https://example.com/b", title="Title", tooltip="Tip")[this].]]"##,
+        r##"#section(body=false)[#box(position={width=inch(4),height=inch(1)})[See [the site](https://example.com "Survey") and #link("https://example.com/b", title="Title", tooltip="Tip")[this].]]"##,
     )
     .unwrap();
     let package = mote::pptx::emit_with_warnings(&document).unwrap();
@@ -198,8 +198,8 @@ fn link_titles_and_tooltips_become_editable_screen_tips() {
 #[test]
 fn invalid_physical_slide_dimensions_cannot_create_a_package() {
     for source in [
-        r##"#presentation(width=pt(0),height=pt(10))"##,
-        r##"#presentation(width=pt(1000000000000000000000000000000),height=pt(10))"##,
+        r##"#document(body=false,page={width=pt(0),height=pt(10)})"##,
+        r##"#document(body=false,page={width=pt(1000000000000000000000000000000),height=pt(10)})"##,
     ] {
         let document = mote::compile(source).unwrap();
         assert!(mote::pptx::emit(&document).is_err(), "{source}");
@@ -207,11 +207,9 @@ fn invalid_physical_slide_dimensions_cannot_create_a_package() {
 }
 
 #[test]
-fn authored_template_tokens_remain_literal_in_theme_metadata() {
-    let document = mote::compile(
-        r##"#presentation(theme={name="{{heading_font}} & <theme>",fonts={heading="{{body_font}}",body="{{color_0}}"}})#slide[]"##,
-    )
-    .unwrap();
+fn authored_template_tokens_remain_literal_in_the_theme() {
+    let document =
+        mote::compile(r##"#font(name="heading",latin="{{body_font}}")#font(name="body",latin="{{color_0}}")#document(body=false)"##).unwrap();
     let bytes = mote::pptx::emit(&document).unwrap();
     let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
     let mut source = String::new();
@@ -221,10 +219,6 @@ fn authored_template_tokens_remain_literal_in_theme_metadata() {
         .read_to_string(&mut source)
         .unwrap();
     let theme = roxmltree::Document::parse(&source).unwrap();
-    assert_eq!(
-        theme.root_element().attribute("name"),
-        Some("{{heading_font}} & <theme>")
-    );
     for (kind, expected) in [("majorFont", "{{body_font}}"), ("minorFont", "{{color_0}}")] {
         let font = theme
             .descendants()
@@ -282,94 +276,10 @@ fn slide_backgrounds_match_captured_editable_packages() {
 }
 
 #[test]
-fn footer_fields_and_speaker_notes_match_captured_editable_packages() {
+fn footers_and_notes_match_captured_editable_packages() {
     compare_captured_packages(
         "presentation-fields",
         &["inheritance", "notes", "geometry", "lua", "mixed"],
-    );
-}
-
-#[test]
-fn automatic_dates_keep_editable_fields_and_paint_the_current_calendar_date() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/presentation-fields");
-    let resolver = FileAssetResolver::unconfined(&root).unwrap();
-    let path = root.join("automatic.mote");
-    let source = concat!(
-        "#font(name='body',latin='Source Sans 3',files={regular='../measurements/fonts/SourceSans3-Regular.ttf'})",
-        "#presentation(width=pt(600),height=pt(400),date=true,slide_number=true)",
-        "#slide[]#slide(date=false)[]#slide[]"
-    );
-    let document = mote::compile(source).unwrap();
-    let calendar_date = || {
-        let today = time::OffsetDateTime::now_local()
-            .unwrap_or_else(|_| time::OffsetDateTime::now_utc())
-            .date();
-        format!("{} {}, {}", today.month(), today.day(), today.year())
-    };
-    let before = calendar_date();
-    let package =
-        mote::pptx::emit_with_assets(&document, &resolver, Some(path.as_os_str())).unwrap();
-    let plan = mote::render::plan(&document, &resolver, Some(path.as_os_str())).unwrap();
-    let after = calendar_date();
-    let mut archive = zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap();
-    let mut identifiers = std::collections::BTreeSet::new();
-    for number in 1..=3 {
-        let mut source = String::new();
-        archive
-            .by_name(&format!("ppt/slides/slide{number}.xml"))
-            .unwrap()
-            .read_to_string(&mut source)
-            .unwrap();
-        let slide = roxmltree::Document::parse(&source).unwrap();
-        let fields: Vec<_> = slide
-            .descendants()
-            .filter(|node| {
-                node.has_tag_name((
-                    "http://schemas.openxmlformats.org/drawingml/2006/main",
-                    "fld",
-                ))
-            })
-            .collect();
-        assert_eq!(fields.len(), if number == 2 { 1 } else { 2 });
-        for field in fields {
-            assert!(identifiers.insert(field.attribute("id").unwrap().to_owned()));
-            let value = field
-                .children()
-                .find(|node| node.tag_name().name() == "t")
-                .unwrap()
-                .text()
-                .unwrap();
-            if field.attribute("type") == Some("datetime4") {
-                assert!(value == before || value == after);
-            } else {
-                assert_eq!(field.attribute("type"), Some("slidenum"));
-                assert_eq!(value, number.to_string());
-            }
-        }
-        let visible = plan.output.pages[number - 1]
-            .text_lines()
-            .flat_map(|line| line.fragments.iter().map(|fragment| fragment.text.as_str()))
-            .collect::<String>();
-        if number == 2 {
-            assert_eq!(visible, "2");
-        } else {
-            assert!(
-                visible.contains(&before) || visible.contains(&after),
-                "{visible}"
-            );
-        }
-    }
-    assert!(
-        mote::render::paint_pdf(&plan.output)
-            .unwrap()
-            .starts_with(b"%PDF-")
-    );
-    assert_eq!(
-        mote::render::paint_png(&plan.output, &Default::default())
-            .unwrap()
-            .output
-            .len(),
-        3
     );
 }
 
@@ -414,7 +324,7 @@ fn first_slide(source: &str) -> String {
 #[test]
 fn run_properties_follow_the_sequence_of_the_schema() {
     let slide = first_slide(
-        r##"#slide[#box(position={width=inch(6),height=inch(1)})[#span(font="Arial",color="#112233",highlight="#ffff00")[#underline(style="dashed",color="#ff0000")[#link("https://example.com")[Text]]]]]"##,
+        r##"#section(body=false)[#box(position={width=inch(6),height=inch(1)})[#span(font="Arial",color="#112233",highlight="#ffff00")[#underline(style="dashed",color="#ff0000")[#link("https://example.com")[Text]]]]]"##,
     );
     let slide = roxmltree::Document::parse(&slide).unwrap();
     let properties = slide
@@ -440,7 +350,7 @@ fn run_properties_follow_the_sequence_of_the_schema() {
 #[test]
 fn a_run_size_stays_within_the_range_of_the_schema() {
     let slide = first_slide(
-        "#slide[#box(position={width=inch(6),height=inch(1)})[#span(size=pt(0.5))[Small]]]",
+        "#section(body=false)[#box(position={width=inch(6),height=inch(1)})[#span(size=pt(0.5))[Small]]]",
     );
     assert!(slide.contains(r#" sz="100""#), "{slide}");
 }
@@ -448,7 +358,7 @@ fn a_run_size_stays_within_the_range_of_the_schema() {
 #[test]
 fn a_signed_shadow_direction_becomes_a_positive_angle() {
     let slide = first_slide(
-        "#slide[#box(position={width=inch(2),height=inch(1)},shadow={angle=-90})[Text]]",
+        "#section(body=false)[#box(position={width=inch(2),height=inch(1)},shadow={angle=-90})[Text]]",
     );
     assert!(slide.contains(r#" dir="16200000""#), "{slide}");
 }
@@ -482,7 +392,7 @@ fn the_first_heading_of_a_slide_is_its_title_and_no_slide_has_two() {
     let titled = slides(
         "#section(body=false)[# First\n\nText\n\n## Second]
 #section(body=false)[#box(position={x=pt(9),y=pt(9),width=pt(90),height=pt(40)})[# Placed]]
-#slide(layout=\"title_slide\")[#box(slot=\"title\")[Plain]#box(slot=\"subtitle\")[Text]]",
+#section(body=false,layout=\"title_slide\")[#box(slot=\"title\")[Plain]#box(slot=\"subtitle\")[Text]]",
     );
     assert_eq!(titled.len(), 3);
     for (slide, title) in titled.iter().zip(["First", "Placed", "Plain"]) {
@@ -508,4 +418,70 @@ fn a_cover_takes_the_font_and_color_of_the_text_beside_it() {
     );
     assert!(beside.contains(r#"<a:dk1><a:srgbClr val="000000"/></a:dk1>"#));
     assert!(!theme(cover).contains("Helvetica"));
+}
+
+#[test]
+fn a_stated_title_names_the_slide_whether_the_page_shows_it_or_not() {
+    let source = "#section(body=false,title='Results by region')[# Results\n\n+++\n\n# Second]
+#section(body=false,title='Shown')[# Shown]
+#section(body=false,title='No heading')[Text]";
+    let slides = slides(source);
+    let title = |slide: &str| {
+        assert_eq!(slide.matches(r#"type="title""#).count(), 1, "{slide}");
+        let after = slide.split_once(r#"type="title""#).unwrap().1;
+        let shape = after.split_once("</p:sp>").unwrap().0;
+        let is_hidden = shape.contains(r#"y="-"#);
+        let text = shape.split_once("<a:t>").unwrap().1;
+        (text.split_once('<').unwrap().0.to_owned(), is_hidden)
+    };
+    let titles: Vec<_> = slides.iter().map(|slide| title(slide)).collect();
+    let expected = [
+        ("Results by region", true),
+        ("Second", false),
+        ("Shown", false),
+        ("No heading", true),
+    ];
+    assert_eq!(
+        titles,
+        expected.map(|(text, is_hidden)| (text.to_owned(), is_hidden))
+    );
+}
+
+#[test]
+fn the_footer_of_a_page_is_the_footer_of_its_slide() {
+    let slides = slides(
+        "#document(body=false)\n#header[Above]\n#footer[Survey #page_number()]\nOne\n\n#section[#footer[] Two]",
+    );
+    assert_eq!(slides[0].matches(r#"type="ftr""#).count(), 1);
+    let footer = slides[0].split_once(r#"type="ftr""#).unwrap().1;
+    assert!(footer.contains("Survey") && footer.contains(r#"type="slidenum""#));
+    assert!(!footer.contains("Above"));
+    assert!(!slides[1].contains("<p:ph"));
+}
+
+#[test]
+fn the_theme_names_the_typefaces_and_the_link_color_of_the_styles() {
+    let source = "#document(body=false)\n#font(name='text',latin='Georgia')\n#font(name='head',latin='Arial')\n\
+                  #style(name='Normal',run={font='text'})\n#style(name='Heading1',run={font='head'})\n\
+                  #style(name='Hyperlink',type='character',run={color='#c2581d'})\n\
+                  #footer[Below]\n# Title\n\n[Link](https://example.com)";
+    let theme = part(&mut archive(source), "ppt/theme/theme1.xml").unwrap();
+    assert!(
+        theme.contains(r#"<a:majorFont><a:latin typeface="Arial"/>"#),
+        "{theme}"
+    );
+    assert!(
+        theme.contains(r#"<a:minorFont><a:latin typeface="Georgia"/>"#),
+        "{theme}"
+    );
+    assert!(
+        theme.contains(r#"<a:hlink><a:srgbClr val="C2581D"/></a:hlink>"#),
+        "{theme}"
+    );
+    // A deck that states no font has that of a slide in its footers as well.
+    let plain = slides("#document(body=false)\n#footer[Below]\nText").remove(0);
+    assert!(
+        plain.contains(r#"typeface="Aptos""#) && !plain.contains("Helvetica"),
+        "{plain}"
+    );
 }

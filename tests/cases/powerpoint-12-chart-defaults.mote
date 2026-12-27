@@ -1,20 +1,12 @@
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
 
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote chart defaults",
-  date = false,
-  slide_number = true,
-  theme = {
-    name = "Mote Chart Defaults",
-    colors = { background = "#f8fafc", text = "#111827" },
-    fonts = { heading = "display", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#style(name = "Normal", run = { color = "#111827" })
+#footer[Mote chart defaults #page_number()]
 
-#slide(notes = "No chart authors colors or a legend. Expected: the three-series column chart uses the shared blue, green, and amber palette with a bottom legend; the line chart uses the same colors with a top legend.")[
+#section[
+  #notes[No chart authors colors or a legend. Expected: the three-series column chart uses the shared blue, green, and amber palette with a bottom legend; the line chart uses the same colors with a top legend.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Default Palette And Legend Placement]
   ]
@@ -60,7 +52,8 @@
   ]
 ]
 
-#slide(notes = "No chart authors colors or a legend. Expected: the redundant single-series column legend is hidden, while the pie chart retains a bottom category legend. Both use the shared default palette.")[
+#section[
+  #notes[No chart authors colors or a legend. Expected: the redundant single-series column legend is hidden, while the pie chart retains a bottom category legend. Both use the shared default palette.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Single Series And Category Legends]
   ]

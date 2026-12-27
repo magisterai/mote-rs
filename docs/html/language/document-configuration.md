@@ -52,8 +52,7 @@ width; portrait does not swap explicit dimensions.
 `margin.header` and `margin.footer` give distances from the page edges to the
 header and footer areas; they do not create header or footer content.
 `margin.gutter` reserves a binding margin. Each accepts a non-negative length,
-including zero. For page and margin geometry, unitless values mean twips.
-Use length helpers when a physical unit is intended.
+including zero. A number without a unit is an error, except zero.
 
 ```mote
 #document(page = { width = inch(6), height = inch(9) }, margin = { top = inch(1), bottom = inch(1), left = cm(2), right = cm(2) })
@@ -108,8 +107,7 @@ claim of visual conformance.
 
 `columns` is a document property object. `count` is a positive integer or an
 integer string within the signed 64-bit range. Integer strings retain their exact
-count without passing through floating-point conversion. `gap` is a non-negative length between columns, using twips when
-unitless. `separator` is a boolean requesting a vertical line between columns.
+count without passing through floating-point conversion. `gap` is a non-negative length between columns. `separator` is a boolean requesting a vertical line between columns.
 `equal_width` is a boolean requesting equal or unequal column widths. Booleans
 use the normalization rules in Formatting attributes.
 

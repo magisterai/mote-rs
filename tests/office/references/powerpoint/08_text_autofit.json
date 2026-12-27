@@ -1,5 +1,5 @@
 {
-  "package_sha256": "8844c31b6414f6a1c04b0219b754271b95fcc19f3715e4ad1a0ef93ed73caaf4",
+  "package_sha256": "085fabe650cc761a10dcb15d12141060de31267c5435a9c3a54ee30079dd6be3",
   "pages": [
     {
       "height": 540.0,
@@ -115,14 +115,9 @@
           "x": 637.42
         },
         {
-          "baseline": 518.88,
-          "text": "Mote PPTX text autofit with margins",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote PPTX text autofit with margins 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -216,14 +211,9 @@
           "x": 515.36
         },
         {
-          "baseline": 518.88,
-          "text": "Mote PPTX text autofit with margins",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote PPTX text autofit with margins 2",
+          "x": 72.0
         }
       ],
       "width": 960.0

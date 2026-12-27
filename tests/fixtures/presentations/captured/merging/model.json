@@ -1,172 +1,166 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#eeeeee",
-      "height": {
-        "text": "8in",
-        "unit": "in",
-        "value": 8
-      },
-      "metadata": "last",
-      "size": "standard",
-      "width": {
-        "text": "9in",
-        "unit": "in",
-        "value": 9
-      }
-    },
-    "size": {
-      "width": {
-        "text": "9in",
-        "unit": "in",
-        "value": 9
-      },
-      "height": {
-        "text": "8in",
-        "unit": "in",
-        "value": 8
-      },
-      "properties": {
-        "height": {
-          "text": "8in",
-          "unit": "in",
-          "value": 8
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "fill": "#fef3c7",
+        "position": {
+          "height": {
+            "text": "2in",
+            "unit": "in",
+            "value": 2.0
+          },
+          "width": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          },
+          "x": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          },
+          "y": {
+            "text": "0in",
+            "unit": "in",
+            "value": 0.0
+          }
         },
-        "size": "standard",
-        "width": {
-          "text": "9in",
-          "unit": "in",
-          "value": 9
+        "text": {
+          "fit": "clip"
         }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Override"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#ffffff",
+    "body": false,
+    "page": {
+      "height": {
+        "text": "8in",
+        "unit": "in",
+        "value": 8.0
+      },
+      "size": "4:3"
+    },
+    "properties": {
+      "background": "#eee"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "custom": {
+        "text": "1pt",
+        "unit": "pt",
+        "value": 1.0
+      },
+      "height": {
+        "text": "8in",
+        "unit": "in",
+        "value": 8.0
+      },
+      "size": "4:3",
+      "width": {
+        "text": "12in",
+        "unit": "in",
+        "value": 12.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "background": "#aabbcc",
-            "name": "3",
-            "slide_number": false
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fill": "#fef3c7",
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2
-                  },
-                  "width": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0
-                  }
-                },
-                "text": {
-                  "fit": "clip"
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Override"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "background": "#aabbcc",
-        "name": "3",
-        "slide_number": false
-      },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fill": "#fef3c7",
             "position": {
               "height": {
                 "text": "2in",
                 "unit": "in",
-                "value": 2
+                "value": 2.0
               },
               "width": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               },
               "x": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               },
               "y": {
                 "text": "0in",
                 "unit": "in",
-                "value": 0
+                "value": 0.0
               }
             },
             "text": {
               "fit": "clip"
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Override"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "custom": {
+            "text": "1pt",
+            "unit": "pt",
+            "value": 1.0
+          },
+          "height": {
+            "text": "8in",
+            "unit": "in",
+            "value": 8.0
+          },
+          "size": "4:3",
+          "width": {
+            "text": "12in",
+            "unit": "in",
+            "value": 12.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "background": "#aabbcc",
+        "title": "3"
+      },
+      "section_properties": {}
     }
   ]
 }

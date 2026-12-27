@@ -30,11 +30,10 @@ Positive and non-negative integer attributes accept integer numbers or integer
 strings, normalizing to numbers within the supported signed 64-bit range.
 
 Length-valued attributes accept a typed length, a quoted magnitude plus `pt`,
-`in`, `cm`, `mm`, or `twip`, or a unitless number/numeric string. The magnitude
-must be finite and non-negative. Unit-bearing strings normalize to typed lengths
-where specified below; unitless numbers and strings retain their types. They do
-not acquire a unit in the model. Use explicit units when expressing a physical
-distance; output-specific interpretation of unitless values is separate.
+`in`, `cm`, `mm`, or `twip`, or zero. The magnitude must be finite and non-negative.
+Unit-bearing strings normalize to typed lengths where specified below. Any other number
+without a unit is an error that names the property. The size of text and the size and
+the space of a paragraph border are the exceptions: there, a number counts points.
 
 An **array** is an ordered collection written with unnamed comma-separated
 expressions inside braces. A trailing comma is allowed. For example, the value

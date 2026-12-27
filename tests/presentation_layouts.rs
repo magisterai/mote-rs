@@ -1,46 +1,50 @@
-use mote::{
-    compile,
-    model::{Content, ElementKind},
-    render,
-    source::FileAssetResolver,
-};
+use mote::{compile, model::Content, render, source::FileAssetResolver};
 
 #[test]
 fn named_slots_reject_unknown_duplicate_mistyped_and_misplaced_assignments() {
     for (source, expected) in [
-        ("#slide(layout='unknown')[]", "unknown presentation layout"),
         (
-            "#slide(layout='blank')[#box(slot='title')[Text]]",
+            "#section(body=false,layout='unknown')[]",
+            "unknown presentation layout",
+        ),
+        (
+            "#section(body=false,layout='blank')[#box(slot='title')[Text]]",
             "no slot named",
         ),
         (
-            "#slide(layout='title_slide')[#box(slot='title')[One]#box(slot='title')[Two]]",
+            "#section(body=false,layout='title_slide')[#box(slot='title')[One]#box(slot='title')[Two]]",
             "more than once",
         ),
         (
-            "#slide(layout='image_and_caption')[#box(slot='image')[Text]]",
+            "#section(body=false,layout='image_and_caption')[#box(slot='image')[Text]]",
             "requires image",
         ),
         (
-            "#slide(layout='title_slide')[#box(slot='title')[#image(src='image.png')]]",
+            "#section(body=false,layout='title_slide')[#box(slot='title')[#image(src='image.png')]]",
             "requires text",
         ),
         (
-            "#slide(layout='title_slide')[Loose text]",
+            "#section(body=false,layout='title_slide')[Loose text]",
             "non-positioned content",
         ),
         ("#box(slot='title')[Text]", "direct child"),
-        ("#slide[#box(slot='title')[Text]]", "direct child"),
         (
-            "#slide(layout='title_slide')[#blockquote[#box(slot='title')[Text]]]",
+            "#section(body=false)[#box(slot='title')[Text]]",
+            "direct child",
+        ),
+        (
+            "#section(body=false,layout='title_slide')[#blockquote[#box(slot='title')[Text]]]",
             "non-positioned content",
         ),
         (
-            "#slide(layout='title_slide')[#box(slot='')[Text]]",
+            "#section(body=false,layout='title_slide')[#box(slot='')[Text]]",
             "requires position",
         ),
-        ("#slide(layout=3)[]", "string"),
-        ("#slide(layout=' ')[]", "must not be empty"),
+        (
+            "#section(body=false,layout=3)[]",
+            "unknown presentation layout",
+        ),
+        ("#section(body=false,layout=' ')[]", "must not be empty"),
     ] {
         let error = compile(source).unwrap_err();
         assert!(error.message.contains(expected), "{source}: {error:?}");
@@ -49,12 +53,10 @@ fn named_slots_reject_unknown_duplicate_mistyped_and_misplaced_assignments() {
 
 #[test]
 fn optional_slots_keep_authored_models_and_layout_order_in_outputs() {
-    let document = compile("#presentation(size='standard')#slide(layout='title_slide')[#box(slot='subtitle')[Second]#box(slot='title')[First]]#slide(layout='blank')[]").unwrap();
+    let document = compile("#document(body=false,page={size='4:3'})#section(layout='title_slide')[#box(slot='subtitle')[Second]#box(slot='title')[First]]#section(layout='blank')[]").unwrap();
     let original = document.clone();
     let resolver = FileAssetResolver::new(".").unwrap();
-    let plan =
-        render::plan_with_layout(&document, &resolver, None, render::LayoutMode::Presentation)
-            .unwrap();
+    let plan = render::plan(&document, &resolver, None).unwrap();
     assert_eq!(plan.output.pages.len(), 2);
     let text: Vec<_> = plan.output.pages[0]
         .text_lines()
@@ -62,11 +64,7 @@ fn optional_slots_keep_authored_models_and_layout_order_in_outputs() {
         .collect();
     assert_eq!(text, ["First", "Second"]);
     assert_eq!(document, original);
-    let Content::Element(slide) = &document.content[0] else {
-        panic!("expected slide")
-    };
-    assert_eq!(slide.kind, ElementKind::Slide);
-    let Content::Element(first) = &slide.children[0] else {
+    let Content::Element(first) = &document.content[0] else {
         panic!("expected box")
     };
     assert_eq!(first.attributes["slot"].to_text(), "subtitle");
@@ -80,9 +78,9 @@ fn custom_declarations_preserve_order_and_explicit_optional_overrides() {
 #layout(name="derived",based_on="base")[#box(slot="title",required=false)#box(slot="old",remove=true)]
 #layout(name="base")[#box(slot="superseded",position={width=pt(1),height=pt(1)})]
 #layout(name="base",based_on="blank")[#box(slot="title",kind="text",required=true,position={width=pt(1),height=pt(1)})#box(slot="old",kind="any",position={width=pt(1),height=pt(1)})]
-#slide(layout="derived")[]
+#section(body=false,layout="derived")[]
 "#).unwrap();
-    let declarations = &document.presentation.layouts;
+    let declarations = &document.layouts;
     assert_eq!(
         declarations
             .iter()
@@ -148,20 +146,16 @@ fn invalid_custom_declarations_and_assignments_fail_before_output() {
             "cannot set properties",
         ),
         (
-            "#layout(name='custom',based_on='title_slide')[#box(slot='title',required=true)]#slide(layout='custom')[]",
+            "#layout(name='custom',based_on='title_slide')[#box(slot='title',required=true)]#section(body=false,layout='custom')[]",
             "missing required slot",
         ),
         (
-            "#slide(layout='title_slide')[#box(slot='title',required=false)[Text]]",
+            "#section(body=false,layout='title_slide')[#box(slot='title',required=false)[Text]]",
             "only valid in layout declarations",
         ),
         (
             "#box(kind='text',position={width=pt(1),height=pt(1)})[Text]",
             "only valid in layout declarations",
-        ),
-        (
-            "#layout(name='custom',footer=1,properties={footer='Text'})[]",
-            "footer",
         ),
     ] {
         let error = compile(source).unwrap_err();
@@ -178,9 +172,9 @@ fn inheritance_resolves_long_forward_chains_without_recursive_stack_growth() {
             index + 1
         ));
     }
-    source.push_str("#layout(name='layout_1000',based_on='title_slide')\n#slide(layout='layout_0')[#box(slot='title')[Title]]");
+    source.push_str("#layout(name='layout_1000',based_on='title_slide')\n#section(body=false,layout='layout_0')[#box(slot='title')[Title]]");
     let document = compile(&source).unwrap();
-    assert_eq!(document.presentation.layouts.len(), 1001);
+    assert_eq!(document.layouts.len(), 1001);
     assert!(mote::pptx::emit(&document).is_ok());
 }
 
@@ -200,15 +194,9 @@ fn inherited_backgrounds_use_the_callers_asset_resolver_and_logical_source() {
         })
     };
     let source_name = OsStr::new("memory://slides/deck.mote");
-    let document = compile(r##"#presentation(size="standard")#layout(name="base",background={src="pattern.png",fit="contain",color="#fff"})#layout(name="derived",based_on="base",background={color="#eff6ff"})#slide(layout="derived")[]"##).unwrap();
+    let document = compile(r##"#document(body=false,page={size="4:3"})#layout(name="base",background={src="pattern.png",fit="contain",color="#fff"})#layout(name="derived",based_on="base",background={color="#eff6ff"})#section(layout="derived")[]"##).unwrap();
     let original = document.clone();
-    let plan = render::plan_with_layout(
-        &document,
-        &resolver,
-        Some(source_name),
-        render::LayoutMode::Presentation,
-    )
-    .unwrap();
+    let plan = render::plan(&document, &resolver, Some(source_name)).unwrap();
     assert!(
         !plan
             .warnings
@@ -234,7 +222,7 @@ fn inherited_backgrounds_use_the_callers_asset_resolver_and_logical_source() {
 
 #[test]
 fn inherited_unimplemented_properties_keep_output_diagnostics() {
-    let document = compile("#presentation(size='standard')#layout(name='custom',based_on='title_slide',mystery=true)[#box(slot='title',text={language='fr'})]#slide(layout='custom')[#box(slot='title')[Text]]").unwrap();
+    let document = compile("#document(body=false,page={size='4:3'})#layout(name='custom',based_on='title_slide',mystery=true)[#box(slot='title',text={language='fr'})]#section(layout='custom')[#box(slot='title')[Text]]").unwrap();
     let resolver = FileAssetResolver::new(".").unwrap();
     for warnings in [
         mote::pptx::emit_with_warnings(&document).unwrap().warnings,
@@ -248,7 +236,7 @@ fn inherited_unimplemented_properties_keep_output_diagnostics() {
 #[test]
 fn empty_lua_boxes_can_declare_layout_slots() {
     let document = mote::compile_with_options(
-        "#let(declared=document.layout({name='custom'},document.box({slot='title',position={width=inch(5),height=inch(1)}})))\n#slide(layout='custom')[#box(slot='title')[Title]]",
+        "#let(declared=document.layout({name='custom'},document.box({slot='title',position={width=inch(5),height=inch(1)}})))\n#section(body=false,layout='custom')[#box(slot='title')[Title]]",
         mote::evaluation::EvaluationOptions { enable_lua: true, ..Default::default() }
     ).unwrap();
     assert!(mote::pptx::emit(&document).is_ok());

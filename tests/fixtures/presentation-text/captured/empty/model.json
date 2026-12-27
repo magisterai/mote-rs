@@ -1,9 +1,16 @@
 {
-  "page": {},
-  "margin": {},
   "columns": {},
-  "presentation": {
-    "size": {}
+  "content": [],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "16:9"
+    }
   },
-  "content": []
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "16:9"
+    }
+  }
 }

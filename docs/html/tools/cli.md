@@ -19,7 +19,6 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides, and any other as its pages with and without a body. The value `presentation` turns a file of text into slides at its headings. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
@@ -38,7 +37,6 @@ mote --format docx -o report.docx report.mote             # an editable Word doc
 mote --format pptx -o deck.pptx deck.mote                 # an editable PowerPoint deck
 mote --format pdf -o report.pdf report.mote               # PDF laid out by Mote
 mote --format png --dpi 144 -o pages/deck deck.mote       # pages/deck-1.png, ...
-mote --format png --layout presentation -o slides/ notes.md
 cat defaults.mote notes.md | mote --format docx -o notes.docx -
 mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
 ```

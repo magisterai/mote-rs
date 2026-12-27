@@ -1,13 +1,13 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide[
+#section[
   #box(position = { x = inch(0.6), y = inch(0.3), width = inch(12), height = inch(0.6) }, text = { size = pt(24), bold = true })[Turned shapes and groups]
 
   #shape(position = { x = inch(1), y = inch(1.8), width = inch(2.6), height = inch(1.1) }, kind = "round_rect", fill = "#dbeafe", border = { color = "#1d4ed8", width = pt(1) }, rotation = 25, text = { size = pt(16) })[Turned text]
   #shape(position = { x = inch(4.6), y = inch(1.8), width = inch(2.6), height = inch(1.1) }, kind = "right_arrow", fill = "#fef3c7", border = { color = "#b45309", width = pt(1) }, rotation = 70)
   #shape(position = { x = inch(8.4), y = inch(1.8), width = inch(2.6), height = inch(1.1) }, kind = "right_arrow", fill = "#fee2e2", border = { color = "#b91c1c", width = pt(1) }, rotation = 200, flip_vertical = true)
 
-  #group(name = "Turned about its middle", rotation = 20)[
+  #group(name = "Turned about its middle", position = { x = pt(0), y = pt(0) }, rotation = 20)[
     #shape(position = { x = inch(1), y = inch(4.8), width = inch(1.6), height = inch(0.8) }, fill = "#dcfce7", border = { color = "#15803d", width = pt(1) })
     #line(from = { x = inch(2.6), y = inch(5.2) }, to = { x = inch(3.4), y = inch(5.2) }, border = { color = "#15803d", width = pt(2) }, arrow = "triangle")
     #shape(position = { x = inch(3.4), y = inch(4.8), width = inch(1.6), height = inch(0.8) }, kind = "ellipse", fill = "#dcfce7", border = { color = "#15803d", width = pt(1) })
@@ -22,7 +22,7 @@
   ]
 ]
 
-#slide[
+#section[
   #box(position = { x = inch(0.6), y = inch(0.3), width = inch(12), height = inch(0.6) }, text = { size = pt(24), bold = true })[Turned and stretched pictures]
 
   #box(position = { x = inch(0.8), y = inch(2), width = inch(3.4), height = inch(2.4) }, fit = "contain")[

@@ -1,5 +1,5 @@
-#presentation(size="standard",background="#eef2ff")
-#slide(background="#f8fafc")[
+#document(body=false,page={size="4:3"},background="#eef2ff")
+#section(background="#f8fafc")[
 #box(name="Heading",position={x=inch(0.5),y=inch(0.5),width=inch(9),height=inch(1)})[#heading(level=2)[Formatted text]]
 #box(position={x=inch(0.5),y=inch(1.75),width=inch(4),height=inch(4)},fill="#fff",opacity="85%",border={color="#2563eb",width=pt(1.5),style="dashed"},text={margin={left=pt(8),right=pt(6),top=pt(5),bottom=pt(4)},size=pt(18),color="#111827",alignment="left",fit="clip"})[
 #paragraph(spacing={before=pt(4),after=pt(8)},indent={left=pt(2),right=pt(3),first_line=pt(4)},line_spacing=pt(0.06))[Normal **bold** *italic* #span(underline=true)[underlined] #span(strike=true)[struck] #span(highlight="#ffff00")[highlighted].]

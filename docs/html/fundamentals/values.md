@@ -27,10 +27,10 @@ A **length** is a number with a unit, constructed by a helper: `pt(12)`,
 #paragraph(indent = { left = cm(1) }, spacing = { after = pt(10) })[An indented paragraph.]
 ```
 
-> [!WARNING]
-> A bare number where a length is expected is read in the native unit of the
-> format: twips for page sizes and margins, and EMUs for drawings. A length is
-> therefore always written with a helper.
+> [!NOTE]
+> A number without a unit is an error where a length is expected, and the message names
+> the argument. Zero needs none, and the size of text counts points, so that
+> `size = 12` and `size = pt(12)` are the same.
 
 ## Colors
 

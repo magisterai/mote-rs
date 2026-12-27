@@ -90,7 +90,8 @@ A literal line ending inside a string remains part of that string. Other escape
 forms are outside this chapter.
 
 Numbers include integers and decimal fractions, with an optional leading minus:
-`1`, `12.5`, and `-2`. A bare number has no physical unit. Exponent notation and
+`1`, `12.5`, and `-2`. A bare number has no physical unit, and is an
+error where a length is expected. Exponent notation and
 other numeric spellings are outside this chapter.
 
 `true` and `false` are booleans. `nil` represents the absence of a value. They are

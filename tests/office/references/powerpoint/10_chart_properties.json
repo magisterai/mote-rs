@@ -1,5 +1,5 @@
 {
-  "package_sha256": "777f4802c20b77882225974706c51328370b0199434390fe661a845b8947abb5",
+  "package_sha256": "d950656425350a9bcac745f0f7cd9d286401b4a223e012eba80be5286f3503db",
   "pages": [
     {
       "height": 540.0,
@@ -160,14 +160,9 @@
           "x": 443.28
         },
         {
-          "baseline": 518.88,
-          "text": "Mote chart properties",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote chart properties 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -211,14 +206,9 @@
           "x": 397.36
         },
         {
-          "baseline": 518.88,
-          "text": "Mote chart properties",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote chart properties 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -382,18 +372,13 @@
           "x": 661.81
         },
         {
-          "baseline": 518.88,
-          "text": "Mote chart properties",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "3",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote chart properties 3",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

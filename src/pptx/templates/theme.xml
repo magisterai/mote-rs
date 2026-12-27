@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="{{theme_name}}">
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Mote">
 <a:themeElements>
-<a:clrScheme name="{{theme_name}}">
+<a:clrScheme name="Mote">
 <a:dk1>
 <a:srgbClr val="{{color_0}}"/>
 </a:dk1>
@@ -39,7 +39,7 @@
 <a:srgbClr val="{{color_11}}"/>
 </a:folHlink>
 </a:clrScheme>
-<a:fontScheme name="{{theme_name}}">
+<a:fontScheme name="Mote">
 <a:majorFont>
 <a:latin typeface="{{heading_font}}"/>
 <a:ea typeface=""/>

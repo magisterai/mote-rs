@@ -1,288 +1,258 @@
 {
-  "presentation": {
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "420pt",
+            "unit": "pt",
+            "value": 420.0
+          },
+          "width": {
+            "text": "648pt",
+            "unit": "pt",
+            "value": 648.0
+          },
+          "x": {
+            "text": "36pt",
+            "unit": "pt",
+            "value": 36.0
+          },
+          "y": {
+            "text": "36pt",
+            "unit": "pt",
+            "value": 36.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Equation recovery"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Missing close: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "\\left(x"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Missing symbol: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "\\left[x\\right"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Nested input: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "\\left(a+\\left[b\\right]"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Complete arrow: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "\\left(x\\rightarrow y\\right)"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Open XML: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "omml",
+                "source": "<m:oMath>"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Unknown prefix: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "omml",
+                "source": "<m:oMath><other:r/></m:oMath>"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Wrong root: "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "omml",
+                "source": "<w:p/>"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "540pt",
+        "unit": "pt",
+        "value": 540.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      }
+    }
+  },
+  "margin": {},
+  "page": {
     "properties": {
       "height": {
         "text": "540pt",
         "unit": "pt",
-        "value": 540
+        "value": 540.0
       },
       "width": {
         "text": "720pt",
         "unit": "pt",
-        "value": 720
-      }
-    },
-    "size": {
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      },
-      "height": {
-        "text": "540pt",
-        "unit": "pt",
-        "value": 540
-      },
-      "properties": {
-        "height": {
-          "text": "540pt",
-          "unit": "pt",
-          "value": 540
-        },
-        "width": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
-        }
+        "value": 720.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "420pt",
-                    "unit": "pt",
-                    "value": 420
-                  },
-                  "width": {
-                    "text": "648pt",
-                    "unit": "pt",
-                    "value": 648
-                  },
-                  "x": {
-                    "text": "36pt",
-                    "unit": "pt",
-                    "value": 36
-                  },
-                  "y": {
-                    "text": "36pt",
-                    "unit": "pt",
-                    "value": 36
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Equation recovery"
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Missing close: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "\\left(x"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Missing symbol: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "\\left[x\\right"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Nested input: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "\\left(a+\\left[b\\right]"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Complete arrow: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "\\left(x\\rightarrow y\\right)"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Open XML: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "omml",
-                        "source": "\u003cm:oMath\u003e"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Unknown prefix: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "omml",
-                        "source": "\u003cm:oMath\u003e\u003cother:r/\u003e\u003c/m:oMath\u003e"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Wrong root: "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "omml",
-                        "source": "\u003cw:p/\u003e"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "420pt",
                 "unit": "pt",
-                "value": 420
+                "value": 420.0
               },
               "width": {
                 "text": "648pt",
                 "unit": "pt",
-                "value": 648
+                "value": 648.0
               },
               "x": {
                 "text": "36pt",
                 "unit": "pt",
-                "value": 36
+                "value": 36.0
               },
               "y": {
                 "text": "36pt",
                 "unit": "pt",
-                "value": 36
+                "value": 36.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Equation recovery"
                 }
-              ]
+              ],
+              "kind": "heading"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -290,18 +260,18 @@
                   "text": "Missing close: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "\\left(x"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -309,18 +279,18 @@
                   "text": "Missing symbol: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "\\left[x\\right"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -328,18 +298,18 @@
                   "text": "Nested input: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "\\left(a+\\left[b\\right]"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -347,18 +317,18 @@
                   "text": "Complete arrow: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "\\left(x\\rightarrow y\\right)"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -366,18 +336,18 @@
                   "text": "Open XML: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "omml",
-                    "source": "\u003cm:oMath\u003e"
-                  }
+                    "source": "<m:oMath>"
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -385,18 +355,18 @@
                   "text": "Unknown prefix: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "omml",
-                    "source": "\u003cm:oMath\u003e\u003cother:r/\u003e\u003c/m:oMath\u003e"
-                  }
+                    "source": "<m:oMath><other:r/></m:oMath>"
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -404,19 +374,41 @@
                   "text": "Wrong root: "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "omml",
-                    "source": "\u003cw:p/\u003e"
-                  }
+                    "source": "<w:p/>"
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

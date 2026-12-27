@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slide decks · Mote</title>
-<meta name="description" content="Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.">
+<meta name="description" content="Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.">
 <link rel="alternate" type="text/markdown" href="slides.md" title="This page as Markdown">
 <link rel="alternate" type="text/plain" href="../llms.txt" title="An index of every page for language models">
 <link rel="stylesheet" href="../assets/site.css">
@@ -42,7 +42,7 @@
 </div>
 </div>
 </div>
-<p class="description">Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.</p>
+<p class="description">Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.</p>
 </header>
 <article class="prose">
 <p>Text flows from page to page, and a document makes as many pages as its text
@@ -117,7 +117,7 @@ text:</p>
 color of <code>Normal</code> reach every text, the lists and the labels of charts too. The
 <code>background</code> of the document holds for all slides, and a section gives its own
 slides another. A footer, and a page number in it, are written as in any
-document.</p>
+document, and PowerPoint has it as the footer of the slide.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> }, <span class="token-property">background</span> = <span class="token-string">&quot;#0b1226&quot;</span>)
 <span class="token-directive">#style</span> <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">font</span> = <span class="token-string">&quot;Helvetica&quot;</span>, <span class="token-property">size</span> = pt(<span class="token-number">22</span>), <span class="token-property">color</span> = <span class="token-string">&quot;#e8ecf6&quot;</span> })
 <span class="token-directive">#style</span> <span class="token-string">&quot;Heading1&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">size</span> = pt(<span class="token-number">40</span>), <span class="token-property">bold</span> = <span class="token-constant">true</span> })
@@ -133,21 +133,29 @@ document.</p>
 - An orbit of 11.8 days.</code></pre></div>
 <div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-4-1.png" srcset="../assets/examples/guides-slides-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../assets/examples/guides-slides-4-2.png" srcset="../assets/examples/guides-slides-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>A background is a color, or an object with the <code>src</code> of a picture and its <code>fit</code>.</p>
-<h2 id="speaker-notes">Speaker notes<a class="anchor" href="#speaker-notes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>What <code>#speaker_notes</code> holds is said and not shown. The notes belong to the slide on
-which they stand, and PowerPoint has them beneath it.</p>
+<h2 id="titles-and-notes">Titles and notes<a class="anchor" href="#titles-and-notes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>The first heading of a slide is its title in PowerPoint, which names the slide in the
+outline and for a screen reader. A slide without a heading, or with one that says too
+little, takes the <code>title</code> of its section, which is not shown on the slide.</p>
+<p>What <code>#notes</code> holds is noted and never printed. On a slide it is what the speaker says,
+and PowerPoint has it beneath the slide.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 
 <span class="token-heading"># Quarterly review</span>
 
 - Revenue rose by 12%.
 
-<span class="token-directive">#speaker_notes</span>[
+<span class="token-directive">#notes</span>[
   Open with the headline number, and pause.
 
   The two new markets come on the next slide.
+]
+
+<span class="token-directive">#section</span>(<span class="token-property">title</span> = <span class="token-string">&quot;The survey site&quot;</span>)[
+  <span class="token-directive">#image</span>(<span class="token-string">&quot;photo.png&quot;</span>, <span class="token-property">alt</span> = <span class="token-string">&quot;The survey site&quot;</span>)
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-5-1.png" srcset="../assets/examples/guides-slides-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides example-many"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-5-1.png" srcset="../assets/examples/guides-slides-5-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../assets/examples/guides-slides-5-2.png" srcset="../assets/examples/guides-slides-5-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>Notes in a text belong to its section, or to the document, and no output shows them.</p>
 <h2 id="slides-in-a-document">Slides in a document<a class="anchor" href="#slides-in-a-document" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The same argument on a section puts slides among the pages of a text. A report
 can begin with a cover, and show a drawing on a page of its own:</p>
@@ -161,32 +169,6 @@ This text has a body. It flows, and begins on the second page.</code></pre></div
 <div class="example-output example-pages example-many"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-6-1.png" srcset="../assets/examples/guides-slides-6-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../assets/examples/guides-slides-6-2.png" srcset="../assets/examples/guides-slides-6-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
 alone, and warns that it leaves the text out.</p>
-<h2 id="a-deck-with-a-theme">A deck with a theme<a class="anchor" href="#a-deck-with-a-theme" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The <code>#presentation</code> declaration is the older spelling of a deck, and still has
-what the pages of a document do not: a <code>theme</code> with the accent colors of charts,
-and the fields <code>footer</code>, <code>date</code> and <code>slide_number</code> of PowerPoint. In such a deck
-each slide is a <code>#slide</code>, or begins at a heading of the first level or a line of
-<code>---</code>.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#presentation</span>(
-  size = &quot;wide&quot;,
-  background = &quot;<span class="token-directive">#ffffff</span>&quot;,
-  theme = { colors = { accent1 = &quot;#2563eb&quot;, text = &quot;#1f2633&quot; }, fonts = { heading = &quot;Helvetica&quot;, body = &quot;Helvetica&quot; } },
-  footer = &quot;Meridian Transit Survey&quot;,
-  slide_number = true
-)
-
-<span class="token-directive">#slide</span>(<span class="token-property">notes</span> = <span class="token-string">&quot;Open with the headline number.&quot;</span>)[
-<span class="token-heading">  # Results</span>
-
-  - Revenue rose by 12%.
-]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-7-1.png" srcset="../assets/examples/guides-slides-7-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<ul>
-<li><code>size</code> is <code>wide</code> (16:9), <code>standard</code> (4:3), or an object of <code>width</code> and <code>height</code>.</li>
-<li><code>theme</code> gives the <code>colors</code> and <code>fonts</code> that text and charts inherit. A dark
-<code>background</code> requires a light <code>text</code> color.</li>
-<li>The <code>notes</code> of a slide are its speaker notes, as <code>#speaker_notes</code> are.</li>
-</ul>
 <h2 id="layouts">Layouts<a class="anchor" href="#layouts" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <strong>layout</strong> is a named arrangement of <strong>slots</strong>. A slide names its layout and
 fills each slot with <code>#box(slot = "name")</code>.</p>
@@ -197,7 +179,7 @@ fills each slot with <code>#box(slot = "name")</code>.</p>
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;left&quot;</span>)[North grew by 12%.]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;right&quot;</span>)[South grew by 4%.]
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-8-1.png" srcset="../assets/examples/guides-slides-8-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-7-1.png" srcset="../assets/examples/guides-slides-7-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The built-in layouts are <code>title_slide</code>, <code>title_and_content</code>, <code>section_header</code>,
 <code>two_column</code>, <code>comparison</code>, <code>image_and_caption</code>, <code>chart_and_caption</code> and
 <code>blank</code>. A <code>#layout</code> declaration defines a custom layout, which can be
@@ -210,7 +192,7 @@ default formats every shape. Cards are shapes with text.</p>
 <span class="token-directive">#set</span> shape(<span class="token-property">text</span> = { <span class="token-property">alignment</span> = <span class="token-string">&quot;center&quot;</span>, <span class="token-property">vertical_alignment</span> = <span class="token-string">&quot;center&quot;</span> })
 
 <span class="token-directive">#section</span>[
-  <span class="token-directive">#speaker_notes</span>[Three numbers.]
+  <span class="token-directive">#notes</span>[Three numbers.]
   <span class="token-directive">#box</span>(<span class="token-property">position</span> = { <span class="token-property">x</span> = inch(<span class="token-number">0.9</span>), <span class="token-property">y</span> = inch(<span class="token-number">0.7</span>), <span class="token-property">width</span> = inch(<span class="token-number">11.5</span>), <span class="token-property">height</span> = inch(<span class="token-number">1.1</span>) },
        text = { size = pt(<span class="token-number">36</span>), bold = true, color = &quot;<span class="token-directive">#ffffff</span>&quot; })[The planet in three numbers]
   <span class="token-directive">#for</span> card in { { x = 0.9, figure = &quot;2.2&quot;, label = &quot;Earth radii&quot;, fill = &quot;#16204a&quot; },
@@ -223,7 +205,7 @@ default formats every shape. Cards are shapes with text.</p>
     ]
   }
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-9-1.png" srcset="../assets/examples/guides-slides-9-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-8-1.png" srcset="../assets/examples/guides-slides-8-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <p>The loop places three cards from a list, so that a fourth card is one more
 entry.</p>
 <h2 id="pictures-and-tables-on-slides">Pictures and tables on slides<a class="anchor" href="#pictures-and-tables-on-slides" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -243,7 +225,7 @@ crops the excess. The <code>text</code> of a box sizes a table within it.</p>
     | Falcon Heavy | 2018 |
   ]
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-10-1.png" srcset="../assets/examples/guides-slides-10-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-9-1.png" srcset="../assets/examples/guides-slides-9-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="a-custom-layout">A custom layout<a class="anchor" href="#a-custom-layout" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <code>#layout</code> declaration names an arrangement once. It can be <code>based_on</code> a
 built-in layout and restyle its slots, and every slide that names it follows.</p>
@@ -256,7 +238,7 @@ built-in layout and restyle its slots, and every slide that names it follows.</p
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;title&quot;</span>)[<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>)[Summary]]
   <span class="token-directive">#box</span>(<span class="token-property">slot</span> = <span class="token-string">&quot;content&quot;</span>)[Both markets grew, and the southern office opened.]
 ]</code></pre></div>
-<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-11-1.png" srcset="../assets/examples/guides-slides-11-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<div class="example-output example-slides"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-slides-10-1.png" srcset="../assets/examples/guides-slides-10-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li><a href="../agents/references/slides.html">Slides</a> in the agent skill.</li>
@@ -269,7 +251,7 @@ language reference.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="charts.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Charts</span></a><a class="pager-next" href="data.html"><span class="pager-label">Next</span><span class="pager-title">Data, loops and conditions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/slides.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-deck-from-markdown">A deck from Markdown</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#look-background-and-footer">Look, background and footer</a></li><li class="toc-level-2"><a href="#speaker-notes">Speaker notes</a></li><li class="toc-level-2"><a href="#slides-in-a-document">Slides in a document</a></li><li class="toc-level-2"><a href="#a-deck-with-a-theme">A deck with a theme</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#a-dark-slide">A dark slide</a></li><li class="toc-level-2"><a href="#pictures-and-tables-on-slides">Pictures and tables on slides</a></li><li class="toc-level-2"><a href="#a-custom-layout">A custom layout</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#a-deck-from-markdown">A deck from Markdown</a></li><li class="toc-level-2"><a href="#placed-objects">Placed objects</a></li><li class="toc-level-2"><a href="#look-background-and-footer">Look, background and footer</a></li><li class="toc-level-2"><a href="#titles-and-notes">Titles and notes</a></li><li class="toc-level-2"><a href="#slides-in-a-document">Slides in a document</a></li><li class="toc-level-2"><a href="#layouts">Layouts</a></li><li class="toc-level-2"><a href="#a-dark-slide">A dark slide</a></li><li class="toc-level-2"><a href="#pictures-and-tables-on-slides">Pictures and tables on slides</a></li><li class="toc-level-2"><a href="#a-custom-layout">A custom layout</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -279,7 +261,7 @@ language reference.</li>
 </div>
 <script type="text/markdown" id="page-markdown"># Slide decks
 
-> Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
+> Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.
 
 Text flows from page to page, and a document makes as many pages as its text
 needs. A slide is a page **without a body**: it holds what is put on it, and
@@ -370,7 +352,7 @@ The styles of the document are those of its slides: the font, the size and the
 color of `Normal` reach every text, the lists and the labels of charts too. The
 `background` of the document holds for all slides, and a section gives its own
 slides another. A footer, and a page number in it, are written as in any
-document.
+document, and PowerPoint has it as the footer of the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" }, background = "#0b1226")
@@ -390,10 +372,14 @@ document.
 
 A background is a color, or an object with the `src` of a picture and its `fit`.
 
-## Speaker notes
+## Titles and notes
 
-What `#speaker_notes` holds is said and not shown. The notes belong to the slide on
-which they stand, and PowerPoint has them beneath it.
+The first heading of a slide is its title in PowerPoint, which names the slide in the
+outline and for a screen reader. A slide without a heading, or with one that says too
+little, takes the `title` of its section, which is not shown on the slide.
+
+What `#notes` holds is noted and never printed. On a slide it is what the speaker says,
+and PowerPoint has it beneath the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" })
@@ -402,12 +388,18 @@ which they stand, and PowerPoint has them beneath it.
 
 - Revenue rose by 12%.
 
-#speaker_notes[
+#notes[
   Open with the headline number, and pause.
 
   The two new markets come on the next slide.
 ]
+
+#section(title = "The survey site")[
+  #image("photo.png", alt = "The survey site")
+]
 ```
+
+Notes in a text belong to its section, or to the document, and no output shows them.
 
 ## Slides in a document
 
@@ -426,35 +418,6 @@ This text has a body. It flows, and begins on the second page.
 
 PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
 alone, and warns that it leaves the text out.
-
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and still has
-what the pages of a document do not: a `theme` with the accent colors of charts,
-and the fields `footer`, `date` and `slide_number` of PowerPoint. In such a deck
-each slide is a `#slide`, or begins at a heading of the first level or a line of
-`---`.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Results
-
-  - Revenue rose by 12%.
-]
-```
-
-- `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
-- `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
-  `background` requires a light `text` color.
-- The `notes` of a slide are its speaker notes, as `#speaker_notes` are.
 
 ## Layouts
 
@@ -487,7 +450,7 @@ default formats every shape. Cards are shapes with text.
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
 #section[
-  #speaker_notes[Three numbers.]
+  #notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },

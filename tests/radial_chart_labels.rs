@@ -1,18 +1,32 @@
-use mote::{layout::PageOperation, render, source::FileAssetResolver};
+use mote::{
+    layout::{DocumentTextPlan, PageOperation},
+    measurement::FontResolver,
+    model::Document,
+    render::{self, RenderError, Rendered},
+    source::{AssetResolver, FileAssetResolver},
+};
+
+type Plan = fn(
+    &Document,
+    &dyn AssetResolver,
+    Option<&std::ffi::OsStr>,
+    Option<&dyn FontResolver>,
+) -> Result<Rendered<DocumentTextPlan>, RenderError>;
 
 #[test]
 fn a_sector_follows_its_circle_in_documents_and_slides() {
     let resolver = FileAssetResolver::new(".").unwrap();
+    let fonts = mote::measurement::SystemFontResolver::new();
     for kind in ["pie", "doughnut"] {
         let source = format!(
             "#chart(kind='{kind}',data={{values={{1,2,3,4,5,6,7,8}}}},legend=false,data_labels=true)"
         );
         let document = mote::compile(&source).unwrap();
-        for mode in [
-            render::LayoutMode::Document,
-            render::LayoutMode::Presentation,
+        for (output, plan) in [
+            ("a document", render::plan_with_fonts as Plan),
+            ("a slide", render::plan_slides),
         ] {
-            let plan = render::plan_with_layout(&document, &resolver, None, mode)
+            let plan = plan(&document, &resolver, None, Some(&fonts))
                 .unwrap()
                 .output;
             let filled: Vec<_> = plan.pages[0]
@@ -32,7 +46,7 @@ fn a_sector_follows_its_circle_in_documents_and_slides() {
                 for pair in points[1..].windows(2) {
                     let middle = [0, 1].map(|axis| (pair[0][axis] + pair[1][axis]) / 2.0);
                     let distance = radius - from_center(middle);
-                    assert!(distance < 0.0201, "{kind} in {mode:?}: {distance}");
+                    assert!(distance < 0.0201, "{kind} in {output}: {distance}");
                 }
             }
         }

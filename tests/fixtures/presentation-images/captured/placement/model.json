@@ -1,601 +1,593 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f1f5f9",
-      "height": {
-        "text": "320pt",
-        "unit": "pt",
-        "value": 320
-      },
-      "width": {
-        "text": "480pt",
-        "unit": "pt",
-        "value": 480
-      }
-    },
-    "size": {
-      "width": {
-        "text": "480pt",
-        "unit": "pt",
-        "value": 480
-      },
-      "height": {
-        "text": "320pt",
-        "unit": "pt",
-        "value": 320
-      },
-      "properties": {
-        "height": {
-          "text": "320pt",
-          "unit": "pt",
-          "value": 320
-        },
-        "width": {
-          "text": "480pt",
-          "unit": "pt",
-          "value": 480
-        }
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "10pt",
-                    "unit": "pt",
-                    "value": 10
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "170pt",
-                    "unit": "pt",
-                    "value": 170
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "cover",
-                "position": {
-                  "height": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "width": {
-                    "text": "140pt",
-                    "unit": "pt",
-                    "value": 140
-                  },
-                  "x": {
-                    "text": "330pt",
-                    "unit": "pt",
-                    "value": 330
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "150pt",
-                    "unit": "pt",
-                    "value": 150
-                  },
-                  "width": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "x": {
-                    "text": "10pt",
-                    "unit": "pt",
-                    "value": 10
-                  },
-                  "y": {
-                    "text": "150pt",
-                    "unit": "pt",
-                    "value": 150
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "cover",
-                "position": {
-                  "height": {
-                    "text": "150pt",
-                    "unit": "pt",
-                    "value": 150
-                  },
-                  "width": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "x": {
-                    "text": "110pt",
-                    "unit": "pt",
-                    "value": 110
-                  },
-                  "y": {
-                    "text": "150pt",
-                    "unit": "pt",
-                    "value": 150
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "stretch",
-                "position": {
-                  "height": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "width": {
-                    "text": "100pt",
-                    "unit": "pt",
-                    "value": 100
-                  },
-                  "x": {
-                    "text": "210pt",
-                    "unit": "pt",
-                    "value": 210
-                  },
-                  "y": {
-                    "text": "150pt",
-                    "unit": "pt",
-                    "value": 150
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "position": {
-                  "height": {
-                    "text": "80pt",
-                    "unit": "pt",
-                    "value": 80
-                  },
-                  "width": {
-                    "text": "130pt",
-                    "unit": "pt",
-                    "value": 130
-                  },
-                  "x": {
-                    "text": "350pt",
-                    "unit": "pt",
-                    "value": 350
-                  },
-                  "y": {
-                    "text": "240pt",
-                    "unit": "pt",
-                    "value": 240
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "10pt",
+            "unit": "pt",
+            "value": 10.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
       "category": "block",
       "children": [
         {
-          "kind": "box",
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
           "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "170pt",
+            "unit": "pt",
+            "value": 170.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "cover",
+        "position": {
+          "height": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "width": {
+            "text": "140pt",
+            "unit": "pt",
+            "value": 140.0
+          },
+          "x": {
+            "text": "330pt",
+            "unit": "pt",
+            "value": 330.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "150pt",
+            "unit": "pt",
+            "value": 150.0
+          },
+          "width": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "x": {
+            "text": "10pt",
+            "unit": "pt",
+            "value": 10.0
+          },
+          "y": {
+            "text": "150pt",
+            "unit": "pt",
+            "value": 150.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "cover",
+        "position": {
+          "height": {
+            "text": "150pt",
+            "unit": "pt",
+            "value": 150.0
+          },
+          "width": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "x": {
+            "text": "110pt",
+            "unit": "pt",
+            "value": 110.0
+          },
+          "y": {
+            "text": "150pt",
+            "unit": "pt",
+            "value": 150.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "stretch",
+        "position": {
+          "height": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "width": {
+            "text": "100pt",
+            "unit": "pt",
+            "value": 100.0
+          },
+          "x": {
+            "text": "210pt",
+            "unit": "pt",
+            "value": 210.0
+          },
+          "y": {
+            "text": "150pt",
+            "unit": "pt",
+            "value": 150.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "position": {
+          "height": {
+            "text": "80pt",
+            "unit": "pt",
+            "value": 80.0
+          },
+          "width": {
+            "text": "130pt",
+            "unit": "pt",
+            "value": 130.0
+          },
+          "x": {
+            "text": "350pt",
+            "unit": "pt",
+            "value": 350.0
+          },
+          "y": {
+            "text": "240pt",
+            "unit": "pt",
+            "value": 240.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#f1f5f9",
+    "body": false,
+    "page": {
+      "height": {
+        "text": "320pt",
+        "unit": "pt",
+        "value": 320.0
+      },
+      "width": {
+        "text": "480pt",
+        "unit": "pt",
+        "value": 480.0
+      }
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "320pt",
+        "unit": "pt",
+        "value": 320.0
+      },
+      "width": {
+        "text": "480pt",
+        "unit": "pt",
+        "value": 480.0
+      }
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "position": {
               "height": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "10pt",
                 "unit": "pt",
-                "value": 10
+                "value": 10.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "170pt",
                 "unit": "pt",
-                "value": 170
+                "value": 170.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "cover",
             "position": {
               "height": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "width": {
                 "text": "140pt",
                 "unit": "pt",
-                "value": 140
+                "value": 140.0
               },
               "x": {
                 "text": "330pt",
                 "unit": "pt",
-                "value": 330
+                "value": 330.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "150pt",
                 "unit": "pt",
-                "value": 150
+                "value": 150.0
               },
               "width": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "x": {
                 "text": "10pt",
                 "unit": "pt",
-                "value": 10
+                "value": 10.0
               },
               "y": {
                 "text": "150pt",
                 "unit": "pt",
-                "value": 150
+                "value": 150.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "cover",
             "position": {
               "height": {
                 "text": "150pt",
                 "unit": "pt",
-                "value": 150
+                "value": 150.0
               },
               "width": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "x": {
                 "text": "110pt",
                 "unit": "pt",
-                "value": 110
+                "value": 110.0
               },
               "y": {
                 "text": "150pt",
                 "unit": "pt",
-                "value": 150
+                "value": 150.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "stretch",
             "position": {
               "height": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "width": {
                 "text": "100pt",
                 "unit": "pt",
-                "value": 100
+                "value": 100.0
               },
               "x": {
                 "text": "210pt",
                 "unit": "pt",
-                "value": 210
+                "value": 210.0
               },
               "y": {
                 "text": "150pt",
                 "unit": "pt",
-                "value": 150
+                "value": 150.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "position": {
               "height": {
                 "text": "80pt",
                 "unit": "pt",
-                "value": 80
+                "value": 80.0
               },
               "width": {
                 "text": "130pt",
                 "unit": "pt",
-                "value": 130
+                "value": 130.0
               },
               "x": {
                 "text": "350pt",
                 "unit": "pt",
-                "value": 350
+                "value": 350.0
               },
               "y": {
                 "text": "240pt",
                 "unit": "pt",
-                "value": 240
+                "value": 240.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "320pt",
+            "unit": "pt",
+            "value": 320.0
+          },
+          "width": {
+            "text": "480pt",
+            "unit": "pt",
+            "value": 480.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

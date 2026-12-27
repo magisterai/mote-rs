@@ -166,15 +166,7 @@ impl Runtime {
             .chain(HELPERS)
             .chain(
                 [
-                    "document",
-                    "metadata",
-                    "presentation",
-                    "layout",
-                    "font",
-                    "style",
-                    "header",
-                    "footer",
-                    "in",
+                    "document", "metadata", "layout", "font", "style", "header", "footer", "in",
                 ]
                 .iter(),
             )

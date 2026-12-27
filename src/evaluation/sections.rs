@@ -131,39 +131,31 @@ impl EvaluationState<'_> {
         } else {
             self.document.sections.clear();
         }
-        self.leave_out_notes();
+        take_notes(&mut self.document);
         self.document
     }
+}
 
-    /// Text runs on past its pages, so that no notes belong to one of them.
-    fn leave_out_notes(&mut self) {
-        if crate::presentation::pages::is_deck(&self.document) {
-            return;
+/// Notes belong to what holds them: to a page without a body, among whose
+/// content they stay, to a section through which text flows, or else to the
+/// document.
+fn take_notes(document: &mut Document) {
+    let body = document.body();
+    let is_notes = |node: &mut Content| matches!(node, Content::Element(element) if element.kind == ElementKind::Notes);
+    for section in &mut document.sections {
+        if section.body.unwrap_or(body) {
+            let notes = section.content.extract_if(.., is_notes);
+            if section.explicit {
+                section.notes.extend(notes);
+            } else {
+                document.notes.extend(notes);
+            }
         }
-        let body = self.document.body();
-        let mut left_out = Vec::new();
-        let sections = self.document.sections.iter_mut();
-        let texts: Vec<_> = sections
-            .filter(|section| section.body.unwrap_or(body))
-            .map(|section| &mut section.content)
-            .collect();
-        let whole = (texts.is_empty() && body).then_some(&mut self.document.content);
-        for content in texts.into_iter().chain(whole) {
-            content.retain(|node| match node {
-                Content::Element(element) if element.kind == ElementKind::SpeakerNotes => {
-                    left_out.push(element.source_location.clone());
-                    false
-                }
-                _ => true,
-            });
-        }
-        for location in left_out {
-            let span = location.map_or(Span { start: 0, end: 0 }, |location| location.span);
-            self.warn(Diagnostic::new(
-                span,
-                "speaker notes belong to a page without a body, and are left out of a text",
-            ));
-        }
+    }
+    if document.sections.is_empty() && body {
+        document
+            .notes
+            .extend(document.content.extract_if(.., is_notes));
     }
 }
 
@@ -180,21 +172,14 @@ fn end_sections(document: &mut Document) {
         if continues || !section.explicit && index + 1 == count {
             continue;
         }
-        let last = section
-            .content
-            .iter()
-            .rposition(crate::presentation::automatic::meaningful);
+        let last = section.content.iter().rposition(Content::is_meaningful);
         if let Some(last) = last.filter(|last| section.content[*last].is_page_break()) {
             section.content.remove(last);
         }
     }
-    document.sections.retain(|section| {
-        section.explicit
-            || section
-                .content
-                .iter()
-                .any(crate::presentation::automatic::meaningful)
-    });
+    document
+        .sections
+        .retain(|section| section.explicit || section.content.iter().any(Content::is_meaningful));
 }
 fn check_body(call: &Call, span: Span) -> Result<(), Diagnostic> {
     if call.bodies.len() != 1
@@ -313,6 +298,9 @@ pub(super) fn evaluate_section(
         columns: state.columns.clone(),
         ..Default::default()
     };
+    if properties.contains_key("background") {
+        section.background_source_name = state.source_name().map(ToOwned::to_owned);
+    }
     if let Some(argument) = arguments.get("body") {
         let value = normalize_boolean(argument.value.clone(), argument.span, "body")?;
         section.body = Some(value == Value::Boolean(true));

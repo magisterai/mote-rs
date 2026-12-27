@@ -1,6 +1,6 @@
 #font(name="body",latin="Source Sans 3",files={regular="../measurements/fonts/SourceSans3-Regular.ttf",bold="../measurements/fonts/SourceSans3-Bold.ttf",italic="../measurements/fonts/SourceSans3-It.ttf"})
-#presentation(width=pt(640),height=pt(480),theme={fonts={major="body",minor="body"},colors={accent1="#2563eb",accent2="#dc2626"}})
-#slide[
+#document(body=false,page={width=pt(640),height=pt(480)})
+#section[
 #box(position={x=pt(20),y=pt(18),width=pt(290),height=pt(195)},fill="#eff6ff",text={font="body",size=pt(20),fit="shrink",margin={all=pt(8)},paragraph={spacing={after=pt(8)}}})[
 #paragraph[Mixed #span(size=pt(30))[large] text, H#subscript[2]O and x#superscript[2].]
 #paragraph[#underline(style="double",color="#7c3aed")[An underlined phrase] alongside #highlight(fill="#fde68a")[highlighted words] that wrap naturally.]

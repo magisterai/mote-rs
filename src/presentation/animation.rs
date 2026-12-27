@@ -318,25 +318,32 @@ impl Appearance {
     }
 }
 
-/// Returns the time at which the animation of a document ends: the latest
-/// end of an effect or of the stated duration of a slide.
-pub(crate) fn end(content: &[crate::model::Content]) -> f64 {
+/// Returns the time at which the animation of a document ends: the latest end
+/// of an effect or of the stated duration of a page.
+pub(crate) fn end(document: &crate::model::Document) -> f64 {
+    let pages = super::pages::sections(document);
+    let durations = pages
+        .iter()
+        .map(|section| &section.properties)
+        .chain([&document.properties])
+        .filter_map(|properties| number(properties, "duration"));
+    let effects = pages.iter().map(|section| last_effect(&section.content));
+    durations.chain(effects).fold(0.0, f64::max)
+}
+
+fn last_effect(content: &[crate::model::Content]) -> f64 {
     content
         .iter()
         .filter_map(|node| match node {
             crate::model::Content::Element(element) => Some(element),
             crate::model::Content::Text(_) => None,
         })
-        .map(|element| {
+        .flat_map(|element| {
             effects(&element.attributes)
                 .iter()
                 .map(Effect::end)
-                .chain(
-                    (element.kind == crate::model::ElementKind::Slide)
-                        .then(|| number(&element.attributes, "duration"))
-                        .flatten(),
-                )
-                .fold(end(&element.children), f64::max)
+                .chain([last_effect(&element.children)])
+                .collect::<Vec<_>>()
         })
         .fold(0.0, f64::max)
 }

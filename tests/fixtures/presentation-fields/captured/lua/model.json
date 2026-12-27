@@ -1,52 +1,70 @@
 {
-  "presentation": {
-    "properties": {
-      "date": "Fixed",
-      "footer": "Lua footer",
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "slide_number": true,
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      }
-    },
-    "size": {
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      },
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "properties": {
-        "height": {
-          "text": "400pt",
-          "unit": "pt",
-          "value": 400
-        },
-        "width": {
-          "text": "600pt",
-          "unit": "pt",
-          "value": 600
+  "columns": {},
+  "content": [
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Lua notes & text"
         }
+      ],
+      "kind": "notes"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "60pt",
+            "unit": "pt",
+            "value": 60.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Generated content"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -56,107 +74,99 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
           "category": "block",
-          "attributes": {
-            "date": false,
-            "notes": "Lua notes \u0026 text"
-          },
           "children": [
             {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "60pt",
-                    "unit": "pt",
-                    "value": 60
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Generated content"
-                }
-              ]
+              "kind": "text",
+              "text": "Lua notes & text"
             }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "date": false,
-        "notes": "Lua notes \u0026 text"
-      },
-      "children": [
+          ],
+          "kind": "notes"
+        },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "60pt",
                 "unit": "pt",
-                "value": 60
+                "value": 60.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Generated content"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "footer": [
+        {
+          "kind": "text",
+          "text": "Lua footer "
+        },
+        {
+          "category": "inline",
+          "kind": "page_number"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

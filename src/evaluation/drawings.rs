@@ -374,7 +374,7 @@ fn arrows(value: Value, span: Span) -> Result<Value, Diagnostic> {
 pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
     let begins = |node: &Content| {
         matches!(node, Content::Element(element)
-            if matches!(element.kind, ElementKind::Break | ElementKind::Slide))
+            if element.kind == ElementKind::Break)
     };
     for beside in content.split_mut(begins) {
         let is_joined = beside.iter().any(|node| {
@@ -396,7 +396,7 @@ pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
         let Content::Element(element) = node else {
             continue;
         };
-        if matches!(element.kind, ElementKind::Slide | ElementKind::Group) {
+        if element.kind == ElementKind::Group {
             let mut names = BTreeMap::new();
             count_names(&element.children, &mut names);
             join(element, &names, false)?;

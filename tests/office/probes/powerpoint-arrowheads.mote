@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = inch(0.5), y = inch(0.05), width = inch(12), height = inch(0.35) }, text = { size = pt(10) })[Triangle: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.]
   #line(from = { x = inch(0.50), y = inch(0.60) }, to = { x = inch(1.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "triangle", end_size = "small" })
   #line(from = { x = inch(2.50), y = inch(0.60) }, to = { x = inch(3.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "triangle", end_size = "medium" })
@@ -52,7 +52,7 @@
   #line(from = { x = inch(10.50), y = inch(6.55) }, to = { x = inch(11.60), y = inch(6.55) }, border = { color = "#1d4ed8", width = pt(6) }, arrow = { end = "triangle", end_size = "medium", end_length = "large" })
 ]
 
-#slide()[
+#section[
   #box(position = { x = inch(0.5), y = inch(0.05), width = inch(12), height = inch(0.35) }, text = { size = pt(10) })[Stealth: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.]
   #line(from = { x = inch(0.50), y = inch(0.60) }, to = { x = inch(1.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "stealth", end_size = "small" })
   #line(from = { x = inch(2.50), y = inch(0.60) }, to = { x = inch(3.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "stealth", end_size = "medium" })
@@ -104,7 +104,7 @@
   #line(from = { x = inch(10.50), y = inch(6.55) }, to = { x = inch(11.60), y = inch(6.55) }, border = { color = "#1d4ed8", width = pt(6) }, arrow = { end = "stealth", end_size = "medium", end_length = "large" })
 ]
 
-#slide()[
+#section[
   #box(position = { x = inch(0.5), y = inch(0.05), width = inch(12), height = inch(0.35) }, text = { size = pt(10) })[Oval: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.]
   #line(from = { x = inch(0.50), y = inch(0.60) }, to = { x = inch(1.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "oval", end_size = "small" })
   #line(from = { x = inch(2.50), y = inch(0.60) }, to = { x = inch(3.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "oval", end_size = "medium" })
@@ -156,7 +156,7 @@
   #line(from = { x = inch(10.50), y = inch(6.55) }, to = { x = inch(11.60), y = inch(6.55) }, border = { color = "#1d4ed8", width = pt(6) }, arrow = { end = "oval", end_size = "medium", end_length = "large" })
 ]
 
-#slide()[
+#section[
   #box(position = { x = inch(0.5), y = inch(0.05), width = inch(12), height = inch(0.35) }, text = { size = pt(10) })[Diamond: lines of 0.5 to 6 points, with small, medium and large heads, and with lengths unlike the widths.]
   #line(from = { x = inch(0.50), y = inch(0.60) }, to = { x = inch(1.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "diamond", end_size = "small" })
   #line(from = { x = inch(2.50), y = inch(0.60) }, to = { x = inch(3.60), y = inch(0.60) }, border = { color = "#1d4ed8", width = pt(0.5) }, arrow = { end = "diamond", end_size = "medium" })

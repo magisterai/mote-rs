@@ -1,5 +1,5 @@
 {
-  "package_sha256": "a2c858fe284500890d0327ec11b3678a949aeb075ccdcd6624920190d175a203",
+  "package_sha256": "5a84bb63d91288b4af7fbc8b3e91ef4610cfcef99262bbadf02aeb8f98d78c09",
   "pages": [
     {
       "height": 540.0,
@@ -220,14 +220,9 @@
           "x": 214.26
         },
         {
-          "baseline": 518.88,
-          "text": "Mote chart defaults",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote chart defaults 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -386,18 +381,13 @@
           "x": 623.49
         },
         {
-          "baseline": 518.88,
-          "text": "Mote chart defaults",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Mote chart defaults 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

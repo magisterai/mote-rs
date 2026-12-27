@@ -47,43 +47,6 @@ pub(crate) fn prepare_box(
     Ok(PreparedBox { bounds, fitted })
 }
 
-/// Plan a document explicitly selected for presentation layout.
-pub fn plan_presentation(
-    document: &Document,
-    measurer: &mut TextMeasurer<'_>,
-) -> Result<DocumentTextPlan, LayoutError> {
-    let deck = Deck::resolve(document, measurer).map_err(LayoutError::Unsupported)?;
-    if crate::presentation::images::elements(&deck)
-        .next()
-        .is_some()
-    {
-        return Err(LayoutError::Unsupported(
-            "presentation images require an asset resolver".into(),
-        ));
-    }
-    plan(
-        document,
-        measurer,
-        deck,
-        &mut crate::media::ImageCatalog::default(),
-    )
-}
-
-pub(crate) fn plan_with_assets(
-    document: &Document,
-    measurer: &mut TextMeasurer<'_>,
-    resolver: &dyn crate::source::AssetResolver,
-    source_name: Option<&std::ffi::OsStr>,
-) -> Result<DocumentTextPlan, LayoutError> {
-    let deck = Deck::resolve(document, measurer).map_err(LayoutError::Unsupported)?;
-    let mut images = crate::media::ImageCatalog::load_selected(
-        crate::presentation::images::elements(&deck),
-        resolver,
-        source_name,
-    );
-    plan(document, measurer, deck, &mut images)
-}
-
 fn plan(
     document: &Document,
     measurer: &mut TextMeasurer<'_>,
@@ -158,15 +121,6 @@ fn plan(
             },
             &mut page,
         )?;
-        for field in slide.metadata.fields(index + 1) {
-            let element = field.native_box([geometry.width, geometry.height], &slide.metadata.text);
-            let prepared = prepare_box(document, &element, &deck.theme, measurer)?;
-            if prepared.fitted.is_cut_off() {
-                deck.warnings
-                    .push(overflow::field_text(field.kind, &slide_path));
-            }
-            page.append_content(prepared.fitted.page);
-        }
         page.operations.push(PageOperation::PopClip);
         pages.push(page);
     }
@@ -187,8 +141,7 @@ pub(crate) fn plan_pages(
     resolver: &dyn crate::source::AssetResolver,
     source_name: Option<&std::ffi::OsStr>,
 ) -> Result<DocumentTextPlan, LayoutError> {
-    let deck = Deck::of_pages(document, parts, numbers, total, measurer)
-        .map_err(LayoutError::Unsupported)?;
+    let deck = Deck::of_pages(document, parts, numbers, total).map_err(LayoutError::Unsupported)?;
     let mut images = crate::media::ImageCatalog::load_selected(
         crate::presentation::images::elements(&deck),
         resolver,

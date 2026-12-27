@@ -53,8 +53,8 @@ usually declares once, as shown in [Styles and defaults](../fundamentals/styles.
 
 ## Inline formatting
 
-The Markdown forms are `**strong**`, `_emphasis_`, `~~struck~~` and
-`` `code` ``. The `#span` directive applies any combination of character
+The Markdown forms are `**strong**`, `*emphasis*` or `_emphasis_`, `~~struck~~`
+and `` `code` ``. They may be nested, as in `*a **strong** word*`. The `#span` directive applies any combination of character
 formatting, and further directives name one formatting each.
 
 ```mote
@@ -68,9 +68,6 @@ capitals.
 The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
 `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
 `false` turns off formatting inherited from a style.
-
-> [!NOTE]
-> A single pair of asterisks gives strong text, as two do; emphasis is written with underscores, as in `_this_`.
 
 ## Breaks and tabs
 

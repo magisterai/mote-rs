@@ -73,7 +73,7 @@ fn the_library_holds_the_definitions_of_the_standard_unchanged() {
 
 fn deck(objects: &str) -> mote::model::Document {
     mote::compile(&format!(
-        "#presentation(width = pt(400), height = pt(300))\n#slide[\n{objects}\n]\n"
+        "#document(body = false, page = {{ width = pt(400), height = pt(300) }})\n#section[\n{objects}\n]\n"
     ))
     .unwrap()
 }
@@ -83,13 +83,7 @@ fn planned(
 ) -> mote::render::Rendered<mote::layout::DocumentTextPlan> {
     let resolver =
         mote::source::FileAssetResolver::new(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
-    mote::render::plan_with_layout(
-        document,
-        &resolver,
-        None,
-        mote::render::LayoutMode::Presentation,
-    )
-    .unwrap()
+    mote::render::plan(document, &resolver, None).unwrap()
 }
 
 fn paths(document: &mote::model::Document) -> Vec<mote::layout::PaintedPath> {

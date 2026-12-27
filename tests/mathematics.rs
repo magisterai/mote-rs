@@ -68,7 +68,7 @@ fn malformed_raw_math_cannot_corrupt_an_office_package() {
         let xml = roxmltree::Document::parse(&parts["word/document.xml"]).unwrap();
         assert!(xml.descendants().any(|node| node.text() == Some(equation)));
         let source = format!(
-            "#presentation()\n#slide[#box(position={{x=pt(0),y=pt(0),width=pt(400),height=pt(100)}})[{source}]]"
+            "#document(body=false,page={{size=\"16:9\"}})\n#section[#box(position={{x=pt(0),y=pt(0),width=pt(400),height=pt(100)}})[{source}]]"
         );
         let document = mote::compile(&source).unwrap();
         let generated = mote::pptx::emit_with_warnings(&document).unwrap();
@@ -244,14 +244,7 @@ fn plan_with_fixture_font(content: &str) -> mote::render::Rendered<mote::layout:
     );
     let name = root.join("fixture.mote");
     let document = mote::compile(&source).unwrap();
-    mote::render::plan_with_layout_and_fonts(
-        &document,
-        &resolver,
-        Some(name.as_os_str()),
-        mote::render::LayoutMode::Document,
-        None,
-    )
-    .unwrap()
+    mote::render::plan_with_fonts(&document, &resolver, Some(name.as_os_str()), None).unwrap()
 }
 
 fn formulas(plan: &mote::layout::DocumentTextPlan) -> Vec<&mote::layout::Formula> {
@@ -305,14 +298,7 @@ fn display_operators_are_larger_than_inline_operators() {
 fn native_equations_without_a_math_font_use_italic_source_text() {
     let document = mote::compile(r"Inline $x^2$.\n\[a+b\]").unwrap();
     let resolver = mote::source::FileAssetResolver::from_current_directory().unwrap();
-    let generated = mote::render::plan_with_layout_and_fonts(
-        &document,
-        &resolver,
-        None,
-        mote::render::LayoutMode::Document,
-        None,
-    )
-    .unwrap();
+    let generated = mote::render::plan_with_fonts(&document, &resolver, None, None).unwrap();
     assert!(
         generated
             .warnings
@@ -342,7 +328,7 @@ fn invalid_xml_characters_fail_before_math_serialization() {
 
 fn presentation_source(content: &str) -> String {
     format!(
-        "#presentation()\n#slide[\n\
+        "#document(body=false,page={{size=\"16:9\"}})\n#section[\n\
          #box(position={{x=pt(20),y=pt(20),width=pt(600),height=pt(200)}})[{content}]\n]"
     )
 }

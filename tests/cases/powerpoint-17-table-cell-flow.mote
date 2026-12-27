@@ -1,10 +1,5 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote presentation table cell flow",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote presentation table cell flow #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 
@@ -24,7 +19,8 @@
 
 #set table(style = "FlowTable")
 
-#slide(notes = "Multiline wrapping, explicit heights, and three vertical alignments should agree across PowerPoint and native output.")[
+#section[
+  #notes[Multiline wrapping, explicit heights, and three vertical alignments should agree across PowerPoint and native output.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Multiline Table Cell Flow]
   ]
@@ -60,7 +56,8 @@ Second line explains the bottom edge.]
   ]
 ]
 
-#slide(notes = "PowerPoint vertical text directions must either match natively or produce an explicit native warning.")[
+#section[
+  #notes[PowerPoint vertical text directions must either match natively or produce an explicit native warning.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Table Text Direction]
   ]

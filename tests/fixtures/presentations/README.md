@@ -1,7 +1,6 @@
 # Presentation model captures
 
-Five sources freeze deck declarations, repeated size/dimension merging, explicit
-slides, positioned boxes, nested text properties, appearance, metadata, typed
+Five sources freeze pages without a body, repeated declarations of the page, positioned boxes, nested text properties, appearance, metadata, typed
 image/table/chart boxes, loose slide content and Lua constructors. Each source
 and independent model capture has a content hash. Specification examples also
 have independently compared models.

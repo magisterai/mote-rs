@@ -1,51 +1,281 @@
 {
-  "presentation": {
-    "properties": {
-      "footer": "Notes deck",
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "slide_number": true,
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      }
-    },
-    "size": {
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      },
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "properties": {
-        "height": {
-          "text": "400pt",
-          "unit": "pt",
-          "value": 400
-        },
-        "width": {
-          "text": "600pt",
-          "unit": "pt",
-          "value": 600
+  "columns": {},
+  "content": [
+    {
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "First note: & "
+            },
+            {
+              "kind": "text",
+              "text": "<"
+            },
+            {
+              "kind": "text",
+              "text": "xml>"
+            }
+          ],
+          "kind": "paragraph"
         }
+      ],
+      "kind": "notes"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "60pt",
+            "unit": "pt",
+            "value": 60.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        },
+        "text": {
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Content"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "60pt",
+            "unit": "pt",
+            "value": 60.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        },
+        "text": {
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Content"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Line one"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Line two "
+            },
+            {
+              "kind": "text",
+              "text": "#"
+            },
+            {
+              "kind": "text",
+              "text": "strong"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "display": "block",
+            "format": "latex",
+            "source": "plain text"
+          },
+          "category": "block",
+          "kind": "math"
+        }
+      ],
+      "kind": "notes"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "60pt",
+            "unit": "pt",
+            "value": 60.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        },
+        "text": {
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Content"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "60pt",
+            "unit": "pt",
+            "value": 60.0
+          },
+          "width": {
+            "text": "300pt",
+            "unit": "pt",
+            "value": 300.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        },
+        "text": {
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Content"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -55,461 +285,440 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
           "category": "block",
-          "attributes": {
-            "notes": "  First note: \u0026 \u003cxml\u003e "
-          },
           "children": [
             {
-              "kind": "box",
               "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "60pt",
-                    "unit": "pt",
-                    "value": 60
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                },
-                "text": {
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
               "children": [
                 {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Content"
-                    }
-                  ]
+                  "kind": "text",
+                  "text": "First note: & "
+                },
+                {
+                  "kind": "text",
+                  "text": "<"
+                },
+                {
+                  "kind": "text",
+                  "text": "xml>"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "notes"
         },
         {
-          "kind": "slide",
-          "category": "block",
           "attributes": {
-            "notes": "   "
+            "position": {
+              "height": {
+                "text": "60pt",
+                "unit": "pt",
+                "value": 60.0
+              },
+              "width": {
+                "text": "300pt",
+                "unit": "pt",
+                "value": 300.0
+              },
+              "x": {
+                "text": "40pt",
+                "unit": "pt",
+                "value": 40.0
+              },
+              "y": {
+                "text": "30pt",
+                "unit": "pt",
+                "value": 30.0
+              }
+            },
+            "text": {
+              "size": {
+                "text": "24pt",
+                "unit": "pt",
+                "value": 24.0
+              }
+            }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "box",
               "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "60pt",
-                    "unit": "pt",
-                    "value": 60
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                },
-                "text": {
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
               "children": [
                 {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Content"
-                    }
-                  ]
+                  "kind": "text",
+                  "text": "Content"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
+        }
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Notes deck "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
+    },
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "60pt",
+                "unit": "pt",
+                "value": 60.0
+              },
+              "width": {
+                "text": "300pt",
+                "unit": "pt",
+                "value": 300.0
+              },
+              "x": {
+                "text": "40pt",
+                "unit": "pt",
+                "value": 40.0
+              },
+              "y": {
+                "text": "30pt",
+                "unit": "pt",
+                "value": 30.0
+              }
+            },
+            "text": {
+              "size": {
+                "text": "24pt",
+                "unit": "pt",
+                "value": 24.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Content"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Notes deck "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
+    },
+    {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Line one"
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Line two "
+                },
+                {
+                  "kind": "text",
+                  "text": "#"
+                },
+                {
+                  "kind": "text",
+                  "text": "strong"
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "attributes": {
+                "display": "block",
+                "format": "latex",
+                "source": "plain text"
+              },
+              "category": "block",
+              "kind": "math"
+            }
+          ],
+          "kind": "notes"
         },
         {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "notes": "Line one\nLine two #strong[plain text]"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "60pt",
-                    "unit": "pt",
-                    "value": 60
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                },
-                "text": {
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Content"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "60pt",
-                    "unit": "pt",
-                    "value": 60
-                  },
-                  "width": {
-                    "text": "300pt",
-                    "unit": "pt",
-                    "value": 300
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                },
-                "text": {
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Content"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "notes": "  First note: \u0026 \u003cxml\u003e "
-      },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "60pt",
                 "unit": "pt",
-                "value": 60
+                "value": 60.0
               },
               "width": {
                 "text": "300pt",
                 "unit": "pt",
-                "value": 300
+                "value": 300.0
               },
               "x": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             },
             "text": {
               "size": {
                 "text": "24pt",
                 "unit": "pt",
-                "value": 24
+                "value": 24.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Content"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Notes deck "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "notes": "   "
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "60pt",
+                "unit": "pt",
+                "value": 60.0
+              },
+              "width": {
+                "text": "300pt",
+                "unit": "pt",
+                "value": 300.0
+              },
+              "x": {
+                "text": "40pt",
+                "unit": "pt",
+                "value": 40.0
+              },
+              "y": {
+                "text": "30pt",
+                "unit": "pt",
+                "value": 30.0
+              }
+            },
+            "text": {
+              "size": {
+                "text": "24pt",
+                "unit": "pt",
+                "value": 24.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Content"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Notes deck "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
       },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
-          "attributes": {
-            "position": {
-              "height": {
-                "text": "60pt",
-                "unit": "pt",
-                "value": 60
-              },
-              "width": {
-                "text": "300pt",
-                "unit": "pt",
-                "value": 300
-              },
-              "x": {
-                "text": "40pt",
-                "unit": "pt",
-                "value": 40
-              },
-              "y": {
-                "text": "30pt",
-                "unit": "pt",
-                "value": 30
-              }
-            },
-            "text": {
-              "size": {
-                "text": "24pt",
-                "unit": "pt",
-                "value": 24
-              }
-            }
-          },
-          "children": [
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Content"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "notes": "Line one\nLine two #strong[plain text]"
-      },
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
-          "attributes": {
-            "position": {
-              "height": {
-                "text": "60pt",
-                "unit": "pt",
-                "value": 60
-              },
-              "width": {
-                "text": "300pt",
-                "unit": "pt",
-                "value": 300
-              },
-              "x": {
-                "text": "40pt",
-                "unit": "pt",
-                "value": 40
-              },
-              "y": {
-                "text": "30pt",
-                "unit": "pt",
-                "value": 30
-              }
-            },
-            "text": {
-              "size": {
-                "text": "24pt",
-                "unit": "pt",
-                "value": 24
-              }
-            }
-          },
-          "children": [
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Content"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
-          "attributes": {
-            "position": {
-              "height": {
-                "text": "60pt",
-                "unit": "pt",
-                "value": 60
-              },
-              "width": {
-                "text": "300pt",
-                "unit": "pt",
-                "value": 300
-              },
-              "x": {
-                "text": "40pt",
-                "unit": "pt",
-                "value": 40
-              },
-              "y": {
-                "text": "30pt",
-                "unit": "pt",
-                "value": 30
-              }
-            },
-            "text": {
-              "size": {
-                "text": "24pt",
-                "unit": "pt",
-                "value": 24
-              }
-            }
-          },
-          "children": [
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Content"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

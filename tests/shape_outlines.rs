@@ -15,7 +15,7 @@ fn shape(arguments: &str) -> String {
 }
 
 fn slide(objects: &str) -> String {
-    format!("#presentation(size = \"wide\")\n#slide[\n{objects}\n]\n")
+    format!("#document(body = false, page = {{ size = \"16:9\" }})\n#section[\n{objects}\n]\n")
 }
 
 fn refusal(source: &str) -> String {

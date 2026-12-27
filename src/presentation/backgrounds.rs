@@ -1,4 +1,4 @@
-//! A slide override replaces the complete inherited background value.
+//! The background of a page without a body.
 use crate::{
     model::{Document, Element, ElementKind, Properties, Value},
     properties::text,
@@ -13,10 +13,13 @@ impl Background {
         self.color.is_some() || self.image.is_some()
     }
     pub fn resolve(document: &Document, slide: &Element) -> Self {
-        let value = slide
-            .attributes
-            .get("background")
-            .or_else(|| document.presentation.properties.get("background"));
+        let (value, source_name) = match slide.attributes.get("background") {
+            Some(value) => (Some(value), &slide.source_name),
+            None => (
+                document.properties.get("background"),
+                &document.background_source_name,
+            ),
+        };
         let mut result = Self {
             color: None,
             image: None,
@@ -29,18 +32,11 @@ impl Background {
             if !source.is_empty() {
                 result.image = Some(Element {
                     source_location: slide.source_location.clone(),
-                    source_name: if slide.attributes.contains_key("background") {
-                        slide.source_name.clone()
-                    } else {
-                        document.presentation.background_source_name.clone()
-                    },
+                    source_name: source_name.clone(),
                     kind: ElementKind::Image,
                     attributes: Properties::from([
                         ("src".into(), Value::String(source)),
-                        (
-                            "alt".into(),
-                            Value::String("presentation background".into()),
-                        ),
+                        ("alt".into(), Value::String("background".into())),
                     ]),
                     children: Vec::new(),
                 });

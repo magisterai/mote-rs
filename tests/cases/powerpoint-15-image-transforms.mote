@@ -1,14 +1,10 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote presentation image geometry",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote presentation image geometry #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 
-#slide(notes = "The same asymmetric image exposes fit, crop, and flip differences without relying on subjective photography.")[
+#section[
+  #notes[The same asymmetric image exposes fit, crop, and flip differences without relying on subjective photography.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Image Fit, Crop, And Flip]
   ]
@@ -36,7 +32,8 @@
   ]
 ]
 
-#slide(notes = "Rotation, effects, border, and hyperlink should remain attached to the same picture geometry.")[
+#section[
+  #notes[Rotation, effects, border, and hyperlink should remain attached to the same picture geometry.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Rotation, Effects, And Link Geometry]
   ]

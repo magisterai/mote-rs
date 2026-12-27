@@ -31,7 +31,10 @@ pub(super) fn write(
         &chart,
         &charts::drawingml::Options {
             part_number: number,
-            font: crate::layout::charts::presentation_font(document, theme).into(),
+            font: crate::presentation::font_name(
+                document,
+                crate::layout::charts::presentation_font(document, theme),
+            ),
             text_color: theme.colors[0].clone(),
             axis_label_color: charts::axis_label_color(&theme.colors[0]),
         },

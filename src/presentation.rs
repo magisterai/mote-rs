@@ -1,12 +1,9 @@
-//! Resolved deck geometry and defaults shared by editable and native slides.
+//! Resolved pages without a body, shared by editable and native output.
 pub(crate) mod animation;
-pub(crate) mod automatic;
 pub(crate) mod backgrounds;
-pub(crate) mod fields;
 pub(crate) mod images;
 pub(crate) mod layouts;
 pub(crate) mod pages;
-mod segmentation;
 mod simplified;
 pub(crate) mod stacks;
 pub(crate) mod support;
@@ -17,11 +14,13 @@ use crate::{
     properties::{object, text},
 };
 
+/// The font of a slide where nothing states another.
+pub(crate) const BODY_FONT: &str = "Aptos";
+
 pub(crate) struct Deck {
     pub slides: Vec<Slide>,
     pub width: i64,
     pub height: i64,
-    pub size_type: &'static str,
     pub theme: Theme,
     pub warnings: Vec<String>,
     /// The time in seconds at which the slides are rendered. Without one a
@@ -32,51 +31,39 @@ pub(crate) struct Slide {
     pub element: Element,
     /// The width and the height of the page.
     pub size: [i64; 2],
-    /// The area in which a page without a body stacks what has no place.
-    area: Option<[i64; 4]>,
+    /// The area in which the page stacks what has no place.
+    area: [i64; 4],
     /// The header and the footer, with the edge of the page to which each is
     /// next and its distance from the edge.
     stories: Vec<Story>,
+    /// Whether the last object of the page is its footer.
+    has_footer: bool,
     pub background: backgrounds::Background,
-    pub metadata: fields::SlideMetadata,
+    /// What is said while the page is shown.
+    pub notes: String,
 }
-/// The size of the slides of a declared deck, and the name of the size in PPTX.
-#[derive(Clone, Copy)]
-struct DeckSize {
-    width: i64,
-    height: i64,
-    name: &'static str,
-}
-const WIDE: DeckSize = DeckSize {
-    width: 12192000,
-    height: 6858000,
-    name: "screen16x9",
-};
-fn deck_size(presentation: &crate::model::Presentation) -> Result<DeckSize, String> {
-    let dimension = |name: &str| {
-        presentation
-            .dimensions
-            .get(name)
-            .map(|value| units(Some(value)).ok_or_else(|| format!("invalid presentation {name}")))
-            .transpose()
-    };
-    let size = match (dimension("width")?, dimension("height")?) {
-        (Some(width), Some(height)) => DeckSize {
-            width,
-            height,
-            name: "custom",
-        },
-        _ if text(&presentation.properties, "size") == "standard" => DeckSize {
-            width: 9144000,
-            height: 6858000,
-            name: "screen4x3",
-        },
-        _ => WIDE,
-    };
-    if size.width <= 0 || size.height <= 0 {
-        return Err("presentation dimensions must be positive".into());
+impl Slide {
+    /// The title that the section of the page states, unless a heading of the
+    /// page shows it.
+    pub fn hidden_title(&self) -> Option<String> {
+        let stated = text(&self.element.attributes, "title");
+        let is_shown = |title: &Element| crate::tables::plain_text(&title.children) == stated;
+        (!stated.trim().is_empty() && !title(&self.element).is_some_and(is_shown)).then_some(stated)
     }
-    Ok(size)
+
+    /// The placeholder of PowerPoint that an object of the page is: the title,
+    /// which the outline and a screen reader state, or the footer.
+    pub fn placeholder(&self, object: &Element) -> Option<&'static str> {
+        let is = |other: Option<&Element>| other.is_some_and(|other| std::ptr::eq(other, object));
+        if is(title(&self.element)) && self.hidden_title().is_none() {
+            return Some(r#"type="title""#);
+        }
+        let last = match self.element.children.last() {
+            Some(crate::model::Content::Element(last)) => Some(last),
+            _ => None,
+        };
+        (self.has_footer && is(last)).then_some(r#"type="ftr" sz="quarter" idx="11""#)
+    }
 }
 /// A header or a footer of a slide.
 pub(crate) struct Story {
@@ -90,37 +77,29 @@ pub(crate) struct Story {
 struct Draft {
     element: Element,
     size: [i64; 2],
-    /// The area in which loose content is stacked as it stands. Without one,
-    /// the content is divided among frames in which its text shrinks.
-    area: Option<[i64; 4]>,
+    area: [i64; 4],
 }
 impl Deck {
-    /// Resolves the slides of a source: its pages without a body, or else what
-    /// its boundaries divide into slides.
+    /// Resolves the slides of a presentation: the pages of a document without a body.
     pub fn resolve(
         document: &Document,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<Self, String> {
-        match pages::parts(document) {
-            Some(parts) if !pages::is_deck(document) => {
-                let count = parts.iter().filter(|part| part.body == Some(false)).count();
-                let numbers: Vec<_> = (1..=count).collect();
-                let mut deck = Self::of_pages(document, &parts, &numbers, count, measurer)?;
-                deck.add_stories(document, &parts, measurer)?;
-                if parts.iter().any(|part| part.body != Some(false)) {
-                    deck.warnings
-                        .push("the text of the document is left out of the presentation".into());
-                }
-                let sizes = deck.slides.iter().map(|slide| slide.size);
-                if sizes.clone().any(|size| size != [deck.width, deck.height]) {
-                    deck.warnings.push(
-                        "a presentation has one page size, and takes that of its first page".into(),
-                    );
-                }
-                Ok(deck)
-            }
-            _ => Self::of_segments(document, measurer),
+        let parts = pages::parts(document).unwrap_or_default();
+        let count = parts.iter().filter(|part| part.body == Some(false)).count();
+        let numbers: Vec<_> = (1..=count).collect();
+        let mut deck = Self::of_pages(document, &parts, &numbers, count)?;
+        deck.add_stories(document, &parts, measurer)?;
+        if count < parts.len() {
+            deck.warnings
+                .push("the text of the document is left out of the presentation".into());
         }
+        let is_first_size = |slide: &Slide| slide.size == [deck.width, deck.height];
+        if !deck.slides.iter().all(is_first_size) {
+            deck.warnings
+                .push("a presentation has one page size, and takes that of its first page".into());
+        }
+        Ok(deck)
     }
 
     /// Gives the slides the headers and the footers of their pages, which the
@@ -173,7 +152,6 @@ impl Deck {
         parts: &[crate::model::Section],
         numbers: &[usize],
         total: usize,
-        measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<Self, String> {
         let mut drafts = Vec::new();
         for part in parts.iter().filter(|part| part.body == Some(false)) {
@@ -190,18 +168,21 @@ impl Deck {
                 None,
                 &Default::default(),
             );
+            let [Some(width), Some(height)] = [geometry.width, geometry.height].map(|value| {
+                units(Some(&Value::Length {
+                    value,
+                    unit: crate::model::Unit::Point,
+                }))
+            }) else {
+                return Err("the page size exceeds the range of drawing units".into());
+            };
             drafts.push(Draft {
                 element,
-                size: [geometry.width, geometry.height]
-                    .map(|points| (points * 12700.0).round() as i64),
-                area: Some(pages::area(&geometry)),
+                size: [width, height],
+                area: pages::area(&geometry),
             });
         }
-        let theme = if pages::is_deck(document) {
-            Theme::resolve(document)
-        } else {
-            Theme::of_styles(document)
-        };
+        let theme = Theme::of_styles(document);
         let is_deck = pages::parts(document)
             .is_some_and(|parts| parts.iter().all(|part| part.body == Some(false)));
         let warnings = if is_deck {
@@ -209,63 +190,14 @@ impl Deck {
         } else {
             Vec::new()
         };
-        Self::build(document, theme, drafts, "custom", warnings, measurer)
-    }
-
-    fn of_segments(
-        document: &Document,
-        measurer: &mut crate::measurement::TextMeasurer<'_>,
-    ) -> Result<Self, String> {
-        let properties = &document.presentation.properties;
-        let DeckSize {
-            width,
-            height,
-            name: size_type,
-        } = deck_size(&document.presentation)?;
-        let mut warnings = Vec::new();
-        for name in properties.keys() {
-            if ![
-                "size",
-                "width",
-                "height",
-                "background",
-                "theme",
-                "footer",
-                "date",
-                "slide_number",
-                "render_at",
-                "field_text",
-            ]
-            .contains(&name.as_str())
-            {
-                warnings.push(format!(
-                    "presentation.{name} is retained without an output effect"
-                ));
-            }
-        }
-        let mut slides = segmentation::slides(&document.content);
-        if slides.is_empty() {
-            slides.push(pages::blank(Vec::new()));
-        }
-        let draft = |element| Draft {
-            element,
-            size: [width, height],
-            area: None,
-        };
-        let drafts = slides.into_iter().map(draft).collect();
-        warnings.extend(support::document_warnings(document));
-        warnings.extend(support::style_warnings(document));
-        let theme = Theme::resolve(document);
-        Self::build(document, theme, drafts, size_type, warnings, measurer)
+        Self::build(document, theme, drafts, warnings)
     }
 
     fn build(
         document: &Document,
         theme: Theme,
         drafts: Vec<Draft>,
-        size_type: &'static str,
         mut warnings: Vec<String>,
-        measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<Self, String> {
         let mut places = Vec::new();
         let mut slides = Vec::new();
@@ -277,36 +209,29 @@ impl Deck {
             area,
         } in drafts
         {
-            pages::take_notes(&mut element);
+            let notes = pages::take_notes(&mut element);
             simplified::simplify(&mut element.children, &anchors, &mut simplifications);
-            let layouts = layouts::Layouts::resolve(&document.presentation, size)?;
+            let layouts = layouts::Layouts::resolve(&document.layouts, size)?;
             if let Some(resolved) = layouts.apply(&element)? {
                 element = resolved;
-            } else if area.is_none() {
-                element.children = automatic::elements(&element.children, size, |chart, size| {
-                    crate::layout::charts::automatic_frame_fits(
-                        document, chart, &theme, size, measurer,
-                    )
-                    .map_err(|error| error.to_string())
-                })?;
             }
             images::contain_by_default(&mut element.children);
             slides.push(element);
-            places.push((size, area));
+            places.push((size, area, notes));
         }
         warnings.extend(simplifications);
         warnings.extend(support::slide_warnings(&slides));
-        let today = fields::current_date(document, &slides, &mut warnings);
         let [width, height] = places
             .first()
-            .map_or([12192000, 6858000], |(size, _)| *size);
+            .map_or([12192000, 6858000], |(size, ..)| *size);
         Ok(Self {
             slides: slides
                 .into_iter()
                 .zip(places)
-                .map(|(element, (size, area))| Slide {
-                    metadata: fields::SlideMetadata::resolve(document, &element, &today),
+                .map(|(element, (size, area, notes))| Slide {
                     background: backgrounds::Background::resolve(document, &element),
+                    notes,
+                    has_footer: false,
                     element,
                     size,
                     area,
@@ -315,7 +240,6 @@ impl Deck {
                 .collect(),
             width,
             height,
-            size_type,
             theme,
             warnings,
             time: document.time,
@@ -346,24 +270,22 @@ impl Deck {
                 !matches!(node, crate::model::Content::Element(object)
                     if crate::drawings::lies_behind(object))
             });
-            if let Some(area) = slide.area {
-                content = stacks::page(content, area, &mut measures, &mut self.warnings)?;
-                for mut story in std::mem::take(&mut slide.stories) {
-                    let [left, _, width, _] = area;
-                    let height =
-                        stacks::fit_height(&mut story.text, [left, 0, width], &mut measures)?;
-                    let own = measures.baselines(&story.text)?;
-                    let own = if story.is_header {
-                        own.first()
-                    } else {
-                        own.last()
-                    };
-                    let own = own.copied().unwrap_or(story.baseline);
-                    let top = ((story.baseline - own) * 12700.0).round() as i64;
-                    let bounds = stacks::position([left, top, width, height]);
-                    story.text.attributes.insert("position".into(), bounds);
-                    content.push(crate::model::Content::Element(story.text));
-                }
+            content = stacks::page(content, slide.area, &mut measures, &mut self.warnings)?;
+            for mut story in std::mem::take(&mut slide.stories) {
+                let [left, _, width, _] = slide.area;
+                let height = stacks::fit_height(&mut story.text, [left, 0, width], &mut measures)?;
+                let own = measures.baselines(&story.text)?;
+                let own = if story.is_header {
+                    own.first()
+                } else {
+                    own.last()
+                };
+                let own = own.copied().unwrap_or(story.baseline);
+                let top = ((story.baseline - own) * 12700.0).round() as i64;
+                let bounds = stacks::position([left, top, width, height]);
+                story.text.attributes.insert("position".into(), bounds);
+                content.push(crate::model::Content::Element(story.text));
+                slide.has_footer = !story.is_header;
             }
             slide.element.children = stacks::elements(content, &mut measures, &mut self.warnings)?;
         }
@@ -375,10 +297,7 @@ impl Deck {
 /// that holds a heading and nothing else.
 pub(crate) fn title(slide: &Element) -> Option<&Element> {
     let is_title = |element: &&Element| {
-        let mut content = element
-            .children
-            .iter()
-            .filter(|node| automatic::meaningful(node));
+        let mut content = element.children.iter().filter(|node| node.is_meaningful());
         let is_heading = content.next().is_some_and(is_heading) && content.next().is_none();
         element.kind == ElementKind::Box
             && (is_heading || text(&element.attributes, "name") == "title")
@@ -465,7 +384,6 @@ pub(crate) fn font_name(document: &Document, name: &str) -> String {
         .unwrap_or_else(|| name.into())
 }
 pub(crate) struct Theme {
-    pub name: String,
     pub colors: [String; 12],
     pub heading: String,
     pub body: String,
@@ -509,14 +427,12 @@ impl Theme {
         theme.heading = styled(font, "", "Heading1").measurement.font;
         theme.body = normal.measurement.font;
         theme.colors[0] = normal.color;
+        let link = styled("", "", "Hyperlink").color;
+        if !link.is_empty() {
+            theme.colors[10] = link;
+        }
         theme.size = Some(normal.measurement.size_points).filter(|size| *size > 0.0);
         theme
-    }
-
-    /// The background that the theme gives every page, unless it is the white of
-    /// the paper.
-    pub(crate) fn stated_background(&self) -> Option<&String> {
-        Some(&self.colors[1]).filter(|color| !color.eq_ignore_ascii_case("FFFFFF"))
     }
 
     pub(crate) fn apply_chart_palette(&self, chart: &mut crate::charts::Chart) {
@@ -530,16 +446,16 @@ impl Theme {
         chart.colors = colors;
     }
 
+    /// The colors of every presentation, and the fonts that a document declares.
     fn resolve(document: &Document) -> Self {
         let mut theme = Self {
-            name: "Mote".into(),
             colors: [
                 "111827", "FFFFFF", "1F2937", "F9FAFB", "2563EB", "059669", "D97706", "DC2626",
                 "7C3AED", "0891B2", "2563EB", "7C3AED",
             ]
             .map(str::to_owned),
             heading: "Aptos Display".into(),
-            body: "Aptos".into(),
+            body: BODY_FONT.into(),
             size: None,
         };
         let declared = |names: &[&str]| {
@@ -558,49 +474,6 @@ impl Theme {
                 (!name.is_empty()).then(|| font_name(document, &name))
             })
             .unwrap_or(theme.body);
-        if let Some(properties) = object(&document.presentation.properties, "theme") {
-            let name = text(properties, "name");
-            if !name.is_empty() {
-                theme.name = name;
-            }
-            if let Some(colors) = object(properties, "colors") {
-                for (index, names) in [
-                    vec!["dark1", "text"],
-                    vec!["light1", "background"],
-                    vec!["dark2"],
-                    vec!["light2"],
-                    vec!["accent1"],
-                    vec!["accent2"],
-                    vec!["accent3"],
-                    vec!["accent4"],
-                    vec!["accent5"],
-                    vec!["accent6"],
-                    vec!["hyperlink", "hlink"],
-                    vec!["followed_hyperlink", "fol_hlink"],
-                ]
-                .iter()
-                .enumerate()
-                {
-                    if let Some(color) = names.iter().find_map(|name| color(colors.get(*name))) {
-                        theme.colors[index] = color;
-                    }
-                }
-            }
-            if let Some(fonts) = object(properties, "fonts") {
-                for (names, target) in [
-                    (["heading", "major"], &mut theme.heading),
-                    (["body", "minor"], &mut theme.body),
-                ] {
-                    if let Some(name) = names
-                        .iter()
-                        .map(|name| text(fonts, name))
-                        .find(|name| !name.is_empty())
-                    {
-                        *target = font_name(document, &name);
-                    }
-                }
-            }
-        }
         theme
     }
 }

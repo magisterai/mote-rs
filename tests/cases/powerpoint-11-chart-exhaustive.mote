@@ -1,28 +1,9 @@
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
 
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote exhaustive chart check",
-  date = false,
-  slide_number = true,
-  theme = {
-    name = "Mote Exhaustive Charts",
-    colors = {
-      background = "#f8fafc",
-      text = "#111827",
-      accent1 = "#2563eb",
-      accent2 = "#059669",
-      accent3 = "#d97706",
-      accent4 = "#dc2626",
-      accent5 = "#7c3aed",
-      accent6 = "#0891b2",
-      hyperlink = "#2563eb"
-    },
-    fonts = { heading = "display", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#style(name = "Normal", run = { color = "#111827" })
+#footer[Mote exhaustive chart check #page_number()]
 
 #let(
   revenue_data = json("data/chart_revenue.json"),
@@ -42,7 +23,8 @@
   }
 )
 
-#slide(notes = "Baseline column chart: JSON data, axes, labels, plot-area styling, gridlines, gap width, and chart-area styling.")[
+#section[
+  #notes[Baseline column chart: JSON data, axes, labels, plot-area styling, gridlines, gap width, and chart-area styling.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Column Chart: JSON, Labels, Styling]
   ]
@@ -69,7 +51,8 @@
   ]
 ]
 
-#slide(notes = "Line chart with three series, top legend, gridlines, no labels, and marker/line visibility.")[
+#section[
+  #notes[Line chart with three series, top legend, gridlines, no labels, and marker/line visibility.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Line Chart: Series And Markers]
   ]
@@ -98,7 +81,8 @@
   ]
 ]
 
-#slide(notes = "Horizontal bar chart from a literal category and series data set.")[
+#section[
+  #notes[Horizontal bar chart from a literal category and series data set.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Bar Chart: Literal Data]
   ]
@@ -123,7 +107,8 @@
   ]
 ]
 
-#slide(notes = "Second literal data set, with a right-side legend.")[
+#section[
+  #notes[Second literal data set, with a right-side legend.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Column Chart: Second Data Set]
   ]
@@ -147,7 +132,8 @@
   ]
 ]
 
-#slide(notes = "Stacked and area variants exercise the common additional Office chart families.")[
+#section[
+  #notes[Stacked and area variants exercise the common additional Office chart families.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Stacked And Area Variants]
   ]
@@ -184,7 +170,8 @@
   ]
 ]
 
-#slide(notes = "Pie and doughnut charts share one slide. The doughnut chart intentionally requests a label position that PPTX suppresses for compatibility.")[
+#section[
+  #notes[Pie and doughnut charts share one slide. The doughnut chart intentionally requests a label position that PPTX suppresses for compatibility.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Pie And Doughnut]
   ]
@@ -222,7 +209,8 @@
   ]
 ]
 
-#slide(notes = "Four compact charts on one slide exercise multiple chart parts and label-position variants.")[
+#section[
+  #notes[Four compact charts on one slide exercise multiple chart parts and label-position variants.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Compact Label Matrix]
   ]
@@ -244,7 +232,8 @@
   ]
 ]
 
-#slide(notes = "Signed column and line charts verify zero-crossing axes, negative geometry, labels, and editable workbook values.")[
+#section[
+  #notes[Signed column and line charts verify zero-crossing axes, negative geometry, labels, and editable workbook values.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Signed Values And Zero Axes]
   ]
@@ -288,7 +277,8 @@
   ]
 ]
 
-#slide(notes = "Percent-stacked columns and bars cover both orientations. The horizontal chart also pressures long category labels and a three-series legend in a compact frame.")[
+#section[
+  #notes[Percent-stacked columns and bars cover both orientations. The horizontal chart also pressures long category labels and a three-series legend in a compact frame.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Percent-Stacked Columns And Bars]
   ]
@@ -335,7 +325,8 @@
   ]
 ]
 
-#slide(notes = "Stacked and percent-stacked area charts complete the supported area family with multiple series, legends, axes, and editable workbook data.")[
+#section[
+  #notes[Stacked and percent-stacked area charts complete the supported area family with multiple series, legends, axes, and editable workbook data.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.65) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Stacked Area Variants]
   ]

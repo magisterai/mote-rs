@@ -7,8 +7,9 @@ use crate::{
 };
 use mote::{
     evaluation::EvaluationOptions,
+    layout::DocumentTextPlan,
     model::Document,
-    render::{self, LayoutMode, PngOptions},
+    render::{self, PngOptions, RenderError, Rendered},
     source::{CachingAssetResolver, FileAssetResolver},
 };
 use std::{
@@ -46,8 +47,8 @@ impl Format {
 struct Sample {
     name: &'static str,
     formats: &'static [Format],
-    /// The first layout is primary: it also lays out the PDF download.
-    previews: &'static [(LayoutMode, usize)],
+    /// The first format is primary: the PDF download has its pages.
+    previews: &'static [(Format, usize)],
 }
 
 /// Pure Markdown alone is rendered in both layouts, to show one source serving
@@ -56,37 +57,37 @@ const SAMPLES: [Sample; 7] = [
     Sample {
         name: "plain",
         formats: &[Format::Docx, Format::Pptx],
-        previews: &[(LayoutMode::Document, 1), (LayoutMode::Presentation, 1)],
+        previews: &[(Format::Docx, 1), (Format::Pptx, 1)],
     },
     Sample {
         name: "defaults",
         formats: &[Format::Docx],
-        previews: &[(LayoutMode::Document, 1)],
+        previews: &[(Format::Docx, 1)],
     },
     Sample {
         name: "directives",
         formats: &[Format::Docx],
-        previews: &[(LayoutMode::Document, 1)],
+        previews: &[(Format::Docx, 1)],
     },
     Sample {
         name: "chart",
         formats: &[Format::Docx],
-        previews: &[(LayoutMode::Document, 1)],
+        previews: &[(Format::Docx, 1)],
     },
     Sample {
         name: "lua",
         formats: &[Format::Docx],
-        previews: &[(LayoutMode::Document, 1)],
+        previews: &[(Format::Docx, 1)],
     },
     Sample {
         name: "report",
         formats: &[Format::Docx, Format::Pdf],
-        previews: &[(LayoutMode::Document, 1)],
+        previews: &[(Format::Docx, 1)],
     },
     Sample {
         name: "deck",
         formats: &[Format::Pptx, Format::Pdf],
-        previews: &[(LayoutMode::Presentation, 4)],
+        previews: &[(Format::Pptx, 4)],
     },
 ];
 
@@ -105,7 +106,7 @@ impl Sample {
     fn slides(&self) -> usize {
         self.previews
             .iter()
-            .find(|(layout, _)| *layout == LayoutMode::Presentation)
+            .find(|(format, _)| *format == Format::Pptx)
             .map_or(1, |(_, pages)| *pages)
     }
     /// Pure Markdown deliberately uses the engine's fallback font outlines, and
@@ -179,8 +180,8 @@ impl Generation<'_> {
                 (package.bytes, package.warnings)
             }
             Format::Pdf => {
-                let layout = self.sample.previews[0].0;
-                let plan = render::plan_with_layout(&self.document, self.resolver, None, layout)
+                let plan = self
+                    .plan(self.sample.previews[0].0)
                     .map_err(|error| failure(&error))?;
                 let pdf = render::paint_pdf(&plan.output).map_err(|error| failure(&error))?;
                 (pdf, plan.warnings)
@@ -191,6 +192,15 @@ impl Generation<'_> {
             self.verify(format, &bytes)?;
         }
         Ok(bytes)
+    }
+    /// Plans the pages that a package of the format holds.
+    fn plan(&self, format: Format) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+        let fonts = mote::measurement::SystemFontResolver::new();
+        let plan = match format {
+            Format::Pptx => render::plan_slides,
+            _ => render::plan_with_fonts,
+        };
+        plan(&self.document, self.resolver, None, Some(&fonts))
     }
     fn verify(&self, format: Format, bytes: &[u8]) -> Result<(), String> {
         let name = format!("{}.{}", self.sample.name, format.extension());
@@ -229,10 +239,9 @@ impl Generation<'_> {
                 .join("\n"))
         }
     }
-    fn previews(&mut self, layout: LayoutMode, pages: usize) -> Result<Vec<Vec<u8>>, String> {
+    fn previews(&mut self, format: Format, pages: usize) -> Result<Vec<Vec<u8>>, String> {
         let failure = |error: &dyn std::fmt::Display| format!("{} png: {error}", self.sample.name);
-        let plan = render::plan_with_layout(&self.document, self.resolver, None, layout)
-            .map_err(|error| failure(&error))?;
+        let plan = self.plan(format).map_err(|error| failure(&error))?;
         let raster = render::paint_png(
             &plan.output,
             &PngOptions {
@@ -266,7 +275,7 @@ pub(crate) fn run(mut arguments: Arguments) -> Outcome {
     let sources = repository.join("readme/examples");
     let downloads = repository.join("readme/downloads");
     let images = repository.join("readme/images");
-    let files = FileAssetResolver::new(&sources).map_err(|error| error.to_string())?;
+    let files = FileAssetResolver::unconfined(&sources).map_err(|error| error.to_string())?;
     let resolver = CachingAssetResolver::new(&files);
     let mut publications: Vec<(PathBuf, Vec<u8>)> = Vec::new();
     let mut warnings = BTreeSet::new();

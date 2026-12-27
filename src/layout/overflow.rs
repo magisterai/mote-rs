@@ -1,5 +1,5 @@
 //! Warnings for text that its frame cuts off.
-use crate::{model::Element, presentation::fields::FieldKind, properties::text as property_text};
+use crate::{model::Element, properties::text as property_text};
 
 /// Describes a slide object by its path, followed by its name where it has
 /// one.
@@ -48,19 +48,6 @@ pub(crate) fn frame_text(described: &str, fit: &str) -> String {
             "the text of {described} exceeds its frame; set text.fit = \"shrink\" or enlarge the frame"
         )
     }
-}
-
-/// The warning for a footer, a date or a slide number that the native frame
-/// of the field cuts off.
-pub(crate) fn field_text(kind: FieldKind, slide_path: &str) -> String {
-    let name = match kind {
-        FieldKind::Footer => "footer",
-        FieldKind::Date { .. } => "date",
-        FieldKind::SlideNumber => "slide number",
-    };
-    format!(
-        "the {name} of {slide_path} exceeds its frame; shorten the text or reduce field_text.size"
-    )
 }
 
 /// The warning for a slide table whose rows, grown to hold their text, pass

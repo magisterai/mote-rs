@@ -1,288 +1,260 @@
 {
-  "presentation": {
-    "properties": {
-      "date": "October 30, 2026",
-      "footer": "Standard layout",
-      "size": "standard",
-      "slide_number": true
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 1,
-                "marker": "#"
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Automatic title"
-                }
-              ]
-            },
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "A paragraph with "
-                },
-                {
-                  "kind": "strong",
-                  "category": "inline",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "bold"
-                    }
-                  ]
-                },
-                {
-                  "kind": "text",
-                  "text": ", "
-                },
-                {
-                  "kind": "emphasis",
-                  "category": "inline",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "emphasis"
-                    }
-                  ]
-                },
-                {
-                  "kind": "text",
-                  "text": " and a "
-                },
-                {
-                  "kind": "link",
-                  "category": "inline",
-                  "attributes": {
-                    "url": "https://example.com"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "link"
-                    }
-                  ]
-                },
-                {
-                  "kind": "text",
-                  "text": "."
-                }
-              ]
-            },
-            {
-              "kind": "list",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "list_item",
-                  "category": "block",
-                  "attributes": {
-                    "marker": "-"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "First item"
-                    }
-                  ]
-                },
-                {
-                  "kind": "list_item",
-                  "category": "block",
-                  "attributes": {
-                    "marker": "-"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Second item"
-                    },
-                    {
-                      "kind": "text",
-                      "text": " "
-                    },
-                    {
-                      "kind": "list",
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "list_item",
-                          "category": "block",
-                          "attributes": {
-                            "marker": "-"
-                          },
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Nested item"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "blockquote",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A quotation follows the list."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 2,
-                "marker": "#"
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "A second-level leading heading"
-                }
-              ]
-            },
-            {
-              "kind": "list",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "list_item",
-                  "category": "block",
-                  "attributes": {
-                    "checked": true,
-                    "marker": "- [x]"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Finished task"
-                    }
-                  ]
-                },
-                {
-                  "kind": "list_item",
-                  "category": "block",
-                  "attributes": {
-                    "checked": false,
-                    "marker": "- [ ]"
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Pending task"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "A final paragraph."
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
+      "attributes": {
+        "level": 1.0,
+        "marker": "#"
+      },
       "category": "block",
       "children": [
         {
-          "kind": "heading",
-          "category": "block",
+          "kind": "text",
+          "text": "Automatic title"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "A paragraph with "
+        },
+        {
+          "category": "inline",
+          "children": [
+            {
+              "kind": "text",
+              "text": "bold"
+            }
+          ],
+          "kind": "strong"
+        },
+        {
+          "kind": "text",
+          "text": ", "
+        },
+        {
+          "category": "inline",
+          "children": [
+            {
+              "kind": "text",
+              "text": "emphasis"
+            }
+          ],
+          "kind": "emphasis"
+        },
+        {
+          "kind": "text",
+          "text": " and a "
+        },
+        {
           "attributes": {
-            "level": 1,
+            "url": "https://example.com"
+          },
+          "category": "inline",
+          "children": [
+            {
+              "kind": "text",
+              "text": "link"
+            }
+          ],
+          "kind": "link"
+        },
+        {
+          "kind": "text",
+          "text": "."
+        }
+      ],
+      "kind": "paragraph"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "marker": "-"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "First item"
+            }
+          ],
+          "kind": "list_item"
+        },
+        {
+          "attributes": {
+            "marker": "-"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Second item"
+            },
+            {
+              "kind": "text",
+              "text": " "
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "marker": "-"
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Nested item"
+                    }
+                  ],
+                  "kind": "list_item"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "list_item"
+        }
+      ],
+      "kind": "list"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A quotation follows the list."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "blockquote"
+    },
+    {
+      "attributes": {
+        "level": 2.0,
+        "marker": "#"
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "A second-level leading heading"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "checked": true,
+            "marker": "- [x]"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Finished task"
+            }
+          ],
+          "kind": "list_item"
+        },
+        {
+          "attributes": {
+            "checked": false,
+            "marker": "- [ ]"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Pending task"
+            }
+          ],
+          "kind": "list_item"
+        }
+      ],
+      "kind": "list"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "A final paragraph."
+        }
+      ],
+      "kind": "paragraph"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0,
             "marker": "#"
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Automatic title"
             }
-          ]
+          ],
+          "kind": "heading"
         },
         {
-          "kind": "paragraph",
           "category": "block",
           "children": [
             {
@@ -290,75 +262,74 @@
               "text": "A paragraph with "
             },
             {
-              "kind": "strong",
               "category": "inline",
               "children": [
                 {
                   "kind": "text",
                   "text": "bold"
                 }
-              ]
+              ],
+              "kind": "strong"
             },
             {
               "kind": "text",
               "text": ", "
             },
             {
-              "kind": "emphasis",
               "category": "inline",
               "children": [
                 {
                   "kind": "text",
                   "text": "emphasis"
                 }
-              ]
+              ],
+              "kind": "emphasis"
             },
             {
               "kind": "text",
               "text": " and a "
             },
             {
-              "kind": "link",
-              "category": "inline",
               "attributes": {
                 "url": "https://example.com"
               },
+              "category": "inline",
               "children": [
                 {
                   "kind": "text",
                   "text": "link"
                 }
-              ]
+              ],
+              "kind": "link"
             },
             {
               "kind": "text",
               "text": "."
             }
-          ]
+          ],
+          "kind": "paragraph"
         },
         {
-          "kind": "list",
           "category": "block",
           "children": [
             {
-              "kind": "list_item",
-              "category": "block",
               "attributes": {
                 "marker": "-"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "First item"
                 }
-              ]
+              ],
+              "kind": "list_item"
             },
             {
-              "kind": "list_item",
-              "category": "block",
               "attributes": {
                 "marker": "-"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
@@ -369,109 +340,164 @@
                   "text": " "
                 },
                 {
-                  "kind": "list",
                   "category": "block",
                   "children": [
                     {
-                      "kind": "list_item",
-                      "category": "block",
                       "attributes": {
                         "marker": "-"
                       },
+                      "category": "block",
                       "children": [
                         {
                           "kind": "text",
                           "text": "Nested item"
                         }
-                      ]
+                      ],
+                      "kind": "list_item"
                     }
-                  ]
+                  ],
+                  "kind": "list"
                 }
-              ]
+              ],
+              "kind": "list_item"
             }
-          ]
+          ],
+          "kind": "list"
         },
         {
-          "kind": "blockquote",
           "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "A quotation follows the list."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "blockquote"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Standard layout October 30, 2026 "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "heading",
-          "category": "block",
           "attributes": {
-            "level": 2,
+            "level": 2.0,
             "marker": "#"
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "A second-level leading heading"
             }
-          ]
+          ],
+          "kind": "heading"
         },
         {
-          "kind": "list",
           "category": "block",
           "children": [
             {
-              "kind": "list_item",
-              "category": "block",
               "attributes": {
                 "checked": true,
                 "marker": "- [x]"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Finished task"
                 }
-              ]
+              ],
+              "kind": "list_item"
             },
             {
-              "kind": "list_item",
-              "category": "block",
               "attributes": {
                 "checked": false,
                 "marker": "- [ ]"
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Pending task"
                 }
-              ]
+              ],
+              "kind": "list_item"
             }
-          ]
+          ],
+          "kind": "list"
         },
         {
-          "kind": "paragraph",
           "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "A final paragraph."
             }
-          ]
+          ],
+          "kind": "paragraph"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Standard layout October 30, 2026 "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

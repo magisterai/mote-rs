@@ -565,37 +565,6 @@
       "model": "formatting-attributes-14"
     },
     {
-      "example": "presentation-layouts/1",
-      "model": "presentation-layouts-1"
-    },
-    {
-      "example": "presentation-layouts/2",
-      "model": "presentation-layouts-2"
-    },
-    {
-      "example": "presentation-layouts/3",
-      "model": "presentation-layouts-3"
-    },
-    {
-      "example": "presentation-layouts/4",
-      "model": "presentation-layouts-4"
-    },
-    {
-      "example": "presentation-layouts/5",
-      "model": "presentation-layouts-5",
-      "lua": true
-    },
-    {
-      "example": "presentation-layouts/6",
-      "diagnostic": "missing required slot",
-      "invalid": "A slide must supply every required slot."
-    },
-    {
-      "example": "presentation-layouts/7",
-      "diagnostic": "cycle",
-      "invalid": "Layout inheritance cannot contain a cycle."
-    },
-    {
       "example": "semantic-formatting/1",
       "model": "semantic-formatting/1"
     },
@@ -682,39 +651,6 @@
       "model": "document-defaults"
     },
     {
-      "example": "presentations/1",
-      "model": "presentations-1"
-    },
-    {
-      "example": "presentations/2",
-      "model": "presentations-2"
-    },
-    {
-      "example": "presentations/3",
-      "model": "presentation-example-1"
-    },
-    {
-      "example": "presentations/4",
-      "model": "presentation-example-2"
-    },
-    {
-      "example": "presentations/5",
-      "lua": true,
-      "model": "presentation-example-3"
-    },
-    {
-      "example": "presentations/6",
-      "model": "presentations-6"
-    },
-    {
-      "example": "presentations/7",
-      "model": "presentations-groups"
-    },
-    {
-      "example": "presentations/8",
-      "model": "presentations-animation"
-    },
-    {
       "example": "flow-breaks/1",
       "model": "flow-breaks-1"
     },
@@ -753,6 +689,52 @@
       "model": "sections-and-stories"
     },
     {
+      "example": "presentations/1",
+      "model": "presentations-1"
+    },
+    {
+      "example": "presentations/2",
+      "model": "presentations-2"
+    },
+    {
+      "example": "presentations/4",
+      "model": "presentations-4"
+    },
+    {
+      "example": "presentations/5",
+      "model": "presentations-5"
+    },
+    {
+      "example": "presentations/6",
+      "model": "presentations-6"
+    },
+    {
+      "example": "presentation-layouts/1",
+      "model": "presentation-layouts-1"
+    },
+    {
+      "example": "presentation-layouts/2",
+      "model": "presentation-layouts-2"
+    },
+    {
+      "example": "presentation-layouts/3",
+      "model": "presentation-layouts-3"
+    },
+    {
+      "example": "presentation-layouts/4",
+      "model": "presentation-layouts-4"
+    },
+    {
+      "example": "presentation-layouts/6",
+      "diagnostic": "missing required slot",
+      "invalid": "A slide must supply every required slot."
+    },
+    {
+      "example": "presentation-layouts/7",
+      "diagnostic": "cycle",
+      "invalid": "Layout inheritance cannot contain a cycle."
+    },
+    {
       "example": "pages/1",
       "model": "pages-1"
     },
@@ -771,6 +753,20 @@
     {
       "example": "pages/5",
       "model": "pages-5"
+    },
+    {
+      "example": "pages/6",
+      "model": "pages-6"
+    },
+    {
+      "example": "presentations/3",
+      "model": "presentations-3",
+      "lua": true
+    },
+    {
+      "example": "presentation-layouts/5",
+      "model": "presentation-layouts-5",
+      "lua": true
     }
   ],
   "models": {
@@ -8886,841 +8882,6 @@
         }
       ]
     },
-    "presentation-example-1": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "name": "Opening"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "width": {
-                    "text": "8in",
-                    "unit": "in",
-                    "value": 8.0
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "y": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Quarterly review"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2.0
-                  },
-                  "width": {
-                    "text": "8in",
-                    "unit": "in",
-                    "value": 8.0
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "y": {
-                    "text": "2.3in",
-                    "unit": "in",
-                    "value": 2.3
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Revenue increased by "
-                    },
-                    {
-                      "attributes": {
-                        "bold": true,
-                        "color": "#2563eb"
-                      },
-                      "category": "inline",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "12%"
-                        }
-                      ],
-                      "kind": "span"
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "background": "#ffffff",
-          "size": "wide"
-        },
-        "size": {
-          "properties": {
-            "size": "wide"
-          }
-        }
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "name": "Opening"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "position": {
-                      "height": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "width": {
-                        "text": "8in",
-                        "unit": "in",
-                        "value": 8.0
-                      },
-                      "x": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "y": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Quarterly review"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "position": {
-                      "height": {
-                        "text": "2in",
-                        "unit": "in",
-                        "value": 2.0
-                      },
-                      "width": {
-                        "text": "8in",
-                        "unit": "in",
-                        "value": 8.0
-                      },
-                      "x": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "y": {
-                        "text": "2.3in",
-                        "unit": "in",
-                        "value": 2.3
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Revenue increased by "
-                        },
-                        {
-                          "attributes": {
-                            "bold": true,
-                            "color": "#2563eb"
-                          },
-                          "category": "inline",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "12%"
-                            }
-                          ],
-                          "kind": "span"
-                        },
-                        {
-                          "kind": "text",
-                          "text": "."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-example-2": {
-      "columns": {},
-      "content": [
-        {
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "fill": "#f8fafc",
-                "margin": {
-                  "left": {
-                    "text": "12pt",
-                    "unit": "pt",
-                    "value": 12.0
-                  },
-                  "right": {
-                    "text": "12pt",
-                    "unit": "pt",
-                    "value": 12.0
-                  }
-                },
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2.0
-                  },
-                  "width": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6.0
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  }
-                },
-                "text": {
-                  "alignment": "center",
-                  "fit": "shrink",
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24.0
-                  }
-                },
-                "vertical_alignment": "center"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A positioned message."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "fill": "#f8fafc",
-                    "margin": {
-                      "left": {
-                        "text": "12pt",
-                        "unit": "pt",
-                        "value": 12.0
-                      },
-                      "right": {
-                        "text": "12pt",
-                        "unit": "pt",
-                        "value": 12.0
-                      }
-                    },
-                    "position": {
-                      "height": {
-                        "text": "2in",
-                        "unit": "in",
-                        "value": 2.0
-                      },
-                      "width": {
-                        "text": "6in",
-                        "unit": "in",
-                        "value": 6.0
-                      },
-                      "x": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      },
-                      "y": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      }
-                    },
-                    "text": {
-                      "alignment": "center",
-                      "fit": "shrink",
-                      "size": {
-                        "text": "24pt",
-                        "unit": "pt",
-                        "value": 24.0
-                      }
-                    },
-                    "vertical_alignment": "center"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "A positioned message."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-example-3": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "name": "Generated"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2.0
-                  },
-                  "width": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6.0
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "From Lua"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "size": "standard"
-        },
-        "size": {
-          "properties": {
-            "size": "standard"
-          }
-        }
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "name": "Generated"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "position": {
-                      "height": {
-                        "text": "2in",
-                        "unit": "in",
-                        "value": 2.0
-                      },
-                      "width": {
-                        "text": "6in",
-                        "unit": "in",
-                        "value": 6.0
-                      },
-                      "x": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      },
-                      "y": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "From Lua"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentations-1": {
-      "columns": {},
-      "content": [
-        {
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "level": 1.0
-              },
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Quarterly review"
-                }
-              ],
-              "kind": "heading"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Revenue increased by "
-                },
-                {
-                  "attributes": {
-                    "bold": true
-                  },
-                  "category": "inline",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "12%"
-                    }
-                  ],
-                  "kind": "span"
-                },
-                {
-                  "kind": "text",
-                  "text": "."
-                }
-              ],
-              "kind": "paragraph"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "marker": "-"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Expanded into two markets."
-                    }
-                  ],
-                  "kind": "list_item"
-                },
-                {
-                  "attributes": {
-                    "marker": "-"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Improved customer retention."
-                    }
-                  ],
-                  "kind": "list_item"
-                }
-              ],
-              "kind": "list"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "size": "standard"
-        },
-        "size": {
-          "properties": {
-            "size": "standard"
-          }
-        }
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Quarterly review"
-                    }
-                  ],
-                  "kind": "heading"
-                },
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Revenue increased by "
-                    },
-                    {
-                      "attributes": {
-                        "bold": true
-                      },
-                      "category": "inline",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "12%"
-                        }
-                      ],
-                      "kind": "span"
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ],
-                  "kind": "paragraph"
-                },
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Expanded into two markets."
-                        }
-                      ],
-                      "kind": "list_item"
-                    },
-                    {
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Improved customer retention."
-                        }
-                      ],
-                      "kind": "list_item"
-                    }
-                  ],
-                  "kind": "list"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentations-2": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "level": 1.0,
-            "marker": "#"
-          },
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "First slide"
-            }
-          ],
-          "kind": "heading"
-        },
-        {
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "A short introduction."
-            }
-          ],
-          "kind": "paragraph"
-        },
-        {
-          "category": "block",
-          "kind": "divider"
-        },
-        {
-          "attributes": {
-            "level": 2.0,
-            "marker": "#"
-          },
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "Second slide"
-            }
-          ],
-          "kind": "heading"
-        },
-        {
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "The divider started this slide."
-            }
-          ],
-          "kind": "paragraph"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "level": 1.0,
-                "marker": "#"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "First slide"
-                }
-              ],
-              "kind": "heading"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "A short introduction."
-                }
-              ],
-              "kind": "paragraph"
-            },
-            {
-              "category": "block",
-              "kind": "divider"
-            },
-            {
-              "attributes": {
-                "level": 2.0,
-                "marker": "#"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Second slide"
-                }
-              ],
-              "kind": "heading"
-            },
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "The divider started this slide."
-                }
-              ],
-              "kind": "paragraph"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
     "formatting-attributes-14": {
       "columns": {},
       "content": [
@@ -9798,642 +8959,6 @@
                 }
               ],
               "kind": "list"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-layouts-1": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "layout": "two_column"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "slot": "title"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Quarterly review"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "slot": "left"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Revenue increased by 12%."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "slot": "right"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Customer retention improved."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "size": "wide"
-        },
-        "size": {
-          "properties": {
-            "size": "wide"
-          }
-        }
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "layout": "two_column"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "slot": "title"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Quarterly review"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "slot": "left"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Revenue increased by 12%."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "slot": "right"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Customer retention improved."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-layouts-2": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "layout": "title_and_content"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "fill": "#eff6ff",
-                "slot": "content",
-                "text": {
-                  "size": {
-                    "text": "22pt",
-                    "unit": "pt",
-                    "value": 22.0
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A styled content frame."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "slot": "title"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Summary"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "layout": "title_and_content"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "fill": "#eff6ff",
-                    "slot": "content",
-                    "text": {
-                      "size": {
-                        "text": "22pt",
-                        "unit": "pt",
-                        "value": 22.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "A styled content frame."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "slot": "title"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Summary"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-layouts-3": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "layout": "report"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "slot": "title"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Quarterly report"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "slot": "content"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Revenue increased by 12%."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "size": "standard"
-        },
-        "size": {
-          "properties": {
-            "size": "standard"
-          }
-        }
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "layout": "report"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "slot": "title"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Quarterly report"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "slot": "content"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Revenue increased by 12%."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-layouts-4": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "layout": "opening"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "slot": "title"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Annual review"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "layout": "opening"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "slot": "title"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Annual review"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentation-layouts-5": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "layout": "summary"
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "slot": "title"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "level": 1.0
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Summary"
-                    }
-                  ],
-                  "kind": "heading"
-                }
-              ],
-              "kind": "box"
-            },
-            {
-              "attributes": {
-                "slot": "content"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A reusable layout declared through Lua."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "layout": "summary"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "slot": "title"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "level": 1.0
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Summary"
-                        }
-                      ],
-                      "kind": "heading"
-                    }
-                  ],
-                  "kind": "box"
-                },
-                {
-                  "attributes": {
-                    "slot": "content"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "A reusable layout declared through Lua."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
             }
           ],
           "footer_properties": {},
@@ -11974,368 +10499,6 @@
         }
       ]
     },
-    "presentations-groups": {
-      "columns": {},
-      "content": [
-        {
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "name": "Card"
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "fill": "#dcfce7",
-                    "kind": "round_rect",
-                    "position": {
-                      "height": {
-                        "text": "2in",
-                        "unit": "in",
-                        "value": 2.0
-                      },
-                      "width": {
-                        "text": "4in",
-                        "unit": "in",
-                        "value": 4.0
-                      },
-                      "x": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "y": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "kind": "shape"
-                },
-                {
-                  "attributes": {
-                    "position": {
-                      "height": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "width": {
-                        "text": "3.6in",
-                        "unit": "in",
-                        "value": 3.6
-                      },
-                      "x": {
-                        "text": "1.2in",
-                        "unit": "in",
-                        "value": 1.2
-                      },
-                      "y": {
-                        "text": "1.2in",
-                        "unit": "in",
-                        "value": 1.2
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "A caption on the card."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "group"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "name": "Card"
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "attributes": {
-                        "fill": "#dcfce7",
-                        "kind": "round_rect",
-                        "position": {
-                          "height": {
-                            "text": "2in",
-                            "unit": "in",
-                            "value": 2.0
-                          },
-                          "width": {
-                            "text": "4in",
-                            "unit": "in",
-                            "value": 4.0
-                          },
-                          "x": {
-                            "text": "1in",
-                            "unit": "in",
-                            "value": 1.0
-                          },
-                          "y": {
-                            "text": "1in",
-                            "unit": "in",
-                            "value": 1.0
-                          }
-                        }
-                      },
-                      "category": "block",
-                      "kind": "shape"
-                    },
-                    {
-                      "attributes": {
-                        "position": {
-                          "height": {
-                            "text": "1in",
-                            "unit": "in",
-                            "value": 1.0
-                          },
-                          "width": {
-                            "text": "3.6in",
-                            "unit": "in",
-                            "value": 3.6
-                          },
-                          "x": {
-                            "text": "1.2in",
-                            "unit": "in",
-                            "value": 1.2
-                          },
-                          "y": {
-                            "text": "1.2in",
-                            "unit": "in",
-                            "value": 1.2
-                          }
-                        }
-                      },
-                      "category": "block",
-                      "children": [
-                        {
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "A caption on the card."
-                            }
-                          ],
-                          "kind": "paragraph"
-                        }
-                      ],
-                      "kind": "box"
-                    }
-                  ],
-                  "kind": "group"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
-    "presentations-animation": {
-      "columns": {},
-      "content": [
-        {
-          "attributes": {
-            "duration": 3.0
-          },
-          "category": "block",
-          "children": [
-            {
-              "attributes": {
-                "animate": [
-                  {
-                    "duration": 1.0,
-                    "effect": "fade_in"
-                  },
-                  {
-                    "by": {
-                      "x": {
-                        "text": "4in",
-                        "unit": "in",
-                        "value": 4.0
-                      }
-                    },
-                    "duration": 2.0,
-                    "easing": "ease_in_out",
-                    "effect": "move",
-                    "start": 1.0
-                  }
-                ],
-                "fill": "#2563eb",
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "width": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2.0
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "y": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Seconds: "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "1.5"
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "shape"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "presentation": {
-        "properties": {
-          "render_at": 1.5
-        },
-        "size": {}
-      },
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "attributes": {
-                "duration": 3.0
-              },
-              "category": "block",
-              "children": [
-                {
-                  "attributes": {
-                    "animate": [
-                      {
-                        "duration": 1.0,
-                        "effect": "fade_in"
-                      },
-                      {
-                        "by": {
-                          "x": {
-                            "text": "4in",
-                            "unit": "in",
-                            "value": 4.0
-                          }
-                        },
-                        "duration": 2.0,
-                        "easing": "ease_in_out",
-                        "effect": "move",
-                        "start": 1.0
-                      }
-                    ],
-                    "fill": "#2563eb",
-                    "position": {
-                      "height": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "width": {
-                        "text": "2in",
-                        "unit": "in",
-                        "value": 2.0
-                      },
-                      "x": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "y": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Seconds: "
-                        },
-                        {
-                          "kind": "text",
-                          "text": "1.5"
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "shape"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
     "drawings-connection": {
       "columns": {},
       "content": [
@@ -13068,138 +11231,6 @@
       "margin": {},
       "page": {}
     },
-    "presentations-6": {
-      "columns": {},
-      "content": [
-        {
-          "category": "block",
-          "children": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Loose text."
-                }
-              ],
-              "kind": "paragraph"
-            },
-            {
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1.0
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4.0
-                  },
-                  "x": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  },
-                  "y": {
-                    "text": "0in",
-                    "unit": "in",
-                    "value": 0.0
-                  }
-                }
-              },
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Positioned text."
-                    }
-                  ],
-                  "kind": "paragraph"
-                }
-              ],
-              "kind": "box"
-            }
-          ],
-          "kind": "slide"
-        }
-      ],
-      "margin": {},
-      "page": {},
-      "sections": [
-        {
-          "columns": {},
-          "content": [
-            {
-              "category": "block",
-              "children": [
-                {
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Loose text."
-                    }
-                  ],
-                  "kind": "paragraph"
-                },
-                {
-                  "attributes": {
-                    "position": {
-                      "height": {
-                        "text": "1in",
-                        "unit": "in",
-                        "value": 1.0
-                      },
-                      "width": {
-                        "text": "4in",
-                        "unit": "in",
-                        "value": 4.0
-                      },
-                      "x": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      },
-                      "y": {
-                        "text": "0in",
-                        "unit": "in",
-                        "value": 0.0
-                      }
-                    }
-                  },
-                  "category": "block",
-                  "children": [
-                    {
-                      "category": "block",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Positioned text."
-                        }
-                      ],
-                      "kind": "paragraph"
-                    }
-                  ],
-                  "kind": "box"
-                }
-              ],
-              "kind": "slide"
-            }
-          ],
-          "footer_properties": {},
-          "header_properties": {},
-          "margin": {},
-          "page": {},
-          "page_numbering": {},
-          "section_properties": {}
-        }
-      ]
-    },
     "flow-breaks-example-2": {
       "columns": {},
       "content": [
@@ -13270,6 +11301,1339 @@
           "margin": {},
           "page": {},
           "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-1": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "8in",
+                "unit": "in",
+                "value": 8.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Quarterly review"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "width": {
+                "text": "8in",
+                "unit": "in",
+                "value": 8.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "2.3in",
+                "unit": "in",
+                "value": 2.3
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Revenue increased by "
+                },
+                {
+                  "attributes": {
+                    "bold": true,
+                    "color": "#2563eb"
+                  },
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "12%"
+                    }
+                  ],
+                  "kind": "span"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "document": {
+        "background": "#ffffff",
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "8in",
+                    "unit": "in",
+                    "value": 8.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Quarterly review"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "width": {
+                    "text": "8in",
+                    "unit": "in",
+                    "value": 8.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "2.3in",
+                    "unit": "in",
+                    "value": 2.3
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Revenue increased by "
+                    },
+                    {
+                      "attributes": {
+                        "bold": true,
+                        "color": "#2563eb"
+                      },
+                      "category": "inline",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "12%"
+                        }
+                      ],
+                      "kind": "span"
+                    },
+                    {
+                      "kind": "text",
+                      "text": "."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
+          "page_numbering": {},
+          "properties": {
+            "title": "Opening"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-2": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "fill": "#f8fafc",
+            "margin": {
+              "left": {
+                "text": "12pt",
+                "unit": "pt",
+                "value": 12.0
+              },
+              "right": {
+                "text": "12pt",
+                "unit": "pt",
+                "value": 12.0
+              }
+            },
+            "position": {
+              "height": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "width": {
+                "text": "6in",
+                "unit": "in",
+                "value": 6.0
+              },
+              "x": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              },
+              "y": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              }
+            },
+            "text": {
+              "alignment": "center",
+              "fit": "shrink",
+              "size": {
+                "text": "24pt",
+                "unit": "pt",
+                "value": 24.0
+              }
+            },
+            "vertical_alignment": "center"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "A positioned message."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "fill": "#f8fafc",
+                "margin": {
+                  "left": {
+                    "text": "12pt",
+                    "unit": "pt",
+                    "value": 12.0
+                  },
+                  "right": {
+                    "text": "12pt",
+                    "unit": "pt",
+                    "value": 12.0
+                  }
+                },
+                "position": {
+                  "height": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "width": {
+                    "text": "6in",
+                    "unit": "in",
+                    "value": 6.0
+                  },
+                  "x": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  },
+                  "y": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  }
+                },
+                "text": {
+                  "alignment": "center",
+                  "fit": "shrink",
+                  "size": {
+                    "text": "24pt",
+                    "unit": "pt",
+                    "value": 24.0
+                  }
+                },
+                "vertical_alignment": "center"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A positioned message."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-4": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Loose text."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "4in",
+                "unit": "in",
+                "value": 4.0
+              },
+              "x": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              },
+              "y": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Positioned text."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Loose text."
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  },
+                  "x": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  },
+                  "y": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Positioned text."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-5": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "name": "Card"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "fill": "#dcfce7",
+                "kind": "round_rect",
+                "position": {
+                  "height": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "width": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "3.6in",
+                    "unit": "in",
+                    "value": 3.6
+                  },
+                  "x": {
+                    "text": "1.2in",
+                    "unit": "in",
+                    "value": 1.2
+                  },
+                  "y": {
+                    "text": "1.2in",
+                    "unit": "in",
+                    "value": 1.2
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A caption on the card."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "kind": "group"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "name": "Card"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "fill": "#dcfce7",
+                    "kind": "round_rect",
+                    "position": {
+                      "height": {
+                        "text": "2in",
+                        "unit": "in",
+                        "value": 2.0
+                      },
+                      "width": {
+                        "text": "4in",
+                        "unit": "in",
+                        "value": 4.0
+                      },
+                      "x": {
+                        "text": "1in",
+                        "unit": "in",
+                        "value": 1.0
+                      },
+                      "y": {
+                        "text": "1in",
+                        "unit": "in",
+                        "value": 1.0
+                      }
+                    }
+                  },
+                  "category": "block",
+                  "kind": "shape"
+                },
+                {
+                  "attributes": {
+                    "position": {
+                      "height": {
+                        "text": "1in",
+                        "unit": "in",
+                        "value": 1.0
+                      },
+                      "width": {
+                        "text": "3.6in",
+                        "unit": "in",
+                        "value": 3.6
+                      },
+                      "x": {
+                        "text": "1.2in",
+                        "unit": "in",
+                        "value": 1.2
+                      },
+                      "y": {
+                        "text": "1.2in",
+                        "unit": "in",
+                        "value": 1.2
+                      }
+                    }
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "A caption on the card."
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "box"
+                }
+              ],
+              "kind": "group"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-6": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "animate": [
+              {
+                "duration": 1.0,
+                "effect": "fade_in"
+              },
+              {
+                "by": {
+                  "x": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  }
+                },
+                "duration": 2.0,
+                "easing": "ease_in_out",
+                "effect": "move",
+                "start": 1.0
+              }
+            ],
+            "fill": "#2563eb",
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Seconds: "
+                },
+                {
+                  "kind": "text",
+                  "text": "0"
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "shape"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "animate": [
+                  {
+                    "duration": 1.0,
+                    "effect": "fade_in"
+                  },
+                  {
+                    "by": {
+                      "x": {
+                        "text": "4in",
+                        "unit": "in",
+                        "value": 4.0
+                      }
+                    },
+                    "duration": 2.0,
+                    "easing": "ease_in_out",
+                    "effect": "move",
+                    "start": 1.0
+                  }
+                ],
+                "fill": "#2563eb",
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Seconds: "
+                    },
+                    {
+                      "kind": "text",
+                      "text": "0"
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "shape"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
+          "page_numbering": {},
+          "properties": {
+            "duration": 3.0
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentation-layouts-1": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "slot": "title"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Quarterly review"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "slot": "left"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Revenue increased by 12%."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "slot": "right"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Customer retention improved."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "slot": "title"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Quarterly review"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "slot": "left"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Revenue increased by 12%."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "slot": "right"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Customer retention improved."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
+          "page_numbering": {},
+          "properties": {
+            "layout": "two_column"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentation-layouts-2": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "fill": "#eff6ff",
+            "slot": "content",
+            "text": {
+              "size": {
+                "text": "22pt",
+                "unit": "pt",
+                "value": 22.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "A styled content frame."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "slot": "title"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Summary"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "fill": "#eff6ff",
+                "slot": "content",
+                "text": {
+                  "size": {
+                    "text": "22pt",
+                    "unit": "pt",
+                    "value": 22.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A styled content frame."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "slot": "title"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Summary"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false,
+            "layout": "title_and_content"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentation-layouts-3": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "slot": "title"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Quarterly report"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "slot": "content"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Revenue increased by 12%."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "4:3"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "slot": "title"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Quarterly report"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "slot": "content"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Revenue increased by 12%."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "4:3"
+            }
+          },
+          "page_numbering": {},
+          "properties": {
+            "layout": "report"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentation-layouts-4": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "slot": "title"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Annual review"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "slot": "title"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Annual review"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false,
+            "layout": "opening"
+          },
           "section_properties": {}
         }
       ]
@@ -13914,6 +13278,47 @@
       "content": [
         {
           "attributes": {
+            "alt": "The regions",
+            "src": "map.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "alt": "The regions",
+                "src": "map.png"
+              },
+              "category": "block",
+              "kind": "image"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false,
+            "title": "Results by region"
+          },
+          "section_properties": {}
+        }
+      ]
+    },
+    "pages-6": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
             "level": 1.0,
             "marker": "#"
           },
@@ -13940,7 +13345,7 @@
               "kind": "paragraph"
             }
           ],
-          "kind": "speaker_notes"
+          "kind": "notes"
         }
       ],
       "document": {
@@ -13987,7 +13392,7 @@
                   "kind": "paragraph"
                 }
               ],
-              "kind": "speaker_notes"
+              "kind": "notes"
             }
           ],
           "footer_properties": {},
@@ -13999,6 +13404,215 @@
             }
           },
           "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentations-3": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "2in",
+                "unit": "in",
+                "value": 2.0
+              },
+              "width": {
+                "text": "6in",
+                "unit": "in",
+                "value": 6.0
+              },
+              "x": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              },
+              "y": {
+                "text": "0in",
+                "unit": "in",
+                "value": 0.0
+              }
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "From Lua"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "document": {
+        "body": false,
+        "page": {
+          "size": "16:9"
+        }
+      },
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "position": {
+                  "height": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "width": {
+                    "text": "6in",
+                    "unit": "in",
+                    "value": 6.0
+                  },
+                  "x": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  },
+                  "y": {
+                    "text": "0in",
+                    "unit": "in",
+                    "value": 0.0
+                  }
+                }
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "From Lua"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {
+            "properties": {
+              "size": "16:9"
+            }
+          },
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "presentation-layouts-5": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "slot": "title"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Summary"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "kind": "box"
+        },
+        {
+          "attributes": {
+            "slot": "content"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "A reusable layout declared through Lua."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "slot": "title"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "level": 1.0
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Summary"
+                    }
+                  ],
+                  "kind": "heading"
+                }
+              ],
+              "kind": "box"
+            },
+            {
+              "attributes": {
+                "slot": "content"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A reusable layout declared through Lua."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "box"
+            }
+          ],
+          "explicit": true,
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "properties": {
+            "body": false,
+            "layout": "summary"
+          },
           "section_properties": {}
         }
       ]

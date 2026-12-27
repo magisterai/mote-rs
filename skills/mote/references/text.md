@@ -41,7 +41,7 @@ ending within a paragraph supplies a space. A heading is written in Markdown as
 
 ## Inline formatting
 
-The Markdown forms are `**strong**` (or `*strong*`), `_emphasis_`, `~~struck~~`
+The Markdown forms are `**strong**`, `*emphasis*` or `_emphasis_`, `~~struck~~`
 and `` `code` ``. A `#span` applies any combination of character formatting.
 
 ```mote
@@ -77,7 +77,5 @@ does, and `#break(type = "column")` begins a new column.
 
 ## Limits
 
-- A single asterisk pair produces strong text, not emphasis; emphasis requires
-  underscores.
 - A font that is not installed is substituted in PDF and PNG output; DOCX
   retains the name, and Word substitutes it in turn.

@@ -114,6 +114,7 @@ pub fn emit_with_fonts(
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
+    let document = &*crate::presentation::pages::with_font(document);
     diagnostics::begin();
     let styles = styles::Styles::new(document)?;
     let font_table = fonts::write_table(document)?;
@@ -121,7 +122,6 @@ pub fn emit_with_fonts(
     let mut state = document::DocumentState::default();
     state.resources.warnings = diagnostics::collect(document);
     state.resources.anchors = crate::references::Catalog::build(document);
-    state.resources.images = crate::media::ImageCatalog::load(document, resolver, source_name);
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
@@ -129,6 +129,7 @@ pub fn emit_with_fonts(
     let whole = crate::presentation::pages::sections(document);
     let divided = crate::presentation::pages::parts(document);
     let parts = divided.as_deref().unwrap_or(&whole);
+    state.resources.images = crate::media::ImageCatalog::load(parts, resolver, source_name);
     let backdrops = crate::presentation::pages::backdrops(document, parts);
     let stated: Vec<_> = backdrops.iter().flatten().cloned().collect();
     let mut planned = None;

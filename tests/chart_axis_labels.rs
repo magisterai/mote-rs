@@ -156,7 +156,7 @@ fn chart_text_size_sets_every_label_and_leaves_the_titles() {
     for kind in ["column", "bar", "line", "pie", "stacked_column", "doughnut"] {
         for (argument, expected) in [("", 9.0), (",text={size=pt(14)}", 14.0)] {
             let source = format!(
-                "#presentation(size='wide')\n#slide[#box(position={{x=pt(40),y=pt(40),width=pt(640),height=pt(400)}})[#chart(kind='{kind}',title='Totals',legend='bottom',data_labels=true,axis={{category={{title='Regions'}},value={{title='Units'}}}},data={{categories={{'North','South','East'}},series={{{{name='First',values={{4,7,5}}}},{{name='Second',values={{6,3,8}}}}}}}}{argument})]]"
+                "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(40),y=pt(40),width=pt(640),height=pt(400)}})[#chart(kind='{kind}',title='Totals',legend='bottom',data_labels=true,axis={{category={{title='Regions'}},value={{title='Units'}}}},data={{categories={{'North','South','East'}},series={{{{name='First',values={{4,7,5}}}},{{name='Second',values={{6,3,8}}}}}}}}{argument})]]"
             );
             let document = mote::compile(&source).unwrap();
             let planned = render::plan(&document, &resolver, None).unwrap();
@@ -206,7 +206,7 @@ fn large_column_chart_labels_stay_clear_and_inside_the_chart_frame() {
     let frame = [40.0, 40.0, 640.0, 400.0];
     for legend in ["bottom", "top", "right", "left"] {
         let source = format!(
-            "#presentation(size='wide')\n#slide[#box(position={{x=pt(40),y=pt(40),width=pt(640),height=pt(400)}})[#chart(kind='column',title='Totals',legend='{legend}',data_labels=true,text={{size=pt(16)}},axis={{category={{title='Regions'}},value={{title='Units'}}}},data={{categories={{'North','South','East','West'}},series={{{{name='First',values={{40,70,50,96}}}},{{name='Second',values={{60,30,98,45}}}}}}}})]]"
+            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(40),y=pt(40),width=pt(640),height=pt(400)}})[#chart(kind='column',title='Totals',legend='{legend}',data_labels=true,text={{size=pt(16)}},axis={{category={{title='Regions'}},value={{title='Units'}}}},data={{categories={{'North','South','East','West'}},series={{{{name='First',values={{40,70,50,96}}}},{{name='Second',values={{60,30,98,45}}}}}}}})]]"
         );
         let document = mote::compile(&source).unwrap();
         let planned = render::plan(&document, &resolver, None).unwrap();
@@ -555,7 +555,7 @@ fn a_label_reduced_below_the_chart_text_size_is_reported_once_for_its_chart() {
 
     let slide = |categories: &str| {
         format!(
-            "#presentation(size='wide')\n#slide[#box(position={{x=pt(40),y=pt(40),width=pt(300),height=pt(200)}})[{}]]",
+            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(40),y=pt(40),width=pt(300),height=pt(200)}})[{}]]",
             chart(categories, "")
         )
     };
@@ -735,7 +735,7 @@ fn default_ticks_of_small_whole_values_are_even_and_a_stated_range_replaces_them
     let resolver = FileAssetResolver::new(".").unwrap();
     let ticks = |arguments: &str| {
         let source = format!(
-            "#presentation(size='wide')\n#slide[#box(position={{x=pt(400),y=pt(120),width=pt(480),height=pt(360)}})[#chart(kind='line',title='Outputs',data_labels={{value=true,position='top'}},plot_area={{border=true}},data={{categories={{'PPTX','PDF','PNG'}},series={{{{name='Objects',values={{8,8,8}}}}}}}}{arguments})]]"
+            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(400),y=pt(120),width=pt(480),height=pt(360)}})[#chart(kind='line',title='Outputs',data_labels={{value=true,position='top'}},plot_area={{border=true}},data={{categories={{'PPTX','PDF','PNG'}},series={{{{name='Objects',values={{8,8,8}}}}}}}}{arguments})]]"
         );
         let planned = render::plan(&mote::compile(&source).unwrap(), &resolver, None).unwrap();
         let page = &planned.output.pages[0];

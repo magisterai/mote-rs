@@ -95,9 +95,7 @@ impl Examples {
     /// Renders one example. A failure is recorded as a problem of the site,
     /// and the example is then shown without output.
     pub fn render(&mut self, name: &str, lua: bool, source: &str) -> Rendered {
-        let slides = ["#presentation", "#document(body = false"]
-            .iter()
-            .any(|declaration| source.contains(declaration));
+        let slides = source.contains("#document(body = false");
         let digest = format!(
             "{:x}",
             Sha256::digest(format!(

@@ -1,5 +1,72 @@
 {
-  "presentation": {
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "level": 1.0,
+        "marker": "#"
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "A title that wraps across multiple lines"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle."
+        }
+      ],
+      "kind": "paragraph"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "301.456pt",
+        "unit": "pt",
+        "value": 301.456
+      },
+      "width": {
+        "text": "421.123pt",
+        "unit": "pt",
+        "value": 421.123
+      }
+    }
+  },
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
     "properties": {
       "height": {
         "text": "301.456pt",
@@ -11,140 +78,81 @@
         "unit": "pt",
         "value": 421.123
       }
-    },
-    "size": {
-      "width": {
-        "text": "421.123pt",
-        "unit": "pt",
-        "value": 421.123
-      },
-      "height": {
-        "text": "301.456pt",
-        "unit": "pt",
-        "value": 301.456
-      },
-      "properties": {
-        "height": {
-          "text": "301.456pt",
-          "unit": "pt",
-          "value": 301.456
-        },
-        "width": {
-          "text": "421.123pt",
-          "unit": "pt",
-          "value": 421.123
-        }
-      }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 1,
-                "marker": "#"
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "A title that wraps across multiple lines"
-                }
-              ]
-            },
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block"
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "heading",
-          "category": "block",
           "attributes": {
-            "level": 1,
+            "level": 1.0,
             "marker": "#"
           },
+          "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "A title that wraps across multiple lines"
             }
-          ]
+          ],
+          "kind": "heading"
         },
         {
-          "kind": "paragraph",
           "category": "block",
           "children": [
             {
               "kind": "text",
               "text": "Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle. Longer content demonstrates wrapping and shrinking in the available content rectangle."
             }
-          ]
+          ],
+          "kind": "paragraph"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "301.456pt",
+            "unit": "pt",
+            "value": 301.456
+          },
+          "width": {
+            "text": "421.123pt",
+            "unit": "pt",
+            "value": 421.123
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block"
+      "columns": {},
+      "content": [],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "301.456pt",
+            "unit": "pt",
+            "value": 301.456
+          },
+          "width": {
+            "text": "421.123pt",
+            "unit": "pt",
+            "value": 421.123
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

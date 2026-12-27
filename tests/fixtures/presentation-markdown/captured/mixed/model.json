@@ -1,242 +1,308 @@
 {
-  "presentation": {
-    "properties": {
-      "footer": "Mixed slides",
-      "size": "standard",
-      "slide_number": true
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 1,
-            "marker": "#"
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "Before"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "Implicit text."
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "name": "Explicit"
-          },
-          "children": [
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 1
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "First heading stays here"
-                }
-              ]
-            },
-            {
-              "kind": "heading",
-              "category": "block",
-              "attributes": {
-                "level": 1
-              },
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Second heading stays here"
-                }
-              ]
-            },
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Explicit content."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 1,
-            "marker": "#"
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "After"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "Implicit text after the explicit slide."
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "heading",
-      "category": "block",
       "attributes": {
-        "level": 1,
+        "level": 1.0,
         "marker": "#"
       },
+      "category": "block",
       "children": [
         {
           "kind": "text",
           "text": "Before"
         }
-      ]
+      ],
+      "kind": "heading"
     },
     {
-      "kind": "paragraph",
       "category": "block",
       "children": [
         {
           "kind": "text",
           "text": "Implicit text."
         }
-      ]
+      ],
+      "kind": "paragraph"
     },
     {
-      "kind": "slide",
-      "category": "block",
       "attributes": {
-        "name": "Explicit"
+        "level": 1.0
       },
+      "category": "block",
       "children": [
         {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 1
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "First heading stays here"
-            }
-          ]
-        },
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 1
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "Second heading stays here"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "Explicit content."
-            }
-          ]
+          "kind": "text",
+          "text": "First heading stays here"
         }
-      ]
+      ],
+      "kind": "heading"
     },
     {
-      "kind": "heading",
-      "category": "block",
       "attributes": {
-        "level": 1,
+        "level": 1.0
+      },
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Second heading stays here"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "Explicit content."
+        }
+      ],
+      "kind": "paragraph"
+    },
+    {
+      "attributes": {
+        "level": 1.0,
         "marker": "#"
       },
+      "category": "block",
       "children": [
         {
           "kind": "text",
           "text": "After"
         }
-      ]
+      ],
+      "kind": "heading"
     },
     {
-      "kind": "paragraph",
       "category": "block",
       "children": [
         {
           "kind": "text",
           "text": "Implicit text after the explicit slide."
         }
-      ]
+      ],
+      "kind": "paragraph"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Before"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Implicit text."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Mixed slides "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
+    },
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "First heading stays here"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Second heading stays here"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Explicit content."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Mixed slides "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "title": "Explicit"
+      },
+      "section_properties": {}
+    },
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Implicit text after the explicit slide."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Mixed slides "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

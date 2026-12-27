@@ -3,22 +3,9 @@
 
 #let(config = json("data/pptx_named_layouts_lua_json.json"))
 
-#presentation(
-  size = "wide",
-  background = config.deck.background,
-  footer = config.deck.footer,
-  date = false,
-  slide_number = true,
-  theme = {
-    name = "JSON Layout Review",
-    colors = {
-      background = config.deck.background,
-      text = config.deck.text,
-      accent1 = config.deck.accent
-    },
-    fonts = { heading = "display", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = config.deck.background)
+#style(name = "Normal", run = { color = config.deck.text })
+#footer[#config.deck.footer #page_number()]
 
 #function json_layout_chart()
   local source = json("data/pptx_named_layouts_lua_json.json")
@@ -44,8 +31,7 @@ end
 #layout(
   name = config.layout.name,
   based_on = config.layout.based_on,
-  background = config.layout.background,
-  footer = config.layout.footer
+  background = config.layout.background
 )[
   #box(
     slot = config.layout.title.name,
@@ -75,7 +61,8 @@ end
   )
 ]
 
-#slide(layout = config.layout.name, notes = "JSON defines the layout geometry and styling; Lua reshapes the chart rows.")[
+#section(layout = config.layout.name)[
+  #notes[JSON defines the layout geometry and styling; Lua reshapes the chart rows.]
   #box(slot = config.layout.title.name)[#config.slide.title]
   #box(slot = config.layout.summary.name)[
     #span(size = pt(20), bold = true, color = config.deck.accent)[#config.slide.kicker]

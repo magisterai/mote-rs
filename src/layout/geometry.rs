@@ -51,6 +51,15 @@ impl PageGeometry {
             "4:3" | "standard" => (720.0, 540.0),
             _ => (612.0, 792.0),
         };
+        for name in ["width", "height"] {
+            if let Some(value) = document.page.get(name)
+                && style_values::points(value).is_none()
+            {
+                return Err(LayoutError::InvalidGeometry(
+                    "the size of a page must be a length that a page can have",
+                ));
+            }
+        }
         let mut geometry = Self {
             width: distance(&document.page, "width", width),
             height: distance(&document.page, "height", height),

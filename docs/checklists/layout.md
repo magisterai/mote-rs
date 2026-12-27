@@ -12,7 +12,7 @@
 - [x] Optional block body containing only empty `box` slot declarations.
 - [x] Repeated names replace the earlier declaration in its original order.
 - [x] `properties`: overrides property arguments after outer type validation.
-- [x] `background`, `footer`, `date`, `slide_number`: slide-level defaults.
+- [x] `background`: the default of the pages that name the layout.
 - [ ] Lua `document.layout` supports derived layouts and metadata; typed JSON
   values support slot declarations. Empty Lua box round-trips prevent slot
   declarations through the Lua constructor; see the language boundary.
@@ -39,7 +39,7 @@
 Mote layout inheritance is resolved before output. It is not a PresentationML
 layout-to-layout inheritance property. PPTX materializes editable slide objects;
 native PDF and PNG use the same resolved geometry. PresentationML slide/layout/master
-relationships, placeholder identities, inherited color maps, transitions, timing,
+relationships, inherited color maps, transitions, timing,
 animation, and other unimplemented standard properties remain in the linked
 inventories. These checkboxes do not imply support for them or Office conformance.
 

@@ -2,7 +2,7 @@
 mod builtins;
 mod custom;
 use crate::{
-    model::{Content, Document, Element, ElementKind, Presentation, Properties},
+    model::{Content, Document, Element, ElementKind, PresentationLayout, Properties},
     properties::{merge, text},
 };
 use std::collections::BTreeMap;
@@ -25,11 +25,11 @@ pub(crate) struct Layouts {
 }
 impl Layouts {
     pub(crate) fn resolve(
-        presentation: &Presentation,
+        declarations: &[PresentationLayout],
         dimensions: [i64; 2],
     ) -> Result<Self, String> {
         let mut definitions = builtins::layouts(dimensions);
-        custom::resolve(&presentation.layouts, &mut definitions)?;
+        custom::resolve(declarations, &mut definitions)?;
         Ok(Self { definitions })
     }
     pub(crate) fn apply(&self, slide: &Element) -> Result<Option<Element>, String> {
@@ -43,11 +43,7 @@ impl Layouts {
             .ok_or_else(|| format!("unknown presentation layout {name:?}"))?;
         let mut supplied = BTreeMap::new();
         let mut ordinary = Vec::new();
-        for node in slide
-            .children
-            .iter()
-            .filter(|node| super::automatic::meaningful(node))
-        {
+        for node in slide.children.iter().filter(|node| node.is_meaningful()) {
             let Content::Element(element) = node else {
                 return Err(format!(
                     "slide using layout {name:?} contains non-positioned content"
@@ -164,7 +160,7 @@ impl Layouts {
     }
 }
 pub(crate) fn validate(document: &Document) -> Result<(), String> {
-    let layouts = Layouts::resolve(&document.presentation, [12192000, 6858000])?;
+    let layouts = Layouts::resolve(&document.layouts, [12192000, 6858000])?;
     match super::pages::parts(document) {
         // A section or the document may name the layout of its pages.
         Some(pages) => {
@@ -184,7 +180,7 @@ fn content_kind(element: &Element) -> &str {
     let children: Vec<_> = element
         .children
         .iter()
-        .filter(|node| super::automatic::meaningful(node))
+        .filter(|node| node.is_meaningful())
         .collect();
     let kind = |node: &&Content| match node {
         Content::Element(child) => match child.kind {

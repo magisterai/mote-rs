@@ -1,6 +1,9 @@
 //! Review inputs and expectations, kept separate from rendering and publication.
 use super::ReviewResult;
-use mote::render::LayoutMode;
+use mote::{
+    layout::DocumentTextPlan,
+    render::{self, RenderError, Rendered},
+};
 use serde_json::Value;
 use std::{
     collections::BTreeSet,
@@ -26,11 +29,19 @@ impl Application {
             Self::PowerPoint => "pptx",
         }
     }
-    pub fn layout(self) -> LayoutMode {
-        match self {
-            Self::Word => LayoutMode::Document,
-            Self::PowerPoint => LayoutMode::Presentation,
-        }
+    /// Plans a document as the package of the application holds it.
+    pub fn plan(
+        self,
+        document: &mote::model::Document,
+        resolver: &dyn mote::source::AssetResolver,
+        source_name: &std::ffi::OsStr,
+    ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+        let fonts = mote::measurement::SystemFontResolver::new();
+        let plan = match self {
+            Self::Word => render::plan_with_fonts,
+            Self::PowerPoint => render::plan_slides,
+        };
+        plan(document, resolver, Some(source_name), Some(&fonts))
     }
     pub fn layout_name(self) -> &'static str {
         match self {

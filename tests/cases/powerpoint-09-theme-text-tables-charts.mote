@@ -1,25 +1,9 @@
 #font(name = "display", latin = "Arial")
 #font(name = "body", latin = "Aptos")
 
-#presentation(
-  size = "wide",
-  footer = "Mote PPTX native polish",
-  date = false,
-  slide_number = true,
-  theme = {
-    name = "Mote Executive",
-    colors = {
-      background = "#fff7ed",
-      text = "#312e81",
-      accent1 = "#0f766e",
-      accent2 = "#c026d3",
-      accent3 = "#ca8a04",
-      accent4 = "#e11d48",
-      hyperlink = "#b45309"
-    },
-    fonts = { heading = "display", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#fff7ed")
+#style(name = "Normal", run = { color = "#312e81" })
+#footer[Mote PPTX native polish #page_number()]
 
 #style(
   name = "DefaultTable",
@@ -49,7 +33,8 @@
 
 #set table(style = "DefaultTable")
 
-#slide(notes = "This slide exercises theme colors, paragraph spacing, list indentation, table options, and chart packaging.")[
+#section[
+  #notes[This slide exercises theme colors, paragraph spacing, list indentation, table options, and chart packaging.]
   #box(
     position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.55) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

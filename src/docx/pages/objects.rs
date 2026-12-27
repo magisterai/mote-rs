@@ -307,6 +307,7 @@ impl Writer<'_, '_> {
             crate::charts::appearance::ShapeProperties::from_properties(&Properties::new())
         });
         let font = crate::layout::charts::presentation_font(self.document, self.theme);
+        let font = &crate::presentation::font_name(self.document, font);
         let color = self.theme.colors[0].clone();
         let graphic =
             crate::docx::charts::graphic(&resolved, font, &color, &mut self.state.resources)?;
@@ -329,8 +330,7 @@ impl Writer<'_, '_> {
         let [width, height] = slide.size;
         let bounds = [0, 0, width, height];
         let mut output = Vec::new();
-        let color = slide.background.color.as_ref();
-        if let Some(color) = color.or_else(|| self.theme.stated_background()) {
+        if let Some(color) = &slide.background.color {
             let mut fill = crate::presentation::pages::blank(Vec::new());
             fill.kind = ElementKind::Shape;
             fill.attributes = Properties::from([

@@ -3,7 +3,7 @@
 //! A text frame of a slide holds text alone, and a table, a picture or a chart
 //! is an object of its own. A piece is therefore either a run of text flow or a
 //! single table, picture or chart.
-use super::{Theme, automatic};
+use super::Theme;
 use crate::{
     measurement::TextMeasurer,
     media::ImageCatalog,
@@ -309,6 +309,10 @@ fn stack(
     })
 }
 
+fn is_object(node: &Content) -> bool {
+    matches!(node, Content::Element(element) if matches!(element.kind, ElementKind::Box | ElementKind::Shape | ElementKind::Line | ElementKind::Group))
+}
+
 /// What a page without a body holds in its order: an object at its place, or a
 /// piece of the stack.
 enum Part {
@@ -327,9 +331,9 @@ pub(super) fn page(
 ) -> Result<Vec<Content>, String> {
     let mut parts: Vec<Part> = Vec::new();
     let mut run = None;
-    for node in content.into_iter().filter(automatic::meaningful) {
+    for node in content.into_iter().filter(Content::is_meaningful) {
         let flows = matches!(&node, Content::Element(element) if crate::drawings::flows(element));
-        if automatic::positioned(&node) && !flows {
+        if is_object(&node) && !flows {
             parts.push(Part::Placed(node));
         } else if flows || stands_alone(&node) || is_divider(&node) {
             parts.push(Part::Piece(vec![node]));

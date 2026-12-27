@@ -1,10 +1,5 @@
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  footer = "Mote presentation international text",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+#footer[Mote presentation international text #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
@@ -20,7 +15,8 @@
   }
 )
 
-#slide(notes = "CJK and European scripts should wrap without escaping the authored text boxes.")[
+#section[
+  #notes[CJK and European scripts should wrap without escaping the authored text boxes.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[International Text And Glyph Coverage]
   ]
@@ -38,7 +34,8 @@
   ]
 ]
 
-#slide(notes = "Unbreakable identifiers and mixed-size inline runs stress the shared line-breaking and line-box rules.")[
+#section[
+  #notes[Unbreakable identifiers and mixed-size inline runs stress the shared line-breaking and line-box rules.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.6) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(24), bold = true, color = "#111827")[Hostile Tokens And Mixed Runs]
   ]

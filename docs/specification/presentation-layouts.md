@@ -8,7 +8,7 @@ content using `box(slot="name")[...]`, without repeating its position.
 
 ## Built-in layouts
 
-Built-ins adapt to the deck's slide dimensions. Their slots use shrinking text
+Built-ins adapt to the size of the page. Their slots use shrinking text
 fit by default. All built-in slots are optional: an omitted slot emits no object.
 
 | Layout | Slots in output order |
@@ -28,8 +28,8 @@ valid box body, and alone accepts a box of several pieces. An empty text or
 content assignment is valid; an empty typed-media assignment is not.
 
 ```mote
-#presentation(size="wide")
-#slide(layout="two_column")[
+#document(body=false,page={size="16:9"})
+#section(layout="two_column")[
   #box(slot="title")[#heading(level=1)[Quarterly review]]
   #box(slot="left")[Revenue increased by 12%.]
   #box(slot="right")[Customer retention improved.]
@@ -38,7 +38,8 @@ content assignment is valid; an empty typed-media assignment is not.
 
 ## Assignment and overrides
 
-`slide.layout` is a trimmed text name. A slot name is nonempty trimmed text or a
+The `layout` of a [section without a body](pages.md#arguments-of-a-page), or of the
+document, is a trimmed text name. A slot name is nonempty trimmed text or a
 number converted to text. Slot boxes must be direct children of a slide using a
 named layout. Unknown layouts or slots, duplicate assignments and content-type
 mismatches are errors. Named-layout slides cannot contain loose content.
@@ -47,11 +48,10 @@ An assignment inherits the slot's box properties. Its authored properties replac
 matching values; nested property tables merge recursively. Supplying a position
 uses the usual position contract, including required width/height and zero x/y
 defaults. Slot assignments may omit their body to supply an empty text/content
-slot. They may also use `properties` or the existing Lua `document.box` and
-`document.slide` constructors.
+slot. They may also use `properties` or the Lua constructor `document.box`.
 
 ```mote
-#slide(layout="title_and_content")[
+#section(body=false,layout="title_and_content")[
   #box(slot="content", fill="#eff6ff", text={size=pt(22)})[
     A styled content frame.
   ]
@@ -67,7 +67,7 @@ model.
 
 Mote layouts are authoring constructs. Output materializes editable PPTX objects
 and shares their resolved geometry with native PDF/PNG. This does not establish
-PresentationML placeholder or slide-master inheritance support. The following sections define custom declarations.
+slide-master inheritance. The following sections define custom declarations.
 
 ## Custom declarations and inheritance
 
@@ -90,13 +90,13 @@ makes an inherited required slot optional. These fields belong only to layout
 slot declarations, not slide assignments or ordinary boxes.
 
 ```mote
-#presentation(size="standard")
+#document(body=false,page={size="4:3"})
 #layout(name="report", based_on="title_and_content")[
   #box(slot="title", kind="text", required=true,
        fill="#eff6ff", text={color="#2563eb"})
   #box(slot="content", text={size=pt(22)})
 ]
-#slide(layout="report")[
+#section(layout="report")[
   #box(slot="title")[#heading(level=1)[Quarterly report]]
   #box(slot="content")[Revenue increased by 12%.]
 ]
@@ -112,16 +112,17 @@ required flag, geometry, styling or content. Removing an unknown slot is an erro
   #box(slot="subtitle", remove=true)
   #box(slot="title", text={alignment="center"})
 ]
-#slide(layout="opening")[#box(slot="title")[#heading(level=1)[Annual review]]]
+#section(body=false,layout="opening")[#box(slot="title")[#heading(level=1)[Annual review]]]
 ```
 
-A layout may declare `background`, `footer`, `date` and `slide_number` defaults
-using the slide value rules. Layout-to-layout inheritance merges nested background
-fields. A slide's explicit background replaces the whole inherited value, so a
-color-only slide override suppresses an inherited image. Slide field overrides,
-including false, take precedence over layout defaults, which take precedence
-over deck defaults. Image and font resources use the caller's asset resolver and
-the authoring source, including values supplied through JSON.
+A layout may declare a `background`, and inheritance merges its fields. The
+background of a section replaces that of the layout as a whole, so that a color alone
+suppresses an inherited image, and the background of the layout replaces that of the
+document. Image and font resources use the caller's asset resolver and the authoring
+source, including values supplied through JSON.
+
+The first heading in a slot, or the content of a slot named `title`, is the title of
+the slide in PPTX. Each object of a slide is listed there under the name of its slot.
 
 `properties` overrides the layout's ordinary property arguments after outer type
 checks. Its `name` and `based_on` entries do not replace the declaration identity
@@ -135,8 +136,8 @@ nil; it can derive a layout and set metadata. The following opt-in Lua example
 inherits all slots from a built-in layout:
 
 ```mote
-#let(configured=document.layout({name="summary",based_on="title_and_content",footer="Internal"}))
-#slide(layout="summary")[
+#let(configured=document.layout({name="summary",based_on="title_and_content",background="#f8fafc"}))
+#section(body=false,layout="summary")[
   #box(slot="title")[#heading(level=1)[Summary]]
   #box(slot="content")[A reusable layout declared through Lua.]
 ]
@@ -157,7 +158,7 @@ The following examples are intentionally invalid. A required slot must be suppli
 
 ```mote
 #layout(name="report",based_on="title_slide")[#box(slot="title",required=true)]
-#slide(layout="report")[]
+#section(body=false,layout="report")[]
 ```
 
 Inheritance cannot contain a cycle:

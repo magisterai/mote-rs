@@ -1,908 +1,869 @@
 {
-  "presentation": {
-    "properties": {
-      "footer": "Built-in layouts",
-      "size": "standard",
-      "slide_number": true
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "blank"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "70pt",
-                    "unit": "pt",
-                    "value": 70
-                  },
-                  "width": {
-                    "text": "360pt",
-                    "unit": "pt",
-                    "value": 360
-                  },
-                  "x": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  },
-                  "y": {
-                    "text": "40pt",
-                    "unit": "pt",
-                    "value": 40
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Blank layout with an ordinary box."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "title_slide"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "subtitle"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A reusable opening."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Title slide"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "title_and_content"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fill": "#eff6ff",
-                "slot": "content",
-                "text": {
-                  "margin": {
-                    "left": {
-                      "text": "12pt",
-                      "unit": "pt",
-                      "value": 12
-                    }
-                  },
-                  "paragraph": {
-                    "spacing": {
-                      "after": {
-                        "text": "8pt",
-                        "unit": "pt",
-                        "value": 8
-                      }
-                    }
-                  },
-                  "size": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "First paragraph."
-                    }
-                  ]
-                },
-                {
-                  "kind": "list",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "One"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Two"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Title and content"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "section_header"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Section header"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "subtitle"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A new section."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "two_column"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "right"
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Name"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Count"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "North"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "12"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Two columns"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "left"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Left content with "
-                    },
-                    {
-                      "kind": "strong",
-                      "category": "inline",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "bold"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": " and a list."
-                    }
-                  ]
-                },
-                {
-                  "kind": "list",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "First item"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "list_item",
-                      "category": "block",
-                      "attributes": {
-                        "marker": "-"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Second item"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "comparison"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "right"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "After: new capabilities."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "right_title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 2
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "After"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "left"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Before: established capabilities."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "left_title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 2
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Before"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Comparison"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "shape",
-              "category": "block",
-              "attributes": {
-                "fill": "#2563eb",
-                "position": {
-                  "height": {
-                    "text": "14pt",
-                    "unit": "pt",
-                    "value": 14
-                  },
-                  "width": {
-                    "text": "14pt",
-                    "unit": "pt",
-                    "value": 14
-                  },
-                  "x": {
-                    "text": "10pt",
-                    "unit": "pt",
-                    "value": 10
-                  },
-                  "y": {
-                    "text": "10pt",
-                    "unit": "pt",
-                    "value": 10
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "image_and_caption"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "caption"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "A source-relative image."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fit": "contain",
-                "slot": "image"
-              },
-              "children": [
-                {
-                  "kind": "image",
-                  "category": "block",
-                  "attributes": {
-                    "src": "../images/assets/pattern.png"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Image and caption"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "layout": "chart_and_caption"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "title"
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Chart and caption"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "chart"
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25
-                          ]
-                        },
-                        {
-                          "name": "Target",
-                          "values": [
-                            16,
-                            20
-                          ]
-                        }
-                      ]
-                    },
-                    "kind": "column",
-                    "legend": {
-                      "position": "b"
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "slot": "caption"
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "An editable chart and native painting."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
-      "category": "block",
       "attributes": {
-        "layout": "blank"
+        "position": {
+          "height": {
+            "text": "70pt",
+            "unit": "pt",
+            "value": 70.0
+          },
+          "width": {
+            "text": "360pt",
+            "unit": "pt",
+            "value": 360.0
+          },
+          "x": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          },
+          "y": {
+            "text": "40pt",
+            "unit": "pt",
+            "value": 40.0
+          }
+        }
       },
+      "category": "block",
       "children": [
         {
-          "kind": "box",
           "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Blank layout with an ordinary box."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "subtitle"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A reusable opening."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Title slide"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fill": "#eff6ff",
+        "slot": "content",
+        "text": {
+          "margin": {
+            "left": {
+              "text": "12pt",
+              "unit": "pt",
+              "value": 12.0
+            }
+          },
+          "paragraph": {
+            "spacing": {
+              "after": {
+                "text": "8pt",
+                "unit": "pt",
+                "value": 8.0
+              }
+            }
+          },
+          "size": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "First paragraph."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "One"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Two"
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "list"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Title and content"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Section header"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "subtitle"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A new section."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "right"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Name"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Count"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "North"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "12"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Two columns"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "left"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Left content with "
+            },
+            {
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "bold"
+                }
+              ],
+              "kind": "strong"
+            },
+            {
+              "kind": "text",
+              "text": " and a list."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "First item"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Second item"
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "list"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "right"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After: new capabilities."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "right_title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 2.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "left"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Before: established capabilities."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "left_title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 2.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Before"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Comparison"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fill": "#2563eb",
+        "position": {
+          "height": {
+            "text": "14pt",
+            "unit": "pt",
+            "value": 14.0
+          },
+          "width": {
+            "text": "14pt",
+            "unit": "pt",
+            "value": 14.0
+          },
+          "x": {
+            "text": "10pt",
+            "unit": "pt",
+            "value": 10.0
+          },
+          "y": {
+            "text": "10pt",
+            "unit": "pt",
+            "value": 10.0
+          }
+        }
+      },
+      "category": "block",
+      "kind": "shape"
+    },
+    {
+      "attributes": {
+        "slot": "caption"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A source-relative image."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fit": "contain",
+        "slot": "image"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "src": "../images/assets/pattern.png"
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Image and caption"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "title"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Chart and caption"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "chart"
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "North",
+                "South"
+              ],
+              "series": [
+                {
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0
+                  ]
+                },
+                {
+                  "name": "Target",
+                  "values": [
+                    16.0,
+                    20.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column",
+            "legend": {
+              "position": "b"
+            }
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "slot": "caption"
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "An editable chart and native painting."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    },
+    {
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "position": {
               "height": {
                 "text": "70pt",
                 "unit": "pt",
-                "value": 70
+                "value": 70.0
               },
               "width": {
                 "text": "360pt",
                 "unit": "pt",
-                "value": 360
+                "value": 360.0
               },
               "x": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               },
               "y": {
                 "text": "40pt",
                 "unit": "pt",
-                "value": 40
+                "value": 40.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Blank layout with an ordinary box."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "blank"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "title_slide"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "subtitle"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "A reusable opening."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Title slide"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "title_slide"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "title_and_content"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fill": "#eff6ff",
             "slot": "content",
@@ -911,7 +872,7 @@
                 "left": {
                   "text": "12pt",
                   "unit": "pt",
-                  "value": 12
+                  "value": 12.0
                 }
               },
               "paragraph": {
@@ -919,265 +880,317 @@
                   "after": {
                     "text": "8pt",
                     "unit": "pt",
-                    "value": 8
+                    "value": 8.0
                   }
                 }
               },
               "size": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "First paragraph."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "list",
               "category": "block",
               "children": [
                 {
-                  "kind": "list_item",
-                  "category": "block",
                   "attributes": {
                     "marker": "-"
                   },
+                  "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "One"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 },
                 {
-                  "kind": "list_item",
-                  "category": "block",
                   "attributes": {
                     "marker": "-"
                   },
+                  "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Two"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 }
-              ]
+              ],
+              "kind": "list"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Title and content"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "title_and_content"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "section_header"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Section header"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "subtitle"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "A new section."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "section_header"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "two_column"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "right"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "table",
               "category": "block",
               "children": [
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Name"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Count"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 },
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "North"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "12"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 }
-              ]
+              ],
+              "kind": "table"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Two columns"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "left"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -1185,305 +1198,382 @@
                   "text": "Left content with "
                 },
                 {
-                  "kind": "strong",
                   "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "bold"
                     }
-                  ]
+                  ],
+                  "kind": "strong"
                 },
                 {
                   "kind": "text",
                   "text": " and a list."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "list",
               "category": "block",
               "children": [
                 {
-                  "kind": "list_item",
-                  "category": "block",
                   "attributes": {
                     "marker": "-"
                   },
+                  "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "First item"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 },
                 {
-                  "kind": "list_item",
-                  "category": "block",
                   "attributes": {
                     "marker": "-"
                   },
+                  "category": "block",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Second item"
                     }
-                  ]
+                  ],
+                  "kind": "list_item"
                 }
-              ]
+              ],
+              "kind": "list"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "two_column"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "comparison"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "right"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "After: new capabilities."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "right_title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 2
+                "level": 2.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "After"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "left"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Before: established capabilities."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "left_title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 2
+                "level": 2.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Before"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Comparison"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "shape",
-          "category": "block",
           "attributes": {
             "fill": "#2563eb",
             "position": {
               "height": {
                 "text": "14pt",
                 "unit": "pt",
-                "value": 14
+                "value": 14.0
               },
               "width": {
                 "text": "14pt",
                 "unit": "pt",
-                "value": 14
+                "value": 14.0
               },
               "x": {
                 "text": "10pt",
                 "unit": "pt",
-                "value": 10
+                "value": 10.0
               },
               "y": {
                 "text": "10pt",
                 "unit": "pt",
-                "value": 10
+                "value": 10.0
               }
             }
-          }
+          },
+          "category": "block",
+          "kind": "shape"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "comparison"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "image_and_caption"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "caption"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "A source-relative image."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fit": "contain",
             "slot": "image"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "image",
-              "category": "block",
               "attributes": {
                 "src": "../images/assets/pattern.png"
-              }
+              },
+              "category": "block",
+              "kind": "image"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Image and caption"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "image_and_caption"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "layout": "chart_and_caption"
-      },
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "title"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Chart and caption"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "chart"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "data": {
                   "categories": [
@@ -1494,15 +1584,15 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25
+                        12.0,
+                        25.0
                       ]
                     },
                     {
                       "name": "Target",
                       "values": [
-                        16,
-                        20
+                        16.0,
+                        20.0
                       ]
                     }
                   ]
@@ -1511,30 +1601,63 @@
                 "legend": {
                   "position": "b"
                 }
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "slot": "caption"
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "An editable chart and native painting."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Built-in layouts "
+            },
+            {
+              "category": "inline",
+              "kind": "page_number"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "layout": "chart_and_caption"
+      },
+      "section_properties": {}
     }
   ]
 }

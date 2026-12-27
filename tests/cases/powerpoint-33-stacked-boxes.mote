@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#f8fafc")
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
 
-#slide[
+#section[
   #box(name = "Results", position = { x = inch(0.6), y = inch(0.5), width = inch(5.8), height = inch(6.4) },
        fill = "#ffffff", border = { color = "#cbd5e1", width = pt(1) },
        text = { size = pt(16), margin = { left = pt(12), right = pt(12), top = pt(8), bottom = pt(4) } })[

@@ -51,6 +51,7 @@ pub(super) fn apply(
             "body" => argument.value = normalize_boolean(argument.value, location, "body")?,
             "background" => {
                 argument.value = super::presentation::background(argument.value, location)?;
+                document.background_source_name = document.source_name().map(ToOwned::to_owned);
             }
             _ => {}
         }

@@ -1,55 +1,260 @@
 {
-  "presentation": {
-    "properties": {
-      "height": {
-        "text": "540pt",
-        "unit": "pt",
-        "value": 540
-      },
-      "theme": {
-        "fonts": {
-          "major": "body",
-          "minor": "body"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "475pt",
+            "unit": "pt",
+            "value": 475.0
+          },
+          "width": {
+            "text": "660pt",
+            "unit": "pt",
+            "value": 660.0
+          },
+          "x": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
         }
       },
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      }
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Category"
+              },
+              "value": {
+                "title": "Percentage"
+              }
+            },
+            "data": {
+              "categories": [
+                "Negative only",
+                "Mixed signs",
+                "Zero"
+              ],
+              "series": [
+                {
+                  "name": "First",
+                  "values": [
+                    -2.0,
+                    -3.0,
+                    0.0
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "values": [
+                    -6.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "percentage": true,
+              "position": "ctr"
+            },
+            "kind": "percent_stacked_column",
+            "legend": {
+              "position": "b"
+            },
+            "title": "percent_stacked_column"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
     },
-    "size": {
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "475pt",
+            "unit": "pt",
+            "value": 475.0
+          },
+          "width": {
+            "text": "660pt",
+            "unit": "pt",
+            "value": 660.0
+          },
+          "x": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        }
       },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Category"
+              },
+              "value": {
+                "title": "Percentage"
+              }
+            },
+            "data": {
+              "categories": [
+                "Negative only",
+                "Mixed signs",
+                "Zero"
+              ],
+              "series": [
+                {
+                  "name": "First",
+                  "values": [
+                    -2.0,
+                    -3.0,
+                    0.0
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "values": [
+                    -6.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "percentage": true,
+              "position": "ctr"
+            },
+            "kind": "percent_stacked_bar",
+            "legend": {
+              "position": "b"
+            },
+            "title": "percent_stacked_bar"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "475pt",
+            "unit": "pt",
+            "value": 475.0
+          },
+          "width": {
+            "text": "660pt",
+            "unit": "pt",
+            "value": 660.0
+          },
+          "x": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          },
+          "y": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Category"
+              },
+              "value": {
+                "title": "Percentage"
+              }
+            },
+            "data": {
+              "categories": [
+                "Negative only",
+                "Mixed signs",
+                "Zero"
+              ],
+              "series": [
+                {
+                  "name": "First",
+                  "values": [
+                    -2.0,
+                    -3.0,
+                    0.0
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "values": [
+                    -6.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "percentage": true,
+              "position": "ctr"
+            },
+            "kind": "percent_stacked_area",
+            "legend": {
+              "position": "b"
+            },
+            "title": "percent_stacked_area"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
       "height": {
         "text": "540pt",
         "unit": "pt",
-        "value": 540
+        "value": 540.0
       },
-      "properties": {
-        "height": {
-          "text": "540pt",
-          "unit": "pt",
-          "value": 540
-        },
-        "width": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
-        }
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -60,307 +265,53 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "540pt",
+        "unit": "pt",
+        "value": 540.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "475pt",
-                    "unit": "pt",
-                    "value": 475
-                  },
-                  "width": {
-                    "text": "660pt",
-                    "unit": "pt",
-                    "value": 660
-                  },
-                  "x": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Category"
-                      },
-                      "value": {
-                        "title": "Percentage"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "Negative only",
-                        "Mixed signs",
-                        "Zero"
-                      ],
-                      "series": [
-                        {
-                          "name": "First",
-                          "values": [
-                            -2,
-                            -3,
-                            0
-                          ]
-                        },
-                        {
-                          "name": "Second",
-                          "values": [
-                            -6,
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "percentage": true,
-                      "position": "ctr"
-                    },
-                    "kind": "percent_stacked_column",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "percent_stacked_column"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "475pt",
-                    "unit": "pt",
-                    "value": 475
-                  },
-                  "width": {
-                    "text": "660pt",
-                    "unit": "pt",
-                    "value": 660
-                  },
-                  "x": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Category"
-                      },
-                      "value": {
-                        "title": "Percentage"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "Negative only",
-                        "Mixed signs",
-                        "Zero"
-                      ],
-                      "series": [
-                        {
-                          "name": "First",
-                          "values": [
-                            -2,
-                            -3,
-                            0
-                          ]
-                        },
-                        {
-                          "name": "Second",
-                          "values": [
-                            -6,
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "percentage": true,
-                      "position": "ctr"
-                    },
-                    "kind": "percent_stacked_bar",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "percent_stacked_bar"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "475pt",
-                    "unit": "pt",
-                    "value": 475
-                  },
-                  "width": {
-                    "text": "660pt",
-                    "unit": "pt",
-                    "value": 660
-                  },
-                  "x": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  },
-                  "y": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Category"
-                      },
-                      "value": {
-                        "title": "Percentage"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "Negative only",
-                        "Mixed signs",
-                        "Zero"
-                      ],
-                      "series": [
-                        {
-                          "name": "First",
-                          "values": [
-                            -2,
-                            -3,
-                            0
-                          ]
-                        },
-                        {
-                          "name": "Second",
-                          "values": [
-                            -6,
-                            1,
-                            0
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "percentage": true,
-                      "position": "ctr"
-                    },
-                    "kind": "percent_stacked_area",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "percent_stacked_area"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "475pt",
                 "unit": "pt",
-                "value": 475
+                "value": 475.0
               },
               "width": {
                 "text": "660pt",
                 "unit": "pt",
-                "value": 660
+                "value": 660.0
               },
               "x": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -380,17 +331,17 @@
                     {
                       "name": "First",
                       "values": [
-                        -2,
-                        -3,
-                        0
+                        -2.0,
+                        -3.0,
+                        0.0
                       ]
                     },
                     {
                       "name": "Second",
                       "values": [
-                        -6,
-                        1,
-                        0
+                        -6.0,
+                        1.0,
+                        0.0
                       ]
                     }
                   ]
@@ -404,47 +355,66 @@
                   "position": "b"
                 },
                 "title": "percent_stacked_column"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "475pt",
                 "unit": "pt",
-                "value": 475
+                "value": 475.0
               },
               "width": {
                 "text": "660pt",
                 "unit": "pt",
-                "value": 660
+                "value": 660.0
               },
               "x": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -464,17 +434,17 @@
                     {
                       "name": "First",
                       "values": [
-                        -2,
-                        -3,
-                        0
+                        -2.0,
+                        -3.0,
+                        0.0
                       ]
                     },
                     {
                       "name": "Second",
                       "values": [
-                        -6,
-                        1,
-                        0
+                        -6.0,
+                        1.0,
+                        0.0
                       ]
                     }
                   ]
@@ -488,47 +458,66 @@
                   "position": "b"
                 },
                 "title": "percent_stacked_bar"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "475pt",
                 "unit": "pt",
-                "value": 475
+                "value": 475.0
               },
               "width": {
                 "text": "660pt",
                 "unit": "pt",
-                "value": 660
+                "value": 660.0
               },
               "x": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               },
               "y": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -548,17 +537,17 @@
                     {
                       "name": "First",
                       "values": [
-                        -2,
-                        -3,
-                        0
+                        -2.0,
+                        -3.0,
+                        0.0
                       ]
                     },
                     {
                       "name": "Second",
                       "values": [
-                        -6,
-                        1,
-                        0
+                        -6.0,
+                        1.0,
+                        0.0
                       ]
                     }
                   ]
@@ -572,11 +561,34 @@
                   "position": "b"
                 },
                 "title": "percent_stacked_area"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

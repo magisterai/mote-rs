@@ -30,8 +30,8 @@
       "sha256": "7d478b1617302bdf6b85bf7b25ba0c1e53cdfa83867afbb617b7cb6cc4e29de9"
     },
     "ppt/presentation.xml": {
-      "path": "captured/parts/e3345e0138f29760fd61eb417244a76840a7151974422167d1a354f6cba069f2.xml",
-      "sha256": "e3345e0138f29760fd61eb417244a76840a7151974422167d1a354f6cba069f2"
+      "path": "captured/parts/4bd31853808acabcb9072bf0473cef2ed2f2b92cd29a73eef28169613b013008.xml",
+      "sha256": "4bd31853808acabcb9072bf0473cef2ed2f2b92cd29a73eef28169613b013008"
     },
     "ppt/slideLayouts/_rels/slideLayout1.xml.rels": {
       "path": "captured/parts/d870e5b1929e28c09916452072c7cbe08ef6ec528c3cf95727dae087693a730a.xml",
@@ -62,16 +62,16 @@
       "sha256": "c7d48b1e3d2ebf07e0ca612b7d677e3e7e81769d020b0411b580e5f1cd8f268c"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/bb52c7a908f5787920ec319577066e02c4a125e4077963c08e9bee5868ea8beb.xml",
-      "sha256": "bb52c7a908f5787920ec319577066e02c4a125e4077963c08e9bee5868ea8beb"
+      "path": "captured/parts/887ca73a70b87619a12f23bbbf59d8b2e1db6b1f4548a390e48984cabc01efb9.xml",
+      "sha256": "887ca73a70b87619a12f23bbbf59d8b2e1db6b1f4548a390e48984cabc01efb9"
     },
     "ppt/slides/slide2.xml": {
-      "path": "captured/parts/35c6a9f815332b7449c6dca1912accb370d59d24592d072e84c62de91430d167.xml",
-      "sha256": "35c6a9f815332b7449c6dca1912accb370d59d24592d072e84c62de91430d167"
+      "path": "captured/parts/7d9dd3dbf5d2777c8aff0bd5aedda670c1adaef06f00da5ba678a1734c7d64a7.xml",
+      "sha256": "7d9dd3dbf5d2777c8aff0bd5aedda670c1adaef06f00da5ba678a1734c7d64a7"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/0eba2de65b9dddf00afcb715abfbd5dcf66b425b95f3a288f91210124091b27f.xml",
-      "sha256": "0eba2de65b9dddf00afcb715abfbd5dcf66b425b95f3a288f91210124091b27f"
+      "path": "captured/parts/b07cbf54883b2f792b10973246985bb65f66837aa3fe6a27ffd3bfe6687808d3.xml",
+      "sha256": "b07cbf54883b2f792b10973246985bb65f66837aa3fe6a27ffd3bfe6687808d3"
     },
     "ppt/tableStyles.xml": {
       "path": "captured/parts/eeab2b2783c9f2d1cb550147000113548dcf41147afd9c795ab5e566159eefce.xml",
@@ -86,10 +86,10 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "0c2619eff400efce6b8a19ae8f156560079c938c0bfe69fdf59385c662cfdc67",
+  "geometry_sha256": "fba527b9713fe35ee04a661c4bbaa04376dca97541f92ffd281dfb27f3efa309",
   "native_png_files": {
-    "reference-1.png": "e123b2b4cd94c7455401e00efd10f4d2020ef3acd891dae1775e8a45f4622019",
-    "reference-2.png": "6237e3a5097ce5f7bfb064b6736e2457d5a39ef5e40001410a23da6aa53c8679",
-    "reference-3.png": "b35546b362c334cef70c603d2b1016b1b87f07aca4142f45dde49518ac7012ac"
+    "reference-1.png": "3c06c31cbfb53f7caaec08d30fa25536eecca3458d49c2f432570905e1ace140",
+    "reference-2.png": "97c1386f12c6d584fd317591bca6c65ac32ff90365a8d0c07fb4cbc4963e6361",
+    "reference-3.png": "d3112d7b374895d190c38d3a7d96839762f72dcac60aafade5da534e660debcc"
   }
 }

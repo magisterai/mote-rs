@@ -1,10 +1,5 @@
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  footer = "Mote PPTX markdown compatibility",
-  date = true,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+#footer[Mote PPTX markdown compatibility #page_number()]
 
 # Mote PPTX Markdown Compatibility
 
@@ -15,7 +10,7 @@ This deck starts from markdown. Text should be editable, and the body should ali
 - `Code`
 - [External link](https://example.com/mote)
 
----
++++
 
 # Tables And Tasks
 
@@ -29,7 +24,7 @@ This deck starts from markdown. Text should be editable, and the body should ali
 - [ ] Open task item
 - [x] Checked item with a [link](https://example.com/task)
 
----
++++
 
 # Nested Lists
 

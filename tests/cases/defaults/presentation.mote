@@ -121,16 +121,4 @@
 
 #set table(style = "DefaultTable")
 
-#presentation(
-  size = "wide", background = "#ffffff",
-  theme = {
-    name = "Mote Clear",
-    colors = {
-      background = "#ffffff", text = mote_color.text,
-      accent1 = "#2563eb", accent2 = "#059669", accent3 = "#d97706",
-      accent4 = "#dc2626", accent5 = "#7c3aed", accent6 = "#0891b2",
-      hyperlink = mote_color.accent
-    },
-    fonts = { heading = "heading", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")

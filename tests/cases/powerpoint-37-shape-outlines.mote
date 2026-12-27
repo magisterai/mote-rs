@@ -1,7 +1,7 @@
 #metadata(title = "Mote Shape Outlines", author = "Mote")
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #shape(position = { x = inch(0.4), y = inch(0.4), width = inch(2.4), height = inch(1.6) },
     fill = "#003a70",
     outline = "M 0 0 L 1 0 L 0.8 1 L 0 1 Z")
@@ -43,7 +43,7 @@
     fill = "#fde68a", border = { color = "#c2410c", width = pt(3) })
 ]
 
-#slide()[
+#section[
   #shape(position = { x = inch(0), y = inch(0), width = inch(4.4), height = inch(7.5) },
     fill = "#003a70",
     text = { color = "#ffffff", size = pt(20), vertical_alignment = "bottom", margin = { left = inch(0.4), bottom = inch(0.4) } },

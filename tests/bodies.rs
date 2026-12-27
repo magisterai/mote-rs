@@ -2,7 +2,7 @@
 //! that makes its own pages.
 use mote::{
     layout::{DocumentTextPlan, PageOperation},
-    render::{LayoutMode, plan},
+    render::plan,
     source::FileAssetResolver,
 };
 use std::io::{Cursor, Read};
@@ -108,7 +108,7 @@ fn parts_with_and_without_a_body_follow_each_other() {
     let source = "#footer[#page_number() of #page_number(kind='total')]\n\
         #section(body=false,background='#112233')[Cover]\n\
         Text\n\n+++\n\nMore text\n\n\
-        #slide[This is page #page_number()]\n\n\
+        #section(body=false)[This is page #page_number()]\n\n\
         #section(body=false,page={orientation='landscape'})[One\n\n+++\n\nTwo]\n\n\
         The end";
     let (plan, _) = planned(source);
@@ -186,22 +186,9 @@ fn a_loose_arrow_joins_the_shapes_beside_it() {
 }
 
 #[test]
-fn a_body_is_a_boolean_and_a_deck_is_its_slides() {
+fn a_body_is_a_boolean() {
     assert!(mote::compile("#document(body='none')").is_err());
     assert!(mote::compile("#section(body=1)[Text]").is_err());
-    for (source, layout) in [
-        ("Text", LayoutMode::Document),
-        ("#document(body=false)\nText", LayoutMode::Document),
-        ("Text\n\n#slide[Text]", LayoutMode::Document),
-        ("#slide[Text]", LayoutMode::Presentation),
-        ("#presentation()\nText", LayoutMode::Presentation),
-    ] {
-        assert_eq!(
-            LayoutMode::of(&mote::compile(source).unwrap()),
-            layout,
-            "{source}"
-        );
-    }
 }
 
 /// Word sets lines, spaces and borders by other rules than a slide, so that a page
@@ -245,7 +232,7 @@ fn word_sets_a_page_without_a_body_as_a_slide() {
 #[test]
 fn word_has_the_background_of_the_theme_and_the_borders_of_boxes() {
     let document = mote::compile(
-        "#presentation(theme={colors={background='#fff7ed'}})#slide[\
+        "#document(body=false,page={size='16:9'},background='#fff7ed')#section[\
          #box(position={width=pt(80),height=pt(40)},border={color='#2563eb',width=pt(2)})[\
          #image(src='tests/fixtures/images/assets/pattern.png')]\
          #group(position={x=pt(100),y=pt(50)},rotation=90)[\
@@ -319,7 +306,10 @@ fn a_plan_tells_the_pages_without_a_body() {
     };
     let mixed = "Text\n\n#section(body=false)[a\n\n+++\n\nb]\n\nMore";
     assert_eq!(without_body(mixed), [false, true, true, false]);
-    assert_eq!(without_body("#presentation()\n\n# A\n\n# B"), [true, true]);
+    assert_eq!(
+        without_body("#document(body=false,page={size=\"16:9\"})\n\n# A\n\n+++\n\n# B"),
+        [true, true]
+    );
     assert_eq!(without_body("#document(body=false)"), [true]);
     assert!(without_body("").is_empty());
 }
@@ -453,8 +443,8 @@ fn the_background_of_a_section_lies_behind_its_text() {
 }
 
 #[test]
-fn speaker_notes_belong_to_the_page_on_which_they_stand() {
-    let source = "#document(body=false)\nOne\n\n#speaker_notes[First.\n\n- A\n- *B*]\n\n+++\n\nTwo\n\n+++\n\n#slide(notes='Stated')[Three #speaker_notes[Written]]";
+fn notes_of_a_slide_belong_to_the_page_on_which_they_stand() {
+    let source = "#document(body=false)\nOne\n\n#notes[First.\n\n- A\n- *B*]\n\n+++\n\nTwo\n\n+++\n\n#section(body=false)[#notes[Stated] Three #notes[Written]]";
     let document = mote::compile(source).unwrap();
     let (plan, warnings) = planned(source);
     assert!(warnings.is_empty(), "{warnings:?}");
@@ -474,24 +464,36 @@ fn speaker_notes_belong_to_the_page_on_which_they_stand() {
     }
     let resolver = FileAssetResolver::from_current_directory().unwrap();
     let word = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+    assert!(word.warnings.is_empty(), "{:?}", word.warnings);
+}
+
+#[test]
+fn notes_belong_to_what_holds_them_and_are_never_printed() {
+    let source = "One\n\n#notes[Of the document]\n\nTwo\n\n#section[Three #notes[Of the section]]\n\n#section(body=false)[#notes[Of the page] Four]";
+    let document = mote::compile(source).unwrap();
+    assert_eq!(document.notes.len(), 1);
+    let counts: Vec<_> = document
+        .sections
+        .iter()
+        .map(|section| section.notes.len())
+        .collect();
+    assert_eq!(counts, [0, 1, 0]);
+    let (plan, warnings) = planned(source);
+    assert!(warnings.is_empty(), "{warnings:?}");
+    assert_eq!(
+        text(&plan),
+        [vec!["One", "Two"], vec!["Three"], vec!["Four"]]
+    );
+    let model: serde_json::Value =
+        serde_json::from_str(&mote::json::to_json(&document).unwrap()).unwrap();
+    assert!(model["notes"].to_string().contains("Of the document"));
     assert!(
-        word.warnings
-            .iter()
-            .any(|warning| warning.contains("speaker notes")),
-        "{:?}",
-        word.warnings
+        model["sections"][1]["notes"]
+            .to_string()
+            .contains("Of the section")
     );
-    // Text has no page of which they could be the notes.
-    let lost = mote::compile("Text.\n\n#speaker_notes[Lost.]\n\nMore.").unwrap();
-    assert_eq!(lost.warnings.len(), 1);
-    assert_eq!(
-        lost.warnings[0].location("Text.\n\n#speaker_notes[Lost.]\n\nMore."),
-        (3, 1)
-    );
-    assert_eq!(
-        text(&planned("Text.\n\n#speaker_notes[Lost.]\n\nMore.").0),
-        [["Text.", "More."]]
-    );
+    let slides = mote::pptx::emit(&document).unwrap();
+    assert!(part(&slides, "ppt/notesSlides/notesSlide1.xml").contains("<a:t>Of the page</a:t>"));
 }
 
 /// A style serves the text of a document and its pages without a body alike, and no
@@ -525,7 +527,10 @@ fn content_that_needs_a_text_does_not_stop_a_page() {
     let content = "#label('head')\n# Head\n\nText#footnote[Note] and [^md], see #ref('head') or [above](#head) on \
                    #ref('head', kind='page'), #bookmark('b')[marked].\n\n#figure(numbering={enabled=true})[\n\
                    #table[#row[#cell[1#endnote[Note]]]]\n#caption[Caption]\n]\n\n#break(type='line')\n\n#break(type='column')\n\nEnd\n\n[^md]: Note";
-    for declaration in ["#document(body=false)", "#presentation()"] {
+    for declaration in [
+        "#document(body=false)",
+        "#document(body=false,page={size=\"16:9\"})",
+    ] {
         let source = format!("{declaration}\n\n{content}");
         let (plan, warnings) = planned(&source);
         let shown = text(&plan).concat().join("|");

@@ -457,7 +457,7 @@ fn content(
                 allowed.push("style")
             }
             ElementKind::Divider => allowed.extend(["style", "color", "width", "spacing"]),
-            ElementKind::Tab | ElementKind::LineBreak | ElementKind::SpeakerNotes => {}
+            ElementKind::Tab | ElementKind::LineBreak | ElementKind::Notes => {}
         }
         unknown(attributes, &allowed, &path, warnings);
         if element.kind == ElementKind::Image {

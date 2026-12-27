@@ -1,55 +1,335 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f8fafc",
-      "height": {
-        "text": "540pt",
-        "unit": "pt",
-        "value": 540
-      },
-      "theme": {
-        "colors": {
-          "accent1": "#2563eb"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "490pt",
+            "unit": "pt",
+            "value": 490.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
         }
       },
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      }
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Region"
+              },
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "North",
+                "South",
+                "West"
+              ],
+              "series": [
+                {
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0,
+                    18.0
+                  ]
+                },
+                {
+                  "name": "Target",
+                  "values": [
+                    16.0,
+                    20.0,
+                    24.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "show_value": true
+            },
+            "kind": "line",
+            "legend": {
+              "position": "b"
+            },
+            "title": "Line"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
     },
-    "size": {
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "490pt",
+            "unit": "pt",
+            "value": 490.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
       },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Region"
+              },
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "North",
+                "South",
+                "West"
+              ],
+              "series": [
+                {
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0,
+                    18.0
+                  ]
+                },
+                {
+                  "name": "Target",
+                  "values": [
+                    16.0,
+                    20.0,
+                    24.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "show_value": true
+            },
+            "kind": "area",
+            "legend": {
+              "position": "b"
+            },
+            "title": "Area"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "490pt",
+            "unit": "pt",
+            "value": 490.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Region"
+              },
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "North",
+                "South",
+                "West"
+              ],
+              "series": [
+                {
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0,
+                    18.0
+                  ]
+                },
+                {
+                  "name": "Target",
+                  "values": [
+                    16.0,
+                    20.0,
+                    24.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "show_value": true
+            },
+            "kind": "stacked_area",
+            "legend": {
+              "position": "b"
+            },
+            "title": "Stacked Area"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "490pt",
+            "unit": "pt",
+            "value": 490.0
+          },
+          "width": {
+            "text": "670pt",
+            "unit": "pt",
+            "value": 670.0
+          },
+          "x": {
+            "text": "25pt",
+            "unit": "pt",
+            "value": 25.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Region"
+              },
+              "value": {
+                "title": "Revenue"
+              }
+            },
+            "data": {
+              "categories": [
+                "North",
+                "South",
+                "West"
+              ],
+              "series": [
+                {
+                  "name": "Actual",
+                  "values": [
+                    12.0,
+                    25.0,
+                    18.0
+                  ]
+                },
+                {
+                  "name": "Target",
+                  "values": [
+                    16.0,
+                    20.0,
+                    24.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": {
+              "show_value": true
+            },
+            "kind": "percent_stacked_area",
+            "legend": {
+              "position": "b"
+            },
+            "title": "Percent Stacked Area"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#f8fafc",
+    "body": false,
+    "page": {
       "height": {
         "text": "540pt",
         "unit": "pt",
-        "value": 540
+        "value": 540.0
       },
-      "properties": {
-        "height": {
-          "text": "540pt",
-          "unit": "pt",
-          "value": 540
-        },
-        "width": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
-        }
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -59,387 +339,53 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "540pt",
+        "unit": "pt",
+        "value": 540.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "490pt",
-                    "unit": "pt",
-                    "value": 490
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Region"
-                      },
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South",
-                        "West"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25,
-                            18
-                          ]
-                        },
-                        {
-                          "name": "Target",
-                          "values": [
-                            16,
-                            20,
-                            24
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "show_value": true
-                    },
-                    "kind": "line",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "Line"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "490pt",
-                    "unit": "pt",
-                    "value": 490
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Region"
-                      },
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South",
-                        "West"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25,
-                            18
-                          ]
-                        },
-                        {
-                          "name": "Target",
-                          "values": [
-                            16,
-                            20,
-                            24
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "show_value": true
-                    },
-                    "kind": "area",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "Area"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "490pt",
-                    "unit": "pt",
-                    "value": 490
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Region"
-                      },
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South",
-                        "West"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25,
-                            18
-                          ]
-                        },
-                        {
-                          "name": "Target",
-                          "values": [
-                            16,
-                            20,
-                            24
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "show_value": true
-                    },
-                    "kind": "stacked_area",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "Stacked Area"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "490pt",
-                    "unit": "pt",
-                    "value": 490
-                  },
-                  "width": {
-                    "text": "670pt",
-                    "unit": "pt",
-                    "value": 670
-                  },
-                  "x": {
-                    "text": "25pt",
-                    "unit": "pt",
-                    "value": 25
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "chart",
-                  "category": "block",
-                  "attributes": {
-                    "axis": {
-                      "category": {
-                        "title": "Region"
-                      },
-                      "value": {
-                        "title": "Revenue"
-                      }
-                    },
-                    "data": {
-                      "categories": [
-                        "North",
-                        "South",
-                        "West"
-                      ],
-                      "series": [
-                        {
-                          "name": "Actual",
-                          "values": [
-                            12,
-                            25,
-                            18
-                          ]
-                        },
-                        {
-                          "name": "Target",
-                          "values": [
-                            16,
-                            20,
-                            24
-                          ]
-                        }
-                      ]
-                    },
-                    "data_labels": {
-                      "show_value": true
-                    },
-                    "kind": "percent_stacked_area",
-                    "legend": {
-                      "position": "b"
-                    },
-                    "title": "Percent Stacked Area"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "490pt",
                 "unit": "pt",
-                "value": 490
+                "value": 490.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -459,17 +405,17 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25,
-                        18
+                        12.0,
+                        25.0,
+                        18.0
                       ]
                     },
                     {
                       "name": "Target",
                       "values": [
-                        16,
-                        20,
-                        24
+                        16.0,
+                        20.0,
+                        24.0
                       ]
                     }
                   ]
@@ -482,47 +428,66 @@
                   "position": "b"
                 },
                 "title": "Line"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "490pt",
                 "unit": "pt",
-                "value": 490
+                "value": 490.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -542,17 +507,17 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25,
-                        18
+                        12.0,
+                        25.0,
+                        18.0
                       ]
                     },
                     {
                       "name": "Target",
                       "values": [
-                        16,
-                        20,
-                        24
+                        16.0,
+                        20.0,
+                        24.0
                       ]
                     }
                   ]
@@ -565,47 +530,66 @@
                   "position": "b"
                 },
                 "title": "Area"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "490pt",
                 "unit": "pt",
-                "value": 490
+                "value": 490.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -625,17 +609,17 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25,
-                        18
+                        12.0,
+                        25.0,
+                        18.0
                       ]
                     },
                     {
                       "name": "Target",
                       "values": [
-                        16,
-                        20,
-                        24
+                        16.0,
+                        20.0,
+                        24.0
                       ]
                     }
                   ]
@@ -648,47 +632,66 @@
                   "position": "b"
                 },
                 "title": "Stacked Area"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "children": [
+      "columns": {},
+      "content": [
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "490pt",
                 "unit": "pt",
-                "value": 490
+                "value": 490.0
               },
               "width": {
                 "text": "670pt",
                 "unit": "pt",
-                "value": 670
+                "value": 670.0
               },
               "x": {
                 "text": "25pt",
                 "unit": "pt",
-                "value": 25
+                "value": 25.0
               },
               "y": {
                 "text": "20pt",
                 "unit": "pt",
-                "value": 20
+                "value": 20.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "chart",
-              "category": "block",
               "attributes": {
                 "axis": {
                   "category": {
@@ -708,17 +711,17 @@
                     {
                       "name": "Actual",
                       "values": [
-                        12,
-                        25,
-                        18
+                        12.0,
+                        25.0,
+                        18.0
                       ]
                     },
                     {
                       "name": "Target",
                       "values": [
-                        16,
-                        20,
-                        24
+                        16.0,
+                        20.0,
+                        24.0
                       ]
                     }
                   ]
@@ -731,11 +734,34 @@
                   "position": "b"
                 },
                 "title": "Percent Stacked Area"
-              }
+              },
+              "category": "block",
+              "kind": "chart"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "540pt",
+            "unit": "pt",
+            "value": 540.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

@@ -1,25 +1,9 @@
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
 
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote PPTX media and chart compatibility",
-  date = false,
-  slide_number = true,
-  theme = {
-    name = "Mote Compatibility",
-    colors = {
-      background = "#f8fafc",
-      text = "#111827",
-      accent1 = "#2563eb",
-      accent2 = "#059669",
-      accent3 = "#d97706",
-      hyperlink = "#2563eb"
-    },
-    fonts = { heading = "display", body = "body" }
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#style(name = "Normal", run = { color = "#111827" })
+#footer[Mote PPTX media and chart compatibility #page_number()]
 
 #style(
   name = "DefaultTable",
@@ -38,7 +22,8 @@
 
 #set table(style = "DefaultTable")
 
-#slide(notes = "This slide checks image packaging, table rendering, and chart workbooks.")[
+#section[
+  #notes[This slide checks image packaging, table rendering, and chart workbooks.]
   #box(position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.55) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) })[
     #span(font = "display", size = pt(22), bold = true, color = "#111827")[Media, Tables, And Charts]
   ]

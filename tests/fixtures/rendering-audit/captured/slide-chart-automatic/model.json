@@ -1,55 +1,78 @@
 {
-  "presentation": {
-    "properties": {
-      "height": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      },
-      "theme": {
-        "fonts": {
-          "major": "body",
-          "minor": "body"
-        }
-      },
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      }
-    },
-    "size": {
-      "width": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      },
-      "height": {
-        "text": "720pt",
-        "unit": "pt",
-        "value": 720
-      },
-      "properties": {
-        "height": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "data": {
+          "categories": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "series": [
+            {
+              "name": "Series",
+              "values": [
+                1.0,
+                3.0,
+                2.0
+              ]
+            }
+          ]
         },
-        "width": {
-          "text": "720pt",
-          "unit": "pt",
-          "value": 720
-        }
+        "kind": "column",
+        "legend": false,
+        "title": "Automatic column"
+      },
+      "category": "block",
+      "kind": "chart"
+    },
+    {
+      "attributes": {
+        "data": {
+          "categories": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "series": [
+            {
+              "name": "Series",
+              "values": [
+                1.0,
+                3.0,
+                2.0
+              ]
+            }
+          ]
+        },
+        "kind": "line",
+        "legend": false,
+        "title": "Automatic line"
+      },
+      "category": "block",
+      "kind": "chart"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "height": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -60,85 +83,26 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      },
+      "width": {
+        "text": "720pt",
+        "unit": "pt",
+        "value": 720.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "data": {
-                  "categories": [
-                    "One",
-                    "Two",
-                    "Three"
-                  ],
-                  "series": [
-                    {
-                      "name": "Series",
-                      "values": [
-                        1,
-                        3,
-                        2
-                      ]
-                    }
-                  ]
-                },
-                "kind": "column",
-                "legend": false,
-                "title": "Automatic column"
-              }
-            },
-            {
-              "kind": "chart",
-              "category": "block",
-              "attributes": {
-                "data": {
-                  "categories": [
-                    "One",
-                    "Two",
-                    "Three"
-                  ],
-                  "series": [
-                    {
-                      "name": "Series",
-                      "values": [
-                        1,
-                        3,
-                        2
-                      ]
-                    }
-                  ]
-                },
-                "kind": "line",
-                "legend": false,
-                "title": "Automatic line"
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "data": {
               "categories": [
@@ -150,9 +114,9 @@
                 {
                   "name": "Series",
                   "values": [
-                    1,
-                    3,
-                    2
+                    1.0,
+                    3.0,
+                    2.0
                   ]
                 }
               ]
@@ -160,11 +124,11 @@
             "kind": "column",
             "legend": false,
             "title": "Automatic column"
-          }
+          },
+          "category": "block",
+          "kind": "chart"
         },
         {
-          "kind": "chart",
-          "category": "block",
           "attributes": {
             "data": {
               "categories": [
@@ -176,9 +140,9 @@
                 {
                   "name": "Series",
                   "values": [
-                    1,
-                    3,
-                    2
+                    1.0,
+                    3.0,
+                    2.0
                   ]
                 }
               ]
@@ -186,9 +150,31 @@
             "kind": "line",
             "legend": false,
             "title": "Automatic line"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
+          },
+          "width": {
+            "text": "720pt",
+            "unit": "pt",
+            "value": 720.0
           }
         }
-      ]
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

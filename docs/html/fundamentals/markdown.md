@@ -42,8 +42,8 @@ any source.
 
 | Markdown | Directive |
 | --- | --- |
-| `**strong**` or `*strong*` | `#strong[strong]` |
-| `_emphasis_` | `#emphasis[emphasis]` |
+| `**strong**` or `__strong__` | `#strong[strong]` |
+| `*emphasis*` or `_emphasis_` | `#emphasis[emphasis]` |
 | `~~struck~~` | `#strike[struck]` |
 | `` `code` `` | `#code[code]` |
 | `[text](https://example.com)` | `#link("https://example.com")[text]` |

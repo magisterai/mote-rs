@@ -101,8 +101,5 @@ A row of a table is never lower than its text, and takes what it needs beyond
 an equal share from the other rows; a warning names the box where the table
 cannot fit and passes the lower edge of the frame.
 
-Loose chart objects use measured automatic frames: one column when it fits,
-then a row-major grid. Each plot reserves at least 72 points in both dimensions
-(96 for radial charts) after decorations. An impossible arrangement reports an
-error; it does not add slides. Explicit boxes retain their authored dimensions.
-See the [automatic-frame tests](../../tests/presentation_rendering.rs).
+Loose charts are stacked with the content of their page, and what exceeds the margins
+gives a warning.

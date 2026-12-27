@@ -1,39 +1,38 @@
 [
   [
     {
-      "kind": "rectangle",
       "bounds": [
-        0,
-        0,
-        960,
-        540
+        0.0,
+        0.0,
+        960.0,
+        540.0
       ],
-      "color": "EFF6FF"
+      "color": "EFF6FF",
+      "kind": "rectangle"
     },
     {
-      "kind": "image",
       "bounds": [
-        75,
-        0,
-        810,
-        540
-      ],
-      "image_clip": [
-        75,
-        0,
-        810,
-        540
+        75.0,
+        0.0,
+        810.0,
+        540.0
       ],
       "clip": [
-        0,
-        0,
-        960,
-        540
+        0.0,
+        0.0,
+        960.0,
+        540.0
       ],
+      "image_clip": [
+        75.0,
+        0.0,
+        810.0,
+        540.0
+      ],
+      "kind": "image",
       "link": null
     },
     {
-      "kind": "painted_rectangle",
       "bounds": [
         50.4,
         28.8,
@@ -41,65 +40,65 @@
         57.6
       ],
       "fill": {
-        "color": "FFFFFF",
-        "alpha": 255
+        "alpha": 255,
+        "color": "FFFFFF"
       },
+      "kind": "painted_rectangle",
       "stroke": null
     },
     {
+      "clip": [
+        50.4,
+        28.8,
+        859.2,
+        57.6
+      ],
       "kind": "text",
       "line": {
-        "top": 28.8,
-        "height": 21.599999999999998,
-        "x": 50.4,
-        "width": 241.10999999999999,
         "fragments": [
           {
-            "text": "Inherited ",
-            "x": 50.4,
-            "baseline": 45.8,
             "advance": 75.042,
-            "size": 18
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "Inherited ",
+            "x": 50.4
           },
           {
-            "text": "image ",
-            "x": 125.44200000000001,
-            "baseline": 45.8,
             "advance": 54.018,
-            "size": 18
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "image ",
+            "x": 125.44200000000001
           },
           {
-            "text": "and ",
-            "x": 179.46,
-            "baseline": 45.8,
             "advance": 35.028,
-            "size": 18
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "and ",
+            "x": 179.46
           },
           {
+            "advance": 38.016,
+            "baseline": 45.8,
+            "size": 18.0,
             "text": "new ",
-            "x": 214.488,
-            "baseline": 45.8,
-            "advance": 38.016,
-            "size": 18
+            "x": 214.488
           },
           {
-            "text": "color",
-            "x": 252.504,
-            "baseline": 45.8,
             "advance": 39.006,
-            "size": 18
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "color",
+            "x": 252.504
           }
-        ]
-      },
-      "clip": [
-        50.4,
-        28.8,
-        859.2,
-        57.6
-      ]
+        ],
+        "height": 21.599999999999998,
+        "top": 28.8,
+        "width": 241.10999999999999,
+        "x": 50.4
+      }
     },
     {
-      "kind": "painted_rectangle",
       "bounds": [
         50.4,
         100.8,
@@ -107,352 +106,103 @@
         403.2
       ],
       "fill": {
-        "color": "FFFFFF",
-        "alpha": 230
+        "alpha": 230,
+        "color": "FFFFFF"
       },
+      "kind": "painted_rectangle",
       "stroke": null
     },
     {
+      "clip": [
+        50.4,
+        100.8,
+        859.2,
+        403.2
+      ],
       "kind": "text",
       "line": {
-        "top": 100.8,
-        "height": 21.599999999999998,
-        "x": 50.4,
-        "width": 384.156,
         "fragments": [
           {
+            "advance": 62.028,
+            "baseline": 117.8,
+            "size": 18.0,
             "text": "Nested ",
-            "x": 50.4,
-            "baseline": 117.8,
-            "advance": 62.028,
-            "size": 18
+            "x": 50.4
           },
           {
-            "text": "background ",
-            "x": 112.428,
-            "baseline": 117.8,
             "advance": 99.054,
-            "size": 18
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "background ",
+            "x": 112.428
           },
           {
-            "text": "fields ",
-            "x": 211.482,
-            "baseline": 117.8,
             "advance": 47.016,
-            "size": 18
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "fields ",
+            "x": 211.482
           },
           {
+            "advance": 56.016,
+            "baseline": 117.8,
+            "size": 18.0,
             "text": "merge ",
-            "x": 258.498,
-            "baseline": 117.8,
-            "advance": 56.016,
-            "size": 18
+            "x": 258.498
           },
           {
-            "text": "across ",
-            "x": 314.51399999999995,
-            "baseline": 117.8,
             "advance": 58.014,
-            "size": 18
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "across ",
+            "x": 314.51399999999995
           },
           {
-            "text": "layouts.",
-            "x": 372.52799999999996,
-            "baseline": 117.8,
             "advance": 62.028,
-            "size": 18
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "layouts.",
+            "x": 372.52799999999996
           }
-        ]
-      },
-      "clip": [
-        50.4,
-        100.8,
-        859.2,
-        403.2
-      ]
-    },
-    {
-      "kind": "text",
-      "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 43.2,
-        "width": 68.92,
-        "fragments": [
-          {
-            "text": "Inherited ",
-            "x": 43.2,
-            "baseline": 519.0,
-            "advance": 41.69,
-            "size": 10
-          },
-          {
-            "text": "image",
-            "x": 84.89,
-            "baseline": 519.0,
-            "advance": 27.23,
-            "size": 10
-          }
-        ]
-      },
-      "clip": [
-        43.2,
-        507.6,
-        305.6,
-        14.4
-      ]
-    },
-    {
-      "kind": "text",
-      "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 911.24,
-        "width": 5.56,
-        "fragments": [
-          {
-            "text": "1",
-            "x": 911.24,
-            "baseline": 519.0,
-            "advance": 5.56,
-            "size": 10
-          }
-        ]
-      },
-      "clip": [
-        873.6,
-        507.6,
-        43.199999999999996,
-        14.4
-      ]
-    }
-  ],
-  [
-    {
-      "kind": "rectangle",
-      "bounds": [
-        0,
-        0,
-        960,
-        540
-      ],
-      "color": "F0FDF4"
-    },
-    {
-      "kind": "painted_rectangle",
-      "bounds": [
-        50.4,
-        28.8,
-        859.2,
-        57.6
-      ],
-      "fill": {
-        "color": "FFFFFF",
-        "alpha": 255
-      },
-      "stroke": null
-    },
-    {
-      "kind": "text",
-      "line": {
-        "top": 28.8,
+        ],
         "height": 21.599999999999998,
-        "x": 50.4,
-        "width": 220.086,
-        "fragments": [
-          {
-            "text": "Whole ",
-            "x": 50.4,
-            "baseline": 45.8,
-            "advance": 56.016,
-            "size": 18
-          },
-          {
-            "text": "background ",
-            "x": 106.416,
-            "baseline": 45.8,
-            "advance": 99.054,
-            "size": 18
-          },
-          {
-            "text": "override",
-            "x": 205.47,
-            "baseline": 45.8,
-            "advance": 65.016,
-            "size": 18
-          }
-        ]
-      },
-      "clip": [
-        50.4,
-        28.8,
-        859.2,
-        57.6
-      ]
-    },
-    {
-      "kind": "painted_rectangle",
-      "bounds": [
-        50.4,
-        100.8,
-        859.2,
-        403.2
-      ],
-      "fill": {
-        "color": "FFFFFF",
-        "alpha": 230
-      },
-      "stroke": null
-    },
-    {
-      "kind": "text",
-      "line": {
         "top": 100.8,
-        "height": 21.599999999999998,
-        "x": 50.4,
-        "width": 527.652,
-        "fragments": [
-          {
-            "text": "The ",
-            "x": 50.4,
-            "baseline": 117.8,
-            "advance": 36.018,
-            "size": 18
-          },
-          {
-            "text": "slide's ",
-            "x": 86.418,
-            "baseline": 117.8,
-            "advance": 54.45,
-            "size": 18
-          },
-          {
-            "text": "color-",
-            "x": 140.868,
-            "baseline": 117.8,
-            "advance": 45,
-            "size": 18
-          },
-          {
-            "text": "only ",
-            "x": 185.86800000000002,
-            "baseline": 117.8,
-            "advance": 38.016,
-            "size": 18
-          },
-          {
-            "text": "background ",
-            "x": 223.88400000000001,
-            "baseline": 117.8,
-            "advance": 99.054,
-            "size": 18
-          },
-          {
-            "text": "suppresses ",
-            "x": 322.938,
-            "baseline": 117.8,
-            "advance": 97.038,
-            "size": 18
-          },
-          {
-            "text": "the ",
-            "x": 419.976,
-            "baseline": 117.8,
-            "advance": 30.024,
-            "size": 18
-          },
-          {
-            "text": "inherited ",
-            "x": 450,
-            "baseline": 117.8,
-            "advance": 74.034,
-            "size": 18
-          },
-          {
-            "text": "image.",
-            "x": 524.034,
-            "baseline": 117.8,
-            "advance": 54.018,
-            "size": 18
-          }
-        ]
-      },
-      "clip": [
-        50.4,
-        100.8,
-        859.2,
-        403.2
-      ]
+        "width": 384.156,
+        "x": 50.4
+      }
     },
     {
+      "clip": null,
       "kind": "text",
       "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 43.2,
-        "width": 50.58,
         "fragments": [
           {
-            "text": "Slide ",
-            "x": 43.2,
-            "baseline": 519.0,
-            "advance": 25.01,
-            "size": 10
-          },
-          {
-            "text": "footer",
-            "x": 68.21000000000001,
-            "baseline": 519.0,
-            "advance": 25.57,
-            "size": 10
+            "advance": 5.46875,
+            "baseline": 498.226890625,
+            "size": 11.0,
+            "text": "1",
+            "x": 72.0
           }
-        ]
-      },
-      "clip": [
-        43.2,
-        507.6,
-        305.6,
-        14.4
-      ]
-    },
-    {
-      "kind": "text",
-      "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 911.24,
-        "width": 5.56,
-        "fragments": [
-          {
-            "text": "2",
-            "x": 911.24,
-            "baseline": 519.0,
-            "advance": 5.56,
-            "size": 10
-          }
-        ]
-      },
-      "clip": [
-        873.6,
-        507.6,
-        43.199999999999996,
-        14.4
-      ]
+        ],
+        "height": 16.773109375,
+        "top": 487.226890625,
+        "width": 5.46875,
+        "x": 72.0
+      }
     }
   ],
   [
     {
-      "kind": "rectangle",
       "bounds": [
-        0,
-        0,
-        960,
-        540
+        0.0,
+        0.0,
+        960.0,
+        540.0
       ],
-      "color": "FEF2F2"
+      "color": "F0FDF4",
+      "kind": "rectangle"
     },
     {
-      "kind": "painted_rectangle",
       "bounds": [
         50.4,
         28.8,
@@ -460,103 +210,259 @@
         57.6
       ],
       "fill": {
-        "color": "FFFFFF",
-        "alpha": 255
+        "alpha": 255,
+        "color": "FFFFFF"
       },
+      "kind": "painted_rectangle",
       "stroke": null
     },
     {
-      "kind": "text",
-      "line": {
-        "top": 28.8,
-        "height": 21.599999999999998,
-        "x": 50.4,
-        "width": 181.044,
-        "fragments": [
-          {
-            "text": "Missing ",
-            "x": 50.4,
-            "baseline": 45.8,
-            "advance": 66.006,
-            "size": 18
-          },
-          {
-            "text": "image ",
-            "x": 116.406,
-            "baseline": 45.8,
-            "advance": 54.018,
-            "size": 18
-          },
-          {
-            "text": "fallback",
-            "x": 170.424,
-            "baseline": 45.8,
-            "advance": 61.02,
-            "size": 18
-          }
-        ]
-      },
       "clip": [
         50.4,
         28.8,
         859.2,
         57.6
-      ]
-    },
-    {
+      ],
       "kind": "text",
       "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 43.2,
-        "width": 68.92,
         "fragments": [
           {
-            "text": "Inherited ",
-            "x": 43.2,
-            "baseline": 519.0,
-            "advance": 41.69,
-            "size": 10
+            "advance": 56.016,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "Whole ",
+            "x": 50.4
           },
           {
-            "text": "image",
-            "x": 84.89,
-            "baseline": 519.0,
-            "advance": 27.23,
-            "size": 10
+            "advance": 99.054,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "background ",
+            "x": 106.416
+          },
+          {
+            "advance": 65.016,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "override",
+            "x": 205.47
           }
-        ]
-      },
-      "clip": [
-        43.2,
-        507.6,
-        305.6,
-        14.4
-      ]
+        ],
+        "height": 21.599999999999998,
+        "top": 28.8,
+        "width": 220.086,
+        "x": 50.4
+      }
     },
     {
+      "bounds": [
+        50.4,
+        100.8,
+        859.2,
+        403.2
+      ],
+      "fill": {
+        "alpha": 230,
+        "color": "FFFFFF"
+      },
+      "kind": "painted_rectangle",
+      "stroke": null
+    },
+    {
+      "clip": [
+        50.4,
+        100.8,
+        859.2,
+        403.2
+      ],
       "kind": "text",
       "line": {
-        "top": 510.0,
-        "height": 12.0,
-        "x": 911.24,
-        "width": 5.56,
         "fragments": [
           {
-            "text": "3",
-            "x": 911.24,
-            "baseline": 519.0,
-            "advance": 5.56,
-            "size": 10
+            "advance": 36.018,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "The ",
+            "x": 50.4
+          },
+          {
+            "advance": 54.45,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "slide's ",
+            "x": 86.418
+          },
+          {
+            "advance": 45.0,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "color-",
+            "x": 140.868
+          },
+          {
+            "advance": 38.016,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "only ",
+            "x": 185.86800000000002
+          },
+          {
+            "advance": 99.054,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "background ",
+            "x": 223.88400000000001
+          },
+          {
+            "advance": 97.038,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "suppresses ",
+            "x": 322.938
+          },
+          {
+            "advance": 30.024,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "the ",
+            "x": 419.976
+          },
+          {
+            "advance": 74.034,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "inherited ",
+            "x": 450.0
+          },
+          {
+            "advance": 54.018,
+            "baseline": 117.8,
+            "size": 18.0,
+            "text": "image.",
+            "x": 524.034
           }
-        ]
+        ],
+        "height": 21.599999999999998,
+        "top": 100.8,
+        "width": 527.652,
+        "x": 50.4
+      }
+    },
+    {
+      "clip": null,
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 25.15625,
+            "baseline": 498.226890625,
+            "size": 11.0,
+            "text": "Slide ",
+            "x": 72.0
+          },
+          {
+            "advance": 30.34375,
+            "baseline": 498.226890625,
+            "size": 11.0,
+            "text": "footer ",
+            "x": 97.15625
+          },
+          {
+            "advance": 5.46875,
+            "baseline": 498.226890625,
+            "size": 11.0,
+            "text": "2",
+            "x": 127.5
+          }
+        ],
+        "height": 16.773109375,
+        "top": 487.226890625,
+        "width": 60.96875,
+        "x": 72.0
+      }
+    }
+  ],
+  [
+    {
+      "bounds": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "color": "FEF2F2",
+      "kind": "rectangle"
+    },
+    {
+      "bounds": [
+        50.4,
+        28.8,
+        859.2,
+        57.6
+      ],
+      "fill": {
+        "alpha": 255,
+        "color": "FFFFFF"
       },
+      "kind": "painted_rectangle",
+      "stroke": null
+    },
+    {
       "clip": [
-        873.6,
-        507.6,
-        43.199999999999996,
-        14.4
-      ]
+        50.4,
+        28.8,
+        859.2,
+        57.6
+      ],
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 66.006,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "Missing ",
+            "x": 50.4
+          },
+          {
+            "advance": 54.018,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "image ",
+            "x": 116.406
+          },
+          {
+            "advance": 61.02,
+            "baseline": 45.8,
+            "size": 18.0,
+            "text": "fallback",
+            "x": 170.424
+          }
+        ],
+        "height": 21.599999999999998,
+        "top": 28.8,
+        "width": 181.044,
+        "x": 50.4
+      }
+    },
+    {
+      "clip": null,
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 5.46875,
+            "baseline": 498.226890625,
+            "size": 11.0,
+            "text": "3",
+            "x": 72.0
+          }
+        ],
+        "height": 16.773109375,
+        "top": 487.226890625,
+        "width": 5.46875,
+        "x": 72.0
+      }
     }
   ]
 ]

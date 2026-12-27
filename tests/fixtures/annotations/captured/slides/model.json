@@ -1,163 +1,143 @@
 {
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "width": {
+            "text": "8in",
+            "unit": "in",
+            "value": 8.0
+          },
+          "x": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "y": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Standalone "
+            },
+            {
+              "attributes": {
+                "checked": true
+              },
+              "category": "inline",
+              "kind": "checkbox"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "attributes": {
+                "name": "PAGE"
+              },
+              "category": "inline",
+              "kind": "field"
+            },
+            {
+              "kind": "text",
+              "text": " retain no slide control."
+            },
+            {
+              "kind": "text",
+              "text": " "
+            },
+            {
+              "kind": "text",
+              "text": "Visible "
+            },
+            {
+              "attributes": {
+                "author": "A"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "comment body"
+                }
+              ],
+              "kind": "comment"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "margin": {},
   "metadata": {
     "author": "Ada",
     "subject": "Retained",
     "title": "Slide annotation limits"
   },
-  "presentation": {
+  "page": {
     "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
+      "size": "4:3"
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "width": {
-                    "text": "8in",
-                    "unit": "in",
-                    "value": 8
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "y": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Standalone "
-                    },
-                    {
-                      "kind": "checkbox",
-                      "category": "inline",
-                      "attributes": {
-                        "checked": true
-                      }
-                    },
-                    {
-                      "kind": "text",
-                      "text": " and "
-                    },
-                    {
-                      "kind": "field",
-                      "category": "inline",
-                      "attributes": {
-                        "name": "PAGE"
-                      }
-                    },
-                    {
-                      "kind": "text",
-                      "text": " retain no slide control."
-                    },
-                    {
-                      "kind": "text",
-                      "text": " "
-                    },
-                    {
-                      "kind": "text",
-                      "text": "Visible "
-                    },
-                    {
-                      "kind": "comment",
-                      "category": "inline",
-                      "attributes": {
-                        "author": "A"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "comment body"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "width": {
                 "text": "8in",
                 "unit": "in",
-                "value": 8
+                "value": 8.0
               },
               "x": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "y": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -165,22 +145,22 @@
                   "text": "Standalone "
                 },
                 {
-                  "kind": "checkbox",
-                  "category": "inline",
                   "attributes": {
                     "checked": true
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "checkbox"
                 },
                 {
                   "kind": "text",
                   "text": " and "
                 },
                 {
-                  "kind": "field",
-                  "category": "inline",
                   "attributes": {
                     "name": "PAGE"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "field"
                 },
                 {
                   "kind": "text",
@@ -195,27 +175,40 @@
                   "text": "Visible "
                 },
                 {
-                  "kind": "comment",
-                  "category": "inline",
                   "attributes": {
                     "author": "A"
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "comment body"
                     }
-                  ]
+                  ],
+                  "kind": "comment"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

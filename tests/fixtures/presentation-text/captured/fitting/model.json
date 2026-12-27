@@ -1,301 +1,277 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fill": "#eef2ff",
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  },
-                  "y": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  }
-                },
-                "text": {
-                  "fit": "shrink",
-                  "margin": {
-                    "bottom": {
-                      "text": "4pt",
-                      "unit": "pt",
-                      "value": 4
-                    },
-                    "left": {
-                      "text": "6pt",
-                      "unit": "pt",
-                      "value": 6
-                    },
-                    "right": {
-                      "text": "6pt",
-                      "unit": "pt",
-                      "value": 6
-                    },
-                    "top": {
-                      "text": "4pt",
-                      "unit": "pt",
-                      "value": 4
-                    }
-                  },
-                  "size": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Text shrinks to fit the authored rectangle. Several words must wrap across lines."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fill": "#ecfdf5",
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  },
-                  "y": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  }
-                },
-                "text": {
-                  "fit": "resize_shape",
-                  "margin": {
-                    "bottom": {
-                      "text": "4pt",
-                      "unit": "pt",
-                      "value": 4
-                    },
-                    "left": {
-                      "text": "6pt",
-                      "unit": "pt",
-                      "value": 6
-                    },
-                    "right": {
-                      "text": "6pt",
-                      "unit": "pt",
-                      "value": 6
-                    },
-                    "top": {
-                      "text": "4pt",
-                      "unit": "pt",
-                      "value": 4
-                    }
-                  },
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Text grows the rectangle when its authored height cannot contain all the wrapped lines."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "fill": "#fff7ed",
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  },
-                  "y": {
-                    "text": "3in",
-                    "unit": "in",
-                    "value": 3
-                  }
-                },
-                "text": {
-                  "fit": "clip",
-                  "size": {
-                    "text": "30pt",
-                    "unit": "pt",
-                    "value": 30
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "This text retains its size and clips at the lower edge of the authored box."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "4in",
-                    "unit": "in",
-                    "value": 4
-                  },
-                  "x": {
-                    "text": "5in",
-                    "unit": "in",
-                    "value": 5
-                  },
-                  "y": {
-                    "text": "3in",
-                    "unit": "in",
-                    "value": 3
-                  }
-                },
-                "text": {
-                  "alignment": "center",
-                  "fit": "shrink",
-                  "size": {
-                    "text": "24pt",
-                    "unit": "pt",
-                    "value": 24
-                  },
-                  "vertical_alignment": "center"
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Fits already."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block"
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
+      "attributes": {
+        "fill": "#eef2ff",
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          },
+          "y": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          }
+        },
+        "text": {
+          "fit": "shrink",
+          "margin": {
+            "bottom": {
+              "text": "4pt",
+              "unit": "pt",
+              "value": 4.0
+            },
+            "left": {
+              "text": "6pt",
+              "unit": "pt",
+              "value": 6.0
+            },
+            "right": {
+              "text": "6pt",
+              "unit": "pt",
+              "value": 6.0
+            },
+            "top": {
+              "text": "4pt",
+              "unit": "pt",
+              "value": 4.0
+            }
+          },
+          "size": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        }
+      },
       "category": "block",
       "children": [
         {
-          "kind": "box",
           "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Text shrinks to fit the authored rectangle. Several words must wrap across lines."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fill": "#ecfdf5",
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          },
+          "y": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          }
+        },
+        "text": {
+          "fit": "resize_shape",
+          "margin": {
+            "bottom": {
+              "text": "4pt",
+              "unit": "pt",
+              "value": 4.0
+            },
+            "left": {
+              "text": "6pt",
+              "unit": "pt",
+              "value": 6.0
+            },
+            "right": {
+              "text": "6pt",
+              "unit": "pt",
+              "value": 6.0
+            },
+            "top": {
+              "text": "4pt",
+              "unit": "pt",
+              "value": 4.0
+            }
+          },
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Text grows the rectangle when its authored height cannot contain all the wrapped lines."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "fill": "#fff7ed",
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          },
+          "y": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          }
+        },
+        "text": {
+          "fit": "clip",
+          "size": {
+            "text": "30pt",
+            "unit": "pt",
+            "value": 30.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "This text retains its size and clips at the lower edge of the authored box."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "4in",
+            "unit": "in",
+            "value": 4.0
+          },
+          "x": {
+            "text": "5in",
+            "unit": "in",
+            "value": 5.0
+          },
+          "y": {
+            "text": "3in",
+            "unit": "in",
+            "value": 3.0
+          }
+        },
+        "text": {
+          "alignment": "center",
+          "fit": "shrink",
+          "size": {
+            "text": "24pt",
+            "unit": "pt",
+            "value": 24.0
+          },
+          "vertical_alignment": "center"
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Fits already."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "fill": "#eef2ff",
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "0.5in",
@@ -314,64 +290,64 @@
                 "bottom": {
                   "text": "4pt",
                   "unit": "pt",
-                  "value": 4
+                  "value": 4.0
                 },
                 "left": {
                   "text": "6pt",
                   "unit": "pt",
-                  "value": 6
+                  "value": 6.0
                 },
                 "right": {
                   "text": "6pt",
                   "unit": "pt",
-                  "value": 6
+                  "value": 6.0
                 },
                 "top": {
                   "text": "4pt",
                   "unit": "pt",
-                  "value": 4
+                  "value": 4.0
                 }
               },
               "size": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Text shrinks to fit the authored rectangle. Several words must wrap across lines."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fill": "#ecfdf5",
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               },
               "y": {
                 "text": "0.5in",
@@ -385,59 +361,59 @@
                 "bottom": {
                   "text": "4pt",
                   "unit": "pt",
-                  "value": 4
+                  "value": 4.0
                 },
                 "left": {
                   "text": "6pt",
                   "unit": "pt",
-                  "value": 6
+                  "value": 6.0
                 },
                 "right": {
                   "text": "6pt",
                   "unit": "pt",
-                  "value": 6
+                  "value": 6.0
                 },
                 "top": {
                   "text": "4pt",
                   "unit": "pt",
-                  "value": 4
+                  "value": 4.0
                 }
               },
               "size": {
                 "text": "24pt",
                 "unit": "pt",
-                "value": 24
+                "value": 24.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Text grows the rectangle when its authored height cannot contain all the wrapped lines."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "fill": "#fff7ed",
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "0.5in",
@@ -447,7 +423,7 @@
               "y": {
                 "text": "3in",
                 "unit": "in",
-                "value": 3
+                "value": 3.0
               }
             },
             "text": {
@@ -455,47 +431,47 @@
               "size": {
                 "text": "30pt",
                 "unit": "pt",
-                "value": 30
+                "value": 30.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "This text retains its size and clips at the lower edge of the authored box."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "4in",
                 "unit": "in",
-                "value": 4
+                "value": 4.0
               },
               "x": {
                 "text": "5in",
                 "unit": "in",
-                "value": 5
+                "value": 5.0
               },
               "y": {
                 "text": "3in",
                 "unit": "in",
-                "value": 3
+                "value": 3.0
               }
             },
             "text": {
@@ -504,29 +480,53 @@
               "size": {
                 "text": "24pt",
                 "unit": "pt",
-                "value": 24
+                "value": 24.0
               },
               "vertical_alignment": "center"
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Fits already."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block"
+      "columns": {},
+      "content": [],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

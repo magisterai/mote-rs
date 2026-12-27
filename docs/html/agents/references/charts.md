@@ -89,9 +89,9 @@ arguments require units.
   points for the chart title, 10 for an axis title and 9 for the labels. An axis
   title takes a string or the same table as `title`. A
   chart on a slide deserves 14 points or more and a large box.
-- The axis labels, legend and data labels take the `text` color of the deck's
-  theme, and no chart argument colors them. A chart on a dark slide is legible
-  when the theme gives a light `text` color.
+- The axis labels, legend and data labels take the color of the style
+  `Normal`, and no chart argument colors them. A chart on a dark slide is legible
+  when that style has a light color.
 - The lines follow Office's default chart style: light grey (`#D9D9D9`) gridlines and
   category axis at 0.75 pt, no value axis line and no tick marks. The `gridlines`
   table's `color` and `width` replace the gridline defaults.

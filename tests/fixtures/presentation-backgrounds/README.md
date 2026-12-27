@@ -1,6 +1,6 @@
 # Slide backgrounds
 
-Twelve fixed slides cover deck inheritance, whole-value slide overrides,
+Twelve fixed slides cover the background of the document, that of a section in its place,
 color-only overrides that suppress an image, contain/cover/stretch fitting,
 matching and different source/canvas aspect ratios, translucent foreground
 objects, JPEG resources and missing or inaccessible image sources.

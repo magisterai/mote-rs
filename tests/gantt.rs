@@ -128,11 +128,10 @@ fn a_gantt_takes_a_size_from_its_rows_and_a_place_on_a_slide() {
     assert_eq!(text(frame, "height"), "124pt");
 
     let deck = compiled(&format!(
-        "#presentation(size = \"wide\")\n#slide[#gantt({ROWS}, x = inch(1), y = inch(2), width = inch(10), height = inch(4))]"
+        "#document(body = false, page = {{ size = \"16:9\" }})\n#section[#gantt({ROWS}, x = inch(1), y = inch(2), width = inch(10), height = inch(4))]"
     ))
     .unwrap();
-    let slide = element(&deck.content[0]);
-    let frame = position(element(&slide.children[0]));
+    let frame = position(element(&deck.content[0]));
     assert_eq!(text(frame, "x"), "1in");
     assert_eq!(text(frame, "y"), "2in");
     let warnings = native_warnings(&deck);

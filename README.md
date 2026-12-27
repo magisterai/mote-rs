@@ -79,7 +79,7 @@ cross-references, comments and editable equations.
 ## PowerPoint
 
 The briefing deck tells the same story in PowerPoint, and every object on its
-slides is native DrawingML. A theme supplies the fonts and colours. The star and
+slides is native DrawingML. Styles supply the fonts and colours. The star and
 its transiting planet are layered translucent ellipses, the starfield is placed
 by a loop over a list of coordinates, and the cards, arrows and plan are editable
 shapes and connectors. The light curve and the doughnut are PowerPoint charts
@@ -125,9 +125,8 @@ The southern array recorded **118 clear nights**, with nine transits of MTS-0412
 [Document preview](readme/images/plain-1.png) ·
 [Slide preview](readme/images/plain-slides-1.png)
 
-The same source produces both editable formats. The PowerPoint output uses
-automatic slide layout; the native PDF and PNG output may use either document
-or presentation layout.
+The same source produces both editable formats. PowerPoint output begins a slide at
+each heading of the first level.
 
 ## Defaults
 
@@ -240,22 +239,17 @@ a page between its chapters. PDF, PNG and Word show all pages of a file, and
 PowerPoint takes those without a body as its slides.
 
 On such a page a `box` holds text, a `shape` draws an editable shape that may hold
-text of its own, and a `line` draws a connector. Its `#speaker_notes` are said and not
-shown. The deck above is written with the `presentation` directive, which adds a
-theme, and with a `#slide` for each page, whose `notes` argument supplies the notes. Its second slide reads as
+text of its own, and a `line` draws a connector. What `#notes` holds is said and not
+shown. In the deck above each slide is a section of a document without a body. Its second slide reads as
 follows, with `flush` bound earlier to a table of zero margins and a
 `#set shape(...)` default centring the text in each shape:
 
 ```mote
-#presentation(
-  size = "wide", background = "#0b1226",
-  theme = {
-    fonts = {heading = "Source Serif 4", body = "Source Sans 3"},
-    colors = {text = "#e8ecf6", accent1 = "#f08a3c", accent2 = "#7f9cff"}
-  }
-)
+#document(body = false, page = { size = "16:9" }, background = "#0b1226")
+#style(name = "Normal", run = { color = "#e8ecf6" })
 
-#slide(notes = "Three numbers. The third is why the planet is called temperate.")[
+#section[
+  #notes[Three numbers. The third is why the planet is called temperate.]
   #box(position = {x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1)}, margin = flush,
        text = {font = "Source Serif 4", size = pt(36), bold = true, color = "#ffffff"})[
     MTS-0412 b in three numbers
@@ -385,12 +379,11 @@ mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [OPTIONS] [SOURCE|-]
 | `--format FORMAT` | `json` (the default), `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. PNG only. |
-| `--time SECONDS` | Renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then. Without it, a deck is drawn as authored, or at its `render_at`. |
+| `--time SECONDS` | Renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then. Without it, a deck is drawn as authored. |
 | `--today DATE` | Sets the date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the binding holds the local date of the compilation. |
 | `--import-path DIRECTORY` | Adds a directory searched for an import that is not found beside its source. The option may be repeated; the directories are searched in order, before the library that Mote carries. |
 | `--frames RATE` | Writes PNG frames at `RATE` frames a second: `-o frames/shot` produces `frames/shot-0001.png`, `frames/shot-0002.png` and so on. PNG only, and not with `--time`. |
 | `--from SECONDS`, `--to SECONDS` | The first and last times of `--frames`. The default is from 0 to the latest end of an effect or of a slide `duration`. |
-| `--layout document\|presentation` | The native layout for PDF and PNG. Without it, a source that declares `#presentation(...)` is laid out as slides and any other source as pages. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time budget shared by all Lua in one run, such as `500ms`, `10s`, `2m` or `1h`. The default is `10s`; a negative value removes the limit. |
 | `--` | Treats every later argument as a file name. |
@@ -411,7 +404,6 @@ mote --format docx -o report.docx report.mote             # editable Word docume
 mote --format pptx -o deck.pptx deck.mote                 # editable PowerPoint deck
 mote --format pdf -o report.pdf report.mote               # native PDF
 mote --format png --dpi 144 -o pages/deck deck.mote       # pages/deck-1.png, ...
-mote --format png --layout presentation -o slides/ notes.md
 mote --format png --time 2.5 -o still deck.mote            # the deck at 2.5 seconds
 mote --format png --frames 30 -o frames/shot deck.mote    # frames/shot-0001.png, ...
 cat defaults.mote notes.md | mote --format docx -o notes.docx -

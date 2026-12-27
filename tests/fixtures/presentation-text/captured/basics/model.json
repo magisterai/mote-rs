@@ -1,218 +1,185 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#ffffff",
-      "size": "wide"
-    },
-    "size": {
-      "properties": {
-        "size": "wide"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "name": "Opening"
-          },
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "width": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "y": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "heading",
-                  "category": "block",
-                  "attributes": {
-                    "level": 1
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Quarterly review"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "2in",
-                    "unit": "in",
-                    "value": 2
-                  },
-                  "width": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6
-                  },
-                  "x": {
-                    "text": "1in",
-                    "unit": "in",
-                    "value": 1
-                  },
-                  "y": {
-                    "text": "2.2in",
-                    "unit": "in",
-                    "value": 2.2
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Revenue increased by "
-                    },
-                    {
-                      "kind": "span",
-                      "category": "inline",
-                      "attributes": {
-                        "bold": true,
-                        "color": "#2563eb"
-                      },
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "12%"
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "slide",
-          "category": "block",
-          "attributes": {
-            "name": "2"
-          }
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
-      "category": "block",
       "attributes": {
-        "name": "Opening"
+        "position": {
+          "height": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "width": {
+            "text": "6in",
+            "unit": "in",
+            "value": 6.0
+          },
+          "x": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "y": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          }
+        }
       },
+      "category": "block",
       "children": [
         {
-          "kind": "box",
+          "attributes": {
+            "level": 1.0
+          },
           "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Quarterly review"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "2in",
+            "unit": "in",
+            "value": 2.0
+          },
+          "width": {
+            "text": "6in",
+            "unit": "in",
+            "value": 6.0
+          },
+          "x": {
+            "text": "1in",
+            "unit": "in",
+            "value": 1.0
+          },
+          "y": {
+            "text": "2.2in",
+            "unit": "in",
+            "value": 2.2
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Revenue increased by "
+            },
+            {
+              "attributes": {
+                "bold": true,
+                "color": "#2563eb"
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "12%"
+                }
+              ],
+              "kind": "span"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#ffffff",
+    "body": false,
+    "page": {
+      "size": "16:9"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "16:9"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "position": {
               "height": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "width": {
                 "text": "6in",
                 "unit": "in",
-                "value": 6
+                "value": 6.0
               },
               "x": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "y": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "heading",
-              "category": "block",
               "attributes": {
-                "level": 1
+                "level": 1.0
               },
+              "category": "block",
               "children": [
                 {
                   "kind": "text",
                   "text": "Quarterly review"
                 }
-              ]
+              ],
+              "kind": "heading"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "2in",
                 "unit": "in",
-                "value": 2
+                "value": 2.0
               },
               "width": {
                 "text": "6in",
                 "unit": "in",
-                "value": 6
+                "value": 6.0
               },
               "x": {
                 "text": "1in",
                 "unit": "in",
-                "value": 1
+                "value": 1.0
               },
               "y": {
                 "text": "2.2in",
@@ -221,9 +188,9 @@
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -231,35 +198,62 @@
                   "text": "Revenue increased by "
                 },
                 {
-                  "kind": "span",
-                  "category": "inline",
                   "attributes": {
                     "bold": true,
                     "color": "#2563eb"
                   },
+                  "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "12%"
                     }
-                  ]
+                  ],
+                  "kind": "span"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "title": "Opening"
+      },
+      "section_properties": {}
     },
     {
-      "kind": "slide",
-      "category": "block",
-      "attributes": {
-        "name": "2"
-      }
+      "columns": {},
+      "content": [],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "16:9"
+        }
+      },
+      "page_numbering": {},
+      "properties": {
+        "title": "2"
+      },
+      "section_properties": {}
     }
   ]
 }

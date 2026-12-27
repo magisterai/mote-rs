@@ -1,5 +1,5 @@
 {
-  "package_sha256": "9c2b4c7c734ac227f466b631532e47caccdc3d2c6a95e6e60a76cd278b244bee",
+  "package_sha256": "ca410e2b8e5bfe7893727453088c55041c4fba5df1b437653d72a42ac8544c60",
   "pages": [
     {
       "height": 420.0,
@@ -10,32 +10,32 @@
           "x": 30.0
         },
         {
-          "baseline": 106.08,
+          "baseline": 104.88,
           "text": "First top",
           "x": 40.0
         },
         {
-          "baseline": 140.88,
+          "baseline": 139.92,
           "text": "Second top",
           "x": 40.0
         },
         {
-          "baseline": 188.88,
+          "baseline": 187.68,
           "text": "First middle",
           "x": 220.0
         },
         {
-          "baseline": 223.68,
+          "baseline": 222.72,
           "text": "Second middle",
           "x": 220.0
         },
         {
-          "baseline": 271.68,
+          "baseline": 270.48,
           "text": "First bottom",
           "x": 400.0
         },
         {
-          "baseline": 306.48,
+          "baseline": 305.52,
           "text": "Second bottom",
           "x": 400.0
         },
@@ -61,32 +61,32 @@
           "x": 30.0
         },
         {
-          "baseline": 106.08,
+          "baseline": 104.88,
           "text": "First top",
           "x": 40.0
         },
         {
-          "baseline": 125.04,
+          "baseline": 124.08,
           "text": "Second top",
           "x": 40.0
         },
         {
-          "baseline": 196.8,
+          "baseline": 195.84,
           "text": "First middle",
           "x": 220.0
         },
         {
-          "baseline": 215.76,
+          "baseline": 214.8,
           "text": "Second middle",
           "x": 220.0
         },
         {
-          "baseline": 287.52,
+          "baseline": 286.56,
           "text": "First bottom",
           "x": 400.0
         },
         {
-          "baseline": 306.48,
+          "baseline": 305.52,
           "text": "Second bottom",
           "x": 400.0
         }
@@ -94,5 +94,5 @@
       "width": 600.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

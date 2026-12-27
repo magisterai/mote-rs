@@ -385,8 +385,8 @@ any source.
 
 | Markdown | Directive |
 | --- | --- |
-| `**strong**` or `*strong*` | `#strong[strong]` |
-| `_emphasis_` | `#emphasis[emphasis]` |
+| `**strong**` or `__strong__` | `#strong[strong]` |
+| `*emphasis*` or `_emphasis_` | `#emphasis[emphasis]` |
 | `~~struck~~` | `#strike[struck]` |
 | `` `code` `` | `#code[code]` |
 | `[text](https://example.com)` | `#link("https://example.com")[text]` |
@@ -515,10 +515,10 @@ A **length** is a number with a unit, constructed by a helper: `pt(12)`,
 #paragraph(indent = { left = cm(1) }, spacing = { after = pt(10) })[An indented paragraph.]
 ```
 
-> [!WARNING]
-> A bare number where a length is expected is read in the native unit of the
-> format: twips for page sizes and margins, and EMUs for drawings. A length is
-> therefore always written with a helper.
+> [!NOTE]
+> A number without a unit is an error where a length is expected, and the message names
+> the argument. Zero needs none, and the size of text counts points, so that
+> `size = 12` and `size = pt(12)` are the same.
 
 ## Colors
 
@@ -741,12 +741,7 @@ A file may hold both, and each output takes what it can show:
 No output refuses a file for what it holds. What a page cannot show costs a warning: a
 footnote, for one, is left out of a slide, which has no text whose foot could hold it.
 A file of text alone becomes slides
-in PowerPoint, one for each heading of the first level, in automatic frames. For
-PDF and PNG, `--layout` asks for the same:
-
-```sh
-mote --format png --layout presentation -o slides/ notes.md
-```
+in PowerPoint, one for each heading of the first level and each `+++`.
 
 The guide to [slide decks](../guides/slides.md) shows how the pages of a deck are
 written.
@@ -864,8 +859,8 @@ usually declares once, as shown in [Styles and defaults](../fundamentals/styles.
 
 ## Inline formatting
 
-The Markdown forms are `**strong**`, `_emphasis_`, `~~struck~~` and
-`` `code` ``. The `#span` directive applies any combination of character
+The Markdown forms are `**strong**`, `*emphasis*` or `_emphasis_`, `~~struck~~`
+and `` `code` ``. They may be nested, as in `*a **strong** word*`. The `#span` directive applies any combination of character
 formatting, and further directives name one formatting each.
 
 ```mote
@@ -879,9 +874,6 @@ capitals.
 The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
 `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
 `false` turns off formatting inherited from a style.
-
-> [!NOTE]
-> A single pair of asterisks gives strong text, as two do; emphasis is written with underscores, as in `_this_`.
 
 ## Breaks and tabs
 
@@ -1043,8 +1035,7 @@ Between the rules.
 Below the rule.
 ```
 
-A line of three plus signs, `+++`, begins a new page instead. In a deck that declares
-`#presentation`, a `---` at the top level separates two slides.
+A line of three plus signs, `+++`, begins a new page instead.
 
 ## Definition lists
 
@@ -1766,7 +1757,7 @@ its own. Set the labels to 14 points or more, since a slide is read from afar.
 
 # Slide decks
 
-> Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, speaker notes and layouts.
+> Decks as pages on which each thing stands where it is put, from Markdown or from placed boxes and shapes, with backgrounds, styles, titles, notes and layouts.
 
 Text flows from page to page, and a document makes as many pages as its text
 needs. A slide is a page **without a body**: it holds what is put on it, and
@@ -1857,7 +1848,7 @@ The styles of the document are those of its slides: the font, the size and the
 color of `Normal` reach every text, the lists and the labels of charts too. The
 `background` of the document holds for all slides, and a section gives its own
 slides another. A footer, and a page number in it, are written as in any
-document.
+document, and PowerPoint has it as the footer of the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" }, background = "#0b1226")
@@ -1877,10 +1868,14 @@ document.
 
 A background is a color, or an object with the `src` of a picture and its `fit`.
 
-## Speaker notes
+## Titles and notes
 
-What `#speaker_notes` holds is said and not shown. The notes belong to the slide on
-which they stand, and PowerPoint has them beneath it.
+The first heading of a slide is its title in PowerPoint, which names the slide in the
+outline and for a screen reader. A slide without a heading, or with one that says too
+little, takes the `title` of its section, which is not shown on the slide.
+
+What `#notes` holds is noted and never printed. On a slide it is what the speaker says,
+and PowerPoint has it beneath the slide.
 
 ```mote
 #document(body = false, page = { size = "16:9" })
@@ -1889,12 +1884,18 @@ which they stand, and PowerPoint has them beneath it.
 
 - Revenue rose by 12%.
 
-#speaker_notes[
+#notes[
   Open with the headline number, and pause.
 
   The two new markets come on the next slide.
 ]
+
+#section(title = "The survey site")[
+  #image("photo.png", alt = "The survey site")
+]
 ```
+
+Notes in a text belong to its section, or to the document, and no output shows them.
 
 ## Slides in a document
 
@@ -1913,35 +1914,6 @@ This text has a body. It flows, and begins on the second page.
 
 PDF, PNG and Word show all pages in their order. PowerPoint takes the slides
 alone, and warns that it leaves the text out.
-
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and still has
-what the pages of a document do not: a `theme` with the accent colors of charts,
-and the fields `footer`, `date` and `slide_number` of PowerPoint. In such a deck
-each slide is a `#slide`, or begins at a heading of the first level or a line of
-`---`.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Results
-
-  - Revenue rose by 12%.
-]
-```
-
-- `size` is `wide` (16:9), `standard` (4:3), or an object of `width` and `height`.
-- `theme` gives the `colors` and `fonts` that text and charts inherit. A dark
-  `background` requires a light `text` color.
-- The `notes` of a slide are its speaker notes, as `#speaker_notes` are.
 
 ## Layouts
 
@@ -1974,7 +1946,7 @@ default formats every shape. Cards are shapes with text.
 #set shape(text = { alignment = "center", vertical_alignment = "center" })
 
 #section[
-  #speaker_notes[Three numbers.]
+  #notes[Three numbers.]
   #box(position = { x = inch(0.9), y = inch(0.7), width = inch(11.5), height = inch(1.1) },
        text = { size = pt(36), bold = true, color = "#ffffff" })[The planet in three numbers]
   #for card in { { x = 0.9, figure = "2.2", label = "Earth radii", fill = "#16204a" },
@@ -2448,8 +2420,7 @@ frames of a video.
   `disappear`, `move`, `scale` or `rotate`.
 - `start` and `duration` are seconds, and `easing` is `linear`, `ease_in`,
   `ease_out` or `ease_in_out`.
-- The `duration` of a section, or of a `#slide`, is the length of the animation of
-  each of its slides.
+- The `duration` of a section is the length of the animation of each of its slides.
 
 ## Stills and frames
 
@@ -2469,14 +2440,11 @@ The binding `time` holds the time of the render, so that any value can depend on
 it. A text, a size, a position or a color computed from `time` moves in the
 frames of a video, though PowerPoint receives it as fixed.
 
-The older declaration of a deck, `#presentation`, takes a `render_at`: the moment that
-a still without `--time` shows.
-
 ```mote lua
-#presentation(size = "wide", render_at = 2)
+#document(body = false, page = { size = "16:9" })
 #let(height = math.min(time / 2, 1) * 3)
 
-#slide(duration = 2)[
+#section(duration = 2)[
   #shape(position = { x = inch(1), y = inch(6.5 - height), width = inch(1.6), height = inch(height + 0.05) }, fill = "#38bdf8")
 ]
 ```
@@ -2633,7 +2601,6 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--layout document\|presentation` | The layout of PDF and PNG output. Without it, a source that declares `#presentation` is laid out as slides, and any other as its pages with and without a body. The value `presentation` turns a file of text into slides at its headings. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |
@@ -2652,7 +2619,6 @@ mote --format docx -o report.docx report.mote             # an editable Word doc
 mote --format pptx -o deck.pptx deck.mote                 # an editable PowerPoint deck
 mote --format pdf -o report.pdf report.mote               # PDF laid out by Mote
 mote --format png --dpi 144 -o pages/deck deck.mote       # pages/deck-1.png, ...
-mote --format png --layout presentation -o slides/ notes.md
 cat defaults.mote notes.md | mote --format docx -o notes.docx -
 mote --lua --lua-timeout 2s --format docx -o summary.docx summary.mote
 ```
@@ -2736,8 +2702,9 @@ for page in &pages.output {
 ```
 
 Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
-body of any document. The function `render::plan_with_layout` lays out a document as
-pages or as slides, as the command-line option `--layout` does. In a plan, the field
+body of any document, and divides one that is text alone. The function
+`render::plan` lays out the pages of a document, and `render::plan_slides` those that
+its presentation has. In a plan, the field
 `without_body` of a page tells which kind it is.
 
 ## Confined and unconfined files
@@ -2874,7 +2841,7 @@ holds content.
 - Braces enclose both a property object, `{ before = pt(6), after = pt(6) }`, and
   an array, `{ "Q1", "Q2" }`.
 - Markdown is valid wherever content is: `#` headings, paragraphs separated by
-  blank lines, `**strong**`, `_emphasis_`, `` `code` ``, `- ` and `1. ` lists,
+  blank lines, `**strong**`, `*emphasis*`, `` `code` ``, `- ` and `1. ` lists,
   `> ` quotations and pipe tables. Directives and Markdown may be mixed freely.
 - The escapes `\#`, `\*`, `\]` and `\\` produce the literal characters in text.
 
@@ -2971,8 +2938,8 @@ and the machine that opens the file supplies it.
 ## Common mistakes
 
 - A directive takes named arguments, and a positional value is usually an error.
-- A length without a unit is ambiguous: a bare page or margin number means
-  twips, and a bare drawing size means EMUs.
+- A length without a unit is an error, except zero and the size of text, which counts
+  points.
 - A shape or a group with `x` and `y` is fixed on its page, in front of the text or
   behind it with `wrap = "behind"`, and text does not wrap around it; one without
   them stands in the text. A box belongs to a page without a body.
@@ -3018,7 +2985,7 @@ requires each of the corresponding pages.
 - [Gantt charts](references/gantt.md): dated tasks drawn as bars and
   milestones along a time axis, in a document or on a slide.
 - [Slides](references/slides.md): decks, placed boxes, backgrounds and footers,
-  common arrangements, themes, speaker notes, built-in and custom layouts.
+  common arrangements, titles, notes, built-in and custom layouts.
 - [Animation](references/animation.md): effects on slide objects, values
   computed from the time, stills at a time and frames for a video.
 - [Data, conditions and loops](references/data.md): bindings, JSON and CSV files,
@@ -3074,7 +3041,7 @@ ending within a paragraph supplies a space. A heading is written in Markdown as
 
 ## Inline formatting
 
-The Markdown forms are `**strong**` (or `*strong*`), `_emphasis_`, `~~struck~~`
+The Markdown forms are `**strong**`, `*emphasis*` or `_emphasis_`, `~~struck~~`
 and `` `code` ``. A `#span` applies any combination of character formatting.
 
 ```mote
@@ -3110,8 +3077,6 @@ does, and `#break(type = "column")` begins a new column.
 
 ## Limits
 
-- A single asterisk pair produces strong text, not emphasis; emphasis requires
-  underscores.
 - A font that is not installed is substituted in PDF and PNG output; DOCX
   retains the name, and Word substitutes it in turn.
 
@@ -3317,9 +3282,7 @@ between two blocks.
 > Running text, page numbers, and sections that change them.
 
 A **header** and a **footer** are running text repeated on every page of a
-document, its pages without a body included. A deck that declares `#presentation`
-instead uses the `footer`, `date` and `slide_number` arguments of that
-declaration.
+document, its pages without a body included.
 
 ## Declaration
 
@@ -3780,9 +3743,9 @@ arguments require units.
   points for the chart title, 10 for an axis title and 9 for the labels. An axis
   title takes a string or the same table as `title`. A
   chart on a slide deserves 14 points or more and a large box.
-- The axis labels, legend and data labels take the `text` color of the deck's
-  theme, and no chart argument colors them. A chart on a dark slide is legible
-  when the theme gives a light `text` color.
+- The axis labels, legend and data labels take the color of the style
+  `Normal`, and no chart argument colors them. A chart on a dark slide is legible
+  when that style has a light color.
 - The lines follow Office's default chart style: light grey (`#D9D9D9`) gridlines and
   category axis at 0.75 pt, no value axis line and no tick marks. The `gridlines`
   table's `color` and `width` replace the gridline defaults.
@@ -3986,8 +3949,7 @@ behind the text; `"in_front"` is the default.
 ```
 
 On a [page without a body](page-setup.md#pages-without-a-body), a shape or a group
-without `x` and `y` is stacked beneath what stands before it. In a deck that
-declares `#presentation` it stands in the corner of the slide.
+without `x` and `y` is stacked beneath what stands before it.
 
 A `#box` belongs to a page without a body, and a box in flowing text fails to
 compile. A framed passage in a text is a shape with text, and a table, an image or
@@ -4177,8 +4139,11 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
   background, other margins or another footer. A section begins a slide, and what
   follows it another, so that no `+++` stands after it.
-- A `#speaker_notes[...]` gives the notes of the slide on which it stands. It takes no
-  room there, and PowerPoint shows the notes beneath the slide.
+- The first heading of a slide is its title in PowerPoint. A slide without one takes
+  the `title` of its section, as in `#section(title = "The site")[...]`, which names the
+  slide and is not shown.
+- A `#notes[...]` gives the notes of the slide on which it stands. It takes no room
+  there, and PowerPoint shows the notes beneath the slide.
 - The effects of objects are described in [animation](animation.md).
 
 A section with `body = false` puts slides among the pages of a text, as described in
@@ -4230,64 +4195,25 @@ of pages in their order; PPTX takes the slides and warns that the text is left o
   Text, headings and lists go in a box or a shape of the group, never loose in
   the group itself.
 
-## A deck with a theme
-
-The `#presentation` declaration is the older spelling of a deck, and has what the
-pages of a document do not: a `theme` with the accent colors of charts, and the
-footer fields of PowerPoint.
-
-```mote
-#presentation(
-  size = "wide",
-  background = "#ffffff",
-  theme = { colors = { accent1 = "#2563eb", text = "#1f2633" }, fonts = { heading = "Helvetica", body = "Helvetica" } },
-  footer = "Meridian Transit Survey",
-  slide_number = true
-)
-
-#slide(notes = "Open with the headline number.")[
-  # Quarterly review
-
-  - Revenue rose by 12%.
-  - Two new markets.
-]
-```
-
-- The `size` argument is `wide` (16:9), `standard` (4:3), or a table of `width`
-  and `height`.
-- The `theme` table gives `colors` (`accent1` to `accent6`, `text`, `background`,
-  `hyperlink`) and `fonts` (`heading`, `body`), which charts and text inherit.
-  The `text` color is the color of all text in boxes, shapes and charts that
-  sets none of its own, so a dark `background` requires a light `text`. The
-  `heading` font is used by headings and the `body` font by all other text.
-- The `footer`, `date` and `slide_number` arguments add those fields to every
-  slide; a slide may override or disable each one.
-- The `notes` argument of a slide gives the speaker notes, as plain text.
-- The `duration` argument of a slide and the `animate` argument of its objects
-  are described in [animation](animation.md).
-- Each slide is a `#slide`. Outside of one, a level-one heading, a line of `---` and a
-  `+++` each begin a slide.
-- The body of a `#slide` with loose content is laid out in automatic frames, and a
-  leading heading becomes its title. An object without `x` and `y` stands in the
-  corner of such a slide.
-
 ## Common arrangements
 
-The arrangements serve either spelling of a deck. Each slide below is a complete arrangement for a wide slide. The positions are
+Each slide below is a complete arrangement for a wide slide. The positions are
 the part to reuse; colors and fonts are left at their defaults.
 
 ```mote
-#presentation(size = "wide", footer = "Survey 2026", slide_number = true,
-  field_text = { size = pt(11), color = "#475569" })
+#document(body = false, page = { size = "16:9" })
+#footer[Survey 2026 #page_number()]
 
-#slide(notes = "A title slide: a large title above a subtitle.")[
+#section[
+  #notes[A title slide: a large title above a subtitle.]
   #box(position = { x = inch(1), y = inch(2.4), width = inch(11.3), height = inch(1.5) },
        text = { size = pt(54), bold = true, vertical_alignment = "bottom" })[The first flight]
   #box(position = { x = inch(1), y = inch(4), width = inch(11.3), height = inch(0.9) },
        text = { size = pt(26) })[An evening talk]
 ]
 
-#slide(notes = "A picture beside text, with a credit beneath the picture.")[
+#section[
+  #notes[A picture beside text, with a credit beneath the picture.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A picture beside text]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(4.6) })[
@@ -4302,7 +4228,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "Two pictures side by side, each with a caption.")[
+#section[
+  #notes[Two pictures side by side, each with a caption.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[Two pictures]
   #box(position = { x = inch(0.7), y = inch(1.7), width = inch(5.8), height = inch(3.8) }, fit = "cover")[
@@ -4317,7 +4244,8 @@ the part to reuse; colors and fonts are left at their defaults.
        text = { size = pt(20) })[The second vehicle, 2018.]
 ]
 
-#slide(notes = "A chart across the whole slide.")[
+#section[
+  #notes[A chart across the whole slide.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A chart]
   #box(position = { x = inch(0.7), y = inch(1.6), width = inch(12), height = inch(5.1) })[
@@ -4326,7 +4254,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A table, its text sized by the box.")[
+#section[
+  #notes[A table, its text sized by the box.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A table]
   #box(position = { x = inch(1.7), y = inch(1.8), width = inch(10), height = inch(3) },
@@ -4338,7 +4267,8 @@ the part to reuse; colors and fonts are left at their defaults.
   ]
 ]
 
-#slide(notes = "A timeline: a line, a marker for each date, and labels.")[
+#section[
+  #notes[A timeline: a line, a marker for each date, and labels.]
   #box(position = { x = inch(0.7), y = inch(0.5), width = inch(12), height = inch(1) },
        text = { size = pt(40), bold = true })[A timeline]
   #line(from = { x = inch(1), y = inch(3.8) }, to = { x = inch(12.3), y = inch(3.8) },
@@ -4372,11 +4302,9 @@ the part to reuse; colors and fonts are left at their defaults.
   `#set table(cell = { fill = "#16213a" }, borders = { all = { color = "#334155", width = pt(0.5) } })`
   before the slides gives every table that fill and those borders, which a
   dark deck requires.
-- The `field_text` argument of the deck, or of one slide, sets the `size`,
-  `color`, `font`, `bold` and `italic` of the footer, date and slide number.
-  The footer stands at the bottom left and the slide number at the bottom
-  right, so the lowest half inch of a slide is best left free.
-- The declarations of a deck, `#presentation`, `#style`, `#layout` and
+- The footer stands in the lower margin, in the style `Footer`, so the lowest inch of a
+  slide is best left free where there is one.
+- The declarations of a deck, `#document`, `#style`, `#layout` and
   `#function`, stand before the first slide. A `#style "Heading1" (...)`
   declaration formats every level-one heading of the deck.
 - The previews are the check: each slide is rendered to PNG and looked at for
@@ -4392,18 +4320,18 @@ The built-in layouts are `title_slide` (`title`, `subtitle`), `title_and_content
 layout and fills slots with `#box(slot = "name")`.
 
 ```mote
-#presentation(size = "wide")
+#document(body = false, page = { size = "16:9" })
 #layout(name = "report", based_on = "title_and_content")[
   #box(slot = "title", fill = "#eff6ff", text = { color = "#2563eb" })
 ]
 
-#slide(layout = "two_column")[
+#section(layout = "two_column")[
   #box(slot = "title")[#heading(level = 1)[Two markets]]
   #box(slot = "left")[North grew by 12%.]
   #box(slot = "right")[South grew by 4%.]
 ]
 
-#slide(layout = "report")[
+#section(layout = "report")[
   #box(slot = "title")[#heading(level = 1)[Summary]]
   #box(slot = "content")[Both markets grew.]
 ]
@@ -4418,11 +4346,10 @@ box on a slide may override any of the slot's properties.
 
 - Footnotes, endnotes, labels, references and figure numbers need flowing text. A slide
   leaves them out, or shows their text alone, with a warning.
-- Accent colors and the fields `date` and `slide_number` require `#presentation`.
-  Elsewhere a chart takes its `colors` argument, and a footer its `#page_number()`.
+- A deck has no theme: a chart takes its `colors` argument, and text its styles.
 - All slides of a PPTX have the size of the first page without a body.
-- Layouts become ordinary positioned objects in the PPTX, not PowerPoint
-  placeholders or slide masters.
+- Layouts become ordinary positioned objects in the PPTX, not slide masters. The title
+  and the footer alone are placeholders of PowerPoint.
 
 
 <!-- agents/references/animation.md -->
@@ -4483,9 +4410,8 @@ which the source is rendered, so that any value may be computed from it.
   a `scale` with the same `start` make one motion.
 - An effect on a group acts on the group as one object, so that a faint group
   does not show one part through another.
-- The `duration` of a section, or of a `#slide`, is the length of its
-  animation, at which `--frames`
-  ends; it does not move PowerPoint on. A slide that must advance by itself
+- The `duration` of a section is the length of the animation of its slides, at which
+  `--frames` ends; it does not move PowerPoint on. A slide that must advance by itself
   states `advance_after`, a number of seconds; without it the speaker advances
   the slide.
 - An object without `fade_in` or `appear` is in view from the start, at its
@@ -4494,7 +4420,7 @@ which the source is rendered, so that any value may be computed from it.
 ## Values computed from the time
 
 ```mote lua
-#presentation(size = "wide", render_at = 2)
+#document(body = false, page = { size = "16:9" })
 
 #function eased(from, to, start, duration)
   local progress = math.min(math.max((time - start) / duration, 0), 1)
@@ -4504,7 +4430,7 @@ end
 
 #let(revenue = math.floor(eased(0, 1280, 0, 2.5)), height = 0.05 + eased(0, 3, 0.5, 1.5))
 
-#slide(duration = 3)[
+#section(duration = 3)[
   #box(position = { x = inch(0.7), y = inch(0.6), width = inch(8), height = inch(1.6) },
        text = { size = pt(72), bold = true })[\$#revenue m]
   #shape(position = { x = inch(1), y = inch(6.5 - height), width = inch(1.6), height = inch(height) }, fill = "#38bdf8")
@@ -4513,8 +4439,7 @@ end
 
 - The binding `time` is a number in Mote and in Lua. A text, a size, a position
   or a color may depend on it.
-- The value of `time` is that of the `--time` option, otherwise the `render_at`
-  of the deck, otherwise 0.
+- The value of `time` is that of the `--time` option, otherwise 0.
 - A function such as `eased` above carries a value from one number to another
   over an interval; the effects need no such function.
 
@@ -4528,7 +4453,7 @@ mote deck.mote --format png --frames 30 -o frame          # frame-0001.png, fram
 mote deck.mote --format png --frames 30 --from 1 --to 2 --dpi 144 -o frame
 ```
 
-- A render without `--time` and without `render_at` shows every object as
+- A render without `--time` shows every object as
   authored, with the effects disregarded. Such a render is the proper check of
   the layout of a slide; a render with `--time` checks one moment of its
   animation.
@@ -4847,15 +4772,15 @@ Status: initial draft.
 
 26. [Charts](charts.md): chart data, kinds, dimensions, appearance, legends and labels.
 
-27. [Presentations and positioned boxes](presentations.md): deck declarations,
-    explicit slides, positioned content and text properties.
+27. [Presentations and positioned boxes](presentations.md): positioned content, groups
+    and animation.
 
 28. [Named presentation layouts](presentation-layouts.md): typed slots, built-in
     geometry, custom declarations, inheritance and property overrides.
 
 29. [Pages with and without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md): text that makes its pages, pages on
-    which things stand where they are put, page breaks, stacking, backgrounds and
-    speaker notes.
+    which things stand where they are put, page breaks, stacking, backgrounds,
+    titles and notes.
 
 30. [Semantic text formatting](semantic-formatting.md): underline patterns, strike,
     highlights, small capitals and script baselines.
@@ -5113,7 +5038,8 @@ A literal line ending inside a string remains part of that string. Other escape
 forms are outside this chapter.
 
 Numbers include integers and decimal fractions, with an optional leading minus:
-`1`, `12.5`, and `-2`. A bare number has no physical unit. Exponent notation and
+`1`, `12.5`, and `-2`. A bare number has no physical unit, and is an
+error where a length is expected. Exponent notation and
 other numeric spellings are outside this chapter.
 
 `true` and `false` are booleans. `nil` represents the absence of a value. They are
@@ -5468,16 +5394,16 @@ inside its body.
 ```
 
 Only “this” is emphasized. Enclosing text in single underscores is the Markdown
-form and produces the same content:
+form and produces the same content, as single asterisks do:
 
 ```mote
 Read _this_ carefully.
 ```
 
-Use `\_` for a literal underscore. An opening emphasis delimiter requires a
-closing delimiter. Mote uses underscores for emphasis; a single asterisk pair
-requests strong text. Double asterisks and double underscores also request strong
-text. The examples use double asterisks for strong text consistently.
+Use `\_` for a literal underscore and `\*` for a literal asterisk. An opening
+delimiter requires a closing one. A single asterisk or underscore requests emphasis,
+and two request strong text. The examples use underscores for emphasis and double
+asterisks for strong text consistently.
 
 Emphasis and strong text can be nested. The inner span retains the formatting
 request of the outer span, so the following word requests both bold and italic:
@@ -5980,11 +5906,10 @@ Positive and non-negative integer attributes accept integer numbers or integer
 strings, normalizing to numbers within the supported signed 64-bit range.
 
 Length-valued attributes accept a typed length, a quoted magnitude plus `pt`,
-`in`, `cm`, `mm`, or `twip`, or a unitless number/numeric string. The magnitude
-must be finite and non-negative. Unit-bearing strings normalize to typed lengths
-where specified below; unitless numbers and strings retain their types. They do
-not acquire a unit in the model. Use explicit units when expressing a physical
-distance; output-specific interpretation of unitless values is separate.
+`in`, `cm`, `mm`, or `twip`, or zero. The magnitude must be finite and non-negative.
+Unit-bearing strings normalize to typed lengths where specified below. Any other number
+without a unit is an error that names the property. The size of text and the size and
+the space of a paragraph border are the exceptions: there, a number counts points.
 
 An **array** is an ordered collection written with unnamed comma-separated
 expressions inside braces. A trailing comma is allowed. For example, the value
@@ -6588,8 +6513,7 @@ Accepted metadata does not imply a formatting effect or output support.
 Within one declaration, a field in `paragraph` or `run` overrides its flat
 counterpart in that group. An object-valued field replaces that flat field as a
 whole at this step. Both authored forms remain stored. Colors, booleans, and
-standalone unit-bearing lengths normalize; unitless values retain the shared
-value rules. Flat `spacing`/`indent` objects and flat `outline_level` retain their
+standalone unit-bearing lengths normalize. Flat `spacing`/`indent` objects and flat `outline_level` retain their
 authored value forms without additional validation. Their counterparts inside `paragraph`
 normalize under the paragraph rules.
 
@@ -6880,8 +6804,7 @@ width; portrait does not swap explicit dimensions.
 `margin.header` and `margin.footer` give distances from the page edges to the
 header and footer areas; they do not create header or footer content.
 `margin.gutter` reserves a binding margin. Each accepts a non-negative length,
-including zero. For page and margin geometry, unitless values mean twips.
-Use length helpers when a physical unit is intended.
+including zero. A number without a unit is an error, except zero.
 
 ```mote
 #document(page = { width = inch(6), height = inch(9) }, margin = { top = inch(1), bottom = inch(1), left = cm(2), right = cm(2) })
@@ -6936,8 +6859,7 @@ claim of visual conformance.
 
 `columns` is a document property object. `count` is a positive integer or an
 integer string within the signed 64-bit range. Integer strings retain their exact
-count without passing through floating-point conversion. `gap` is a non-negative length between columns, using twips when
-unitless. `separator` is a boolean requesting a vertical line between columns.
+count without passing through floating-point conversion. `gap` is a non-negative length between columns. `separator` is a boolean requesting a vertical line between columns.
 `equal_width` is a boolean requesting equal or unequal column widths. Booleans
 use the normalization rules in Formatting attributes.
 
@@ -8534,9 +8456,8 @@ not a property table is a type error.
 
 A chart without a title has no title area: editable output marks the automatic
 title as deleted, and native output gives the space to the plot. `width` and `height`
-use the established non-negative length rules; explicit units avoid ambiguity
-between output coordinate systems. Chart dimensions default to 6 inches by 3.5
-inches; unitless drawing dimensions use EMUs (914,400 per inch).
+use the established non-negative length rules. Chart dimensions default to 6 inches
+by 3.5 inches.
 `background` accepts a hex color.
 
 `colors` accepts an array of colors or a property table of colors. Every member
@@ -8698,133 +8619,15 @@ objects without a second parsing or conversion rule.
 
 > Deck declarations, explicit slides, positioned content and text properties.
 
-A presentation is a sequence of slides. This chapter defines the spelling with
-`presentation` and `slide`; [pages without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md) express the same
-without them. Each slide has its own canvas and content.
-`presentation` declares deck defaults; `slide` creates an explicit slide; `box`
-places content in a rectangle. These declarations and elements are independent
-of document page margins and sections.
-
-## Deck declarations
-
-`presentation` accepts named arguments and no body. It emits no content. Repeated
-calls replace matching properties while retaining other properties and previously
-authored dimensions. `properties` overrides direct arguments after their declared
-outer types have been checked.
-
-`size` accepts `wide` (also `widescreen` or `16:9`), `standard` (also `4:3`), or a
-property table of lengths. Named values are trimmed and normalized to `wide` or
-`standard`. A size table normalizes every member as a non-negative length.
-Its `width` and `height` update the retained dimensions. Direct `width` and
-`height` take precedence within the same call. A later named size does not erase
-previously authored dimensions. Omitted physical defaults belong to output and
-are not inserted into the model.
-
-`background` is a color or a table with `color`, `src` and `fit`. `src` names an
-image resource; `fit` is `stretch`, `cover` or `contain`, using the image fitting
-meanings defined earlier. Additional fields remain metadata. `footer` is text
-or a boolean; `date` is fixed text, true for an automatic date field, or false to
-suppress it. An automatic date uses the generation date with the full English
-month name, day and year. `slide_number` normalizes a boolean and displays the
-one-based slide index when enabled. `field_text` is a table that formats the
-footer, the date and the slide number: `size` is a length, `color` a color,
-`font` a font name, and `bold` and `italic` are booleans. Any other member is
-retained without effect, and output reports it in a warning. Where it is omitted the three are set in grey at 10 points. `render_at` is a number of seconds, not
-negative: the time at which the deck is rendered, as [animation](#animation)
-defines it.
-
-`theme` is a property table. Its `name` is retained metadata. `colors` normalizes
-background, text, dark1, light1, dark2, light2, accent1–accent6, hyperlink and
-followed_hyperlink. Background and text are aliases for the corresponding light
-and dark theme colors during output. `fonts` normalizes heading, body, major and
-minor font names, which may refer to the previously defined font declarations.
-Unknown theme members remain metadata; a non-table colors/fonts value is retained
-without becoming a resolved color or font mapping.
-
-In presentation output, an empty source produces one blank slide at its declared
-size, including inherited background and slide fields. An explicit empty
-`#slide[]` has the same blank-slide behavior.
-
-## Explicit slides
-
-`slide` requires one block body and has no positional arguments. An empty body
-creates an empty slide and a warning. `name` accepts text or a number and becomes
-text. `notes` is speaker-note text, which
-[`speaker_notes`](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#speaker-notes) also states as content of the slide. Background, footer, date and slide-number
-properties override deck defaults; an explicit slide background replaces the
-whole deck background, including an inherited image. False suppresses an inherited
-footer, date or slide number. `footer=true` uses the declared deck footer text;
-without deck text it produces no footer. A fixed footer or date string replaces
-the inherited text. Speaker notes are trimmed plain text, independent of the
-visible slide body; directive syntax inside a note string is not evaluated.
-`duration` is a number of seconds, not negative: the length of the animation
-of the slide, at which `--frames` ends. It does not move a presentation on.
-`advance_after` is a number of seconds, not negative, after which a
-presentation leaves the slide for the next without the act of a speaker.
-`field_text` replaces, member by member, the `field_text` of the deck.
-
-A slide contains positioned boxes, shapes, lines and groups, or loose content, or
-both. Positioned objects lie upon loose content, which disregards them.
-
-Loose content receives automatic layout. A leading heading of any level occupies
-the title frame; the remaining consecutive text blocks share a content frame.
-Each image or table occupies a separate frame, with equal-height frames stacked
-vertically. These frames adapt to the declared slide size and use text shrinking
-to fit their available height. Explicitly positioned slides retain their authored
-geometry. Automatic layout supports the same text, image and table properties as
-positioned boxes.
-
-```mote
-#presentation(size="standard")
-#slide[
-  #heading(level=1)[Quarterly review]
-  Revenue increased by #span(bold=true)[12%].
-
-  - Expanded into two markets.
-  - Improved customer retention.
-]
-```
-
-## Plain Markdown decks
-
-Presentation mode collects top-level content into slides. A level-one heading
-starts a new slide when preceding content exists. A standalone line of at least
-three hyphens (`---`) separates slides. Blank segments create no slides. Content
-before the first heading forms a slide of its own. Lower-level headings stay on
-the current slide. Explicit `slide` bodies form independent slides, and their
-internal headings are not boundaries; implicit content may appear before or after
-them.
-
-Underlined Markdown headings use a nonempty text line followed immediately by a
-line of at least two `=` characters (level one) or `-` characters (level two).
-They retain `marker="setext"`. Underlined-heading recognition precedes divider
-recognition, so adjacent `---` lines form a level-two heading containing `---`.
-Put blank lines around separators to keep the boundary unambiguous.
-
-```mote
-# First slide
-
-A short introduction.
-
----
-
-## Second slide
-
-The divider started this slide.
-```
-
-PPTX always divides a source that is text alone in this way. PDF and PNG do so where
-the source declares a `presentation`, with or without arguments, or the caller
-selects the `presentation` layout mode. Otherwise a slide is a
-[page without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md) among the others, and headings and dividers begin
-no page.
-
-Continue with [Named presentation layouts](presentation-layouts.md) for slots and reusable geometry.
+A presentation is a sequence of [pages without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md), each of which is a
+slide. This chapter defines what stands on such a page beside the text, images,
+tables, charts and shapes of any document: the `box`, the `group`, and the animation
+of objects.
 
 ## Positioned boxes
 
-`box` ordinarily requires a block body and a `position` table. Named slot
-assignments use the exceptions defined in the next chapter. `width` and `height` are
+`box` ordinarily requires a block body and a `position` table. The assignment of a
+[layout slot](presentation-layouts.md) has exceptions. `width` and `height` are
 required; omitted `x` and `y` become zero inches. All four values normalize
 non-negative lengths. The origin is the slide's upper-left corner, horizontal
 coordinates increase rightward and vertical coordinates increase downward.
@@ -8845,8 +8648,8 @@ the box apply to the frame, the text arguments to every text piece, and `fit`
 to every image, where the default is `contain`. A stack ignores `text.fit`.
 
 ```mote
-#presentation(size="wide", background="#ffffff")
-#slide(name="Opening")[
+#document(body=false,page={size="16:9"},background="#ffffff")
+#section(title="Opening")[
   #box(position={x=inch(1), y=inch(1), width=inch(8), height=inch(1)})[
     #heading(level=1)[Quarterly review]
   ]
@@ -8888,7 +8691,7 @@ names the box where the rows cannot fit and the table passes the lower edge of
 its frame.
 
 ```mote
-#slide[
+#section(body=false)[
   #box(position={width=inch(6), height=inch(2)}, fill="#f8fafc",
        margin={left=pt(12), right=pt(12)}, vertical_alignment="middle",
        text={size=pt(24), fit="shrink", alignment="center"})[
@@ -8897,21 +8700,19 @@ its frame.
 ]
 ```
 
-The corresponding Lua constructors are `document.presentation`, `document.slide`
-and `document.box`. The declaration mutates deck configuration and returns nil;
-slide and box constructors return typed block elements using the same validation.
+The Lua constructor `document.box` returns a typed block element under the same
+validation.
 
 ```mote
-#let(configured=document.presentation({size="standard"}))
+#document(body=false, page={size="16:9"})
 #let(placed=document.box({position={width=inch(6),height=inch(2)}},"From Lua"))
-#let(page=document.slide({name="Generated"},placed))
-#page
+#placed
 ```
 
-A positioned box may accompany loose text in the same slide.
+A positioned box may accompany loose text on the same page.
 
 ```mote
-#slide[
+#section(body=false)[
   Loose text.
   #box(position={width=inch(4),height=inch(1)})[Positioned text.]
 ]
@@ -8953,7 +8754,7 @@ A group may thus be written once and placed many times. The Lua constructor is
 `document.group`.
 
 ```mote
-#slide[
+#section(body=false)[
   #group(name="Card")[
     #shape(position={x=inch(1), y=inch(1), width=inch(4), height=inch(2)},
            kind="round_rect", fill="#dcfce7")
@@ -9006,19 +8807,19 @@ than `x` and `y`, is retained without effect, and output reports it in a warning
 
 The binding `time` holds the time at which the source is rendered. Its value is
 that of the `--time` option of the command line where one is given, otherwise
-the `render_at` of the deck, otherwise zero. A value may therefore be computed
+zero. A value may therefore be computed
 from `time`, in Mote or in Lua, where no effect expresses the change required:
 a number that counts upward is an example. The option `--frames` renders the
 source at successive times, and ends at the latest end of an effect or of a
-slide `duration` unless `--to` is given.
+page `duration` unless `--to` is given.
 
-A slide rendered without `--time` and without `render_at` is the slide as
+A slide rendered without `--time` is the slide as
 authored: every effect is disregarded, and every object is in view at its
 place. At a time, each object is drawn as its effects leave it at that time.
 
 ```mote
-#presentation(render_at=1.5)
-#slide(duration=3)[
+#document(body=false,page={size="16:9"})
+#section(duration=3)[
   #shape(position={x=inch(1), y=inch(1), width=inch(2), height=inch(1)},
          fill="#2563eb",
          animate={
@@ -9029,8 +8830,7 @@ place. At a time, each object is drawn as its effects leave it at that time.
 ```
 
 Current output support and review status are recorded in the
-[presentation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/presentation.md), [slide](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md),
-[box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md) and [group](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/group.md) checklists. They are separate from the language model.
+[page without a body](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md), [box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md) and [group](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/group.md) checklists. They are separate from the language model.
 
 
 <!-- language/presentation-layouts.md -->
@@ -9045,7 +8845,7 @@ content using `box(slot="name")[...]`, without repeating its position.
 
 ## Built-in layouts
 
-Built-ins adapt to the deck's slide dimensions. Their slots use shrinking text
+Built-ins adapt to the size of the page. Their slots use shrinking text
 fit by default. All built-in slots are optional: an omitted slot emits no object.
 
 | Layout | Slots in output order |
@@ -9065,8 +8865,8 @@ valid box body, and alone accepts a box of several pieces. An empty text or
 content assignment is valid; an empty typed-media assignment is not.
 
 ```mote
-#presentation(size="wide")
-#slide(layout="two_column")[
+#document(body=false,page={size="16:9"})
+#section(layout="two_column")[
   #box(slot="title")[#heading(level=1)[Quarterly review]]
   #box(slot="left")[Revenue increased by 12%.]
   #box(slot="right")[Customer retention improved.]
@@ -9075,7 +8875,8 @@ content assignment is valid; an empty typed-media assignment is not.
 
 ## Assignment and overrides
 
-`slide.layout` is a trimmed text name. A slot name is nonempty trimmed text or a
+The `layout` of a [section without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md#arguments-of-a-page), or of the
+document, is a trimmed text name. A slot name is nonempty trimmed text or a
 number converted to text. Slot boxes must be direct children of a slide using a
 named layout. Unknown layouts or slots, duplicate assignments and content-type
 mismatches are errors. Named-layout slides cannot contain loose content.
@@ -9084,11 +8885,10 @@ An assignment inherits the slot's box properties. Its authored properties replac
 matching values; nested property tables merge recursively. Supplying a position
 uses the usual position contract, including required width/height and zero x/y
 defaults. Slot assignments may omit their body to supply an empty text/content
-slot. They may also use `properties` or the existing Lua `document.box` and
-`document.slide` constructors.
+slot. They may also use `properties` or the Lua constructor `document.box`.
 
 ```mote
-#slide(layout="title_and_content")[
+#section(body=false,layout="title_and_content")[
   #box(slot="content", fill="#eff6ff", text={size=pt(22)})[
     A styled content frame.
   ]
@@ -9104,7 +8904,7 @@ model.
 
 Mote layouts are authoring constructs. Output materializes editable PPTX objects
 and shares their resolved geometry with native PDF/PNG. This does not establish
-PresentationML placeholder or slide-master inheritance support. The following sections define custom declarations.
+slide-master inheritance. The following sections define custom declarations.
 
 ## Custom declarations and inheritance
 
@@ -9127,13 +8927,13 @@ makes an inherited required slot optional. These fields belong only to layout
 slot declarations, not slide assignments or ordinary boxes.
 
 ```mote
-#presentation(size="standard")
+#document(body=false,page={size="4:3"})
 #layout(name="report", based_on="title_and_content")[
   #box(slot="title", kind="text", required=true,
        fill="#eff6ff", text={color="#2563eb"})
   #box(slot="content", text={size=pt(22)})
 ]
-#slide(layout="report")[
+#section(layout="report")[
   #box(slot="title")[#heading(level=1)[Quarterly report]]
   #box(slot="content")[Revenue increased by 12%.]
 ]
@@ -9149,16 +8949,17 @@ required flag, geometry, styling or content. Removing an unknown slot is an erro
   #box(slot="subtitle", remove=true)
   #box(slot="title", text={alignment="center"})
 ]
-#slide(layout="opening")[#box(slot="title")[#heading(level=1)[Annual review]]]
+#section(body=false,layout="opening")[#box(slot="title")[#heading(level=1)[Annual review]]]
 ```
 
-A layout may declare `background`, `footer`, `date` and `slide_number` defaults
-using the slide value rules. Layout-to-layout inheritance merges nested background
-fields. A slide's explicit background replaces the whole inherited value, so a
-color-only slide override suppresses an inherited image. Slide field overrides,
-including false, take precedence over layout defaults, which take precedence
-over deck defaults. Image and font resources use the caller's asset resolver and
-the authoring source, including values supplied through JSON.
+A layout may declare a `background`, and inheritance merges its fields. The
+background of a section replaces that of the layout as a whole, so that a color alone
+suppresses an inherited image, and the background of the layout replaces that of the
+document. Image and font resources use the caller's asset resolver and the authoring
+source, including values supplied through JSON.
+
+The first heading in a slot, or the content of a slot named `title`, is the title of
+the slide in PPTX. Each object of a slide is listed there under the name of its slot.
 
 `properties` overrides the layout's ordinary property arguments after outer type
 checks. Its `name` and `based_on` entries do not replace the declaration identity
@@ -9172,8 +8973,8 @@ nil; it can derive a layout and set metadata. The following opt-in Lua example
 inherits all slots from a built-in layout:
 
 ```mote
-#let(configured=document.layout({name="summary",based_on="title_and_content",footer="Internal"}))
-#slide(layout="summary")[
+#let(configured=document.layout({name="summary",based_on="title_and_content",background="#f8fafc"}))
+#section(body=false,layout="summary")[
   #box(slot="title")[#heading(level=1)[Summary]]
   #box(slot="content")[A reusable layout declared through Lua.]
 ]
@@ -9194,7 +8995,7 @@ The following examples are intentionally invalid. A required slot must be suppli
 
 ```mote
 #layout(name="report",based_on="title_slide")[#box(slot="title",required=true)]
-#slide(layout="report")[]
+#section(body=false,layout="report")[]
 ```
 
 Inheritance cannot contain a cycle:
@@ -9322,8 +9123,7 @@ A standalone run of at least three hyphens, asterisks or underscores is the
 Markdown form. The run is contiguous; trailing horizontal whitespace is allowed.
 Underlined headings take precedence when a preceding eligible text line exists.
 A divider is a line across the page, on pages with and
-[without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md). At the top level of a declared `presentation`, dividers
-separate slides. Within a box, they produce the supported text-rule fallback.
+[without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md). Within a box, they produce the supported text-rule fallback.
 
 ## Definition lists
 
@@ -9847,8 +9647,8 @@ Microsoft Word and PowerPoint visual review remains unreviewed.
 | Contracts and attributes | Output evidence | Current boundary |
 | --- | --- | --- |
 | [Pages without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md): `body` of a document and a section, page breaks, stacked and placed content, backgrounds, styles, headers and footers | [Bodies](https://github.com/magisterai/mote-rs/blob/master/tests/bodies.rs), the probes [pages without a body](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/pages-without-a-body.mote), [in PowerPoint](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/powerpoint-pages-without-a-body.mote) and [drawing layers](https://github.com/magisterai/mote-rs/blob/master/tests/office/probes/drawing-layers.mote) | PDF, PNG and DOCX hold all pages of a source, and PPTX those without a body. DOCX states each page as a section whose objects are anchored; its text lies within about a point of the native pages. A background fills the pages of text as well, from the header of the section in DOCX. |
-| [Presentation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/presentation.md), [slide](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md): canvas, theme, backgrounds, footer fields and slide boundaries | [Presentations](https://github.com/magisterai/mote-rs/blob/master/tests/presentations.rs), [PPTX](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit automatic/media cases | Native slides are painted independently from PPTX. Bare Markdown requires explicit presentation layout selection for PDF/PNG. Speaker notes remain package content. |
-| [Box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md): position, size, text defaults, margins, alignment, clip/shrink/resize, image fit, fill, border and shadow | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [editable text boxes](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), audit `slide-text`, `slide-table`, `slide-media-edges`, `slide-positioned-charts` | Boxes contain supported text, images, tables and charts, and report text that the frame cuts off; a box of several pieces is stacked down its frame and written to PPTX as a group. PPTX retains text-box shadows; native output omits them with a diagnostic while preserving box and text geometry. Loose charts receive separate automatic frames. Automatic charts keep one column when measured plots fit, then try a row-major grid. Insufficient space reports an error without adding slides. |
+| [Slide](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md): titles, backgrounds, footers, notes and page breaks | [Presentations](https://github.com/magisterai/mote-rs/blob/master/tests/presentations.rs), [PPTX](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit automatic/media cases | Native slides are painted independently from PPTX. PPTX alone divides a source of text. Notes are package content. |
+| [Box](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/box.md): position, size, text defaults, margins, alignment, clip/shrink/resize, image fit, fill, border and shadow | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [editable text boxes](https://github.com/magisterai/mote-rs/blob/master/tests/pptx.rs), audit `slide-text`, `slide-table`, `slide-media-edges`, `slide-positioned-charts` | Boxes contain supported text, images, tables and charts, and report text that the frame cuts off; a box of several pieces is stacked down its frame and written to PPTX as a group. PPTX retains text-box shadows; native output omits them with a diagnostic while preserving box and text geometry. Loose content is stacked, and what exceeds the margins gives a warning. |
 | [Animation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md#animation): effects, start, duration, easing, the time of rendering, group offset and rotation | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [command line](https://github.com/magisterai/mote-rs/blob/master/tests/cli.rs), [scripting](https://github.com/magisterai/mote-rs/blob/master/tests/scripting.rs) | PPTX writes the effects as a timing tree, each starting with the slide after its delay. Native PDF and PNG draw the slide as authored, or as it stands at a stated time; a faint, enlarged or turned object is one layer, which PNG resamples. A value computed from `time` does not play in PowerPoint. |
 | [Layout](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/layout.md): built-ins, inheritance, typed slots, order, overrides, removal and required content | [Named layouts](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_layouts.rs), audit `slide-layouts` | Slot resolution precedes shared editable/native layout. Local overrides do not mutate the declaration or sibling slides. |
 | [Scoped defaults](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/set.md), [imports](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/import.md), bindings, functions, control flow, JSON and CSV | [Defaults](https://github.com/magisterai/mote-rs/blob/master/tests/scoped_defaults.rs), [imports](https://github.com/magisterai/mote-rs/blob/master/tests/imports.rs), [functions](https://github.com/magisterai/mote-rs/blob/master/tests/function_captures.rs), [control flow](https://github.com/magisterai/mote-rs/blob/master/tests/control_rendering.rs), [CSV](https://github.com/magisterai/mote-rs/blob/master/tests/csv.rs) | These produce the same model consumed by the renderers. Source-relative resources, evaluation scope and constructor defaults have separate regression captures; they do not grant additional output properties. |
@@ -9909,8 +9709,8 @@ new capabilities should justify a separate crate through a substantial boundary.
 | [docx](https://github.com/magisterai/mote-rs/blob/master/src/docx.rs) | Editable Word output, with separate document flow, list/numbering, properties, styles, fonts, XML and package modules. |
 | [drawings](https://github.com/magisterai/mote-rs/blob/master/src/drawings.rs) | Shared drawing text, shape/connector XML and physical unit conversion. |
 | [charts](https://github.com/magisterai/mote-rs/blob/master/src/charts.rs) | Resolved chart data and appearance, editable chart XML and embedded workbooks. |
-| [presentation](https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs) | Deck dimensions, segmentation, automatic frames, named layout resolution, themes, backgrounds, slide metadata and shared object semantics. |
-| [pptx](https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs) | Editable slide packages, masters, themes, positioned objects, chart workbooks, footer fields and speaker notes. |
+| [presentation](https://github.com/magisterai/mote-rs/blob/master/src/presentation.rs) | Pages without a body: division, stacking, named layout resolution, backgrounds, titles, notes and shared object semantics. |
+| [pptx](https://github.com/magisterai/mote-rs/blob/master/src/pptx.rs) | Editable slide packages, masters, positioned objects, chart workbooks, footers, titles and notes. |
 | [json](https://github.com/magisterai/mote-rs/blob/master/src/json.rs) | Deterministic model inspection. |
 | [main](https://github.com/magisterai/mote-rs/blob/master/src/main.rs) | Command-line arguments, input/output, and diagnostic reporting. |
 
@@ -9953,7 +9753,7 @@ operation variants must participate in the exhaustive translation and painter
 matches. PDF and PNG consume the completed plan without repaginating it.
 
 Chart measurement owns font measurement and text fitting; it has no page or
-drawing-operation buffer. Both automatic frame selection and chart planning use
+drawing-operation buffer. Chart planning uses
 its measured plot, title and legend layout. The chart planner then emits ordered
 operations into a page fragment. This keeps fitting decisions independent of
 painting while preserving one set of geometry rules.
@@ -9978,9 +9778,7 @@ repeated sources are evaluated again, and diagnostics retain their source identi
 The Markdown note definitions are collected across all sources before evaluation.
 The date binding and import search paths follow the same evaluation options as
 a single source.
-The rendering time is shared across the sources; a later deck declaration of
-`render_at` causes every source to be evaluated again at that time unless an
-explicit time was supplied.
+The rendering time is shared across the sources.
 The tests in `tests/multiple_sources.rs` cover these guarantees.
 
 `source::load_source` loads a single named input through an `AssetResolver` and
@@ -10520,9 +10318,7 @@ paths cannot be used as output destinations, including generated PNG page names.
 ### Time and animation
 
 A document carries the time at which it is rendered. The evaluator binds `time`
-to it before any source is read, and evaluates a deck a second time where the
-deck states a `render_at` and no time was given, since only an evaluation
-discovers that statement. Each frame of `--frames` is a complete evaluation and
+to it before any source is read. Each frame of `--frames` is a complete evaluation and
 layout at its own time, so that a value computed from `time` changes with the
 effects.
 
@@ -10702,7 +10498,7 @@ supported labels. Chart labels, signed percentage stacks and mismatched data
 lengths retain the limits recorded in the [chart checklist](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md).
 Native table-cell charts use a visible `[chart]` or `[chart: title]` fallback
 with a diagnostic. Positioned presentation charts use
-the same geometry with deck theme colors and fonts.
+the same geometry with the font and the text color of the styles.
 
 ## Presentations
 
@@ -10710,8 +10506,9 @@ the same geometry with deck theme colors and fonts.
 tables, shapes, connectors and charts. Deck defaults and slide overrides resolve
 once in `presentation`; editable serializers and native layout consume that state.
 `presentation::pages` divides a source into its parts, text with a body and pages
-without one, and every output starts from them. The theme of such pages is that of
-the document's styles, and the one of a declared presentation otherwise. `presentation::stacks` gives what has
+without one, and every output starts from them. A source that is text alone is divided
+for PPTX. The fonts and the text color of such pages are those of
+the document's styles. `presentation::stacks` gives what has
 no place on a page its place, `layout::sections` puts the planned pages among those
 of the text, and `docx::pages` anchors their objects in Word.
 Shape XML, chart workbooks, image resources, font measurement and native painters
@@ -10719,23 +10516,18 @@ reuse the document components. Text fitting computes shrink ratios and resized
 heights before serializing editable boxes. Source-relative font assets and image
 resources use the existing resolver and cache.
 
-Background images support contain, cover and stretch beneath foreground objects;
-a slide override replaces the entire deck background. Footer text, fixed or
-automatic dates and slide numbers occupy fixed footer frames and can be suppressed
-independently per slide. Automatic dates use the local calendar once per output,
-with a warning and UTC fallback if the local time zone is unavailable. PPTX keeps
-editable date/number fields and plain speaker notes; native slides paint the field
-values and omit notes. Notes use their own parts, relationships and master.
+Background images support contain, cover and stretch beneath foreground objects; the
+background of a section replaces that of its layout, and that of the layout the one of
+the document. The header and the footer of a page stand on the baselines that the
+document layout gives them. PPTX writes the footer and the title as placeholders, and
+plain notes with their own parts, relationships and master.
 
-The CLI accepts `--format pptx`. PDF/PNG selects slide layout for a declared
-presentation, or with `--layout presentation`. `--layout document`
-selects document flow explicitly; ordinary Markdown remains document content.
-Presentation mode segments top-level headings/dividers and explicit slides,
-then resolves automatic content frames or built-in/custom named layouts. Slots
+The CLI accepts `--format pptx`. A page may take the slots of a built-in or custom
+named layout. Slots
 materialize in layout order, followed by ordinary positioned objects. Layout
 inheritance resolves iteratively, with recursive property overrides, typed and
 required slots, removals and layout-level metadata. The authored model remains
-unchanged. `#slide[]` creates a blank slide. Text-box shadows use the shared
+unchanged. Text-box shadows use the shared
 DrawingML effect writer in PPTX. Native PDF/PNG preserves box geometry and text
 fitting while omitting the shadow with a diagnostic. Retained properties without
 an effect warn after inherited properties resolve.
@@ -10756,7 +10548,7 @@ chart workbooks, plus ordered native geometry and independent PNG output. The
 [chart](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-charts/README.md),
 [background](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-backgrounds/README.md) and
 [field/notes](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-fields/README.md),
-[automatic layout](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md),
+[stacked content](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-automatic/README.md),
 [Markdown decks](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-markdown/README.md),
 [built-in layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-layouts/README.md) and
 [custom layouts](https://github.com/magisterai/mote-rs/blob/master/tests/fixtures/presentation-custom/README.md) capture guides record

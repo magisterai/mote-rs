@@ -94,19 +94,7 @@ pub fn evaluate_with_options(
     tree: &SyntaxTree,
     options: EvaluationOptions<'_>,
 ) -> Result<Document, Diagnostic> {
-    let mut document = evaluate_at(tree, &options, options.time)?;
-    // A deck may state the time at which it is rendered. The binding `time`
-    // must then hold that time, which only an evaluation discovers.
-    if options.time.is_none()
-        && let Some(Value::Number(time)) = document.presentation.properties.get("render_at")
-    {
-        let time = *time;
-        if time != 0.0 {
-            document = evaluate_at(tree, &options, Some(time))?;
-        }
-        document.time = Some(time);
-    }
-    Ok(document)
+    evaluate_at(tree, &options, options.time)
 }
 
 fn evaluate_at(
@@ -191,17 +179,7 @@ pub fn evaluate_sources_with_options(
     sources: &[crate::source::SourceFile],
     options: EvaluationOptions<'_>,
 ) -> Result<Document, Diagnostic> {
-    let mut document = evaluate_sources_at(sources, &options, options.time)?;
-    if options.time.is_none()
-        && let Some(Value::Number(time)) = document.presentation.properties.get("render_at")
-    {
-        let time = *time;
-        if time != 0.0 {
-            document = evaluate_sources_at(sources, &options, Some(time))?;
-        }
-        document.time = Some(time);
-    }
-    Ok(document)
+    evaluate_sources_at(sources, &options, options.time)
 }
 
 fn evaluate_sources_at(
@@ -469,13 +447,6 @@ fn evaluate_nodes(
             && call.name == "layout"
         {
             presentation_layouts::evaluate(call, node.span, context, document)?;
-            skip_declaration_trivia = true;
-            continue;
-        }
-        if let NodeKind::Call(call) = &node.kind
-            && call.name == "presentation"
-        {
-            presentation::evaluate(call, node.span, document)?;
             skip_declaration_trivia = true;
             continue;
         }

@@ -427,7 +427,7 @@ fn nearby_line_labels_separate_in_both_layouts_and_series_orders() {
             );
             let source = if presentation {
                 format!(
-                    "#presentation(width=pt(360),height=pt(340),theme={{fonts={{body='Helvetica'}}}})\n#slide[#box(position={{x=pt(10),y=pt(10),width=pt(340),height=pt(320)}})[{chart}]]"
+                    "#document(body=false,page={{width=pt(360),height=pt(340)}})\n#section[#box(position={{x=pt(10),y=pt(10),width=pt(340),height=pt(320)}})[{chart}]]"
                 )
             } else {
                 chart

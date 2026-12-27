@@ -1,55 +1,282 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f8fafc",
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "330pt",
+            "unit": "pt",
+            "value": 330.0
+          },
+          "width": {
+            "text": "560pt",
+            "unit": "pt",
+            "value": 560.0
+          },
+          "x": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          },
+          "y": {
+            "text": "20pt",
+            "unit": "pt",
+            "value": 20.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "style": "SlideTable"
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Product"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Quantity"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Total"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Subscriptions"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "12"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "attributes": {
+                            "url": "https://example.com/bill"
+                          },
+                          "category": "inline",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "120.00"
+                            }
+                          ],
+                          "kind": "link"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Support"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "3"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "75.00"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "attributes": {
+                    "colspan": 2.0,
+                    "fill": "#fef3c7"
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Total"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "attributes": {
+                    "alignment": "left"
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "195.00"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#f8fafc",
+    "body": false,
+    "page": {
       "height": {
         "text": "400pt",
         "unit": "pt",
-        "value": 400
-      },
-      "theme": {
-        "colors": {
-          "accent1": "#2563eb"
-        }
+        "value": 400.0
       },
       "width": {
         "text": "600pt",
         "unit": "pt",
-        "value": 600
-      }
-    },
-    "size": {
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      },
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "properties": {
-        "height": {
-          "text": "400pt",
-          "unit": "pt",
-          "value": 400
-        },
-        "width": {
-          "text": "600pt",
-          "unit": "pt",
-          "value": 600
-        }
+        "value": 600.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -59,73 +286,306 @@
       }
     }
   ],
-  "styles": [
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
+      }
+    }
+  },
+  "sections": [
     {
-      "name": "SlideTable",
-      "type": "table",
-      "table": {
-        "banding": {
-          "even": {
-            "fill": "#dcfce7"
-          },
-          "odd": {
-            "fill": "#eff6ff"
-          },
-          "odd_column": {
-            "text": {
-              "italic": true
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "height": {
+                "text": "330pt",
+                "unit": "pt",
+                "value": 330.0
+              },
+              "width": {
+                "text": "560pt",
+                "unit": "pt",
+                "value": 560.0
+              },
+              "x": {
+                "text": "20pt",
+                "unit": "pt",
+                "value": 20.0
+              },
+              "y": {
+                "text": "20pt",
+                "unit": "pt",
+                "value": 20.0
+              }
             }
-          }
-        },
-        "cell": {
-          "margin": {
-            "all": {
-              "text": "5pt",
-              "unit": "pt",
-              "value": 5
-            }
           },
-          "vertical_alignment": "center"
-        },
-        "first_column": {
-          "text": {
-            "color": "#b91c1c"
-          }
-        },
-        "first_row": {
-          "fill": "#1e40af",
-          "text": {
-            "bold": true,
-            "color": "#ffffff"
-          }
-        },
-        "last_column": {
-          "paragraph": {
-            "alignment": "right"
-          }
-        },
-        "last_row": {
-          "text": {
-            "bold": true
-          }
-        },
-        "paragraph": {
-          "alignment": "center",
-          "spacing_after": {
-            "text": "3pt",
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "style": "SlideTable"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Product"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Quantity"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Total"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    }
+                  ],
+                  "kind": "row"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Subscriptions"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "12"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "attributes": {
+                                "url": "https://example.com/bill"
+                              },
+                              "category": "inline",
+                              "children": [
+                                {
+                                  "kind": "text",
+                                  "text": "120.00"
+                                }
+                              ],
+                              "kind": "link"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    }
+                  ],
+                  "kind": "row"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Support"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "3"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "75.00"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    }
+                  ],
+                  "kind": "row"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "attributes": {
+                        "colspan": 2.0,
+                        "fill": "#fef3c7"
+                      },
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "Total"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    },
+                    {
+                      "attributes": {
+                        "alignment": "left"
+                      },
+                      "category": "table_part",
+                      "children": [
+                        {
+                          "category": "block",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "text": "195.00"
+                            }
+                          ],
+                          "kind": "paragraph"
+                        }
+                      ],
+                      "kind": "cell"
+                    }
+                  ],
+                  "kind": "row"
+                }
+              ],
+              "kind": "table"
+            }
+          ],
+          "kind": "box"
+        }
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
             "unit": "pt",
-            "value": 3
-          }
-        },
-        "text": {
-          "font": "body",
-          "size": {
-            "text": "14pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
             "unit": "pt",
-            "value": 14
+            "value": 600.0
           }
         }
       },
+      "page_numbering": {},
+      "section_properties": {}
+    }
+  ],
+  "styles": [
+    {
+      "name": "SlideTable",
       "properties": {
         "table": {
           "banding": {
@@ -146,7 +606,7 @@
               "all": {
                 "text": "5pt",
                 "unit": "pt",
-                "value": 5
+                "value": 5.0
               }
             },
             "vertical_alignment": "center"
@@ -178,7 +638,7 @@
             "spacing_after": {
               "text": "3pt",
               "unit": "pt",
-              "value": 3
+              "value": 3.0
             }
           },
           "text": {
@@ -186,549 +646,76 @@
             "size": {
               "text": "14pt",
               "unit": "pt",
-              "value": 14
+              "value": 14.0
             }
           }
         },
         "type": "table"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "330pt",
-                    "unit": "pt",
-                    "value": 330
-                  },
-                  "width": {
-                    "text": "560pt",
-                    "unit": "pt",
-                    "value": 560
-                  },
-                  "x": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  },
-                  "y": {
-                    "text": "20pt",
-                    "unit": "pt",
-                    "value": 20
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "attributes": {
-                    "style": "SlideTable"
-                  },
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Product"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Quantity"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Total"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Subscriptions"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "12"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "link",
-                                  "category": "inline",
-                                  "attributes": {
-                                    "url": "https://example.com/bill"
-                                  },
-                                  "children": [
-                                    {
-                                      "kind": "text",
-                                      "text": "120.00"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Support"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "3"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "75.00"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "colspan": 2,
-                            "fill": "#fef3c7"
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Total"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "alignment": "left"
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "195.00"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
+      },
+      "table": {
+        "banding": {
+          "even": {
+            "fill": "#dcfce7"
+          },
+          "odd": {
+            "fill": "#eff6ff"
+          },
+          "odd_column": {
+            "text": {
+              "italic": true
             }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
-          "attributes": {
-            "position": {
-              "height": {
-                "text": "330pt",
-                "unit": "pt",
-                "value": 330
-              },
-              "width": {
-                "text": "560pt",
-                "unit": "pt",
-                "value": 560
-              },
-              "x": {
-                "text": "20pt",
-                "unit": "pt",
-                "value": 20
-              },
-              "y": {
-                "text": "20pt",
-                "unit": "pt",
-                "value": 20
-              }
+          }
+        },
+        "cell": {
+          "margin": {
+            "all": {
+              "text": "5pt",
+              "unit": "pt",
+              "value": 5.0
             }
           },
-          "children": [
-            {
-              "kind": "table",
-              "category": "block",
-              "attributes": {
-                "style": "SlideTable"
-              },
-              "children": [
-                {
-                  "kind": "row",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Product"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Quantity"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Total"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "row",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Subscriptions"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "12"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "link",
-                              "category": "inline",
-                              "attributes": {
-                                "url": "https://example.com/bill"
-                              },
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "120.00"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "row",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Support"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "3"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "75.00"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "row",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "attributes": {
-                        "colspan": 2,
-                        "fill": "#fef3c7"
-                      },
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "Total"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "cell",
-                      "category": "table_part",
-                      "attributes": {
-                        "alignment": "left"
-                      },
-                      "children": [
-                        {
-                          "kind": "paragraph",
-                          "category": "block",
-                          "children": [
-                            {
-                              "kind": "text",
-                              "text": "195.00"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "vertical_alignment": "center"
+        },
+        "first_column": {
+          "text": {
+            "color": "#b91c1c"
+          }
+        },
+        "first_row": {
+          "fill": "#1e40af",
+          "text": {
+            "bold": true,
+            "color": "#ffffff"
+          }
+        },
+        "last_column": {
+          "paragraph": {
+            "alignment": "right"
+          }
+        },
+        "last_row": {
+          "text": {
+            "bold": true
+          }
+        },
+        "paragraph": {
+          "alignment": "center",
+          "spacing_after": {
+            "text": "3pt",
+            "unit": "pt",
+            "value": 3.0
+          }
+        },
+        "text": {
+          "font": "body",
+          "size": {
+            "text": "14pt",
+            "unit": "pt",
+            "value": 14.0
+          }
         }
-      ]
+      },
+      "type": "table"
     }
   ]
 }

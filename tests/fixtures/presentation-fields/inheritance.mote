@@ -1,7 +1,12 @@
 #font(name="body",latin="Source Sans 3",files={regular="../measurements/fonts/SourceSans3-Regular.ttf",bold="../measurements/fonts/SourceSans3-Bold.ttf"})
-#presentation(width=pt(600),height=pt(400),footer=" Deck footer & <text> ",date="October 30, 2026",slide_number=true)
-#slide[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
-#slide(footer=true,date="Fixed date")[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
-#slide(footer="Local footer",date=false)[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
-#slide(footer=false,slide_number=false)[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
-#slide(footer=false,date=false,slide_number=false)[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
+#document(body=false,page={width=pt(600),height=pt(400)})
+#footer[Deck footer & \<text> October 30, 2026 #page_number()]
+#section[#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
+#section[#footer[Deck footer & \<text> Fixed date #page_number()]
+#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
+#section[#footer[Local footer #page_number()]
+#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
+#section[#footer[October 30, 2026]
+#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]
+#section[#footer[]
+#box(position={x=pt(40),y=pt(30),width=pt(300),height=pt(60)},text={size=pt(24)})[Content]]

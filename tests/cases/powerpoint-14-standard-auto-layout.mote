@@ -1,10 +1,5 @@
-#presentation(
-  size = "standard",
-  background = "#ffffff",
-  footer = "Mote standard-slide geometry",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "4:3" }, background = "#ffffff")
+#footer[Mote standard-slide geometry #page_number()]
 
 # Standard Slides Keep Automatic Content Inside The Canvas
 
@@ -16,7 +11,7 @@ Automatic Markdown layout should use the 10 by 7.5 inch slide rather than the wi
 | Presentation layout | Expanding | Verify 4:3 geometry |
 | Review catalogue | Automated | Inspect meaningful differences |
 
----
++++
 
 # Mixed Automatic Content Uses The Available Height
 

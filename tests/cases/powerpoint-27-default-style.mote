@@ -11,7 +11,7 @@
 - Keep body text large enough to read at a distance.
 - Use a restrained palette and consistent alignment.
 
----
++++
 
 # Delivery by workstream
 
@@ -23,7 +23,7 @@
 | Quality | 31 | 34 | 91% |
 | Operations | 16 | 18 | 89% |
 
-#slide(layout = "chart_and_caption")[
+#section(layout = "chart_and_caption")[
   #box(slot = "title")[#heading(level = 1)[Quarterly delivery trend]]
   #box(slot = "chart")[
     #chart(

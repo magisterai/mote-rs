@@ -1,310 +1,308 @@
 {
-  "page": {},
-  "margin": {},
   "columns": {},
-  "fonts": [
-    {
-      "name": "body",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    },
-    {
-      "name": "heading",
-      "latin": "Source Sans 3",
-      "properties": {
-        "files": {
-          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
-          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
-        },
-        "latin": "Source Sans 3"
-      }
-    }
-  ],
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "divider",
-          "category": "block"
-        },
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 2,
-            "marker": "#"
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "Explicit divider boundary"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "category": "block",
-          "children": [
-            {
-              "kind": "text",
-              "text": "The smaller heading does not create its own boundary."
-            }
-          ]
-        },
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 2,
-            "marker": "setext"
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "---"
-            }
-          ]
-        },
-        {
-          "kind": "heading",
-          "category": "block",
-          "attributes": {
-            "level": 1,
-            "marker": "#"
-          },
-          "children": [
-            {
-              "kind": "text",
-              "text": "After dividers"
-            }
-          ]
-        },
-        {
-          "kind": "table",
-          "category": "block",
-          "children": [
-            {
-              "kind": "row",
-              "category": "table_part",
-              "attributes": {
-                "repeat_header": true
-              },
-              "children": [
-                {
-                  "kind": "cell",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "strong",
-                      "category": "inline",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Label"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "cell",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "strong",
-                      "category": "inline",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "text": "Value"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "row",
-              "category": "table_part",
-              "children": [
-                {
-                  "kind": "cell",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Amount"
-                    }
-                  ]
-                },
-                {
-                  "kind": "cell",
-                  "category": "table_part",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "12"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "divider",
-          "category": "block"
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "divider",
-      "category": "block"
-    },
-    {
-      "kind": "heading",
-      "category": "block",
       "attributes": {
-        "level": 2,
+        "level": 2.0,
         "marker": "#"
       },
-      "children": [
-        {
-          "kind": "text",
-          "text": "Explicit divider boundary"
-        }
-      ]
-    },
-    {
-      "kind": "paragraph",
       "category": "block",
       "children": [
         {
           "kind": "text",
-          "text": "The smaller heading does not create its own boundary."
+          "text": "A smaller heading begins no page"
         }
-      ]
+      ],
+      "kind": "heading"
     },
     {
-      "kind": "heading",
       "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "A divider is a line across the page."
+        }
+      ],
+      "kind": "paragraph"
+    },
+    {
+      "category": "block",
+      "kind": "divider"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
+          "kind": "text",
+          "text": "It stands between two texts."
+        }
+      ],
+      "kind": "paragraph"
+    },
+    {
       "attributes": {
-        "level": 2,
-        "marker": "setext"
+        "type": "page"
       },
-      "children": [
-        {
-          "kind": "text",
-          "text": "---"
-        }
-      ]
+      "category": "block",
+      "kind": "break"
     },
     {
-      "kind": "heading",
-      "category": "block",
       "attributes": {
-        "level": 1,
+        "level": 1.0,
         "marker": "#"
       },
-      "children": [
-        {
-          "kind": "text",
-          "text": "After dividers"
-        }
-      ]
-    },
-    {
-      "kind": "table",
       "category": "block",
       "children": [
         {
-          "kind": "row",
-          "category": "table_part",
+          "kind": "text",
+          "text": "After the page break"
+        }
+      ],
+      "kind": "heading"
+    },
+    {
+      "category": "block",
+      "children": [
+        {
           "attributes": {
             "repeat_header": true
           },
+          "category": "table_part",
           "children": [
             {
-              "kind": "cell",
               "category": "table_part",
               "children": [
                 {
-                  "kind": "strong",
                   "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Label"
                     }
-                  ]
+                  ],
+                  "kind": "strong"
                 }
-              ]
+              ],
+              "kind": "cell"
             },
             {
-              "kind": "cell",
               "category": "table_part",
               "children": [
                 {
-                  "kind": "strong",
                   "category": "inline",
                   "children": [
                     {
                       "kind": "text",
                       "text": "Value"
                     }
-                  ]
+                  ],
+                  "kind": "strong"
                 }
-              ]
+              ],
+              "kind": "cell"
             }
-          ]
+          ],
+          "kind": "row"
         },
         {
-          "kind": "row",
           "category": "table_part",
           "children": [
             {
-              "kind": "cell",
               "category": "table_part",
               "children": [
                 {
                   "kind": "text",
                   "text": "Amount"
                 }
-              ]
+              ],
+              "kind": "cell"
             },
             {
-              "kind": "cell",
               "category": "table_part",
               "children": [
                 {
                   "kind": "text",
                   "text": "12"
                 }
-              ]
+              ],
+              "kind": "cell"
             }
-          ]
+          ],
+          "kind": "row"
         }
-      ]
+      ],
+      "kind": "table"
+    }
+  ],
+  "fonts": [
+    {
+      "latin": "Source Sans 3",
+      "name": "body",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
     },
     {
-      "kind": "divider",
-      "category": "block"
+      "latin": "Source Sans 3",
+      "name": "heading",
+      "properties": {
+        "files": {
+          "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
+          "regular": "../measurements/fonts/SourceSans3-Regular.ttf"
+        },
+        "latin": "Source Sans 3"
+      }
+    }
+  ],
+  "margin": {},
+  "page": {},
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "level": 2.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A smaller heading begins no page"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "A divider is a line across the page."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "kind": "divider"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "It stands between two texts."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "type": "page"
+          },
+          "category": "block",
+          "kind": "break"
+        },
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "After the page break"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "repeat_header": true
+              },
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "inline",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Label"
+                        }
+                      ],
+                      "kind": "strong"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "inline",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Value"
+                        }
+                      ],
+                      "kind": "strong"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Amount"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "12"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {},
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

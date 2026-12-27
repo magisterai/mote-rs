@@ -40,7 +40,7 @@ pub(super) fn write(
         warnings,
         next_shape,
         &mut Vec::new(),
-        false,
+        None,
     )?;
     Ok(format!(
         "{HEADER}<p:notes {}><p:cSld><p:spTree>{}{content}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>",

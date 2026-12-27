@@ -1,15 +1,11 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote PPTX alignment probe",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote PPTX alignment probe #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 #font(name = "body", latin = "Aptos")
 
-#slide(notes = "Every box uses zero margin. Columns test horizontal alignment; rows test vertical alignment.")[
+#section[
+  #notes[Every box uses zero margin. Columns test horizontal alignment; rows test vertical alignment.]
   #box(
     position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.7) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -68,7 +64,8 @@
   ]
 ]
 
-#slide(notes = "This slide compares zero inset against explicit text margins.")[
+#section[
+  #notes[This slide compares zero inset against explicit text margins.]
   #box(
     position = { x = inch(0.65), y = inch(0.35), width = inch(12), height = inch(0.7) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

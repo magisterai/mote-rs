@@ -1,55 +1,511 @@
 {
-  "presentation": {
-    "properties": {
-      "background": "#f8fafc",
-      "height": {
-        "text": "400pt",
-        "unit": "pt",
-        "value": 400
-      },
-      "theme": {
-        "colors": {
-          "accent1": "#2563eb"
+  "columns": {},
+  "content": [
+    {
+      "attributes": {
+        "name": "Default table",
+        "position": {
+          "height": {
+            "text": "130pt",
+            "unit": "pt",
+            "value": 130.0
+          },
+          "width": {
+            "text": "260pt",
+            "unit": "pt",
+            "value": 260.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          }
         }
       },
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
-      }
+      "category": "block",
+      "children": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Name"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Amount"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "First"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "120"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Second"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "240"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "kind": "box"
     },
-    "size": {
-      "width": {
-        "text": "600pt",
-        "unit": "pt",
-        "value": 600
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "130pt",
+            "unit": "pt",
+            "value": 130.0
+          },
+          "width": {
+            "text": "280pt",
+            "unit": "pt",
+            "value": 280.0
+          },
+          "x": {
+            "text": "305pt",
+            "unit": "pt",
+            "value": 305.0
+          },
+          "y": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          }
+        }
       },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alignment": "right",
+            "width": {
+              "text": "210pt",
+              "unit": "pt",
+              "value": 210.0
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "height": {
+                  "text": "35pt",
+                  "unit": "pt",
+                  "value": 35.0
+                },
+                "height_rule": "exact"
+              },
+              "category": "table_part",
+              "children": [
+                {
+                  "attributes": {
+                    "width": {
+                      "text": "80pt",
+                      "unit": "pt",
+                      "value": 80.0
+                    }
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Left"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "attributes": {
+                    "width": {
+                      "text": "130pt",
+                      "unit": "pt",
+                      "value": 130.0
+                    }
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Right"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Value"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "320"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "kind": "box"
+    },
+    {
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "160pt",
+            "unit": "pt",
+            "value": 160.0
+          },
+          "width": {
+            "text": "570pt",
+            "unit": "pt",
+            "value": 570.0
+          },
+          "x": {
+            "text": "15pt",
+            "unit": "pt",
+            "value": 15.0
+          },
+          "y": {
+            "text": "200pt",
+            "unit": "pt",
+            "value": 200.0
+          }
+        }
+      },
+      "category": "block",
+      "children": [
+        {
+          "attributes": {
+            "alignment": "center",
+            "cell": {
+              "margin": {
+                "all": {
+                  "text": "6pt",
+                  "unit": "pt",
+                  "value": 6.0
+                }
+              },
+              "vertical_alignment": "center"
+            },
+            "width": {
+              "text": "450pt",
+              "unit": "pt",
+              "value": 450.0
+            }
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "table_part",
+              "children": [
+                {
+                  "attributes": {
+                    "width": {
+                      "text": "150pt",
+                      "unit": "pt",
+                      "value": 150.0
+                    }
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "First"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "attributes": {
+                    "width": {
+                      "text": "130pt",
+                      "unit": "pt",
+                      "value": 130.0
+                    }
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Second"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "attributes": {
+                    "width": {
+                      "text": "170pt",
+                      "unit": "pt",
+                      "value": 170.0
+                    }
+                  },
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Third"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            },
+            {
+              "attributes": {
+                "height": {
+                  "text": "65pt",
+                  "unit": "pt",
+                  "value": 65.0
+                },
+                "height_rule": "at_least"
+              },
+              "category": "table_part",
+              "children": [
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "One"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Two"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                },
+                {
+                  "category": "table_part",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Three"
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "cell"
+                }
+              ],
+              "kind": "row"
+            }
+          ],
+          "kind": "table"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "background": "#f8fafc",
+    "body": false,
+    "page": {
       "height": {
         "text": "400pt",
         "unit": "pt",
-        "value": 400
+        "value": 400.0
       },
-      "properties": {
-        "height": {
-          "text": "400pt",
-          "unit": "pt",
-          "value": 400
-        },
-        "width": {
-          "text": "600pt",
-          "unit": "pt",
-          "value": 600
-        }
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
       }
     }
   },
-  "page": {},
-  "margin": {},
-  "columns": {},
   "fonts": [
     {
-      "name": "body",
       "latin": "Source Sans 3",
+      "name": "body",
       "properties": {
         "files": {
           "bold": "../measurements/fonts/SourceSans3-Bold.ttf",
@@ -59,838 +515,346 @@
       }
     }
   ],
+  "margin": {},
+  "page": {
+    "properties": {
+      "height": {
+        "text": "400pt",
+        "unit": "pt",
+        "value": 400.0
+      },
+      "width": {
+        "text": "600pt",
+        "unit": "pt",
+        "value": 600.0
+      }
+    }
+  },
   "sections": [
     {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
       "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
       "content": [
         {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "name": "Default table",
-                "position": {
-                  "height": {
-                    "text": "130pt",
-                    "unit": "pt",
-                    "value": 130
-                  },
-                  "width": {
-                    "text": "260pt",
-                    "unit": "pt",
-                    "value": 260
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Name"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Amount"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "First"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "120"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Second"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "240"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "130pt",
-                    "unit": "pt",
-                    "value": 130
-                  },
-                  "width": {
-                    "text": "280pt",
-                    "unit": "pt",
-                    "value": 280
-                  },
-                  "x": {
-                    "text": "305pt",
-                    "unit": "pt",
-                    "value": 305
-                  },
-                  "y": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "attributes": {
-                    "alignment": "right",
-                    "width": {
-                      "text": "210pt",
-                      "unit": "pt",
-                      "value": 210
-                    }
-                  },
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "attributes": {
-                        "height": {
-                          "text": "35pt",
-                          "unit": "pt",
-                          "value": 35
-                        },
-                        "height_rule": "exact"
-                      },
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "width": {
-                              "text": "80pt",
-                              "unit": "pt",
-                              "value": 80
-                            }
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Left"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "width": {
-                              "text": "130pt",
-                              "unit": "pt",
-                              "value": 130
-                            }
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Right"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Value"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "320"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "160pt",
-                    "unit": "pt",
-                    "value": 160
-                  },
-                  "width": {
-                    "text": "570pt",
-                    "unit": "pt",
-                    "value": 570
-                  },
-                  "x": {
-                    "text": "15pt",
-                    "unit": "pt",
-                    "value": 15
-                  },
-                  "y": {
-                    "text": "200pt",
-                    "unit": "pt",
-                    "value": 200
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "table",
-                  "category": "block",
-                  "attributes": {
-                    "alignment": "center",
-                    "cell": {
-                      "margin": {
-                        "all": {
-                          "text": "6pt",
-                          "unit": "pt",
-                          "value": 6
-                        }
-                      },
-                      "vertical_alignment": "center"
-                    },
-                    "width": {
-                      "text": "450pt",
-                      "unit": "pt",
-                      "value": 450
-                    }
-                  },
-                  "children": [
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "width": {
-                              "text": "150pt",
-                              "unit": "pt",
-                              "value": 150
-                            }
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "First"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "width": {
-                              "text": "130pt",
-                              "unit": "pt",
-                              "value": 130
-                            }
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Second"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "attributes": {
-                            "width": {
-                              "text": "170pt",
-                              "unit": "pt",
-                              "value": 170
-                            }
-                          },
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Third"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "row",
-                      "category": "table_part",
-                      "attributes": {
-                        "height": {
-                          "text": "65pt",
-                          "unit": "pt",
-                          "value": 65
-                        },
-                        "height_rule": "at_least"
-                      },
-                      "children": [
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "One"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Two"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "cell",
-                          "category": "table_part",
-                          "children": [
-                            {
-                              "kind": "paragraph",
-                              "category": "block",
-                              "children": [
-                                {
-                                  "kind": "text",
-                                  "text": "Three"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "content": [
-    {
-      "kind": "slide",
-      "category": "block",
-      "children": [
-        {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "name": "Default table",
             "position": {
               "height": {
                 "text": "130pt",
                 "unit": "pt",
-                "value": 130
+                "value": 130.0
               },
               "width": {
                 "text": "260pt",
                 "unit": "pt",
-                "value": 260
+                "value": 260.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "table",
               "category": "block",
               "children": [
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Name"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Amount"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 },
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "First"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "120"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 },
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Second"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "240"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 }
-              ]
+              ],
+              "kind": "table"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "130pt",
                 "unit": "pt",
-                "value": 130
+                "value": 130.0
               },
               "width": {
                 "text": "280pt",
                 "unit": "pt",
-                "value": 280
+                "value": 280.0
               },
               "x": {
                 "text": "305pt",
                 "unit": "pt",
-                "value": 305
+                "value": 305.0
               },
               "y": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "table",
-              "category": "block",
               "attributes": {
                 "alignment": "right",
                 "width": {
                   "text": "210pt",
                   "unit": "pt",
-                  "value": 210
+                  "value": 210.0
                 }
               },
+              "category": "block",
               "children": [
                 {
-                  "kind": "row",
-                  "category": "table_part",
                   "attributes": {
                     "height": {
                       "text": "35pt",
                       "unit": "pt",
-                      "value": 35
+                      "value": 35.0
                     },
                     "height_rule": "exact"
                   },
+                  "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
-                      "category": "table_part",
                       "attributes": {
                         "width": {
                           "text": "80pt",
                           "unit": "pt",
-                          "value": 80
+                          "value": 80.0
                         }
                       },
+                      "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Left"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
-                      "category": "table_part",
                       "attributes": {
                         "width": {
                           "text": "130pt",
                           "unit": "pt",
-                          "value": 130
+                          "value": 130.0
                         }
                       },
+                      "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Right"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 },
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Value"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "320"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 }
-              ]
+              ],
+              "kind": "table"
             }
-          ]
+          ],
+          "kind": "box"
         },
         {
-          "kind": "box",
-          "category": "block",
           "attributes": {
             "position": {
               "height": {
                 "text": "160pt",
                 "unit": "pt",
-                "value": 160
+                "value": 160.0
               },
               "width": {
                 "text": "570pt",
                 "unit": "pt",
-                "value": 570
+                "value": 570.0
               },
               "x": {
                 "text": "15pt",
                 "unit": "pt",
-                "value": 15
+                "value": 15.0
               },
               "y": {
                 "text": "200pt",
                 "unit": "pt",
-                "value": 200
+                "value": 200.0
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "table",
-              "category": "block",
               "attributes": {
                 "alignment": "center",
                 "cell": {
@@ -898,7 +862,7 @@
                     "all": {
                       "text": "6pt",
                       "unit": "pt",
-                      "value": 6
+                      "value": 6.0
                     }
                   },
                   "vertical_alignment": "center"
@@ -906,152 +870,175 @@
                 "width": {
                   "text": "450pt",
                   "unit": "pt",
-                  "value": 450
+                  "value": 450.0
                 }
               },
+              "category": "block",
               "children": [
                 {
-                  "kind": "row",
                   "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
-                      "category": "table_part",
                       "attributes": {
                         "width": {
                           "text": "150pt",
                           "unit": "pt",
-                          "value": 150
+                          "value": 150.0
                         }
                       },
+                      "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "First"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
-                      "category": "table_part",
                       "attributes": {
                         "width": {
                           "text": "130pt",
                           "unit": "pt",
-                          "value": 130
+                          "value": 130.0
                         }
                       },
+                      "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Second"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
-                      "category": "table_part",
                       "attributes": {
                         "width": {
                           "text": "170pt",
                           "unit": "pt",
-                          "value": 170
+                          "value": 170.0
                         }
                       },
+                      "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Third"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 },
                 {
-                  "kind": "row",
-                  "category": "table_part",
                   "attributes": {
                     "height": {
                       "text": "65pt",
                       "unit": "pt",
-                      "value": 65
+                      "value": 65.0
                     },
                     "height_rule": "at_least"
                   },
+                  "category": "table_part",
                   "children": [
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "One"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Two"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     },
                     {
-                      "kind": "cell",
                       "category": "table_part",
                       "children": [
                         {
-                          "kind": "paragraph",
                           "category": "block",
                           "children": [
                             {
                               "kind": "text",
                               "text": "Three"
                             }
-                          ]
+                          ],
+                          "kind": "paragraph"
                         }
-                      ]
+                      ],
+                      "kind": "cell"
                     }
-                  ]
+                  ],
+                  "kind": "row"
                 }
-              ]
+              ],
+              "kind": "table"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "height": {
+            "text": "400pt",
+            "unit": "pt",
+            "value": 400.0
+          },
+          "width": {
+            "text": "600pt",
+            "unit": "pt",
+            "value": 600.0
+          }
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

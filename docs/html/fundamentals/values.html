@@ -61,10 +61,10 @@ a value. They are distinct from the strings <code>"true"</code> and <code>"false
 <code>#</code>.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(<span class="token-property">indent</span> = { <span class="token-property">left</span> = cm(<span class="token-number">1</span>) }, <span class="token-property">spacing</span> = { <span class="token-property">after</span> = pt(<span class="token-number">10</span>) })[An indented paragraph.]</code></pre></div>
 <div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/fundamentals-values-1-1.png" srcset="../assets/examples/fundamentals-values-1-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
-<div class="callout callout-warning"><div class="callout-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><div class="callout-body"><p class="callout-title">Warning</p>
-<p>A bare number where a length is expected is read in the native unit of the
-format: twips for page sizes and margins, and EMUs for drawings. A length is
-therefore always written with a helper.</p>
+<div class="callout callout-note"><div class="callout-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div><div class="callout-body"><p class="callout-title">Note</p>
+<p>A number without a unit is an error where a length is expected, and the message names
+the argument. Zero needs none, and the size of text counts points, so that
+<code>size = 12</code> and <code>size = pt(12)</code> are the same.</p>
 </div></div>
 <h2 id="colors">Colors<a class="anchor" href="#colors" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A <strong>color</strong> is a hexadecimal string: <code>"#2563eb"</code>. The helper <code>color("#2563eb")</code>
@@ -153,10 +153,10 @@ A **length** is a number with a unit, constructed by a helper: `pt(12)`,
 #paragraph(indent = { left = cm(1) }, spacing = { after = pt(10) })[An indented paragraph.]
 ```
 
-> [!WARNING]
-> A bare number where a length is expected is read in the native unit of the
-> format: twips for page sizes and margins, and EMUs for drawings. A length is
-> therefore always written with a helper.
+> [!NOTE]
+> A number without a unit is an error where a length is expected, and the message names
+> the argument. Zero needs none, and the size of text counts points, so that
+> `size = 12` and `size = pt(12)` are the same.
 
 ## Colors
 

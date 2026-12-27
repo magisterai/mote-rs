@@ -215,7 +215,7 @@ fn unstyled_chart_rules_follow_the_office_default_chart_style() {
 
     for (text, label) in [("#000000", "595959"), ("#FF0000", "FF5959")] {
         let source = format!(
-            "#presentation(theme={{colors={{text='{text}'}}}})\n#slide[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
+            "#document(body=false,page={{size='16:9'}})\n#style(name='Normal',run={{color='{text}'}})\n#section[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
         );
         let xml = chart_part(
             &mote::pptx::emit(&mote::compile(&source).unwrap()).unwrap(),
@@ -240,7 +240,7 @@ fn chart_text_size_is_a_positive_length_and_the_only_member() {
 
     // An unknown member is retained, and the output reports it.
     let unknown_member = mote::compile(
-        "#slide[#box(position={width=pt(300),height=pt(200)})[\
+        "#section(body=false)[#box(position={width=pt(300),height=pt(200)})[\
          #chart(data={values={1}},text={size=pt(14),bold=true})]]",
     )
     .unwrap();
@@ -274,7 +274,7 @@ fn chart_text_size_sets_the_label_size_of_editable_charts() {
     };
     let slide = |chart: &str| {
         format!(
-            "#presentation(size='wide')\n#slide[#box(position={{x=pt(10),y=pt(10),width=pt(600),height=pt(400)}})[{chart}]]"
+            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(10),y=pt(10),width=pt(600),height=pt(400)}})[{chart}]]"
         )
     };
     let parts = |arguments: &str| {
@@ -416,7 +416,7 @@ fn a_stated_value_range_is_normalized_and_written_to_both_editable_packages() {
     ] {
         let source = chart(kind, range);
         let slide = format!(
-            "#slide[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{source}]]"
+            "#section(body=false)[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{source}]]"
         );
         for xml in [
             chart_part(
@@ -470,7 +470,7 @@ fn a_stated_value_range_warns_only_where_the_chart_kind_has_no_free_range() {
             "#chart(kind='{kind}',axis={{value={{minimum=0,maximum=200}}}},data={{categories={{'A','B'}},values={{50,120}}}})"
         );
         let slide = format!(
-            "#slide[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
+            "#section(body=false)[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
         );
         let document = mote::compile(&chart).unwrap();
         let deck = mote::compile(&slide).unwrap();
@@ -489,14 +489,7 @@ fn a_stated_value_range_warns_only_where_the_chart_kind_has_no_free_range() {
             ),
             (
                 "slide PDF and PNG",
-                mote::render::plan_with_layout(
-                    &deck,
-                    &resolver,
-                    None,
-                    mote::render::LayoutMode::Presentation,
-                )
-                .unwrap()
-                .warnings,
+                mote::render::plan(&deck, &resolver, None).unwrap().warnings,
             ),
             (
                 "PPTX",
@@ -570,7 +563,7 @@ fn a_stated_value_step_is_normalized_and_written_as_the_major_unit() {
     ] {
         let source = chart(kind, value_axis);
         let slide = format!(
-            "#slide[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{source}]]"
+            "#section(body=false)[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{source}]]"
         );
         let deck = mote::compile(&slide).unwrap();
         for xml in [

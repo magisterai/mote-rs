@@ -71,130 +71,64 @@ pub fn plan_with_fonts(
     source_name: Option<&OsStr>,
     fonts: Option<&dyn FontResolver>,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
-    plan_with_layout_and_fonts(
-        document,
-        resolver,
-        source_name,
-        LayoutMode::Automatic,
-        fonts,
-    )
-}
-
-/// Automatic mode follows the source, as [`LayoutMode::of`] states.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum LayoutMode {
-    #[default]
-    Automatic,
-    Document,
-    Presentation,
-}
-impl LayoutMode {
-    /// Returns the presentation layout for a source that declares a
-    /// presentation or consists of explicit slides, and the document layout for
-    /// any other. The latter places the parts of a source in their order,
-    /// whether text flows through them or not.
-    pub fn of(document: &Document) -> Self {
-        if pages::is_deck(document) {
-            Self::Presentation
-        } else {
-            Self::Document
-        }
-    }
-}
-pub fn plan_with_layout(
-    document: &Document,
-    resolver: &dyn AssetResolver,
-    source_name: Option<&OsStr>,
-    mode: LayoutMode,
-) -> Result<Rendered<DocumentTextPlan>, RenderError> {
-    let fonts = SystemFontResolver::new();
-    plan_with_layout_and_fonts(document, resolver, source_name, mode, Some(&fonts))
-}
-pub fn plan_with_layout_and_fonts(
-    document: &Document,
-    resolver: &dyn AssetResolver,
-    source_name: Option<&OsStr>,
-    mode: LayoutMode,
-    fonts: Option<&dyn FontResolver>,
-) -> Result<Rendered<DocumentTextPlan>, RenderError> {
-    let mode = match mode {
-        LayoutMode::Automatic => LayoutMode::of(document),
-        stated => stated,
-    };
-    // A deck has no other pages than its slides.
-    let presentation = mode == LayoutMode::Presentation || pages::is_deck(document);
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
+    let document = &*pages::with_font(document);
     let mut measurer = TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
-    let (output, mut warnings) = if presentation {
-        (
-            crate::layout::presentation::plan_with_assets(
+    let parts = pages::parts(document);
+    let whole = pages::sections(document);
+    let sections = parts.as_deref().unwrap_or(&whole);
+    let mut images = crate::media::ImageCatalog::load(sections, resolver, source_name);
+    for section in sections.iter().filter(|part| part.body != Some(false)) {
+        images.prepare_all(&section.content);
+    }
+    // A page without a body that states its number is planned again once the
+    // text before it has made its pages.
+    let (mut numbers, mut total) = (Vec::new(), 1);
+    let (pages, mut output) = loop {
+        let pages = match &parts {
+            Some(parts) => crate::layout::presentation::plan_pages(
                 document,
+                parts,
+                &numbers,
+                total,
                 &mut measurer,
                 resolver,
                 source_name,
             )?,
-            std::collections::BTreeSet::new(),
-        )
-    } else {
-        let parts = pages::parts(document);
-        let mut images = crate::media::ImageCatalog::load(document, resolver, source_name);
-        images.prepare_all(&document.content);
-        // A page without a body that states its number is planned again once the
-        // text before it has made its pages.
-        let (mut numbers, mut total) = (Vec::new(), 1);
-        let (pages, mut output) = loop {
-            let pages = match &parts {
-                Some(parts) => crate::layout::presentation::plan_pages(
-                    document,
-                    parts,
-                    &numbers,
-                    total,
-                    &mut measurer,
-                    resolver,
-                    source_name,
-                )?,
-                None => DocumentTextPlan::default(),
-            };
-            let output = plan_document_with_images(
-                document,
-                parts.as_deref(),
-                &pages,
-                &mut measurer,
-                &images,
-            )?;
-            let planned = pages::numbers(parts.as_deref().unwrap_or_default(), &output);
-            if planned == numbers && total == output.pages.len() || planned.is_empty() {
-                break (pages, output);
-            }
-            (numbers, total) = (planned, output.pages.len());
+            None => DocumentTextPlan::default(),
         };
-        let sections = pages::sections(document);
-        let painted = lay_backgrounds(
-            document,
-            parts.as_deref().unwrap_or(&sections),
-            &mut output.pages,
-            &mut measurer,
-            resolver,
-            source_name,
-        )?;
-        let mut warnings = match &parts {
-            Some(parts) => support::warnings(&pages::text_of(document, parts)),
-            None => support::warnings(document),
-        };
-        warnings.extend(pages.warnings);
-        warnings.extend(painted);
-        warnings.extend(
-            images
-                .warnings
-                .into_iter()
-                .map(|warning| format!("{warning}; emitted placeholder text")),
-        );
-        (output, warnings)
+        let output =
+            plan_document_with_images(document, parts.as_deref(), &pages, &mut measurer, &images)?;
+        let planned = pages::numbers(parts.as_deref().unwrap_or_default(), &output);
+        if planned == numbers && total == output.pages.len() || planned.is_empty() {
+            break (pages, output);
+        }
+        (numbers, total) = (planned, output.pages.len());
     };
+    let painted = lay_backgrounds(
+        document,
+        sections,
+        &mut output.pages,
+        &mut measurer,
+        resolver,
+        source_name,
+    )?;
+    let mut warnings = match &parts {
+        Some(parts) => support::warnings(&pages::text_of(document, parts)),
+        None => support::warnings(document),
+    };
+    warnings.extend(pages.warnings);
+    warnings.extend(painted);
+    warnings.extend(
+        images
+            .warnings
+            .into_iter()
+            .map(|warning| format!("{warning}; emitted placeholder text")),
+    );
     warnings.extend(output.warnings.iter().cloned());
     warnings.extend(measurer.take_warnings());
     for fragment in output
@@ -274,15 +208,25 @@ pub(crate) fn page_numbers(
     if !pages::state_numbers(parts) {
         return Ok((Vec::new(), 1));
     }
-    let mode = LayoutMode::Document;
-    let plan = plan_with_layout_and_fonts(document, resolver, source_name, mode, fonts)?.output;
+    let plan = plan_with_fonts(document, resolver, source_name, fonts)?.output;
     Ok((pages::numbers(parts, &plan), plan.pages.len()))
+}
+
+/// Plans a document as PPTX divides it: one that is text alone consists of slides
+/// there, and any other is planned as it is.
+pub fn plan_slides(
+    document: &Document,
+    resolver: &dyn AssetResolver,
+    source_name: Option<&OsStr>,
+    fonts: Option<&dyn FontResolver>,
+) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+    plan_with_fonts(&pages::slides_of(document), resolver, source_name, fonts)
 }
 
 /// Returns the time in seconds at which the animation of a document ends:
 /// the latest end of an effect or of the stated duration of a slide.
 pub fn animation_end(document: &Document) -> f64 {
-    crate::presentation::animation::end(&document.content)
+    crate::presentation::animation::end(document)
 }
 
 pub fn emit_pdf(

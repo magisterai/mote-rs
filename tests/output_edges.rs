@@ -103,8 +103,10 @@ fn nonfinite_chart_values_fail_before_any_output_package_is_returned() {
 #[test]
 fn empty_presentations_keep_declared_geometry_in_both_native_formats() {
     let resolver = FileAssetResolver::new(".").unwrap();
-    let document =
-        mote::compile("#presentation(width=pt(320),height=pt(200),background='#123456')").unwrap();
+    let document = mote::compile(
+        "#document(body=false,page={width=pt(320),height=pt(200)},background='#123456')",
+    )
+    .unwrap();
     let plan = render::plan(&document, &resolver, None).unwrap().output;
     assert_eq!(plan.pages.len(), 1);
     assert_eq!((plan.geometry.width, plan.geometry.height), (320.0, 200.0));
@@ -232,16 +234,11 @@ fn connector_markers_use_distinct_shapes_and_independent_dimensions() {
             ("x=pt(30),y=pt(20)", "x=pt(30),y=pt(100)"),
         ] {
             let source = format!(
-                "#presentation()#slide[#line(from={{{start}}},to={{{end}}},border={{width=pt(2)}},cap='flat',arrow={{end='{kind}',end_size='small',end_length='large'}})]"
+                "#document(body=false,page={{size='16:9'}})#section[#line(from={{{start}}},to={{{end}}},border={{width=pt(2)}},cap='flat',arrow={{end='{kind}',end_size='small',end_length='large'}})]"
             );
-            let plan = render::plan_with_layout(
-                &mote::compile(&source).unwrap(),
-                &resolver,
-                None,
-                render::LayoutMode::Presentation,
-            )
-            .unwrap()
-            .output;
+            let plan = render::plan(&mote::compile(&source).unwrap(), &resolver, None)
+                .unwrap()
+                .output;
             let marker = plan.pages[0]
                 .operations
                 .iter()
@@ -283,16 +280,11 @@ fn a_connector_line_ends_within_a_triangle_and_at_the_notch_of_a_stealth_head() 
         ("diamond", 100.0),
     ] {
         let source = format!(
-            "#presentation()#slide[#line(from={{x=pt(20),y=pt(30)}},to={{x=pt(100),y=pt(30)}},border={{width=pt(2)}},arrow={{start='{kind}',end='{kind}',length='large'}})]"
+            "#document(body=false,page={{size='16:9'}})#section[#line(from={{x=pt(20),y=pt(30)}},to={{x=pt(100),y=pt(30)}},border={{width=pt(2)}},arrow={{start='{kind}',end='{kind}',length='large'}})]"
         );
-        let plan = render::plan_with_layout(
-            &mote::compile(&source).unwrap(),
-            &resolver,
-            None,
-            render::LayoutMode::Presentation,
-        )
-        .unwrap()
-        .output;
+        let plan = render::plan(&mote::compile(&source).unwrap(), &resolver, None)
+            .unwrap()
+            .output;
         let line = plan.pages[0]
             .operations
             .iter()

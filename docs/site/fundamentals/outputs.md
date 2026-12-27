@@ -41,12 +41,7 @@ A file may hold both, and each output takes what it can show:
 No output refuses a file for what it holds. What a page cannot show costs a warning: a
 footnote, for one, is left out of a slide, which has no text whose foot could hold it.
 A file of text alone becomes slides
-in PowerPoint, one for each heading of the first level, in automatic frames. For
-PDF and PNG, `--layout` asks for the same:
-
-```sh
-mote --format png --layout presentation -o slides/ notes.md
-```
+in PowerPoint, one for each heading of the first level and each `+++`.
 
 The guide to [slide decks](../guides/slides.md) shows how the pages of a deck are
 written.

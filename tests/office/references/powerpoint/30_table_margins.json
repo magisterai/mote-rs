@@ -1,5 +1,5 @@
 {
-  "package_sha256": "ab7e42efc753b2dee94cac08991f7fe26f63e1501c7fd7d9620cf54c9c993140",
+  "package_sha256": "8a2a83147d3595edda1901fa3ce67ba83d00d938a9b24fc651495d0ce417c38b",
   "pages": [
     {
       "height": 420.0,
@@ -10,32 +10,32 @@
           "x": 30.0
         },
         {
-          "baseline": 96.0,
+          "baseline": 95.04,
           "text": "Explicit zero",
           "x": 390.0
         },
         {
-          "baseline": 103.92,
+          "baseline": 102.96,
           "text": "Inherited top",
           "x": 46.0
         },
         {
-          "baseline": 186.72,
+          "baseline": 185.76,
           "text": "Inherited bottom",
           "x": 262.25
         },
         {
-          "baseline": 222.0,
+          "baseline": 221.04,
           "text": "Zero left",
           "x": 390.0
         },
         {
-          "baseline": 223.92,
+          "baseline": 222.96,
           "text": "Direct top",
           "x": 46.0
         },
         {
-          "baseline": 306.72,
+          "baseline": 305.76,
           "text": "Direct bottom",
           "x": 282.75
         },
@@ -53,5 +53,5 @@
       "width": 600.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

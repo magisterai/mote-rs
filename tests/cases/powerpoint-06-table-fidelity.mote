@@ -1,10 +1,5 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote PPTX table fidelity",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote PPTX table fidelity #page_number()]
 
 #font(name = "body", latin = "Aptos")
 #font(name = "display", latin = "Aptos Display")
@@ -44,7 +39,8 @@
 
 #set table(style = "DefaultTable")
 
-#slide(notes = "The first table is plain markdown with table defaults. The second table uses explicit native table properties.")[
+#section[
+  #notes[The first table is plain markdown with table defaults. The second table uses explicit native table properties.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.55) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -96,7 +92,8 @@
   ]
 ]
 
-#slide(notes = "This slide verifies native PowerPoint table merge cells: colspan, rowspan, and a combined row/column span.")[
+#section[
+  #notes[This slide verifies native PowerPoint table merge cells: colspan, rowspan, and a combined row/column span.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

@@ -75,16 +75,6 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
 }
 /// Reports what the document configuration states without an effect on the slides
 /// of a deck.
-pub(super) fn document_warnings(document: &Document) -> BTreeSet<String> {
-    let mut warnings = BTreeSet::new();
-    unknown(
-        &document.properties,
-        &["title", "default_font"],
-        "document",
-        &mut warnings,
-    );
-    warnings
-}
 /// Reports what the fonts and the styles of a deck state without an effect upon
 /// slides. The styles of a document with text serve the text as well.
 pub(super) fn style_warnings(document: &Document) -> BTreeSet<String> {
@@ -128,9 +118,6 @@ pub(super) fn style_warnings(document: &Document) -> BTreeSet<String> {
         unknown(&style.properties, &allowed, &path, &mut warnings);
         formatting(&style.properties, &path, &mut warnings);
     }
-    if let Some(fields) = object(&document.presentation.properties, "field_text") {
-        unknown(fields, FIELD_TEXT, "presentation.field_text", &mut warnings);
-    }
     warnings
 }
 pub(super) fn slide_warnings(slides: &[Element]) -> BTreeSet<String> {
@@ -163,7 +150,6 @@ fn content(nodes: &[Content], path: &str, warnings: &mut BTreeSet<String>) {
 fn unused_size(path: &str, name: &str) -> String {
     format!("{path}.{name} has no effect on a slide: the box sets the size of its image")
 }
-const FIELD_TEXT: &[&str] = &["size", "color", "font", "bold", "italic"];
 
 /// Reports the arguments that an effect of an object does not take.
 fn effects(attributes: &Properties, path: &str, warnings: &mut BTreeSet<String>) {
@@ -194,15 +180,11 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
     let attributes = &element.attributes;
     let mut allowed = Vec::new();
     effects(attributes, path, warnings);
-    for (name, fields) in [
-        ("position", &["x", "y", "width", "height"][..]),
-        ("field_text", FIELD_TEXT),
-    ] {
-        if matches!(element.kind, ElementKind::Group | ElementKind::Slide)
-            && let Some(nested) = object(attributes, name)
-        {
-            unknown(nested, fields, &format!("{path}.{name}"), warnings);
-        }
+    if element.kind == ElementKind::Group
+        && let Some(nested) = object(attributes, "position")
+    {
+        let allowed = &["x", "y", "width", "height"];
+        unknown(nested, allowed, &format!("{path}.position"), warnings);
     }
     match element.kind {
         ElementKind::Checkbox | ElementKind::Field | ElementKind::Comment => {
@@ -231,18 +213,9 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             allowed.push("kind");
             allowed.extend(crate::layout::fields::RESOLVED);
         }
-        ElementKind::Slide => allowed.extend([
-            "name",
-            "layout",
-            "background",
-            "notes",
-            "footer",
-            "date",
-            "slide_number",
-            "duration",
-            "advance_after",
-            "field_text",
-        ]),
+        ElementKind::Slide => {
+            allowed.extend(["title", "layout", "background", "duration", "advance_after"])
+        }
         ElementKind::Box | ElementKind::Shape => {
             allowed.extend([
                 "animate",

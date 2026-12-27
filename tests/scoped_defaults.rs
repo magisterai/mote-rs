@@ -71,9 +71,5 @@ fn defaults_do_not_satisfy_required_arguments_or_change_layout_slot_removals() {
     }
     let source = "#set box(fill=\"#eeeeee\")\n#layout(name=\"Reduced\",based_on=\"title_and_content\")[#box(slot=\"title\",remove=true)]";
     let document = mote::compile(source).unwrap();
-    assert!(
-        document.presentation.layouts[0].slots[0]
-            .properties
-            .is_empty()
-    );
+    assert!(document.layouts[0].slots[0].properties.is_empty());
 }

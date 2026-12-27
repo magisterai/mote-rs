@@ -228,7 +228,7 @@ fn chart_data_the_chart_cannot_read_is_reported_by_every_output() {
         let chart = format!("#chart(data = {data})");
         let document = mote::compile(&chart).unwrap();
         let deck = mote::compile(&format!(
-            "#slide[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
+            "#section(body=false)[#box(position={{x=pt(10),y=pt(10),width=pt(300),height=pt(200)}})[{chart}]]"
         ))
         .unwrap();
         for (output, warnings) in [
@@ -246,14 +246,7 @@ fn chart_data_the_chart_cannot_read_is_reported_by_every_output() {
             ),
             (
                 "slide PDF and PNG",
-                mote::render::plan_with_layout(
-                    &deck,
-                    &resolver,
-                    None,
-                    mote::render::LayoutMode::Presentation,
-                )
-                .unwrap()
-                .warnings,
+                mote::render::plan(&deck, &resolver, None).unwrap().warnings,
             ),
             (
                 "PPTX",

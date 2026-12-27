@@ -1,168 +1,148 @@
 {
-  "presentation": {
-    "properties": {
-      "size": "standard"
-    },
-    "size": {
-      "properties": {
-        "size": "standard"
-      }
-    }
-  },
-  "page": {},
-  "margin": {},
   "columns": {},
-  "sections": [
-    {
-      "section_properties": {},
-      "page_numbering": {},
-      "page": {},
-      "margin": {},
-      "columns": {},
-      "header_properties": {},
-      "footer_properties": {},
-      "content": [
-        {
-          "kind": "slide",
-          "category": "block",
-          "children": [
-            {
-              "kind": "box",
-              "category": "block",
-              "attributes": {
-                "position": {
-                  "height": {
-                    "text": "6in",
-                    "unit": "in",
-                    "value": 6
-                  },
-                  "width": {
-                    "text": "9in",
-                    "unit": "in",
-                    "value": 9
-                  },
-                  "x": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  },
-                  "y": {
-                    "text": "0.5in",
-                    "unit": "in",
-                    "value": 0.5
-                  }
-                }
-              },
-              "children": [
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "Inline "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "x^2 + y_1"
-                      }
-                    },
-                    {
-                      "kind": "text",
-                      "text": " and "
-                    },
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "latex",
-                        "source": "e^{i\\pi}+1=0"
-                      }
-                    },
-                    {
-                      "kind": "text",
-                      "text": "."
-                    }
-                  ]
-                },
-                {
-                  "kind": "math",
-                  "category": "block",
-                  "attributes": {
-                    "display": "block",
-                    "format": "latex",
-                    "size": {
-                      "text": "20pt",
-                      "unit": "pt",
-                      "value": 20
-                    },
-                    "source": "\\frac{a}{b} + \\sqrt{x} + \\sum_{i=1}^{n}i"
-                  }
-                },
-                {
-                  "kind": "math",
-                  "category": "block",
-                  "attributes": {
-                    "display": "block",
-                    "format": "latex",
-                    "source": "\\overbrace{a+b}^{n} + \\underbrace{x+y}_{k}"
-                  }
-                },
-                {
-                  "kind": "math",
-                  "category": "block",
-                  "attributes": {
-                    "display": "block",
-                    "format": "latex",
-                    "source": "\\begin{pmatrix}a\u0026b\\\\c\u0026d\\end{pmatrix}"
-                  }
-                },
-                {
-                  "kind": "paragraph",
-                  "category": "block",
-                  "children": [
-                    {
-                      "kind": "math",
-                      "category": "inline",
-                      "attributes": {
-                        "display": "inline",
-                        "format": "omml",
-                        "source": "\u003cm:oMath\u003e\u003cm:r\u003e\u003cm:t\u003ez\u003c/m:t\u003e\u003c/m:r\u003e\u003c/m:oMath\u003e"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "content": [
     {
-      "kind": "slide",
+      "attributes": {
+        "position": {
+          "height": {
+            "text": "6in",
+            "unit": "in",
+            "value": 6.0
+          },
+          "width": {
+            "text": "9in",
+            "unit": "in",
+            "value": 9.0
+          },
+          "x": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          },
+          "y": {
+            "text": "0.5in",
+            "unit": "in",
+            "value": 0.5
+          }
+        }
+      },
       "category": "block",
       "children": [
         {
-          "kind": "box",
           "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Inline "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "x^2 + y_1"
+              },
+              "category": "inline",
+              "kind": "math"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "latex",
+                "source": "e^{i\\pi}+1=0"
+              },
+              "category": "inline",
+              "kind": "math"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "attributes": {
+            "display": "block",
+            "format": "latex",
+            "size": {
+              "text": "20pt",
+              "unit": "pt",
+              "value": 20.0
+            },
+            "source": "\\frac{a}{b} + \\sqrt{x} + \\sum_{i=1}^{n}i"
+          },
+          "category": "block",
+          "kind": "math"
+        },
+        {
+          "attributes": {
+            "display": "block",
+            "format": "latex",
+            "source": "\\overbrace{a+b}^{n} + \\underbrace{x+y}_{k}"
+          },
+          "category": "block",
+          "kind": "math"
+        },
+        {
+          "attributes": {
+            "display": "block",
+            "format": "latex",
+            "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"
+          },
+          "category": "block",
+          "kind": "math"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "display": "inline",
+                "format": "omml",
+                "source": "<m:oMath><m:r><m:t>z</m:t></m:r></m:oMath>"
+              },
+              "category": "inline",
+              "kind": "math"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "kind": "box"
+    }
+  ],
+  "document": {
+    "body": false,
+    "page": {
+      "size": "4:3"
+    }
+  },
+  "margin": {},
+  "page": {
+    "properties": {
+      "size": "4:3"
+    }
+  },
+  "sections": [
+    {
+      "columns": {},
+      "content": [
+        {
           "attributes": {
             "position": {
               "height": {
                 "text": "6in",
                 "unit": "in",
-                "value": 6
+                "value": 6.0
               },
               "width": {
                 "text": "9in",
                 "unit": "in",
-                "value": 9
+                "value": 9.0
               },
               "x": {
                 "text": "0.5in",
@@ -176,9 +156,9 @@
               }
             }
           },
+          "category": "block",
           "children": [
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
@@ -186,83 +166,96 @@
                   "text": "Inline "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "x^2 + y_1"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 },
                 {
                   "kind": "text",
                   "text": " and "
                 },
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "latex",
                     "source": "e^{i\\pi}+1=0"
-                  }
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 },
                 {
                   "kind": "text",
                   "text": "."
                 }
-              ]
+              ],
+              "kind": "paragraph"
             },
             {
-              "kind": "math",
-              "category": "block",
               "attributes": {
                 "display": "block",
                 "format": "latex",
                 "size": {
                   "text": "20pt",
                   "unit": "pt",
-                  "value": 20
+                  "value": 20.0
                 },
                 "source": "\\frac{a}{b} + \\sqrt{x} + \\sum_{i=1}^{n}i"
-              }
+              },
+              "category": "block",
+              "kind": "math"
             },
             {
-              "kind": "math",
-              "category": "block",
               "attributes": {
                 "display": "block",
                 "format": "latex",
                 "source": "\\overbrace{a+b}^{n} + \\underbrace{x+y}_{k}"
-              }
+              },
+              "category": "block",
+              "kind": "math"
             },
             {
-              "kind": "math",
-              "category": "block",
               "attributes": {
                 "display": "block",
                 "format": "latex",
-                "source": "\\begin{pmatrix}a\u0026b\\\\c\u0026d\\end{pmatrix}"
-              }
+                "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"
+              },
+              "category": "block",
+              "kind": "math"
             },
             {
-              "kind": "paragraph",
               "category": "block",
               "children": [
                 {
-                  "kind": "math",
-                  "category": "inline",
                   "attributes": {
                     "display": "inline",
                     "format": "omml",
-                    "source": "\u003cm:oMath\u003e\u003cm:r\u003e\u003cm:t\u003ez\u003c/m:t\u003e\u003c/m:r\u003e\u003c/m:oMath\u003e"
-                  }
+                    "source": "<m:oMath><m:r><m:t>z</m:t></m:r></m:oMath>"
+                  },
+                  "category": "inline",
+                  "kind": "math"
                 }
-              ]
+              ],
+              "kind": "paragraph"
             }
-          ]
+          ],
+          "kind": "box"
         }
-      ]
+      ],
+      "explicit": true,
+      "footer_properties": {},
+      "header_properties": {},
+      "margin": {},
+      "page": {
+        "properties": {
+          "size": "4:3"
+        }
+      },
+      "page_numbering": {},
+      "section_properties": {}
     }
   ]
 }

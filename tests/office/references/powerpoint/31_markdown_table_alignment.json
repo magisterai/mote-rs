@@ -1,87 +1,87 @@
 {
-  "package_sha256": "0789012dcfbf80da06ab2675913de085fe4c7571adc5274c3c778164935c47cf",
+  "package_sha256": "30ab389c637c9387494eebf7da645b92d610e48f39f222294e63f83a7b087f3a",
   "pages": [
     {
       "height": 540.0,
       "lines": [
         {
-          "baseline": 61.68,
+          "baseline": 104.88,
           "text": "Markdown Table Alignment",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 117.84,
+          "baseline": 132.0,
           "text": "This document uses only markdown-like source text.",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 260.64,
+          "baseline": 164.64,
           "text": "Left",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 260.64,
+          "baseline": 164.64,
           "text": "Center",
           "x": 451.98
         },
         {
-          "baseline": 260.64,
+          "baseline": 164.64,
           "text": "Right",
-          "x": 860.15
+          "x": 838.45
         },
         {
-          "baseline": 291.84,
+          "baseline": 193.44,
           "text": "Contract",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 291.84,
+          "baseline": 193.44,
           "text": "Active",
           "x": 456.15
         },
         {
-          "baseline": 291.84,
+          "baseline": 193.44,
           "text": "$12,500.00",
-          "x": 815.15
+          "x": 793.45
         },
         {
-          "baseline": 323.04,
+          "baseline": 222.24,
           "text": "Invoice",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 323.04,
+          "baseline": 222.24,
           "text": "Pending",
           "x": 448.96
         },
         {
-          "baseline": 323.04,
+          "baseline": 222.24,
           "text": "$2,575.00",
-          "x": 824.78
+          "x": 803.08
         },
         {
-          "baseline": 354.24,
+          "baseline": 251.04,
           "text": "Credit",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 354.24,
+          "baseline": 251.04,
           "text": "Applied",
           "x": 450.31
         },
         {
-          "baseline": 354.24,
+          "baseline": 251.04,
           "text": "-$125.00",
-          "x": 833.4
+          "x": 811.7
         },
         {
-          "baseline": 396.24,
+          "baseline": 283.44,
           "text": "The alignment row controls the paragraph alignment inside each generated Word table cell.",
-          "x": 50.4
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

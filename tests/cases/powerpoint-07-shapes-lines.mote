@@ -1,10 +1,5 @@
-#presentation(
-  size = "wide",
-  background = "#f8fafc",
-  footer = "Mote PPTX shapes and lines",
-  date = false,
-  slide_number = true
-)
+#document(body = false, page = { size = "16:9" }, background = "#f8fafc")
+#footer[Mote PPTX shapes and lines #page_number()]
 
 #font(name = "display", latin = "Aptos Display")
 
@@ -27,7 +22,8 @@
   cap = "round"
 )
 
-#slide(notes = "This slide uses positioned boxes, shapes, and connector lines.")[
+#section[
+  #notes[This slide uses positioned boxes, shapes, and connector lines.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }
@@ -50,7 +46,8 @@
   #shape(name = "Review", kind = "ellipse", position = { x = inch(6.9), y = inch(4.0), width = inch(2.5), height = inch(0.85) }, fill = "#fee2e2", border = { color = "#dc2626", width = pt(1), opacity = 80 }, color = "#991b1b")[Review]
 ]
 
-#slide(notes = "This slide probes rotation, flipped lines, and different shape geometry.")[
+#section[
+  #notes[This slide probes rotation, flipped lines, and different shape geometry.]
   #box(
     position = { x = inch(0.7), y = inch(0.35), width = inch(12), height = inch(0.6) },
     margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }

@@ -94,7 +94,12 @@ pub struct Document {
     pub content: Vec<Content>,
     /// Resolved imported sources in first-encounter order.
     pub imports: Vec<std::ffi::OsString>,
-    pub presentation: Presentation,
+    /// The source whose directory the picture of the background is relative to.
+    pub background_source_name: Option<std::ffi::OsString>,
+    /// Authored layouts in stable order; replacement retains the original index.
+    pub layouts: Vec<PresentationLayout>,
+    /// What is noted of the document, outside all sections. No output prints it.
+    pub notes: Vec<Content>,
     /// Resolved section snapshots; empty means one implicit document section.
     pub sections: Vec<Section>,
     pub fonts: BTreeMap<String, FontDeclaration>,
@@ -146,20 +151,6 @@ impl Document {
     }
 }
 
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct Presentation {
-    /// Whether the source declares a presentation, with or without properties.
-    pub declared: bool,
-    /// Source of the current deck background, independent of later size updates.
-    pub background_source_name: Option<std::ffi::OsString>,
-    pub properties: Properties,
-    pub size_properties: Properties,
-    /// Authored declarations in stable order; replacement retains the original index.
-    pub layouts: Vec<PresentationLayout>,
-    /// Resolved authored dimensions, kept separate from the last size declaration.
-    pub dimensions: Properties,
-}
-
 #[derive(Debug, Clone, PartialEq)]
 pub struct PresentationLayout {
     pub source_name: Option<std::ffi::OsString>,
@@ -196,6 +187,11 @@ pub struct Section {
     pub header: HeaderFooter,
     pub footer: HeaderFooter,
     pub content: Vec<Content>,
+    /// The source whose directory the picture of the background is relative to.
+    pub background_source_name: Option<std::ffi::OsString>,
+    /// What is noted of a section through which text flows. Those of a page
+    /// without a body stand among its content.
+    pub notes: Vec<Content>,
 }
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct HeaderFooter {
@@ -326,7 +322,7 @@ pub enum ElementKind {
     Break,
     Divider,
     /// What is said while a page without a body is shown.
-    SpeakerNotes,
+    Notes,
     List,
     OrderedList,
     ListItem,
@@ -379,7 +375,7 @@ impl ElementKind {
             Self::Tab,
             Self::Break,
             Self::Divider,
-            Self::SpeakerNotes,
+            Self::Notes,
             Self::List,
             Self::OrderedList,
             Self::ListItem,
@@ -434,7 +430,7 @@ impl ElementKind {
             Self::Tab => "tab",
             Self::Break => "break",
             Self::Divider => "divider",
-            Self::SpeakerNotes => "speaker_notes",
+            Self::Notes => "notes",
             Self::List => "list",
             Self::OrderedList => "ordered_list",
             Self::ListItem => "list_item",
@@ -484,6 +480,10 @@ impl Content {
         matches!(self, Self::Element(element)
             if element.kind == ElementKind::Break
                 && !matches!(element.attributes.get("type").map(Value::to_text).as_deref(), Some("column" | "line")))
+    }
+    /// Whether the node is more than space between others.
+    pub(crate) fn is_meaningful(&self) -> bool {
+        !matches!(self, Self::Text(text) if text.trim().is_empty())
     }
 }
 

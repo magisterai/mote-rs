@@ -266,7 +266,8 @@ fn native_options_and_generated_source_collision_are_rejected() {
 
 #[test]
 fn pptx_output_contains_editable_slides_and_requires_a_path() {
-    let source = b"#slide[#box(position={width=inch(6),height=inch(2)})[Editable text]]";
+    let source =
+        b"#section(body=false)[#box(position={width=inch(6),height=inch(2)})[Editable text]]";
     let missing = run(&["--format", "pptx"], source);
     assert!(!missing.status.success());
     assert!(
@@ -290,39 +291,6 @@ fn pptx_output_contains_editable_slides_and_requires_a_path() {
     )
     .unwrap();
     assert!(slide.contains("<a:t>Editable text</a:t>"));
-}
-
-#[test]
-fn native_slide_layout_is_selected_explicitly() {
-    let path = temporary_input_path().with_extension("slide");
-    let output = run(
-        &[
-            "--format",
-            "png",
-            "--layout",
-            "presentation",
-            "-o",
-            path.to_str().unwrap(),
-        ],
-        b"#slide[]",
-    );
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let page = PathBuf::from(format!("{}-1.png", path.display()));
-    let bytes = fs::read(&page).unwrap();
-    fs::remove_file(page).unwrap();
-    let decoder = png::Decoder::new(std::io::Cursor::new(bytes));
-    let reader = decoder.read_info().unwrap();
-    assert_eq!((reader.info().width, reader.info().height), (960, 540));
-    let invalid = run(
-        &["--format", "json", "--layout", "presentation"],
-        b"#slide[]",
-    );
-    assert!(!invalid.status.success());
-    assert!(String::from_utf8_lossy(&invalid.stderr).contains("applies only to PDF or PNG"));
 }
 
 #[test]
@@ -357,8 +325,8 @@ fn a_time_reaches_the_source_and_frames_are_numbered_from_one() {
     assert_eq!(document["content"][0]["children"][1]["text"], "2.5");
     assert!(document.get("presentation").is_none());
 
-    let deck = b"#presentation(width=pt(100),height=pt(50))\
-        #slide(duration=1)[#shape(position={width=pt(20),height=pt(20)},fill='#2563eb',\
+    let deck = b"#document(body=false,page={width=pt(100),height=pt(50)})\
+        #section(duration=1)[#shape(position={width=pt(20),height=pt(20)},fill='#2563eb',\
         animate={effect='move',by={x=pt(60)},duration=1})]";
     let prefix = temporary_input_path().with_extension("frames");
     let frame = |number: usize| PathBuf::from(format!("{}-{number:04}.png", prefix.display()));

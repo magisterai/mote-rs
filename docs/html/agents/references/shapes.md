@@ -156,8 +156,7 @@ behind the text; `"in_front"` is the default.
 ```
 
 On a [page without a body](page-setup.md#pages-without-a-body), a shape or a group
-without `x` and `y` is stacked beneath what stands before it. In a deck that
-declares `#presentation` it stands in the corner of the slide.
+without `x` and `y` is stacked beneath what stands before it.
 
 A `#box` belongs to a page without a body, and a box in flowing text fails to
 compile. A framed passage in a text is a shape with text, and a table, an image or

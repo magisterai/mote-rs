@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide()[
+#section[
   #box(position = { x = pt(40), y = pt(20), width = pt(400), height = pt(500) })[
 - Plain words
 - **Bold** words

@@ -1,53 +1,43 @@
 {
-  "package_sha256": "b422dc792f4564e0606313c5b21fc551eaec9b3299783955215fd91284841111",
+  "package_sha256": "473b7aea0fdcf692cace13b2120ae97cd578179da3988ce7f6870f28227a34fe",
   "pages": [
     {
       "height": 540.0,
       "lines": [
         {
-          "baseline": 61.68,
+          "baseline": 104.88,
           "text": "Linked Slide",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 117.84,
+          "baseline": 132.0,
           "text": "Review the dashboard before the meeting.",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 330.24,
+          "baseline": 164.64,
           "text": "Owner",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 330.24,
+          "baseline": 164.64,
           "text": "Status",
-          "x": 668.31
+          "x": 657.51
         },
         {
-          "baseline": 427.44,
+          "baseline": 193.44,
           "text": "Product",
-          "x": 57.6
+          "x": 79.2
         },
         {
-          "baseline": 427.44,
+          "baseline": 193.44,
           "text": "Ready",
-          "x": 670.67
+          "x": 659.87
         },
         {
-          "baseline": 518.88,
-          "text": "Internal review",
-          "x": 43.2
-        },
-        {
-          "baseline": 518.88,
-          "text": "November 18, 2026",
-          "x": 437.94
-        },
-        {
-          "baseline": 518.88,
-          "text": "1",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "Internal review 1",
+          "x": 72.0
         }
       ],
       "width": 960.0
@@ -56,28 +46,23 @@
       "height": 540.0,
       "lines": [
         {
-          "baseline": 61.68,
+          "baseline": 104.88,
           "text": "Slide Overrides",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 117.84,
+          "baseline": 132.0,
           "text": "The footer is suppressed here while the fixed date remains visible.",
-          "x": 50.4
+          "x": 72.0
         },
         {
-          "baseline": 518.88,
-          "text": "May 2026",
-          "x": 459.38
-        },
-        {
-          "baseline": 518.88,
-          "text": "2",
-          "x": 911.35
+          "baseline": 498.96,
+          "text": "May 2026 2",
+          "x": 72.0
         }
       ],
       "width": 960.0
     }
   ],
-  "renderer": "Microsoft PowerPoint 16.114.1"
+  "renderer": "Microsoft PowerPoint 16.109.2"
 }

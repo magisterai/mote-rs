@@ -7,7 +7,7 @@ survey, the observatory, the planets and all figures are illustrative.
 | Example | Source | Composition |
 | --- | --- | --- |
 | Research note | [report.mote](report.mote) + [transit.json](transit.json) | A one-page Word research note with a title block, an abstract, a full-width figure, a two-column section, a numbered table, two charts from JSON, and running headers and footers. |
-| Briefing deck | [deck.mote](deck.mote) + [transit.json](transit.json) | A four-slide PowerPoint deck with a theme, a starfield drawn by a loop, positioned text, shapes, connectors, line and doughnut charts, and speaker notes. |
+| Briefing deck | [deck.mote](deck.mote) + [transit.json](transit.json) | A four-slide PowerPoint deck with a starfield drawn by a loop, positioned text, shapes, connectors, line and doughnut charts, and speaker notes. |
 | Pure Markdown | [plain.md](plain.md) | The exact file is passed to both output formats, without any added declarations. |
 | Defaults | [defaults.mote](defaults.mote) + [plain.md](plain.md) | The defaults are prepended in memory; the original Markdown remains unchanged. |
 | Directives | [directives.mote](directives.mote) | The source imports the defaults and adds a styled introduction and an inline accent. |

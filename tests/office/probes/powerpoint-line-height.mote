@@ -1,6 +1,6 @@
-#presentation(size = "wide", background = "#ffffff")
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
 
-#slide[
+#section[
   #box(position = { x = pt(20), y = pt(12.0), width = pt(300), height = pt(160) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
     #paragraph(font = "Aptos", size = pt(12))[Aptos 12 x1.0 a]
     #paragraph(font = "Aptos", size = pt(12))[Aptos 12 x1.0 b]
@@ -48,7 +48,7 @@
   ]
 ]
 
-#slide[
+#section[
   #box(position = { x = pt(20), y = pt(12.0), width = pt(300), height = pt(160) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
     #paragraph(font = "Times New Roman", size = pt(12))[Times 12 x1.0 a]
     #paragraph(font = "Times New Roman", size = pt(12))[Times 12 x1.0 b]
@@ -96,7 +96,7 @@
   ]
 ]
 
-#slide[
+#section[
   #box(position = { x = pt(20), y = pt(12.0), width = pt(300), height = pt(160) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
     #paragraph(font = "Aptos", size = pt(12), spacing = { line = { rule = "multiple", value = 1.5 } })[Aptos 12 x1.5 a]
     #paragraph(font = "Aptos", size = pt(12), spacing = { line = { rule = "multiple", value = 1.5 } })[Aptos 12 x1.5 b]
@@ -144,7 +144,7 @@
   ]
 ]
 
-#slide[
+#section[
   #box(position = { x = pt(20), y = pt(12.0), width = pt(300), height = pt(160) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
     #paragraph(font = "Arial", size = pt(12), spacing = { line = { rule = "multiple", value = 0.8 } })[Arial 12 x0.8 a]
     #paragraph(font = "Arial", size = pt(12), spacing = { line = { rule = "multiple", value = 0.8 } })[Arial 12 x0.8 b]

@@ -47,7 +47,8 @@ A break after a section does add one.
 The place of an object is measured from the corner of its page, whatever the
 margins are. An object that states one stays there. Everything else is
 **stacked** within the margins of the page, from the top and in its order, and the
-stack disregards what has a place. On a page without a body, the stack consists of
+stack disregards what has a place. A page smaller than its margins, as that of a small
+diagram may be, has none. On a page without a body, the stack consists of
 **pieces**, seven and a fifth points apart:
 
 - a run of text and lists is a text box of the width between the margins, as high
@@ -70,8 +71,9 @@ boxes and shapes; its headings take the font of `Heading1`. PPTX states them as 
 fonts and the text color of its theme. Text without a stated size has 18 points, and
 the headings of the first three levels have 36, 28 and 24.
 
-A source that declares a [`presentation`](presentations.md) takes the fonts and the
-colors of its `theme` instead.
+Where no style states a font or a color, a source that also has text with a body gives
+its other pages the look of that text, Helvetica in black, so that a cover matches its
+report. A source without such text has Aptos in a dark grey.
 
 ## Outputs
 
@@ -81,12 +83,17 @@ place. Its text states its fonts and sizes itself, with lines as high as those o
 slide.
 
 PPTX holds the pages without a body. If a source has such pages and text with a
-body, the text is left out, and a warning says so. A source that is text alone is
-divided into slides as [Presentations](presentations.md) states. All slides have
-the size of the first, and a warning reports a page of another size.
+body, the text is left out, and a warning says so. All slides have the size of the
+first, and a warning reports a page of another size.
+
+A source that is text alone has no such page, and PPTX divides it: each heading of the
+first level and each page break begins a slide of the size `16:9`, on which the content
+is stacked as on any page without a body. This is the only case in which a heading
+begins a page.
 
 The header, the footer and the page numbers of a section appear on its pages in
-every output.
+every output. PPTX writes the footer as the footer placeholder of its slide, and a page
+number in it as a field.
 
 ```mote
 #footer[Page #page_number()]
@@ -126,26 +133,53 @@ This text stands on tinted paper.
 ]
 ```
 
-## Speaker notes
+## Title
 
-`speaker_notes` has one block body and no arguments. It stands on a page without a
-body, takes no room there, and holds what is said while the page is shown. PPTX writes
-the text of its blocks, a paragraph for each, as the notes of the slide. Several on one
-page follow each other, after the `notes` of a `slide`. PDF and PNG show none, and DOCX
-leaves them out with a warning. Text with a body runs on past its pages, so that notes
-in it belong to none: they are left out with a warning.
+The title of a page names it, for the outline of a presentation and for a screen
+reader. It is the first heading of the page, unless the section states a `title`, which
+is text or a number and names the first of its pages. PPTX marks the box of the
+heading as the title of the slide. A stated title that no heading shows is written
+above the edge of the slide, where it is not seen. Other outputs write no title.
+
+```mote
+#section(body = false, title = "Results by region")[
+  #image("map.png", alt = "The regions")
+]
+```
+
+## Notes
+
+`notes` has one block body and no arguments. What it holds is noted and never printed,
+and takes no room. Notes belong to what encloses them:
+
+- on a page without a body, they are what a speaker says while the page is shown, and
+  PPTX writes them as the notes of the slide, a paragraph for each block. Several on
+  one page follow each other;
+- in a section through which text flows, they belong to the section;
+- outside of every section, they belong to the document.
+
+The notes of a text have a place in the evaluated model alone, in which a section and
+the document state them as `notes`.
 
 ```mote
 #document(body = false, page = { size = "16:9" })
 
 # Results
 
-#speaker_notes[Begin with the headline number, and pause.]
+#notes[Begin with the headline number, and pause.]
 ```
 
-## Arguments of a slide
+## Arguments of a page
 
-A section without a body also takes `name`, `background`, `layout`, `duration` and
-`advance_after` as a [slide](presentations.md#slides) does, and its pages share
-them. `slide` is the older spelling of a section without a body that has exactly
-one page.
+A section without a body takes the following arguments, which hold for all its pages
+except the title. The document takes them too, without `title`, for the pages of
+sections that state none.
+
+- `title` is the [title](#title) of the first page.
+- `background` is described [above](#backgrounds).
+- `layout` names a [layout](presentation-layouts.md) whose slots the page fills.
+- `duration` is a number of seconds, not negative: the length of the
+  [animation](presentations.md#animation) of a page, at which `--frames` ends. It does
+  not move a presentation on.
+- `advance_after` is a number of seconds, not negative, after which a presentation
+  leaves the page for the next without the act of a speaker.

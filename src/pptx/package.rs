@@ -2,7 +2,7 @@ use super::{Error, escape};
 use crate::{
     layout::overflow,
     model::{Content, Document, ElementKind},
-    presentation::Deck,
+    presentation::{Deck, font_name},
     xml::HEADER,
 };
 use std::{
@@ -147,9 +147,11 @@ pub(super) fn write(
         .map(|index| format!("color_{index}"))
         .collect();
     let mut theme_values = vec![
-        ("theme_name", escape(&deck.theme.name)?),
-        ("heading_font", escape(&deck.theme.heading)?),
-        ("body_font", escape(&deck.theme.body)?),
+        (
+            "heading_font",
+            escape(&font_name(document, &deck.theme.heading))?,
+        ),
+        ("body_font", escape(&font_name(document, &deck.theme.body))?),
     ];
     theme_values.extend(
         color_names
@@ -186,7 +188,6 @@ pub(super) fn write(
         output.push_str("<p:spTree>");
         output.push_str(super::GROUP);
         output.push_str(&picture);
-        let title = crate::presentation::title(&slide.element);
         let mut items = Vec::new();
         super::groups::items(
             &slide.element.children,
@@ -349,16 +350,13 @@ pub(super) fn write(
                 &mut deck.warnings,
                 &mut next_shape,
                 &mut relations,
-                title.is_some_and(|title| std::ptr::eq(title, element)),
+                slide.placeholder(element),
             )?);
         }
-        output.push_str(&super::fields::write(
-            &slide.metadata,
-            [deck.width, deck.height],
-            number,
-            &mut next_shape,
-        )?);
-        if !slide.metadata.notes.is_empty() {
+        if let Some(title) = slide.hidden_title() {
+            output.push_str(&super::boxes::hidden_title(&title, &mut next_shape)?);
+        }
+        if !slide.notes.is_empty() {
             notes_count += 1;
             relations.push(relation(
                 "notesSlide",
@@ -367,7 +365,7 @@ pub(super) fn write(
             parts.insert(
                 format!("ppt/notesSlides/notesSlide{notes_count}.xml"),
                 super::notes::write(
-                    &slide.metadata.notes,
+                    &slide.notes,
                     document,
                     &deck.theme,
                     measurer,
@@ -427,7 +425,6 @@ pub(super) fn write(
             ("slide_ids", slide_ids),
             ("width", deck.width.to_string()),
             ("height", deck.height.to_string()),
-            ("size_type", deck.size_type.into()),
         ],
     )?;
     parts.insert("ppt/presentation.xml".into(), presentation);

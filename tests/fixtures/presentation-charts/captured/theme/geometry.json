@@ -214,7 +214,7 @@
         26.17811111111111,
         53.93699999999998
       ],
-      "color": "0D9488",
+      "color": "059669",
       "kind": "rectangle"
     },
     {
@@ -234,7 +234,7 @@
         26.17811111111111,
         17.979000000000013
       ],
-      "color": "0D9488",
+      "color": "059669",
       "kind": "rectangle"
     },
     {
@@ -254,7 +254,7 @@
         26.17811111111111,
         71.916
       ],
-      "color": "0D9488",
+      "color": "059669",
       "kind": "rectangle"
     },
     {
@@ -802,7 +802,7 @@
         5.04,
         5.04
       ],
-      "color": "0D9488",
+      "color": "059669",
       "kind": "rectangle"
     },
     {
@@ -833,7 +833,7 @@
       "closed": true,
       "fill": {
         "alpha": 255,
-        "color": "9333EA"
+        "color": "2563EB"
       },
       "kind": "path",
       "points": [
@@ -948,7 +948,7 @@
       "closed": true,
       "fill": {
         "alpha": 255,
-        "color": "0D9488"
+        "color": "059669"
       },
       "kind": "path",
       "points": [
@@ -1159,7 +1159,7 @@
       "closed": true,
       "fill": {
         "alpha": 255,
-        "color": "EA580C"
+        "color": "D97706"
       },
       "kind": "path",
       "points": [
@@ -1466,7 +1466,7 @@
       "closed": true,
       "fill": {
         "alpha": 255,
-        "color": "FEF3C7"
+        "color": "FFFFFF"
       },
       "kind": "path",
       "points": [
@@ -1991,7 +1991,7 @@
         5.04,
         5.04
       ],
-      "color": "9333EA",
+      "color": "2563EB",
       "kind": "rectangle"
     },
     {
@@ -2025,7 +2025,7 @@
         5.04,
         5.04
       ],
-      "color": "0D9488",
+      "color": "059669",
       "kind": "rectangle"
     },
     {
@@ -2059,7 +2059,7 @@
         5.04,
         5.04
       ],
-      "color": "EA580C",
+      "color": "D97706",
       "kind": "rectangle"
     },
     {

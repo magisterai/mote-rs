@@ -1,5 +1,5 @@
 {
-  "source_sha256": "7dcf9f6c0db84efbd21e3c7c0cfb40ddf3caff40844dfc8f1ccd44397b4f49cf",
+  "source_sha256": "7c2fbd317930709b9efb534307740d01c8b8a6a8375fe084f612df84c2e96e4c",
   "assets": {
     "../images/assets/subframe.gif": "48a288a172b1f538b17ade5384c809311d156d9924285021a445b1f6242b0aa4",
     "../images/assets/pattern.png": "906076c6f275ece145f8b9f65aba740b3390db0f45e6ef30105b0a3750cbddce",
@@ -36,8 +36,8 @@
       "sha256": "7d478b1617302bdf6b85bf7b25ba0c1e53cdfa83867afbb617b7cb6cc4e29de9"
     },
     "ppt/presentation.xml": {
-      "path": "captured/parts/c7c4b37444eb2ee2bcd042de0b525de9cee3b379793bdd306062b0bf951243e4.xml",
-      "sha256": "c7c4b37444eb2ee2bcd042de0b525de9cee3b379793bdd306062b0bf951243e4"
+      "path": "captured/parts/9195c6f90d803c1326d29121967b6d7b70778c52d6c7e9d19c090f48531614ce.xml",
+      "sha256": "9195c6f90d803c1326d29121967b6d7b70778c52d6c7e9d19c090f48531614ce"
     },
     "ppt/slideLayouts/_rels/slideLayout1.xml.rels": {
       "path": "captured/parts/d870e5b1929e28c09916452072c7cbe08ef6ec528c3cf95727dae087693a730a.xml",

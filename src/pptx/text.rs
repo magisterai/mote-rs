@@ -9,6 +9,9 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
+/// The mark that ends a paragraph, in the font that the text box inherits.
+pub(super) const PARAGRAPH_END: &str = r#"<a:endParaRPr lang="en-US"/>"#;
+
 pub(super) fn write(
     document: &Document,
     content: &[Content],
@@ -98,7 +101,8 @@ pub(super) fn write(
             output.push_str(&run_xml(document, &run, relationship)?);
             at_start = run.preserve_space && run.text.ends_with('\n');
         }
-        output.push_str("<a:endParaRPr lang=\"en-US\"/></a:p>");
+        output.push_str(PARAGRAPH_END);
+        output.push_str("</a:p>");
     }
     Ok(output)
 }
