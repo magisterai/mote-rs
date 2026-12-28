@@ -1,6 +1,7 @@
 //! Editable PresentationML packages for explicit slides and positioned content.
 mod boxes;
 mod charts;
+mod fonts;
 mod groups;
 mod notes;
 mod package;
@@ -9,6 +10,7 @@ mod shapes;
 mod tables;
 mod text;
 mod timing;
+use crate::office::{EmbeddedFonts, OfficeOptions, embedded_fonts};
 use crate::{
     model::Document,
     presentation::{Deck, pages},
@@ -61,19 +63,23 @@ pub fn emit_with_assets(
     source_name: Option<&std::ffi::OsStr>,
 ) -> Result<GeneratedPackage, Error> {
     let fonts = crate::measurement::SystemFontResolver::new();
-    emit_with_fonts(document, resolver, source_name, Some(&fonts))
+    let options = OfficeOptions {
+        fonts: Some(&fonts),
+        ..Default::default()
+    };
+    emit_with_options(document, resolver, source_name, &options)
 }
-pub fn emit_with_fonts(
+pub fn emit_with_options(
     document: &Document,
     resolver: &dyn crate::source::AssetResolver,
     source_name: Option<&std::ffi::OsStr>,
-    fonts: Option<&dyn crate::measurement::FontResolver>,
+    options: &OfficeOptions<'_>,
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document).map_err(|error| Error(error.to_string()))?;
     let document = pages::slides_of(document);
     let document = &*pages::with_font(&document);
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
-    if let Some(fonts) = fonts {
+    if let Some(fonts) = options.fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
     let mut deck = Deck::resolve(document, &mut measurer).map_err(Error)?;
@@ -84,7 +90,13 @@ pub fn emit_with_fonts(
     );
     deck.stack(document, &mut measurer, &images)
         .map_err(Error)?;
-    let bytes = package::write(document, &mut deck, &mut measurer, &images)?;
+    let mut fonts = EmbeddedFonts::new();
+    if options.embed_fonts {
+        let plan = crate::render::plan_with_fonts(document, resolver, source_name, options.fonts)
+            .map_err(|error| Error(error.to_string()))?;
+        fonts = embedded_fonts(document, &plan.output, &mut measurer, &mut deck.warnings);
+    }
+    let bytes = package::write(document, &mut deck, &mut measurer, &images, &fonts)?;
     deck.warnings.extend(images.warnings);
     deck.warnings.sort();
     deck.warnings.dedup();

@@ -20,7 +20,7 @@ the source file.
 | `--format FORMAT` | `json`, the default, `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. |
-| `--embed-fonts` | Embeds Helvetica, Times and Courier in a PDF. PDF only. Without it the PDF names these fonts and the reader supplies them, or a similar font; every other font is always embedded. |
+| `--embed-fonts` | Embeds the fonts of the text, for readers who lack them. A DOCX or PPTX then holds every face of each font whose TrueType file permits it, which adds about half a megabyte a font. A PDF always holds its fonts except Helvetica, Times and Courier, and with the option it holds these too. A font that cannot be embedded gives a warning. |
 | `--lua` | Enables Lua expressions and `#function` definitions, which are otherwise rejected. |
 | `--lua-timeout DURATION` | The time that all Lua of one run can take, such as `500ms`, `10s` or `2m`. The default is `10s`; a negative value removes the limit. |
 | `--today DATE` | The date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the local date. |

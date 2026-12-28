@@ -364,10 +364,10 @@ fn compare_generated_output(named: &Document, call: &Document) {
             mote::docx::emit(call).unwrap(),
         ),
         (
-            mote::pptx::emit_with_fonts(named, &resolver, None, None)
+            mote::pptx::emit_with_options(named, &resolver, None, &Default::default())
                 .unwrap()
                 .bytes,
-            mote::pptx::emit_with_fonts(call, &resolver, None, None)
+            mote::pptx::emit_with_options(call, &resolver, None, &Default::default())
                 .unwrap()
                 .bytes,
         ),

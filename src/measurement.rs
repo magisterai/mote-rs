@@ -6,6 +6,7 @@
 mod core;
 mod installed;
 pub(crate) use core::win_ansi;
+pub(crate) use installed::embeddable_face;
 pub use installed::{FontResolver, SystemFontResolver};
 pub(crate) mod glyphs;
 pub use glyphs::GlyphPlacement;

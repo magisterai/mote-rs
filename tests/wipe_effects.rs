@@ -263,7 +263,9 @@ fn a_wipe_is_written_as_the_wipe_of_powerpoint() {
          animate={{effect='wipe_out',start=4,duration=0.25},{effect='wipe_out',from='right',start=5},\
          {effect='wipe_out',from='bottom',start=6}})";
     let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
-    let package = mote::pptx::emit_with_fonts(&deck(objects, None), &resolver, None, None).unwrap();
+    let package =
+        mote::pptx::emit_with_options(&deck(objects, None), &resolver, None, &Default::default())
+            .unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package.bytes)).unwrap();
     let mut xml = String::new();

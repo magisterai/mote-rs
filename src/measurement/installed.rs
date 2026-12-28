@@ -1,6 +1,6 @@
-use super::{FontVariant, OpenTypeFont, resolution::validate_embedding};
+use super::{FontSelection, FontVariant, OpenTypeFont, resolution::validate_embedding};
 use crate::source::ResolvedAsset;
-use std::{fs, path::PathBuf};
+use std::{fs, path::PathBuf, sync::Arc};
 
 /// Supplies an exact named font face. Missing variants must not be synthesized.
 pub trait FontResolver {
@@ -231,6 +231,16 @@ fn face_matches(face: &ttf_parser::Face<'_>, family: &str, variant: FontVariant)
         }
     }
     family_matches && variant_matches
+}
+/// Returns the TrueType file of a face for a document that names the font so, if
+/// the file bears the name and permits it.
+pub(crate) fn embeddable_face(selection: &FontSelection, name: &str) -> Option<Arc<[u8]>> {
+    let bytes = selection.bytes.as_ref()?;
+    let face = ttf_parser::Face::parse(bytes, 0).ok()?;
+    let embeddable = face.tables().glyf.is_some()
+        && face_matches(&face, &normalize_family(name), selection.variant)
+        && validate_embedding(bytes).is_ok();
+    embeddable.then(|| bytes.clone())
 }
 /// Copies the matching face of a font collection into a standalone font, since
 /// measurement and embedding read the first face of a font file.

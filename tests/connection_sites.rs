@@ -179,7 +179,8 @@ fn a_pptx_connector_records_the_shapes_and_sites_that_it_joins() {
     );
     let document = mote::compile(&source).unwrap();
     let resolver = FileAssetResolver::new(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
-    let package = mote::pptx::emit_with_fonts(&document, &resolver, None, None).unwrap();
+    let package =
+        mote::pptx::emit_with_options(&document, &resolver, None, &Default::default()).unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     let xml = slide_xml(package.bytes);
     let tree = roxmltree::Document::parse(&xml).unwrap();

@@ -315,7 +315,7 @@ fn slide_pictures_cache_source_relative_assets_and_freeze_them_before_painting()
     };
     let document = mote::compile("#document(body=false,page={width=pt(200),height=pt(200)})#section[        #box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',width=pt(400),height=pt(300),alignment='right',spacing={before=pt(50)})]        #box(position={x=pt(100),y=pt(10),width=pt(60),height=pt(40)})[#image('picture',rotation=30)]]").unwrap();
     let source_name = Some(OsStr::new("memory:slides"));
-    mote::pptx::emit_with_fonts(&document, &resolver, source_name, None).unwrap();
+    mote::pptx::emit_with_options(&document, &resolver, source_name, &Default::default()).unwrap();
     assert_eq!(calls.get(), 1);
     let planned = render::plan_with_fonts(&document, &resolver, source_name, None).unwrap();
     assert_eq!(calls.get(), 2);
@@ -491,7 +491,7 @@ fn background_assets_share_the_picture_cache_and_overrides_avoid_unused_sources(
     };
     let document = mote::compile("#document(body=false,page={width=pt(200),height=pt(200)},background={src='unused'})#section(background={src='picture',fit='contain'})[#box(position={x=pt(10),y=pt(10),width=pt(60),height=pt(40)})[#image('picture')]]#section(background='#ffffff')[]").unwrap();
     let source_name = Some(OsStr::new("memory:slides"));
-    mote::pptx::emit_with_fonts(&document, &resolver, source_name, None).unwrap();
+    mote::pptx::emit_with_options(&document, &resolver, source_name, &Default::default()).unwrap();
     assert_eq!(calls.get(), 1);
     let plan = render::plan_with_fonts(&document, &resolver, source_name, None).unwrap();
     assert_eq!(calls.get(), 2);
@@ -781,7 +781,8 @@ fn image_opacity_fades_pictures_in_editable_and_native_output() {
         (",opacity=3,effects={grayscale=true}", "3000"),
     ] {
         let package =
-            mote::pptx::emit_with_fonts(&slide(arguments), &resolver, None, None).unwrap();
+            mote::pptx::emit_with_options(&slide(arguments), &resolver, None, &Default::default())
+                .unwrap();
         assert!(
             slide_xml(package.bytes).contains(&format!("<a:alphaModFix amt=\"{amount}\"/>")),
             "{arguments}"
@@ -887,7 +888,8 @@ fn groups_become_powerpoint_group_shapes_and_leave_native_pictures_unchanged() {
         plan(&single).output.pages[0].operations
     );
 
-    let package = mote::pptx::emit_with_fonts(&grouped, &resolver, None, None).unwrap();
+    let package =
+        mote::pptx::emit_with_options(&grouped, &resolver, None, &Default::default()).unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     let xml = slide_xml(package.bytes);
     let tree = roxmltree::Document::parse(&xml).unwrap();
@@ -986,7 +988,8 @@ fn a_box_of_several_pieces_becomes_a_group_stacked_down_its_frame() {
         "#box(name='Card',position={{x=pt(20),y=pt(10),width=pt(240),height=pt(260)}},fill='#dcfce7',text={{size=pt(14)}})[{}]",
         pieces.concat()
     ));
-    let package = mote::pptx::emit_with_fonts(&stacked, &resolver, None, None).unwrap();
+    let package =
+        mote::pptx::emit_with_options(&stacked, &resolver, None, &Default::default()).unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     let xml = slide_xml(package.bytes);
     assert_eq!(xml.matches("<p:grpSp>").count(), 1);
@@ -1232,7 +1235,8 @@ fn effects_are_drawn_as_they_stand_at_a_time_and_written_as_powerpoint_timing() 
     assert_eq!(pixel(&deck(&animated, Some(2.0)), [75, 100]), [0, 0, 255]);
 
     let package =
-        mote::pptx::emit_with_fonts(&deck(&animated, None), &resolver, None, None).unwrap();
+        mote::pptx::emit_with_options(&deck(&animated, None), &resolver, None, &Default::default())
+            .unwrap();
     assert_eq!(package.warnings, Vec::<String>::new());
     let xml = slide_xml(package.bytes);
     let tree = roxmltree::Document::parse(&xml).unwrap();
@@ -1345,7 +1349,8 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
         ))
         .unwrap();
         let planned = render::plan(&document, &resolver, None).unwrap();
-        let package = mote::pptx::emit_with_fonts(&document, &resolver, None, None).unwrap();
+        let package =
+            mote::pptx::emit_with_options(&document, &resolver, None, &Default::default()).unwrap();
         (planned, package.warnings, slide_xml(package.bytes))
     };
 

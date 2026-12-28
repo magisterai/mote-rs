@@ -35,6 +35,7 @@ mod whitespace;
 mod xml;
 
 use crate::model::{Document, Properties};
+use crate::office::{EmbeddedFonts, OfficeOptions, embedded_fonts};
 use std::{error::Error as StandardError, fmt};
 
 #[derive(Debug)]
@@ -101,31 +102,41 @@ pub fn emit_with_assets(
     source_name: Option<&std::ffi::OsStr>,
 ) -> Result<GeneratedPackage, Error> {
     let fonts = crate::measurement::SystemFontResolver::new();
-    emit_with_fonts(document, resolver, source_name, Some(&fonts))
+    let options = OfficeOptions {
+        fonts: Some(&fonts),
+        ..Default::default()
+    };
+    emit_with_options(document, resolver, source_name, &options)
 }
 
-/// The fonts measure the text of pages without a body, whose objects stand at
-/// the places that every output gives them.
-pub fn emit_with_fonts(
+pub fn emit_with_options(
     document: &Document,
     resolver: &dyn crate::source::AssetResolver,
     source_name: Option<&std::ffi::OsStr>,
-    fonts: Option<&dyn crate::measurement::FontResolver>,
+    options: &OfficeOptions<'_>,
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
     let document = &*crate::presentation::pages::with_font(document);
-    diagnostics::begin();
-    let styles = styles::Styles::new(document)?;
-    let font_table = fonts::write_table(document)?;
-    let styles_xml = styles.write()?;
-    let mut state = document::DocumentState::default();
-    state.resources.warnings = diagnostics::collect(document);
-    state.resources.anchors = crate::references::Catalog::build(document);
+    let fonts = options.fonts;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
+    let (mut embedded, mut font_warnings) = (EmbeddedFonts::new(), Vec::new());
+    if options.embed_fonts {
+        let plan = crate::render::plan_with_fonts(document, resolver, source_name, fonts)
+            .map_err(|error| Error::Unsupported(error.to_string()))?;
+        embedded = embedded_fonts(document, &plan.output, &mut measurer, &mut font_warnings);
+    }
+    diagnostics::begin();
+    let styles = styles::Styles::new(document)?;
+    let font_table = fonts::write_table(document, &embedded)?;
+    let styles_xml = styles.write()?;
+    let mut state = document::DocumentState::default();
+    state.resources.warnings = diagnostics::collect(document);
+    state.resources.warnings.append(&mut font_warnings);
+    state.resources.anchors = crate::references::Catalog::build(document);
     let whole = crate::presentation::pages::sections(document);
     let divided = crate::presentation::pages::parts(document);
     let parts = divided.as_deref().unwrap_or(&whole);

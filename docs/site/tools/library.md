@@ -55,6 +55,10 @@ for page in &pages.output {
 }
 ```
 
+`emit_with_options` takes `OfficeOptions` in the place of the installed fonts: the
+resolver of the fonts, and `embed_fonts` to embed those of the text.
+`render::paint_pdf_with_options` does the same for the core fonts of a PDF.
+
 Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
 body of any document, and divides one that is text alone. The function
 `render::plan` lays out the pages of a document, and `render::plan_slides` those that

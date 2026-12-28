@@ -75,6 +75,7 @@ pub(super) fn write(
     deck: &mut Deck,
     measurer: &mut crate::measurement::TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
+    fonts: &crate::office::EmbeddedFonts,
 ) -> Result<Vec<u8>, Error> {
     let mut parts = BTreeMap::new();
     for (name, value) in [
@@ -415,6 +416,7 @@ pub(super) fn write(
             relationships(&[relation("theme", "../theme/theme1.xml")])?,
         );
     }
+    let (embedded_fonts, font_files) = super::fonts::write(fonts, &mut presentation_relations)?;
     parts.insert(
         "ppt/_rels/presentation.xml.rels".into(),
         relationships(&presentation_relations)?,
@@ -423,6 +425,15 @@ pub(super) fn write(
         include_str!("templates/presentation.xml"),
         &[
             ("slide_ids", slide_ids),
+            (
+                "embeds_fonts",
+                if fonts.is_empty() {
+                    String::new()
+                } else {
+                    r#" embedTrueTypeFonts="1""#.into()
+                },
+            ),
+            ("embedded_fonts", embedded_fonts),
             ("width", deck.width.to_string()),
             ("height", deck.height.to_string()),
         ],
@@ -454,6 +465,9 @@ pub(super) fn write(
         types.push_str(&format!(
             r#"<Default Extension="{extension}" ContentType="image/{kind}"/>"#
         ));
+    }
+    if !font_files.is_empty() {
+        types.push_str(super::fonts::CONTENT_TYPE);
     }
     if !chart_parts.is_empty() {
         types.push_str(r#"<Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>"#);
@@ -528,7 +542,15 @@ pub(super) fn write(
             std::sync::Arc::<[u8]>::from(chart.workbook),
         )
     });
-    for (name, bytes) in pictures.media.into_iter().chain(workbooks) {
+    let font_files = font_files
+        .into_iter()
+        .map(|(name, bytes)| (name, bytes.into()));
+    let files = pictures
+        .media
+        .into_iter()
+        .chain(workbooks)
+        .chain(font_files);
+    for (name, bytes) in files {
         archive.start_file(
             name,
             zip::write::SimpleFileOptions::default()

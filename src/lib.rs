@@ -10,6 +10,7 @@ mod library;
 pub mod measurement;
 pub mod media;
 pub mod model;
+pub mod office;
 pub mod render;
 pub mod source;
 pub mod syntax;

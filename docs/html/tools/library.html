@@ -85,6 +85,9 @@ let pages = render::emit_png(&amp;document, &amp;resolver, None, &amp;PngOptions
 for page in &amp;pages.output {
     std::fs::write(format!(&quot;report-{}.png&quot;, page.number), &amp;page.bytes)?;
 }</code></pre></div>
+<p><code>emit_with_options</code> takes <code>OfficeOptions</code> in the place of the installed fonts: the
+resolver of the fonts, and <code>embed_fonts</code> to embed those of the text.
+<code>render::paint_pdf_with_options</code> does the same for the core fonts of a PDF.</p>
 <p>Slides are written by <code>mote::pptx::emit_with_assets</code>, which takes the pages without a
 body of any document, and divides one that is text alone. The function
 <code>render::plan</code> lays out the pages of a document, and <code>render::plan_slides</code> those that
@@ -176,6 +179,10 @@ for page in &pages.output {
     std::fs::write(format!("report-{}.png", page.number), &page.bytes)?;
 }
 ```
+
+`emit_with_options` takes `OfficeOptions` in the place of the installed fonts: the
+resolver of the fonts, and `embed_fonts` to embed those of the text.
+`render::paint_pdf_with_options` does the same for the core fonts of a PDF.
 
 Slides are written by `mote::pptx::emit_with_assets`, which takes the pages without a
 body of any document, and divides one that is text alone. The function

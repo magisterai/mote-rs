@@ -6,7 +6,7 @@ pub(super) fn write(
     metadata: &crate::model::Properties,
     document: &str,
     styles: &str,
-    font_table: &str,
+    font_table: &super::fonts::FontTable,
     numbering: &str,
     relationships: &str,
     resources: &super::resources::Resources,
@@ -88,6 +88,22 @@ pub(super) fn write(
             settings = settings.replace("  <w:compat>", &format!(r#"<w:{kind}Pr><w:{kind} w:id="-1"/><w:{kind} w:id="0"/></w:{kind}Pr>  <w:compat>"#));
         }
     }
+    if !font_table.files.is_empty() {
+        content_types = content_types.replace(
+            "  <Override PartName=\"/word/document.xml\"",
+            r#"<Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/>  <Override PartName="/word/document.xml""#,
+        );
+        settings = settings.replace(
+            "  <w:defaultTabStop",
+            "  <w:embedTrueTypeFonts/>\n  <w:defaultTabStop",
+        );
+        archive.start_file("word/_rels/fontTable.xml.rels", options)?;
+        archive.write_all(font_table.relationships.as_bytes())?;
+        for (name, bytes) in &font_table.files {
+            archive.start_file(name, options)?;
+            archive.write_all(bytes)?;
+        }
+    }
     for (name, contents) in [
         ("[Content_Types].xml", content_types.as_str()),
         ("_rels/.rels", ROOT_RELATIONSHIPS),
@@ -97,7 +113,7 @@ pub(super) fn write(
         ("word/_rels/document.xml.rels", relationships),
         ("word/styles.xml", styles),
         ("word/settings.xml", &settings),
-        ("word/fontTable.xml", font_table),
+        ("word/fontTable.xml", &font_table.content),
         ("word/numbering.xml", numbering),
     ] {
         archive.start_file(name, options)?;

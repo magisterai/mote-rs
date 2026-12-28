@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="a14" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" saveSubsetFonts="1" autoCompressPictures="0">
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="a14" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"{{embeds_fonts}} saveSubsetFonts="1" autoCompressPictures="0">
 <p:sldMasterIdLst>
 <p:sldMasterId id="2147483648" r:id="rId1"/>
 </p:sldMasterIdLst>
 <p:sldIdLst>{{slide_ids}}</p:sldIdLst>
 <p:sldSz cx="{{width}}" cy="{{height}}"/>
-<p:notesSz cx="6858000" cy="9144000"/>
-<p:defaultTextStyle>
+<p:notesSz cx="6858000" cy="9144000"/>{{embedded_fonts}}<p:defaultTextStyle>
 <a:defPPr>
 <a:defRPr lang="en-US"/>
 </a:defPPr>

@@ -546,8 +546,8 @@ caches exact bytes, missing variants, invalid files and fallback decisions.
 Fallback families and substitution reasons remain visible in each result.
 It checks embedding eligibility before selecting native font data. Optional
 installed-face resolution supplies exact bytes through the same validation path;
-font embedding belongs to the PDF painter. DOCX accepts `files` while continuing
-to reference physical typeface names.
+font embedding in a PDF belongs to its painter. DOCX accepts `files` and references
+physical typeface names.
 The line planner wraps styled runs at Unicode break opportunities and uses
 extended grapheme clusters for emergency breaks. It handles preserved whitespace,
 small caps, hard breaks, code, tabs, four alignments, mixed font sizes and three
@@ -635,10 +635,13 @@ The command line accepts `--format pdf -o report.pdf` and
 `--format png -o report.png --dpi 144` (the single-dash forms are also accepted).
 PNG canvas dimensions round up to cover fractional page sizes. PNG writes
 `report-1.png`, `report-2.png`, and so on; an output directory uses
-`page` as the prefix. `--dpi` is valid only for PNG and
-`--embed-fonts` only for PDF. It embeds the installed outlines of the core fonts, or
-those of Arial, Times New Roman and Courier New, whose widths are the same, if their
-permissions allow it; otherwise it warns and the PDF names the font. Font paths resolve relative
+`page` as the prefix. `--dpi` is valid only for PNG. `--embed-fonts` embeds the installed outlines of the core
+fonts in a PDF. In DOCX and PPTX, [office](../src/office.rs) lays the document out to learn
+which fonts its text uses, and embeds every face of each: whole, as Word does, so that the
+text can be edited. DOCX holds them obfuscated by a key taken from the font, and PPTX in the
+Embedded OpenType form. Helvetica, Times and Courier are left to Office, which sets them in
+fonts of its own. Word for Mac draws the bold and italic of an embedded font from its regular
+face, also in the files that it writes itself. Font paths resolve relative
 to the source file. Generation errors leave existing output untouched, and source
 paths cannot be used as output destinations, including generated PNG page names.
 
