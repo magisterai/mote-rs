@@ -1,7 +1,5 @@
 //! Absolute Word shapes with editable text and DrawingML visual properties.
-use super::{
-    Error, document::DocumentState, images, paragraphs, run_properties, styles::Styles, values, xml,
-};
+use super::{Error, document::DocumentState, paragraphs, run_properties, styles::Styles, xml};
 use crate::{
     drawings,
     model::{Content, Element, ElementKind, Properties},
@@ -233,11 +231,9 @@ fn length(properties: &Properties, name: &str, fallback: i64) -> Result<i64, Err
 }
 
 fn drawing_units(value: &crate::model::Value) -> Result<i64, Error> {
-    if matches!(value, crate::model::Value::Length { .. }) {
-        images::length_in_drawing_units(value)
-    } else {
-        values::rounded(values::number(value)?)
-    }
+    drawings::length_in_drawing_units(Some(value)).ok_or_else(|| {
+        Error::InvalidValue("a drawing requires a length that a page can have".into())
+    })
 }
 
 fn text_box(

@@ -1,0 +1,32 @@
+{
+  "package_sha256": "c07d609cea07eae5a303df8b957a061bf4ab8d5fc2ecda82b2437f4b235bfeb4",
+  "pages": [
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": -12.96,
+          "text": "Beyond the corner of the",
+          "x": -60.0
+        },
+        {
+          "baseline": 9.12,
+          "text": "page",
+          "x": -60.0
+        },
+        {
+          "baseline": 82.56,
+          "text": "Text of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 107.76,
+          "text": "More text.",
+          "x": 72.0
+        }
+      ],
+      "width": 432.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

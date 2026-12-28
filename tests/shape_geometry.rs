@@ -206,3 +206,12 @@ fn raster_dash_patterns_reject_unbounded_work_before_traversal() {
         }
     }
 }
+
+#[test]
+fn an_object_may_begin_beyond_the_edge_of_its_page_but_has_no_negative_size() {
+    let shape = |position: &str| mote::compile(&format!("#shape(position = {{ {position} }})"));
+    assert!(shape("x = pt(-20), y = \"-1cm\", width = pt(50), height = pt(50)").is_ok());
+    assert!(shape("x = pt(0), y = pt(0), width = pt(-50), height = pt(50)").is_err());
+    let error = shape("x = -20, y = pt(0), width = pt(50), height = pt(50)").unwrap_err();
+    assert!(error.message.contains("needs a unit"), "{}", error.message);
+}

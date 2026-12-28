@@ -52,9 +52,10 @@ of objects.</p>
 <h2 id="positioned-boxes">Positioned boxes<a class="anchor" href="#positioned-boxes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><code>box</code> ordinarily requires a block body and a <code>position</code> table. The assignment of a
 <a href="presentation-layouts.html">layout slot</a> has exceptions. <code>width</code> and <code>height</code> are
-required; omitted <code>x</code> and <code>y</code> become zero inches. All four values normalize
-non-negative lengths. The origin is the slide's upper-left corner, horizontal
-coordinates increase rightward and vertical coordinates increase downward.
+required; omitted <code>x</code> and <code>y</code> become zero inches. All four values are lengths, and
+<code>x</code> and <code>y</code> may be negative. The origin is the slide's upper-left corner, horizontal
+coordinates increase rightward and vertical coordinates increase downward. The page
+cuts off what lies beyond its edges.
 Unknown position fields remain metadata.</p>
 <p>A box contains text flow, images, tables and charts, in any order. Empty boxes
 are allowed and warn. Text may include the paragraphs, headings, spans, links,
@@ -241,9 +242,10 @@ of objects.
 
 `box` ordinarily requires a block body and a `position` table. The assignment of a
 [layout slot](presentation-layouts.md) has exceptions. `width` and `height` are
-required; omitted `x` and `y` become zero inches. All four values normalize
-non-negative lengths. The origin is the slide's upper-left corner, horizontal
-coordinates increase rightward and vertical coordinates increase downward.
+required; omitted `x` and `y` become zero inches. All four values are lengths, and
+`x` and `y` may be negative. The origin is the slide's upper-left corner, horizontal
+coordinates increase rightward and vertical coordinates increase downward. The page
+cuts off what lies beyond its edges.
 Unknown position fields remain metadata.
 
 A box contains text flow, images, tables and charts, in any order. Empty boxes

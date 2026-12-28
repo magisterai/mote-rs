@@ -8641,9 +8641,10 @@ of objects.
 
 `box` ordinarily requires a block body and a `position` table. The assignment of a
 [layout slot](presentation-layouts.md) has exceptions. `width` and `height` are
-required; omitted `x` and `y` become zero inches. All four values normalize
-non-negative lengths. The origin is the slide's upper-left corner, horizontal
-coordinates increase rightward and vertical coordinates increase downward.
+required; omitted `x` and `y` become zero inches. All four values are lengths, and
+`x` and `y` may be negative. The origin is the slide's upper-left corner, horizontal
+coordinates increase rightward and vertical coordinates increase downward. The page
+cuts off what lies beyond its edges.
 Unknown position fields remain metadata.
 
 A box contains text flow, images, tables and charts, in any order. Empty boxes

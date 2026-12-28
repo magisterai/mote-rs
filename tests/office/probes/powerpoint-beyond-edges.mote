@@ -1,0 +1,12 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+#box(position = { x = pt(-100), y = pt(-40), width = pt(200), height = pt(100) }, fill = "#fecaca")[Beyond the upper left corner of the slide]
+#box(position = { x = pt(860), y = pt(480), width = pt(200), height = pt(100) }, fill = "#bbf7d0")[Beyond the lower right]
+#shape(kind = "ellipse", position = { x = pt(-60), y = pt(300), width = pt(200), height = pt(120) }, fill = "#bfdbfe")[Ellipse]
+#line(from = { x = pt(-50), y = pt(200) }, to = { x = pt(1000), y = pt(260) }, border = { color = "#1d4ed8", width = pt(3) })
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(30))
+#box(position = { x = pt(400), y = pt(-30), width = pt(200), height = pt(80) })[
+#image("../../cases/assets/mote-logo.png", alt = "Logo")
+]
+]

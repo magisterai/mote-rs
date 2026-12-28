@@ -1,0 +1,27 @@
+{
+  "package_sha256": "4eecf37f163ff8652c0de605b6f2bbc98ff3c843fbfbfaf7caa6d186ce63dd02",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": -1.92,
+          "text": "corner of the slide",
+          "x": -100.0
+        },
+        {
+          "baseline": 334.56,
+          "text": "Ellipse",
+          "x": -30.71
+        },
+        {
+          "baseline": 497.04,
+          "text": "Beyond the lower right",
+          "x": 860.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

@@ -114,17 +114,11 @@ pub(super) fn position(value: Value, span: Span, owner: &str) -> Result<Value, D
 }
 /// Normalizes the lengths of a position. A position that states neither `x`
 /// nor `y` keeps neither, since a document sets such an object in the text; a
-/// position that states one of them takes zero for the other.
+/// position that states one of them takes zero for the other. The corner may lie
+/// beyond the left and the upper edge of the page or the group.
 fn place(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
-    if fields.contains_key("x") || fields.contains_key("y") {
-        for name in ["x", "y"] {
-            fields.entry(name.into()).or_insert(Value::Length {
-                value: 0.0,
-                unit: Unit::Inch,
-            });
-        }
-    }
-    for name in ["x", "y", "width", "height"] {
+    corner(fields, span)?;
+    for name in ["width", "height"] {
         if let Some(value) = fields.remove(name) {
             fields.insert(
                 name.into(),
@@ -134,30 +128,47 @@ fn place(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
     }
     Ok(())
 }
-/// Normalizes the position of a group, of which every member is optional.
-/// The corner may lie on either side of the origin of the container, since
-/// the objects of the group are measured from it.
-pub(super) fn group_position(value: Value, span: Span) -> Result<Value, Diagnostic> {
-    let mut fields = require_object(value, span, "position")?;
-    let corner: Properties = ["x", "y"]
-        .into_iter()
-        .filter_map(|name| Some((name.to_owned(), fields.remove(name)?)))
-        .collect();
-    place(&mut fields, span)?;
-    if !corner.is_empty() {
-        let Value::Object(mut corner) =
-            super::presentation::displacement(Value::Object(corner), span)?
-        else {
-            unreachable!("a displacement is an object")
-        };
-        for name in ["x", "y"] {
-            corner.entry(name.into()).or_insert(Value::Length {
+fn corner(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
+    if !fields.contains_key("x") && !fields.contains_key("y") {
+        return Ok(());
+    }
+    for name in ["x", "y"] {
+        let value = match fields.remove(name) {
+            Some(value) => signed_measure(value, span, &format!("position.{name}"))?,
+            None => Value::Length {
                 value: 0.0,
                 unit: Unit::Inch,
-            });
-        }
-        fields.extend(corner);
+            },
+        };
+        fields.insert(name.into(), value);
     }
+    Ok(())
+}
+/// Normalizes a length of either sign.
+fn signed_measure(value: Value, span: Span, property: &str) -> Result<Value, Diagnostic> {
+    let magnitude = match &value {
+        Value::Length { value, unit } if *value < 0.0 => Value::Length {
+            value: -value,
+            unit: *unit,
+        },
+        Value::Number(number) if *number < 0.0 => Value::Number(-number),
+        Value::String(text) if text.trim_start().starts_with('-') => {
+            Value::String(text.trim_start()[1..].into())
+        }
+        _ => return normalize_measure(value, span, property),
+    };
+    match normalize_measure(magnitude, span, property)? {
+        Value::Length { value, unit } => Ok(Value::Length {
+            value: -value,
+            unit,
+        }),
+        _ => unreachable!("a measure is a length"),
+    }
+}
+/// Normalizes the position of a group, of which every member is optional.
+pub(super) fn group_position(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let mut fields = require_object(value, span, "position")?;
+    place(&mut fields, span)?;
     Ok(Value::Object(fields))
 }
 fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
@@ -201,14 +212,14 @@ fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
         return Ok(Value::Object(fields));
     }
     for coordinate in ["x", "y"] {
-        let value = fields
-            .remove(coordinate)
-            .ok_or_else(|| Diagnostic::new(span, format!("line.{name} requires {coordinate}")))?;
-        fields.insert(
-            coordinate.into(),
-            normalize_measure(value, span, &format!("{name}.{coordinate}"))?,
-        );
+        if !fields.contains_key(coordinate) {
+            return Err(Diagnostic::new(
+                span,
+                format!("line.{name} requires {coordinate}"),
+            ));
+        }
     }
+    corner(&mut fields, span)?;
     Ok(Value::Object(fields))
 }
 fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {

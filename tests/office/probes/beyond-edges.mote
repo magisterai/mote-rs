@@ -1,0 +1,8 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(6), height = inch(4) })
+
+Text of the page.
+
+#shape(position = { x = pt(-60), y = pt(-30), width = pt(200), height = pt(80) }, fill = "#fecaca")[Beyond the corner of the page]
+#line(from = { x = pt(-20), y = pt(200) }, to = { x = pt(500), y = pt(230) }, border = { color = "#1d4ed8", width = pt(3) })
+
+More text.
