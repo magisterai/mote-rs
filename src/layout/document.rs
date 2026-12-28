@@ -149,7 +149,7 @@ pub(super) fn place_blocks(
                     geometry.column_left(cursor.column_index),
                     cursor.y,
                 );
-                warnings.extend(chart.reduced_labels_warning(cursor.page_number));
+                warnings.extend(chart.label_warnings(cursor.page_number));
                 pass_block(cursor, columns, geometry, chart.height);
                 *pending_spacing = chart.after;
             }

@@ -280,10 +280,7 @@ fn place_object(
             context.measurer,
         )?;
         context.warnings.extend(
-            planned.reduced_labels_warning(&overflow::slide_object(
-                chart,
-                &format!("{path}[0].chart"),
-            )),
+            planned.label_warnings(&overflow::slide_object(chart, &format!("{path}[0].chart"))),
         );
         page.append_content(planned.page);
         return Ok(());

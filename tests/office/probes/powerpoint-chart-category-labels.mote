@@ -1,0 +1,23 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+
+#section[
+  #box(position = { x = pt(30), y = pt(20), width = pt(440), height = pt(240) })[
+#chart(kind = "column", width = pt(440), height = pt(240), data = { categories = { "Reliable infrastructure", "Cyber security", "Internet governance", "Governance and transparency", "Stakeholder relationships" }, series = { { name = "One", values = { 2, 3, 4, 5, 2 } } } })
+  ]
+
+  #box(position = { x = pt(490), y = pt(20), width = pt(440), height = pt(240) })[
+#chart(kind = "line", width = pt(440), height = pt(240), title = "Slanted", data = { categories = { "Reliable infrastructure", "Cyber security", "Internet governance", "Governance and transparency", "Stakeholder relationships", "Representing members", "Licensing rules", "Technological innovation" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+  ]
+
+  #box(position = { x = pt(30), y = pt(280), width = pt(300), height = pt(240) })[
+#chart(kind = "column", width = pt(300), height = pt(240), data = { categories = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+  ]
+
+  #box(position = { x = pt(350), y = pt(280), width = pt(300), height = pt(240) })[
+#chart(kind = "column", width = pt(300), height = pt(240), data = { categories = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+  ]
+
+  #box(position = { x = pt(670), y = pt(280), width = pt(260), height = pt(150) })[
+#chart(kind = "column", width = pt(260), height = pt(150), data = { categories = { "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+  ]
+]

@@ -1,0 +1,17 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+CATEGORY LABELS: labels that are divided, slanted, upright, left out and cut short.
+
+#chart(kind = "column", width = pt(460), height = pt(190), data = { categories = { "Reliable infrastructure", "Cyber security", "Internet governance", "Governance and transparency", "Stakeholder relationships" }, series = { { name = "One", values = { 2, 3, 4, 5, 2 } } } })
+
+#chart(kind = "line", width = pt(400), height = pt(190), title = "Slanted", data = { categories = { "Reliable infrastructure", "Cyber security", "Internet governance", "Governance and transparency", "Stakeholder relationships", "Representing members", "Licensing rules", "Technological innovation" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+
+#chart(kind = "column", width = pt(300), height = pt(190), legend = "bottom", data = { categories = { "Reliable infrastructure", "Cyber security", "Internet governance", "Governance and transparency", "Stakeholder relationships", "Representing members", "Licensing rules", "Technological innovation" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+
+#chart(kind = "column", width = pt(400), height = pt(190), data = { categories = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+
+#chart(kind = "column", width = pt(300), height = pt(190), data = { categories = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+
+#chart(kind = "stacked_area", width = pt(300), height = pt(190), data = { categories = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5, 2, 3, 4, 5 } } } })
+
+#chart(kind = "column", width = pt(300), height = pt(120), data = { categories = { "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that", "A name that is far too long for its chart", "Another name that is as long as that" }, series = { { name = "One", values = { 2, 3, 4, 5, 2, 3, 4, 5 } } } })

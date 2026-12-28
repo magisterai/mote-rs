@@ -1,6 +1,7 @@
 //! Native chart operations share text measurement and both page painters.
 mod axes;
 mod bars;
+mod category_labels;
 mod clipping;
 mod curves;
 mod geometry;
@@ -84,16 +85,16 @@ impl ChartBlock {
             [round_coordinate(left), round_coordinate(top)],
         );
     }
-    /// The warning for labels reduced to fit, naming the chart by its name,
+    /// The warnings for labels that did not fit, naming the chart by its name,
     /// where it has one, and by the page on which it is placed.
-    pub fn reduced_labels_warning(&self, page_number: usize) -> Option<String> {
+    pub fn label_warnings(&self, page_number: usize) -> Vec<String> {
         let chart = if self.name.is_empty() {
             "a chart".to_owned()
         } else {
             format!("chart {:?}", self.name)
         };
         self.content
-            .reduced_labels_warning(&format!("{chart} on page {page_number}"))
+            .label_warnings(&format!("{chart} on page {page_number}"))
     }
 }
 pub(crate) fn plan_slide(
@@ -175,6 +176,7 @@ fn plan_chart(
         slide,
         page: TextPage::default(),
         reduced_labels: Default::default(),
+        shortened_categories: false,
     };
     let layout = planner.measurement.measure_layout(
         chart,
@@ -212,17 +214,28 @@ fn plan_chart(
     Ok(PlannedChart {
         page: planner.page,
         reduced_labels: planner.reduced_labels,
+        shortened_categories: planner.shortened_categories,
     })
 }
 #[derive(Default)]
 pub(crate) struct PlannedChart {
     pub page: TextPage,
     reduced_labels: std::collections::BTreeSet<text::LabelKind>,
+    /// Whether labels of categories are cut short or left out.
+    shortened_categories: bool,
 }
 impl PlannedChart {
-    /// The warning for labels reduced to fit, naming the chart as described.
-    pub fn reduced_labels_warning(&self, described: &str) -> Option<String> {
+    /// The warnings for labels that did not fit, naming the chart as described.
+    pub fn label_warnings(&self, described: &str) -> Vec<String> {
+        let shortened = self.shortened_categories.then(|| {
+            format!(
+                "category labels of {described} are cut short or left out to fit; shorten them, enlarge the chart or reduce text.size"
+            )
+        });
         text::reduced_labels_warning(&self.reduced_labels, described)
+            .into_iter()
+            .chain(shortened)
+            .collect()
     }
 }
 struct ChartPlanner<'planner, 'assets> {
@@ -234,6 +247,8 @@ struct ChartPlanner<'planner, 'assets> {
     slide: bool,
     page: TextPage,
     reduced_labels: std::collections::BTreeSet<text::LabelKind>,
+    /// Whether labels of categories are cut short or left out.
+    shortened_categories: bool,
 }
 impl ChartPlanner<'_, '_> {
     fn fill(&mut self, bounds: Rectangle, color: &str) {
@@ -279,6 +294,9 @@ impl ChartPlanner<'_, '_> {
 }
 fn valid_color(color: &str) -> Option<&str> {
     (color.len() == 6 && color.bytes().all(|byte| byte.is_ascii_hexdigit())).then_some(color)
+}
+fn circular(chart: &Chart) -> bool {
+    matches!(chart.kind.as_str(), "pie" | "doughnut")
 }
 fn horizontal(chart: &Chart) -> bool {
     matches!(

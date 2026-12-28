@@ -3,7 +3,7 @@ use crate::layout::{LineSpacing, ParagraphStyle, PlacedTextLine, TextRun, TextSt
 
 pub(super) struct ChartMeasurement<'measurement, 'assets> {
     font: String,
-    color: String,
+    pub(super) color: String,
     variant: crate::measurement::FontVariant,
     measurer: &'measurement mut crate::measurement::TextMeasurer<'assets>,
     /// Records whether the last fitted text was reduced below its stated size.

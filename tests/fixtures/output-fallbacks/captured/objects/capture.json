@@ -48,8 +48,8 @@
       "sha256": "0e9cbc90953f0a9e35d92318f14a0ff6969b19ff739b019a0a6ce4d43a0010d7"
     },
     "word/charts/chart1.xml": {
-      "path": "parts/999c0233e8f2e2306f5bc68f4fea96186c45ec746f780aa57cfb454f8104c7c1.xml",
-      "sha256": "999c0233e8f2e2306f5bc68f4fea96186c45ec746f780aa57cfb454f8104c7c1"
+      "path": "parts/a5c4e89e4ec18339b0ec6ed05c7ad40ae233e69aeafc570301741dbff46a20bc.xml",
+      "sha256": "a5c4e89e4ec18339b0ec6ed05c7ad40ae233e69aeafc570301741dbff46a20bc"
     },
     "word/embeddings/chart1.xlsx": {
       "path": "parts/8f76378960854171bf5f1bf7f7c2fe0f2e233337a7b83553981b339d41c91269.xlsx",
@@ -59,7 +59,7 @@
   "pages": [
     {
       "path": "page-1.png",
-      "sha256": "2f7ea2d9c98b32aba3b68d736c7b1a8e16a3a2787e81caae9877d8c7a658d583",
+      "sha256": "a6828da77c6eb92bbc4a20457d76559d60ac81fa58f5abf21b7aa7c738c80a8e",
       "maximum": 64,
       "mean": 12,
       "outliers": 0
@@ -68,6 +68,6 @@
   "warnings": [],
   "text_geometry": {
     "path": "text-geometry.json",
-    "sha256": "4df756ec2d630d4046a78afbc2a6f5a3dfdab69af0902931663676a9e30cc11a"
+    "sha256": "c688e78eeb0f4a3218ce40b38c4110a57f289a3e4e7d8bf01d6fe8603db1cc7f"
   }
 }

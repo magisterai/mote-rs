@@ -510,56 +510,82 @@ fn a_stated_value_step_sets_the_ticks_from_the_minimum_in_force() {
 }
 
 #[test]
-fn a_label_reduced_below_the_chart_text_size_is_reported_once_for_its_chart() {
+fn labels_without_room_are_reported_once_for_their_chart() {
     let resolver = FileAssetResolver::new(".").unwrap();
-    let chart = |categories: &str, name: &str| {
+    let chart = |kind: &str, height: u32, first: &str, name: &str| {
         format!(
-            "#chart(kind='column'{name},width=pt(300),height=pt(200),data={{categories={{{categories}}},values={{1,2,3,4,5,6}}}})"
+            "#chart(kind='{kind}'{name},width=pt(300),height=pt({height}),data={{categories={{'{first}','B','C','D','E','F'}},values={{1,2,3,4,5,6}}}})"
         )
     };
-    let short = "'A','B','C','D','E','F'";
-    let long = "'A','B','Falcon Heavy Extended','D','E','F'";
-    let reduced = |warnings: &[String]| -> Vec<String> {
-        warnings
-            .iter()
-            .filter(|warning| warning.contains("reduced below the chart's text size"))
-            .cloned()
-            .collect()
-    };
-
     let plan = |source: &str| {
         render::plan(&mote::compile(source).unwrap(), &resolver, None)
             .unwrap()
             .warnings
     };
-    assert_eq!(plan(&chart(short, "")), Vec::<String>::new());
+    let long = "Falcon Heavy Extended";
+    let cut =
+        "are cut short or left out to fit; shorten them, enlarge the chart or reduce text.size";
+    for kind in ["column", "line", "stacked_area"] {
+        for (height, first) in [(200, "A"), (200, long)] {
+            assert_eq!(plan(&chart(kind, height, first, "")), Vec::<String>::new());
+        }
+        assert_eq!(
+            plan(&chart(kind, 80, "Extraordinarily", "")),
+            [format!("category labels of a chart on page 1 {cut}")]
+        );
+    }
     assert_eq!(
-        reduced(&plan(&chart(long, ""))),
-        [
-            "the category labels of a chart on page 1 are reduced below the chart's text size to fit; shorten the labels, widen the chart or reduce text.size"
-        ]
+        plan(&chart("column", 80, "Extraordinarily", ",name='Launches'")),
+        [format!(
+            "category labels of chart \"Launches\" on page 1 {cut}"
+        )]
     );
-    let named = reduced(&plan(&chart(long, ",name='Launches'")));
-    assert_eq!(named.len(), 1, "{named:?}");
-    assert!(
-        named[0].starts_with("the category labels of chart \"Launches\" on page 1 "),
-        "{named:?}"
-    );
-
-    let slide = |categories: &str| {
+    let slide = |first: &str, height: u32| {
         format!(
-            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(40),y=pt(40),width=pt(300),height=pt(200)}})[{}]]",
-            chart(categories, "")
+            "#document(body=false,page={{size='16:9'}})\n#section[#box(position={{x=pt(40),y=pt(40),width=pt(300),height=pt({height})}})[{}]]",
+            chart("column", height, first, "")
         )
     };
-    assert_eq!(reduced(&plan(&slide(short))), Vec::<String>::new());
-    let on_slide = reduced(&plan(&slide(long)));
-    assert_eq!(on_slide.len(), 1, "{on_slide:?}");
-    assert!(
-        on_slide[0]
-            .starts_with("the category labels of page[0].content[0].box[0].chart are reduced"),
-        "{on_slide:?}"
+    assert_eq!(plan(&slide(long, 200)), Vec::<String>::new());
+    assert_eq!(
+        plan(&slide("Extraordinarily", 80)),
+        [format!(
+            "category labels of page[0].content[0].box[0].chart {cut}"
+        )]
     );
+}
+
+#[test]
+fn category_labels_are_divided_slanted_upright_or_left_out() {
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let turns = |label: &str, count: usize| -> (Vec<f64>, usize) {
+        let categories = vec![format!("'{label}'"); count].join(",");
+        let values = vec!["3"; count].join(",");
+        let source = format!(
+            "#chart(kind='column',width=pt(400),height=pt(200),legend=false,data={{categories={{{categories}}},values={{{values}}}}})"
+        );
+        let planned = render::plan(&mote::compile(&source).unwrap(), &resolver, None).unwrap();
+        let page = &planned.output.pages[0];
+        let degrees = page
+            .operations
+            .iter()
+            .filter_map(|operation| match operation {
+                PageOperation::PushRotation { degrees, .. } => Some(*degrees),
+                _ => None,
+            });
+        let word = label.split(' ').next().unwrap();
+        let holds = |line: &&mote::layout::PlacedTextLine| {
+            line.line
+                .fragments
+                .iter()
+                .any(|fragment| fragment.text.contains(word))
+        };
+        (degrees.collect(), page.lines.iter().filter(holds).count())
+    };
+    assert_eq!(turns("Two words", 8), (vec![], 8));
+    assert_eq!(turns("Reliability", 12), (vec![-45.0; 12], 12));
+    assert_eq!(turns("Reliability", 26), (vec![-90.0; 26], 26));
+    assert_eq!(turns("Reliability", 40), (vec![-45.0; 20], 20));
 }
 
 #[test]

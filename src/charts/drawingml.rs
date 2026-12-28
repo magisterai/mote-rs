@@ -34,6 +34,9 @@ pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
     }
     if let Some(properties) = &chart.plot_area {
         output.push_str(&shape_properties(properties)?);
+    } else {
+        // Word would fill it with white, whatever lies behind it.
+        output.push_str("<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>");
     }
     output.push_str("</c:plotArea>");
     if chart.legend.enabled {

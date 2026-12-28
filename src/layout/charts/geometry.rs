@@ -41,6 +41,7 @@ pub(super) struct ChartLayout {
     pub legend: Rectangle,
     pub category_label_width: f64,
     pub legend_entries: Vec<super::legend::LegendEntry>,
+    pub category_labels: super::category_labels::CategoryLabels,
 }
 impl ChartMeasurement<'_, '_> {
     pub(super) fn measure_layout(
@@ -56,7 +57,7 @@ impl ChartMeasurement<'_, '_> {
         for label in super::legend::labels(chart) {
             legend_width = legend_width.max(self.text_width(label, chart.label_size)?);
         }
-        let value_extra = if matches!(chart.kind.as_str(), "pie" | "doughnut") {
+        let value_extra = if super::circular(chart) {
             0.0
         } else {
             let scale = Scale::for_chart(chart, 0.0, 0.0, false).validate()?;
@@ -78,6 +79,7 @@ impl ChartMeasurement<'_, '_> {
             width - self.text_width("80", chart.label_size)?
         };
         let mut layout = resolve(bounds, chart, category_width, legend_width, value_extra);
+        self.arrange_categories(chart, &mut layout)?;
         self.arrange_legend(chart, &mut layout)?;
         Ok(layout)
     }
@@ -153,7 +155,7 @@ fn resolve(
                     )
                 },
         )
-    } else if matches!(chart.kind.as_str(), "pie" | "doughnut") {
+    } else if super::circular(chart) {
         (0.0, 0.0, 10.0)
     } else {
         (
@@ -214,7 +216,7 @@ fn resolve(
     }
     // Office raises the plot of a chart with small labels by more at its top
     // than at its foot.
-    let cartesian = !matches!(chart.kind.as_str(), "pie" | "doughnut");
+    let cartesian = !super::circular(chart);
     // A chart title fixes the top of the plot whatever the size of the labels.
     if cartesian && title_height == 0.0 {
         top -= chart.small_label_shift(15.0);
@@ -248,6 +250,7 @@ fn resolve(
         legend,
         category_label_width: category_width,
         legend_entries: Vec::new(),
+        category_labels: Default::default(),
     }
 }
 

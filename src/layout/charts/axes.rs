@@ -148,41 +148,28 @@ impl ChartPlanner<'_, '_> {
             } else {
                 plot.height * (1.0 - scale.ratio(scale.crossing()))
             };
-        for (index, category) in chart.categories.iter().enumerate() {
-            let (bounds, alignment) = if horizontal {
-                let slot = plot.height / count.max(1) as f64;
-                (
-                    Rectangle::new(
-                        plot.left
-                            - layout.category_label_width
-                            - 9.0 * label_scale
-                            - chart.small_label_shift(2.1),
-                        plot.top + (count - 1 - index) as f64 * slot + slot / 2.0
-                            - 8.0 * label_scale,
-                        layout.category_label_width,
-                        16.0 * label_scale,
-                    ),
+        if horizontal {
+            let slot = plot.height / count.max(1) as f64;
+            for (index, category) in chart.categories.iter().enumerate() {
+                let bounds = Rectangle::new(
+                    plot.left
+                        - layout.category_label_width
+                        - 9.0 * label_scale
+                        - chart.small_label_shift(2.1),
+                    plot.top + (count - 1 - index) as f64 * slot + slot / 2.0 - 8.0 * label_scale,
+                    layout.category_label_width,
+                    16.0 * label_scale,
+                );
+                self.axis_label(
+                    super::text::LabelKind::Category,
+                    bounds,
+                    category,
+                    chart.label_size,
                     "right",
-                )
-            } else {
-                let slot = plot.width / count.max(1) as f64;
-                (
-                    Rectangle::new(
-                        plot.category_center(count, index) - slot / 2.0,
-                        category_top + 5.0 * label_scale,
-                        slot,
-                        16.0 * label_scale,
-                    ),
-                    "center",
-                )
-            };
-            self.axis_label(
-                super::text::LabelKind::Category,
-                bounds,
-                category,
-                chart.label_size,
-                alignment,
-            )?;
+                )?;
+            }
+        } else {
+            self.category_labels(chart, layout, category_top)?;
         }
         // The frames and offsets of the axis titles were measured for titles of
         // 18 points. A frame follows the size of its title in proportion, and its
@@ -239,6 +226,7 @@ impl ChartPlanner<'_, '_> {
                     plot.left,
                     plot.top
                         + plot.height
+                        + layout.category_labels.further_height
                         + 20.5 * label_scale
                         + title_distance(12.5, AXIS_TITLE_MIDDLE, category_style.axis_title_size())
                         - 12.5 * category_scale,
