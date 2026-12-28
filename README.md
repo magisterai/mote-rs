@@ -379,6 +379,7 @@ mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [OPTIONS] [SOURCE|-]
 | `--format FORMAT` | `json` (the default), `docx`, `pptx`, `pdf` or `png`. |
 | `-o`, `--output PATH` | The output file. Required for every format except JSON, which is written to standard output when no path is given. |
 | `--dpi N` | The PNG resolution, from 1 to 9600; the default is 72. PNG only. |
+| `--embed-fonts` | Embeds Helvetica, Times and Courier in a PDF. PDF only. Without it the PDF names these fonts and the reader supplies them, or a similar font; every other font is always embedded. |
 | `--time SECONDS` | Renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then. Without it, a deck is drawn as authored. |
 | `--today DATE` | Sets the date that the binding `today` holds, as `YYYY-MM-DD`. Without it, the binding holds the local date of the compilation. |
 | `--import-path DIRECTORY` | Adds a directory searched for an import that is not found beside its source. The option may be repeated; the directories are searched in order, before the library that Mote carries. |

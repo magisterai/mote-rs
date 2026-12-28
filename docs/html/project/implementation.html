@@ -586,7 +586,10 @@ These checks do not establish Microsoft Word or PowerPoint visual conformance.</
 <code>--format png -o report.png --dpi 144</code> (the single-dash forms are also accepted).
 PNG canvas dimensions round up to cover fractional page sizes. PNG writes
 <code>report-1.png</code>, <code>report-2.png</code>, and so on; an output directory uses
-<code>page</code> as the prefix. <code>--dpi</code> is valid only for PNG. Font paths resolve relative
+<code>page</code> as the prefix. <code>--dpi</code> is valid only for PNG and
+<code>--embed-fonts</code> only for PDF. It embeds the installed outlines of the core fonts, or
+those of Arial, Times New Roman and Courier New, whose widths are the same, if their
+permissions allow it; otherwise it warns and the PDF names the font. Font paths resolve relative
 to the source file. Generation errors leave existing output untouched, and source
 paths cannot be used as output destinations, including generated PNG page names.</p>
 <h3 id="time-and-animation">Time and animation<a class="anchor" href="#time-and-animation" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
@@ -1495,7 +1498,10 @@ The command line accepts `--format pdf -o report.pdf` and
 `--format png -o report.png --dpi 144` (the single-dash forms are also accepted).
 PNG canvas dimensions round up to cover fractional page sizes. PNG writes
 `report-1.png`, `report-2.png`, and so on; an output directory uses
-`page` as the prefix. `--dpi` is valid only for PNG. Font paths resolve relative
+`page` as the prefix. `--dpi` is valid only for PNG and
+`--embed-fonts` only for PDF. It embeds the installed outlines of the core fonts, or
+those of Arial, Times New Roman and Courier New, whose widths are the same, if their
+permissions allow it; otherwise it warns and the PDF names the font. Font paths resolve relative
 to the source file. Generation errors leave existing output untouched, and source
 paths cannot be used as output destinations, including generated PNG page names.
 

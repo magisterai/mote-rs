@@ -633,7 +633,10 @@ The command line accepts `--format pdf -o report.pdf` and
 `--format png -o report.png --dpi 144` (the single-dash forms are also accepted).
 PNG canvas dimensions round up to cover fractional page sizes. PNG writes
 `report-1.png`, `report-2.png`, and so on; an output directory uses
-`page` as the prefix. `--dpi` is valid only for PNG. Font paths resolve relative
+`page` as the prefix. `--dpi` is valid only for PNG and
+`--embed-fonts` only for PDF. It embeds the installed outlines of the core fonts, or
+those of Arial, Times New Roman and Courier New, whose widths are the same, if their
+permissions allow it; otherwise it warns and the PDF names the font. Font paths resolve relative
 to the source file. Generation errors leave existing output untouched, and source
 paths cannot be used as output destinations, including generated PNG page names.
 

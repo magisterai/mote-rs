@@ -1,5 +1,9 @@
-use super::{Objects, RenderError, compress};
-use crate::{layout::DocumentTextPlan, measurement::FontSelection, render::fonts::core_pdf_name};
+use super::{Objects, PdfOptions, RenderError, compress};
+use crate::{
+    layout::DocumentTextPlan,
+    measurement::{FontSelection, win_ansi},
+    render::fonts::{core_pdf_name, embeddable_core_font},
+};
 use pdf_writer::{
     Filter, Finish, Name, Pdf, Rect, Ref, Str,
     types::{CidFontType, FontFlags, SystemInfo, UnicodeCmap},
@@ -29,6 +33,24 @@ impl Font {
             ))
         })
     }
+    /// Encodes the text of a core font, with two bytes a character if the font
+    /// is embedded and in WinAnsi if the document only names it.
+    pub fn core_text(&self, text: &str) -> Result<Vec<u8>, RenderError> {
+        if !self.codes.is_empty() {
+            let codes = text.chars().map(|character| self.code(character));
+            return Ok(codes
+                .collect::<Result<Vec<_>, _>>()?
+                .into_iter()
+                .flat_map(u16::to_be_bytes)
+                .collect());
+        }
+        text.chars()
+            .map(|character| {
+                win_ansi(character)
+                    .ok_or_else(|| RenderError::Invalid("unprepared core-font text".into()))
+            })
+            .collect()
+    }
 }
 fn selection<'a>(selections: &'a mut Vec<Selection>, font: &FontSelection) -> &'a mut Selection {
     match selections.iter().position(|entry| entry.selection == *font) {
@@ -57,6 +79,8 @@ impl Fonts {
         plan: &DocumentTextPlan,
         document: &mut Pdf,
         objects: &mut Objects,
+        options: &PdfOptions,
+        warnings: &mut Vec<String>,
     ) -> Result<Self, RenderError> {
         let mut selections: Vec<Selection> = Vec::new();
         for fragment in plan
@@ -85,8 +109,23 @@ impl Fonts {
         let mut entries = Vec::new();
         for (index, entry) in selections.into_iter().enumerate() {
             let reference = objects.allocate();
-            let (codes, glyph_codes) = if let Some(bytes) = &entry.selection.bytes {
-                embed_font(document, objects, reference, bytes, &entry, index)?
+            let embeds_core = options.embed_core_fonts && entry.selection.bytes.is_none();
+            let core = embeds_core
+                .then(|| embeddable_core_font(&entry.selection))
+                .flatten();
+            if embeds_core && core.is_none() {
+                warnings.push(format!(
+                    "{} {} is not embedded: no installed font file with its widths permits it",
+                    entry.selection.family,
+                    entry.selection.variant.as_text()
+                ));
+            }
+            let own = entry.selection.bytes.as_ref().map(|bytes| (bytes, 0));
+            let file = own.or(core.as_ref().map(|font| (&font.bytes, font.face_index)));
+            let (codes, glyph_codes) = if let Some((bytes, face_index)) = file {
+                embed_font(
+                    document, objects, reference, bytes, face_index, &entry, index,
+                )?
             } else {
                 document
                     .type1_font(reference)
@@ -117,12 +156,13 @@ fn embed_font(
     objects: &mut Objects,
     reference: Ref,
     bytes: &[u8],
+    face_index: u32,
     entry: &Selection,
     index: usize,
 ) -> Result<Codes, RenderError> {
     let characters = &entry.characters;
-    let face =
-        Face::parse(bytes, 0).map_err(|_| RenderError::Invalid("invalid PDF font".into()))?;
+    let face = Face::parse(bytes, face_index)
+        .map_err(|_| RenderError::Invalid("invalid PDF font".into()))?;
     let mut remapper = GlyphRemapper::new();
     let mut codes = BTreeMap::new();
     for character in characters {
@@ -136,7 +176,7 @@ fn embed_font(
         .keys()
         .map(|glyph| (*glyph, remapper.remap(*glyph)))
         .collect();
-    let subset = subsetter::subset(bytes, 0, &remapper)
+    let subset = subsetter::subset(bytes, face_index, &remapper)
         .map_err(|error| RenderError::Invalid(format!("font subsetting failed: {error:?}")))?;
     let compact = face.tables().cff.is_some();
     let program = if compact {
@@ -179,11 +219,14 @@ fn embed_font(
     let scale = 1000.0 / f64::from(face.units_per_em());
     let mut widths = BTreeMap::new();
     for character in characters {
-        let glyph = face.glyph_index(*character).unwrap();
-        widths.insert(
-            codes[character],
-            (f64::from(face.glyph_hor_advance(glyph).unwrap_or(0)) * scale).round() as f32,
+        let width = entry.selection.core_width(*character).map_or_else(
+            || {
+                let glyph = face.glyph_index(*character).unwrap();
+                (f64::from(face.glyph_hor_advance(glyph).unwrap_or(0)) * scale).round() as f32
+            },
+            f32::from,
         );
+        widths.insert(codes[character], width);
     }
     for (glyph, code) in &glyph_codes {
         widths.insert(

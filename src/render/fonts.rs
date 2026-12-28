@@ -1,7 +1,7 @@
 use super::RenderError;
 use crate::measurement::{FontSelection, FontVariant};
 use std::{collections::BTreeMap, sync::Arc};
-use ttf_parser::Face;
+use ttf_parser::{Face, Permissions};
 
 pub(super) struct RasterFont {
     pub bytes: Arc<[u8]>,
@@ -38,49 +38,64 @@ impl RasterFonts {
         Ok(&self.fonts[&key])
     }
 }
-fn core_raster_font(family: &str, variant: FontVariant) -> RasterFont {
-    let face_index = match variant {
-        FontVariant::Regular => 0,
-        FontVariant::Bold => 1,
-        FontVariant::Italic => 2,
-        FontVariant::BoldItalic => 3,
+/// The installed files that hold the outlines of a core font, or outlines of
+/// the same widths, in order of preference, each with the index of its face.
+fn core_font_files(family: &str, variant: FontVariant) -> [(String, u32); 2] {
+    let (face_index, variant_name) = match variant {
+        FontVariant::Regular => (0, ""),
+        FontVariant::Bold => (1, " Bold"),
+        FontVariant::Italic => (2, " Italic"),
+        FontVariant::BoldItalic => (3, " Bold Italic"),
     };
-    let collection = format!("/System/Library/Fonts/{family}.ttc");
-    if let Ok(bytes) = std::fs::read(collection)
-        && Face::parse(&bytes, face_index).is_ok()
-    {
-        return RasterFont {
-            bytes: bytes.into(),
-            face_index,
-            fallback: false,
-        };
-    }
-    let family = match family {
+    let equivalent = match family {
         "Times" => "Times New Roman",
         "Courier" => "Courier New",
         _ => "Arial",
     };
-    let variant_name = match variant {
-        FontVariant::Regular => "",
-        FontVariant::Bold => " Bold",
-        FontVariant::Italic => " Italic",
-        FontVariant::BoldItalic => " Bold Italic",
-    };
-    if let Ok(bytes) = std::fs::read(format!(
-        "/System/Library/Fonts/Supplemental/{family}{variant_name}.ttf"
-    )) && Face::parse(&bytes, 0).is_ok()
-    {
-        return RasterFont {
-            bytes: bytes.into(),
-            face_index: 0,
-            fallback: false,
-        };
-    }
-    RasterFont {
+    [
+        (format!("/System/Library/Fonts/{family}.ttc"), face_index),
+        (
+            format!("/System/Library/Fonts/Supplemental/{equivalent}{variant_name}.ttf"),
+            0,
+        ),
+    ]
+}
+/// Reads the first installed file of a core font whose face is accepted.
+fn installed_core_font(
+    family: &str,
+    variant: FontVariant,
+    accepts: impl Fn(&Face) -> bool,
+) -> Option<RasterFont> {
+    core_font_files(family, variant)
+        .into_iter()
+        .find_map(|(path, face_index)| {
+            let bytes = std::fs::read(path).ok()?;
+            Face::parse(&bytes, face_index)
+                .is_ok_and(|face| accepts(&face))
+                .then(|| RasterFont {
+                    bytes: bytes.into(),
+                    face_index,
+                    fallback: false,
+                })
+        })
+}
+/// The installed outlines of a core font that state that a document may hold
+/// them. The bundled outlines have other widths, so they do not stand in.
+pub(super) fn embeddable_core_font(selection: &FontSelection) -> Option<RasterFont> {
+    installed_core_font(&selection.family, selection.variant, |face| {
+        face.is_subsetting_allowed()
+            && matches!(
+                face.permissions(),
+                Some(Permissions::Installable | Permissions::Editable)
+            )
+    })
+}
+fn core_raster_font(family: &str, variant: FontVariant) -> RasterFont {
+    installed_core_font(family, variant, |_| true).unwrap_or_else(|| RasterFont {
         bytes: Arc::from(bundled_font(variant)),
         face_index: 0,
         fallback: true,
-    }
+    })
 }
 pub(super) fn bundled_font(variant: FontVariant) -> &'static [u8] {
     match variant {

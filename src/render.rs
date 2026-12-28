@@ -3,7 +3,7 @@ mod fonts;
 mod pdf;
 mod png;
 mod support;
-pub use pdf::paint_pdf;
+pub use pdf::{PdfOptions, paint_pdf, paint_pdf_with_options};
 pub use png::{PngOptions, RasterPage, paint_png};
 
 use crate::{

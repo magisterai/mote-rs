@@ -1,6 +1,6 @@
 use super::{
     CoreFont, FontResolver, FontRules, FontScripts, FontVariant, MeasurementError, OpenTypeFont,
-    Spacing, TextMeasurement,
+    Spacing, TextMeasurement, win_ansi,
 };
 use crate::{
     model::{Document, Value},
@@ -48,6 +48,14 @@ pub struct FontSelection {
     pub bytes: Option<Arc<[u8]>>,
     pub substitution: Option<String>,
     core: CoreFont,
+}
+impl FontSelection {
+    /// The width in thousandths of an em at which the layout sets a character of
+    /// a core font, which can differ from that in an installed file of the name.
+    pub(crate) fn core_width(&self, character: char) -> Option<u16> {
+        let encoded = win_ansi(character).filter(|_| self.bytes.is_none())?;
+        Some(self.core.widths(self.variant)[usize::from(encoded)])
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]

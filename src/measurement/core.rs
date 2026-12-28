@@ -20,14 +20,9 @@ impl CoreFont {
         }
     }
 
-    pub fn measure(
-        self,
-        text: &str,
-        size_points: f64,
-        variant: FontVariant,
-    ) -> Result<TextMeasurement, MeasurementError> {
-        let size_points = measured_size(size_points)?;
-        let widths = match (self, variant) {
+    /// The widths of the WinAnsi characters in thousandths of an em.
+    pub(super) fn widths(self, variant: FontVariant) -> &'static [u16; 256] {
+        match (self, variant) {
             (Self::Courier, _) => &[600; 256],
             (Self::Times, FontVariant::Bold) => &TIMES_BOLD,
             (Self::Times, FontVariant::Italic) => &TIMES_ITALIC,
@@ -35,7 +30,17 @@ impl CoreFont {
             (Self::Times, _) => &TIMES,
             (Self::Helvetica, FontVariant::Bold | FontVariant::BoldItalic) => &HELVETICA_BOLD,
             (Self::Helvetica, _) => &HELVETICA,
-        };
+        }
+    }
+
+    pub fn measure(
+        self,
+        text: &str,
+        size_points: f64,
+        variant: FontVariant,
+    ) -> Result<TextMeasurement, MeasurementError> {
+        let size_points = measured_size(size_points)?;
+        let widths = self.widths(variant);
         let (prepared_text, missing_codepoints) = prepare_text(text, |character| {
             win_ansi(character).is_some_and(|encoded| widths[usize::from(encoded)] > 0)
         });

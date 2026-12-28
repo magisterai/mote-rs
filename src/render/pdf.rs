@@ -1,27 +1,42 @@
 mod fonts;
 mod images;
 mod paths;
-use super::{RenderError, color, validate_plan};
+use super::{RenderError, Rendered, color, validate_plan};
 use crate::{
     layout::{
         DocumentTextPlan, HighlightRectangle, ListMarker, ListMarkerKind, PageOperation, Rule,
         TextLine,
     },
-    measurement::{glyphs, win_ansi},
+    measurement::glyphs,
 };
 use flate2::{Compression, write::ZlibEncoder};
 use pdf_writer::{Content, Filter, Name, Pdf, Rect, Ref, Str, TextStr};
 use std::io::Write;
 
+#[derive(Debug, Clone, Default)]
+pub struct PdfOptions {
+    /// Embed Helvetica, Times and Courier, which a PDF otherwise only names and
+    /// a reader supplies.
+    pub embed_core_fonts: bool,
+}
+
 pub fn paint_pdf(plan: &DocumentTextPlan) -> Result<Vec<u8>, RenderError> {
+    Ok(paint_pdf_with_options(plan, &PdfOptions::default())?.output)
+}
+
+pub fn paint_pdf_with_options(
+    plan: &DocumentTextPlan,
+    options: &PdfOptions,
+) -> Result<Rendered<Vec<u8>>, RenderError> {
     validate_plan(plan)?;
     let mut document = Pdf::new();
     document.set_version(1, 7);
     let mut objects = Objects::default();
+    let mut warnings = Vec::new();
     let catalog = objects.allocate();
     let page_tree = objects.allocate();
     document.catalog(catalog).pages(page_tree);
-    let fonts = fonts::Fonts::write(plan, &mut document, &mut objects)?;
+    let fonts = fonts::Fonts::write(plan, &mut document, &mut objects, options, &mut warnings)?;
     let page_ids: Vec<_> = (0..plan.pages.len().max(1))
         .map(|_| objects.allocate())
         .collect();
@@ -351,7 +366,10 @@ pub fn paint_pdf(plan: &DocumentTextPlan) -> Result<Vec<u8>, RenderError> {
         .pages(page_tree)
         .count(page_ids.len() as i32)
         .kids(page_ids);
-    Ok(document.finish())
+    Ok(Rendered {
+        output: document.finish(),
+        warnings,
+    })
 }
 fn paint_line(
     content: &mut Content,
@@ -486,17 +504,9 @@ fn paint_line(
                 }
             }
         } else {
-            let encoded = fragment
-                .text
-                .chars()
-                .map(|character| {
-                    win_ansi(character)
-                        .ok_or_else(|| RenderError::Invalid("unprepared core-font text".into()))
-                })
-                .collect::<Result<Vec<_>, _>>()?;
             content
                 .set_text_matrix([1.0, 0.0, 0.0, 1.0, rounded(fragment.x), baseline])
-                .show(Str(&encoded));
+                .show(Str(&font.core_text(&fragment.text)?));
         }
         if synthetic_bold.is_some() {
             content.set_text_rendering_mode(pdf_writer::types::TextRenderingMode::Fill);

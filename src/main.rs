@@ -9,7 +9,7 @@ use mote::source::{
     AssetRequest, CachingAssetResolver, FileAssetResolver, SourceFile, load_source,
 };
 
-const HELP: &str = "Usage: mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [--dpi 72] [--time SECONDS] [--frames RATE [--from SECONDS] [--to SECONDS]] [--today DATE] [--import-path DIRECTORY]... [SOURCE|-]\n\nEvaluate Mote source and generate JSON, DOCX, PPTX, PDF or PNG pages.\nRead UTF-8 source from SOURCE, or standard input when omitted or '-'.\nDOCX, PPTX, PDF and PNG require an output path.\nPNG writes PREFIX-1.png, PREFIX-2.png, ... at the requested DPI (default 72).\n--time SECONDS renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then.\n--frames RATE writes PNG frames PREFIX-0001.png, PREFIX-0002.png, ... at RATE frames a second, from --from (default 0) to --to (default the end of the animation).\n--today DATE sets the date that the binding `today` holds (default the local date).\n--import-path DIRECTORY adds a directory searched for an import that is not found beside its source; repeatable.\n--lua enables Lua expressions (disabled by default).\n--lua-timeout DURATION sets the shared budget (default 10s; negative disables).\nThe command trusts its source: a path in the source, relative or absolute, is read wherever it leads. A service that compiles untrusted source uses the library with a confined resolver.\nUnsupported native structure produces an error. PPTX holds the pages without a body as slides; a source of text alone is divided at its page breaks and its headings of the first level.\n";
+const HELP: &str = "Usage: mote [--format json|docx|pptx|pdf|png] [-o OUTPUT] [--dpi 72] [--embed-fonts] [--time SECONDS] [--frames RATE [--from SECONDS] [--to SECONDS]] [--today DATE] [--import-path DIRECTORY]... [SOURCE|-]\n\nEvaluate Mote source and generate JSON, DOCX, PPTX, PDF or PNG pages.\nRead UTF-8 source from SOURCE, or standard input when omitted or '-'.\nDOCX, PPTX, PDF and PNG require an output path.\nPNG writes PREFIX-1.png, PREFIX-2.png, ... at the requested DPI (default 72).\n--embed-fonts embeds Helvetica, Times and Courier in a PDF, which otherwise names them for the reader to supply.\n--time SECONDS renders at a time: the binding `time` holds it, and the effects of slide objects are drawn as they stand then.\n--frames RATE writes PNG frames PREFIX-0001.png, PREFIX-0002.png, ... at RATE frames a second, from --from (default 0) to --to (default the end of the animation).\n--today DATE sets the date that the binding `today` holds (default the local date).\n--import-path DIRECTORY adds a directory searched for an import that is not found beside its source; repeatable.\n--lua enables Lua expressions (disabled by default).\n--lua-timeout DURATION sets the shared budget (default 10s; negative disables).\nThe command trusts its source: a path in the source, relative or absolute, is read wherever it leads. A service that compiles untrusted source uses the library with a confined resolver.\nUnsupported native structure produces an error. PPTX holds the pages without a body as slides; a source of text alone is divided at its page breaks and its headings of the first level.\n";
 
 fn main() -> ExitCode {
     match run_command() {
@@ -28,6 +28,7 @@ fn run_command() -> Result<(), String> {
     let mut format = String::from("json");
     let mut output_path: Option<OsString> = None;
     let mut dots_per_inch = None;
+    let mut embed_fonts = false;
     let mut enable_lua = false;
     let mut lua_timeout = Some(std::time::Duration::from_secs(10));
     let mut today = None;
@@ -96,6 +97,7 @@ fn run_command() -> Result<(), String> {
                         .ok_or("--dpi requires an integer from 1 to 9600")?,
                 );
             }
+            Some("--embed-fonts") => embed_fonts = true,
             Some("--output" | "-o") => {
                 output_path = Some(arguments.next().ok_or("--output requires a path")?);
             }
@@ -119,6 +121,9 @@ fn run_command() -> Result<(), String> {
     }
     if dots_per_inch.is_some() && format != "png" {
         return Err("--dpi applies only to PNG output".into());
+    }
+    if embed_fonts && format != "pdf" {
+        return Err("--embed-fonts applies only to PDF output".into());
     }
     if frame_rate.is_some() && format != "png" {
         return Err("--frames applies only to PNG output".into());
@@ -264,7 +269,15 @@ fn run_command() -> Result<(), String> {
                 None,
             );
         }
-        mote::render::paint_pdf(&planned.output).map_err(|error| format!("{name}: {error}"))?
+        let rendered = mote::render::paint_pdf_with_options(
+            &planned.output,
+            &mote::render::PdfOptions {
+                embed_core_fonts: embed_fonts,
+            },
+        )
+        .map_err(|error| format!("{name}: {error}"))?;
+        print_warnings(&name, &rendered.warnings)?;
+        rendered.output
     } else if format == "docx" {
         let generated = mote::docx::emit_with_assets(&document, &resolver, source_name)
             .map_err(|error| format!("{name}: {error}"))?;

@@ -246,6 +246,7 @@ fn native_options_and_generated_source_collision_are_rejected() {
         vec!["--dpi", "144"],
         vec!["--format", "png", "--dpi", "0"],
         vec!["--format", "pdf", "--dpi", "144"],
+        vec!["--format", "png", "--embed-fonts"],
     ] {
         assert!(!run(&arguments, b"Text").status.success());
     }
