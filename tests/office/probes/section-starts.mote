@@ -1,0 +1,47 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(6), height = inch(4) }, margin = { top = pt(50), bottom = pt(50), left = pt(60), right = pt(60) })
+
+#footer[Page #page_number() of #page_number(kind = "total")]
+
+#section(properties = { start = "next_page" })[
+First section.
+]
+
+#section(properties = { start = "odd_page" })[
+Odd after one page.
+]
+
+#section(properties = { start = "odd_page" })[
+Odd after an odd page.
+]
+
+#section(properties = { start = "even_page" })[
+Even after an odd page.
+]
+
+#section(properties = { start = "even_page" })[
+Even after an even page.
+]
+
+#section(properties = { start = "odd_page" }, page_numbering = { restart = true, start = 1 })[
+Odd, numbered from one, after an even page.
+]
+
+#section(properties = { start = "odd_page" }, page_numbering = { restart = true, start = 1 })[
+Odd, numbered from one, after an odd page.
+]
+
+#section(properties = { start = "even_page" }, page_numbering = { restart = true, start = 5 })[
+Even, numbered from five.
+]
+
+#section(properties = { start = "next_page" })[
+Next page.
+]
+
+#section(properties = { start = "next_column" }, columns = { count = 2 })[
+In two columns.
+]
+
+#section(properties = { start = "next_column" }, columns = { count = 2 })[
+In the next column.
+]

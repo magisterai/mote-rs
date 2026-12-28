@@ -18,6 +18,9 @@ pub struct TextPage {
     pub page_number: usize,
     /// Whether no text flows through the page, which holds what is put on it.
     pub without_body: bool,
+    /// Whether the page is left empty, so that the section after it begins on an odd
+    /// or an even one. It has neither a header nor a footer.
+    pub is_left_empty: bool,
     pub lines: Vec<PlacedTextLine>,
     pub anchors: std::collections::BTreeMap<String, [f64; 2]>,
     pub operations: Vec<PageOperation>,

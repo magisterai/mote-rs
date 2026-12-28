@@ -8,6 +8,8 @@ use super::{
     spacing::collapsed_spacing,
     tolerances::{AREA_START_TOLERANCE, FIT_TOLERANCE, LEAST_AREA_HEIGHT},
 };
+use std::collections::BTreeMap;
+
 use crate::{
     measurement::TextMeasurer,
     model::{Document, ElementKind},
@@ -64,9 +66,9 @@ pub(super) struct PlacementContext<'scope> {
     /// block after it.
     pub kept_with_next: &'scope [bool],
 }
-/// Places the blocks of a flow, and returns the page on which the flow last
-/// left a column together with the lowest point that such a column of the page
-/// reaches with the space after its last block.
+/// Places the blocks of a flow, and returns for each page on which the flow left a
+/// column the lowest point that such a column reaches, with the space after its
+/// last block.
 pub(super) fn place_blocks(
     blocks: &[Block],
     context: PlacementContext<'_>,
@@ -75,7 +77,7 @@ pub(super) fn place_blocks(
     columns: &mut ColumnSeparators,
     pending_spacing: &mut f64,
     warnings: &mut Vec<String>,
-) -> Result<Option<(usize, f64)>, LayoutError> {
+) -> Result<BTreeMap<usize, f64>, LayoutError> {
     let PlacementContext {
         geometry,
         boundary,
@@ -418,20 +420,18 @@ pub(super) fn place_blocks(
         }
     }
     left_columns.note_block(&before_block, cursor);
-    Ok(left_columns.reach)
+    Ok(left_columns.reaches)
 }
 /// The lowest point to which the columns that the flow has left reach, the space
-/// after their last blocks included, on the last page that it has left.
+/// after their last blocks included, by their page.
 #[derive(Default)]
 struct LeftColumns {
-    reach: Option<(usize, f64)>,
+    reaches: BTreeMap<usize, f64>,
 }
 impl LeftColumns {
     fn note(&mut self, page: usize, reach: f64) {
-        self.reach = Some(match self.reach {
-            Some((present, lowest)) if present == page => (page, lowest.max(reach)),
-            _ => (page, reach),
-        });
+        let lowest = self.reaches.entry(page).or_insert(reach);
+        *lowest = lowest.max(reach);
     }
     fn note_block(&mut self, before: &(FlowCursor, f64), cursor: &FlowCursor) {
         if !cursor.is_in_area_of(&before.0) {

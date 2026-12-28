@@ -11,10 +11,10 @@
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "9f11c8ad5458260b1f4828166f2df6495c03beb829f25d8f348aed1519da1890",
+    "geometry.json": "40e995d06c3e5345a0c16d834e4ad8e99581cf2dc4979300725208f15492a546",
     "reference-4.png": "31a53913a126377b67bc0cdc3e0209d1d588006e2513c0e447fd7c57c78fefbe",
-    "reference-3.png": "9ad17ae5438fd5b7ddf8307442407593555ccdd0f9ef591c570c13f0b9d8bde3",
-    "reference-2.png": "e48bce29d1accac0c7e782414b00e8f084dd5a6b6fc04f9371a8ef8666b9fe45",
+    "reference-3.png": "2353ec975be482192eddcd432e44459ca0d059d787f646a956e26e6aecf43d44",
+    "reference-2.png": "5c292f7f149b8762dadace2e179f67f230c586742974b4593d1f2042fc6cefc0",
     "reference-1.png": "6f285bf3aa9a86031effc8d5ec9ab440ab64a62fc0175faadc7e3d788a7dff44"
   }
 }

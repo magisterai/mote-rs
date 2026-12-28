@@ -9,6 +9,7 @@ use super::{
     document::{
         LeadingSpace, PlacementContext, ensure_space, pass_block, place_blocks, place_leading,
     },
+    page_alignment,
     spacing::collapsed_spacing,
     tolerances::BALANCE_TOLERANCE,
 };
@@ -81,6 +82,8 @@ struct PlacedColumns {
     end: FlowCursor,
     /// The page on which the section ends, once the section after it begins.
     last_page: usize,
+    /// How low the flow reaches on each of its pages.
+    reaches: BTreeMap<usize, f64>,
 }
 struct PassResult {
     plan: DocumentTextPlan,
@@ -218,9 +221,7 @@ impl SectionBlocks<'_> {
                 let balanced = boundary
                     .filter(|boundary| boundary.page == cursor.page_number)
                     .map(|boundary| boundary.bottom);
-                let left = left_columns
-                    .filter(|(page, _)| *page == cursor.page_number)
-                    .map(|(_, reach)| reach);
+                let left = left_columns.get(&cursor.page_number).copied();
                 if let Some(lowest) = balanced.into_iter().chain(left).reduce(f64::max) {
                     cursor.y = (cursor.y + pending_spacing).max(lowest) - pending_spacing;
                 }
@@ -238,10 +239,14 @@ impl SectionBlocks<'_> {
                 last_page = beyond.page_number;
             }
         }
+        let mut reaches = left_columns;
+        let lowest = reaches.entry(end.page_number).or_insert(end.y);
+        *lowest = lowest.max(end.y + pending_spacing);
         Ok(PlacedColumns {
             separators,
             end,
             last_page,
+            reaches,
         })
     }
 
@@ -340,9 +345,10 @@ fn plan_pass(
     let last_text = sections.iter().rposition(has_body);
     for (section_index, section) in sections.iter().enumerate() {
         let geometry = PageGeometry::from_section(section)?;
-        let restart = crate::properties::number(&section.page_numbering, "start").or_else(|| {
-            crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
-        });
+        let mut restart =
+            crate::properties::number(&section.page_numbering, "start").or_else(|| {
+                crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
+            });
         if !has_body(section) {
             if let Some(number) = restart {
                 numbering_offset = number as i64 - (pages.len() as i64 + 1);
@@ -357,19 +363,52 @@ fn plan_pass(
             continue;
         }
         let follows_page = section_index > 0 && !has_body(&sections[section_index - 1]);
+        let next_column = section.start == "next_column"
+            && geometry.column_count == previous_geometry.column_count
+            && cursor.column_index + 1 < geometry.column_count;
         let new_page = pages.is_empty()
             || follows_page
-            || section.start != "continuous"
+            || section.start != "continuous" && !next_column
             || !same_page(geometry, previous_geometry)
-            || cursor.y >= geometry.content_bottom();
+            || !next_column && cursor.y >= geometry.content_bottom();
         if new_page {
+            let number = restart.map_or(pages.len() as i64 + 1 + numbering_offset, |number| {
+                number as i64
+            });
+            if !pages.is_empty() && !has_parity(number, &section.start) {
+                if let Some(number) = &mut restart {
+                    *number += 1.0;
+                } else {
+                    pages.push(TextPage {
+                        geometry: Some(previous_geometry),
+                        section_index: section_index - 1,
+                        page_number: number.max(1) as usize,
+                        is_left_empty: true,
+                        ..Default::default()
+                    });
+                }
+            }
             pages.push(TextPage::default());
+            // An empty paragraph ends a section in Word, or one without a height
+            // after a table. The space before the first block of the next section
+            // collapses with the space after it, and loses it.
+            let ends_with_paragraph = section_index > 0
+                && !follows_page
+                && !ends_with_table(&sections[section_index - 1].content);
+            pending_spacing = if ends_with_paragraph {
+                boundary_style(&styles).spacing_after
+            } else {
+                0.0
+            };
             cursor = FlowCursor {
                 page_number: pages.len(),
                 current_top: geometry.margin_top,
-                y: geometry.margin_top,
+                y: geometry.margin_top - pending_spacing,
                 ..Default::default()
             };
+        } else if next_column {
+            cursor.column_index += 1;
+            cursor.y = cursor.current_top;
             pending_spacing = 0.0;
         } else {
             // Word begins every column of a continuous section below the spacing
@@ -382,6 +421,7 @@ fn plan_pass(
         if let Some(number) = restart {
             numbering_offset = number as i64 - cursor.page_number as i64;
         }
+        let first_page = pages.len();
         let first_field = next_field;
         let mut content = section.content.clone();
         super::fields::resolve(
@@ -418,12 +458,15 @@ fn plan_pass(
             pending_spacing: &mut pending_spacing,
             warnings: &mut warnings,
         };
-        let mut columns = if is_balanced(section, geometry, next) {
+        let PlacedColumns {
+            separators: mut columns,
+            reaches,
+            ..
+        } = if is_balanced(section, geometry, next) {
             blocks.place_balanced(&mut notes, &mut placement)?
         } else {
             blocks.place(None, &mut notes, &mut placement)?
-        }
-        .separators;
+        };
         if Some(section_index) == last_text {
             notes.place_endnotes(
                 &mut pages,
@@ -436,6 +479,17 @@ fn plan_pass(
             notes.paint_footnotes(&mut pages, geometry);
         }
         columns.append(&mut pages, geometry);
+        if let Some(share) = page_alignment::share_above(section) {
+            // A page that the section shares keeps its text in place.
+            let first = first_page + usize::from(!new_page);
+            let shares_last = next
+                .is_some_and(|next| matches!(next.start.as_str(), "continuous" | "next_column"));
+            let last = pages.len() - usize::from(shares_last);
+            if first <= last {
+                let pages = &mut pages[first - 1..last];
+                page_alignment::align(pages, first, &reaches, geometry, share);
+            }
+        }
         for (page_index, page) in pages.iter_mut().enumerate() {
             if page.geometry.is_none() {
                 page.geometry = Some(geometry);
@@ -489,6 +543,14 @@ fn plan_pass(
         reference_pages,
         layered,
     })
+}
+/// Whether a page of the number begins a section with the stated start.
+fn has_parity(number: i64, start: &str) -> bool {
+    match start {
+        "odd_page" => number % 2 != 0,
+        "even_page" => number % 2 == 0,
+        _ => true,
+    }
 }
 fn has_body(section: &Section) -> bool {
     section.body != Some(false)
@@ -548,6 +610,10 @@ fn advance_boundary(
             fit_height: style.spacing_after,
         },
     );
+}
+fn ends_with_table(content: &[Content]) -> bool {
+    let last = content.iter().rev().find(|node| node.is_meaningful());
+    matches!(last, Some(Content::Element(element)) if element.kind == ElementKind::Table)
 }
 fn has_column_break(content: &[Content]) -> bool {
     content.iter().any(|child| matches!(child, Content::Element(element) if (element.kind == ElementKind::Break && crate::properties::text(&element.attributes, "type") == "column") || has_column_break(&element.children)))

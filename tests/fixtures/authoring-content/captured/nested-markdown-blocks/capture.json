@@ -54,7 +54,7 @@
     },
     {
       "path": "page-2.png",
-      "sha256": "282334a2d253347692e1c9960129b4cae1100e16630a30b939a3eda010e59128",
+      "sha256": "5c2ca87cdd6734e56a26b4f5db6653d940a0942a481effb7152f6950f1bb7348",
       "maximum": 41,
       "mean": 6.95,
       "outliers": 0
@@ -63,6 +63,6 @@
   "warnings": [],
   "text_geometry": {
     "path": "text-geometry.json",
-    "sha256": "f7699ff6d3b6ba20d4894f8c2eac37302fe9ca1b8f74422f20a2be09fd45d395"
+    "sha256": "54dac85e0091d29e50a71cf5f7670e660fe4ccb901d33e21e2098c74398d5afe"
   }
 }

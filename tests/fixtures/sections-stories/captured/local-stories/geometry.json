@@ -86,35 +86,35 @@
           "fragments": [
             {
               "advance": 32.406,
-              "baseline": 70.67,
+              "baseline": 149.07999999999998,
               "size": 11,
               "text": "Inside ",
               "x": 24
             },
             {
               "advance": 18.348,
-              "baseline": 70.67,
+              "baseline": 149.07999999999998,
               "size": 11,
               "text": "the ",
               "x": 56.406
             },
             {
               "advance": 36.674,
-              "baseline": 70.67,
+              "baseline": 149.07999999999998,
               "size": 11,
               "text": "explicit ",
               "x": 74.75399999999999
             },
             {
               "advance": 37.906,
-              "baseline": 70.67,
+              "baseline": 149.07999999999998,
               "size": 11,
               "text": "section.",
               "x": 111.428
             }
           ],
           "height": 15.179999999999998,
-          "top": 60,
+          "top": 138.41,
           "width": 125.334,
           "x": 24
         },

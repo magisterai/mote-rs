@@ -1,0 +1,186 @@
+{
+  "package_sha256": "124a8229a97a52105c00d396f7b48d598c1a94007d59f9d5f9f2fb57402a1bef",
+  "pages": [
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "First section.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 1 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Odd after one page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 3 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Odd after an odd page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 5 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Even after an odd page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 6 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Even after an even page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 8 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Odd, numbered from one, after an even page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 1 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Odd, numbered from one, after an odd page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 1 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Even, numbered from five.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 6 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Next page.",
+          "x": 60.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 7 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 288.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "In two columns.",
+          "x": 60.0
+        },
+        {
+          "baseline": 60.48,
+          "text": "In the next column.",
+          "x": 234.0
+        },
+        {
+          "baseline": 247.44,
+          "text": "Page 8 of 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

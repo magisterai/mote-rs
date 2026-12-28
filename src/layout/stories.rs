@@ -31,6 +31,9 @@ pub(super) fn place(
     styles.measure_font_line_heights(measurer);
     let total = plan.pages.len().max(1);
     for (index, page) in plan.pages.iter_mut().enumerate() {
+        if page.is_left_empty {
+            continue;
+        }
         let geometry = page.geometry.unwrap_or(plan.geometry);
         let body = page.operations.len();
         let section = &sections[page.section_index];

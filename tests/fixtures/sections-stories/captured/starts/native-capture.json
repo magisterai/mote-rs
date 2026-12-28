@@ -7,14 +7,15 @@
   "png_mean_foreground_difference": 11.0,
   "office_review_status": "unreviewed",
   "native_reference_status": "captured",
-  "pages": 4,
+  "pages": 5,
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "7c59d37096e4a92fbcdf1a5f68e836017f4270f6cd67765ddcd17231c95f4264",
-    "reference-4.png": "823b63ccc4aa76aef06f1d9e844aaa9f2c0adaf127ca495e0d45905f4b47d59d",
-    "reference-3.png": "7f3e8df0da753fbb22ec6e8f8202399f198c2338fe73a4c0db6b0963e9715c24",
-    "reference-2.png": "4388d701548113a9aa7f083d8bb9d6053f6c1d5adaf0a169c37db074ef64c42f",
-    "reference-1.png": "e4022f002883e478cf29dae4804fd41b9bc4d6545716a52752e6ffcd46fe3a49"
+    "geometry.json": "8b83bb7f2b7e3cc3e81d241228e2fe73c7f5c2b33f6ef51116004bde4380136b",
+    "reference-4.png": "14149afa0dc103778e951f1c2307b15195f2e64188099d0b20ee4c04d5ff70d0",
+    "reference-5.png": "fdb2ca6ef5c732a4be312f928a5dbd9c5ee4d09396c3f7718028432e216f1eaf",
+    "reference-3.png": "35cc6c738f40e9eb84ac9d56895ba7ed6cf387df17aec4c3d6a8768c9d1e51e6",
+    "reference-2.png": "b11bd15bde5128dc753e01573b5cd44684b6bb72577d91f9e7b397649296e80c",
+    "reference-1.png": "2c45afcd4df152ad1b09bf4968e50e9958df31ba7f5a430a2ba0abad63cbea50"
   }
 }

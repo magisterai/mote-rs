@@ -8529,7 +8529,7 @@
                 "fill": "",
                 "font": "Helvetica",
                 "italic": false,
-                "size": 11,
+                "size": 11.0,
                 "small_caps": false,
                 "strike": false,
                 "underline": false,
@@ -8547,7 +8547,7 @@
                 "fill": "",
                 "font": "mono",
                 "italic": false,
-                "size": 10,
+                "size": 10.0,
                 "small_caps": false,
                 "strike": false,
                 "underline": false,
@@ -8565,13 +8565,49 @@
                 "fill": "",
                 "font": "Helvetica",
                 "italic": false,
-                "size": 11,
+                "size": 11.0,
                 "small_caps": false,
                 "strike": false,
                 "underline": false,
                 "word_line_height": 1.2
               },
-              "text": " after \there\nthere"
+              "text": " after "
+            },
+            {
+              "preserve_space": false,
+              "style": {
+                "bold": false,
+                "code": false,
+                "color": "000000",
+                "double_strike": false,
+                "fill": "",
+                "font": "Helvetica",
+                "italic": false,
+                "size": 11.0,
+                "small_caps": false,
+                "strike": false,
+                "underline": false,
+                "word_line_height": 1.2
+              },
+              "text": "\t"
+            },
+            {
+              "preserve_space": false,
+              "style": {
+                "bold": false,
+                "code": false,
+                "color": "000000",
+                "double_strike": false,
+                "fill": "",
+                "font": "Helvetica",
+                "italic": false,
+                "size": 11.0,
+                "small_caps": false,
+                "strike": false,
+                "underline": false,
+                "word_line_height": 1.2
+              },
+              "text": "here\nthere"
             }
           ],
           "spacing_after": 8,

@@ -1,0 +1,252 @@
+{
+  "package_sha256": "f78970f9aa7d500416973fb8e4d3484bdd80d42a1b320599d610f9a37490919a",
+  "pages": [
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "top paragraph 1 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 83.76,
+          "text": "top paragraph 2 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 107.04,
+          "text": "top paragraph 3 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 150.72,
+          "text": "center paragraph 1 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 174.0,
+          "text": "center paragraph 2 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 197.04,
+          "text": "center paragraph 3 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 240.96,
+          "text": "bottom paragraph 1 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 264.24,
+          "text": "bottom paragraph 2 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 287.28,
+          "text": "bottom paragraph 3 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 163.92,
+          "text": "spaced paragraph 1 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "long paragraph 1 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 83.76,
+          "text": "long paragraph 2 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 107.04,
+          "text": "long paragraph 3 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 130.08,
+          "text": "long paragraph 4 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 153.36,
+          "text": "long paragraph 5 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 176.4,
+          "text": "long paragraph 6 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 199.68,
+          "text": "long paragraph 7 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 222.96,
+          "text": "long paragraph 8 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 246.0,
+          "text": "long paragraph 9 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 269.28,
+          "text": "long paragraph 10 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "long paragraph 11 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 139.2,
+          "text": "long paragraph 12 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 162.48,
+          "text": "long paragraph 13 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 185.52,
+          "text": "long paragraph 14 of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 208.8,
+          "text": "long paragraph 15 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 57.36,
+          "text": "1",
+          "x": 120.24
+        },
+        {
+          "baseline": 60.48,
+          "text": "noted text here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 287.28,
+          "text": "1 A note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 266.16,
+          "text": "A B",
+          "x": 78.24
+        },
+        {
+          "baseline": 289.92,
+          "text": "1 2",
+          "x": 78.24
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 148.32,
+          "text": "Heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 170.4,
+          "text": "Text below the heading.",
+          "x": 72.0
+        },
+        {
+          "baseline": 193.68,
+          "text": "• one",
+          "x": 108.0
+        },
+        {
+          "baseline": 210.72,
+          "text": "• two",
+          "x": 108.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 72.48,
+          "text": "at top paragraph 1 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 360.0,
+      "lines": [
+        {
+          "baseline": 255.36,
+          "text": "at foot paragraph 1 of the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

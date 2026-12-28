@@ -1,0 +1,89 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(8.5), height = inch(5) }, margin = { top = pt(50), bottom = pt(60), left = pt(72), right = pt(72) })
+
+#section(start = "next_page", properties = { vertical_alignment = "top" })[
+#paragraph[top paragraph 1 of the page.]
+
+#paragraph[top paragraph 2 of the page.]
+
+#paragraph[top paragraph 3 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "center" })[
+#paragraph[center paragraph 1 of the page.]
+
+#paragraph[center paragraph 2 of the page.]
+
+#paragraph[center paragraph 3 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "bottom" })[
+#paragraph[bottom paragraph 1 of the page.]
+
+#paragraph[bottom paragraph 2 of the page.]
+
+#paragraph[bottom paragraph 3 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "center" })[
+#paragraph(spacing = { before = pt(20), after = pt(40) })[spaced paragraph 1 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "center" })[
+#paragraph[long paragraph 1 of the page.]
+
+#paragraph[long paragraph 2 of the page.]
+
+#paragraph[long paragraph 3 of the page.]
+
+#paragraph[long paragraph 4 of the page.]
+
+#paragraph[long paragraph 5 of the page.]
+
+#paragraph[long paragraph 6 of the page.]
+
+#paragraph[long paragraph 7 of the page.]
+
+#paragraph[long paragraph 8 of the page.]
+
+#paragraph[long paragraph 9 of the page.]
+
+#paragraph[long paragraph 10 of the page.]
+
+#paragraph[long paragraph 11 of the page.]
+
+#paragraph[long paragraph 12 of the page.]
+
+#paragraph[long paragraph 13 of the page.]
+
+#paragraph[long paragraph 14 of the page.]
+
+#paragraph[long paragraph 15 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "center" })[
+#paragraph[noted text#footnote[A note.] here.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "bottom" })[
+| A | B |
+| --- | --- |
+| 1 | 2 |
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "center" })[
+# Heading
+
+Text below the heading.
+
+- one
+- two
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "top" })[
+#paragraph(spacing = { before = pt(20), after = pt(40) })[at top paragraph 1 of the page.]
+]
+
+#section(start = "next_page", properties = { vertical_alignment = "bottom" })[
+#paragraph(spacing = { before = pt(20), after = pt(40) })[at foot paragraph 1 of the page.]
+]
+
