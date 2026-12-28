@@ -77,8 +77,8 @@ pub(super) fn write(
             } else {
                 None
             };
-            write_structured_item(
-                &mut output,
+            output.push_str(&write_structured_item(
+                list,
                 item,
                 item_level,
                 layout,
@@ -89,7 +89,7 @@ pub(super) fn write(
                 },
                 styles,
                 state,
-            )?;
+            )?);
             continue;
         }
         let (mut inline, nested) = split_item_children(&item.children);
@@ -176,14 +176,15 @@ struct StructuredMarker<'properties> {
     checkbox: &'properties crate::model::Properties,
 }
 fn write_structured_item(
-    output: &mut String,
+    list: &Element,
     item: &Element,
     level: u8,
     layout: ListLayout,
     marker: StructuredMarker<'_>,
     styles: &Styles<'_>,
     state: &mut DocumentState,
-) -> Result<(), Error> {
+) -> Result<String, Error> {
+    let mut output = String::new();
     use crate::model::{Properties, Unit, Value};
     let StructuredMarker {
         identifier,
@@ -237,6 +238,9 @@ fn write_structured_item(
                         unit: Unit::Point,
                     });
             }
+            for owner in [item, list] {
+                crate::properties::inherit_list_spacing(&mut attributes, &owner.attributes);
+            }
             if layout.drops_spacing_before {
                 let nested = crate::properties::object(&attributes, "spacing");
                 let is_stated = nested.is_some_and(|spacing| {
@@ -282,11 +286,12 @@ fn write_structured_item(
         if let Content::Element(nested) = child
             && matches!(nested.kind, ElementKind::List | ElementKind::OrderedList)
         {
-            write_units(&mut pending, output, state)?;
+            write_units(&mut pending, &mut output, state)?;
             output.push_str(&write(nested, level + 1, styles, state)?);
         } else {
             pending.push(child.clone());
         }
     }
-    write_units(&mut pending, output, state)
+    write_units(&mut pending, &mut output, state)?;
+    Ok(output)
 }

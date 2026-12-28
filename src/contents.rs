@@ -1,6 +1,7 @@
 //! The table of contents, which becomes one paragraph for each heading before any
 //! output is made. Its page numbers are those of the layout.
 use crate::{
+    formatting::StyleResolver,
     layout::{DocumentTextPlan, HeadingNumbers, PageGeometry},
     model::{Content, Document, Element, ElementKind, Properties, Section, Unit, Value},
     properties::{boolean, number, object, text},
@@ -77,6 +78,7 @@ pub(crate) fn resolve<'document>(
             warnings: Vec::new(),
         };
     }
+    let leaders = (1..=9).map(|level| leader(document, level)).collect();
     let mut document = document.clone();
     let mut headings = Vec::new();
     let mut numbers = HeadingNumbers::default();
@@ -103,6 +105,7 @@ pub(crate) fn resolve<'document>(
     let slots = document.layouts.iter().flat_map(|layout| &layout.slots);
     let filling = Filling {
         headings: &headings,
+        leaders,
         pages,
         slots: slots
             .map(|slot| (slot.name.clone(), slot.properties.clone()))
@@ -131,6 +134,30 @@ pub(crate) fn resolve<'document>(
         document: Cow::Owned(document),
         warnings,
     }
+}
+
+/// The leader of the last right tab stop that a style for entries has, or else dots.
+fn leader(document: &Document, level: usize) -> Value {
+    let style = StyleResolver::new(document).resolve_style(&format!("TOC{level}"));
+    let is_right = |stop: &&Properties| {
+        let alignment = ["alignment", "align"].map(|name| text(stop, name));
+        stop.contains_key("right") || alignment.iter().any(|name| name == "right")
+    };
+    let stops = match style.paragraph.get("tabs") {
+        Some(Value::Array(stops)) => &stops[..],
+        Some(stop) => std::slice::from_ref(stop),
+        None => &[],
+    };
+    let mut stops = stops.iter().filter_map(|stop| match stop {
+        Value::Object(stop) => Some(stop),
+        _ => None,
+    });
+    let leader = stops.rfind(is_right).map(|stop| text(stop, "leader"));
+    Value::String(match leader {
+        Some(leader) if leader.is_empty() => "none".into(),
+        Some(leader) => leader,
+        None => "dot".into(),
+    })
 }
 
 /// The pages on which the layout has placed the headings.
@@ -218,6 +245,8 @@ struct Place {
 
 struct Filling<'scope> {
     headings: &'scope [Heading],
+    /// What leads to the page number of an entry of each level.
+    leaders: Vec<Value>,
     pages: &'scope Pages,
     slots: Vec<(String, Properties)>,
 }
@@ -317,7 +346,8 @@ impl Filling<'_> {
         let mut edge = stop(place.width, "right");
         // PowerPoint draws no dots before a tab stop.
         if !place.on_slide {
-            edge.insert("leader".into(), Value::String("dot".into()));
+            let leader = self.leaders[heading.level.min(9) - 1].clone();
+            edge.insert("leader".into(), leader);
         }
         stops.push(Value::Object(edge));
         children.extend(heading.content.iter().cloned());

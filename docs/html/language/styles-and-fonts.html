@@ -231,7 +231,7 @@ conditional styles, and layout remain later work.</p>
 <code>autofit</code>, or <code>fixed</code>. The obsolete <code>cell_padding</code> field is invalid; cell padding
 intent is recorded as <code>cell.margin</code>.</p>
 <p><code>cell</code> is a property object for shared cell formatting. It normalizes every
-<code>margin</code> entry as a length, <code>fill</code> as a color, and <code>no_wrap</code> as a boolean.
+<code>margin</code> entry as a length, <code>fill</code> as a color, <code>opacity</code> as the percentage of the fill, and <code>no_wrap</code> as a boolean.
 <code>alignment</code> uses paragraph values. <code>vertical_alignment</code> accepts <code>top</code>, <code>center</code>,
 <code>middle</code>, or <code>bottom</code>, with <code>middle</code> normalized to <code>center</code>. <code>text_direction</code>
 accepts <code>ltr</code>, <code>rtl</code>, <code>tb_rl</code>, or <code>bt_lr</code>, representing left-to-right,
@@ -593,7 +593,7 @@ The `table` object normalizes `width`, `indent`, and `cell_spacing` as lengths;
 intent is recorded as `cell.margin`.
 
 `cell` is a property object for shared cell formatting. It normalizes every
-`margin` entry as a length, `fill` as a color, and `no_wrap` as a boolean.
+`margin` entry as a length, `fill` as a color, `opacity` as the percentage of the fill, and `no_wrap` as a boolean.
 `alignment` uses paragraph values. `vertical_alignment` accepts `top`, `center`,
 `middle`, or `bottom`, with `middle` normalized to `center`. `text_direction`
 accepts `ltr`, `rtl`, `tb_rl`, or `bt_lr`, representing left-to-right,

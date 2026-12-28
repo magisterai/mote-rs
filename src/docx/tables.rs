@@ -13,6 +13,7 @@ use crate::{
     model::{Content, Element, ElementKind, Properties, Unit, Value},
     properties as property_values, tables,
 };
+pub(super) use properties::shaded;
 pub(super) use styles::write as write_style;
 
 pub(super) fn write(
@@ -23,7 +24,7 @@ pub(super) fn write(
     let grid = tables::grid(table).map_err(Error::InvalidValue)?;
     let attributes = &table.attributes;
     let defaults = property_values::object(attributes, "cell")
-        .cloned()
+        .map(tables::with_fill_opacity)
         .unwrap_or_default();
     let table_style =
         tables::styles::resolved(styles.document, &property_values::text(attributes, "style"));
@@ -138,7 +139,10 @@ pub(super) fn write(
             let attributes = cell
                 .as_ref()
                 .filter(|cell| !cell.continuation)
-                .map(|cell| tables::cell_defaults(&cell.element.attributes, &defaults, true))
+                .map(|cell| {
+                    let own = tables::with_fill_opacity(&cell.element.attributes);
+                    tables::cell_defaults(&own, &defaults, true)
+                })
                 .unwrap_or_default();
             let width = attributes
                 .get("width")
@@ -168,15 +172,17 @@ pub(super) fn write(
             }
             output.push_str(&properties::cell(&attributes)?);
             output.push_str("</w:tcPr>");
+            let formatting = cell
+                .as_ref()
+                .map(|cell| {
+                    let (element, row) = (&cell.element, cell.origin_row);
+                    let rows = grid.rows.len();
+                    let text = tables::styles::text(styles.document, table, element, row, rows);
+                    self::styles::text_formatting(text, styles)
+                })
+                .transpose()?
+                .unwrap_or_default();
             if let Some(cell) = cell.as_ref().filter(|cell| !cell.continuation) {
-                let text = tables::styles::text(
-                    styles.document,
-                    table,
-                    &cell.element,
-                    cell.origin_row,
-                    grid.rows.len(),
-                );
-                let formatting = self::styles::text_formatting(text, styles)?;
                 let previous = std::mem::replace(&mut state.resources.active_text, formatting);
                 state.table_cell_depth += 1;
                 let picture_width = state.resources.picture_width;
@@ -195,9 +201,10 @@ pub(super) fn write(
                     output.push_str(sections::CLOSING_PARAGRAPH);
                 }
             } else {
-                output.push_str(
-                    "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\"/></w:pPr></w:p>",
-                );
+                let mark = super::numbering::marker_format(&formatting, styles)?;
+                output.push_str(&format!(
+                    r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0"/>{mark}</w:pPr></w:p>"#
+                ));
             }
             output.push_str("</w:tc>");
         }

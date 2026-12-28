@@ -218,6 +218,7 @@ An empty alignment falls through to `align`, then to left alignment; an empty
 leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
 DOCX aligns a stop left where Word does not define its alignment, and omits a
 leader that Word does not define, each with a warning.
+The stops of a paragraph or a style replace those of the style that it takes or extends.
 A `tabs` value supplied through `properties` is retained as supplied.
 
 ```mote
@@ -233,16 +234,18 @@ is a position setting; this example does not insert a tab character.
 ## 6. Heading numbering
 
 A heading's `numbering` object accepts `enabled` and `restart` booleans, an `id`
-for sequence identity, a `separator` string, a positive integer `start`, and
-`format`. Identifiers and separators convert any supplied value to its text
-representation. `label` and `prefix` are also retained as text metadata; they
+for sequence identity, `separator` and `ending` strings, a positive integer `start`,
+and `format`. Identifiers, separators and endings convert any supplied value to its
+text representation. `label` and `prefix` are also retained as text metadata; they
 do not create heading labels during evaluation.
 The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 `upper_roman`. Extra fields remain unchanged.
 
 `enabled` requests numbering, `start` supplies an initial counter, `restart`
 requests a fresh sequence, and `id` identifies shared sequence intent. The
-separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+separator joins hierarchical levels, and is a period unless another is stated.
+`ending` follows the last level and is the separator if omitted, so that
+`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote
@@ -265,8 +268,9 @@ Sequence continuation also has output-specific scope.
 
 List `indent` accepts non-negative `left`, `hanging`, and `level` lengths. Here
 `indent.level` is additional distance per nesting level; the outer `level` is an
-integer nesting level. List spacing accepts the shared spacing fields. Paged
-list layout uses `after`; additional fields have presentation scope. `tight`
+integer nesting level. The `left` of a list is that of its first level, and the `left`
+of an item is its own, on a slide as on a page. List spacing accepts the shared
+spacing fields: `line` and `before` apply to each item, and `after` follows it. `tight`
 requests zero after-spacing; an explicit `spacing.after` overrides that request.
 
 An `item` accepts `style`, `marker`, `level`, `tight`, `indent`, `spacing`,

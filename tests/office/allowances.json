@@ -503,6 +503,15 @@
     "unmatched": 0,
     "vertical": 0.4
   },
+  "probes/contents-without-leaders": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/core-font-widths": {
     "divided": 0,
     "horizontal": 0.0,
@@ -736,6 +745,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/list-line-spacing": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
   },
   "probes/lists-in-tables": {
     "divided": 0,
@@ -1097,6 +1115,15 @@
     "unmatched": 0,
     "vertical": 0.1
   },
+  "probes/powerpoint-list-levels": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-list-markers": {
     "divided": 0,
     "horizontal": 0.0,
@@ -1168,6 +1195,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/powerpoint-table-fill-opacity": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/powerpoint-table-inside-lines": {
     "divided": 0,
@@ -1394,6 +1430,24 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/table-empty-cells": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/table-fill-opacity": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/table-footnotes": {
     "divided": 0,
     "horizontal": 0.2,
@@ -1537,6 +1591,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/tabs-of-styles": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/text-effects": {
     "divided": 0,

@@ -263,40 +263,60 @@ fn spacing(properties: &Properties) -> Result<String, Error> {
     if let Some(value) =
         values::first(spacing, &["line", "line_spacing"]).or_else(|| properties.get("line_spacing"))
     {
-        let (line, rule) = if let Value::Object(line) = value {
-            check_attributes(line, &["rule", "value"], "spacing.line");
-            let rule = line.get("rule").map(Value::to_text).unwrap_or_default();
-            let value = line
-                .get("value")
-                .ok_or_else(|| Error::InvalidValue("line spacing requires a value".into()))?;
-            match rule.as_str() {
-                "multiple" => {
-                    let multiple = values::number(value)?;
-                    if multiple <= 0.0 {
-                        return Err(Error::InvalidValue(
-                            "line spacing multiple must be positive".into(),
-                        ));
-                    }
-                    (values::rounded(multiple * 240.0)?, "auto")
-                }
-                "exact" => (values::twips(value)?, "exact"),
-                "at_least" => (values::twips(value)?, "atLeast"),
-                _ => {
-                    return Err(Error::InvalidValue(format!(
-                        "invalid line spacing rule {rule:?}"
-                    )));
-                }
-            }
-        } else {
-            (values::twips(value)?, "exact")
-        };
-        attributes.push_str(&format!(" w:line=\"{line}\" w:lineRule=\"{rule}\""));
+        attributes.push_str(&Line::from_value(value)?.attributes());
     }
     Ok(if attributes.is_empty() {
         String::new()
     } else {
         format!("<w:spacing{attributes}/>")
     })
+}
+
+/// The spacing of the lines of a paragraph.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct Line {
+    value: i64,
+    rule: &'static str,
+}
+
+impl Line {
+    pub fn from_value(value: &Value) -> Result<Self, Error> {
+        let Value::Object(line) = value else {
+            let value = values::twips(value)?;
+            return Ok(Self {
+                value,
+                rule: "exact",
+            });
+        };
+        check_attributes(line, &["rule", "value"], "spacing.line");
+        let rule = line.get("rule").map(Value::to_text).unwrap_or_default();
+        let value = line
+            .get("value")
+            .ok_or_else(|| Error::InvalidValue("line spacing requires a value".into()))?;
+        let (value, rule) = match rule.as_str() {
+            "multiple" => {
+                let multiple = values::number(value)?;
+                if multiple <= 0.0 {
+                    return Err(Error::InvalidValue(
+                        "line spacing multiple must be positive".into(),
+                    ));
+                }
+                (values::rounded(multiple * 240.0)?, "auto")
+            }
+            "exact" => (values::twips(value)?, "exact"),
+            "at_least" => (values::twips(value)?, "atLeast"),
+            _ => {
+                return Err(Error::InvalidValue(format!(
+                    "invalid line spacing rule {rule:?}"
+                )));
+            }
+        };
+        Ok(Self { value, rule })
+    }
+
+    pub fn attributes(self) -> String {
+        format!(" w:line=\"{}\" w:lineRule=\"{}\"", self.value, self.rule)
+    }
 }
 
 fn borders(value: &Value) -> Result<String, Error> {
@@ -377,7 +397,8 @@ fn borders(value: &Value) -> Result<String, Error> {
     })
 }
 
-fn tabs(value: &Value) -> Result<String, Error> {
+/// The tab stops that a value states.
+pub(super) fn tab_stops(value: &Value) -> Result<Vec<Properties>, Error> {
     let mut stops = Vec::new();
     match value {
         Value::Object(properties) if properties.len() == 1 => {
@@ -399,8 +420,19 @@ fn tabs(value: &Value) -> Result<String, Error> {
             ));
         }
     }
+    Ok(stops)
+}
+
+/// The place of a tab stop in twentieths of a point.
+pub(super) fn tab_position(stop: &Properties) -> Result<i64, Error> {
+    let position = values::first(stop, &["position", "pos", "right", "left", "center"])
+        .ok_or_else(|| Error::InvalidValue("tab stop requires a position".into()))?;
+    values::twips(position)
+}
+
+fn tabs(value: &Value) -> Result<String, Error> {
     let mut result = String::new();
-    for stop in stops {
+    for stop in tab_stops(value)? {
         check_attributes(
             &stop,
             &[
@@ -415,14 +447,13 @@ fn tabs(value: &Value) -> Result<String, Error> {
             ],
             "tabs",
         );
-        let position = values::first(&stop, &["position", "pos", "right", "left", "center"])
-            .ok_or_else(|| Error::InvalidValue("tab stop requires a position".into()))?;
+        let position = tab_position(&stop)?;
         let alignment =
             values::first_text(&stop, &["alignment", "align"]).unwrap_or_else(|| "left".into());
         result.push_str(&format!(
             "<w:tab w:val=\"{}\" w:pos=\"{}\"",
             values::tab_alignment(&alignment),
-            values::twips(position)?
+            position
         ));
         if let Some(leader) =
             values::first_text(&stop, &["leader"]).and_then(|leader| values::tab_leader(&leader))

@@ -230,7 +230,7 @@ The `table` object normalizes `width`, `indent`, and `cell_spacing` as lengths;
 intent is recorded as `cell.margin`.
 
 `cell` is a property object for shared cell formatting. It normalizes every
-`margin` entry as a length, `fill` as a color, and `no_wrap` as a boolean.
+`margin` entry as a length, `fill` as a color, `opacity` as the percentage of the fill, and `no_wrap` as a boolean.
 `alignment` uses paragraph values. `vertical_alignment` accepts `top`, `center`,
 `middle`, or `bottom`, with `middle` normalized to `center`. `text_direction`
 accepts `ltr`, `rtl`, `tb_rl`, or `bt_lr`, representing left-to-right,

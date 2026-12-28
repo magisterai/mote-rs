@@ -25,7 +25,7 @@ pub(super) fn write_caption(
     attributes
         .entry("style".into())
         .or_insert(Value::String("Caption".into()));
-    let mut output = paragraphs::opening(&attributes, styles, None, &mut state.resources)?;
+    let mut output = paragraphs::opening(&attributes, styles, None, false, &mut state.resources)?;
     let bookmarks = state.resources.pending_bookmarks.clone();
     let (opening, identifiers) = references::start_pending(&mut state.resources)?;
     output.push_str(&opening);

@@ -1,0 +1,62 @@
+{
+  "package_sha256": "b77e2343763f5967b4dc8b731e1c33695d951ca4b61b400b723c183aee03310e",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "1 First heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 82.32,
+          "text": "1",
+          "x": 533.88
+        },
+        {
+          "baseline": 104.88,
+          "text": "1.1 Second heading ------------------------------------------------------------------------------------------- 1",
+          "x": 92.0
+        },
+        {
+          "baseline": 127.44,
+          "text": "1.1.1 Third heading .......................................................................................................... 1",
+          "x": 94.0
+        },
+        {
+          "baseline": 146.88,
+          "text": "2 Last heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 146.88,
+          "text": "1",
+          "x": 533.88
+        },
+        {
+          "baseline": 174.24,
+          "text": "1 First heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 198.72,
+          "text": "1.1 Second heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 221.04,
+          "text": "1.1.1 Third heading",
+          "x": 72.0
+        },
+        {
+          "baseline": 246.72,
+          "text": "2 Last heading",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -50,7 +50,7 @@ pub(in crate::docx) fn write(
     output.push_str(&run(&text, &declaration.properties, styles)?);
     output.push_str(&properties::wrap("tblPr", table_properties(&attributes)?));
     let mut cell = property_values::object(&attributes, "cell")
-        .cloned()
+        .map(crate::tables::with_fill_opacity)
         .unwrap_or_default();
     cell.remove("margin");
     output.push_str(&properties::wrap("tcPr", properties::cell(&cell)?));
@@ -131,6 +131,7 @@ fn conditional(
             [
                 "borders",
                 "fill",
+                "opacity",
                 "margin",
                 "no_wrap",
                 "text_direction",
@@ -143,6 +144,7 @@ fn conditional(
     if let Some(nested) = property_values::object(region, "cell") {
         cell.extend(nested.clone());
     }
+    let cell = crate::tables::with_fill_opacity(&cell);
     contents.push_str(&properties::wrap("tcPr", properties::cell(&cell)?));
     Ok(if contents.is_empty() {
         contents

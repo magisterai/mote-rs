@@ -393,26 +393,32 @@ fn resolve_list(
         }
         attributes.extend(element.attributes.clone());
         attributes.extend(item.attributes.clone());
-        attributes.entry("indent".into()).or_insert_with(|| {
+        let stated = [
+            object(defaults, "list"),
+            Some(&element.attributes),
+            Some(&item.attributes),
+        ];
+        let is_stated = |properties: &Properties| properties.contains_key("indent");
+        if stated.into_iter().flatten().any(is_stated) || !is_stated(defaults) {
             // The marker of the first level lies at the edge of the text of a
             // slide. The themes of PowerPoint leave a bullet as much room.
-            let (left, hanging, step) = if styles.shape_of_document {
-                let list = ListGeometry::default();
-                (list.left, list.hanging, list.level_indent)
-            } else if ordered {
-                (26.0, 26.0, 27.0)
-            } else {
-                (18.0, 18.0, 27.0)
-            };
-            let length = |value| Value::Length {
-                value,
-                unit: Unit::Point,
-            };
-            Value::Object(Properties::from([
-                ("left".into(), length(left + level as f64 * step)),
-                ("hanging".into(), length(hanging)),
-            ]))
-        });
+            let room = if ordered { 26.0 } else { 18.0 };
+            let mut geometry = ListGeometry::default();
+            if !styles.shape_of_document {
+                (geometry.left, geometry.hanging) = (room, room);
+                geometry.level_indent = 27.0;
+            }
+            for properties in stated.into_iter().flatten() {
+                geometry = geometry.apply(properties);
+            }
+            let geometry = geometry.item(&item.attributes, level);
+            let mut indent = object(&attributes, "indent").cloned().unwrap_or_default();
+            for (name, value) in [("left", geometry.left), ("hanging", geometry.hanging)] {
+                let unit = Unit::Point;
+                indent.insert(name.into(), Value::Length { value, unit });
+            }
+            attributes.insert("indent".into(), Value::Object(indent));
+        }
         let children: Vec<_> = item
             .children
             .iter()

@@ -1,0 +1,9 @@
+#document(page = { size = "letter" })
+
+#style "Faint" (type = "table", table = { first_row = { fill = "#003366", text = { color = "#ffffff" } }, banding = { rows = true, odd = { fill = "#336699", opacity = 40 } } })
+
+#table(style = "Faint")[
+#row[#cell[Head] #cell[Head]]
+#row[#cell[Faint band] #cell(fill = "#cc0000")[Own colour]]
+#row[#cell(fill = "#cc0000", opacity = 25)[Faint colour] #cell[Plain]]
+]

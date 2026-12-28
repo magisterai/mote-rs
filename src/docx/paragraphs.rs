@@ -51,7 +51,16 @@ fn write_content(
     let mut attributes = attributes.clone();
     let first = attributes.remove(crate::contents::FIRST);
     let last = attributes.remove(crate::contents::LAST);
-    let mut paragraph = opening(&attributes, styles, numbering_reference, resources)?;
+    let is_empty = children
+        .iter()
+        .all(|child| matches!(child, Content::Text(text) if text.is_empty()));
+    let mut paragraph = opening(
+        &attributes,
+        styles,
+        numbering_reference,
+        is_empty,
+        resources,
+    )?;
     if let Some(levels) = first {
         paragraph.push_str(&format!(
             concat!(
@@ -81,10 +90,13 @@ fn write_content(
     Ok(paragraph)
 }
 
+/// The beginning of a paragraph. The mark at its end gives an empty one its height, and a list its
+/// number, so that it has the format of the text there.
 pub(super) fn opening(
     attributes: &Properties,
     styles: &Styles<'_>,
     numbering_reference: Option<(usize, u8)>,
+    is_empty: bool,
     resources: &mut super::resources::Resources,
 ) -> Result<String, Error> {
     let mut attributes = attributes.clone();
@@ -92,11 +104,12 @@ pub(super) fn opening(
         resources.warnings.push(format!("paragraph.{field} is retained but has no editable paragraph effect; use an inline span or a named style"));
     }
     let mut properties = paragraph_properties::children();
-    if let Some(name) = attributes
+    let style = attributes
         .remove("style")
         .map(|value| value.to_text())
-        .filter(|name| !name.is_empty())
-        && let Some(identifier) = styles.reference(&name, "style")
+        .filter(|name| !name.is_empty());
+    if let Some(name) = &style
+        && let Some(identifier) = styles.reference(name, "style")
     {
         properties.push(format!(
             "<w:pStyle w:val=\"{}\"/>",
@@ -105,8 +118,11 @@ pub(super) fn opening(
     }
     if let Some((identifier, level)) = numbering_reference {
         properties.push(numbering::paragraph_reference(identifier, level));
+    }
+    if numbering_reference.is_some() || is_empty {
         properties.push(numbering::marker_format(&resources.active_text, styles)?);
     }
+    styles.replace_tabs(&mut attributes, style.as_deref().unwrap_or("Normal"));
     paragraph_properties::collect(&attributes, &mut properties)?;
     let properties = properties.write();
     let mut paragraph = String::from("<w:p>");

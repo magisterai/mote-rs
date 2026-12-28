@@ -72,6 +72,33 @@ pub(crate) fn merge(target: &mut Properties, source: &Properties) {
     }
 }
 
+/// The spacing `before` or `after` paragraphs or of their `line`, which has two spellings.
+fn spacing<'value>(properties: &'value Properties, name: &str) -> Option<&'value Value> {
+    let long = match name {
+        "line" => "line_spacing".into(),
+        _ => format!("spacing_{name}"),
+    };
+    let nested = object(properties, "spacing");
+    nested
+        .and_then(|spacing| spacing.get(name).or_else(|| spacing.get(&long)))
+        .or_else(|| properties.get(&long))
+}
+
+/// Takes the spacing before the items of a list and that of their lines from the list, or from
+/// an item for its paragraphs, where they state none.
+pub(crate) fn inherit_list_spacing(properties: &mut Properties, list: &Properties) {
+    for name in ["before", "line"] {
+        if spacing(properties, name).is_none()
+            && let Some(value) = spacing(list, name)
+        {
+            let own = properties.entry("spacing".into());
+            if let Value::Object(own) = own.or_insert_with(|| Value::Object(Properties::new())) {
+                own.insert(name.into(), value.clone());
+            }
+        }
+    }
+}
+
 /// The underline styles of the language, with the name of each in the editable
 /// formats.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

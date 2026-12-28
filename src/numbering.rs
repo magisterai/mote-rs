@@ -1,5 +1,5 @@
 //! The numbers and the bullets of lists.
-use crate::model::Properties;
+use crate::model::{Properties, Value};
 
 /// The bullet of an item, which it or its list states. The signs and the
 /// numbers of Markdown stand for the usual disc.
@@ -87,4 +87,11 @@ pub(crate) fn format_counter(number: u64, format: &str) -> Result<String, &'stat
         text.make_ascii_lowercase();
     }
     Ok(text)
+}
+
+/// What follows the last part of the number of a heading: the separator, unless it is stated.
+pub(crate) fn ending(numbering: &Properties, separator: &str) -> String {
+    numbering
+        .get("ending")
+        .map_or_else(|| separator.into(), Value::to_text)
 }

@@ -1,4 +1,4 @@
-use super::{Error, check_attributes, values};
+use super::{Error, check_attributes, paragraph_properties::Line, values};
 use crate::model::Properties;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -6,7 +6,9 @@ pub(super) struct ListLayout {
     pub left: i64,
     pub level_indent: i64,
     pub hanging: i64,
+    pub spacing_before: Option<i64>,
     pub spacing_after: i64,
+    pub line: Option<Line>,
     /// Whether the space that the style gives paragraphs before them is taken back.
     pub drops_spacing_before: bool,
 }
@@ -17,7 +19,9 @@ impl ListLayout {
             left: 720,
             level_indent: 360,
             hanging: 360,
+            spacing_before: None,
             spacing_after: 40,
+            line: None,
             drops_spacing_before: false,
         }
         .apply(attributes)
@@ -73,9 +77,15 @@ impl ListLayout {
         }
         if let Some(spacing) = attributes.get("spacing") {
             let spacing = values::object(spacing)?;
-            check_attributes(spacing, &["after", "before"], "list.spacing");
+            check_attributes(spacing, &["after", "before", "line"], "list.spacing");
             if let Some(after) = spacing.get("after") {
                 self.spacing_after = values::twips(after)?;
+            }
+            if let Some(before) = spacing.get("before") {
+                self.spacing_before = Some(values::twips(before)?);
+            }
+            if let Some(line) = spacing.get("line") {
+                self.line = Some(Line::from_value(line)?);
             }
         }
         Ok(self)
@@ -83,12 +93,16 @@ impl ListLayout {
 
     /// The spacing of the items.
     pub fn spacing(self) -> String {
-        let before = if self.drops_spacing_before {
-            " w:before=\"0\""
-        } else {
-            ""
-        };
-        format!("<w:spacing{before} w:after=\"{}\"/>", self.spacing_after)
+        let before = self
+            .spacing_before
+            .or(self.drops_spacing_before.then_some(0))
+            .map(|before| format!(" w:before=\"{before}\""))
+            .unwrap_or_default();
+        let line = self.line.map(Line::attributes).unwrap_or_default();
+        format!(
+            "<w:spacing{before} w:after=\"{}\"{line}/>",
+            self.spacing_after
+        )
     }
 
     pub fn collect_paragraph_properties(self, children: &mut crate::xml::OrderedChildren) {

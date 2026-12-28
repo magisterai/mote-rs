@@ -103,6 +103,26 @@ pub(crate) fn grid(table: &Element) -> Result<TableGrid, String> {
         column_count,
     })
 }
+/// The opacity of the fill of a cell from 0 to 255.
+pub(crate) fn fill_alpha(properties: &Properties) -> u8 {
+    property_values::number(properties, FILL_OPACITY).map_or(255, crate::text_effects::alpha)
+}
+
+/// The opacity of the fill of a cell, apart from that of its text.
+pub(crate) const FILL_OPACITY: &str = "fill_opacity";
+
+/// The properties of a cell with the opacity of its fill by its own name. A fill without one is
+/// opaque, whatever it takes the place of.
+pub(crate) fn with_fill_opacity(properties: &Properties) -> Properties {
+    let mut properties = properties.clone();
+    let is_filled = properties.contains_key("fill");
+    let opacity = properties.remove("opacity");
+    if let Some(opacity) = opacity.or(is_filled.then_some(Value::Number(100.0))) {
+        properties.insert(FILL_OPACITY.into(), opacity);
+    }
+    properties
+}
+
 pub(crate) fn cell_defaults(
     actual: &Properties,
     defaults: &Properties,

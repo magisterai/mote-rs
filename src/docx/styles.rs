@@ -7,7 +7,7 @@ use super::{
 use crate::{
     contents,
     formatting::{ResolutionIssue, StyleResolver},
-    model::{Document, Properties, StyleDeclaration, StyleKind, Value, normalize_style_name},
+    model::{Document, Properties, StyleDeclaration, StyleKind, Unit, Value, normalize_style_name},
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -116,6 +116,44 @@ impl<'document> Styles<'document> {
                 .or_else(|| spacing.get("spacing_before"))
         });
         stated.is_some_and(|before| values::twips(before).is_ok_and(|before| before > 0))
+    }
+
+    /// Clears the tab stops of a style where others are stated in their place, since Word adds
+    /// those to the ones that it has.
+    pub fn replace_tabs(&self, properties: &mut Properties, style: &str) {
+        let positions = |value: &Value| -> Vec<i64> {
+            let stops = paragraph_properties::tab_stops(value).unwrap_or_default();
+            let position = |stop| paragraph_properties::tab_position(stop).ok();
+            stops.iter().filter_map(position).collect()
+        };
+        let Some(own) = properties.get("tabs") else {
+            return;
+        };
+        // The styles that Word supplies are based on the common one.
+        let is_supplied = !style.is_empty() && !self.declared(style);
+        let style = if is_supplied { "Normal" } else { style };
+        let inherited = StyleResolver::new(self.document).resolve_style(style);
+        let mut cleared = inherited
+            .paragraph
+            .get("tabs")
+            .map(positions)
+            .unwrap_or_default();
+        let kept = positions(own);
+        cleared.retain(|position| !kept.contains(position));
+        if cleared.is_empty() {
+            return;
+        }
+        let mut stops = paragraph_properties::tab_stops(own).unwrap_or_default();
+        stops.extend(cleared.into_iter().map(|position| {
+            let value = position as f64 / 20.0;
+            let unit = Unit::Point;
+            Properties::from([
+                ("position".into(), Value::Length { value, unit }),
+                ("alignment".into(), Value::String("clear".into())),
+            ])
+        }));
+        let stops = stops.into_iter().map(Value::Object).collect();
+        properties.insert("tabs".into(), Value::Array(stops));
     }
 
     pub fn resolved_run(&self, name: &str) -> Result<Properties, Error> {
@@ -261,7 +299,9 @@ impl<'document> Styles<'document> {
                 "first_line_indent",
                 "hanging_indent",
             ]);
-            let properties = declaration_group(declaration, "paragraph", &paragraph_fields)?;
+            let mut properties = declaration_group(declaration, "paragraph", &paragraph_fields)?;
+            let parent = crate::properties::text(&declaration.properties, "based_on");
+            self.replace_tabs(&mut properties, &parent);
             let paragraph = paragraph_properties::write_declaration(&properties)?;
             if !paragraph.is_empty() {
                 result.push_str(&format!("<w:pPr>{paragraph}</w:pPr>"));

@@ -1,0 +1,21 @@
+#document(body = false, page = { size = "16:9" })
+
+#set list(indent = { left = pt(30), hanging = pt(20), level = pt(40) })
+
+#section[
+#box(position = { x = pt(60), y = pt(40), width = pt(400), height = pt(200) })[
+- The first level
+  - The second level
+    - The third level
+- The first level again
+]
+#box(position = { x = pt(480), y = pt(40), width = pt(400), height = pt(200) })[
+#list(indent = { left = pt(20), hanging = pt(20) })[
+#item[The first level]
+#item(indent = { left = pt(90), hanging = pt(30) })[An item with an indent of its own]
+]
+
+1. A numbered item
+   1. A numbered item within it
+]
+]

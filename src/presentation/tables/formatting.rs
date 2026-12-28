@@ -13,6 +13,7 @@ const CELL_FIELDS: &[&str] = &[
     "style",
     "width",
     "fill",
+    crate::tables::FILL_OPACITY,
     "vertical_alignment",
     "alignment",
     "margin",
@@ -28,6 +29,7 @@ impl CellFormat {
     }
 
     fn apply(&mut self, properties: &Properties) {
+        let properties = crate::tables::with_fill_opacity(properties);
         for name in CELL_FIELDS {
             if let Some(value) = properties.get(*name) {
                 self.cell.insert((*name).into(), value.clone());

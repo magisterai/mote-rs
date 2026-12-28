@@ -1,0 +1,16 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (run = { font = "Arial", size = pt(11) })
+#style "TOC1" extends "Normal" (paragraph = { tabs = { { position = pt(400), alignment = "right" } } }, run = { bold = true })
+#style "TOC2" extends "Normal" (paragraph = { tabs = { { position = pt(400), alignment = "right", leader = "hyphen" } }, indent = { left = pt(20) } })
+#set heading(numbering = { enabled = true, ending = "" })
+
+#contents()
+
+# First heading
+
+## Second heading
+
+### Third heading
+
+# Last heading

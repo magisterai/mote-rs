@@ -1,0 +1,42 @@
+{
+  "package_sha256": "f6273708b83c834f0225a7e561ebcb83346a932637f8706e108e416d9a919ed1",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 80.64,
+          "text": "Head",
+          "x": 67.2
+        },
+        {
+          "baseline": 80.64,
+          "text": "Head",
+          "x": 317.2
+        },
+        {
+          "baseline": 147.36,
+          "text": "Faint band",
+          "x": 67.2
+        },
+        {
+          "baseline": 147.36,
+          "text": "Own colour",
+          "x": 317.2
+        },
+        {
+          "baseline": 213.84,
+          "text": "Faint colour",
+          "x": 67.2
+        },
+        {
+          "baseline": 213.84,
+          "text": "Half white",
+          "x": 317.2
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

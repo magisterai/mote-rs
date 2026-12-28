@@ -46,7 +46,7 @@ struct NumberingDefinition {
 #[derive(PartialEq, Eq)]
 enum DefinitionKind {
     List { layout: ListLayout, bullet: String },
-    Heading { separator: String },
+    Heading { separator: String, ending: String },
 }
 
 enum SequenceMode {
@@ -137,6 +137,7 @@ impl Numbering {
                 "id",
                 "format",
                 "separator",
+                "ending",
                 "start",
                 "restart",
                 "label",
@@ -166,9 +167,10 @@ impl Numbering {
             .map(Value::to_text)
             .filter(|text| !text.is_empty())
             .unwrap_or_else(|| ".".into());
+        let ending = crate::numbering::ending(numbering, &separator);
         let definition = self.definition_identifier(NumberingDefinition {
             format,
-            kind: DefinitionKind::Heading { separator },
+            kind: DefinitionKind::Heading { separator, ending },
         });
         let identity = numbering
             .get("id")
@@ -264,11 +266,11 @@ impl Numbering {
                         );
                         (label, properties)
                     }
-                    DefinitionKind::Heading { separator } => {
+                    DefinitionKind::Heading { separator, ending } => {
                         let parts: Vec<_> =
                             (1..=level + 1).map(|index| format!("%{index}")).collect();
                         (
-                            format!("{}{separator}", parts.join(separator)),
+                            format!("{}{ending}", parts.join(separator)),
                             "<w:ind w:left=\"0\" w:hanging=\"0\"/>".into(),
                         )
                     }

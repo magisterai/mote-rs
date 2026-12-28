@@ -192,6 +192,8 @@ impl Writer<'_, '_> {
         }
         output.push_str("</w:tcBorders>");
         if let Some(fill) = tables::fill(table, attributes, column, self.theme) {
+            let alpha = crate::tables::fill_alpha(attributes);
+            let fill = super::super::tables::shaded(&fill, alpha);
             output.push_str(&format!(
                 r#"<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>"#
             ));

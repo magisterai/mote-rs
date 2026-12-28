@@ -124,15 +124,32 @@ pub(super) fn row(attributes: &Properties) -> Result<String, Error> {
     }
     Ok(wrap("trPr", contents))
 }
+/// The color of a fill. Word has no opacity for the shading of a cell, so that the color is
+/// mixed with the white of the page.
+pub(in crate::docx) fn shaded(color: &str, alpha: u8) -> String {
+    if alpha == 255 {
+        return color.into();
+    }
+    crate::docx::diagnostics::ignore("cell", "opacity", "the fill is mixed with white in Word");
+    let channel = |index: usize| {
+        let channel = color.get(index..index + 2);
+        let channel = channel.and_then(|channel| u8::from_str_radix(channel, 16).ok());
+        let share = f64::from(alpha) / 255.0;
+        let mixed = f64::from(channel.unwrap_or(255)) * share + 255.0 * (1.0 - share);
+        format!("{:02X}", mixed.round() as u8)
+    };
+    [0, 2, 4].map(channel).concat()
+}
 pub(super) fn cell(attributes: &Properties) -> Result<String, Error> {
     let mut contents = String::new();
     if let Some(properties) = property_values::object(attributes, "borders") {
         contents.push_str(&borders("tcBorders", properties, false)?);
     }
     if let Some(fill) = attributes.get("fill") {
+        let color = values::color(fill)?;
         contents.push_str(&format!(
             "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"{}\"/>",
-            values::color(fill)?
+            shaded(&color, tables::fill_alpha(attributes))
         ));
     }
     if property_values::boolean(attributes, "no_wrap") {

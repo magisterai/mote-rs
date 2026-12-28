@@ -102,7 +102,7 @@ pub(super) fn opacity(value: Value, span: Span) -> Result<Value, Diagnostic> {
         )),
     }
 }
-fn percent(value: Value) -> Value {
+pub(super) fn percent(value: Value) -> Value {
     Value::String(value.to_text().trim().trim_end_matches('%').trim().into())
 }
 pub(super) fn position(value: Value, span: Span, owner: &str) -> Result<Value, Diagnostic> {

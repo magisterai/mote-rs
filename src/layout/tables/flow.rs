@@ -1,6 +1,5 @@
 use super::super::{
-    FlowCursor, HighlightRectangle, LineFrame, LinePlacement, PageGeometry, PageOperation,
-    TextPage,
+    FlowCursor, LineFrame, LinePlacement, PageGeometry, PageOperation, TextPage,
     document::{
         LeadingSpace, ensure_space, full_height, next_area, page_content_bottom, pass_block,
         place_leading,
@@ -536,14 +535,9 @@ fn place_cell<'plan>(
     let mut drawings: Vec<PlacedDrawing> = Vec::new();
     let [left, top, width, height] = bounds;
     if let Some(color) = super::super::style_values::color(&cell.attributes, "fill") {
+        let alpha = tables::fill_alpha(&cell.attributes);
         page.operations
-            .push(PageOperation::Rectangle(HighlightRectangle {
-                x: left,
-                top,
-                width,
-                height,
-                color,
-            }));
+            .push(PageOperation::area(bounds, color, alpha));
     }
     // A fragment that resumes at a row of a nested table shows the top border
     // of that row, for which the inset holds room below the margin of the cell.

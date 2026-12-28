@@ -242,6 +242,9 @@ pub(super) fn normalize_table_group(
                 (TableGroup::Region | TableGroup::Cell, "fill") => {
                     normalize_color(value, span, &name)?
                 }
+                (TableGroup::Region | TableGroup::Cell, "opacity") => {
+                    super::drawings::percent(value)
+                }
                 (TableGroup::Region | TableGroup::Cell, "margin") => {
                     attributes::normalize_length_map(value, span, &name)?
                 }

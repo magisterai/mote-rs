@@ -494,6 +494,9 @@ impl BlockBuilder<'_, '_, '_> {
                 };
                 let mut attributes = attributes.clone();
                 attributes.extend(unit_attributes);
+                for owner in [item, list] {
+                    crate::properties::inherit_list_spacing(&mut attributes, &owner.attributes);
+                }
                 let element = Element {
                     source_name: None,
                     source_location: None,

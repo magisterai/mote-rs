@@ -1,0 +1,82 @@
+{
+  "package_sha256": "94db5fa95296c90d2b74c8f3457f9fb04598b37680351fbc7e29d4b67d1c072b",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "A list states the spacing of its lines, which is not that of the paragraphs about it.",
+          "x": 72.0
+        },
+        {
+          "baseline": 110.4,
+          "text": "• The first item is long enough to take a second line, so that the space between two lines",
+          "x": 108.0
+        },
+        {
+          "baseline": 123.12,
+          "text": "of one item can be measured as well as that between items.",
+          "x": 108.0
+        },
+        {
+          "baseline": 138.96,
+          "text": "• The second item",
+          "x": 108.0
+        },
+        {
+          "baseline": 154.56,
+          "text": "• An item within it",
+          "x": 126.0
+        },
+        {
+          "baseline": 178.8,
+          "text": "• An item with lines of 20 points",
+          "x": 108.0
+        },
+        {
+          "baseline": 199.2,
+          "text": "• An item with a spacing of its own",
+          "x": 108.0
+        },
+        {
+          "baseline": 235.92,
+          "text": "• A paragraph within an item",
+          "x": 108.0
+        },
+        {
+          "baseline": 276.24,
+          "text": "Another paragraph within it",
+          "x": 108.0
+        },
+        {
+          "baseline": 290.4,
+          "text": "1. A numbered item",
+          "x": 108.0
+        },
+        {
+          "baseline": 312.72,
+          "text": "2. Another one",
+          "x": 108.0
+        },
+        {
+          "baseline": 339.36,
+          "text": "• An item in a cell Text in a cell",
+          "x": 114.24
+        },
+        {
+          "baseline": 354.96,
+          "text": "• Another one",
+          "x": 114.24
+        },
+        {
+          "baseline": 375.12,
+          "text": "The text goes on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -222,6 +222,7 @@ An empty alignment falls through to <code>align</code>, then to left alignment; 
 leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
 DOCX aligns a stop left where Word does not define its alignment, and omits a
 leader that Word does not define, each with a warning.
+The stops of a paragraph or a style replace those of the style that it takes or extends.
 A <code>tabs</code> value supplied through <code>properties</code> is retained as supplied.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>(
   border = { bottom = { style = &quot;single&quot;, width = pt(<span class="token-number">1</span>), color = &quot;#123&quot; } },
@@ -231,15 +232,17 @@ A <code>tabs</code> value supplied through <code>properties</code> is retained a
 is a position setting; this example does not insert a tab character.</p>
 <h2 id="6-heading-numbering">6. Heading numbering<a class="anchor" href="#6-heading-numbering" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>A heading's <code>numbering</code> object accepts <code>enabled</code> and <code>restart</code> booleans, an <code>id</code>
-for sequence identity, a <code>separator</code> string, a positive integer <code>start</code>, and
-<code>format</code>. Identifiers and separators convert any supplied value to its text
-representation. <code>label</code> and <code>prefix</code> are also retained as text metadata; they
+for sequence identity, <code>separator</code> and <code>ending</code> strings, a positive integer <code>start</code>,
+and <code>format</code>. Identifiers, separators and endings convert any supplied value to its
+text representation. <code>label</code> and <code>prefix</code> are also retained as text metadata; they
 do not create heading labels during evaluation.
 The formats are <code>decimal</code>, <code>lower_alpha</code>, <code>upper_alpha</code>, <code>lower_roman</code>, and
 <code>upper_roman</code>. Extra fields remain unchanged.</p>
 <p><code>enabled</code> requests numbering, <code>start</code> supplies an initial counter, <code>restart</code>
 requests a fresh sequence, and <code>id</code> identifies shared sequence intent. The
-separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+separator joins hierarchical levels, and is a period unless another is stated.
+<code>ending</code> follows the last level and is the separator if omitted, so that
+<code>ending = ""</code> numbers <code>3.1</code> in place of <code>3.1.</code>. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-number">2</span>, <span class="token-property">numbering</span> = { <span class="token-property">enabled</span> = <span class="token-constant">true</span>, <span class="token-property">id</span> = <span class="token-string">&quot;chapters&quot;</span>, <span class="token-property">format</span> = <span class="token-string">&quot;decimal&quot;</span>, <span class="token-property">separator</span> = <span class="token-string">&quot;.&quot;</span>, <span class="token-property">start</span> = <span class="token-number">1</span>, <span class="token-property">restart</span> = <span class="token-constant">false</span> })[Scope]</code></pre></div>
 <h2 id="7-list-and-item-attributes">7. List and item attributes<a class="anchor" href="#7-list-and-item-attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -255,8 +258,9 @@ marker and list-level paragraph style have presentation-specific output scope.
 Sequence continuation also has output-specific scope.</p>
 <p>List <code>indent</code> accepts non-negative <code>left</code>, <code>hanging</code>, and <code>level</code> lengths. Here
 <code>indent.level</code> is additional distance per nesting level; the outer <code>level</code> is an
-integer nesting level. List spacing accepts the shared spacing fields. Paged
-list layout uses <code>after</code>; additional fields have presentation scope. <code>tight</code>
+integer nesting level. The <code>left</code> of a list is that of its first level, and the <code>left</code>
+of an item is its own, on a slide as on a page. List spacing accepts the shared
+spacing fields: <code>line</code> and <code>before</code> apply to each item, and <code>after</code> follows it. <code>tight</code>
 requests zero after-spacing; an explicit <code>spacing.after</code> overrides that request.</p>
 <p>An <code>item</code> accepts <code>style</code>, <code>marker</code>, <code>level</code>, <code>tight</code>, <code>indent</code>, <code>spacing</code>,
 <code>checked</code>, <code>checkbox</code>, and <code>properties</code>. Item geometry overrides list defaults
@@ -561,6 +565,7 @@ An empty alignment falls through to `align`, then to left alignment; an empty
 leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
 DOCX aligns a stop left where Word does not define its alignment, and omits a
 leader that Word does not define, each with a warning.
+The stops of a paragraph or a style replace those of the style that it takes or extends.
 A `tabs` value supplied through `properties` is retained as supplied.
 
 ```mote
@@ -576,16 +581,18 @@ is a position setting; this example does not insert a tab character.
 ## 6. Heading numbering
 
 A heading's `numbering` object accepts `enabled` and `restart` booleans, an `id`
-for sequence identity, a `separator` string, a positive integer `start`, and
-`format`. Identifiers and separators convert any supplied value to its text
-representation. `label` and `prefix` are also retained as text metadata; they
+for sequence identity, `separator` and `ending` strings, a positive integer `start`,
+and `format`. Identifiers, separators and endings convert any supplied value to its
+text representation. `label` and `prefix` are also retained as text metadata; they
 do not create heading labels during evaluation.
 The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 `upper_roman`. Extra fields remain unchanged.
 
 `enabled` requests numbering, `start` supplies an initial counter, `restart`
 requests a fresh sequence, and `id` identifies shared sequence intent. The
-separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+separator joins hierarchical levels, and is a period unless another is stated.
+`ending` follows the last level and is the separator if omitted, so that
+`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote
@@ -608,8 +615,9 @@ Sequence continuation also has output-specific scope.
 
 List `indent` accepts non-negative `left`, `hanging`, and `level` lengths. Here
 `indent.level` is additional distance per nesting level; the outer `level` is an
-integer nesting level. List spacing accepts the shared spacing fields. Paged
-list layout uses `after`; additional fields have presentation scope. `tight`
+integer nesting level. The `left` of a list is that of its first level, and the `left`
+of an item is its own, on a slide as on a page. List spacing accepts the shared
+spacing fields: `line` and `before` apply to each item, and `after` follows it. `tight`
 requests zero after-spacing; an explicit `spacing.after` overrides that request.
 
 An `item` accepts `style`, `marker`, `level`, `tight`, `indent`, `spacing`,

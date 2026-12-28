@@ -63,6 +63,27 @@ pub enum PageOperation {
 }
 
 impl PageOperation {
+    /// An area of one color, which may show what lies behind it.
+    pub(crate) fn area([x, top, width, height]: [f64; 4], color: String, alpha: u8) -> Self {
+        if alpha == 255 {
+            return Self::Rectangle(HighlightRectangle {
+                x,
+                top,
+                width,
+                height,
+                color,
+            });
+        }
+        let (right, bottom) = (x + width, top + height);
+        Self::Path(PaintedPath {
+            points: vec![[x, top], [right, top], [right, bottom], [x, bottom]],
+            further: Vec::new(),
+            closed: true,
+            fill: Some(PathPaint::solid(color, alpha)),
+            stroke: None,
+        })
+    }
+
     /// The edges of what the operation paints, without the width of its lines.
     pub(crate) fn edges(&self, lines: &[super::PlacedTextLine]) -> Option<[f64; 4]> {
         let of_bounds =

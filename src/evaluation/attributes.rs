@@ -412,7 +412,7 @@ fn validate_named_argument(
                     Some(ArgumentType::String)
                 }
                 "width" => Some(ArgumentType::Length),
-                "colspan" | "rowspan" => Some(ArgumentType::NumberOrString),
+                "colspan" | "rowspan" | "opacity" => Some(ArgumentType::NumberOrString),
                 "fill" => Some(ArgumentType::Color),
                 "margin" | "borders" => Some(ArgumentType::Object),
                 "no_wrap" => Some(ArgumentType::Boolean),
@@ -706,7 +706,9 @@ fn normalize_numbering(value: Value, span: Span) -> Result<Value, Diagnostic> {
                     &property,
                     NUMBER_FORMATS,
                 )?,
-                "id" | "label" | "prefix" | "separator" => Value::String(value.to_text()),
+                "id" | "label" | "prefix" | "separator" | "ending" => {
+                    Value::String(value.to_text())
+                }
                 _ => value,
             };
             Ok((name, value))

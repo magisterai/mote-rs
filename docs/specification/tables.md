@@ -53,7 +53,9 @@ cell begins with a paragraph of `keep_with_next` stays with the next row, and th
 with the paragraph after the table.
 
 Cells accept nonnegative `width`, positive integer `colspan` and `rowspan`, and
-hexadecimal `fill`. Spans occupy logical grid columns and rows; following cells
+hexadecimal `fill`. `opacity` is that of the fill, a percentage from 0 to 100, and a fill
+that takes the place of another is opaque unless it states one. Word has none, so that
+DOCX mixes the fill with white and says so. Spans occupy logical grid columns and rows; following cells
 use the next available column. `alignment` selects left, center, right or justify
 text. `vertical_alignment` accepts top, center, middle or bottom; middle
 normalizes to center. `margin` has top, right, bottom and left lengths; the older

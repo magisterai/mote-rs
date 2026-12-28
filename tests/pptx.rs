@@ -558,3 +558,34 @@ fn the_bands_of_a_table_begin_behind_its_first_row() {
         .collect();
     assert_eq!(fills, ["111111", "222222", "333333", "222222"]);
 }
+
+#[test]
+fn the_fill_of_a_cell_may_show_what_lies_behind_it() {
+    let source = concat!(
+        "#document(body = false)\n\n#section[\n#table(cell = { fill = \"#336699\", opacity = 40 })[\n",
+        "#row[#cell[A] #cell(fill = \"#cc0000\")[B] #cell(opacity = 60)[C]]\n]\n]\n",
+    );
+    let slide = first_slide(source);
+    let faint = |color: &str, share: u32| {
+        format!(r#"<a:srgbClr val="{color}"><a:alpha val="{share}000"/></a:srgbClr>"#)
+    };
+    assert_eq!(slide.matches(&faint("336699", 40)).count(), 1);
+    assert_eq!(slide.matches(&faint("336699", 60)).count(), 1);
+    assert_eq!(slide.matches(r#"<a:srgbClr val="CC0000"/>"#).count(), 1);
+}
+
+#[test]
+fn each_level_of_a_list_lies_further_to_the_right() {
+    let source = concat!(
+        "#document(body = false)\n\n",
+        "#set list(indent = { left = pt(20), hanging = pt(20), level = pt(30) })\n\n",
+        "#section[\n- One\n  - Two\n\n#list[#item(indent = { left = pt(90) })[Three]]\n]\n",
+    );
+    let slide = first_slide(source);
+    let places: Vec<_> = slide
+        .split("marL=\"")
+        .skip(1)
+        .map(|rest| rest.split('"').next().unwrap())
+        .collect();
+    assert_eq!(places, ["254000", "635000", "1143000"]);
+}

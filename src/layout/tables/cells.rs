@@ -8,7 +8,7 @@ pub(super) fn points(value: Option<&Value>) -> Option<f64> {
         .map(|points| (points * 20.0).round() / 20.0)
 }
 fn flatten(properties: &Properties) -> Properties {
-    let mut output: Properties = properties
+    let mut output: Properties = tables::with_fill_opacity(properties)
         .iter()
         .filter(|(name, _)| {
             matches!(
@@ -16,6 +16,7 @@ fn flatten(properties: &Properties) -> Properties {
                 "style"
                     | "width"
                     | "fill"
+                    | tables::FILL_OPACITY
                     | "vertical_alignment"
                     | "alignment"
                     | "margin"
@@ -26,7 +27,10 @@ fn flatten(properties: &Properties) -> Properties {
         })
         .map(|(name, value)| (name.clone(), value.clone()))
         .collect();
-    for group in ["cell", "paragraph", "text"] {
+    if let Some(cell) = property_values::object(properties, "cell") {
+        output.extend(tables::with_fill_opacity(cell));
+    }
+    for group in ["paragraph", "text"] {
         if let Some(properties) = property_values::object(properties, group) {
             output.extend(properties.clone());
         }
@@ -37,7 +41,8 @@ pub(super) fn defaults(document: &Document, table: &Element) -> Properties {
     let mut base =
         table_styles::resolved(document, &property_values::text(&table.attributes, "style"));
     // The width and the alignment that a table style states are those of the
-    // table, and not of its cells.
+    // table, and not of its cells, and its opacity is that of its text.
+    base.remove("opacity");
     base.remove("width");
     base.remove("alignment");
     let mut defaults = flatten(&base);
@@ -50,7 +55,7 @@ pub(super) fn defaults(document: &Document, table: &Element) -> Properties {
     }
     defaults.insert("margin".into(), Value::Object(margin));
     if let Some(actual) = property_values::object(&table.attributes, "cell") {
-        defaults = tables::cell_defaults(actual, &defaults, false);
+        defaults = tables::cell_defaults(&tables::with_fill_opacity(actual), &defaults, false);
     }
     defaults
 }
@@ -85,10 +90,14 @@ pub(super) fn attributes(
     // it above a region of the style, and writes its margin on the table, where
     // Word ranks it below the margin of a region.
     if let Some(own) = property_values::object(&table.attributes, "cell") {
-        inherited = tables::cell_defaults(own, &inherited, false);
+        inherited = tables::cell_defaults(&tables::with_fill_opacity(own), &inherited, false);
     }
     inherited.insert("margin".into(), Value::Object(margin));
-    tables::cell_defaults(&cell.attributes, &inherited, false)
+    tables::cell_defaults(
+        &tables::with_fill_opacity(&cell.attributes),
+        &inherited,
+        false,
+    )
 }
 pub(super) fn margins(attributes: &Properties) -> [f64; 4] {
     let fields = property_values::object(attributes, "margin")
@@ -242,6 +251,7 @@ fn inherit_list_items(list: &mut Element, attributes: &Properties) {
     }
     for node in &mut list.children {
         if let Content::Element(item) = node {
+            property_values::inherit_list_spacing(&mut item.attributes, &list.attributes);
             let item_geometry = geometry.apply(&item.attributes);
             let paragraph_defaults = tables::cell_defaults(&item.attributes, attributes, false);
             for child in &mut item.children {

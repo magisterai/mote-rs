@@ -1,7 +1,7 @@
 //! Fixed slide grids share formatting with editable DrawingML tables.
 pub(crate) mod borders;
 use crate::{
-    layout::{HighlightRectangle, LayoutError, PageOperation, TextPage, drawing_text, overflow},
+    layout::{LayoutError, PageOperation, TextPage, drawing_text, overflow},
     measurement::TextMeasurer,
     model::{Document, Element, Properties},
     presentation::{Theme, color, tables::SlideTable, text::TextDefaults, units},
@@ -165,14 +165,9 @@ pub(crate) fn place(
                 rows[(row_index + cell.row_span).min(rows.len() - 1)] - rows[row_index],
             ];
             if let Some(color) = fill(&table, &format.cell, column, theme) {
+                let alpha = crate::tables::fill_alpha(&format.cell);
                 page.operations
-                    .push(PageOperation::Rectangle(HighlightRectangle {
-                        x: bounds[0],
-                        top: bounds[1],
-                        width: bounds[2],
-                        height: bounds[3],
-                        color,
-                    }));
+                    .push(PageOperation::area(bounds, color, alpha));
             }
             let content = content_bounds(bounds, &format.cell);
             let paragraphs = crate::presentation::text::resolve(

@@ -1,0 +1,32 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (paragraph = { spacing = { line = { rule = "multiple", value = 1.6 }, after = pt(8) } }, run = { font = "Arial", size = pt(11) })
+#set list(spacing = { line = { rule = "multiple", value = 1 }, after = pt(3) })
+
+A list states the spacing of its lines, which is not that of the paragraphs about it.
+
+- The first item is long enough to take a second line, so that the space between two lines of one item can be measured as well as that between items.
+- The second item
+  - An item within it
+
+#list(spacing = { line = { rule = "exact", value = pt(20) }, before = pt(6), after = pt(0) })[
+#item[An item with lines of 20 points]
+#item(spacing = { line = { rule = "multiple", value = 2 } })[An item with a spacing of its own]
+#item[
+A paragraph within an item
+
+Another paragraph within it
+]
+]
+
+1. A numbered item
+2. Another one
+
+#table[
+#row[#cell[
+- An item in a cell
+- Another one
+] #cell[Text in a cell]]
+]
+
+The text goes on.

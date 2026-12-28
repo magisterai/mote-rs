@@ -80,6 +80,7 @@ pub(super) fn write_parts(styles: &Styles<'_>, state: &mut DocumentState) -> Res
                 attributes,
                 styles,
                 None,
+                false,
                 &mut state.resources,
             )?);
             content.push_str(&format!("<w:r><w:{kind}Ref/></w:r>"));

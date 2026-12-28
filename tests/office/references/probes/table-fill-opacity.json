@@ -1,0 +1,32 @@
+{
+  "package_sha256": "141dacf0812b4ef71df1bc2596875e6f0a449d303bccc02fd58524681cf40936",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "Head",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Head",
+          "x": 147.84
+        },
+        {
+          "baseline": 110.64,
+          "text": "Faint band Own colour",
+          "x": 78.24
+        },
+        {
+          "baseline": 134.4,
+          "text": "Faint colour Plain",
+          "x": 78.24
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

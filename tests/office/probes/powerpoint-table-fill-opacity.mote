@@ -1,0 +1,13 @@
+#document(body = false, page = { size = "16:9" })
+
+#style "Faint" (type = "table", table = { borders = { all = { style = "single", width = pt(0.5), color = "#808080" } }, first_row = { fill = "#003366", text = { color = "#ffffff" } }, banding = { rows = true, odd = { fill = "#336699", opacity = 40 } } })
+
+#section(background = "#ffe08a")[
+#box(position = { x = pt(60), y = pt(60), width = pt(500), height = pt(200) })[
+#table(style = "Faint")[
+#row[#cell[Head] #cell[Head]]
+#row[#cell[Faint band] #cell(fill = "#cc0000")[Own colour]]
+#row[#cell(fill = "#cc0000", opacity = 25)[Faint colour] #cell(fill = "#ffffff", opacity = 50)[Half white]]
+]
+]
+]

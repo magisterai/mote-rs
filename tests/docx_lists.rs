@@ -246,3 +246,34 @@ fn a_disabled_heading_does_not_allocate_numbering() {
         0
     );
 }
+
+#[test]
+fn items_have_the_spacing_that_their_list_states() {
+    let line = |value: &str| format!("line = {{ rule = \"multiple\", value = {value} }}");
+    let source = format!(
+        "#list(spacing = {{ {}, before = pt(6) }})[#item[One] #item(spacing = {{ {} }})[Two]]",
+        line("1.5"),
+        line("3")
+    );
+    let parts = support::package(&source);
+    let listed = r#"<w:spacing w:before="120" w:after="40" w:line="360" w:lineRule="auto"/>"#;
+    let own = r#"<w:spacing w:before="120" w:after="40" w:line="720" w:lineRule="auto"/>"#;
+    assert_eq!(parts["word/numbering.xml"].matches(listed).count(), 9);
+    assert_eq!(parts["word/document.xml"].matches(own).count(), 1);
+}
+
+#[test]
+fn a_heading_number_ends_as_stated() {
+    for (ending, label) in [
+        ("", "%1.%2."),
+        (", ending = \"\"", "%1.%2"),
+        (", ending = \")\"", "%1.%2)"),
+    ] {
+        let source = format!("#heading(2, numbering = {{ enabled = true{ending} }})[Scope]");
+        let label = format!(r#"<w:lvlText w:val="{label}"/>"#);
+        assert!(
+            support::package(&source)["word/numbering.xml"].contains(&label),
+            "{label}"
+        );
+    }
+}

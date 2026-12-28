@@ -54,7 +54,9 @@ fn states_leader(stops: &crate::model::Value) -> bool {
         _ => false,
     }
 }
-fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<String>) {
+fn formatting(properties: &Properties, path: &str, is_list: bool, warnings: &mut BTreeSet<String>) {
+    let indent = ["left", "right", "first_line", "hanging", "level"];
+    let indent = &indent[..if is_list { 5 } else { 4 }];
     for (name, allowed) in [
         (
             "spacing",
@@ -67,7 +69,7 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
                 "line_spacing",
             ][..],
         ),
-        ("indent", &["left", "right", "first_line", "hanging"][..]),
+        ("indent", indent),
         ("margin", &["top", "right", "bottom", "left"][..]),
     ] {
         if let Some(nested) = object(properties, name) {
@@ -90,7 +92,7 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
             }
             let path = format!("{path}.{name}");
             unknown(nested, &allowed, &path, warnings);
-            formatting(nested, &path, warnings);
+            formatting(nested, &path, name == "list", warnings);
         }
     }
 }
@@ -137,7 +139,7 @@ pub(super) fn style_warnings(document: &Document) -> BTreeSet<String> {
         }
         let path = format!("style[{name:?}]");
         unknown(&style.properties, &allowed, &path, &mut warnings);
-        formatting(&style.properties, &path, &mut warnings);
+        formatting(&style.properties, &path, false, &mut warnings);
     }
     warnings
 }
@@ -301,7 +303,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 fields.extend_from_slice(PARAGRAPH);
                 fields.extend(["fit", "margin", "vertical_alignment", "paragraph", "list"]);
                 unknown(nested, &fields, &format!("{path}.text"), warnings);
-                formatting(nested, &format!("{path}.text"), warnings);
+                formatting(nested, &format!("{path}.text"), false, warnings);
             }
         }
         ElementKind::Group => {
@@ -352,6 +354,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             "style",
             "width",
             "fill",
+            "opacity",
             "alignment",
             "vertical_alignment",
             "margin",
@@ -429,6 +432,10 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
         }
     }
     unknown(attributes, &allowed, path, warnings);
-    formatting(attributes, path, warnings);
+    let is_list = matches!(
+        element.kind,
+        ElementKind::List | ElementKind::OrderedList | ElementKind::ListItem
+    );
+    formatting(attributes, path, is_list, warnings);
     content(&element.children, path, warnings);
 }

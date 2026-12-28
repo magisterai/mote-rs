@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 #[derive(Default, Clone)]
 pub(crate) struct HeadingNumbers {
-    instances: BTreeMap<(String, String, String), HeadingInstance>,
+    instances: BTreeMap<[String; 4], HeadingInstance>,
 }
 #[derive(Default, Clone)]
 struct HeadingInstance {
@@ -25,8 +25,9 @@ impl HeadingNumbers {
             _ => "decimal".into(),
         };
         let separator = text_or(numbering, "separator", ".");
+        let ending = crate::numbering::ending(numbering, &separator);
         let identity = text_or(numbering, "id", "headings");
-        let key = (format.clone(), separator.clone(), identity);
+        let key = [format.clone(), separator.clone(), ending.clone(), identity];
         let level = integer(&heading.attributes, "level", 1).clamp(1, 9) as usize - 1;
         if values::boolean(numbering, "restart") || !self.instances.contains_key(&key) {
             self.instances.insert(
@@ -58,7 +59,7 @@ impl HeadingNumbers {
                     .map_err(LayoutError::InvalidGeometry)
             })
             .collect::<Result<Vec<_>, _>>()?;
-        Ok(Some(parts.join(&separator) + &separator))
+        Ok(Some(parts.join(&separator) + &ending))
     }
 }
 

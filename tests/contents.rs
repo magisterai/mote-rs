@@ -145,3 +145,15 @@ fn the_contents_have_their_place_and_something_to_list() {
             .any(|warning| warning.contains("no heading"))
     );
 }
+
+#[test]
+fn the_style_of_an_entry_states_what_leads_to_its_page() {
+    let leaders = |style: &str| -> Vec<bool> {
+        let plan = plan(&format!("{style}#contents()\n\n# One\n\n## Two\n"));
+        let entries = lines(&plan, 0);
+        entries[..2].iter().map(|line| line.contains('·')).collect()
+    };
+    let stop = "#style \"TOC1\" (paragraph = { tabs = { { position = pt(300), alignment = \"right\" } } })\n\n";
+    assert_eq!(leaders(""), [true, true]);
+    assert_eq!(leaders(stop), [false, true]);
+}

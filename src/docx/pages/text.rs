@@ -204,6 +204,8 @@ impl Writer<'_, '_> {
             ..crate::presentation::pages::blank(Vec::new())
         };
         let layout = super::super::list_layout::ListLayout {
+            spacing_before: None,
+            line: None,
             left: twips(style.indent_left),
             level_indent: 0,
             hanging: twips(-style.first_line),

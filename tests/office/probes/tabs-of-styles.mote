@@ -1,0 +1,15 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (paragraph = { tabs = { { position = pt(100), alignment = "left" }, { position = pt(250), alignment = "left" } } }, run = { font = "Arial", size = pt(11) })
+#style "Child" extends "Normal" (paragraph = { tabs = { { position = pt(300), alignment = "right" } } })
+#style "Grandchild" extends "Child" (paragraph = { tabs = { { position = pt(100), alignment = "left" }, { position = pt(400), alignment = "center" } } })
+
+Common#tab()one#tab()two
+
+#paragraph "Child"[Child#tab()one#tab()two]
+
+#paragraph "Grandchild"[Grandchild#tab()one#tab()two]
+
+#paragraph(tabs = { { position = pt(200), alignment = "left" } })[Direct#tab()one#tab()two]
+
+#paragraph "Child"(tabs = { { position = pt(150), alignment = "left" } })[Both#tab()one#tab()two]

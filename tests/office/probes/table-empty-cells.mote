@@ -1,0 +1,16 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (run = { font = "Arial", size = pt(18) })
+#style "Small" (type = "table", table = { text = { size = pt(8) }, cell = { borders = { all = { style = "single", width = pt(0.5), color = "#808080" } } } })
+
+Cells without a text have the height of the text that the table would show in them.
+
+#table(style = "Small")[
+#row[#cell[One] #cell[] #cell[Two]]
+#row[#cell[] #cell[] #cell[]]
+#row[#cell(rowspan = 2)[Three] #cell[] #cell[Four]]
+#row[#cell[] #cell[]]
+#row[#cell[Five] #cell[Six] #cell[Seven]]
+]
+
+The text goes on.

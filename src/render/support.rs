@@ -380,6 +380,7 @@ fn content(
                 "colspan",
                 "rowspan",
                 "fill",
+                "opacity",
                 "vertical_alignment",
                 "alignment",
                 "margin",
@@ -486,7 +487,15 @@ fn content(
         {
             unknown(
                 numbering,
-                &["enabled", "id", "format", "separator", "restart", "start"],
+                &[
+                    "enabled",
+                    "id",
+                    "format",
+                    "separator",
+                    "ending",
+                    "restart",
+                    "start",
+                ],
                 &format!("{path}.numbering"),
                 warnings,
             );
@@ -576,7 +585,7 @@ fn nested(
         unknown(
             spacing,
             if list {
-                &["after"]
+                &["before", "after", "line"]
             } else {
                 &[
                     "before",
@@ -765,6 +774,7 @@ fn table_fields(properties: &Properties, path: &str, warnings: &mut BTreeSet<Str
                 "style",
                 "width",
                 "fill",
+                "opacity",
                 "vertical_alignment",
                 "alignment",
                 "margin",
@@ -837,6 +847,7 @@ fn table_style(properties: &Properties, path: &str, warnings: &mut BTreeSet<Stri
             "style",
             "width",
             "fill",
+            "opacity",
             "vertical_alignment",
             "alignment",
             "margin",

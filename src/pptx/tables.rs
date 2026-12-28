@@ -159,7 +159,10 @@ fn cell_properties(
         }
     }
     if let Some(fill) = color(attributes.get("fill")) {
-        output.push_str(&super::boxes::solid_fill(&fill, None));
+        output.push_str(&super::boxes::solid_fill(
+            &fill,
+            number(attributes, crate::tables::FILL_OPACITY),
+        ));
     }
     output.push_str("</a:tcPr>");
     Ok(output)

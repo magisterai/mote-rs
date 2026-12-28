@@ -80,7 +80,8 @@ const DEFAULT_DISTANCE: f64 = 2.0;
 const DEFAULT_BLUR: f64 = 4.0;
 const DEFAULT_OPACITY: f64 = 35.0;
 
-fn alpha(percent: f64) -> u8 {
+/// An opacity in percent, or a share up to one, from 0 to 255.
+pub(crate) fn alpha(percent: f64) -> u8 {
     let percent = if percent <= 1.0 {
         percent * 100.0
     } else {

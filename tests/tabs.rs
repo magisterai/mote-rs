@@ -156,3 +156,20 @@ fn unusable_tab_stops_report_their_missing_native_effect() {
             .any(|warning| warning.contains(".tabs"))
     );
 }
+
+#[test]
+fn the_stops_of_a_style_replace_those_beneath_it() {
+    let styles = concat!(
+        "#style \"Normal\" (paragraph = { tabs = { { position = pt(100) }, { position = pt(200) } } })\n",
+        "#style \"Child\" extends \"Normal\" (paragraph = { tabs = { { position = pt(200) } } })\n\n",
+    );
+    let clear = |place: u32| format!(r#"<w:tab w:val="clear" w:pos="{place}"/>"#);
+    let parts = support::package(&format!(
+        "{styles}#paragraph \"Child\"(tabs = {{ {{ position = pt(300) }} }})[A#tab()B]"
+    ));
+    let cleared = |part: &str| parts[part].matches("w:val=\"clear\"").count();
+    assert!(parts["word/styles.xml"].contains(&clear(2000)));
+    assert_eq!(cleared("word/styles.xml"), 1);
+    assert!(parts["word/document.xml"].contains(&clear(4000)));
+    assert_eq!(cleared("word/document.xml"), 1);
+}

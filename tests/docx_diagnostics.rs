@@ -58,7 +58,7 @@ fn known_ignored_and_unknown_properties_warn() {
         ),
         (
             "#ordered_list(indent={right=pt(4)},spacing={before=pt(3)})[#item(indent={right=pt(4)},spacing={before=pt(3)})[Text]]",
-            "item.spacing.before",
+            "item.indent.right",
         ),
         (
             "#paragraph(border={width=pt(2),color='#ff0000'})[Text]",

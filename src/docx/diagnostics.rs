@@ -180,23 +180,11 @@ fn visit(content: &[Content], cell_depth: usize, flattened: bool, warnings: &mut
                 }
             }
             ElementKind::List | ElementKind::OrderedList | ElementKind::ListItem => {
-                for (group, field, advice) in [
-                    (
-                        "indent",
-                        "right",
-                        "list indentation uses left, hanging and level",
-                    ),
-                    (
-                        "spacing",
-                        "before",
-                        "list spacing uses after; place before-spacing on a surrounding paragraph",
-                    ),
-                ] {
-                    if nested(attributes, group)
-                        .is_some_and(|properties| properties.contains_key(field))
-                    {
-                        warn(element, &format!("{group}.{field}"), advice, warnings);
-                    }
+                if nested(attributes, "indent")
+                    .is_some_and(|properties| properties.contains_key("right"))
+                {
+                    let advice = "list indentation uses left, hanging and level";
+                    warn(element, "indent.right", advice, warnings);
                 }
                 if element.kind != ElementKind::ListItem && attributes.contains_key("style") {
                     warn(

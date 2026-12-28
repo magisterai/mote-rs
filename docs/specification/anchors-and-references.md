@@ -61,7 +61,8 @@ A paragraph has the number of the heading where it has one, the text of the head
 with its formatting but without its notes and its links, and the displayed number of
 its page, at a right tab stop at the end of the line to which dots lead. It has the
 style `TOC` with the level, `TOC1` for the first. A document may declare these
-styles. Otherwise each further level is indented by 11 points and 5 points follow
+styles. If one has a right tab stop, the `leader` of that leads to the number, or
+nothing if it states none. Otherwise each further level is indented by 11 points and 5 points follow
 each paragraph.
 
 `contents = false` on a heading leaves it out. A heading that is left out still

@@ -6220,6 +6220,7 @@ An empty alignment falls through to `align`, then to left alignment; an empty
 leader supplies no leader. Evaluation checks only the outer collection type, not stop fields or positions.
 DOCX aligns a stop left where Word does not define its alignment, and omits a
 leader that Word does not define, each with a warning.
+The stops of a paragraph or a style replace those of the style that it takes or extends.
 A `tabs` value supplied through `properties` is retained as supplied.
 
 ```mote
@@ -6235,16 +6236,18 @@ is a position setting; this example does not insert a tab character.
 ## 6. Heading numbering
 
 A heading's `numbering` object accepts `enabled` and `restart` booleans, an `id`
-for sequence identity, a `separator` string, a positive integer `start`, and
-`format`. Identifiers and separators convert any supplied value to its text
-representation. `label` and `prefix` are also retained as text metadata; they
+for sequence identity, `separator` and `ending` strings, a positive integer `start`,
+and `format`. Identifiers, separators and endings convert any supplied value to its
+text representation. `label` and `prefix` are also retained as text metadata; they
 do not create heading labels during evaluation.
 The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 `upper_roman`. Extra fields remain unchanged.
 
 `enabled` requests numbering, `start` supplies an initial counter, `restart`
 requests a fresh sequence, and `id` identifies shared sequence intent. The
-separator joins hierarchical levels. Omitted fields stay absent. Evaluation
+separator joins hierarchical levels, and is a period unless another is stated.
+`ending` follows the last level and is the separator if omitted, so that
+`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote
@@ -6267,8 +6270,9 @@ Sequence continuation also has output-specific scope.
 
 List `indent` accepts non-negative `left`, `hanging`, and `level` lengths. Here
 `indent.level` is additional distance per nesting level; the outer `level` is an
-integer nesting level. List spacing accepts the shared spacing fields. Paged
-list layout uses `after`; additional fields have presentation scope. `tight`
+integer nesting level. The `left` of a list is that of its first level, and the `left`
+of an item is its own, on a slide as on a page. List spacing accepts the shared
+spacing fields: `line` and `before` apply to each item, and `after` follows it. `tight`
 requests zero after-spacing; an explicit `spacing.after` overrides that request.
 
 An `item` accepts `style`, `marker`, `level`, `tight`, `indent`, `spacing`,
@@ -6755,7 +6759,7 @@ The `table` object normalizes `width`, `indent`, and `cell_spacing` as lengths;
 intent is recorded as `cell.margin`.
 
 `cell` is a property object for shared cell formatting. It normalizes every
-`margin` entry as a length, `fill` as a color, and `no_wrap` as a boolean.
+`margin` entry as a length, `fill` as a color, `opacity` as the percentage of the fill, and `no_wrap` as a boolean.
 `alignment` uses paragraph values. `vertical_alignment` accepts `top`, `center`,
 `middle`, or `bottom`, with `middle` normalized to `center`. `text_direction`
 accepts `ltr`, `rtl`, `tb_rl`, or `bt_lr`, representing left-to-right,
@@ -7415,7 +7419,9 @@ cell begins with a paragraph of `keep_with_next` stays with the next row, and th
 with the paragraph after the table.
 
 Cells accept nonnegative `width`, positive integer `colspan` and `rowspan`, and
-hexadecimal `fill`. Spans occupy logical grid columns and rows; following cells
+hexadecimal `fill`. `opacity` is that of the fill, a percentage from 0 to 100, and a fill
+that takes the place of another is opaque unless it states one. Word has none, so that
+DOCX mixes the fill with white and says so. Spans occupy logical grid columns and rows; following cells
 use the next available column. `alignment` selects left, center, right or justify
 text. `vertical_alignment` accepts top, center, middle or bottom; middle
 normalizes to center. `margin` has top, right, bottom and left lengths; the older
@@ -7629,7 +7635,8 @@ A paragraph has the number of the heading where it has one, the text of the head
 with its formatting but without its notes and its links, and the displayed number of
 its page, at a right tab stop at the end of the line to which dots lead. It has the
 style `TOC` with the level, `TOC1` for the first. A document may declare these
-styles. Otherwise each further level is indented by 11 points and 5 points follow
+styles. If one has a right tab stop, the `leader` of that leads to the number, or
+nothing if it states none. Otherwise each further level is indented by 11 points and 5 points follow
 each paragraph.
 
 `contents = false` on a heading leaves it out. A heading that is left out still
