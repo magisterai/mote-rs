@@ -129,7 +129,6 @@ fn plan_paragraphs(
             width,
             measurer,
             false,
-            false,
         )?;
         total += result.style.spacing_before
             + result.style.spacing_after

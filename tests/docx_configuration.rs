@@ -140,11 +140,7 @@ fn explicit_column_count_controls_output_and_omitted_gap_stays_omitted() {
 
 #[test]
 fn unsupported_column_layouts_and_overflow_fail_explicitly() {
-    for fields in [
-        "count = 2, equal_width = false",
-        "count = 2147483648",
-        "count = 2, gap = inch(9999999999)",
-    ] {
+    for fields in ["count = 2147483648", "count = 2, gap = inch(9999999999)"] {
         let document = mote::compile(&format!("#document(columns = {{ {fields} }})")).unwrap();
         assert!(mote::docx::emit(&document).is_err(), "{fields}");
     }

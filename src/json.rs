@@ -17,9 +17,7 @@ pub fn to_json(document: &Document) -> Result<String, serde_json::Error> {
     if let Some(count) = document.columns.count {
         output["columns"]["count"] = json!(count);
     }
-    for name in ["gap", "equal_width"] {
-        copy_nonempty_field(&mut output["columns"], &document.columns.properties, name)?;
-    }
+    copy_nonempty_field(&mut output["columns"], &document.columns.properties, "gap")?;
     if document.columns.properties.get("separator") == Some(&Value::Boolean(true)) {
         output["columns"]["separator"] = JsonValue::Bool(true);
     }
@@ -239,11 +237,7 @@ fn section_as_json(section: &crate::model::Section) -> Result<JsonValue, serde_j
                 "top", "right", "bottom", "left", "header", "footer", "gutter",
             ][..],
         ),
-        (
-            "columns",
-            &section.columns.properties,
-            &["gap", "equal_width"][..],
-        ),
+        ("columns", &section.columns.properties, &["gap"][..]),
         (
             "header_properties",
             &section.header.properties,

@@ -29,6 +29,7 @@ mod properties;
 
 mod block_content;
 mod captions;
+mod containment;
 mod numbering;
 mod references;
 

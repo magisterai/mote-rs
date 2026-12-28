@@ -32,6 +32,8 @@ const PARAGRAPH: &[&str] = &[
     "widow_control",
 ];
 
+const EQUAL_COLUMNS: &str = "is not supported yet; every column has an equal share of the width";
+
 /// Report retained authoring properties that have no native painting effect.
 /// This describes the resolved behavior, independently of model acceptance.
 pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
@@ -56,17 +58,12 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
     );
     unknown(
         &document.columns.properties,
-        &["count", "gap", "separator", "equal_width"],
+        &["count", "gap", "separator", "widths"],
         "document.columns",
         &mut warnings,
     );
-    if document
-        .columns
-        .properties
-        .get("equal_width")
-        .is_some_and(|value| value.to_text() == "false")
-    {
-        warnings.insert("document.columns.equal_width=false uses equal-width native columns; individual column widths are unsupported".into());
+    if document.columns.properties.contains_key("widths") {
+        warnings.insert(format!("document.columns.widths {EQUAL_COLUMNS}"));
     }
     if document.defaults.contains_key("language") {
         warnings.insert("document.language is retained; native text uses character metrics without language-specific shaping".into());
@@ -157,17 +154,12 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
         );
         unknown(
             &section.columns.properties,
-            &["count", "gap", "separator", "equal_width"],
+            &["count", "gap", "separator", "widths"],
             &format!("{path}.columns"),
             &mut warnings,
         );
-        if section
-            .columns
-            .properties
-            .get("equal_width")
-            .is_some_and(|value| value.to_text() == "false")
-        {
-            warnings.insert(format!("{path}.columns.equal_width=false uses equal-width native columns; individual column widths are unsupported"));
+        if section.columns.properties.contains_key("widths") {
+            warnings.insert(format!("{path}.columns.widths {EQUAL_COLUMNS}"));
         }
         for (kind, story) in [("header", &section.header), ("footer", &section.footer)] {
             let path = format!("{path}.{kind}");

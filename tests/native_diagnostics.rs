@@ -27,10 +27,10 @@ fn run_formatting_on_a_paragraph_is_reported_as_ignored() {
 #[test]
 fn retained_properties_report_the_specific_native_limit() {
     let result = warnings(
-        "#document(columns={count=2,equal_width=false})\n#paragraph(tabs={stops={position=pt(36)}},border={top={style=\"double\",color=\"#123\"},bottom={color=\"#123\",width=pt(2),shadow=true}})[Text]\n#list[#item(checkbox={checked=true})[Task]]",
+        "#document(columns={widths={cm(4),cm(9)}})\n#paragraph(tabs={stops={position=pt(36)}},border={top={style=\"double\",color=\"#123\"},bottom={color=\"#123\",width=pt(2),shadow=true}})[Text]\n#list[#item(checkbox={checked=true})[Task]]",
     );
     for field in [
-        "equal_width=false",
+        "columns.widths",
         ".tabs",
         ".border.top style \"double\" is drawn as a single line",
         ".border.bottom.shadow",

@@ -1,0 +1,292 @@
+//! What a list item, a quotation or a cell of a slide shows of an object that it
+//! cannot hold. Every output writes the same in its place, so that none refuses
+//! a document for what stands where.
+use crate::{
+    model::{Content, Document, Element, ElementKind, Properties},
+    properties::text,
+};
+use std::{borrow::Cow, collections::BTreeSet};
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Holder {
+    /// The text of a document, which holds everything but a box.
+    Flow,
+    /// A page without a body, or a group.
+    Page,
+    Box,
+    /// A cell or a shape of a slide, which holds paragraphs alone.
+    Frame,
+    /// A list item, a quotation or a definition, which is one paragraph.
+    Passage,
+}
+
+/// A place in a document: what holds the content, whether directly, and whether on
+/// a slide.
+#[derive(Clone, Copy)]
+struct Place {
+    holder: Holder,
+    name: &'static str,
+    direct: bool,
+    slide: bool,
+}
+
+impl Place {
+    fn root(slide: bool) -> Self {
+        Self {
+            holder: if slide { Holder::Page } else { Holder::Flow },
+            name: if slide { "page without a body" } else { "text" },
+            direct: true,
+            slide,
+        }
+    }
+
+    fn within(self, element: &Element) -> Self {
+        use ElementKind::*;
+        let (holder, name) = match element.kind {
+            ListItem => (Holder::Passage, "list item"),
+            Blockquote => (Holder::Passage, "quotation"),
+            Term | Definition => (Holder::Passage, "definition"),
+            Box => (Holder::Box, "box"),
+            Group => (Holder::Page, "group"),
+            Cell | Shape if self.slide => (Holder::Frame, element.kind.as_text()),
+            Cell | Shape | Footnote | Endnote | Comment => (Holder::Flow, element.kind.as_text()),
+            _ => (self.holder, self.name),
+        };
+        Self {
+            holder,
+            name,
+            direct: false,
+            ..self
+        }
+    }
+
+    fn holds(self, element: &Element) -> bool {
+        use ElementKind::*;
+        use Holder::{Flow, Frame, Page, Passage};
+        match element.kind {
+            Box => self.holder == Page,
+            Notes => self.direct && self.holder == Page,
+            Image => !self.slide || !matches!(self.holder, Frame | Passage),
+            Table | Chart => !matches!(self.holder, Frame | Passage),
+            Shape | Group | Line => matches!(self.holder, Flow | Page),
+            Break | Figure | Caption | DefinitionList | Raw => {
+                self.slide || self.holder != Holder::Passage
+            }
+            _ => true,
+        }
+    }
+}
+
+/// Returns the document with simpler content in the place of what its holder
+/// cannot hold, and a warning for each.
+pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<String>) {
+    let mut warnings = BTreeSet::new();
+    let slide = !document.body();
+    let is_slide = |body: Option<bool>| body.map_or(slide, |body| !body);
+    let root = Place::root(slide);
+    let stories = |section: &crate::model::Section| {
+        let place = Place::root(false);
+        misplaced(&section.header.content, place) || misplaced(&section.footer.content, place)
+    };
+    if !misplaced(&document.content, root)
+        && !document.sections.iter().any(|section| {
+            misplaced(&section.content, Place::root(is_slide(section.body))) || stories(section)
+        })
+    {
+        return (Cow::Borrowed(document), warnings);
+    }
+    let mut document = document.clone();
+    contain(&mut document.content, root, &mut warnings);
+    for section in &mut document.sections {
+        let place = Place::root(is_slide(section.body));
+        contain(&mut section.content, place, &mut warnings);
+        for story in [&mut section.header, &mut section.footer] {
+            contain(&mut story.content, Place::root(false), &mut warnings);
+        }
+    }
+    (Cow::Owned(document), warnings)
+}
+
+/// Leaves of a header or a footer what a box of a slide holds as its text.
+pub(crate) fn contain_story(content: &mut Vec<Content>, warnings: &mut BTreeSet<String>) {
+    let place = Place {
+        holder: Holder::Frame,
+        name: "header or footer",
+        direct: true,
+        slide: true,
+    };
+    contain(content, place, warnings);
+}
+
+fn misplaced(content: &[Content], place: Place) -> bool {
+    content.iter().any(|node| {
+        matches!(node, Content::Element(element)
+            if !place.holds(element) || misplaced(&element.children, place.within(element)))
+    })
+}
+
+fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<String>) {
+    let mut output: Vec<Content> = Vec::new();
+    let mut parted = false;
+    for node in std::mem::take(content) {
+        let replaced = matches!(&node, Content::Element(element) if !place.holds(element));
+        let mut nodes = match node {
+            Content::Element(element) if replaced => replacement(element, place, warnings),
+            Content::Element(mut element) => {
+                let within = place.within(&element);
+                contain(&mut element.children, within, warnings);
+                vec![Content::Element(element)]
+            }
+            text => vec![text],
+        };
+        if place.holder == Holder::Passage {
+            if nodes.is_empty() {
+                continue;
+            }
+            // The text of an object is a line of its own in the paragraph.
+            if (replaced || parted)
+                && output.iter().any(Content::is_meaningful)
+                && nodes.iter().any(Content::is_meaningful)
+            {
+                output.push(inline(ElementKind::LineBreak, Vec::new()));
+                parted = false;
+            }
+            parted |= replaced;
+        }
+        output.append(&mut nodes);
+    }
+    *content = output;
+}
+
+/// What stands in the place of an element that its holder does not hold.
+fn replacement(
+    mut element: Element,
+    place: Place,
+    warnings: &mut BTreeSet<String>,
+) -> Vec<Content> {
+    use ElementKind::*;
+    // Literal text is the same in a line, and a figure is but its content.
+    let silent = matches!(element.kind, Raw | Figure | Caption | DefinitionList);
+    if !silent {
+        let effect = match element.kind {
+            Image | Chart => "is described in words in",
+            Break | Notes | Line => "is left out of",
+            _ => "is written as its text in",
+        };
+        let location = element
+            .source_location
+            .as_ref()
+            .map(|location| format!(" ({})", location.describe()))
+            .unwrap_or_default();
+        warnings.insert(format!(
+            "{} {effect} a {}{location}",
+            element.kind.as_text(),
+            place.name
+        ));
+    }
+    if element.kind == Box && place.holder == Holder::Flow {
+        contain(&mut element.children, place, warnings);
+        return element.children;
+    }
+    let lines = lines(&element);
+    if place.holder == Holder::Passage {
+        let mut output = Vec::new();
+        for (index, line) in lines.into_iter().enumerate() {
+            if index > 0 {
+                output.push(inline(LineBreak, Vec::new()));
+            }
+            output.extend(line);
+        }
+        return output;
+    }
+    lines
+        .into_iter()
+        .map(|line| inline(Paragraph, line))
+        .collect()
+}
+
+/// The text of an object, line by line.
+fn lines(element: &Element) -> Vec<Vec<Content>> {
+    use ElementKind::*;
+    match element.kind {
+        Image | Chart => {
+            let described = ["alt", "title", "src"]
+                .iter()
+                .map(|name| text(&element.attributes, name))
+                .find(|description| !description.is_empty())
+                .unwrap_or_else(|| element.kind.as_text().into());
+            let described = described.trim_matches(['[', ']']);
+            vec![vec![Content::Text(format!("[{described}]"))]]
+        }
+        Break | Notes | Line => Vec::new(),
+        Row => {
+            let mut line = Vec::new();
+            for (index, cell) in elements(&element.children).enumerate() {
+                if index > 0 {
+                    line.push(inline(Tab, Vec::new()));
+                }
+                for (index, part) in lines(cell).into_iter().enumerate() {
+                    if index > 0 {
+                        line.push(Content::Text(" ".into()));
+                    }
+                    line.extend(part);
+                }
+            }
+            vec![line]
+        }
+        Raw => {
+            let mut code = element.clone();
+            code.kind = Code;
+            code.attributes.remove("language");
+            vec![vec![Content::Element(code)]]
+        }
+        Paragraph | Heading => vec![element.children.clone()],
+        _ => {
+            let mut output: Vec<Vec<Content>> = Vec::new();
+            let mut continues = false;
+            for node in &element.children {
+                let block = match node {
+                    Content::Element(child) if child.is_block() || child.kind == Row => Some(child),
+                    _ => None,
+                };
+                match block {
+                    Some(child) if child.kind == Math => {
+                        output.push(vec![node.clone()]);
+                    }
+                    Some(child) if !matches!(child.kind, LineBreak | Tab) => {
+                        output.extend(lines(child));
+                    }
+                    _ if continues => {
+                        output.last_mut().expect("a line began").push(node.clone());
+                        continue;
+                    }
+                    _ if node.is_meaningful() => {
+                        output.push(vec![node.clone()]);
+                        continues = true;
+                        continue;
+                    }
+                    _ => continue,
+                }
+                continues = false;
+            }
+            output
+        }
+    }
+}
+
+fn elements(content: &[Content]) -> impl Iterator<Item = &Element> {
+    content.iter().filter_map(|node| match node {
+        Content::Element(element) => Some(element),
+        Content::Text(_) => None,
+    })
+}
+
+fn inline(kind: ElementKind, children: Vec<Content>) -> Content {
+    Content::Element(Element {
+        source_name: None,
+        source_location: None,
+        kind,
+        attributes: Properties::new(),
+        children,
+    })
+}

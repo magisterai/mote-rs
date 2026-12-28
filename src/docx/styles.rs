@@ -90,21 +90,21 @@ impl<'document> Styles<'document> {
         identifier
     }
 
+    /// Whether a style is based on itself, which is reported.
+    fn is_cyclic(&self, name: &str) -> bool {
+        let issues = StyleResolver::new(self.document).resolve_style(name).issues;
+        let is_cyclic = issues
+            .iter()
+            .any(|issue| matches!(issue, ResolutionIssue::CyclicStyle(_)));
+        if is_cyclic {
+            super::diagnostics::ignore("style", "based_on", "the style is based on itself");
+        }
+        is_cyclic
+    }
+
     pub fn resolved_run(&self, name: &str) -> Result<Properties, Error> {
         self.identifier(name)?;
         let resolved = StyleResolver::new(self.document).resolve_style(name);
-        for issue in &resolved.issues {
-            match issue {
-                // An undeclared ancestor is reported where the declaration that
-                // names it is written, and contributes no properties.
-                ResolutionIssue::MissingStyle(_) => {}
-                ResolutionIssue::CyclicStyle(_) => {
-                    return Err(Error::Unsupported(format!(
-                        "style resolution issue {issue:?}"
-                    )));
-                }
-            }
-        }
         if !self.declared(name)
             && matches!(
                 builtin_styles::canonical_name(name),
@@ -214,6 +214,7 @@ impl<'document> Styles<'document> {
                 .map(Value::to_text)
                 .filter(|name| !name.is_empty())
                 && let Some(identifier) = self.reference(&reference, name)
+                && !(name == "based_on" && self.is_cyclic(&declaration.name))
             {
                 result.push_str(&format!(
                     "<w:{word_name} w:val=\"{}\"/>",
@@ -235,9 +236,7 @@ impl<'document> Styles<'document> {
                 result.push_str(&format!("<w:pPr>{paragraph}</w:pPr>"));
             }
         } else if declaration.properties.contains_key("paragraph") {
-            return Err(Error::Unsupported(
-                "paragraph properties on a character style".into(),
-            ));
+            super::diagnostics::ignore("style", "paragraph", "a character style has no paragraph");
         }
         let mut run_fields = run_properties::ATTRIBUTES.to_vec();
         run_fields.extend_from_slice(&["fill", "background"]);

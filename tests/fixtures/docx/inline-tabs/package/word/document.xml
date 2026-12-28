@@ -26,7 +26,10 @@
     </w:p>
     <w:p>
       <w:r>
-        <w:t xml:space="preserve">Leading and trailing</w:t>
+        <w:tab/>
+      </w:r>
+      <w:r>
+        <w:t xml:space="preserve">  Leading and trailing</w:t>
       </w:r>
     </w:p>
     <w:p>

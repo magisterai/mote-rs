@@ -3,7 +3,7 @@ use super::{Error, Writer, xml};
 use crate::{
     drawings::paragraphs::{DrawingListMarker, DrawingParagraph},
     layout::{
-        LineSpacing, SLIDE_LINE_HEIGHT, TextRun, TextStyle,
+        LineSpacing, SLIDE_LINE_HEIGHT, TabAlignment, TabStop, TextRun, TextStyle,
         drawing_text::{TextFrame, within_frame},
     },
     measurement::FontVariant,
@@ -127,6 +127,10 @@ impl Writer<'_, '_> {
             _ => "left",
         };
         properties.push(format!(r#"<w:jc w:val="{alignment}"/>"#));
+        if !style.tab_stops.is_empty() {
+            let stops: String = style.tab_stops.iter().map(tab_stop).collect();
+            properties.push(format!("<w:tabs>{stops}</w:tabs>"));
+        }
         match &paragraph.marker {
             Some(marker) if paragraph.task.is_none() => {
                 let level = marker.level.min(8);
@@ -375,4 +379,15 @@ fn line_height(paragraph: &DrawingParagraph) -> f64 {
         LineSpacing::Exact(points) => points,
         LineSpacing::AtLeast(points) => single.max(points),
     }
+}
+
+fn tab_stop(stop: &TabStop) -> String {
+    let alignment = match stop.alignment {
+        TabAlignment::Left => "left",
+        TabAlignment::Center => "center",
+        TabAlignment::Right => "right",
+        TabAlignment::Decimal => "decimal",
+    };
+    let position = twips(stop.position);
+    format!(r#"<w:tab w:val="{alignment}" w:pos="{position}"/>"#)
 }

@@ -1,7 +1,7 @@
 use super::{Error, escape, package::Relationship};
 use crate::{
     drawings::paragraphs::DrawingParagraph,
-    layout::{LineSpacing, TextRun, TextStyle},
+    layout::{LineSpacing, TabAlignment, TextRun, TextStyle},
     measurement::FontVariant,
     model::{Content, Document, Properties},
     presentation::font_name,
@@ -73,7 +73,7 @@ pub(super) fn write(
             }
             let mut run = run.clone();
             if !run.preserve_space {
-                if run.text.trim().is_empty() && run.text != "\t" {
+                if run.text.trim().is_empty() && !run.synthetic_tab {
                     let next = paragraph.runs[index + 1..]
                         .iter()
                         .find(|next| !next.text.trim().is_empty() || next.text == "\n");
@@ -81,7 +81,7 @@ pub(super) fn write(
                         continue;
                     }
                     run.text = " ".into();
-                } else if at_start {
+                } else if at_start && !run.synthetic_tab {
                     run.text = run.text.trim_start_matches([' ', '\t', '\r', '\n']).into();
                 }
             }
@@ -171,6 +171,20 @@ fn properties(paragraph: &DrawingParagraph) -> Result<String, Error> {
         } else {
             children.push_str(&format!("<a:buChar char=\"{}\"/>", escape(&marker.text)?));
         }
+    }
+    if !style.tab_stops.is_empty() {
+        children.push_str("<a:tabLst>");
+        for stop in &style.tab_stops {
+            let alignment = match stop.alignment {
+                TabAlignment::Left => "l",
+                TabAlignment::Center => "ctr",
+                TabAlignment::Right => "r",
+                TabAlignment::Decimal => "dec",
+            };
+            let position = (stop.position * 12700.0).round() as i64;
+            children.push_str(&format!(r#"<a:tab pos="{position}" algn="{alignment}"/>"#));
+        }
+        children.push_str("</a:tabLst>");
     }
     Ok(if attributes.is_empty() && children.is_empty() {
         String::new()

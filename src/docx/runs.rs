@@ -260,12 +260,12 @@ pub(super) fn write_text(
     Ok(result)
 }
 
-fn flatten_block_content(children: &[Content]) -> Result<Vec<Content>, Error> {
+pub(super) fn flatten_block_content(children: &[Content]) -> Result<Vec<Content>, Error> {
     let mut result = Vec::new();
     for child in children {
         if let Content::Element(element) = child
             && element.is_block()
-            && element.kind != ElementKind::Image
+            && !matches!(element.kind, ElementKind::Image | ElementKind::Math)
         {
             let _scope = diagnostics::enter_element(element);
             // Nested block structure supplies inline text without independent

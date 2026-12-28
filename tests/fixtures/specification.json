@@ -648,6 +648,10 @@
     },
     {
       "example": "document-configuration/9",
+      "model": "document-configuration-widths"
+    },
+    {
+      "example": "document-configuration/10",
       "model": "document-defaults"
     },
     {
@@ -770,6 +774,44 @@
     }
   ],
   "models": {
+    "document-configuration-widths": {
+      "columns": {
+        "count": 2,
+        "properties": {
+          "widths": [
+            {
+              "text": "5cm",
+              "unit": "cm",
+              "value": 5.0
+            },
+            {
+              "text": "10cm",
+              "unit": "cm",
+              "value": 10.0
+            }
+          ]
+        }
+      },
+      "content": [],
+      "document": {
+        "columns": {
+          "widths": [
+            {
+              "text": "5cm",
+              "unit": "cm",
+              "value": 5.0
+            },
+            {
+              "text": "10cm",
+              "unit": "cm",
+              "value": 10.0
+            }
+          ]
+        }
+      },
+      "margin": {},
+      "page": {}
+    },
     "simple-paragraph": {
       "page": {},
       "margin": {},
@@ -5324,7 +5366,6 @@
       "document": {
         "columns": {
           "count": 2.0,
-          "equal_width": true,
           "gap": {
             "text": "18pt",
             "unit": "pt",
@@ -5343,10 +5384,8 @@
           "value": 18.0
         },
         "separator": true,
-        "equal_width": true,
         "properties": {
           "count": 2.0,
-          "equal_width": true,
           "gap": {
             "text": "18pt",
             "unit": "pt",
@@ -5369,10 +5408,8 @@
               "value": 18.0
             },
             "separator": true,
-            "equal_width": true,
             "properties": {
               "count": 2.0,
-              "equal_width": true,
               "gap": {
                 "text": "18pt",
                 "unit": "pt",

@@ -108,27 +108,29 @@ claim of visual conformance.
 `columns` is a document property object. `count` is a positive integer or an
 integer string within the signed 64-bit range. Integer strings retain their exact
 count without passing through floating-point conversion. `gap` is a non-negative length between columns. `separator` is a boolean requesting a vertical line between columns.
-`equal_width` is a boolean requesting equal or unequal column widths. Booleans
-use the normalization rules in Formatting attributes.
+Booleans use the normalization rules in Formatting attributes. `widths` is a list
+with a length for each column, and gives their number where `count` is omitted.
 
 Repeated calls merge column fields just like page and margin fields. The model
 retains the authored count in `columns.properties` and exposes its parsed number
 as `columns.count`. JSON omits the derived `separator` when false, but preserves
-an explicit false in the properties. `equal_width` preserves explicit false in
-both places. Omitted fields stay omitted.
+an explicit false in the properties. Omitted fields stay omitted.
 
 ```mote
-#document(columns = { count = 2, gap = pt(18), separator = true, equal_width = true })
+#document(columns = { count = 2, gap = pt(18), separator = true })
 
 #paragraph[Text flows through two equal-width columns.]
 ```
 
-DOCX emits columns only when `count` is present. With no count, gap and separator
-remain model configuration without a column layout. An omitted gap selects the
-half inch of Word. An omitted `equal_width` selects equal widths. Setting it to
-false is retained in the model, but DOCX rejects it because individual column
-widths are not implemented. Explicit column breaks will be introduced separately;
-column configuration itself introduces no break or section boundary.
+Without `count` and `widths`, gap and separator remain model configuration without a
+column layout. An omitted gap selects the half inch of Word. No output supports
+`widths` yet: every column has an equal share of the width, and each output warns.
+
+```mote
+#document(columns = { widths = { cm(5), cm(10) } })
+```
+
+Column configuration itself introduces no break or section boundary.
 
 ## Document text defaults
 

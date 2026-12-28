@@ -93,7 +93,8 @@ pub(super) fn slice(runs: &[TextRun], start: usize, end: usize) -> Vec<TextRun> 
 fn trim(runs: &[TextRun]) -> Vec<TextRun> {
     let mut output = runs.to_vec();
     while let Some(run) = output.first_mut() {
-        if run.preserve_space {
+        // A tab at the start of a line leads to a stop, as Office has it.
+        if run.preserve_space || run.synthetic_tab {
             break;
         }
         run.text = run.text.trim_start_matches([' ', '\t', '\r']).into();
@@ -271,6 +272,10 @@ pub(super) fn wrap(
         }
         preserved_hard_break = false;
         if text == "\t" {
+            // One that merely indents the source is no more than a space there.
+            if !group[0].synthetic_tab && !group[0].preserve_space && trim(&current).is_empty() {
+                continue;
+            }
             let mut tab = group[0].with_text("    ");
             tab.synthetic_tab = true;
             group = vec![tab];
@@ -320,7 +325,7 @@ pub(super) fn wrap(
                 }
                 continue;
             }
-            if current.is_empty() && whitespace && !preserved {
+            if current.is_empty() && whitespace && !preserved && !group[0].synthetic_tab {
                 break;
             }
             current.append(&mut group);

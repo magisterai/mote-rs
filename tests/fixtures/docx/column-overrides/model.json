@@ -2,7 +2,6 @@
   "document": {
     "columns": {
       "count": 2,
-      "equal_width": true,
       "separator": false
     }
   },
@@ -15,10 +14,8 @@
       "unit": "pt",
       "value": 12
     },
-    "equal_width": true,
     "properties": {
       "count": 2,
-      "equal_width": true,
       "gap": {
         "text": "12pt",
         "unit": "pt",
@@ -40,10 +37,8 @@
           "unit": "pt",
           "value": 12
         },
-        "equal_width": true,
         "properties": {
           "count": 2,
-          "equal_width": true,
           "gap": {
             "text": "12pt",
             "unit": "pt",

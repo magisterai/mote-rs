@@ -383,7 +383,6 @@ impl BlockBuilder<'_, '_, '_> {
             self.width,
             self.measurer,
             false,
-            true,
         )?;
         if element.kind == ElementKind::Caption && runs.is_empty() {
             paragraph.lines.clear();
@@ -545,7 +544,6 @@ impl BlockBuilder<'_, '_, '_> {
                         item_geometry.hanging.max(measured).max(1.0),
                         self.measurer,
                         false,
-                        true,
                     )?;
                     paragraph.lines.into_iter().next().map(|mut line| {
                         line.highlights.clear();
@@ -566,7 +564,6 @@ impl BlockBuilder<'_, '_, '_> {
                     self.width,
                     self.measurer,
                     false,
-                    true,
                 )?;
                 self.blocks
                     .push(Block::Paragraph(Box::new(PreparedParagraph {

@@ -107,12 +107,32 @@ pub(super) fn apply_columns(
                 value
             }
             "gap" => normalize_measure(value, span, &property)?,
-            "separator" | "equal_width" => normalize_boolean(value, span, &property)?,
+            "separator" => normalize_boolean(value, span, &property)?,
+            "widths" => column_widths(value, span)?,
             _ => value,
         };
         columns.properties.insert(name, normalized);
     }
+    if columns.count.is_none()
+        && let Some(Value::Array(widths)) = columns.properties.get("widths")
+    {
+        columns.count = i64::try_from(widths.len()).ok();
+    }
     Ok(())
+}
+
+fn column_widths(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    match value {
+        Value::Array(widths) if !widths.is_empty() => widths
+            .into_iter()
+            .map(|width| normalize_measure(width, span, "columns.widths"))
+            .collect::<Result<_, _>>()
+            .map(Value::Array),
+        _ => Err(Diagnostic::new(
+            span,
+            "columns.widths must be a list of lengths, one for each column",
+        )),
+    }
 }
 
 fn column_count(value: &Value, span: Span) -> Result<i64, Diagnostic> {

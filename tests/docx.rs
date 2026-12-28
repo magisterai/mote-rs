@@ -196,9 +196,16 @@ fn undeclared_style_references_warn_and_are_left_out() {
 }
 
 #[test]
-fn a_cycle_of_styles_fails_explicitly() {
+fn a_style_that_is_based_on_itself_has_no_base() {
     let source = "#style(name=\"A\",based_on=\"B\")#style(name=\"B\",based_on=\"A\")";
-    assert!(mote::docx::emit(&mote::compile(source).unwrap()).is_err());
+    let (parts, warnings) = support::package_with_warnings(source);
+    assert!(!parts["word/styles.xml"].contains("<w:basedOn w:val=\"A\""));
+    assert!(!parts["word/styles.xml"].contains("<w:basedOn w:val=\"B\""));
+    assert!(
+        warnings
+            .iter()
+            .any(|warning| warning.contains("based on itself"))
+    );
 }
 
 #[test]
@@ -331,7 +338,7 @@ fn heading_flow_start_preserves_explicit_spacing_only() {
 }
 
 #[test]
-fn a_heading_without_a_declared_style_warns_and_a_custom_marker_fails() {
+fn a_heading_warns_of_an_undeclared_style_and_of_a_marker() {
     for (source, style) in [
         ("#heading(level=7)[Missing default]", "Heading7"),
         ("#heading(style=\"Missing\")[Missing style]", "Missing"),
@@ -349,8 +356,11 @@ fn a_heading_without_a_declared_style_warns_and_a_custom_marker_fails() {
             "{source}"
         );
     }
+    let (_, warnings) = support::package_with_warnings("#heading(marker=\"custom\")[Marker]");
     assert!(
-        mote::docx::emit(&mote::compile("#heading(marker=\"custom\")[Marker]").unwrap()).is_err()
+        warnings
+            .iter()
+            .any(|warning| warning.starts_with("DOCX ignores heading.marker"))
     );
 }
 

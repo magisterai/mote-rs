@@ -89,12 +89,11 @@ impl ListLayout {
 
 pub(super) fn nesting_level(attributes: &Properties, fallback: u8) -> Result<u8, Error> {
     let Some(value) = attributes.get("level") else {
-        if fallback <= 8 {
-            return Ok(fallback);
+        // Word knows nine levels, and what lies deeper stands in the ninth.
+        if fallback > 8 {
+            super::diagnostics::ignore("list", "level", "Word has nine levels of a list");
         }
-        return Err(Error::Unsupported(
-            "list nesting deeper than nine levels".into(),
-        ));
+        return Ok(fallback.min(8));
     };
     let level = values::number(value)?;
     if level.fract() != 0.0 || !(1.0..=9.0).contains(&level) {

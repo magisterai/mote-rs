@@ -127,13 +127,15 @@ pub(super) fn document_defaults(document: &Document) -> Result<String, Error> {
 fn column_properties(columns: &ColumnConfiguration) -> Result<String, Error> {
     check_attributes(
         &columns.properties,
-        &["count", "gap", "separator", "equal_width"],
+        &["count", "gap", "separator", "widths"],
         "document.columns",
     );
-    if let Some(equal_width) = columns.properties.get("equal_width")
-        && !values::boolean(equal_width)?
-    {
-        return Err(Error::Unsupported("unequal-width columns".into()));
+    if columns.properties.contains_key("widths") {
+        super::diagnostics::ignore(
+            "document.columns",
+            "widths",
+            "every column has an equal share of the width",
+        );
     }
     let Some(count) = columns.count else {
         return Ok(String::new());

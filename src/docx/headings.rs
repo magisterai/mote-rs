@@ -23,7 +23,7 @@ pub(super) fn attributes(element: &Element, at_flow_start: bool) -> Result<Prope
     if let Some(marker) = attributes.remove("marker")
         && !matches!(marker.to_text().as_str(), "#" | "setext")
     {
-        return Err(Error::Unsupported("custom heading markers".into()));
+        super::diagnostics::ignore("heading", "marker", "a heading has no mark in Word");
     }
     attributes.remove("numbering");
     if !attributes.contains_key("style") {

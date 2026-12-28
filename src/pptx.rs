@@ -77,12 +77,15 @@ pub fn emit_with_options(
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document).map_err(|error| Error(error.to_string()))?;
     let document = pages::slides_of(document);
-    let document = &*pages::with_font(&document);
+    let document = pages::with_font(&document);
+    let (document, contained) = crate::containment::contained(&document);
+    let document = &*document;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = options.fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
     let mut deck = Deck::resolve(document, &mut measurer).map_err(Error)?;
+    deck.warnings.extend(contained);
     let images = crate::media::ImageCatalog::load_selected(
         crate::presentation::images::elements(&deck),
         resolver,

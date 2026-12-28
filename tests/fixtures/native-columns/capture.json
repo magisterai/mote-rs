@@ -4,7 +4,7 @@
   "capture": "Independent text geometry and ordered page painting operations for equal-width column flow.",
   "files": {
     "requests.json": {
-      "sha256": "cd8786a62cf9b27dc1ee376784379d197e4caaa544d6d79363d6a5cc8e8a1083",
+      "sha256": "f4167324da4fbe01ce459365253ad333d150a8182d615730864c6590338befb5",
       "bytes": 5264
     },
     "expected.json": {

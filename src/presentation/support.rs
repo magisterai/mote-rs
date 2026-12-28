@@ -25,6 +25,7 @@ const PARAGRAPH: &[&str] = &[
     "spacing_after",
     "line_spacing",
     "indent",
+    "tabs",
     "list",
 ];
 const LIST: &[&str] = &["marker", "start", "format", "checked"];
@@ -36,6 +37,14 @@ fn unknown(properties: &Properties, allowed: &[&str], path: &str, warnings: &mut
         warnings.insert(format!(
             "{path}.{name} is retained without a presentation output effect"
         ));
+    }
+}
+fn states_leader(stops: &crate::model::Value) -> bool {
+    use crate::model::Value::{Array, Object};
+    match stops {
+        Array(stops) => stops.iter().any(states_leader),
+        Object(stop) => !matches!(text(stop, "leader").as_str(), "" | "none"),
+        _ => false,
     }
 }
 fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<String>) {
@@ -57,6 +66,11 @@ fn formatting(properties: &Properties, path: &str, warnings: &mut BTreeSet<Strin
         if let Some(nested) = object(properties, name) {
             unknown(nested, allowed, &format!("{path}.{name}"), warnings);
         }
+    }
+    if let Some(stops) = properties.get("tabs")
+        && states_leader(stops)
+    {
+        warnings.insert(format!("{path}.tabs draws no leader on a slide"));
     }
     for name in ["paragraph", "list", "run"] {
         if let Some(nested) = object(properties, name) {

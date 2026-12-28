@@ -117,7 +117,9 @@ pub fn emit_with_options(
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
-    let document = &*crate::presentation::pages::with_font(document);
+    let document = crate::presentation::pages::with_font(document);
+    let (document, contained) = crate::containment::contained(&document);
+    let document = &*document;
     let fonts = options.fonts;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
@@ -136,6 +138,7 @@ pub fn emit_with_options(
     let mut state = document::DocumentState::default();
     state.resources.warnings = diagnostics::collect(document);
     state.resources.warnings.append(&mut font_warnings);
+    state.resources.warnings.extend(contained);
     state.resources.anchors = crate::references::Catalog::build(document);
     let whole = crate::presentation::pages::sections(document);
     let divided = crate::presentation::pages::parts(document);

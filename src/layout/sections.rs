@@ -307,11 +307,6 @@ fn is_balanced(section: &Section, geometry: PageGeometry, next: Option<&Section>
     next.is_some_and(|next| next.start == "continuous")
         && geometry.column_count > 1
         && !has_column_break(&section.content)
-        && section
-            .columns
-            .properties
-            .get("equal_width")
-            .is_none_or(|value| value.to_text() != "false")
 }
 fn plan_pass(
     document: &Document,

@@ -79,7 +79,7 @@
     },
     {
       "id": "columns-5.mote",
-      "source": "#document(columns = { count = 2, separator = \"false\", equal_width = \"true\" })\n#paragraph[Column check.]",
+      "source": "#document(columns = { count = 2, separator = \"false\" })\n#paragraph[Column check.]",
       "source_name": "/tmp/mote-output-audit/columns-5.mote"
     },
     {

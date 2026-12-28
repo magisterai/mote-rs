@@ -73,7 +73,9 @@ pub fn plan_with_fonts(
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
-    let document = &*pages::with_font(document);
+    let document = pages::with_font(document);
+    let (document, contained) = crate::containment::contained(&document);
+    let document = &*document;
     let mut measurer = TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
@@ -121,6 +123,7 @@ pub fn plan_with_fonts(
         Some(parts) => support::warnings(&pages::text_of(document, parts)),
         None => support::warnings(document),
     };
+    warnings.extend(contained);
     warnings.extend(pages.warnings);
     warnings.extend(painted);
     warnings.extend(

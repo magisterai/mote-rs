@@ -262,6 +262,12 @@ impl<'document> LayoutStyleResolver<'document> {
         }
         self.apply_run(&mut style.text, properties);
         self.apply_paragraph(&mut style, properties);
+        if !self.word_document {
+            // PowerPoint knows no leader.
+            for stop in &mut style.tab_stops {
+                stop.leader = None;
+            }
+        }
         if style.line_height == 0.0 {
             style.line_height = style.line_spacing.height(&style.text);
         }

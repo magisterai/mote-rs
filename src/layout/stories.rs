@@ -260,7 +260,6 @@ fn measure(
             geometry.content_width(),
             measurer,
             false,
-            true,
         )?;
         let count = paragraph.lines.len();
         for (index, line) in paragraph.lines.into_iter().enumerate() {

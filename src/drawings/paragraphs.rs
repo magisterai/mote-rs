@@ -32,6 +32,7 @@ pub(crate) fn paragraph_defaults(attributes: &Properties) -> Properties {
         "spacing_after",
         "line_spacing",
         "indent",
+        "tabs",
         "list",
     ] {
         if let Some(value) = attributes.get(name) {
@@ -111,14 +112,10 @@ fn resolve_runs(
                 continue;
             }
             ElementKind::Tab | ElementKind::LineBreak => {
-                output.push(TextRun::new(
-                    if element.kind == ElementKind::Tab {
-                        "\t"
-                    } else {
-                        "\n"
-                    },
-                    style,
-                ));
+                let is_tab = element.kind == ElementKind::Tab;
+                let mut run = TextRun::new(if is_tab { "\t" } else { "\n" }, style);
+                run.synthetic_tab = is_tab;
+                output.push(run);
                 continue;
             }
             _ => {}

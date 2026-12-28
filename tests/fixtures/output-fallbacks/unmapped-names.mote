@@ -1,4 +1,4 @@
-#document(note = "draft", page = { code = 1 }, margin = { inside = pt(1) }, columns = { count = 1, widths = { 1000 } })
+#document(note = "draft", page = { code = 1 }, margin = { inside = pt(1) }, columns = { count = 1, width = { 1000 } })
 #font(name = "Body", latin = "Helvetica", pitch = "fixed")
 #style(name = "Lead", based_on = "Absent", next = "Absent", bold = true, run = { glow = true }, paragraph = { shadow = true })
 

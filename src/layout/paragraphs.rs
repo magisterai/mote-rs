@@ -96,7 +96,6 @@ pub fn plan_paragraph_text(
         container_width,
         measurer,
         layout_kerning,
-        true,
     )
 }
 
@@ -107,7 +106,6 @@ pub(super) fn plan_resolved_paragraph(
     container_width: f64,
     measurer: &mut TextMeasurer<'_>,
     layout_kerning: bool,
-    resolve_tabs: bool,
 ) -> Result<ParagraphText, LayoutError> {
     let LineFrames {
         first: first_frame,
@@ -127,7 +125,7 @@ pub(super) fn plan_resolved_paragraph(
             "justify" => Alignment::Justify,
             _ => Alignment::Left,
         },
-        tab_stops: resolve_tabs.then(|| style.tab_stops.clone()),
+        tab_stops: Some(style.tab_stops.clone()),
         tab_origin: origin,
         word_exact_baseline: style.word_exact_baseline,
         whole_point_baseline: style.whole_point_baseline,

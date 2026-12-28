@@ -215,6 +215,7 @@ fn collect(
                         inherited.clone(),
                     );
                     run.preserve_space = preserve_space;
+                    run.synthetic_tab = element.kind == ElementKind::Tab;
                     runs.push(run);
                     continue;
                 }

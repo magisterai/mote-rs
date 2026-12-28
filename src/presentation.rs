@@ -111,6 +111,8 @@ impl Deck {
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) -> Result<(), String> {
         let pages = parts.iter().filter(|part| part.body == Some(false));
+        let anchors = crate::references::Catalog::build(document);
+        let mut warnings = std::collections::BTreeSet::new();
         let total = self.slides.len();
         for (index, (slide, part)) in self.slides.iter_mut().zip(pages).enumerate() {
             let geometry = crate::layout::PageGeometry::from_section(part)
@@ -127,6 +129,8 @@ impl Deck {
                 };
                 let text = pages::story(document, part, is_header);
                 if let (Some(mut text), Some(baseline)) = (text, baseline) {
+                    simplified::simplify(&mut text.children, &anchors, &mut warnings);
+                    crate::containment::contain_story(&mut text.children, &mut warnings);
                     crate::layout::fields::resolve(
                         &mut text.children,
                         index + 1,
@@ -142,6 +146,7 @@ impl Deck {
                 }
             }
         }
+        self.warnings.extend(warnings);
         Ok(())
     }
 

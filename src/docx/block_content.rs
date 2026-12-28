@@ -22,7 +22,7 @@ pub(super) fn write(
             {
                 output.push_str(&paragraphs::write(
                     &paragraph.attributes,
-                    &paragraph.children,
+                    &super::runs::flatten_block_content(&paragraph.children)?,
                     styles,
                     None,
                     leading_column_break && index == 0,

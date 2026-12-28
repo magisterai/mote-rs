@@ -217,7 +217,7 @@ fn every_name_without_a_word_mapping_is_reported_and_the_package_is_written() {
         "checkbox.custom",
         "code.color",
         "divider.custom",
-        "document.columns.widths",
+        "document.columns.width",
         "document.margin.inside",
         "document.note",
         "document.page.code",

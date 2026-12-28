@@ -86,8 +86,8 @@ fn invalid_configuration_reports_source_located_diagnostics() {
 #[test]
 fn column_fields_merge_and_preserve_authored_count_and_explicit_false() {
     let document = compile(
-        r#"#document(columns = { count = "3", gap = "12pt", separator = true, equal_width = true })
-#document(columns = { separator = "false", equal_width = false })
+        r#"#document(columns = { count = "3", gap = "12pt", separator = true })
+#document(columns = { separator = "false" })
 #paragraph[Text]"#,
     )
     .unwrap();
@@ -96,16 +96,20 @@ fn column_fields_merge_and_preserve_authored_count_and_explicit_false() {
     assert_eq!(output["columns"]["count"], 3);
     assert_eq!(output["columns"]["properties"]["count"], "3");
     assert_eq!(output["columns"]["gap"]["text"], "12pt");
-    assert_eq!(output["columns"]["equal_width"], false);
     assert_eq!(output["columns"]["properties"]["separator"], false);
     assert!(output["columns"].get("separator").is_none());
     assert_eq!(output["sections"][0]["columns"], output["columns"]);
-    assert!(
-        mote::docx::emit(&document)
-            .unwrap_err()
-            .to_string()
-            .contains("unequal-width")
-    );
+}
+
+#[test]
+fn the_widths_of_columns_give_their_number_unless_it_is_stated() {
+    for (columns, count) in [
+        ("widths = { cm(5), cm(10) }", 2),
+        ("count = 3, widths = { cm(5), cm(10) }", 3),
+    ] {
+        let document = compile(&format!("#document(columns = {{ {columns} }})\n\nText.")).unwrap();
+        assert_eq!(document.columns.count, Some(count));
+    }
 }
 
 #[test]
@@ -122,8 +126,8 @@ fn invalid_columns_are_rejected_before_model_construction() {
         "{ gap = pt(-1) }",
         "{ separator = 1 }",
         "{ separator = \"yes\" }",
-        "{ equal_width = 0 }",
-        "{ equal_width = \"yes\" }",
+        "{ widths = pt(20) }",
+        "{ widths = { pt(-1) } }",
     ] {
         let source = format!("#document(columns = {properties})");
         assert!(compile(&source).is_err(), "{source}");
