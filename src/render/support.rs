@@ -293,6 +293,10 @@ fn content(
                 ]);
                 allowed.extend_from_slice(crate::drawings::TEXT_ATTRIBUTES);
                 allowed.extend(crate::drawings::presets::ADJUSTING);
+                let text = crate::properties::object(attributes, "text");
+                if text.is_some_and(crate::drawings::has_idle_scale) {
+                    warnings.insert(crate::drawings::idle_scale(&path));
+                }
                 warnings.extend(
                     crate::drawings::presets::idle_arguments(attributes)
                         .into_iter()

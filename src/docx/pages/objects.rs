@@ -131,7 +131,7 @@ impl Writer<'_, '_> {
             let written = self.text(
                 &element.children,
                 &attributes,
-                fitted.font_scale,
+                fitted.shrinking,
                 TextFrame::Drawing,
             )?;
             drop = written.drop;

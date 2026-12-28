@@ -1,0 +1,64 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+  #box(position = { x = pt(20), y = pt(20), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(18), scale = 62.5 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(255), y = pt(20), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(18), scale = 62.5, line_spacing_reduction = 20 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(490), y = pt(20), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(18), line_spacing_reduction = 10 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(725), y = pt(20), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(18), scale = 92.5, line_spacing_reduction = 20 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(20), y = pt(190), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 85, line_spacing_reduction = 20 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 0.9 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.9 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(255), y = pt(190), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 85, line_spacing_reduction = 20 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 1.2 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.2 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(490), y = pt(190), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 85, line_spacing_reduction = 20 })[
+#paragraph(line_spacing = pt(24))[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(line_spacing = pt(24))[A second paragraph]
+  ]
+  #box(position = { x = pt(725), y = pt(190), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 77.5 })[
+#paragraph(spacing = { line = { rule = "multiple", value = 0.9 } })[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 0.9 } })[A second paragraph]
+  ]
+  #box(position = { x = pt(20), y = pt(360), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 70, line_spacing_reduction = 20 })[
+#paragraph(spacing_before = pt(12), spacing_after = pt(6))[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing_before = pt(12), spacing_after = pt(6))[A second paragraph]
+  ]
+  #box(position = { x = pt(255), y = pt(360), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(24), scale = 55, line_spacing_reduction = 20 })[
+#paragraph(spacing_before = pt(20))[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing_before = pt(20))[A second paragraph]
+  ]
+  #box(position = { x = pt(490), y = pt(360), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(16), line_spacing_reduction = 20 })[
+#paragraph(spacing_before = pt(10))[A text of several lines that is shrunk by what is stated, so that the size of the letters and the height of lines are both measured]
+
+#paragraph(spacing_before = pt(10))[A second paragraph]
+  ]
+  #box(position = { x = pt(725), y = pt(360), width = pt(225), height = pt(165) }, text = { font = "Arial", fit = "shrink", size = pt(20), scale = 62.5, line_spacing_reduction = 20 })[
+- An item that is long enough for a second line of text in this box
+  - An item within it
+- Another item
+  ]
+]

@@ -123,7 +123,7 @@ impl Writer<'_, '_> {
         let written = self.text(
             &cell.element.children,
             &format.text_attributes(),
-            1.0,
+            crate::layout::drawing_text::Shrinking::NONE,
             crate::layout::drawing_text::TextFrame::TableCell,
         )?;
         let drop = (written.drop * 20.0).round() as i64;

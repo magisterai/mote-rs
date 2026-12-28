@@ -2,7 +2,7 @@
 use super::{attributes, declarations, images, values::*};
 use crate::{
     diagnostics::{Diagnostic, Span},
-    drawings::outline::Outline,
+    drawings::{LINE_SPACING_REDUCTION, SCALE, outline::Outline},
     model::{Content, Element, ElementKind, Properties, Unit, Value},
 };
 use std::collections::BTreeMap;
@@ -104,6 +104,14 @@ pub(super) fn opacity(value: Value, span: Span) -> Result<Value, Diagnostic> {
 }
 pub(super) fn percent(value: Value) -> Value {
     Value::String(value.to_text().trim().trim_end_matches('%').trim().into())
+}
+fn percent_within(value: Value, span: Span, name: &str, least: f64) -> Result<Value, Diagnostic> {
+    let number = percent(value).to_text().parse::<f64>().ok();
+    let number = number.filter(|number| (least..=100.0).contains(number));
+    number.map(Value::Number).ok_or_else(|| {
+        let message = format!("{name} must be a percentage from {least} to 100");
+        Diagnostic::new(span, message)
+    })
 }
 pub(super) fn position(value: Value, span: Span, owner: &str) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, "position")?;
@@ -286,6 +294,10 @@ fn text_properties(value: Value, span: Span) -> Result<Value, Diagnostic> {
                     ],
                     &["clip", "shrink", "resize_shape"],
                 )?,
+                SCALE => percent_within(value, span, "text.scale", 1.0)?,
+                LINE_SPACING_REDUCTION => {
+                    percent_within(value, span, "text.line_spacing_reduction", 0.0)?
+                }
                 "margin" | "indent" => attributes::normalize_length_map(value, span, &name)?,
                 "alignment" => normalize_enum(value, span, &name, attributes::ALIGNMENTS)?,
                 "vertical_alignment" => vertical_alignment(value, span)?,

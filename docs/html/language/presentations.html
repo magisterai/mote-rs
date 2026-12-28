@@ -93,6 +93,12 @@ points.</p>
 A box whose text falls below its frame, because <code>text.fit</code> is clip or absent or
 because shrinking has reached its least size, gives a warning that names the
 box. Text that fits gives none.
+A text that shrinks to its frame is drawn at whole points, and what is stated in points
+between its lines and paragraphs, and its indents, stay as they are. <code>text.scale</code> states
+the size in place of the one at which the text would fit, as a percentage from 1 to 100,
+and <code>text.line_spacing_reduction</code> the percentage from 0 to 100 that is taken from line
+spacings that are multiples: with 20, a multiple of 1 becomes 0.8. PowerPoint stores both
+numbers in a deck, and keeps them until the text is edited. They need <code>fit = "shrink"</code>.
 Nested text supports margins, alignment, vertical alignment, font and run
 formatting, paragraph properties, and list spacing/indentation. Model support
 records these properties; each output must separately implement their effects.</p>
@@ -295,6 +301,12 @@ points.
 A box whose text falls below its frame, because `text.fit` is clip or absent or
 because shrinking has reached its least size, gives a warning that names the
 box. Text that fits gives none.
+A text that shrinks to its frame is drawn at whole points, and what is stated in points
+between its lines and paragraphs, and its indents, stay as they are. `text.scale` states
+the size in place of the one at which the text would fit, as a percentage from 1 to 100,
+and `text.line_spacing_reduction` the percentage from 0 to 100 that is taken from line
+spacings that are multiples: with 20, a multiple of 1 becomes 0.8. PowerPoint stores both
+numbers in a deck, and keeps them until the text is edited. They need `fit = "shrink"`.
 Nested text supports margins, alignment, vertical alignment, font and run
 formatting, paragraph properties, and list spacing/indentation. Model support
 records these properties; each output must separately implement their effects.

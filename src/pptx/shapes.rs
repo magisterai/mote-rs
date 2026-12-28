@@ -38,7 +38,7 @@ pub(super) fn write(
         "<p:sp><p:nvSpPr><p:cNvPr id=\"{identifier}\" name=\"{name}\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>{geometry}</p:spPr>"
     );
     if !element.children.is_empty() {
-        let body = super::boxes::body_properties(&attributes, fitted.font_scale)?;
+        let body = super::boxes::body_properties(&attributes, fitted.shrinking)?;
         let content = super::text::write(
             document,
             &element.children,

@@ -104,7 +104,7 @@ fn text_that_shrinking_cannot_fit_warns_without_proposing_to_shrink() {
     assert_eq!(
         slide_warnings(&text_box("text={size=pt(60),fit='shrink'},", "0.2", &text)),
         [
-            "the text of page[0].content[0].box exceeds its frame at the least size of \
+            "the text of page[0].content[0].box exceeds its frame although \
              text.fit = \"shrink\"; enlarge the frame or shorten the text"
         ]
     );

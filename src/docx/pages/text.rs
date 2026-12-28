@@ -4,7 +4,7 @@ use crate::{
     drawings::paragraphs::{DrawingListMarker, DrawingParagraph},
     layout::{
         Capitalization, LineSpacing, SLIDE_LINE_HEIGHT, TabAlignment, TabStop, TextRun, TextStyle,
-        drawing_text::{TextFrame, within_frame},
+        drawing_text::{Shrinking, TextFrame, within_frame},
     },
     measurement::FontVariant,
     model::{Content, Element, ElementKind, Properties, Value},
@@ -52,7 +52,7 @@ impl Writer<'_, '_> {
         &mut self,
         content: &[Content],
         attributes: &Properties,
-        scale: f64,
+        shrinking: Shrinking,
         frame: TextFrame,
     ) -> Result<WrittenText, Error> {
         let paragraphs = crate::presentation::text::resolve(
@@ -64,7 +64,7 @@ impl Writer<'_, '_> {
         )
         .map_err(|error| Error::Unsupported(error.to_string()))?;
         let alignment = crate::properties::text(attributes, "alignment");
-        let paragraphs = within_frame(&paragraphs, &alignment, scale, frame);
+        let paragraphs = within_frame(&paragraphs, &alignment, shrinking, frame);
         let mut paragraphs: Vec<_> = paragraphs.iter().flat_map(divided).collect();
         // Word takes the greater of the spaces between two paragraphs, where a slide
         // adds them.

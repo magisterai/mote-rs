@@ -41,7 +41,7 @@ pub(crate) fn slide_frame_text(element: &Element, path: &str) -> String {
 pub(crate) fn frame_text(described: &str, fit: &str) -> String {
     if fit == "shrink" {
         format!(
-            "the text of {described} exceeds its frame at the least size of text.fit = \"shrink\"; enlarge the frame or shorten the text"
+            "the text of {described} exceeds its frame although text.fit = \"shrink\"; enlarge the frame or shorten the text"
         )
     } else {
         format!(

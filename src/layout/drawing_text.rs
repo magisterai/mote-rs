@@ -1,22 +1,51 @@
 //! Shared paragraph measurement, fitting and clipping for drawing text.
-use crate::drawings::paragraphs::DrawingParagraph;
+use crate::drawings::{LINE_SPACING_REDUCTION, SCALE, paragraphs::DrawingParagraph};
 use crate::{
     layout::{
         LayoutError, LineSpacing, ListMarker, ListMarkerKind, PageOperation, ParagraphText,
-        PlacedTextLine, TextLine, TextPage, TextRun,
+        PlacedTextLine, TextLine, TextPage, TextRun, TextStyle,
     },
     measurement::{Spacing, TextMeasurer},
     model::{Properties, Value},
-    properties::{object, text},
+    properties::{number, object, text},
 };
 #[derive(Clone, Copy)]
 pub(crate) enum TextFrame {
     Drawing,
     TableCell,
 }
+/// How much smaller the text of a frame is than it states.
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) struct Shrinking {
+    /// The share that is left of its size.
+    pub scale: f64,
+    /// What is taken from line spacings that are multiples.
+    pub reduction: f64,
+}
+impl Shrinking {
+    pub const NONE: Self = Self {
+        scale: 1.0,
+        reduction: 0.0,
+    };
+    fn by(scale: f64) -> Self {
+        Self {
+            scale,
+            ..Self::NONE
+        }
+    }
+    /// What a text states in place of the size at which it would fit.
+    fn stated(attributes: &Properties) -> Option<Self> {
+        let share = |name| Some(number(attributes, name)? / 100.0);
+        let (scale, reduction) = (share(SCALE), share(LINE_SPACING_REDUCTION));
+        (scale.is_some() || reduction.is_some()).then(|| Self {
+            scale: scale.unwrap_or(1.0),
+            reduction: reduction.unwrap_or(0.0),
+        })
+    }
+}
 pub(crate) struct FittedText {
     pub page: TextPage,
-    pub font_scale: f64,
+    pub shrinking: Shrinking,
     pub height_delta: f64,
     /// The height in points of the paragraphs, with their spacing, at the
     /// width of the frame.
@@ -35,7 +64,7 @@ impl FittedText {
     pub fn empty() -> Self {
         Self {
             page: TextPage::default(),
-            font_scale: 1.0,
+            shrinking: Shrinking::NONE,
             height_delta: 0.0,
             text_height: 0.0,
             overflow: 0.0,
@@ -50,12 +79,12 @@ fn points(value: Option<&Value>, fallback: f64) -> f64 {
         .map(|value| value as f64 / 12700.0)
         .unwrap_or(fallback)
 }
-/// The paragraphs of a frame as they are laid out: at a scale of their text, with
+/// The paragraphs of a frame as they are laid out: shrunk to fit it, with
 /// the alignment of the frame and the spacing that the frame leaves them.
 pub(crate) fn within_frame(
     paragraphs: &[DrawingParagraph],
     alignment: &str,
-    scale: f64,
+    shrinking: Shrinking,
     frame: TextFrame,
 ) -> Vec<DrawingParagraph> {
     let mut output = Vec::new();
@@ -63,14 +92,6 @@ pub(crate) fn within_frame(
     for (index, paragraph) in paragraphs.iter().enumerate() {
         let mut style = paragraph.style.clone();
         let mut runs = paragraph.runs.clone();
-        for run in &mut runs {
-            if is_slide(&style) {
-                run.style.spacing = Spacing {
-                    added: run.style.spacing.added,
-                    ..slide_spacing(run.style.measurement.size_points)
-                };
-            }
-        }
         if matches!(frame, TextFrame::TableCell) {
             style.indent_left = 0.0;
             style.indent_right = 0.0;
@@ -87,21 +108,27 @@ pub(crate) fn within_frame(
         if !alignment.is_empty() {
             style.alignment = alignment.into();
         }
+        let Shrinking { scale, reduction } = shrinking;
+        if reduction > 0.0
+            && let LineSpacing::Multiple(multiple) = &mut style.line_spacing
+        {
+            *multiple = (*multiple - reduction).max(0.0);
+        }
         if scale != 1.0 {
-            style.text.measurement.size_points *= scale;
-            style.line_height *= scale;
-            style.spacing_before *= scale;
-            style.spacing_after *= scale;
-            match &mut style.line_spacing {
-                LineSpacing::Exact(points) | LineSpacing::AtLeast(points) => *points *= scale,
-                _ => {}
-            }
+            // PowerPoint draws letters of whole points, and leaves what is stated in points
+            // between lines and paragraphs, and the indents, as it is.
+            let shrink = |size: &mut f64| *size = (*size * scale).round().max(1.0);
+            shrink(&mut style.text.measurement.size_points);
             for run in &mut runs {
-                run.style.measurement.size_points *= scale;
-                if let Some(advance) = &mut run.fixed_advance {
-                    *advance *= scale;
-                }
+                shrink(&mut run.style.measurement.size_points);
             }
+        }
+        if shrinking != Shrinking::NONE {
+            style.line_height = style.line_spacing.height(&style.text);
+        }
+        if is_slide(&style) {
+            runs.iter_mut()
+                .for_each(|run| space_on_slide(&mut run.style));
         }
         output.push(DrawingParagraph {
             style,
@@ -111,6 +138,12 @@ pub(crate) fn within_frame(
     }
     output
 }
+fn space_on_slide(style: &mut TextStyle) {
+    style.spacing = Spacing {
+        added: style.spacing.added,
+        ..slide_spacing(style.measurement.size_points)
+    };
+}
 fn is_slide(style: &super::ParagraphStyle) -> bool {
     style.whole_point_baseline && !style.word_exact_baseline
 }
@@ -118,13 +151,18 @@ fn plan_paragraphs(
     paragraphs: &[DrawingParagraph],
     width: f64,
     alignment: &str,
-    scale: f64,
+    shrinking: Shrinking,
     frame: TextFrame,
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<(Vec<ParagraphText>, f64), LayoutError> {
     let mut output = Vec::new();
     let mut total = 0.0;
-    for DrawingParagraph { style, runs, .. } in within_frame(paragraphs, alignment, scale, frame) {
+    let framed = within_frame(paragraphs, alignment, shrinking, frame);
+    for (mut paragraph, original) in framed.into_iter().zip(paragraphs) {
+        if paragraph.marker.is_some() {
+            add_native_marker(&mut paragraph, original.style.first_line, measurer)?;
+        }
+        let DrawingParagraph { style, runs, .. } = paragraph;
         let result = super::paragraphs::plan_resolved_paragraph(
             style,
             Default::default(),
@@ -155,12 +193,6 @@ pub(crate) fn fit_with_frame(
     frame: TextFrame,
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<FittedText, LayoutError> {
-    let mut paragraphs = paragraphs.to_vec();
-    for paragraph in &mut paragraphs {
-        if paragraph.marker.is_some() {
-            add_native_marker(paragraph, measurer)?;
-        }
-    }
     let empty = Properties::new();
     let margin = object(attributes, "margin").unwrap_or(&empty);
     for name in ["left", "right", "top", "bottom"] {
@@ -180,19 +212,28 @@ pub(crate) fn fit_with_frame(
     ];
     let initial_height = content[3];
     let alignment = text(attributes, "alignment");
-    let (mut planned, mut total) =
-        plan_paragraphs(&paragraphs, content[2], &alignment, 1.0, frame, measurer)?;
-    let mut scale = 1.0;
-    if text(attributes, "fit") == "shrink" && total > content[3] {
+    let (mut planned, mut total) = plan_paragraphs(
+        paragraphs,
+        content[2],
+        &alignment,
+        Shrinking::NONE,
+        frame,
+        measurer,
+    )?;
+    let mut shrinking = Shrinking::NONE;
+    let shrinks = text(attributes, "fit") == "shrink";
+    if let Some(stated) = Shrinking::stated(attributes).filter(|_| shrinks) {
+        shrinking = stated;
+    } else if shrinks && total > content[3] {
         let mut low = 0.1;
         let mut high = 1.0;
         for _ in 0..14 {
             let candidate = (low + high) / 2.0;
             let (_, height) = plan_paragraphs(
-                &paragraphs,
+                paragraphs,
                 content[2],
                 &alignment,
-                candidate,
+                Shrinking::by(candidate),
                 frame,
                 measurer,
             )?;
@@ -202,7 +243,7 @@ pub(crate) fn fit_with_frame(
                 high = candidate
             }
         }
-        scale = low;
+        let mut scale = low;
         let anchor = paragraphs
             .iter()
             .flat_map(|paragraph| {
@@ -221,10 +262,10 @@ pub(crate) fn fit_with_frame(
                 let candidate = quantized / anchor;
                 if candidate > scale
                     && plan_paragraphs(
-                        &paragraphs,
+                        paragraphs,
                         content[2],
                         &alignment,
-                        candidate,
+                        Shrinking::by(candidate),
                         frame,
                         measurer,
                     )?
@@ -237,12 +278,14 @@ pub(crate) fn fit_with_frame(
                 }
             }
         }
+        shrinking = Shrinking::by(scale);
     } else if text(attributes, "fit") == "resize_shape" && total > content[3] {
         content[3] = total;
     }
-    if scale != 1.0 {
-        (planned, total) =
-            plan_paragraphs(&paragraphs, content[2], &alignment, scale, frame, measurer)?;
+    if shrinking != Shrinking::NONE {
+        (planned, total) = plan_paragraphs(
+            paragraphs, content[2], &alignment, shrinking, frame, measurer,
+        )?;
     }
     let mut top = content[1]
         + match text(attributes, "vertical_alignment").as_str() {
@@ -334,7 +377,7 @@ pub(crate) fn fit_with_frame(
     page.operations.push(PageOperation::PopClip);
     Ok(FittedText {
         page,
-        font_scale: scale,
+        shrinking,
         height_delta: (content[3] - initial_height).max(0.0),
         text_height: total,
         overflow: (lowest_outline - (clip[1] + clip[3])).max(0.0),
@@ -362,8 +405,10 @@ fn slide_spacing(size: f64) -> Spacing {
     }
 }
 
+/// Puts the marker of an item before its text, which begins at the indent of the item.
 fn add_native_marker(
     paragraph: &mut DrawingParagraph,
+    first_line: f64,
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<(), LayoutError> {
     let slide = paragraph.style.whole_point_baseline && !paragraph.style.word_exact_baseline;
@@ -378,6 +423,7 @@ fn add_native_marker(
         style.color.clone_from(&first.style.color);
     }
     let spacing = if slide {
+        space_on_slide(&mut style);
         slide_spacing(style.measurement.size_points)
     } else {
         Spacing::default()
@@ -401,8 +447,8 @@ fn add_native_marker(
             .measure(&run.style.measurement, &marker.text, spacing)?
             .measurement
             .layout_width;
-        let hanging = if paragraph.style.first_line < 0.0 {
-            -paragraph.style.first_line
+        let hanging = if first_line < 0.0 {
+            -first_line
         } else {
             advance + space.paint_width
         };

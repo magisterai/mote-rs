@@ -1,6 +1,6 @@
 //! Shared editable shape geometry, fills, shadows and connector strokes.
 use crate::{
-    layout::TextShadow,
+    layout::{TextShadow, drawing_text::Shrinking},
     model::Properties,
     properties::{boolean, number, object, text},
 };
@@ -85,6 +85,20 @@ pub(crate) fn connector(attributes: &Properties) -> Result<String, String> {
     Ok(format!(
         "<a:xfrm{flip}{vertical_flip}><a:off x=\"{horizontal}\" y=\"{vertical}\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm><a:prstGeom prst=\"line\"><a:avLst/></a:prstGeom>{line}"
     ))
+}
+/// How a text shrinks to its frame, with the values that Office takes until the text is edited.
+pub(crate) fn autofit(shrinking: Shrinking) -> String {
+    let attribute = |name: &str, share: f64, omitted: f64| {
+        if (share - omitted).abs() < 0.000005 {
+            return String::new();
+        }
+        format!(" {name}=\"{}\"", (share * 100000.0).round())
+    };
+    format!(
+        "<a:normAutofit{}{}/>",
+        attribute("fontScale", shrinking.scale, 1.0),
+        attribute("lnSpcReduction", shrinking.reduction, 0.0)
+    )
 }
 pub(crate) fn solid_fill(color: &str, opacity: Option<f64>) -> Result<String, String> {
     let color = color_value(color)?;

@@ -5,6 +5,7 @@
 //! single table, picture or chart.
 use super::Theme;
 use crate::{
+    drawings::{LINE_SPACING_REDUCTION, SCALE},
     measurement::TextMeasurer,
     media::ImageCatalog,
     model::{Content, Document, Element, ElementKind, Properties, Value},
@@ -171,7 +172,9 @@ fn stack(
     // The height of a text piece is the height of its text, so that neither
     // shrinking nor growth has anything to act upon.
     if let Some(Value::Object(fields)) = text_attributes.get_mut("text")
-        && fields.remove("fit").is_some()
+        && ["fit", SCALE, LINE_SPACING_REDUCTION]
+            .map(|name| fields.remove(name).is_some())
+            .contains(&true)
     {
         warnings.push(format!("{described} ignores text.fit"));
     }

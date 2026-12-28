@@ -186,7 +186,9 @@ a string. <code>alignment</code> accepts left, center, right, or justify;
 <p><code>fit</code> is <code>clip</code>, <code>shrink</code>, or <code>resize_shape</code>. The aliases <code>none</code>, <code>autofit</code>, and
 <code>resize</code> normalize respectively to those values. A shape whose text falls
 below its text area, because <code>fit</code> is <code>clip</code> or absent or because shrinking has
-reached its least size, gives a warning that names the shape. <code>text.paragraph</code>
+reached its least size, gives a warning that names the shape. <code>scale</code> and
+<code>line_spacing_reduction</code> state <a href="presentations.html#box-appearance-and-text">how much a text shrinks</a>;
+Word draws the text of a shape in its full size. <code>text.paragraph</code>
 uses the paragraph-style property family. Text and <code>text.list</code> also accept the
 established <code>spacing</code>, <code>spacing_before</code>, <code>spacing_after</code>, <code>line_spacing</code>, and
 <code>indent</code> fields.
@@ -455,7 +457,9 @@ a string. `alignment` accepts left, center, right, or justify;
 `fit` is `clip`, `shrink`, or `resize_shape`. The aliases `none`, `autofit`, and
 `resize` normalize respectively to those values. A shape whose text falls
 below its text area, because `fit` is `clip` or absent or because shrinking has
-reached its least size, gives a warning that names the shape. `text.paragraph`
+reached its least size, gives a warning that names the shape. `scale` and
+`line_spacing_reduction` state [how much a text shrinks](presentations.md#box-appearance-and-text);
+Word draws the text of a shape in its full size. `text.paragraph`
 uses the paragraph-style property family. Text and `text.list` also accept the
 established `spacing`, `spacing_before`, `spacing_after`, `line_spacing`, and
 `indent` fields.

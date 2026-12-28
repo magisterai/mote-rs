@@ -269,6 +269,21 @@ pub(crate) fn paragraph_properties(text: &Properties) -> Properties {
     paragraph
 }
 
+/// The percentage of its size at which a text that shrinks is drawn, and the one by which its
+/// line spacing is less. PowerPoint stores both.
+pub(crate) const SCALE: &str = "scale";
+pub(crate) const LINE_SPACING_REDUCTION: &str = "line_spacing_reduction";
+
+/// Whether a text states how much it shrinks, although it does not.
+pub(crate) fn has_idle_scale(text: &Properties) -> bool {
+    let is_stated = [SCALE, LINE_SPACING_REDUCTION].map(|name| text.contains_key(name));
+    is_stated.contains(&true) && crate::properties::text(text, "fit") != "shrink"
+}
+
+pub(crate) fn idle_scale(path: &str) -> String {
+    format!("{path}.text states a scale, which has no effect without fit = \"shrink\"")
+}
+
 pub(crate) const TEXT_ATTRIBUTES: &[&str] = &[
     "alignment",
     "background",

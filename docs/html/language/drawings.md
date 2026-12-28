@@ -175,7 +175,9 @@ a string. `alignment` accepts left, center, right, or justify;
 `fit` is `clip`, `shrink`, or `resize_shape`. The aliases `none`, `autofit`, and
 `resize` normalize respectively to those values. A shape whose text falls
 below its text area, because `fit` is `clip` or absent or because shrinking has
-reached its least size, gives a warning that names the shape. `text.paragraph`
+reached its least size, gives a warning that names the shape. `scale` and
+`line_spacing_reduction` state [how much a text shrinks](presentations.md#box-appearance-and-text);
+Word draws the text of a shape in its full size. `text.paragraph`
 uses the paragraph-style property family. Text and `text.list` also accept the
 established `spacing`, `spacing_before`, `spacing_after`, `line_spacing`, and
 `indent` fields.

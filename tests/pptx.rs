@@ -589,3 +589,39 @@ fn each_level_of_a_list_lies_further_to_the_right() {
         .collect();
     assert_eq!(places, ["254000", "635000", "1143000"]);
 }
+
+#[test]
+fn a_text_may_state_how_much_it_shrinks() {
+    let slide = |text: &str| {
+        first_slide(&format!(
+            "#document(body = false)\n\n#section[\n#box(position = {{ width = pt(300), height = pt(200) }}, text = {{ {text} }})[Text]\n]\n"
+        ))
+    };
+    for (stated, written) in [
+        (
+            "scale = 62.5, line_spacing_reduction = 20",
+            r#" fontScale="62500" lnSpcReduction="20000""#,
+        ),
+        ("scale = \"90%\"", r#" fontScale="90000""#),
+        ("line_spacing_reduction = 10", r#" lnSpcReduction="10000""#),
+        ("scale = 100", ""),
+    ] {
+        let written = format!("<a:normAutofit{written}/>");
+        assert!(
+            slide(&format!("fit = \"shrink\", {stated}")).contains(&written),
+            "{stated}"
+        );
+        assert!(!slide(stated).contains("normAutofit"), "{stated}");
+    }
+    for refused in [
+        "scale = 0",
+        "scale = 101",
+        "line_spacing_reduction = -1",
+        "scale = \"half\"",
+    ] {
+        let source = format!(
+            "#shape(position = {{ width = pt(9), height = pt(9) }}, text = {{ {refused} }})"
+        );
+        assert!(mote::compile(&source).is_err(), "{refused}");
+    }
+}

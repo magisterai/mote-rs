@@ -1,5 +1,6 @@
 use super::{Error, escape, package::Relationship};
 use crate::{
+    layout::drawing_text::Shrinking,
     model::{Document, Element, Properties},
     presentation::{color, units},
     properties::{number, object, text},
@@ -32,14 +33,14 @@ pub(super) fn write(
     let line = border(attributes)?;
     let shadow = crate::drawings::drawingml::shadow(attributes).map_err(Error)?;
     let text_attributes = crate::drawings::text_attributes(attributes);
-    let mut font_scale = 1.0;
+    let mut shrinking = Shrinking::NONE;
     if matches!(
         text(&text_attributes, "fit").as_str(),
         "shrink" | "resize_shape"
     ) {
         let prepared = crate::layout::presentation::prepare_box(document, element, theme, measurer)
             .map_err(|error| Error(error.to_string()))?;
-        font_scale = prepared.fitted.font_scale;
+        shrinking = prepared.fitted.shrinking;
         let delta = units(Some(&crate::model::Value::Length {
             value: prepared.fitted.height_delta,
             unit: crate::model::Unit::Point,
@@ -48,7 +49,7 @@ pub(super) fn write(
         height = height
             .checked_add(delta)
             .ok_or_else(|| Error("fitted box height exceeds the drawing-unit range".into()))?;
-        if font_scale < 0.999995 || prepared.fitted.height_delta > 0.0 {
+        if shrinking != Shrinking::NONE || prepared.fitted.height_delta > 0.0 {
             for line in prepared.fitted.page.text_lines() {
                 for fragment in &line.fragments {
                     if let Some(reason) = &fragment.font.substitution {
@@ -67,7 +68,7 @@ pub(super) fn write(
             }
         }
     }
-    let body = body_properties(&text_attributes, font_scale)?;
+    let body = body_properties(&text_attributes, shrinking)?;
     let content = super::text::write(
         document,
         &element.children,
@@ -147,7 +148,10 @@ pub(super) fn border(attributes: &Properties) -> Result<String, Error> {
     };
     Ok(format!("<a:ln w=\"{width}\">{fill}{dash}</a:ln>"))
 }
-pub(super) fn body_properties(attributes: &Properties, font_scale: f64) -> Result<String, Error> {
+pub(super) fn body_properties(
+    attributes: &Properties,
+    shrinking: Shrinking,
+) -> Result<String, Error> {
     let anchor = match text(attributes, "vertical_alignment").as_str() {
         "center" | "middle" => "ctr",
         "bottom" => "b",
@@ -175,11 +179,7 @@ pub(super) fn body_properties(attributes: &Properties, font_scale: f64) -> Resul
     }
     let fitting = match fit.as_str() {
         "clip" => "<a:noAutofit/>".into(),
-        "shrink" if font_scale > 0.0 && font_scale < 0.999995 => format!(
-            "<a:normAutofit fontScale=\"{}\"/>",
-            (font_scale * 100000.0).round() as i64
-        ),
-        "shrink" => "<a:normAutofit/>".into(),
+        "shrink" => crate::drawings::drawingml::autofit(shrinking),
         "resize_shape" => "<a:spAutoFit/>".into(),
         _ => String::new(),
     };

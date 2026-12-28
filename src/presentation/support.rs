@@ -1,5 +1,6 @@
 //! Retained properties must not imply an output effect.
 use crate::{
+    drawings::{LINE_SPACING_REDUCTION, SCALE, has_idle_scale, idle_scale},
     model::{Content, Document, Element, ElementKind, Properties},
     properties::{object, text},
 };
@@ -302,6 +303,10 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 let mut fields = RUN.to_vec();
                 fields.extend_from_slice(PARAGRAPH);
                 fields.extend(["fit", "margin", "vertical_alignment", "paragraph", "list"]);
+                fields.extend([SCALE, LINE_SPACING_REDUCTION]);
+                if has_idle_scale(nested) {
+                    warnings.insert(idle_scale(path));
+                }
                 unknown(nested, &fields, &format!("{path}.text"), warnings);
                 formatting(nested, &format!("{path}.text"), false, warnings);
             }
