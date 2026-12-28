@@ -18,11 +18,7 @@ pub(crate) fn shape(attributes: &Properties, bounds: [i64; 4]) -> Result<String,
         Some(outline) => outline.drawingml([width, height]),
         None => preset(attributes, [width, height]),
     };
-    let fill = if let Some(value) = attributes.get("fill") {
-        solid_fill(&value.to_text(), number(attributes, "opacity"))?
-    } else {
-        "<a:noFill/>".into()
-    };
+    let fill = super::gradient::fill(attributes)?.unwrap_or_else(|| "<a:noFill/>".into());
     let border = object(attributes, "border")
         .map(|border| line(border, "", None))
         .transpose()?
@@ -190,7 +186,7 @@ fn length(attributes: &Properties, name: &str, fallback: i64) -> Result<i64, Str
         .transpose()
         .map(|value| value.unwrap_or(fallback))
 }
-fn alpha(value: f64) -> i64 {
+pub(crate) fn alpha(value: f64) -> i64 {
     (value * if value <= 1.0 { 100000.0 } else { 1000.0 })
         .round()
         .clamp(0.0, 100000.0) as i64

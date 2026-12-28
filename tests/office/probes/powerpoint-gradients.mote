@@ -1,0 +1,23 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+#shape(kind = "rectangle", position = { x = pt(30), y = pt(20), width = pt(220), height = pt(110) }, fill = { gradient = { "#ff0000", "#0000ff" }, angle = 0 })
+#shape(kind = "round_rect", position = { x = pt(340), y = pt(20), width = pt(220), height = pt(110) }, fill = { gradient = { "#ff0000", "#0000ff" } })
+#shape(kind = "ellipse", position = { x = pt(650), y = pt(20), width = pt(220), height = pt(110) }, fill = { gradient = { "#ff0000", "#0000ff" }, angle = 30 })
+#shape(kind = "rectangle", position = { x = pt(30), y = pt(190), width = pt(220), height = pt(110) }, fill = { gradient = { "#fde047", "#f97316", "#7c2d12" }, angle = 45 }, rotation = 30)
+#shape(kind = "rectangle", position = { x = pt(340), y = pt(190), width = pt(220), height = pt(110) }, fill = { gradient = { "#ffffff", "#1d4ed8" }, kind = "radial" })
+#shape(kind = "rectangle", position = { x = pt(650), y = pt(190), width = pt(220), height = pt(110) }, fill = { gradient = { "#ffffff", "#1d4ed8" }, kind = "radial" }, rotation = 30)
+#shape(kind = "triangle", position = { x = pt(30), y = pt(360), width = pt(220), height = pt(110) }, fill = { gradient = { { color = "#ff0000", position = 20 }, { color = "#ffffff", position = 40 }, { color = "#008000", position = 90 } }, angle = 0 })
+#shape(kind = "right_arrow", position = { x = pt(340), y = pt(360), width = pt(220), height = pt(110) }, fill = { gradient = { "#0f766e", "#5eead4" }, angle = 210 }, flip_horizontal = true)
+#shape(kind = "ellipse", position = { x = pt(650), y = pt(360), width = pt(220), height = pt(110) }, fill = { gradient = { "#ff0000", "#0000ff" }, angle = 90 }, opacity = 50)
+]
+
+#section(background = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 60 })[
+#box(position = { x = pt(60), y = pt(60), width = pt(400), height = pt(120) }, fill = { gradient = { "#ffffff", "#fecaca" }, kind = "radial" }, opacity = 80)[
+Text in a box with a gradient
+]
+#group(rotation = 20)[
+#shape(position = { x = pt(500), y = pt(260), width = pt(200), height = pt(100) }, fill = { gradient = { "#fef08a", "#166534" } })[In a turned group]
+#shape(kind = "cube", position = { x = pt(720), y = pt(260), width = pt(120), height = pt(120) }, fill = { gradient = { "#fef08a", "#166534" } })
+]
+]

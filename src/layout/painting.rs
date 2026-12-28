@@ -63,7 +63,53 @@ pub enum PageOperation {
 }
 
 impl PageOperation {
-    pub(super) fn translate(&mut self, [horizontal, vertical]: [f64; 2]) {
+    /// The edges of what the operation paints, without the width of its lines.
+    pub(crate) fn edges(&self, lines: &[super::PlacedTextLine]) -> Option<[f64; 4]> {
+        let of_bounds =
+            |[left, top, width, height]: [f64; 4]| [left, top, left + width, top + height];
+        match self {
+            Self::Path(path) => {
+                let points = path.points.iter().chain(path.further.iter().flatten());
+                points
+                    .map(|[x, y]| [*x, *y, *x, *y])
+                    .reduce(|first, second| {
+                        [
+                            first[0].min(second[0]),
+                            first[1].min(second[1]),
+                            first[2].max(second[2]),
+                            first[3].max(second[3]),
+                        ]
+                    })
+            }
+            Self::PaintedRectangle { bounds, .. } | Self::OutlineRectangle { bounds, .. } => {
+                Some(of_bounds(*bounds))
+            }
+            Self::Stroke { rule, .. } | Self::Rule(rule) => {
+                let ([left, top], [right, bottom]) = (rule.start, rule.end);
+                Some([
+                    left.min(right),
+                    top.min(bottom),
+                    left.max(right),
+                    top.max(bottom),
+                ])
+            }
+            Self::Image(image) => Some(of_bounds(image.clip)),
+            Self::Rectangle(rectangle) => Some(of_bounds([
+                rectangle.x,
+                rectangle.top,
+                rectangle.width,
+                rectangle.height,
+            ])),
+            Self::ListMarker(marker) => Some(of_bounds(marker.slot)),
+            Self::Text(index) => {
+                let placed = &lines[*index];
+                let line = &placed.line;
+                Some(of_bounds([line.x, placed.top, line.width, line.height]))
+            }
+            _ => None,
+        }
+    }
+    pub(crate) fn translate(&mut self, [horizontal, vertical]: [f64; 2]) {
         let move_point = |point: &mut [f64; 2]| {
             point[0] += horizontal;
             point[1] += vertical;
@@ -81,13 +127,20 @@ impl PageOperation {
                 matrix[4] += horizontal - first * horizontal - third * vertical;
                 matrix[5] += vertical - second * horizontal - fourth * vertical;
             }
-            Self::Path(path) => std::iter::once(&mut path.points)
-                .chain(&mut path.further)
-                .flatten()
-                .for_each(move_point),
-            Self::PaintedRectangle { bounds, .. }
-            | Self::OutlineRectangle { bounds, .. }
-            | Self::PushClip(bounds) => move_bounds(bounds),
+            Self::Path(path) => {
+                let contours = std::iter::once(&mut path.points).chain(&mut path.further);
+                contours.flatten().for_each(move_point);
+                if let Some(fill) = &mut path.fill {
+                    fill.translate(move_point);
+                }
+            }
+            Self::PaintedRectangle { bounds, fill, .. } => {
+                move_bounds(bounds);
+                if let Some(fill) = fill {
+                    fill.translate(move_point);
+                }
+            }
+            Self::OutlineRectangle { bounds, .. } | Self::PushClip(bounds) => move_bounds(bounds),
             Self::Stroke { rule, .. } | Self::Rule(rule) => {
                 move_point(&mut rule.start);
                 move_point(&mut rule.end);
@@ -114,8 +167,41 @@ impl PageOperation {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PathPaint {
+    /// The first of its colors where there is a gradient.
     pub color: String,
     pub alpha: u8,
+    pub gradient: Option<std::sync::Arc<Gradient>>,
+}
+impl PathPaint {
+    pub fn solid(color: String, alpha: u8) -> Self {
+        Self {
+            color,
+            alpha,
+            gradient: None,
+        }
+    }
+    /// Moves the area of a gradient with what it fills.
+    fn translate(&mut self, move_point: impl Fn(&mut [f64; 2])) {
+        if let Some(gradient) = &mut self.gradient {
+            match &mut std::sync::Arc::make_mut(gradient).area {
+                GradientArea::Axis(ends) => ends.iter_mut().for_each(move_point),
+                GradientArea::Circle { center, .. } => move_point(center),
+            }
+        }
+    }
+}
+/// Several colors, each at its place from 0 to 1 along an area of the page.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Gradient {
+    pub stops: Vec<(f64, String)>,
+    pub area: GradientArea,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub enum GradientArea {
+    /// From the first point to the second, and across the line between them.
+    Axis([[f64; 2]; 2]),
+    /// From the center outward.
+    Circle { center: [f64; 2], radius: f64 },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum LineCap {

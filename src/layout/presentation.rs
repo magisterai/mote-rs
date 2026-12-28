@@ -9,6 +9,7 @@ use super::{
     overflow,
 };
 use crate::{
+    drawings::gradient::Gradient,
     measurement::TextMeasurer,
     model::{Content, Document, Element, ElementKind, Properties},
     presentation::{Deck, Theme, animation::Appearance, color, units},
@@ -91,12 +92,15 @@ fn plan(
                 height: geometry.height,
                 color: background,
             }));
-        page.operations.push(PageOperation::PushClip([
-            0.0,
-            0.0,
-            geometry.width,
-            geometry.height,
-        ]));
+        let whole = [0.0, 0.0, geometry.width, geometry.height];
+        if let Some(gradient) = &slide.background.gradient {
+            page.operations.push(PageOperation::PaintedRectangle {
+                bounds: whole,
+                fill: Some(gradient_paint(gradient, whole, 255)),
+                stroke: None,
+            });
+        }
+        page.operations.push(PageOperation::PushClip(whole));
         if let Some(image) = &slide.background.image {
             images::place(
                 &slide.background.container(slide.size[0], slide.size[1]),
@@ -349,16 +353,24 @@ fn place_object(
     page.append_content(prepared.fitted.page);
     Ok(())
 }
+fn gradient_paint(gradient: &Gradient, bounds: [f64; 4], alpha: u8) -> PathPaint {
+    PathPaint {
+        color: gradient.first_color(),
+        alpha,
+        gradient: Some(gradient.painted(bounds, |point| point).into()),
+    }
+}
 fn rectangle(bounds: [f64; 4], attributes: &Properties) -> Option<PageOperation> {
-    let fill = color(attributes.get("fill")).map(|color| PathPaint {
-        color,
-        alpha: number(attributes, "opacity")
-            .map(|value| {
-                let percentage = if value <= 1.0 { value * 100.0 } else { value };
-                (percentage.clamp(0.0, 100.0) * 255.0 / 100.0).round() as u8
-            })
-            .unwrap_or(255),
-    });
+    let alpha = number(attributes, "opacity")
+        .map(|value| {
+            let percentage = if value <= 1.0 { value * 100.0 } else { value };
+            (percentage.clamp(0.0, 100.0) * 255.0 / 100.0).round() as u8
+        })
+        .unwrap_or(255);
+    let fill = match Gradient::of(attributes.get("fill")) {
+        Some(gradient) => Some(gradient_paint(&gradient, bounds, alpha)),
+        None => color(attributes.get("fill")).map(|color| PathPaint::solid(color, alpha)),
+    };
     let stroke = object(attributes, "border").and_then(|border| {
         if text(border, "style") == "none" {
             return None;
@@ -375,7 +387,7 @@ fn rectangle(bounds: [f64; 4], attributes: &Properties) -> Option<PageOperation>
             .unwrap_or(255);
         let (dash, cap) = super::painting::dashes(&text(border, "style"), width, LineCap::Flat);
         Some(PathStroke {
-            paint: PathPaint { color, alpha },
+            paint: PathPaint::solid(color, alpha),
             width,
             dash,
             cap,

@@ -16,6 +16,7 @@
   warns when its pieces exceed the frame. See the
   [stack test](../../tests/presentation_rendering.rs) and the
   [stacked boxes case](../../tests/cases/powerpoint-33-stacked-boxes.mote).
+- [x] `fill`: color or gradient, as that of a [shape](shape.md).
 - [x] `fill`, `border`: color, width, dash and enabled stroke fields. A dashed border,
   of a box or of a cell of a slide table, is four widths on and three off, as the
   [border of a shape](shape.md) is.

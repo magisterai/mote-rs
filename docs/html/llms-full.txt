@@ -1906,7 +1906,7 @@ document, and PowerPoint has it as the footer of the slide.
 - An orbit of 11.8 days.
 ```
 
-A background is a color, or an object with the `src` of a picture and its `fit`.
+A background is a color, a [gradient](shapes.md#gradients), or an object with the `src` of a picture and its `fit`.
 
 ## Titles and notes
 
@@ -2418,6 +2418,19 @@ callouts, arcs and rings.
        fill = "#dcfce7", shadow = { color = "#000000", blur = pt(8), distance = pt(4), angle = 45, opacity = 35 })[Shadow]
 #shape(position = { x = inch(6.9), y = inch(0.5), width = inch(2.6), height = inch(1.2) }, kind = "round_rect",
        fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
+```
+
+## Gradients
+
+A `fill` with several colors runs from the upper to the lower edge. `angle` turns the
+direction, clockwise from 0 for left to right, and `kind = "radial"` begins in the
+middle. A color may state its place in percent. The `background` of a document or a
+section takes the same.
+
+```mote
+#shape(position = { width = pt(260), height = pt(60) }, fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 })
+
+#shape(position = { width = pt(260), height = pt(60) }, fill = { gradient = { "#fde047", { color = "#f97316", position = 30 }, "#7c2d12" } })
 ```
 
 ## Reference
@@ -3292,7 +3305,7 @@ from the corner of the page. A cover is such a page.
 The text begins on the page after the cover.
 ```
 
-- The `background` is a color, or a table with an image `src` and a `fit` of
+- The `background` is a color, a gradient as that of a shape, or a table with an image `src` and a `fit` of
   `stretch`, `cover` or `contain`. Sections with a body and the document take one as
   well, which lies behind each of their pages.
 - A `+++` within the section begins another page of the same kind.
@@ -3904,7 +3917,11 @@ one drawing.
   of a `round_rect`. If the argument is omitted, the corner is a sixth of the
   shorter side, so a small tag and a large card receive different corners; a
   stated radius gives them the same corner.
-- The `fill` argument is a color. The `border` argument gives `width`, `color`,
+- The `fill` argument is a color or a gradient:
+  `fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 }`. The `angle` is 90 if
+  omitted, from top to bottom; `kind = "radial"` begins in the middle. A color may
+  state its place: `{ color = "#f97316", position = 30 }`.
+- The `border` argument gives `width`, `color`,
   `style` (`solid`, `dashed`, `dotted` or `none`) and `opacity`.
 - The remaining appearance arguments are `opacity`, a percentage such as `35`;
   `rotation`, in degrees; `flip_horizontal` and `flip_vertical`; and
@@ -4217,7 +4234,7 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - The font, size and color of the style `Normal` reach all text of the slides, with
   the lists and the labels of charts. A dark `background` requires a light color
   there. Text without a stated size has 18 points.
-- The `background` is a color or a table with an image `src` and a `fit` of
+- The `background` is a color, a gradient as that of a shape, or a table with an image `src` and a `fit` of
   `stretch`, `cover` or `contain`.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
   background, other margins or another footer. A section begins a slide, and what
@@ -8394,7 +8411,7 @@ segment.
 
 ### Appearance
 
-`fill` is a color. `border` uses the image-border fields `width`, `color`, `style`,
+`fill` is a color or a [gradient](#gradients). `border` uses the image-border fields `width`, `color`, `style`,
 and `opacity`. Styles are `single`, `solid`, `dashed`, `dotted`, or `none`.
 `rotation` accepts a number or string with an optional `deg` suffix, removed in
 the model. `flip_horizontal` and `flip_vertical` use the boolean rules.
@@ -8492,6 +8509,33 @@ name the shapes that stand beside it, which on a page must have a place of their
 own. Lua provides `document.shape` and `document.line` with
 the same argument and normalization rules. As with other Lua block constructors,
 explicitly construct paragraphs when the shape body requires paragraph structure.
+
+## Gradients
+
+A fill of several colors is an object:
+
+- `gradient`: a list of two colors or more. A color stands for itself, or is an object
+  with `color` and `position`, a number from 0 to 100. Positions ascend. The first
+  color without a position stands at 0, the last at 100, and the others at equal
+  distances between their neighbors.
+- `angle`: the direction in degrees, clockwise from the left to the right edge. It is
+  90 if omitted, from the upper to the lower edge. The first color is that of the corner
+  from which the direction comes, and the last that of the corner to which it goes.
+- `kind`: `"linear"`, the default, or `"radial"`, from the middle to the corners.
+
+A gradient turns with its object, and `opacity` applies to all its colors. It can fill
+shapes and text boxes and lie behind a page as its `background`, but not fill text,
+paragraphs or table cells.
+
+```mote
+#shape(position = { width = pt(200), height = pt(60) }, fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 })
+
+#shape(position = { width = pt(200), height = pt(60) }, fill = { gradient = { "#ffffff", { color = "#f97316", position = 30 }, "#7c2d12" }, kind = "radial" })
+```
+
+Word draws a gradient without its opacity, and DOCX output says so. A gradient of two
+colors has the color between them as a third in DOCX and PPTX, since Office for Mac
+mixes two alone more brightly than PDF viewers do.
 
 
 <!-- language/charts.md -->

@@ -3,6 +3,7 @@ mod dashes;
 mod images;
 mod paths;
 mod rotation;
+mod sheets;
 mod strokes;
 use super::{RenderError, Rendered, color, fonts::RasterFonts, validate_plan};
 use crate::{
@@ -12,7 +13,8 @@ use crate::{
     },
     measurement::glyphs,
 };
-use std::collections::BTreeSet;
+use sheets::Canvas;
+use std::{borrow::Cow, collections::BTreeSet};
 use tiny_skia::{FillRule, Paint, PathBuilder, Pixmap, Transform};
 use ttf_parser::{Face, OutlineBuilder};
 
@@ -71,59 +73,49 @@ pub fn paint_png(
                 "PNG page dimensions exceed the pixel allocation limit".into(),
             ));
         }
-        let mut pixels = Pixmap::new(width as u32, height as u32)
-            .ok_or_else(|| RenderError::Invalid("cannot allocate PNG page".into()))?;
-        pixels.fill(tiny_skia::Color::WHITE);
-        let mut clips = clipping::Clips::new(width as u32, height as u32)?;
+        let mut canvas = Canvas::new([width as u32, height as u32], [0, 0])?;
+        canvas.pixels.fill(tiny_skia::Color::WHITE);
         let mut rotations = Vec::new();
         let mut layers = Vec::new();
         if let Some(page) = plan.pages.get(page_index) {
-            for operation in &page.operations {
+            for (index, operation) in page.operations.iter().enumerate() {
+                let origin = canvas.origin.map(|pixels| f64::from(pixels) / scale);
+                let is_moved = canvas.origin != [0, 0];
+                let mut operation = Cow::Borrowed(operation);
+                if is_moved {
+                    operation.to_mut().translate(origin);
+                }
+                let sheet = || Canvas::sheet(page, index, [width, height], scale, options);
+                let Canvas { pixels, clips, .. } = &mut canvas;
                 let clip = clips.mask();
-                match operation {
+                match operation.as_ref() {
                     PageOperation::PushRotation { degrees, center } => {
-                        let layer =
-                            Pixmap::new(pixels.width(), pixels.height()).ok_or_else(|| {
-                                RenderError::Invalid("cannot allocate drawing text layer".into())
-                            })?;
-                        let layer_clips = clipping::Clips::new(pixels.width(), pixels.height())?;
-                        rotations.push((
-                            std::mem::replace(&mut pixels, layer),
-                            std::mem::replace(&mut clips, layer_clips),
-                            *degrees,
-                            *center,
-                        ));
+                        let below = std::mem::replace(&mut canvas, sheet()?);
+                        rotations.push((below, *degrees, center.map(|value| value * scale)));
                     }
                     PageOperation::PopRotation => {
-                        let (parent, parent_clips, degrees, center) =
+                        let (below, degrees, center) =
                             rotations.pop().expect("validated rotation nesting");
-                        let layer = std::mem::replace(&mut pixels, parent);
-                        clips = parent_clips;
-                        rotation::paint(&mut pixels, layer, degrees, center, scale, clips.mask());
+                        let sheet = std::mem::replace(&mut canvas, below);
+                        let shift = sheet.shift(&canvas);
+                        let Canvas { pixels, clips, .. } = &mut canvas;
+                        let clip = clips.mask();
+                        rotation::paint(pixels, sheet.pixels, degrees, center, shift, clip);
                     }
                     PageOperation::PushLayer { matrix, opacity } => {
-                        let layer =
-                            Pixmap::new(pixels.width(), pixels.height()).ok_or_else(|| {
-                                RenderError::Invalid("cannot allocate drawing layer".into())
-                            })?;
-                        let layer_clips = clipping::Clips::new(pixels.width(), pixels.height())?;
-                        layers.push((
-                            std::mem::replace(&mut pixels, layer),
-                            std::mem::replace(&mut clips, layer_clips),
-                            *matrix,
-                            *opacity,
-                        ));
+                        let below = std::mem::replace(&mut canvas, sheet()?);
+                        layers.push((below, *matrix, *opacity));
                     }
                     PageOperation::PopLayer => {
-                        let (parent, parent_clips, matrix, opacity) =
+                        let (below, matrix, opacity) =
                             layers.pop().expect("validated layer nesting");
-                        let layer = std::mem::replace(&mut pixels, parent);
-                        clips = parent_clips;
+                        let sheet = std::mem::replace(&mut canvas, below);
+                        let shift = sheet.shift(&canvas).map(|pixels| -pixels as f32);
                         let identity = matrix == [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
-                        pixels.draw_pixmap(
+                        canvas.pixels.draw_pixmap(
                             0,
                             0,
-                            layer.as_ref(),
+                            sheet.pixels.as_ref(),
                             &tiny_skia::PixmapPaint {
                                 opacity: opacity as f32,
                                 blend_mode: tiny_skia::BlendMode::SourceOver,
@@ -140,8 +132,9 @@ pub fn paint_png(
                                 matrix[3] as f32,
                                 (matrix[4] * scale) as f32,
                                 (matrix[5] * scale) as f32,
-                            ),
-                            clips.mask(),
+                            )
+                            .pre_translate(shift[0], shift[1]),
+                            canvas.clips.mask(),
                         );
                     }
 
@@ -150,21 +143,21 @@ pub fn paint_png(
                         fill,
                         stroke,
                     } => paths::draw_rectangle(
-                        &mut pixels,
+                        pixels,
                         *bounds,
                         fill.as_ref(),
                         stroke.as_ref(),
                         scale,
                         clip,
                     )?,
-                    PageOperation::Path(path) => paths::draw(&mut pixels, path, scale, clip)?,
+                    PageOperation::Path(path) => paths::draw(pixels, path, scale, clip)?,
                     PageOperation::PushClip(bounds) => clips.push(*bounds, scale),
                     PageOperation::PopClip => clips.pop(),
                     PageOperation::Stroke {
                         rule,
                         dash,
                         round_cap,
-                    } => strokes::paint(&mut pixels, rule, dash, *round_cap, scale, clip)?,
+                    } => strokes::paint(pixels, rule, dash, *round_cap, scale, clip)?,
                     PageOperation::OutlineRectangle {
                         bounds,
                         width,
@@ -179,7 +172,7 @@ pub fn paint_png(
                             (left + horizontal - line, top, line, vertical),
                         ] {
                             fill_rectangle(
-                                &mut pixels,
+                                pixels,
                                 &crate::layout::HighlightRectangle {
                                     x: left,
                                     top,
@@ -192,21 +185,20 @@ pub fn paint_png(
                             )?;
                         }
                     }
-                    PageOperation::Image(image) => images::paint(&mut pixels, image, scale, clip),
-                    PageOperation::Text(index) => paint_line(
-                        &mut pixels,
-                        &page.lines[*index].line,
-                        scale,
-                        &mut fonts,
-                        &mut warnings,
-                        clip,
-                    )?,
-                    PageOperation::Rectangle(rectangle) => {
-                        fill_rectangle(&mut pixels, rectangle, scale, clip)?
+                    PageOperation::Image(image) => images::paint(pixels, image, scale, clip),
+                    PageOperation::Text(index) => {
+                        let mut line = Cow::Borrowed(&page.lines[*index].line);
+                        if is_moved {
+                            line.to_mut().translate(origin[0], origin[1]);
+                        }
+                        paint_line(pixels, &line, scale, &mut fonts, &mut warnings, clip)?
                     }
-                    PageOperation::Rule(rule) => paint_rule(&mut pixels, rule, scale, clip)?,
+                    PageOperation::Rectangle(rectangle) => {
+                        fill_rectangle(pixels, rectangle, scale, clip)?
+                    }
+                    PageOperation::Rule(rule) => paint_rule(pixels, rule, scale, clip)?,
                     PageOperation::ListMarker(marker) => {
-                        paint_marker(&mut pixels, marker, scale, &mut fonts, &mut warnings, clip)?
+                        paint_marker(pixels, marker, scale, &mut fonts, &mut warnings, clip)?
                     }
                 }
             }
@@ -226,7 +218,7 @@ pub fn paint_png(
                 .write_header()
                 .map_err(|error| RenderError::Invalid(format!("PNG header: {error}")))?;
             writer
-                .write_image_data(pixels.data())
+                .write_image_data(canvas.pixels.data())
                 .map_err(|error| RenderError::Invalid(format!("PNG pixels: {error}")))?;
             writer
                 .finish()

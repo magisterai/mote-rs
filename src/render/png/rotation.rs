@@ -1,14 +1,17 @@
 use crate::media::{RasterImage, sampling};
 use tiny_skia::{Mask, Pixmap};
 
+/// Paints a sheet about a center in pixels, which lies farther from its corner by the
+/// shift than from that of the destination.
 pub(super) fn paint(
     destination: &mut Pixmap,
     layer: Pixmap,
     degrees: f64,
     center: [f64; 2],
-    scale: f64,
+    shift: [i32; 2],
     clip: Option<&Mask>,
 ) {
+    let shift = shift.map(f64::from);
     let mut bounds = [layer.width(), layer.height(), 0, 0];
     for (index, pixel) in layer.data().as_chunks::<4>().0.iter().enumerate() {
         if pixel[3] == 0 {
@@ -25,7 +28,6 @@ pub(super) fn paint(
         return;
     }
     let (sine, cosine) = degrees.to_radians().sin_cos();
-    let center = center.map(|value| value * scale);
     let mut transformed = [
         f64::INFINITY,
         f64::INFINITY,
@@ -38,8 +40,8 @@ pub(super) fn paint(
         [bounds[2], bounds[1]],
         [bounds[2], bounds[3]],
     ] {
-        let horizontal = f64::from(horizontal) - center[0];
-        let vertical = f64::from(vertical) - center[1];
+        let horizontal = f64::from(horizontal) - shift[0] - center[0];
+        let vertical = f64::from(vertical) - shift[1] - center[1];
         let point = [
             center[0] + horizontal * cosine - vertical * sine,
             center[1] + horizontal * sine + vertical * cosine,
@@ -70,8 +72,10 @@ pub(super) fn paint(
             }
             let horizontal = f64::from(column) + 0.5 - center[0];
             let vertical = f64::from(row) + 0.5 - center[1];
-            let source_horizontal = center[0] + horizontal * cosine + vertical * sine - 0.5;
-            let source_vertical = center[1] - horizontal * sine + vertical * cosine - 0.5;
+            let source_horizontal =
+                shift[0] + center[0] + horizontal * cosine + vertical * sine - 0.5;
+            let source_vertical =
+                shift[1] + center[1] - horizontal * sine + vertical * cosine - 0.5;
             let horizontal = sampling::weights(source_horizontal, 1.0, 0, source.width);
             let vertical = sampling::weights(source_vertical, 1.0, 0, source.height);
             let sampled = sampling::sample_premultiplied(&source, &horizontal, &vertical);

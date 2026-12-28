@@ -132,6 +132,12 @@ fn shape(
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
+    let attributes = &element.attributes;
+    if drawings::gradient::Gradient::of(attributes.get("fill")).is_some()
+        && attributes.contains_key("opacity")
+    {
+        super::diagnostics::ignore("shape", "opacity", "Word draws a gradient opaque");
+    }
     Ok(format!(
         "<wps:spPr>{}</wps:spPr>{}{}",
         crate::drawings::drawingml::shape(&element.attributes, bounds)

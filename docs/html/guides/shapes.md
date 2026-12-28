@@ -141,6 +141,19 @@ callouts, arcs and rings.
        fill = "#2563eb", opacity = 50, rotation = 6, text = { color = "#ffffff" })[Turned, half opaque]
 ```
 
+## Gradients
+
+A `fill` with several colors runs from the upper to the lower edge. `angle` turns the
+direction, clockwise from 0 for left to right, and `kind = "radial"` begins in the
+middle. A color may state its place in percent. The `background` of a document or a
+section takes the same.
+
+```mote
+#shape(position = { width = pt(260), height = pt(60) }, fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 })
+
+#shape(position = { width = pt(260), height = pt(60) }, fill = { gradient = { "#fde047", { color = "#f97316", position = 30 }, "#7c2d12" } })
+```
+
 ## Reference
 
 - [Shapes](../agents/references/shapes.md) and

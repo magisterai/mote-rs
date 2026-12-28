@@ -1,0 +1,92 @@
+{
+  "package_sha256": "ce150d23c4f55a16c746bdaf10db6976e0d1e712a0e248c76ed783dd8f7c3d45",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 77.04,
+          "text": "Text in a box with a gradient",
+          "x": 60.0
+        },
+        {
+          "baseline": 425.52,
+          "text": "I",
+          "x": 636.61
+        },
+        {
+          "baseline": 427.1,
+          "text": "n",
+          "x": 640.96
+        },
+        {
+          "baseline": 431.1,
+          "text": "a",
+          "x": 653.66
+        },
+        {
+          "baseline": 435.64,
+          "text": "t",
+          "x": 666.12
+        },
+        {
+          "baseline": 438.27,
+          "text": "u",
+          "x": 671.65
+        },
+        {
+          "baseline": 441.69,
+          "text": "r",
+          "x": 681.05
+        },
+        {
+          "baseline": 443.74,
+          "text": "n",
+          "x": 686.68
+        },
+        {
+          "baseline": 447.12,
+          "text": "e",
+          "x": 695.97
+        },
+        {
+          "baseline": 450.37,
+          "text": "d",
+          "x": 704.9
+        },
+        {
+          "baseline": 454.46,
+          "text": "g",
+          "x": 717.83
+        },
+        {
+          "baseline": 458.07,
+          "text": "r",
+          "x": 726.05
+        },
+        {
+          "baseline": 460.04,
+          "text": "o",
+          "x": 731.46
+        },
+        {
+          "baseline": 463.42,
+          "text": "u",
+          "x": 740.75
+        },
+        {
+          "baseline": 466.84,
+          "text": "p",
+          "x": 750.15
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

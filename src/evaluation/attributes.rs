@@ -219,7 +219,7 @@ fn validate_named_argument(
                     Some(ArgumentType::String)
                 }
                 "position" | "border" | "margin" | "text" | "shadow" => Some(ArgumentType::Object),
-                "fill" => Some(ArgumentType::Color),
+                "fill" => Some(ArgumentType::ColorOrObject),
                 "required" | "remove" => Some(ArgumentType::Boolean),
                 _ => None,
             },
@@ -268,7 +268,7 @@ fn validate_named_argument(
                 "position" | "border" | "margin" | "text" | "shadow" | "tail" | "angles" => {
                     Some(ArgumentType::Object)
                 }
-                "fill" => Some(ArgumentType::Color),
+                "fill" => Some(ArgumentType::ColorOrObject),
                 "corner_radius" | "thickness" => Some(ArgumentType::Length),
                 "flip_horizontal" | "flip_vertical" => Some(ArgumentType::Boolean),
                 _ => None,

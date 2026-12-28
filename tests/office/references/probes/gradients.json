@@ -1,0 +1,32 @@
+{
+  "package_sha256": "d7aafe085166eee25cdc7c6fe39af49a75647fd23b6dbe71d77e272c0f6a1287",
+  "pages": [
+    {
+      "height": 576.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "GRADIENTS OF SHAPES.",
+          "x": 72.0
+        },
+        {
+          "baseline": 114.72,
+          "text": "Text of the page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.48,
+          "text": "A shape in the text",
+          "x": 72.0
+        },
+        {
+          "baseline": 205.92,
+          "text": "More text.",
+          "x": 72.0
+        }
+      ],
+      "width": 756.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

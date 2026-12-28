@@ -149,7 +149,7 @@ segment.
 
 ### Appearance
 
-`fill` is a color. `border` uses the image-border fields `width`, `color`, `style`,
+`fill` is a color or a [gradient](#gradients). `border` uses the image-border fields `width`, `color`, `style`,
 and `opacity`. Styles are `single`, `solid`, `dashed`, `dotted`, or `none`.
 `rotation` accepts a number or string with an optional `deg` suffix, removed in
 the model. `flip_horizontal` and `flip_vertical` use the boolean rules.
@@ -247,3 +247,30 @@ name the shapes that stand beside it, which on a page must have a place of their
 own. Lua provides `document.shape` and `document.line` with
 the same argument and normalization rules. As with other Lua block constructors,
 explicitly construct paragraphs when the shape body requires paragraph structure.
+
+## Gradients
+
+A fill of several colors is an object:
+
+- `gradient`: a list of two colors or more. A color stands for itself, or is an object
+  with `color` and `position`, a number from 0 to 100. Positions ascend. The first
+  color without a position stands at 0, the last at 100, and the others at equal
+  distances between their neighbors.
+- `angle`: the direction in degrees, clockwise from the left to the right edge. It is
+  90 if omitted, from the upper to the lower edge. The first color is that of the corner
+  from which the direction comes, and the last that of the corner to which it goes.
+- `kind`: `"linear"`, the default, or `"radial"`, from the middle to the corners.
+
+A gradient turns with its object, and `opacity` applies to all its colors. It can fill
+shapes and text boxes and lie behind a page as its `background`, but not fill text,
+paragraphs or table cells.
+
+```mote
+#shape(position = { width = pt(200), height = pt(60) }, fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 })
+
+#shape(position = { width = pt(200), height = pt(60) }, fill = { gradient = { "#ffffff", { color = "#f97316", position = 30 }, "#7c2d12" }, kind = "radial" })
+```
+
+Word draws a gradient without its opacity, and DOCX output says so. A gradient of two
+colors has the color between them as a third in DOCX and PPTX, since Office for Mac
+mixes two alone more brightly than PDF viewers do.

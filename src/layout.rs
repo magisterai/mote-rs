@@ -55,8 +55,8 @@ pub(crate) use tables::column_widths as table_column_widths;
 mod painting;
 mod paragraphs;
 pub use painting::{
-    LineCap, ListMarker, ListMarkerKind, PageOperation, PaintedPath, PathPaint, PathStroke, Rule,
-    RuleRole,
+    Gradient, GradientArea, LineCap, ListMarker, ListMarkerKind, PageOperation, PaintedPath,
+    PathPaint, PathStroke, Rule, RuleRole,
 };
 mod placement;
 mod wrapping;
@@ -423,7 +423,7 @@ pub struct TextLine {
     pub decorations: Vec<TextDecoration>,
 }
 impl TextLine {
-    pub(super) fn translate(&mut self, horizontal: f64, vertical: f64) {
+    pub(crate) fn translate(&mut self, horizontal: f64, vertical: f64) {
         self.x += horizontal;
         self.baseline += vertical;
         for fragment in &mut self.fragments {

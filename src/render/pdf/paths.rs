@@ -1,13 +1,99 @@
 use super::{Objects, RenderError, color, rounded};
-use crate::layout::{LineCap, PaintedPath};
-use pdf_writer::{Content, Name, Pdf, Ref};
+use crate::layout::{Gradient, GradientArea, LineCap, PaintedPath};
+use pdf_writer::{Content, Name, Pdf, Ref, types::FunctionShadingType};
 use std::collections::BTreeMap;
 
 #[derive(Default)]
-pub(super) struct Opacities {
-    pub entries: BTreeMap<(u8, u8), (String, Ref)>,
+pub(super) struct Paints {
+    opacities: BTreeMap<(u8, u8), (String, Ref)>,
+    shadings: Vec<(String, Ref)>,
 }
-impl Opacities {
+impl Paints {
+    /// Lists what the content of a page or of a form names.
+    pub(super) fn list(&self, resources: &mut pdf_writer::writers::Resources<'_>) {
+        if !self.opacities.is_empty() {
+            let mut states = resources.ext_g_states();
+            for (name, reference) in self.opacities.values() {
+                states.pair(Name(name.as_bytes()), *reference);
+            }
+        }
+        if !self.shadings.is_empty() {
+            let mut shadings = resources.shadings();
+            for (name, reference) in &self.shadings {
+                shadings.pair(Name(name.as_bytes()), *reference);
+            }
+        }
+    }
+    /// Fills the path that was built with a gradient.
+    fn shade(
+        &mut self,
+        gradient: &Gradient,
+        content: &mut Content,
+        height: f64,
+        document: &mut Pdf,
+        objects: &mut Objects,
+    ) -> Result<(), RenderError> {
+        let mut steps = Vec::new();
+        for pair in gradient.stops.windows(2) {
+            let step = objects.allocate();
+            let [first, last] = [&pair[0].1, &pair[1].1].map(|stop| color(stop));
+            document
+                .exponential_function(step)
+                .domain([0.0, 1.0])
+                .c0(first?.map(channel))
+                .c1(last?.map(channel))
+                .n(1.0);
+            steps.push(step);
+        }
+        let places: Vec<f32> = gradient
+            .stops
+            .iter()
+            .map(|(place, _)| *place as f32)
+            .collect();
+        let [first, inner @ .., last] = &places[..] else {
+            return Ok(());
+        };
+        let function = objects.allocate();
+        document
+            .stitching_function(function)
+            .domain([*first, *last])
+            .functions(steps.iter().copied())
+            .bounds(inner.iter().copied())
+            .encode(steps.iter().flat_map(|_| [0.0, 1.0]));
+        let reference = objects.allocate();
+        let mut shading = document.function_shading(reference);
+        shading.color_space().device_rgb();
+        shading.function(function).extend([true, true]);
+        match gradient.area {
+            GradientArea::Axis([[left, top], [right, bottom]]) => {
+                shading.shading_type(FunctionShadingType::Axial).coords([
+                    rounded(left),
+                    rounded(height - top),
+                    rounded(right),
+                    rounded(height - bottom),
+                ]);
+            }
+            GradientArea::Circle {
+                center: [x, y],
+                radius,
+            } => {
+                let [x, y] = [rounded(x), rounded(height - y)];
+                shading.shading_type(FunctionShadingType::Radial).coords([
+                    x,
+                    y,
+                    0.0,
+                    x,
+                    y,
+                    rounded(radius),
+                ]);
+            }
+        }
+        drop(shading);
+        let name = format!("Shading{}", self.shadings.len() + 1);
+        content.shading(Name(name.as_bytes()));
+        self.shadings.push((name, reference));
+        Ok(())
+    }
     pub(super) fn name(
         &mut self,
         fill: u8,
@@ -15,7 +101,7 @@ impl Opacities {
         document: &mut Pdf,
         objects: &mut Objects,
     ) -> String {
-        self.entries
+        self.opacities
             .entry((fill, stroke))
             .or_insert_with(|| {
                 let reference = objects.allocate();
@@ -29,16 +115,20 @@ impl Opacities {
             .clone()
     }
 }
+/// A channel of a color from 0 to 1, to three places.
+fn channel(value: u8) -> f32 {
+    ((f64::from(value) / 255.0 * 1000.0).round() / 1000.0) as f32
+}
 pub(super) fn draw(
     content: &mut Content,
     path: &PaintedPath,
     height: f64,
     document: &mut Pdf,
     objects: &mut Objects,
-    opacities: &mut Opacities,
+    paints: &mut Paints,
 ) -> Result<(), RenderError> {
     content.save_state();
-    let name = opacities.name(
+    let name = paints.name(
         path.fill.as_ref().map_or(255, |paint| paint.alpha),
         path.stroke
             .as_ref()
@@ -80,18 +170,26 @@ pub(super) fn draw(
     if path.closed
         && let Some(fill) = &path.fill
     {
-        let [red, green, blue] = color(&fill.color)?
-            .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
-        content.set_fill_rgb(red, green, blue);
+        let [red, green, blue] = color(&fill.color)?.map(channel);
+        if fill.gradient.is_some() {
+            content.save_state();
+        } else {
+            content.set_fill_rgb(red, green, blue);
+        }
         construct(content, &path.points, true);
         for contour in &path.further {
             construct(content, contour, true);
         }
-        content.fill_even_odd();
+        if let Some(gradient) = &fill.gradient {
+            content.clip_even_odd().end_path();
+            paints.shade(gradient, content, height, document, objects)?;
+            content.restore_state();
+        } else {
+            content.fill_even_odd();
+        }
     }
     if let Some(stroke) = &path.stroke {
-        let [red, green, blue] = color(&stroke.paint.color)?
-            .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
+        let [red, green, blue] = color(&stroke.paint.color)?.map(channel);
         content
             .set_stroke_rgb(red, green, blue)
             .set_line_width(rounded(stroke.width))
@@ -118,10 +216,10 @@ pub(super) fn draw_rectangle(
     height: f64,
     document: &mut Pdf,
     objects: &mut Objects,
-    opacities: &mut Opacities,
+    paints: &mut Paints,
 ) -> Result<(), RenderError> {
     content.save_state();
-    let name = opacities.name(
+    let name = paints.name(
         fill.map_or(255, |paint| paint.alpha),
         stroke.map_or(255, |stroke| stroke.paint.alpha),
         document,
@@ -137,15 +235,21 @@ pub(super) fn draw_rectangle(
         );
     };
     if let Some(fill) = fill {
-        let [red, green, blue] = color(&fill.color)?
-            .map(|value| ((f64::from(value) / 255.0 * 1000.0).round() / 1000.0) as f32);
-        content.set_fill_rgb(red, green, blue);
-        rectangle(content);
-        content.fill_nonzero();
+        if let Some(gradient) = &fill.gradient {
+            content.save_state();
+            rectangle(content);
+            content.clip_nonzero().end_path();
+            paints.shade(gradient, content, height, document, objects)?;
+            content.restore_state();
+        } else {
+            let [red, green, blue] = color(&fill.color)?.map(channel);
+            content.set_fill_rgb(red, green, blue);
+            rectangle(content);
+            content.fill_nonzero();
+        }
     }
     if let Some(stroke) = stroke {
-        let [red, green, blue] = color(&stroke.paint.color)?
-            .map(|value| ((f64::from(value) / 255.0 * 1000.0).round() / 1000.0) as f32);
+        let [red, green, blue] = color(&stroke.paint.color)?.map(channel);
         content
             .set_stroke_rgb(red, green, blue)
             .set_line_width(rounded(stroke.width))

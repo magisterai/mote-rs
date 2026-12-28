@@ -63,7 +63,7 @@ property has no implied Mote argument or output support.
 - [x] An adjusting argument writes every adjustment of the preset to DOCX and
   PPTX, those not stated at their defaults, and native output evaluates the
   definition with the same values ([tests](../../tests/shape_presets.rs)).
-- [x] `fill`: normalized color.
+- [x] `fill`: normalized color, or a [gradient](../specification/drawings.md#gradients) with `gradient`, `angle` and `kind`.
 - [x] `border`: width, color, style (single/solid/dashed/dotted/none), opacity;
   unknown nested metadata retained without inferred output effects. A dashed
   stroke is four widths on and three off, which is the `dash` preset of

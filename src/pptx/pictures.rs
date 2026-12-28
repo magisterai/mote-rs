@@ -36,7 +36,10 @@ impl<'a> Pictures<'a> {
                 r#"<p:bg><p:bgPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></p:bgPr></p:bg>"#
             )
         };
-        let fallback = background.color.as_deref().map(solid).unwrap_or_default();
+        let fallback = match &background.gradient {
+            Some(gradient) => format!("<p:bg><p:bgPr>{}</p:bgPr></p:bg>", gradient.drawingml(None)),
+            None => background.color.as_deref().map(solid).unwrap_or_default(),
+        };
         let Some(image) = &background.image else {
             return Ok((fallback, String::new()));
         };

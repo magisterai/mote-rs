@@ -41,6 +41,7 @@ fn prepared_content() -> TextPage {
     let fill = PathPaint {
         color: "AA6622".into(),
         alpha: 200,
+        gradient: None,
     };
     page.operations.extend([
         PageOperation::PushClip([10.0, 10.0, 100.0, 100.0]),

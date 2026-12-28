@@ -120,7 +120,7 @@ simplified, and a warning names it:
 
 ## Backgrounds
 
-`background` is a color, or an object with the `src` of a picture and its `fit`, on a
+`background` is a color, a [gradient](drawings.md#gradients), or an object with the `src` of a picture and its `fit`, on a
 document or on a section. That of a section replaces that of the document. It fills
 each page of the section to its edges and lies behind all that stands there, on pages
 of either kind. DOCX places it in the header of the section, behind the text.

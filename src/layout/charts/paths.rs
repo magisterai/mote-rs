@@ -15,6 +15,7 @@ impl ChartPlanner<'_, '_> {
         let paint = |color: &str| PathPaint {
             color: super::valid_color(color).unwrap_or("2563EB").into(),
             alpha: 255,
+            gradient: None,
         };
         self.page.operations.push(PageOperation::Path(PaintedPath {
             points,

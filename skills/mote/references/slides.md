@@ -35,7 +35,7 @@ of **slots**, boxes whose position is given once and filled on each slide.
 - The font, size and color of the style `Normal` reach all text of the slides, with
   the lists and the labels of charts. A dark `background` requires a light color
   there. Text without a stated size has 18 points.
-- The `background` is a color or a table with an image `src` and a `fit` of
+- The `background` is a color, a gradient as that of a shape, or a table with an image `src` and a `fit` of
   `stretch`, `cover` or `contain`.
 - A `#section(background = ..., margin = ...)[...]` gives its own slides another
   background, other margins or another footer. A section begins a slide, and what

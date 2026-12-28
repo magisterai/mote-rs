@@ -7,6 +7,9 @@ use crate::{
 
 pub(super) fn background(value: Value, span: Span) -> Result<Value, Diagnostic> {
     if let Value::Object(mut fields) = value {
+        if fields.contains_key("gradient") {
+            normalize_gradient(&mut fields, span, "background")?;
+        }
         for name in ["color", "src", "fit"] {
             if let Some(value) = fields.remove(name) {
                 let value = match name {

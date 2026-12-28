@@ -329,6 +329,7 @@ mod tests {
             paint: PathPaint {
                 color: "000000".into(),
                 alpha: 255,
+                gradient: None,
             },
             offset: [0.0; 2],
             blur: 3.0,

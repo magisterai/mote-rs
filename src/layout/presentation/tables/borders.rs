@@ -200,6 +200,7 @@ fn stroke(attributes: &Properties) -> Option<PathStroke> {
         paint: PathPaint {
             color: color(attributes.get("color")).unwrap_or_else(|| "FFFFFF".into()),
             alpha,
+            gradient: None,
         },
         width,
         dash,

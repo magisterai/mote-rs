@@ -557,6 +557,15 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/gradients": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/header-objects": {
     "divided": 0,
     "horizontal": 0.1,
@@ -866,6 +875,15 @@
   "probes/powerpoint-core-fonts": {
     "divided": 0,
     "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-gradients": {
+    "divided": 0,
+    "horizontal": 0.2,
     "marks": 0,
     "median": 0.2,
     "page_moves": 0,

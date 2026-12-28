@@ -1,15 +1,50 @@
 use super::{RenderError, color};
-use crate::layout::{LineCap, PaintedPath, PathPaint, PathStroke};
-use tiny_skia::{FillRule, Mask, Paint, PathBuilder, Pixmap, Transform};
+use crate::layout::{GradientArea, LineCap, PaintedPath, PathPaint, PathStroke};
+use tiny_skia::{
+    Color, FillRule, GradientStop, LinearGradient, Mask, Paint, PathBuilder, Pixmap, Point,
+    RadialGradient, Shader, SpreadMode, Transform,
+};
 
-fn paint(value: &PathPaint) -> Result<Paint<'static>, RenderError> {
-    let [red, green, blue] = color(&value.color)?;
+fn paint(value: &PathPaint, scale: f64) -> Result<Paint<'static>, RenderError> {
     let mut paint = Paint {
         anti_alias: true,
         ..Default::default()
     };
-    paint.set_color_rgba8(red, green, blue, value.alpha);
+    if let Some(shader) = shader(value, scale)? {
+        paint.shader = shader;
+    } else {
+        let [red, green, blue] = color(&value.color)?;
+        paint.set_color_rgba8(red, green, blue, value.alpha);
+    }
     Ok(paint)
+}
+
+fn shader(value: &PathPaint, scale: f64) -> Result<Option<Shader<'static>>, RenderError> {
+    let Some(gradient) = &value.gradient else {
+        return Ok(None);
+    };
+    let mut stops = Vec::new();
+    for (place, stop) in &gradient.stops {
+        let [red, green, blue] = color(stop)?;
+        let color = Color::from_rgba8(red, green, blue, value.alpha);
+        stops.push(GradientStop::new(*place as f32, color));
+    }
+    let point = |[x, y]: [f64; 2]| Point::from_xy((x * scale) as f32, (y * scale) as f32);
+    let (mode, transform) = (SpreadMode::Pad, Transform::identity());
+    Ok(match gradient.area {
+        GradientArea::Axis([start, end]) => {
+            LinearGradient::new(point(start), point(end), stops, mode, transform)
+        }
+        GradientArea::Circle { center, radius } => RadialGradient::new(
+            point(center),
+            0.0,
+            point(center),
+            (radius * scale) as f32,
+            stops,
+            mode,
+            transform,
+        ),
+    })
 }
 pub(super) fn draw(
     pixels: &mut Pixmap,
@@ -40,7 +75,7 @@ pub(super) fn draw(
     {
         pixels.fill_path(
             &geometry,
-            &paint(fill)?,
+            &paint(fill, scale)?,
             FillRule::EvenOdd,
             Transform::identity(),
             clip,
@@ -96,7 +131,7 @@ fn fill_stroke(
     if let Some(path) = builder.finish() {
         pixels.fill_path(
             &path,
-            &paint(value)?,
+            &paint(value, 1.0)?,
             FillRule::Winding,
             Transform::identity(),
             clip,
@@ -221,7 +256,7 @@ fn frame(
     if let Some(path) = builder.finish() {
         pixels.fill_path(
             &path,
-            &paint(&stroke.paint)?,
+            &paint(&stroke.paint, 1.0)?,
             FillRule::EvenOdd,
             Transform::identity(),
             clip,
@@ -400,7 +435,12 @@ pub(super) fn draw_rectangle(
                 return Ok(());
             }
             if let Some(rectangle) = tiny_skia::Rect::from_ltrb(left, top, right, bottom) {
-                pixels.fill_rect(rectangle, &paint(value)?, Transform::identity(), clip);
+                pixels.fill_rect(
+                    rectangle,
+                    &paint(value, scale)?,
+                    Transform::identity(),
+                    clip,
+                );
             }
             Ok(())
         };

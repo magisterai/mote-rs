@@ -8,7 +8,7 @@
 - [x] Document-wide configuration; repeated calls merge page and margin fields.
 - [x] `body`: boolean; false for [pages on which each thing stands where it is
   put](../specification/pages.md). A section may state its own.
-- [x] `background`: color or `color`, `src`, `fit` property table, behind every page.
+- [x] `background`: color, gradient or `color`, `src`, `fit` property table, behind every page.
 - [x] `name`, `layout`, `duration` and `advance_after` on pages without a body, as in
   a [section](section.md).
 - [x] `page.size`: named paper size; `page.width` and `page.height`: non-negative lengths; `page.orientation`: portrait or landscape.

@@ -28,7 +28,11 @@ one drawing.
   of a `round_rect`. If the argument is omitted, the corner is a sixth of the
   shorter side, so a small tag and a large card receive different corners; a
   stated radius gives them the same corner.
-- The `fill` argument is a color. The `border` argument gives `width`, `color`,
+- The `fill` argument is a color or a gradient:
+  `fill = { gradient = { "#1e3a8a", "#38bdf8" }, angle = 0 }`. The `angle` is 90 if
+  omitted, from top to bottom; `kind = "radial"` begins in the middle. A color may
+  state its place: `{ color = "#f97316", position = 30 }`.
+- The `border` argument gives `width`, `color`,
   `style` (`solid`, `dashed`, `dotted` or `none`) and `opacity`.
 - The remaining appearance arguments are `opacity`, a percentage such as `35`;
   `rotation`, in degrees; `flip_horizontal` and `flip_vertical`; and

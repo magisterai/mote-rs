@@ -26,11 +26,9 @@ pub(super) fn write(
         name = format!("Text Box {identifier}");
     }
     let name = escape(&name)?;
-    let fill = if let Some(color) = color(attributes.get("fill")) {
-        solid_fill(&color, number(attributes, "opacity"))
-    } else {
-        "<a:noFill/>".into()
-    };
+    let fill = crate::drawings::gradient::fill(attributes)
+        .map_err(Error)?
+        .unwrap_or_else(|| "<a:noFill/>".into());
     let line = border(attributes)?;
     let shadow = crate::drawings::drawingml::shadow(attributes).map_err(Error)?;
     let text_attributes = crate::drawings::text_attributes(attributes);

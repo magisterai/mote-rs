@@ -131,10 +131,7 @@ fn path_painters_reject_invalid_geometry_before_writing_output() {
             closed: false,
             fill: None,
             stroke: Some(PathStroke {
-                paint: PathPaint {
-                    color: "000000".into(),
-                    alpha: 255,
-                },
+                paint: PathPaint::solid("000000".into(), 255),
                 width: 1.0,
                 dash: vec![0.0],
                 cap: LineCap::Flat,
@@ -157,10 +154,7 @@ fn raster_dash_patterns_reject_unbounded_work_before_traversal() {
         .output;
     for dash in [vec![1e-100, 1e-100], vec![f64::MAX, f64::MAX]] {
         let stroke = PathStroke {
-            paint: PathPaint {
-                color: "000000".into(),
-                alpha: 255,
-            },
+            paint: PathPaint::solid("000000".into(), 255),
             width: 1.0,
             dash: dash.clone(),
             cap: LineCap::Flat,

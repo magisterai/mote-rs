@@ -177,6 +177,99 @@ pub(super) fn normalize_color(
     Ok(Value::Color(format!("#{}", digits.to_ascii_lowercase())))
 }
 
+/// A color, or several from one edge of an area to another or from its middle.
+pub(super) fn normalize_fill(
+    value: Value,
+    span: Span,
+    property: &str,
+) -> Result<Value, Diagnostic> {
+    let Value::Object(mut fields) = value else {
+        return normalize_color(value, span, property);
+    };
+    let known = ["gradient", "angle", "kind"];
+    if let Some(name) = fields.keys().find(|name| !known.contains(&name.as_str())) {
+        return Err(Diagnostic::new(span, format!("unknown {property}.{name}")));
+    }
+    normalize_gradient(&mut fields, span, property)?;
+    Ok(Value::Object(fields))
+}
+
+/// Gives each color of a gradient its place: those that state none stand at equal
+/// distances between their neighbors.
+pub(super) fn normalize_gradient(
+    fields: &mut Properties,
+    span: Span,
+    property: &str,
+) -> Result<(), Diagnostic> {
+    let invalid = |message: &str| Diagnostic::new(span, format!("{property}.{message}"));
+    let stops = match fields.remove("gradient") {
+        Some(Value::Array(stops)) => stops,
+        // A table written as a sequence may arrive with its positions as names.
+        Some(Value::Object(stops)) => stops.into_values().collect(),
+        _ => return Err(invalid("gradient must be a list of colors")),
+    };
+    if stops.len() < 2 {
+        return Err(invalid("gradient needs two colors or more"));
+    }
+    let count = stops.len();
+    let mut places: Vec<Option<f64>> = Vec::new();
+    let mut colors = Vec::new();
+    for stop in stops {
+        let (color, place) = match stop {
+            Value::Object(mut stop) => (stop.remove("color"), stop.remove("position")),
+            color => (Some(color), None),
+        };
+        let color = color.ok_or_else(|| invalid("gradient needs a color at each position"))?;
+        colors.push(normalize_color(
+            color,
+            span,
+            &format!("{property}.gradient"),
+        )?);
+        let place = place.map(|place| {
+            let place = place.to_text().parse::<f64>().ok();
+            place
+                .filter(|place| (0.0..=100.0).contains(place))
+                .ok_or_else(|| invalid("gradient position must be a number from 0 to 100"))
+        });
+        places.push(place.transpose()?);
+    }
+    places[0].get_or_insert(0.0);
+    places[count - 1].get_or_insert(100.0);
+    let mut stated = 0;
+    for index in 1..count {
+        let Some(end) = places[index] else { continue };
+        let start = places[stated].expect("the first place is stated");
+        if end < start {
+            return Err(invalid("gradient positions must ascend"));
+        }
+        let count = (index - stated) as f64;
+        let between = places[stated + 1..index].iter_mut();
+        for (offset, place) in between.enumerate() {
+            *place = Some(start + (end - start) * (offset + 1) as f64 / count);
+        }
+        stated = index;
+    }
+    let stops = colors.into_iter().zip(places).map(|(color, place)| {
+        let place = Value::Number(place.expect("every place is known"));
+        Value::Object(Properties::from([
+            ("color".into(), color),
+            ("position".into(), place),
+        ]))
+    });
+    fields.insert("gradient".into(), Value::Array(stops.collect()));
+    if let Some(kind) = fields.remove("kind") {
+        let name = format!("{property}.kind");
+        let kind = normalize_enum(kind, span, &name, &["linear", "radial"])?;
+        fields.insert("kind".into(), kind);
+    }
+    if let Some(angle) = fields.get("angle")
+        && !matches!(angle, Value::Number(angle) if angle.is_finite())
+    {
+        return Err(invalid("angle must be a number of degrees"));
+    }
+    Ok(())
+}
+
 pub(super) fn require_string(
     value: Value,
     span: Span,

@@ -109,7 +109,7 @@ document, and PowerPoint has it as the footer of the slide.
 - An orbit of 11.8 days.
 ```
 
-A background is a color, or an object with the `src` of a picture and its `fit`.
+A background is a color, a [gradient](shapes.md#gradients), or an object with the `src` of a picture and its `fit`.
 
 ## Titles and notes
 

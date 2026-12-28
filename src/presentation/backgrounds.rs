@@ -1,16 +1,19 @@
 //! The background of a page without a body.
 use crate::{
+    drawings::gradient::Gradient,
     model::{Document, Element, ElementKind, Properties, Value},
     properties::text,
 };
 pub(crate) struct Background {
     pub color: Option<String>,
+    pub gradient: Option<Gradient>,
+    stated_gradient: Option<Value>,
     pub image: Option<Element>,
     pub fit: String,
 }
 impl Background {
     pub fn is_stated(&self) -> bool {
-        self.color.is_some() || self.image.is_some()
+        self.color.is_some() || self.gradient.is_some() || self.image.is_some()
     }
     pub fn resolve(document: &Document, slide: &Element) -> Self {
         let (value, source_name) = match slide.attributes.get("background") {
@@ -22,6 +25,10 @@ impl Background {
         };
         let mut result = Self {
             color: None,
+            gradient: Gradient::of(value),
+            stated_gradient: value
+                .filter(|value| Gradient::of(Some(value)).is_some())
+                .cloned(),
             image: None,
             fit: String::new(),
         };
@@ -45,6 +52,14 @@ impl Background {
             result.color = super::color(value);
         }
         result
+    }
+    /// The fill of the whole page.
+    pub fn fill(&self) -> Option<Value> {
+        let color = self
+            .color
+            .as_ref()
+            .map(|color| Value::String(format!("#{color}")));
+        self.stated_gradient.clone().or(color)
     }
     pub fn container(&self, width: i64, height: i64) -> Element {
         Element {

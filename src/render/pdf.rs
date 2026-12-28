@@ -53,7 +53,7 @@ pub fn paint_pdf_with_options(
 
         let mut content = Content::new();
         let mut page_images: Vec<(String, Ref)> = Vec::new();
-        let mut opacities = paths::Opacities::default();
+        let mut paints = paths::Paints::default();
         // A layer of full opacity is a transformation of the content about
         // it. A fainter one is a transparency group, so that its parts fade
         // together and do not show through one another.
@@ -109,12 +109,7 @@ pub fn paint_pdf_with_options(
                                         images.pair(Name(name.as_bytes()), *reference);
                                     }
                                 }
-                                if !opacities.entries.is_empty() {
-                                    let mut states = resources.ext_g_states();
-                                    for (name, reference) in opacities.entries.values() {
-                                        states.pair(Name(name.as_bytes()), *reference);
-                                    }
-                                }
+                                paints.list(&mut resources);
                                 let mut form_fonts = resources.fonts();
                                 for font in &fonts.entries {
                                     form_fonts.pair(Name(font.resource.as_bytes()), font.reference);
@@ -123,8 +118,7 @@ pub fn paint_pdf_with_options(
                                 drop(resources);
                                 drop(form);
                                 let alpha = (opacity * 255.0).round() as u8;
-                                let state =
-                                    opacities.name(alpha, alpha, &mut document, &mut objects);
+                                let state = paints.name(alpha, alpha, &mut document, &mut objects);
                                 let name = format!("Layer{}", page_images.len() + 1);
                                 content
                                     .save_state()
@@ -166,7 +160,7 @@ pub fn paint_pdf_with_options(
                         geometry.height,
                         &mut document,
                         &mut objects,
-                        &mut opacities,
+                        &mut paints,
                     )?,
                     PageOperation::Path(path) => paths::draw(
                         &mut content,
@@ -174,7 +168,7 @@ pub fn paint_pdf_with_options(
                         geometry.height,
                         &mut document,
                         &mut objects,
-                        &mut opacities,
+                        &mut paints,
                     )?,
                     PageOperation::PushClip(bounds) => {
                         content
@@ -351,12 +345,7 @@ pub fn paint_pdf_with_options(
                 images.pair(Name(name.as_bytes()), reference);
             }
         }
-        if !opacities.entries.is_empty() {
-            let mut states = resources.ext_g_states();
-            for (_, (name, reference)) in opacities.entries {
-                states.pair(Name(name.as_bytes()), reference);
-            }
-        }
+        paints.list(&mut resources);
         let mut page_fonts = resources.fonts();
         for font in &fonts.entries {
             page_fonts.pair(Name(font.resource.as_bytes()), font.reference);

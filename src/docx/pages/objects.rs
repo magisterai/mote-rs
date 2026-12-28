@@ -330,7 +330,7 @@ impl Writer<'_, '_> {
         let [width, height] = slide.size;
         let bounds = [0, 0, width, height];
         let mut output = Vec::new();
-        if let Some(color) = &slide.background.color {
+        if let Some(value) = slide.background.fill() {
             let mut fill = crate::presentation::pages::blank(Vec::new());
             fill.kind = ElementKind::Shape;
             fill.attributes = Properties::from([
@@ -339,7 +339,7 @@ impl Writer<'_, '_> {
                     "position".into(),
                     crate::presentation::stacks::position(bounds),
                 ),
-                ("fill".into(), Value::String(format!("#{color}"))),
+                ("fill".into(), value),
             ]);
             output.push(self.top_object(&fill)?);
         }

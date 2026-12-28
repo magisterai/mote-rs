@@ -49,7 +49,8 @@ pub(super) fn normalize(
                 .map(|(kind, _)| *kind)
                 .collect::<Vec<_>>(),
         ),
-        "fill" | "color" => normalize_color(value, span, name),
+        "fill" => normalize_fill(value, span, name),
+        "color" => normalize_color(value, span, name),
         "rotation" => Ok(Value::String(
             value.to_text().trim().trim_end_matches("deg").into(),
         )),

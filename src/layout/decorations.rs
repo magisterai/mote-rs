@@ -160,6 +160,7 @@ impl TextDecoration {
             fill: Some(super::PathPaint {
                 color: self.color.clone(),
                 alpha: 255,
+                gradient: None,
             }),
         }
     }

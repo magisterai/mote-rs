@@ -1,4 +1,5 @@
 use super::shadow::Shadow;
+use crate::drawings::gradient::Gradient;
 use crate::layout::{LineCap, PaintedPath, PathPaint, PathStroke, painting::dashes};
 use crate::{
     drawings::{outline::Outline, presets},
@@ -6,6 +7,7 @@ use crate::{
     properties::{self, object, text},
 };
 use std::f64::consts::PI;
+use std::sync::Arc;
 
 pub(crate) fn points(value: Option<&Value>, fallback: f64) -> f64 {
     let Some(value) = value else { return fallback };
@@ -57,10 +59,7 @@ fn alpha(attributes: &Properties, name: &str, fallback: u8) -> u8 {
 fn paint(attributes: &Properties, name: &str, fallback: Option<&str>) -> Option<PathPaint> {
     let color = super::super::style_values::color(attributes, name)
         .or_else(|| fallback.map(str::to_owned))?;
-    Some(PathPaint {
-        color,
-        alpha: alpha(attributes, "opacity", 255),
-    })
+    Some(PathPaint::solid(color, alpha(attributes, "opacity", 255)))
 }
 pub(crate) fn stroke(attributes: &Properties) -> Option<PathStroke> {
     if text(attributes, "style") == "none" {
@@ -116,7 +115,17 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
         )
     };
     let geometry = within_frame(attributes);
-    let fill = paint(attributes, "fill", None);
+    let gradient = Gradient::of(attributes.get("fill"));
+    let fill = match &gradient {
+        Some(gradient) => Some(PathPaint {
+            color: gradient.first_color(),
+            alpha: alpha(attributes, "opacity", 255),
+            gradient: Some(Arc::new(gradient.painted(bounds, |point| {
+                transform(vec![point], bounds, attributes)[0]
+            }))),
+        }),
+        None => paint(attributes, "fill", None),
+    };
     let stroke = object(attributes, "border").and_then(stroke);
     let mut paths = match (shadow(attributes), geometry.paths.first()) {
         (Some(shadow), Some(body)) => {
@@ -177,20 +186,26 @@ pub(crate) fn shape(attributes: &Properties) -> Vec<PaintedPath> {
 /// Returns a paint moved toward white by the share `brightness`, or toward
 /// black where the share is negative.
 fn brightened(paint: &PathPaint, brightness: f64) -> PathPaint {
-    let channel = |index: usize| {
-        let value =
-            u8::from_str_radix(&paint.color[2 * index..2 * index + 2], 16).map_or(0.0, f64::from);
-        let target = if brightness > 0.0 { 255.0 } else { 0.0 };
-        (value + (target - value) * brightness.abs()).round() as u8
-    };
-    PathPaint {
-        color: if brightness == 0.0 {
-            paint.color.clone()
-        } else {
-            format!("{:02X}{:02X}{:02X}", channel(0), channel(1), channel(2))
-        },
-        alpha: paint.alpha,
+    if brightness == 0.0 {
+        return paint.clone();
     }
+    let brightened = |color: &str| {
+        let channel = |index: usize| {
+            let value =
+                u8::from_str_radix(&color[2 * index..2 * index + 2], 16).map_or(0.0, f64::from);
+            let target = if brightness > 0.0 { 255.0 } else { 0.0 };
+            (value + (target - value) * brightness.abs()).round() as u8
+        };
+        format!("{:02X}{:02X}{:02X}", channel(0), channel(1), channel(2))
+    };
+    let mut output = paint.clone();
+    output.color = brightened(&paint.color);
+    if let Some(gradient) = &mut output.gradient {
+        for (_, color) in &mut Arc::make_mut(gradient).stops {
+            *color = brightened(color);
+        }
+    }
+    output
 }
 pub(crate) fn transform(
     points: Vec<[f64; 2]>,
