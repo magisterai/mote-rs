@@ -16,20 +16,20 @@
         "top": 30,
         "height": 21.599999999999998,
         "x": 40,
-        "width": 149.094,
+        "width": 140.0625,
         "fragments": [
           {
             "text": "Generated ",
             "x": 40,
-            "baseline": 47.0,
-            "advance": 90.054,
+            "baseline": 46.0,
+            "advance": 81.8125,
             "size": 18
           },
           {
             "text": "content",
-            "x": 130.054,
-            "baseline": 47.0,
-            "advance": 59.04,
+            "x": 121.8125,
+            "baseline": 46.0,
+            "advance": 58.25,
             "size": 18
           }
         ]

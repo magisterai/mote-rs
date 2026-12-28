@@ -103,9 +103,9 @@
       "sha256": "906076c6f275ece145f8b9f65aba740b3390db0f45e6ef30105b0a3750cbddce"
     }
   },
-  "geometry_sha256": "69a871bd1bca5f46d20b31f807600328da34380d757ff3dc8073dc001a55f0b2",
+  "geometry_sha256": "d4dfcbe6929bc0ac244b1152b06e8667dfb731ccb58a1bd1756079440b2ec082",
   "native_png_files": {
-    "reference-1.png": "3f4b5077082557f7284ce8a97339b95b4995dad742f8e8ddb058d863dc382138",
-    "reference-2.png": "c2f068daa4e6679f723042de5002bf12e48d13e3ecbb56c4d5e22172a1cfec92"
+    "reference-1.png": "011500cc6d64c556ae878b0e5764b35cd031aef5179873d664fa05cac5447c93",
+    "reference-2.png": "5776f68272e5feb368fa86b7eea276f9388caa7c32989ada0d88a7040a571760"
   }
 }

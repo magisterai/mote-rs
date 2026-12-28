@@ -62,16 +62,16 @@
       "sha256": "c7d48b1e3d2ebf07e0ca612b7d677e3e7e81769d020b0411b580e5f1cd8f268c"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/e346dd787821692cb2a8dc9edca373b4fa4f5290af0606f9f1cb6d57d76a1fea.xml",
-      "sha256": "e346dd787821692cb2a8dc9edca373b4fa4f5290af0606f9f1cb6d57d76a1fea"
+      "path": "captured/parts/343965d0b1367f26e8f443eb8abab3b0e3e401f0daef8e9b1f516956fc787868.xml",
+      "sha256": "343965d0b1367f26e8f443eb8abab3b0e3e401f0daef8e9b1f516956fc787868"
     },
     "ppt/slides/slide2.xml": {
-      "path": "captured/parts/7538327404eddcb6878b5a6bff17779b839ee138b7a55cbceaeae5787fc45ec7.xml",
-      "sha256": "7538327404eddcb6878b5a6bff17779b839ee138b7a55cbceaeae5787fc45ec7"
+      "path": "captured/parts/0ee15a7dcaa0f59499bc50e8f2118fd6d9d2be40aecf0598a0d38bdee6e3dae6.xml",
+      "sha256": "0ee15a7dcaa0f59499bc50e8f2118fd6d9d2be40aecf0598a0d38bdee6e3dae6"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/96ee6f8a97633f437597bc002c26226a3968743d910d5fa620d1939ef58b15c9.xml",
-      "sha256": "96ee6f8a97633f437597bc002c26226a3968743d910d5fa620d1939ef58b15c9"
+      "path": "captured/parts/48294164dde87c8b9294683d392c9e1bbe41565fe9e9d34dbae645f8adc33e68.xml",
+      "sha256": "48294164dde87c8b9294683d392c9e1bbe41565fe9e9d34dbae645f8adc33e68"
     },
     "ppt/tableStyles.xml": {
       "path": "captured/parts/eeab2b2783c9f2d1cb550147000113548dcf41147afd9c795ab5e566159eefce.xml",
@@ -86,10 +86,10 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "400baf2faf2501cafdc38e7c38eb531548610d8dd53e408867b36af2bf0c3c4a",
+  "geometry_sha256": "45ef55864d9dfd29ac0f447356b659394dd80250d333331c560cdb3eec488abb",
   "native_png_files": {
-    "reference-1.png": "483e35f7cff141f4a19a0863f06f5b943494893da2abb3934cd3a9c7cda94c37",
-    "reference-2.png": "c05d7dd9d03ea30e0d18ba561c044998a04dd72968d6677c8669f5543ec5d33e",
-    "reference-3.png": "7ab7de2a9dadf0c0c9b20681f12c9d8eedc8eca8264dd5694df054d44ef5e4d4"
+    "reference-1.png": "a35c2bd1885b2ce2ae4882b517b7d636adc819e22c077e6fdca3e2f78f910156",
+    "reference-2.png": "2a5342583a6db1a9a2276a02ee9677a27371b383968dd2f7fe29415bdc167354",
+    "reference-3.png": "645e14d649517f98ebd50ea0bbf35c3bfff63554f95045930b3ba2ffe270d1e3"
   }
 }

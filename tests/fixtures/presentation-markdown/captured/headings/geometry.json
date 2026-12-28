@@ -21,37 +21,37 @@
       "line": {
         "fragments": [
           {
-            "advance": 99.054,
-            "baseline": 89.0,
+            "advance": 98.125,
+            "baseline": 88.0,
             "size": 18.0,
             "text": "Introduction ",
             "x": 72.0
           },
           {
-            "advance": 56.034,
-            "baseline": 89.0,
+            "advance": 52.25,
+            "baseline": 88.0,
             "size": 18.0,
             "text": "before ",
-            "x": 171.054
+            "x": 170.125
           },
           {
-            "advance": 15.012,
-            "baseline": 89.0,
+            "advance": 12.75,
+            "baseline": 88.0,
             "size": 18.0,
             "text": "a ",
-            "x": 227.088
+            "x": 222.375
           },
           {
-            "advance": 33.012,
-            "baseline": 89.0,
+            "advance": 34.625,
+            "baseline": 88.0,
             "size": 18.0,
             "text": "title.",
-            "x": 242.1
+            "x": 235.125
           }
         ],
         "height": 21.599999999999998,
         "top": 72.0,
-        "width": 203.112,
+        "width": 197.75,
         "x": 72.0
       }
     }
@@ -78,30 +78,30 @@
       "line": {
         "fragments": [
           {
-            "advance": 88.02,
+            "advance": 79.125,
             "baseline": 105.0,
             "size": 36.0,
             "text": "First ",
             "x": 72.0
           },
           {
-            "advance": 64.008,
+            "advance": 66.25,
             "baseline": 105.0,
             "size": 36.0,
             "text": "title",
-            "x": 160.01999999999998
+            "x": 151.125
           }
         ],
         "height": 43.199999999999996,
         "top": 72.0,
-        "width": 152.028,
+        "width": 145.375,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -109,51 +109,51 @@
       "line": {
         "fragments": [
           {
-            "advance": 17.01,
+            "advance": 13.375,
             "baseline": 139.0,
             "size": 18.0,
             "text": "A ",
             "x": 72.0
           },
           {
-            "advance": 87.048,
+            "advance": 81.25,
             "baseline": 139.0,
             "size": 18.0,
             "text": "paragraph ",
-            "x": 89.01
+            "x": 85.375
           },
           {
-            "advance": 35.028,
+            "advance": 32.625,
             "baseline": 139.0,
             "size": 18.0,
             "text": "and ",
-            "x": 176.058
+            "x": 166.625
           },
           {
-            "advance": 15.012,
+            "advance": 12.75,
             "baseline": 139.0,
             "size": 18.0,
             "text": "a ",
-            "x": 211.086
+            "x": 199.25
           },
           {
-            "advance": 27.0,
+            "advance": 26.890625,
             "baseline": 139.0,
             "size": 18.0,
             "text": "list.",
-            "x": 226.098
+            "x": 212.0
           }
         ],
         "height": 21.599999999999998,
-        "top": 122.0,
-        "width": 181.098,
+        "top": 123.0,
+        "width": 166.890625,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -161,32 +161,32 @@
       "line": {
         "fragments": [
           {
-            "advance": 6.3,
-            "baseline": 160.0,
+            "advance": 5.5,
+            "baseline": 161.0,
             "size": 18.0,
             "text": "•",
             "x": 72.0
           },
           {
-            "advance": 34.992,
-            "baseline": 160.0,
+            "advance": 32.6875,
+            "baseline": 161.0,
             "size": 18.0,
             "text": "First",
             "x": 90.0
           }
         ],
         "height": 21.599999999999998,
-        "top": 143.6,
-        "width": 52.992,
+        "top": 144.6,
+        "width": 50.6875,
         "x": 72.0
       }
     },
     {
-      "baseline": 181.832,
+      "baseline": 182.48959276018098,
       "checked": true,
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -194,7 +194,7 @@
       "kind": "marker",
       "slot": [
         72.0,
-        165.2,
+        166.2,
         18.0,
         21.599999999999998
       ]
@@ -202,7 +202,7 @@
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -210,23 +210,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 61.038,
+            "advance": 56.0,
             "baseline": 182.0,
             "size": 18.0,
             "text": "Second",
-            "x": 95.00399999999999
+            "x": 93.625
           }
         ],
         "height": 21.599999999999998,
-        "top": 165.2,
-        "width": 84.042,
+        "top": 166.2,
+        "width": 77.625,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -234,37 +234,37 @@
       "line": {
         "fragments": [
           {
-            "advance": 28.0,
+            "advance": 21.625,
             "baseline": 213.0,
             "size": 28.0,
             "text": "A ",
             "x": 72.0
           },
           {
-            "advance": 105.84,
+            "advance": 98.375,
             "baseline": 213.0,
             "size": 28.0,
             "text": "smaller ",
-            "x": 100.0
+            "x": 93.625
           },
           {
-            "advance": 107.352,
+            "advance": 99.6875,
             "baseline": 213.0,
             "size": 28.0,
             "text": "heading",
-            "x": 205.84
+            "x": 192.0
           }
         ],
         "height": 33.6,
-        "top": 186.79999999999998,
-        "width": 241.192,
+        "top": 187.79999999999998,
+        "width": 219.6875,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         127.2
       ],
@@ -272,44 +272,44 @@
       "line": {
         "fragments": [
           {
-            "advance": 34.002,
-            "baseline": 244.0,
+            "advance": 32.5625,
+            "baseline": 245.0,
             "size": 18.0,
             "text": "Still ",
             "x": 72.0
           },
           {
-            "advance": 25.02,
-            "baseline": 244.0,
+            "advance": 23.25,
+            "baseline": 245.0,
             "size": 18.0,
             "text": "on ",
-            "x": 106.00200000000001
+            "x": 104.5625
           },
           {
-            "advance": 30.024,
-            "baseline": 244.0,
+            "advance": 28.375,
+            "baseline": 245.0,
             "size": 18.0,
             "text": "the ",
-            "x": 131.022
+            "x": 127.8125
           },
           {
-            "advance": 49.014,
-            "baseline": 244.0,
+            "advance": 44.0,
+            "baseline": 245.0,
             "size": 18.0,
             "text": "same ",
-            "x": 161.046
+            "x": 156.1875
           },
           {
-            "advance": 42.012,
-            "baseline": 244.0,
+            "advance": 39.875,
+            "baseline": 245.0,
             "size": 18.0,
             "text": "slide.",
-            "x": 210.06
+            "x": 200.1875
           }
         ],
         "height": 21.599999999999998,
-        "top": 227.59999999999997,
-        "width": 180.072,
+        "top": 228.59999999999997,
+        "width": 168.0625,
         "x": 72.0
       }
     }
@@ -336,30 +336,30 @@
       "line": {
         "fragments": [
           {
-            "advance": 140.04,
+            "advance": 122.859375,
             "baseline": 105.0,
             "size": 36.0,
             "text": "Second ",
             "x": 72.0
           },
           {
-            "advance": 64.008,
+            "advance": 66.25,
             "baseline": 105.0,
             "size": 36.0,
             "text": "title",
-            "x": 212.04
+            "x": 194.859375
           }
         ],
         "height": 43.199999999999996,
         "top": 72.0,
-        "width": 204.048,
+        "width": 189.109375,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         816.0,
         21.6
       ],
@@ -367,23 +367,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 44.01,
+            "advance": 40.5,
             "baseline": 139.0,
             "size": 18.0,
             "text": "Final ",
             "x": 72.0
           },
           {
-            "advance": 87.048,
+            "advance": 82.125,
             "baseline": 139.0,
             "size": 18.0,
             "text": "paragraph.",
-            "x": 116.00999999999999
+            "x": 112.5
           }
         ],
         "height": 21.599999999999998,
-        "top": 122.0,
-        "width": 131.058,
+        "top": 123.0,
+        "width": 122.625,
         "x": 72.0
       }
     }

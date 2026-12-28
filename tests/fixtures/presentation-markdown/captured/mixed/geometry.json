@@ -21,7 +21,7 @@
       "line": {
         "fragments": [
           {
-            "advance": 114.012,
+            "advance": 104.71875,
             "baseline": 105.0,
             "size": 36.0,
             "text": "Before",
@@ -30,14 +30,14 @@
         ],
         "height": 43.199999999999996,
         "top": 72.0,
-        "width": 114.012,
+        "width": 104.71875,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         576.0,
         21.6
       ],
@@ -45,23 +45,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 61.002,
+            "advance": 61.0,
             "baseline": 139.0,
             "size": 18.0,
             "text": "Implicit ",
             "x": 72.0
           },
           {
-            "advance": 34.02,
+            "advance": 32.9375,
             "baseline": 139.0,
             "size": 18.0,
             "text": "text.",
-            "x": 133.002
+            "x": 133.0
           }
         ],
         "height": 21.599999999999998,
-        "top": 122.0,
-        "width": 95.022,
+        "top": 123.0,
+        "width": 93.9375,
         "x": 72.0
       }
     },
@@ -121,44 +121,44 @@
       "line": {
         "fragments": [
           {
-            "advance": 88.02,
+            "advance": 79.125,
             "baseline": 105.0,
             "size": 36.0,
             "text": "First ",
             "x": 72.0
           },
           {
-            "advance": 148.032,
+            "advance": 135.359375,
             "baseline": 105.0,
             "size": 36.0,
             "text": "heading ",
-            "x": 160.01999999999998
+            "x": 151.125
           },
           {
-            "advance": 102.06,
+            "advance": 89.3125,
             "baseline": 105.0,
             "size": 36.0,
             "text": "stays ",
-            "x": 308.052
+            "x": 286.484375
           },
           {
-            "advance": 76.032,
+            "advance": 71.765625,
             "baseline": 105.0,
             "size": 36.0,
             "text": "here",
-            "x": 410.112
+            "x": 375.796875
           }
         ],
         "height": 43.199999999999996,
         "top": 72.0,
-        "width": 414.144,
+        "width": 375.5625,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        123.0,
+        122.0,
         576.0,
         72.0
       ],
@@ -166,44 +166,44 @@
       "line": {
         "fragments": [
           {
-            "advance": 140.04,
-            "baseline": 156.0,
+            "advance": 122.859375,
+            "baseline": 155.0,
             "size": 36.0,
             "text": "Second ",
             "x": 72.0
           },
           {
-            "advance": 148.032,
-            "baseline": 156.0,
+            "advance": 135.359375,
+            "baseline": 155.0,
             "size": 36.0,
             "text": "heading ",
-            "x": 212.04
+            "x": 194.859375
           },
           {
-            "advance": 102.06,
-            "baseline": 156.0,
+            "advance": 89.3125,
+            "baseline": 155.0,
             "size": 36.0,
             "text": "stays ",
-            "x": 360.072
+            "x": 330.21875
           },
           {
-            "advance": 76.032,
-            "baseline": 156.0,
+            "advance": 71.765625,
+            "baseline": 155.0,
             "size": 36.0,
             "text": "here",
-            "x": 462.132
+            "x": 419.53125
           }
         ],
         "height": 43.199999999999996,
-        "top": 123.0,
-        "width": 466.164,
+        "top": 122.0,
+        "width": 419.296875,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        123.0,
+        122.0,
         576.0,
         72.0
       ],
@@ -211,23 +211,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 62.01,
-            "baseline": 190.0,
+            "advance": 58.3125,
+            "baseline": 189.0,
             "size": 18.0,
             "text": "Explicit ",
             "x": 72.0
           },
           {
-            "advance": 64.044,
-            "baseline": 190.0,
+            "advance": 62.875,
+            "baseline": 189.0,
             "size": 18.0,
             "text": "content.",
-            "x": 134.01
+            "x": 130.3125
           }
         ],
         "height": 21.599999999999998,
-        "top": 173.39999999999998,
-        "width": 126.054,
+        "top": 172.39999999999998,
+        "width": 121.1875,
         "x": 72.0
       }
     },
@@ -287,7 +287,7 @@
       "line": {
         "fragments": [
           {
-            "advance": 83.988,
+            "advance": 78.625,
             "baseline": 105.0,
             "size": 36.0,
             "text": "After",
@@ -296,14 +296,14 @@
         ],
         "height": 43.199999999999996,
         "top": 72.0,
-        "width": 83.988,
+        "width": 78.625,
         "x": 72.0
       }
     },
     {
       "clip": [
         72.0,
-        122.0,
+        123.0,
         576.0,
         21.6
       ],
@@ -311,51 +311,51 @@
       "line": {
         "fragments": [
           {
-            "advance": 61.002,
+            "advance": 61.0,
             "baseline": 139.0,
             "size": 18.0,
             "text": "Implicit ",
             "x": 72.0
           },
           {
-            "advance": 34.02,
+            "advance": 31.9375,
             "baseline": 139.0,
             "size": 18.0,
             "text": "text ",
-            "x": 133.002
+            "x": 133.0
           },
           {
-            "advance": 41.022,
+            "advance": 39.0,
             "baseline": 139.0,
             "size": 18.0,
             "text": "after ",
-            "x": 167.022
+            "x": 164.9375
           },
           {
-            "advance": 30.024,
+            "advance": 28.375,
             "baseline": 139.0,
             "size": 18.0,
             "text": "the ",
-            "x": 208.044
+            "x": 203.9375
           },
           {
-            "advance": 60.012,
+            "advance": 58.125,
             "baseline": 139.0,
             "size": 18.0,
             "text": "explicit ",
-            "x": 238.068
+            "x": 232.3125
           },
           {
-            "advance": 42.012,
+            "advance": 39.875,
             "baseline": 139.0,
             "size": 18.0,
             "text": "slide.",
-            "x": 298.08000000000004
+            "x": 290.4375
           }
         ],
         "height": 21.599999999999998,
-        "top": 122.0,
-        "width": 268.092,
+        "top": 123.0,
+        "width": 258.3125,
         "x": 72.0
       }
     },

@@ -86,10 +86,10 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "6d68f71089adb121d2fe1f907760ed50498c0df28d995b07b843b710235d9175",
+  "geometry_sha256": "f8e1d0a27f6e377985dba26d16a83b53cc14fadf12695ce57d5c00ae9f56ac55",
   "native_png_files": {
-    "reference-1.png": "1ed2cb3d0ebebc6972ab6a175a8d6a67f8f5e50c16224e47fc545f91fabcdb28",
-    "reference-2.png": "ff85e9aae1ef74c4532f5caf76ed31f5ee218755c21eaf2eae4fb466b0640cdb",
-    "reference-3.png": "d0eda56ad2495850b976224315c040e7fb9fe0fa4e4ab5f24c0fad4ea06a5bc1"
+    "reference-1.png": "c984297a28190f6441899be0685c9ee5702c1b9ed410d4efb901b2ad5b0c3cf2",
+    "reference-2.png": "2a2a8f64a9ea19c15d10bbc10b6fbf2dec07682b7437ff140cd624e68a560cd7",
+    "reference-3.png": "4a59a8ad6fca8d74c2d62da25994368ee945d964ea8efdd1bf12b79550fd7736"
   }
 }

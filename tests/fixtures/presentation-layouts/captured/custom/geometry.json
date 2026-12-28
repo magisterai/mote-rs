@@ -16,20 +16,20 @@
         "top": 28.8,
         "height": 21.599999999999998,
         "x": 50.4,
-        "width": 158.04,
+        "width": 148.078125,
         "fragments": [
           {
             "text": "Custom ",
             "x": 50.4,
-            "baseline": 45.8,
-            "advance": 67.014,
+            "baseline": 44.8,
+            "advance": 61.078125,
             "size": 18
           },
           {
             "text": "dimensions",
-            "x": 117.41399999999999,
-            "baseline": 45.8,
-            "advance": 91.026,
+            "x": 111.478125,
+            "baseline": 44.8,
+            "advance": 87.0,
             "size": 18
           }
         ]
@@ -47,27 +47,27 @@
         "top": 100.8,
         "height": 21.599999999999998,
         "x": 50.4,
-        "width": 182.07,
+        "width": 176.5,
         "fragments": [
           {
             "text": "Proportional ",
             "x": 50.4,
-            "baseline": 117.8,
-            "advance": 102.042,
+            "baseline": 116.8,
+            "advance": 99.5625,
             "size": 18
           },
           {
             "text": "left ",
-            "x": 152.442,
-            "baseline": 117.8,
-            "advance": 29.016,
+            "x": 149.9625,
+            "baseline": 116.8,
+            "advance": 28.5,
             "size": 18
           },
           {
             "text": "frame.",
-            "x": 181.458,
-            "baseline": 117.8,
-            "advance": 51.012,
+            "x": 178.4625,
+            "baseline": 116.8,
+            "advance": 48.4375,
             "size": 18
           }
         ]
@@ -85,27 +85,27 @@
         "top": 100.8,
         "height": 21.599999999999998,
         "x": 314.2140157480315,
-        "width": 193.068,
+        "width": 187.25,
         "fragments": [
           {
             "text": "Proportional ",
             "x": 314.2140157480315,
-            "baseline": 117.8,
-            "advance": 102.042,
+            "baseline": 116.8,
+            "advance": 99.5625,
             "size": 18
           },
           {
             "text": "right ",
-            "x": 416.2560157480315,
-            "baseline": 117.8,
-            "advance": 40.014,
+            "x": 413.7765157480315,
+            "baseline": 116.8,
+            "advance": 39.25,
             "size": 18
           },
           {
             "text": "frame.",
-            "x": 456.2700157480315,
-            "baseline": 117.8,
-            "advance": 51.012,
+            "x": 453.0265157480315,
+            "baseline": 116.8,
+            "advance": 48.4375,
             "size": 18
           }
         ]
@@ -134,35 +134,35 @@
       "line": {
         "top": 200,
         "height": 21.599999999999998,
-        "x": 253.88,
-        "width": 258.12,
+        "x": 263.953125,
+        "width": 248.046875,
         "fragments": [
           {
             "text": "Overridden ",
-            "x": 253.88,
-            "baseline": 217.0,
-            "advance": 94.032,
+            "x": 263.953125,
+            "baseline": 216.0,
+            "advance": 88.421875,
             "size": 18
           },
           {
             "text": "position, ",
-            "x": 347.912,
-            "baseline": 217.0,
-            "advance": 72.036,
+            "x": 352.375,
+            "baseline": 216.0,
+            "advance": 69.875,
             "size": 18
           },
           {
             "text": "absent ",
-            "x": 419.948,
-            "baseline": 217.0,
-            "advance": 59.04,
+            "x": 422.25,
+            "baseline": 216.0,
+            "advance": 55.125,
             "size": 18
           },
           {
             "text": "title.",
-            "x": 478.988,
-            "baseline": 217.0,
-            "advance": 33.012,
+            "x": 477.375,
+            "baseline": 216.0,
+            "advance": 34.625,
             "size": 18
           }
         ]
@@ -192,27 +192,27 @@
         "top": 127.038031496063,
         "height": 43.199999999999996,
         "x": 42.917007874015745,
-        "width": 348.084,
+        "width": 315.953125,
         "fragments": [
           {
             "text": "Lua ",
             "x": 42.917007874015745,
             "baseline": 160.038031496063,
-            "advance": 74.016,
+            "advance": 65.015625,
             "size": 36
           },
           {
             "text": "slot ",
-            "x": 116.93300787401574,
+            "x": 107.93263287401575,
             "baseline": 160.038031496063,
-            "advance": 74.016,
+            "advance": 66.3125,
             "size": 36
           },
           {
             "text": "assignment",
-            "x": 190.94900787401576,
+            "x": 174.24513287401575,
             "baseline": 160.038031496063,
-            "advance": 200.052,
+            "advance": 184.625,
             "size": 36
           }
         ]

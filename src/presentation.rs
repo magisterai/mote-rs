@@ -419,10 +419,12 @@ impl Theme {
                 .text
         };
         let normal = styled(&theme.body, &theme.colors[0], "Normal");
-        let font = if normal.measurement.font == theme.body {
+        // A heading has the font that `Normal` states, or else its own.
+        let stated = styled("", "", "Normal").measurement.font;
+        let font = if stated.is_empty() {
             &theme.heading
         } else {
-            &normal.measurement.font
+            &stated
         };
         theme.heading = styled(font, "", "Heading1").measurement.font;
         theme.body = normal.measurement.font;
@@ -458,20 +460,21 @@ impl Theme {
             body: BODY_FONT.into(),
             size: None,
         };
+        // A font keeps the name of its declaration, which may name its files.
         let declared = |names: &[&str]| {
-            names.iter().find_map(|name| {
-                document
-                    .fonts
-                    .get(*name)
-                    .map(|font| text(&font.properties, "latin"))
-                    .filter(|name| !name.is_empty())
-            })
+            names
+                .iter()
+                .find(|name| {
+                    let font = document.fonts.get(**name);
+                    font.is_some_and(|font| !text(&font.properties, "latin").is_empty())
+                })
+                .map(|name| (*name).to_owned())
         };
         theme.heading = declared(&["display", "heading"]).unwrap_or(theme.heading);
         theme.body = declared(&["body", "default"])
             .or_else(|| {
                 let name = text(&document.defaults, "default_font");
-                (!name.is_empty()).then(|| font_name(document, &name))
+                (!name.is_empty()).then_some(name)
             })
             .unwrap_or(theme.body);
         theme
