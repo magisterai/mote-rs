@@ -323,7 +323,12 @@ fn validate_named_argument(
                 "outline_level" => Some(ArgumentType::NumberOrString),
                 _ => None,
             },
+            Contents => match name {
+                "levels" => Some(ArgumentType::NumberOrString),
+                _ => None,
+            },
             Heading => match name {
+                "contents" => Some(ArgumentType::Boolean),
                 "level" => Some(ArgumentType::NumberOrString),
                 "style" | "alignment" => Some(ArgumentType::String),
                 "spacing_before" | "spacing_after" => Some(ArgumentType::Length),
@@ -509,10 +514,12 @@ pub(super) fn normalize_attribute(
             "tabs" => validate_tabs(&value, span).map(|()| value),
             "outline_level" => normalize_integer(value, span, name, 0),
             "alignment" => normalize_enum(value, span, name, ALIGNMENTS),
+            "contents" if kind == Heading => normalize_boolean(value, span, "heading contents"),
             "level" if kind == Heading => normalize_integer(value, span, "heading level", 1),
             "numbering" if kind == Heading => normalize_numbering(value, span),
             _ => Ok(value),
         },
+        Contents if name == "levels" => normalize_integer(value, span, "contents levels", 1),
         Divider => match name {
             "color" => normalize_color(value, span, name),
             "width" => normalize_measure(value, span, name),

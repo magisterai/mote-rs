@@ -123,6 +123,7 @@ fn plan(
             &mut page,
         )?;
         page.operations.push(PageOperation::PopClip);
+        page.place_anchors(&slide.labels, [0.0, 0.0]);
         pages.push(page);
     }
     Ok(DocumentTextPlan {

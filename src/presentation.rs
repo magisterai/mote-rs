@@ -37,6 +37,8 @@ pub(crate) struct Slide {
     /// The header and the footer, with the edge of the page to which each is
     /// next and its distance from the edge.
     stories: Vec<stories::Story>,
+    /// The labels of the headings that contents may name.
+    pub labels: Vec<String>,
     /// Whether the last object of the page is its footer.
     has_footer: bool,
     pub background: backgrounds::Background,
@@ -198,6 +200,7 @@ impl Deck {
         } in drafts
         {
             let notes = pages::take_notes(&mut element);
+            let labels = crate::contents::labels(&element.children);
             simplified::simplify(&mut element.children, &anchors, &mut simplifications);
             let layouts = layouts::Layouts::resolve(&document.layouts, size)?;
             if let Some(resolved) = layouts.apply(&element)? {
@@ -205,7 +208,7 @@ impl Deck {
             }
             images::contain_by_default(&mut element.children);
             slides.push(element);
-            places.push((size, area, notes));
+            places.push((size, area, notes, labels));
         }
         warnings.extend(simplifications);
         warnings.extend(support::slide_warnings(&slides));
@@ -216,9 +219,10 @@ impl Deck {
             slides: slides
                 .into_iter()
                 .zip(places)
-                .map(|(element, (size, area, notes))| Slide {
+                .map(|(element, (size, area, notes, labels))| Slide {
                     background: backgrounds::Background::resolve(document, &element),
                     notes,
+                    labels,
                     has_footer: false,
                     element,
                     size,

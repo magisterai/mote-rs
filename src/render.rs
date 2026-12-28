@@ -7,6 +7,7 @@ pub use pdf::{PdfOptions, paint_pdf, paint_pdf_with_options};
 pub use png::{PngOptions, RasterPage, paint_png};
 
 use crate::{
+    contents,
     layout::{DocumentTextPlan, LayoutError, plan_document_with_images},
     measurement::{FontResolver, MeasurementError, SystemFontResolver, TextMeasurer},
     model::Document,
@@ -73,8 +74,38 @@ pub fn plan_with_fonts(
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
-    let document = pages::with_font(document);
-    let (document, contained) = crate::containment::contained(&document);
+    let document = &*pages::with_font(document);
+    if !contents::is_stated(document) {
+        return plan_filled(document, resolver, source_name, fonts);
+    }
+    // The numbers in the contents are those of the pages that the layout with the
+    // contents has made. Another number seldom moves a line.
+    let mut pages = contents::Pages::new();
+    for _ in 0..CONTENTS_PASSES {
+        let filled = contents::resolve(document, &pages, contents::Unplaced::Awaited);
+        let mut rendered = plan_filled(&filled.document, resolver, source_name, fonts)?;
+        let found = contents::pages(&rendered.output);
+        rendered.warnings.extend(filled.warnings);
+        if found == pages {
+            return Ok(rendered);
+        }
+        pages = found;
+    }
+    Err(RenderError::Invalid(
+        "the page numbers of the contents do not settle".into(),
+    ))
+}
+
+const CONTENTS_PASSES: usize = 8;
+
+/// Plans a document whose contents are filled in.
+fn plan_filled(
+    document: &Document,
+    resolver: &dyn AssetResolver,
+    source_name: Option<&OsStr>,
+    fonts: Option<&dyn FontResolver>,
+) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+    let (document, contained) = crate::containment::contained(document);
     let document = &*document;
     let mut measurer = TextMeasurer::new(document, resolver, source_name);
     if let Some(fonts) = fonts {

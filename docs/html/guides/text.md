@@ -130,18 +130,17 @@ heading or a style, and a heading style usually sets `keep_with_next`.
 #paragraph(keep_together = true)[A paragraph that is never divided between two pages.]
 ```
 
-## A table of contents line
+## A line with dots
 
-A right-aligned tab stop with a dot leader sets a line of a contents page. The
-tab stops of a paragraph are given once, in a style, and each line then uses
-`#tab()`.
+A right-aligned tab stop with a dot leader sets a line of a price list. The tab
+stops of a paragraph are given once, in a style, and each line then uses `#tab()`.
+A [table of contents](notes-and-references.md#table-of-contents) needs no such style.
 
 ```mote
-#style "Contents" extends "Normal" (paragraph = { tabs = { { position = inch(5), alignment = "right", leader = "dot" } } })
+#style "Price" extends "Normal" (paragraph = { tabs = { { position = inch(5), alignment = "right", leader = "dot" } } })
 
-#paragraph "Contents"[Introduction#tab()1]
-#paragraph "Contents"[Method#tab()4]
-#paragraph "Contents"[Results#tab()9]
+#paragraph "Price"[Coffee#tab()3.20]
+#paragraph "Price"[Tea#tab()2.80]
 ```
 
 ## Reference

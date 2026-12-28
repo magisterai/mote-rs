@@ -85,12 +85,15 @@ pub(super) fn write(
                     run.text = run.text.trim_start_matches([' ', '\t', '\r', '\n']).into();
                 }
             }
-            let relationship = run.link.as_ref().map(|url| {
-                *link_ids.entry(url.clone()).or_insert_with(|| {
+            let link = run.link.as_ref().or(run.internal_target.as_ref());
+            let relationship = link.map(|target| {
+                *link_ids.entry(target.clone()).or_insert_with(|| {
+                    let external = run.link.is_some();
                     relationships.push(Relationship {
-                        kind: "hyperlink",
-                        target: url.clone(),
-                        external: true,
+                        // The package puts the slide in the place of its label.
+                        kind: if external { "hyperlink" } else { "slide" },
+                        target: target.clone(),
+                        external,
                     });
                     relationships.len()
                 })
@@ -296,7 +299,14 @@ fn run_xml(
             Some(tooltip) => format!(" tooltip=\"{}\"", escape(tooltip)?),
             None => String::new(),
         };
-        children.push(format!("<a:hlinkClick r:id=\"rId{identifier}\"{tooltip}/>"));
+        let action = if run.internal_target.is_some() {
+            " action=\"ppaction://hlinksldjump\""
+        } else {
+            ""
+        };
+        children.push(format!(
+            "<a:hlinkClick r:id=\"rId{identifier}\"{action}{tooltip}/>"
+        ));
     }
     output.push_str(&children.write());
     output.push_str("</a:rPr><a:t>");

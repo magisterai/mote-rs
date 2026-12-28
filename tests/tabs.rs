@@ -124,7 +124,14 @@ fn native_tab_stops_align_text_to_authored_and_default_positions() {
         .map(|(_, x, width)| (*x, *width))
         .unwrap();
     let (number_x, _) = fragment(&leader, "12");
-    assert!((dots_x + dots_width - number_x).abs() < 0.01, "{leader:?}");
+    // The dots stand at multiples of their width from the edge of the page.
+    let dot = 11.0 * 0.278;
+    assert!(
+        (dots_x / dot - (dots_x / dot).round()).abs() < 0.01,
+        "{leader:?}"
+    );
+    let room = number_x - dots_x - dots_width;
+    assert!((0.0..dot).contains(&room), "{leader:?}");
 
     let defaults = native_fragments("#paragraph[A#tab()after]");
     assert!((fragment(&defaults, "after").0 - (margin + 36.0)).abs() < 0.01);

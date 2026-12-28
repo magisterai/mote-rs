@@ -139,12 +139,23 @@ fn group(mut glyphs: Vec<Glyph>) -> Vec<Line> {
     lines
 }
 
+/// Whether a glyph is one of several equal marks that lead to a tab stop. The room
+/// beside them may be too narrow for a word of its own.
+fn is_leader(glyphs: &[Glyph], index: usize) -> bool {
+    let mark = &glyphs[index].text;
+    let same = |glyph: &&Glyph| glyph.text == *mark;
+    let before = glyphs[..index].iter().rev().take_while(same).count();
+    let after = glyphs[index..].iter().take_while(same).count();
+    matches!(mark.as_str(), "." | "-" | "_" | "·") && before + after > 3
+}
+
 fn line(glyphs: Vec<Glyph>) -> Option<Line> {
     let mut text = String::new();
     let mut starts = Vec::new();
     for (index, glyph) in glyphs.iter().enumerate() {
         if let Some(previous) = index.checked_sub(1).map(|previous| &glyphs[previous])
-            && glyph.x - previous.x > WORD_GAP * previous.size.max(1.0)
+            && (glyph.x - previous.x > WORD_GAP * previous.size.max(1.0)
+                || is_leader(&glyphs, index) != is_leader(&glyphs, index - 1))
             && !previous.text.ends_with(char::is_whitespace)
             && !glyph.text.starts_with(char::is_whitespace)
         {
@@ -176,7 +187,8 @@ fn line(glyphs: Vec<Glyph>) -> Option<Line> {
 /// or parenthesis.
 pub(crate) fn is_marker(token: &str) -> bool {
     if token.chars().all(|character| !character.is_alphanumeric()) {
-        return true;
+        // More of them lead to a tab stop.
+        return token.chars().count() <= 3;
     }
     let opened = token.strip_prefix('(').unwrap_or(token);
     opened.strip_suffix(['.', ')']).is_some_and(|core| {

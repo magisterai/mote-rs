@@ -294,6 +294,7 @@ pub fn plan_text(
                     formula: placed.run.formula.clone(),
                     checkbox: None,
                     picture: None,
+                    leader: None,
                     style: placed.run.style,
                 });
                 continue;
@@ -322,6 +323,7 @@ pub fn plan_text(
                     formula: None,
                     checkbox: None,
                     picture: placed.run.picture.clone(),
+                    leader: None,
                     style: placed.run.style,
                 });
                 continue;
@@ -357,6 +359,7 @@ pub fn plan_text(
                 formula: None,
                 checkbox: placed.run.checkbox,
                 picture: None,
+                leader: placed.run.leader,
                 text: measurement.prepared_text,
                 x: placed.x,
                 baseline,

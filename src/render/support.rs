@@ -327,8 +327,9 @@ fn content(
             | ElementKind::ListItem => {
                 allowed.extend_from_slice(RUN);
                 allowed.extend_from_slice(PARAGRAPH);
+                allowed.extend(crate::contents::MARKS);
                 if element.kind == ElementKind::Heading {
-                    allowed.extend(["level", "numbering", "marker"]);
+                    allowed.extend(["level", "numbering", "marker", "contents"]);
                 }
                 if item {
                     allowed.extend(["level", "tight", "marker", "checked", "checkbox"]);
@@ -427,7 +428,8 @@ fn content(
                 allowed.extend(["name", "kind", "title", "number"])
             }
             ElementKind::Reference => {
-                allowed.extend(["target", "kind", "display", "fallback", "title"])
+                allowed.extend(["target", "kind", "display", "fallback", "title"]);
+                allowed.extend(crate::contents::MARKS);
             }
             ElementKind::Footnote | ElementKind::Endnote => {
                 allowed.push("id");
@@ -437,6 +439,7 @@ fn content(
                 allowed.push("style")
             }
             ElementKind::Divider => allowed.extend(["style", "color", "width", "spacing"]),
+            ElementKind::Contents => allowed.push("levels"),
             ElementKind::Tab | ElementKind::LineBreak | ElementKind::Notes => {}
         }
         unknown(attributes, &allowed, &path, warnings);

@@ -10,6 +10,12 @@ pub(super) const NAMES: &[&str] = &[
     "Heading4",
     "Heading5",
     "Heading6",
+    "Heading1Unlisted",
+    "Heading2Unlisted",
+    "Heading3Unlisted",
+    "Heading4Unlisted",
+    "Heading5Unlisted",
+    "Heading6Unlisted",
     "BlockQuote",
     "Code",
     "CodeBlock",
@@ -20,6 +26,15 @@ pub(super) const NAMES: &[&str] = &[
     "Caption",
     "Header",
     "Footer",
+    "TOC1",
+    "TOC2",
+    "TOC3",
+    "TOC4",
+    "TOC5",
+    "TOC6",
+    "TOC7",
+    "TOC8",
+    "TOC9",
 ];
 
 pub(crate) fn canonical_name(name: &str) -> Option<&'static str> {
@@ -99,7 +114,11 @@ fn collect(content: &[Content], names: &mut BTreeSet<String>) -> Result<(), Erro
                 ElementKind::Heading => {
                     let level = headings::level(element)?;
                     if level <= 6 {
-                        names.insert(format!("Heading{level}"));
+                        let name = format!("Heading{level}");
+                        if !headings::is_listed(element) {
+                            names.insert(format!("{name}{}", headings::UNLISTED));
+                        }
+                        names.insert(name);
                     }
                 }
                 _ => {}
@@ -155,7 +174,7 @@ pub(super) fn run_properties(name: &str) -> Properties {
             );
         }
         Some(name) if name.starts_with("Heading") => {
-            let level: usize = name[7..].parse().unwrap();
+            let level: usize = name[7..8].parse().unwrap();
             properties.insert("bold".into(), Value::Boolean(true));
             properties.insert(
                 "size".into(),

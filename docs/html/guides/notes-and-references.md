@@ -1,6 +1,6 @@
 # Notes and references
 
-> Footnotes, endnotes, links, and cross-references to the titles, numbers and pages of labelled places.
+> Footnotes, endnotes, links, a table of contents, and cross-references to the titles, numbers and pages of labelled places.
 
 A **footnote** is numbered text at the foot of the page that cites it, and an
 **endnote** is numbered text at the end of the document. A **link** leads to an
@@ -60,6 +60,32 @@ See [the summary](#summary).
 The `kind` of a reference is `title`, `number`, as in “Table 1”, `page`, or
 `text`. The Markdown form `[text](#name)` shows its own text and leads to the
 label.
+
+## Table of contents
+
+`#contents()` lists the headings of the document with their pages. Each entry leads
+to its heading. `levels` states how deep the list goes, three levels if omitted.
+
+```mote
+#document(page = { size = "a5" })
+
+#heading(level = 1, contents = false)[Contents]
+
+#contents(levels = 2)
+
++++
+
+# Results
+
+## Revenue
+
+# Outlook
+```
+
+The list has no title. A heading above it is written like any other, and
+`contents = false` keeps it, or any other heading, out of the list. The entries have
+the styles `TOC1`, `TOC2` and so on, which a document can declare. Word shows the
+list as a table of contents of its own, which it can update.
 
 ## Reference
 

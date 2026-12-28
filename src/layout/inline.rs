@@ -104,7 +104,11 @@ fn collect(
                         && resolution.anchor.is_some_and(|anchor| {
                             !anchor.number.is_empty() && !anchor.explicit_number
                         });
-                    if resolution.anchor.is_some() && !page && !inferred_number {
+                    if resolution.anchor.is_some()
+                        && !page
+                        && !inferred_number
+                        && !crate::contents::is_entry(&element.attributes)
+                    {
                         style.color = "0563C1".into();
                         style.underline = true;
                     }

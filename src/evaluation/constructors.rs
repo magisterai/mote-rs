@@ -51,6 +51,7 @@ pub(super) const ELEMENT_NAMES: &[&str] = &[
     "ref",
     "figure",
     "caption",
+    "contents",
     "line_break",
     "tab",
     "break",
@@ -102,6 +103,7 @@ impl Signature {
                 | ElementKind::Tab
                 | ElementKind::Break
                 | ElementKind::Divider
+                | ElementKind::Contents
         )
     }
     fn body_required(self) -> bool {
@@ -159,6 +161,7 @@ impl Signature {
                 | ElementKind::Tab
                 | ElementKind::Break
                 | ElementKind::Divider
+                | ElementKind::Contents
                 | ElementKind::PageNumber
         ) && (bodies > 0 || !arguments.positional.is_empty())
         {
@@ -372,6 +375,18 @@ impl PreparedElement {
         }
         if self.signature.body_mode() == ContentMode::Inline && children.iter().any(|child| matches!(child,Content::Element(element) if element.is_block() || element.kind.is_table_part())) {
             return Err(Diagnostic::new(span,"inline content cannot contain a block element"));
+        }
+        let holds_contents = |child: &Content| matches!(child, Content::Element(element) if element.kind == ElementKind::Contents);
+        if !matches!(
+            kind,
+            ElementKind::Box | ElementKind::Shape | ElementKind::Group
+        ) && children.iter().any(holds_contents)
+        {
+            let message = format!(
+                "contents belongs among the paragraphs of a page or of a box, not in {}",
+                kind.as_text()
+            );
+            return Err(Diagnostic::new(span, message));
         }
         if kind == ElementKind::DefinitionList {
             children

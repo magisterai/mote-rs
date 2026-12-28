@@ -1,0 +1,214 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(6), height = inch(7) }, margin = { top = pt(60), bottom = pt(60), left = pt(60), right = pt(60) })
+#footer[Page #page_number()]
+
+#heading(level = 1, contents = false)[Contents]
+
+#contents()
+
++++
+
+# Chapter 1 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 1.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 1.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 1.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 1.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 2 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 2.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 2.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 2.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 2.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 3 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 3.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 3.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 3.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 3.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 4 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 4.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 4.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 4.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 4.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 5 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 5.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 5.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 5.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 5.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 6 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 6.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 6.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 6.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 6.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 7 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 7.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 7.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 7.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 7.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+# Chapter 8 about something
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 8.1 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 8.1
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+## Section 8.2 with *emphasis* and a name
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+### Detail 8.2
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, contents = false)[A heading that is not listed]
+
+Text.
+
+# A heading so long that its entry in the table of contents takes more than one line, and the number of its page stands at the end of the last
+
+#section(columns = { count = 2 }, properties = { start = "next_page" })[
+#contents(levels = 1)
+
+# In columns
+
+The end.
+]

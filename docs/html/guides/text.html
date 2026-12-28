@@ -136,15 +136,14 @@ heading or a style, and a heading style usually sets <code>keep_with_next</code>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Heading2&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">run</span> = { <span class="token-property">size</span> = pt(<span class="token-number">15</span>), <span class="token-property">bold</span> = <span class="token-constant">true</span> }, <span class="token-property">paragraph</span> = { <span class="token-property">keep_with_next</span> = <span class="token-constant">true</span> })
 
 <span class="token-directive">#paragraph</span>(<span class="token-property">keep_together</span> = <span class="token-constant">true</span>)[A paragraph that is never divided between two pages.]</code></pre></div>
-<h2 id="a-table-of-contents-line">A table of contents line<a class="anchor" href="#a-table-of-contents-line" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>A right-aligned tab stop with a dot leader sets a line of a contents page. The
-tab stops of a paragraph are given once, in a style, and each line then uses
-<code>#tab()</code>.</p>
-<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Contents&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">paragraph</span> = { <span class="token-property">tabs</span> = { { <span class="token-property">position</span> = inch(<span class="token-number">5</span>), <span class="token-property">alignment</span> = <span class="token-string">&quot;right&quot;</span>, <span class="token-property">leader</span> = <span class="token-string">&quot;dot&quot;</span> } } })
+<h2 id="a-line-with-dots">A line with dots<a class="anchor" href="#a-line-with-dots" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A right-aligned tab stop with a dot leader sets a line of a price list. The tab
+stops of a paragraph are given once, in a style, and each line then uses <code>#tab()</code>.
+A <a href="notes-and-references.html#table-of-contents">table of contents</a> needs no such style.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Price&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (<span class="token-property">paragraph</span> = { <span class="token-property">tabs</span> = { { <span class="token-property">position</span> = inch(<span class="token-number">5</span>), <span class="token-property">alignment</span> = <span class="token-string">&quot;right&quot;</span>, <span class="token-property">leader</span> = <span class="token-string">&quot;dot&quot;</span> } } })
 
-<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Contents&quot;</span>[Introduction<span class="token-directive">#tab</span>()1]
-<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Contents&quot;</span>[Method<span class="token-directive">#tab</span>()4]
-<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Contents&quot;</span>[Results<span class="token-directive">#tab</span>()9]</code></pre></div>
+<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Price&quot;</span>[Coffee<span class="token-directive">#tab</span>()3.20]
+<span class="token-directive">#paragraph</span> <span class="token-string">&quot;Price&quot;</span>[Tea<span class="token-directive">#tab</span>()2.80]</code></pre></div>
 <div class="example-output example-pages"><span class="example-label">Output</span><div class="example-images"><img src="../assets/examples/guides-text-9-1.png" srcset="../assets/examples/guides-text-9-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
@@ -161,7 +160,7 @@ language reference.</li>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="../fundamentals/outputs.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Outputs and review</span></a><a class="pager-next" href="blocks.html"><span class="pager-label">Next</span><span class="pager-title">Quotations, code and definitions<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/site/guides/text.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#paragraphs">Paragraphs</a></li><li class="toc-level-2"><a href="#a-boxed-paragraph">A boxed paragraph</a></li><li class="toc-level-2"><a href="#headings">Headings</a></li><li class="toc-level-2"><a href="#inline-formatting">Inline formatting</a></li><li class="toc-level-2"><a href="#breaks-and-tabs">Breaks and tabs</a></li><li class="toc-level-2"><a href="#fonts">Fonts</a></li><li class="toc-level-2"><a href="#underline-strike-and-highlight">Underline, strike and highlight</a></li><li class="toc-level-2"><a href="#keeping-text-together">Keeping text together</a></li><li class="toc-level-2"><a href="#a-table-of-contents-line">A table of contents line</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#paragraphs">Paragraphs</a></li><li class="toc-level-2"><a href="#a-boxed-paragraph">A boxed paragraph</a></li><li class="toc-level-2"><a href="#headings">Headings</a></li><li class="toc-level-2"><a href="#inline-formatting">Inline formatting</a></li><li class="toc-level-2"><a href="#breaks-and-tabs">Breaks and tabs</a></li><li class="toc-level-2"><a href="#fonts">Fonts</a></li><li class="toc-level-2"><a href="#underline-strike-and-highlight">Underline, strike and highlight</a></li><li class="toc-level-2"><a href="#keeping-text-together">Keeping text together</a></li><li class="toc-level-2"><a href="#a-line-with-dots">A line with dots</a></li><li class="toc-level-2"><a href="#reference">Reference</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -301,18 +300,17 @@ heading or a style, and a heading style usually sets `keep_with_next`.
 #paragraph(keep_together = true)[A paragraph that is never divided between two pages.]
 ```
 
-## A table of contents line
+## A line with dots
 
-A right-aligned tab stop with a dot leader sets a line of a contents page. The
-tab stops of a paragraph are given once, in a style, and each line then uses
-`#tab()`.
+A right-aligned tab stop with a dot leader sets a line of a price list. The tab
+stops of a paragraph are given once, in a style, and each line then uses `#tab()`.
+A [table of contents](notes-and-references.md#table-of-contents) needs no such style.
 
 ```mote
-#style "Contents" extends "Normal" (paragraph = { tabs = { { position = inch(5), alignment = "right", leader = "dot" } } })
+#style "Price" extends "Normal" (paragraph = { tabs = { { position = inch(5), alignment = "right", leader = "dot" } } })
 
-#paragraph "Contents"[Introduction#tab()1]
-#paragraph "Contents"[Method#tab()4]
-#paragraph "Contents"[Results#tab()9]
+#paragraph "Price"[Coffee#tab()3.20]
+#paragraph "Price"[Tea#tab()2.80]
 ```
 
 ## Reference

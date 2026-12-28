@@ -81,7 +81,7 @@ pub(crate) fn resolve(
     for paragraph in &mut paragraphs {
         paragraph.style.mark_font = native.then(|| theme.body.clone());
         for run in &mut paragraph.runs {
-            if run.link.is_some() {
+            if run.link.is_some() || run.internal_target.is_some() {
                 run.style.color = theme.colors[10].clone();
             }
         }

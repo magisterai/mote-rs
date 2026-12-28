@@ -359,6 +359,8 @@ pub enum ElementKind {
     Tab,
     Break,
     Divider,
+    /// The headings of the document with their pages.
+    Contents,
     /// What is said while a page without a body is shown.
     Notes,
     List,
@@ -413,6 +415,7 @@ impl ElementKind {
             Self::Tab,
             Self::Break,
             Self::Divider,
+            Self::Contents,
             Self::Notes,
             Self::List,
             Self::OrderedList,
@@ -464,6 +467,7 @@ impl ElementKind {
             Self::Checkbox => "checkbox",
             Self::Field => "field",
             Self::Comment => "comment",
+            Self::Contents => "contents",
             Self::LineBreak => "line_break",
             Self::Tab => "tab",
             Self::Break => "break",

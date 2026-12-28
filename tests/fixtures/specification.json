@@ -414,6 +414,10 @@
       "model": "anchors-and-references"
     },
     {
+      "example": "anchors-and-references/2",
+      "model": "anchors-and-references-2"
+    },
+    {
       "example": "figures-and-captions/1",
       "model": "figures-and-captions"
     },
@@ -6370,6 +6374,124 @@
               "text": "The report begins here."
             }
           ]
+        }
+      ]
+    },
+    "anchors-and-references-2": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "contents": false,
+            "level": 1.0
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Contents"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "attributes": {
+            "levels": 2.0
+          },
+          "category": "block",
+          "kind": "contents"
+        },
+        {
+          "attributes": {
+            "level": 1.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Results"
+            }
+          ],
+          "kind": "heading"
+        },
+        {
+          "attributes": {
+            "level": 2.0,
+            "marker": "#"
+          },
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "Revenue"
+            }
+          ],
+          "kind": "heading"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "contents": false,
+                "level": 1.0
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Contents"
+                }
+              ],
+              "kind": "heading"
+            },
+            {
+              "attributes": {
+                "levels": 2.0
+              },
+              "category": "block",
+              "kind": "contents"
+            },
+            {
+              "attributes": {
+                "level": 1.0,
+                "marker": "#"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Results"
+                }
+              ],
+              "kind": "heading"
+            },
+            {
+              "attributes": {
+                "level": 2.0,
+                "marker": "#"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Revenue"
+                }
+              ],
+              "kind": "heading"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
         }
       ]
     },

@@ -117,8 +117,16 @@ pub fn emit_with_options(
 ) -> Result<GeneratedPackage, Error> {
     crate::charts::validate_document(document)
         .map_err(|error| Error::InvalidValue(error.to_string()))?;
-    let document = crate::presentation::pages::with_font(document);
-    let (document, contained) = crate::containment::contained(&document);
+    let document = &*crate::presentation::pages::with_font(document);
+    let mut pages = crate::contents::Pages::new();
+    if crate::contents::is_stated(document) {
+        let plan = crate::render::plan_with_fonts(document, resolver, source_name, options.fonts)
+            .map_err(|error| Error::Unsupported(error.to_string()))?;
+        pages = crate::contents::pages(&plan.output);
+    }
+    let filled = crate::contents::resolve(document, &pages, crate::contents::Unplaced::Awaited);
+    let document = &*filled.document;
+    let (document, contained) = crate::containment::contained(document);
     let document = &*document;
     let fonts = options.fonts;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
@@ -144,6 +152,7 @@ pub fn emit_with_options(
     state.resources.warnings = diagnostics::collect(document);
     state.resources.warnings.append(&mut font_warnings);
     state.resources.warnings.extend(contained);
+    state.resources.warnings.extend(filled.warnings);
     state.resources.anchors = crate::references::Catalog::build(document);
     let whole = crate::presentation::pages::sections(document);
     let divided = crate::presentation::pages::parts(document);

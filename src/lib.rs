@@ -30,6 +30,7 @@ mod properties;
 mod block_content;
 mod captions;
 mod containment;
+mod contents;
 mod numbering;
 mod references;
 

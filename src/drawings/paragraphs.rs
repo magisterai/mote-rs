@@ -132,7 +132,14 @@ fn resolve_runs(
             for run in &mut children {
                 run.style.color = "2563EB".into();
                 run.style.underline = true;
-                run.link = Some(text(&element.attributes, "url"));
+                let url = text(&element.attributes, "url");
+                match url
+                    .strip_prefix('#')
+                    .filter(|name| crate::contents::is_label(name))
+                {
+                    Some(label) => run.internal_target = Some(label.into()),
+                    None => run.link = Some(url),
+                }
                 run.tooltip = crate::model::link_tooltip(&element.attributes);
             }
         }

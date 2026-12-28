@@ -130,6 +130,16 @@ pub(super) fn place(
 /// Word's default stop interval.
 const DEFAULT_TAB_INTERVAL: f64 = 36.0;
 
+/// The tab stop to which a tab at a place of the column leads.
+pub(super) fn stop_after(tab_stops: &[TabStop], column: f64) -> TabStop {
+    let next = tab_stops.iter().find(|stop| stop.position > column + 0.01);
+    next.cloned().unwrap_or(TabStop {
+        position: ((column / DEFAULT_TAB_INTERVAL).floor() + 1.0) * DEFAULT_TAB_INTERVAL,
+        alignment: TabAlignment::Left,
+        leader: None,
+    })
+}
+
 /// Right, centre and decimal stops align the text that follows, up to the next tab.
 fn resolve_tabs(
     fragments: Fragments,
@@ -166,15 +176,7 @@ fn resolve_tabs(
             continue;
         }
         let column = cursor + tab_origin;
-        let stop = tab_stops
-            .iter()
-            .find(|stop| stop.position > column + 0.01)
-            .cloned()
-            .unwrap_or(TabStop {
-                position: ((column / DEFAULT_TAB_INTERVAL).floor() + 1.0) * DEFAULT_TAB_INTERVAL,
-                alignment: TabAlignment::Left,
-                leader: None,
-            });
+        let stop = stop_after(tab_stops, column);
         let mut aligned = 0.0;
         for (following, width) in fragments[index + 1..].iter().zip(&widths[index + 1..]) {
             if is_tab(&following.0) {
@@ -203,33 +205,25 @@ fn resolve_tabs(
         }
         .max(0.0);
         cursor += advance;
-        let remaining = advance;
         if let Some(leader) = stop.leader {
             let mark = leader.to_string();
             let mark_width = measurer
                 .measure(&run.style.measurement, &mark, kerning)?
                 .measurement
                 .layout_width;
-            let count = if mark_width > 0.0 {
-                ((advance - mark_width) / mark_width).floor().max(0.0) as usize
-            } else {
-                0
-            };
-            if count > 0 {
-                let mut spacer = run.with_text(" ");
-                spacer.fixed_advance = Some(advance - count as f64 * mark_width);
-                resolved_widths.push(spacer.fixed_advance.unwrap());
-                resolved_fragments.push((spacer, false));
-                let mut marks = run.with_text(&mark.repeat(count));
+            if mark_width > 0.0 && advance >= mark_width {
+                // The page decides where the marks stand within the room.
+                let mut marks = run.with_text(&mark);
                 marks.synthetic_tab = false;
-                resolved_widths.push(count as f64 * mark_width);
+                marks.leader = Some(mark_width);
+                resolved_widths.push(advance);
                 resolved_fragments.push((marks, false));
                 continue;
             }
         }
         let mut spacer = run.with_text(" ");
-        spacer.fixed_advance = Some(remaining);
-        resolved_widths.push(remaining);
+        spacer.fixed_advance = Some(advance);
+        resolved_widths.push(advance);
         resolved_fragments.push((spacer, false));
     }
     Ok((resolved_fragments, resolved_widths))

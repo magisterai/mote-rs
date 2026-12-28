@@ -99,6 +99,10 @@
     "digest": "58edb5391c1cd6636b6045176f15ceab8847e1a218356621bdfd2bcf282f5dfb",
     "images": 1
   },
+  "agents-references-notes-and-references-4": {
+    "digest": "a7b4287e3149b6ed703227bcd222d30e73e69ae1f7c687347f823e7596171f37",
+    "images": 2
+  },
   "agents-references-page-setup-1": {
     "digest": "cfb925d7769b9c556199884e849f3cb7d565d4df96bf6f06b7985d6125de6c60",
     "images": 1
@@ -459,6 +463,10 @@
     "digest": "58edb5391c1cd6636b6045176f15ceab8847e1a218356621bdfd2bcf282f5dfb",
     "images": 1
   },
+  "guides-notes-and-references-4": {
+    "digest": "a7b4287e3149b6ed703227bcd222d30e73e69ae1f7c687347f823e7596171f37",
+    "images": 2
+  },
   "guides-pages-1": {
     "digest": "cfb925d7769b9c556199884e849f3cb7d565d4df96bf6f06b7985d6125de6c60",
     "images": 1
@@ -600,7 +608,7 @@
     "images": 1
   },
   "guides-text-9": {
-    "digest": "931068687f0f9c9918edee9157dcdd15bd686bd59b3ea4ad19f5cf533cde29b3",
+    "digest": "988ff6fbb8f1f510a480c878c86e299925a97f84df36c1f915b660dd7d0f3a65",
     "images": 1
   },
   "index-1": {

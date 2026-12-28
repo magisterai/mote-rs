@@ -50,3 +50,32 @@ an invisible label, a heading, and a paragraph with an inline bookmark. Referenc
 and labels stay explicit in the model; page numbers are not evaluated there.
 Editable reference targets use labels; authored Word bookmarks occupy a separate
 namespace. Output behavior and remaining limits are recorded in the checklists.
+
+## Table of contents
+
+`#contents()` has no body and no positional arguments. In its place stands one
+paragraph for each heading of the document, before or after it, down to the level
+`levels`, a positive integer that is 3 if omitted. It adds no title of its own.
+
+A paragraph has the number of the heading where it has one, the text of the heading
+with its formatting but without its notes and its links, and the displayed number of
+its page, at a right tab stop at the end of the line to which dots lead. It has the
+style `TOC` with the level, `TOC1` for the first. A document may declare these
+styles. Otherwise each further level is indented by 11 points and 5 points follow
+each paragraph.
+
+`contents = false` on a heading leaves it out. A heading that is left out still
+counts among numbered headings.
+
+`contents` stands among the paragraphs of a page, a section, a box or a shape, and
+nowhere else. On a slide it lists the headings of the slides, without dots.
+
+```mote
+#heading(level = 1, contents = false)[Contents]
+
+#contents(levels = 2)
+
+# Results
+
+## Revenue
+```

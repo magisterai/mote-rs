@@ -1,0 +1,840 @@
+{
+  "package_sha256": "7e0d4d013d82fd74fe96ff250c189abcc871f0922a2bb94b5610f2fef634e9b4",
+  "pages": [
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 89.52,
+          "text": "1. Numbered 1 ................................................. 3",
+          "x": 94.0
+        },
+        {
+          "baseline": 108.24,
+          "text": "1.1. Second level ............................................. 3",
+          "x": 83.0
+        },
+        {
+          "baseline": 131.28,
+          "text": "2. Numbered 2 ................................................. 3",
+          "x": 94.0
+        },
+        {
+          "baseline": 149.76,
+          "text": "2.1. Second level ............................................. 3",
+          "x": 83.0
+        },
+        {
+          "baseline": 172.8,
+          "text": "3. Numbered 3 ................................................. 4",
+          "x": 94.0
+        },
+        {
+          "baseline": 191.52,
+          "text": "3.1. Second level ............................................. 4",
+          "x": 83.0
+        },
+        {
+          "baseline": 214.56,
+          "text": "4. Numbered 4 ................................................. 4",
+          "x": 94.0
+        },
+        {
+          "baseline": 233.28,
+          "text": "4.1. Second level ............................................. 5",
+          "x": 83.0
+        },
+        {
+          "baseline": 256.32,
+          "text": "5. Numbered 5 ................................................. 5",
+          "x": 94.0
+        },
+        {
+          "baseline": 274.8,
+          "text": "5.1. Second level ............................................. 5",
+          "x": 83.0
+        },
+        {
+          "baseline": 297.84,
+          "text": "6. Numbered 6 ................................................. 6",
+          "x": 94.0
+        },
+        {
+          "baseline": 316.56,
+          "text": "6.1. Second level ............................................. 6",
+          "x": 83.0
+        },
+        {
+          "baseline": 339.6,
+          "text": "7. Numbered 7 ................................................. 6",
+          "x": 94.0
+        },
+        {
+          "baseline": 358.32,
+          "text": "7.1. Second level ............................................. 6",
+          "x": 83.0
+        },
+        {
+          "baseline": 381.36,
+          "text": "8. Numbered 8 ................................................. 7",
+          "x": 94.0
+        },
+        {
+          "baseline": 400.08,
+          "text": "8.1. Second level ............................................. 7",
+          "x": 83.0
+        },
+        {
+          "baseline": 423.12,
+          "text": "9. Numbered 9 ................................................. 7",
+          "x": 94.0
+        },
+        {
+          "baseline": 441.6,
+          "text": "9.1. Second level ............................................. 8",
+          "x": 83.0
+        },
+        {
+          "baseline": 464.64,
+          "text": "10. Numbered 10 ............................................... 8",
+          "x": 94.0
+        },
+        {
+          "baseline": 483.36,
+          "text": "10.1. Second level ............................................. 8",
+          "x": 83.0
+        },
+        {
+          "baseline": 506.4,
+          "text": "11. Numbered 11 ............................................... 9",
+          "x": 94.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 83.28,
+          "text": "11.1. Second level ............................................. 9",
+          "x": 83.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 87.36,
+          "text": "1. Numbered 1",
+          "x": 108.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 127.68,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.72,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 171.6,
+          "text": "1.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 194.4,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 211.2,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.48,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.96,
+          "text": "1.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 337.92,
+          "text": "2. Numbered 2",
+          "x": 108.0
+        },
+        {
+          "baseline": 361.68,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 378.48,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 395.52,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 422.4,
+          "text": "2.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 445.2,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 462.24,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 479.28,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 83.28,
+          "text": "2.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 139.92,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 168.24,
+          "text": "3. Numbered 3",
+          "x": 108.0
+        },
+        {
+          "baseline": 192.0,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 208.8,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 225.84,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.72,
+          "text": "3.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 334.08,
+          "text": "3.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 373.68,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 390.72,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 419.28,
+          "text": "4. Numbered 4",
+          "x": 108.0
+        },
+        {
+          "baseline": 442.8,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 459.84,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 476.88,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 85.44,
+          "text": "4.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 108.48,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 125.28,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 142.32,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 166.8,
+          "text": "4.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.6,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 206.4,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 223.44,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.0,
+          "text": "5. Numbered 5",
+          "x": 108.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 336.24,
+          "text": "5.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 359.28,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 376.08,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 393.12,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 417.84,
+          "text": "5.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 440.4,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 457.2,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 474.48,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "6. Numbered 6",
+          "x": 108.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 127.68,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.72,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 171.6,
+          "text": "6.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 194.4,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 211.2,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.48,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.96,
+          "text": "6.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 337.92,
+          "text": "7. Numbered 7",
+          "x": 108.0
+        },
+        {
+          "baseline": 361.68,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 378.48,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 395.52,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 422.4,
+          "text": "7.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 445.2,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 462.24,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 479.28,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 83.28,
+          "text": "7.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 139.92,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 168.24,
+          "text": "8. Numbered 8",
+          "x": 108.0
+        },
+        {
+          "baseline": 192.0,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 208.8,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 225.84,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.72,
+          "text": "8.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 334.08,
+          "text": "8.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 373.68,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 390.72,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 419.28,
+          "text": "9. Numbered 9",
+          "x": 108.0
+        },
+        {
+          "baseline": 442.8,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 459.84,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 476.88,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 85.44,
+          "text": "9.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 108.48,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 125.28,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 142.32,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 166.8,
+          "text": "9.1.1. Third level",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.6,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 206.4,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 223.44,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.0,
+          "text": "10. Numbered 10",
+          "x": 108.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 336.24,
+          "text": "10.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 359.28,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 376.08,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 393.12,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 417.84,
+          "text": "10.1.1.",
+          "x": 72.0
+        },
+        {
+          "baseline": 417.84,
+          "text": "Third level",
+          "x": 144.0
+        },
+        {
+          "baseline": 440.4,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 457.2,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 474.48,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    },
+    {
+      "height": 595.2,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "11. Numbered 11",
+          "x": 108.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 127.68,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.72,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 171.6,
+          "text": "11.1. Second level",
+          "x": 72.0
+        },
+        {
+          "baseline": 194.4,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 211.2,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.48,
+          "text": "the headings after it along.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.96,
+          "text": "11.1.1.",
+          "x": 72.0
+        },
+        {
+          "baseline": 252.96,
+          "text": "Third level",
+          "x": 144.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "A paragraph of the section, with enough words in it",
+          "x": 72.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "that it fills more than one line of the page and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 309.6,
+          "text": "the headings after it along.",
+          "x": 72.0
+        }
+      ],
+      "width": 419.52
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -67,3 +67,29 @@ See [the summary](#summary).
 - The Markdown form `[text](#name)` displays its own text and refers to the label
   `name`.
 - A label name is unique within the document.
+
+## Table of contents
+
+`#contents()` lists the headings of the document with their pages. Each entry leads
+to its heading. `levels` states how deep the list goes, three levels if omitted.
+
+```mote
+#document(page = { size = "a5" })
+
+#heading(level = 1, contents = false)[Contents]
+
+#contents(levels = 2)
+
++++
+
+# Results
+
+## Revenue
+
+# Outlook
+```
+
+The list has no title. A heading above it is written like any other, and
+`contents = false` keeps it, or any other heading, out of the list. The entries have
+the styles `TOC1`, `TOC2` and so on, which a document can declare. Word shows the
+list as a table of contents of its own, which it can update.

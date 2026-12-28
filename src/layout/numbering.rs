@@ -3,7 +3,7 @@ use crate::model::{Element, Properties, Value};
 use std::collections::BTreeMap;
 
 #[derive(Default, Clone)]
-pub(super) struct HeadingNumbers {
+pub(crate) struct HeadingNumbers {
     instances: BTreeMap<(String, String, String), HeadingInstance>,
 }
 #[derive(Default, Clone)]

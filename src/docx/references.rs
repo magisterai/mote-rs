@@ -12,7 +12,9 @@ pub(super) fn start(
     if name.is_empty() {
         return Ok((String::new(), None));
     }
-    let name = if element.kind == ElementKind::Label {
+    let name = if crate::contents::is_label(&name) {
+        name
+    } else if element.kind == ElementKind::Label {
         crate::references::label_bookmark("MoteL", &name)
     } else {
         crate::references::bookmark_name(&name)
@@ -67,7 +69,12 @@ pub(super) fn write(
     let has_number = resolution
         .anchor
         .is_some_and(|anchor| !anchor.number.is_empty());
-    let target_name = crate::references::label_bookmark("MoteL", &target);
+    let is_entry = crate::contents::is_entry(&element.attributes);
+    let target_name = if is_entry {
+        target.clone()
+    } else {
+        crate::references::label_bookmark("MoteL", &target)
+    };
     if display == "page" || display == "number" && !has_number {
         let instruction = if display == "page" {
             format!(r" PAGEREF {target_name} \h ")
@@ -81,7 +88,9 @@ pub(super) fn write(
         ));
     }
     let mut linked = formatting.clone();
-    linked.apply_character_style("Hyperlink", styles)?;
+    if !is_entry {
+        linked.apply_character_style("Hyperlink", styles)?;
+    }
     if inferred_number && display == "number" {
         let target_name = crate::references::label_bookmark("MoteN", &target);
         return Ok(format!(

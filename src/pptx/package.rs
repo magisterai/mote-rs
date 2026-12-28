@@ -391,6 +391,15 @@ pub(super) fn write(
         }
         output.push_str(&timeline.write([deck.width, deck.height]));
         output.push_str("</p:sld>");
+        for relation in relations
+            .iter_mut()
+            .filter(|relation| relation.kind == "slide")
+        {
+            let holds = |labels: &Vec<String>| labels.contains(&relation.target);
+            if let Some(index) = deck.slides.iter().position(|slide| holds(&slide.labels)) {
+                relation.target = format!("slide{}.xml", index + 1);
+            }
+        }
         parts.insert(format!("ppt/slides/slide{number}.xml"), output);
         parts.insert(
             format!("ppt/slides/_rels/slide{number}.xml.rels"),

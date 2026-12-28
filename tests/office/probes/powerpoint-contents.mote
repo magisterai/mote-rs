@@ -1,0 +1,27 @@
+#document(body = false, page = { size = "16:9" })
+
+#heading(level = 1, contents = false)[Agenda]
+
+#contents(levels = 1)
+
++++
+
+# The first subject
+
+- One
+- Two
+
++++
+
+# The second subject
+
+Text.
+
+#section[
+#box(position = { x = pt(40), y = pt(40), width = pt(400), height = pt(200) })[
+# A subject in a box
+]
+#box(position = { x = pt(480), y = pt(40), width = pt(400), height = pt(300) }, text = { size = pt(18) }, fill = "#e0f2fe", margin = { left = pt(10), right = pt(20), top = pt(10), bottom = pt(10) })[
+#contents()
+]
+]

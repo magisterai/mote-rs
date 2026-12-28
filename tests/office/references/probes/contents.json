@@ -1,0 +1,1602 @@
+{
+  "package_sha256": "c04fd3e5136386e8bcfbc1ef00ea3334e01d27e2ba4dbbeb4daec3fa8d45d1bc",
+  "pages": [
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 75.6,
+          "text": "Contents",
+          "x": 60.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "Chapter 1 about something ....................................................... 4",
+          "x": 60.0
+        },
+        {
+          "baseline": 117.84,
+          "text": "Section 1.1 with emphasis and a name ................................. 4",
+          "x": 71.0
+        },
+        {
+          "baseline": 138.24,
+          "text": "Detail 1.1 ............................................................................ 4",
+          "x": 82.0
+        },
+        {
+          "baseline": 158.4,
+          "text": "Section 1.2 with emphasis and a name ................................. 4",
+          "x": 71.0
+        },
+        {
+          "baseline": 178.56,
+          "text": "Detail 1.2 ............................................................................ 5",
+          "x": 82.0
+        },
+        {
+          "baseline": 198.72,
+          "text": "Chapter 2 about something ....................................................... 5",
+          "x": 60.0
+        },
+        {
+          "baseline": 218.88,
+          "text": "Section 2.1 with emphasis and a name ................................. 5",
+          "x": 71.0
+        },
+        {
+          "baseline": 239.04,
+          "text": "Detail 2.1 ............................................................................ 6",
+          "x": 82.0
+        },
+        {
+          "baseline": 259.2,
+          "text": "Section 2.2 with emphasis and a name ................................. 6",
+          "x": 71.0
+        },
+        {
+          "baseline": 279.36,
+          "text": "Detail 2.2 ............................................................................ 6",
+          "x": 82.0
+        },
+        {
+          "baseline": 299.76,
+          "text": "Chapter 3 about something ....................................................... 6",
+          "x": 60.0
+        },
+        {
+          "baseline": 319.92,
+          "text": "Section 3.1 with emphasis and a name ................................. 7",
+          "x": 71.0
+        },
+        {
+          "baseline": 340.08,
+          "text": "Detail 3.1 ............................................................................ 7",
+          "x": 82.0
+        },
+        {
+          "baseline": 360.24,
+          "text": "Section 3.2 with emphasis and a name ................................. 7",
+          "x": 71.0
+        },
+        {
+          "baseline": 380.4,
+          "text": "Detail 3.2 ............................................................................ 8",
+          "x": 82.0
+        },
+        {
+          "baseline": 400.56,
+          "text": "Chapter 4 about something ....................................................... 8",
+          "x": 60.0
+        },
+        {
+          "baseline": 420.72,
+          "text": "Section 4.1 with emphasis and a name ................................. 8",
+          "x": 71.0
+        },
+        {
+          "baseline": 440.88,
+          "text": "Detail 4.1 ............................................................................ 8",
+          "x": 82.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 1",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "Section 4.2 with emphasis and a name ................................. 9",
+          "x": 71.0
+        },
+        {
+          "baseline": 90.72,
+          "text": "Detail 4.2 ............................................................................ 9",
+          "x": 82.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "Chapter 5 about something ....................................................... 9",
+          "x": 60.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "Section 5.1 with emphasis and a name ................................. 9",
+          "x": 71.0
+        },
+        {
+          "baseline": 151.2,
+          "text": "Detail 5.1 .......................................................................... 10",
+          "x": 82.0
+        },
+        {
+          "baseline": 171.6,
+          "text": "Section 5.2 with emphasis and a name ............................... 10",
+          "x": 71.0
+        },
+        {
+          "baseline": 191.76,
+          "text": "Detail 5.2 .......................................................................... 10",
+          "x": 82.0
+        },
+        {
+          "baseline": 211.92,
+          "text": "Chapter 6 about something ..................................................... 11",
+          "x": 60.0
+        },
+        {
+          "baseline": 232.08,
+          "text": "Section 6.1 with emphasis and a name ............................... 11",
+          "x": 71.0
+        },
+        {
+          "baseline": 252.24,
+          "text": "Detail 6.1 .......................................................................... 11",
+          "x": 82.0
+        },
+        {
+          "baseline": 272.4,
+          "text": "Section 6.2 with emphasis and a name ............................... 11",
+          "x": 71.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "Detail 6.2 .......................................................................... 12",
+          "x": 82.0
+        },
+        {
+          "baseline": 312.72,
+          "text": "Chapter 7 about something ..................................................... 12",
+          "x": 60.0
+        },
+        {
+          "baseline": 333.12,
+          "text": "Section 7.1 with emphasis and a name ............................... 12",
+          "x": 71.0
+        },
+        {
+          "baseline": 353.28,
+          "text": "Detail 7.1 .......................................................................... 13",
+          "x": 82.0
+        },
+        {
+          "baseline": 373.44,
+          "text": "Section 7.2 with emphasis and a name ............................... 13",
+          "x": 71.0
+        },
+        {
+          "baseline": 393.6,
+          "text": "Detail 7.2 .......................................................................... 13",
+          "x": 82.0
+        },
+        {
+          "baseline": 413.76,
+          "text": "Chapter 8 about something ..................................................... 13",
+          "x": 60.0
+        },
+        {
+          "baseline": 433.92,
+          "text": "Section 8.1 with emphasis and a name ............................... 14",
+          "x": 71.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 2",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "Detail 8.1 .......................................................................... 14",
+          "x": 82.0
+        },
+        {
+          "baseline": 90.72,
+          "text": "Section 8.2 with emphasis and a name ............................... 14",
+          "x": 71.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "Detail 8.2 .......................................................................... 15",
+          "x": 82.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "A heading so long that its entry in the table of contents takes",
+          "x": 60.0
+        },
+        {
+          "baseline": 146.4,
+          "text": "more than one line, and the number of its page stands at the",
+          "x": 60.0
+        },
+        {
+          "baseline": 161.52,
+          "text": "end of the last .......................................................................... 15",
+          "x": 60.0
+        },
+        {
+          "baseline": 181.68,
+          "text": "In columns ............................................................................... 16",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 3",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 75.84,
+          "text": "Chapter 1 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 154.56,
+          "text": "Section 1.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 176.16,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 191.28,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 206.64,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 229.68,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 244.8,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 260.16,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 284.4,
+          "text": "Detail 1.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 362.4,
+          "text": "Section 1.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 384.0,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 399.36,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 414.48,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 4",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 85.68,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.28,
+          "text": "Detail 1.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 146.64,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 161.76,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 176.88,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 205.2,
+          "text": "Chapter 2 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 242.4,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 257.76,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 283.92,
+          "text": "Section 2.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 359.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 374.4,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 389.52,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 5",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 71.76,
+          "text": "Detail 2.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 92.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 108.24,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 123.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 149.76,
+          "text": "Section 2.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 171.36,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 186.48,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 201.84,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 279.6,
+          "text": "Detail 2.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 300.96,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 316.08,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 331.2,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 359.52,
+          "text": "Chapter 3 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 396.96,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 412.08,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 6",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 73.68,
+          "text": "Section 3.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 95.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 110.64,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.76,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 164.16,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 179.28,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 203.76,
+          "text": "Detail 3.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 281.52,
+          "text": "Section 3.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 303.36,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 318.48,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 333.6,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 372.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 387.12,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 7",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 71.76,
+          "text": "Detail 3.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 92.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 108.24,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 123.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 151.68,
+          "text": "Chapter 4 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 173.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 188.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 204.24,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 230.4,
+          "text": "Section 4.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 252.24,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 267.36,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 282.48,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 360.48,
+          "text": "Detail 4.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 396.96,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 412.08,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 8",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 73.68,
+          "text": "Section 4.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 95.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 110.64,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.76,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 164.16,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 179.28,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 203.76,
+          "text": "Detail 4.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 283.44,
+          "text": "Chapter 5 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 362.4,
+          "text": "Section 5.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 384.0,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 399.36,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 414.48,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 9",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 85.68,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.28,
+          "text": "Detail 5.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 146.64,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 161.76,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 176.88,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 203.28,
+          "text": "Section 5.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 278.4,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 293.76,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 308.88,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 333.36,
+          "text": "Detail 5.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 354.48,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 369.6,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 384.72,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 10",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 75.6,
+          "text": "Chapter 6 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 154.56,
+          "text": "Section 6.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 176.16,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 191.28,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 206.64,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 229.68,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 244.8,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 260.16,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 284.4,
+          "text": "Detail 6.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 362.4,
+          "text": "Section 6.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 384.0,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 399.36,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 414.48,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 11",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 85.68,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.28,
+          "text": "Detail 6.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 146.64,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 161.76,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 176.88,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 205.2,
+          "text": "Chapter 7 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 242.4,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 257.76,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 283.92,
+          "text": "Section 7.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 336.0,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 359.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 374.4,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 389.52,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 12",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 71.76,
+          "text": "Detail 7.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 92.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 108.24,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 123.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 149.76,
+          "text": "Section 7.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 171.36,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 186.48,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 201.84,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 279.6,
+          "text": "Detail 7.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 300.96,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 316.08,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 331.2,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 359.52,
+          "text": "Chapter 8 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 381.6,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 396.96,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 412.08,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 13",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 73.68,
+          "text": "Section 8.1 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 95.28,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 110.64,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 125.76,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 164.16,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 179.28,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 203.76,
+          "text": "Detail 8.1",
+          "x": 60.0
+        },
+        {
+          "baseline": 224.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 255.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 281.52,
+          "text": "Section 8.2 with emphasis and a name",
+          "x": 60.0
+        },
+        {
+          "baseline": 303.36,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 318.48,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 333.6,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 356.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 372.0,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 387.12,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 14",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 71.76,
+          "text": "Detail 8.2",
+          "x": 60.0
+        },
+        {
+          "baseline": 92.88,
+          "text": "A paragraph of the section, with enough words in it that it fills",
+          "x": 60.0
+        },
+        {
+          "baseline": 108.24,
+          "text": "more than one line of the page and moves the headings after it",
+          "x": 60.0
+        },
+        {
+          "baseline": 123.36,
+          "text": "along.",
+          "x": 60.0
+        },
+        {
+          "baseline": 151.68,
+          "text": "A heading that is not listed",
+          "x": 60.0
+        },
+        {
+          "baseline": 173.76,
+          "text": "Text.",
+          "x": 60.0
+        },
+        {
+          "baseline": 202.08,
+          "text": "A heading so long that its entry in the",
+          "x": 60.0
+        },
+        {
+          "baseline": 221.28,
+          "text": "table of contents takes more than one",
+          "x": 60.0
+        },
+        {
+          "baseline": 240.48,
+          "text": "line, and the number of its page stands",
+          "x": 60.0
+        },
+        {
+          "baseline": 259.68,
+          "text": "at the end of the last",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 15",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    },
+    {
+      "height": 504.0,
+      "lines": [
+        {
+          "baseline": 70.56,
+          "text": "Chapter 1 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 70.56,
+          "text": "In columns ....................... 16",
+          "x": 234.0
+        },
+        {
+          "baseline": 85.68,
+          "text": ".......................................... 4",
+          "x": 61.12
+        },
+        {
+          "baseline": 98.88,
+          "text": "In columns",
+          "x": 234.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "Chapter 2 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 121.2,
+          "text": ".......................................... 5",
+          "x": 61.12
+        },
+        {
+          "baseline": 120.96,
+          "text": "The end.",
+          "x": 234.0
+        },
+        {
+          "baseline": 141.36,
+          "text": "Chapter 3 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 156.48,
+          "text": ".......................................... 6",
+          "x": 61.12
+        },
+        {
+          "baseline": 176.64,
+          "text": "Chapter 4 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 192.0,
+          "text": ".......................................... 8",
+          "x": 61.12
+        },
+        {
+          "baseline": 212.16,
+          "text": "Chapter 5 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 227.28,
+          "text": ".......................................... 9",
+          "x": 61.12
+        },
+        {
+          "baseline": 247.44,
+          "text": "Chapter 6 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 262.56,
+          "text": "........................................ 11",
+          "x": 61.12
+        },
+        {
+          "baseline": 282.72,
+          "text": "Chapter 7 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 298.08,
+          "text": "........................................ 12",
+          "x": 61.12
+        },
+        {
+          "baseline": 318.24,
+          "text": "Chapter 8 about something",
+          "x": 60.0
+        },
+        {
+          "baseline": 333.36,
+          "text": "........................................ 13",
+          "x": 61.12
+        },
+        {
+          "baseline": 353.52,
+          "text": "A heading so long that its",
+          "x": 60.0
+        },
+        {
+          "baseline": 368.88,
+          "text": "entry in the table of",
+          "x": 60.0
+        },
+        {
+          "baseline": 384.0,
+          "text": "contents takes more than",
+          "x": 60.0
+        },
+        {
+          "baseline": 399.12,
+          "text": "one line, and the number of",
+          "x": 60.0
+        },
+        {
+          "baseline": 414.24,
+          "text": "its page stands at the end",
+          "x": 60.0
+        },
+        {
+          "baseline": 429.6,
+          "text": "of the last ........................ 15",
+          "x": 60.0
+        },
+        {
+          "baseline": 463.44,
+          "text": "Page 16",
+          "x": 60.0
+        }
+      ],
+      "width": 432.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

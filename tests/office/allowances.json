@@ -449,6 +449,24 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/contents": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
+  },
+  "probes/contents-numbered": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
+  },
   "probes/core-font-widths": {
     "divided": 0,
     "horizontal": 0.0,
@@ -836,6 +854,15 @@
     "unmatched": 0,
     "vertical": 0.1
   },
+  "probes/powerpoint-contents": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-core-fonts": {
     "divided": 0,
     "horizontal": 0.0,
@@ -1184,7 +1211,7 @@
     "marks": 26,
     "median": 0.1,
     "page_moves": 0,
-    "unmatched": 2,
+    "unmatched": 0,
     "vertical": 0.3
   },
   "probes/underlines": {

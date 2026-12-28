@@ -12,6 +12,7 @@ mod text;
 mod timing;
 use crate::office::{EmbeddedFonts, OfficeOptions, embedded_fonts};
 use crate::{
+    contents,
     model::Document,
     presentation::{Deck, pages},
 };
@@ -78,6 +79,15 @@ pub fn emit_with_options(
     crate::charts::validate_document(document).map_err(|error| Error(error.to_string()))?;
     let document = pages::slides_of(document);
     let document = pages::with_font(&document);
+    let labelled = contents::resolve(&document, &Default::default(), contents::Unplaced::Awaited);
+    let parts = pages::parts(&labelled.document).unwrap_or_default();
+    let slides = parts.iter().filter(|part| part.body == Some(false));
+    let numbers = slides.enumerate().flat_map(|(index, slide)| {
+        let labels = contents::labels(&slide.content);
+        labels.into_iter().map(move |label| (label, index + 1))
+    });
+    let filled = contents::resolve(&document, &numbers.collect(), contents::Unplaced::Omitted);
+    let document = filled.document;
     let (document, contained) = crate::containment::contained(&document);
     let document = &*document;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);
@@ -88,6 +98,7 @@ pub fn emit_with_options(
     let of_stories = crate::media::ImageCatalog::load_stories(&parts, resolver, source_name);
     let mut deck = Deck::resolve(document, &mut measurer, &of_stories).map_err(Error)?;
     deck.warnings.extend(contained);
+    deck.warnings.extend(filled.warnings);
     let images = crate::media::ImageCatalog::load_selected(
         crate::presentation::images::elements(&deck),
         resolver,

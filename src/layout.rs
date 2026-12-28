@@ -14,6 +14,7 @@ pub(crate) mod fields;
 pub(crate) mod lists;
 mod notes;
 mod numbering;
+pub(crate) use numbering::HeadingNumbers;
 pub(crate) mod overflow;
 pub(crate) mod presentation;
 mod reductions;
@@ -156,6 +157,8 @@ pub struct TextRun {
     /// A picture within the text, which the layout loads from its element.
     pub image: Option<Box<crate::model::Element>>,
     pub picture: Option<std::sync::Arc<LinePicture>>,
+    /// The width of each mark of a text that leads to a tab stop.
+    pub leader: Option<f64>,
 }
 
 /// A picture that stands on the baseline of a line of text.
@@ -186,6 +189,7 @@ impl TextRun {
             checkbox: None,
             image: None,
             picture: None,
+            leader: None,
         }
     }
     fn with_text(&self, text: &str) -> Self {
@@ -353,6 +357,8 @@ pub struct TextFragment {
     pub checkbox: Option<bool>,
     /// A picture on the baseline, painted in place of the fragment's text.
     pub picture: Option<std::sync::Arc<LinePicture>>,
+    /// The width of each mark of a text that leads to a tab stop.
+    pub leader: Option<f64>,
 }
 
 impl TextFragment {

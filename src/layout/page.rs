@@ -1,6 +1,21 @@
 //! Painter-neutral page plans and composition of prepared content.
 use super::{ListMarker, ListMarkerKind, PageGeometry, PageOperation, TextLine};
 
+/// Word sets the marks that lead to a tab stop at multiples of their width from the
+/// edge of the page, so that those of several lines stand below each other.
+fn place_leader(fragment: &mut super::TextFragment) {
+    let Some(mark) = fragment.leader else { return };
+    let first = (fragment.x / mark - LEADER_TOLERANCE).ceil();
+    let end = ((fragment.x + fragment.advance) / mark + LEADER_TOLERANCE).floor();
+    let count = (end - first).max(0.0);
+    let sign: String = fragment.text.chars().take(1).collect();
+    fragment.text = sign.repeat(count as usize);
+    fragment.x = first * mark;
+    fragment.width = count * mark;
+    fragment.advance = fragment.width;
+}
+const LEADER_TOLERANCE: f64 = 1e-6;
+
 #[cfg(test)]
 mod tests;
 
@@ -100,7 +115,8 @@ impl TextPage {
             self.anchors.entry(name.clone()).or_insert(position);
         }
     }
-    pub(super) fn push_line(&mut self, line: PlacedTextLine) {
+    pub(super) fn push_line(&mut self, mut line: PlacedTextLine) {
+        line.line.fragments.iter_mut().for_each(place_leader);
         for fragment in &line.line.fragments {
             self.place_anchors(&fragment.anchors, [fragment.x, line.top]);
             if let Some(checked) = fragment.checkbox {

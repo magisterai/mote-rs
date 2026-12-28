@@ -100,11 +100,32 @@ See [the summary](<span class="token-directive">#summary</span>).
 <code>name</code>.</li>
 <li>A label name is unique within the document.</li>
 </ul>
+<h2 id="table-of-contents">Table of contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>#contents()</code> lists the headings of the document with their pages. Each entry leads
+to its heading. <code>levels</code> states how deep the list goes, three levels if omitted.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;a5&quot;</span> })
+
+<span class="token-directive">#heading</span>(<span class="token-property">level</span> = <span class="token-number">1</span>, <span class="token-property">contents</span> = <span class="token-constant">false</span>)[Contents]
+
+<span class="token-directive">#contents</span>(<span class="token-property">levels</span> = <span class="token-number">2</span>)
+
++++
+
+<span class="token-heading"># Results</span>
+
+<span class="token-heading">## Revenue</span>
+
+<span class="token-heading"># Outlook</span></code></pre></div>
+<div class="example-output example-pages example-many"><span class="example-label">Output</span><div class="example-images"><img src="../../assets/examples/agents-references-notes-and-references-4-1.png" srcset="../../assets/examples/agents-references-notes-and-references-4-1.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"><img src="../../assets/examples/agents-references-notes-and-references-4-2.png" srcset="../../assets/examples/agents-references-notes-and-references-4-2.png 2x" alt="The output of the example above, rendered by Mote." loading="lazy"></div></div>
+<p>The list has no title. A heading above it is written like any other, and
+<code>contents = false</code> keeps it, or any other heading, out of the list. The entries have
+the styles <code>TOC1</code>, <code>TOC2</code> and so on, which a document can declare. Word shows the
+list as a table of contents of its own, which it can update.</p>
 </article>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="images.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Images and figures</span></a><a class="pager-next" href="charts.html"><span class="pager-label">Next</span><span class="pager-title">Charts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/skills/mote/references/notes-and-references.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#footnotes-and-endnotes">Footnotes and endnotes</a></li><li class="toc-level-2"><a href="#links">Links</a></li><li class="toc-level-2"><a href="#labels-and-references">Labels and references</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#footnotes-and-endnotes">Footnotes and endnotes</a></li><li class="toc-level-2"><a href="#links">Links</a></li><li class="toc-level-2"><a href="#labels-and-references">Labels and references</a></li><li class="toc-level-2"><a href="#table-of-contents">Table of contents</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -183,6 +204,32 @@ See [the summary](#summary).
 - The Markdown form `[text](#name)` displays its own text and refers to the label
   `name`.
 - A label name is unique within the document.
+
+## Table of contents
+
+`#contents()` lists the headings of the document with their pages. Each entry leads
+to its heading. `levels` states how deep the list goes, three levels if omitted.
+
+```mote
+#document(page = { size = "a5" })
+
+#heading(level = 1, contents = false)[Contents]
+
+#contents(levels = 2)
+
++++
+
+# Results
+
+## Revenue
+
+# Outlook
+```
+
+The list has no title. A heading above it is written like any other, and
+`contents = false` keeps it, or any other heading, out of the list. The entries have
+the styles `TOC1`, `TOC2` and so on, which a document can declare. Word shows the
+list as a table of contents of its own, which it can update.
 
 ---
 

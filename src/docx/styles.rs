@@ -1,9 +1,11 @@
 use super::{
-    Error, builtin_styles, check_attributes, configuration, diagnostics, paragraph_properties,
+    Error, builtin_styles, check_attributes, configuration, diagnostics, headings,
+    paragraph_properties,
     run_properties::{self, RunFormatting},
     values, xml,
 };
 use crate::{
+    contents,
     formatting::{ResolutionIssue, StyleResolver},
     model::{Document, Properties, StyleDeclaration, StyleKind, Value, normalize_style_name},
 };
@@ -130,12 +132,27 @@ impl<'document> Styles<'document> {
                 ));
             }
         }
+        for level in 1..=6 {
+            let heading = format!("Heading{level}");
+            let name = format!("{heading}{}", headings::UNLISTED);
+            if self.builtin_needed.contains(&name) && !self.declared(&name) {
+                content.push_str(&format!(r#"<w:style w:type="paragraph" w:customStyle="1" w:styleId="{name}"><w:name w:val="Heading {level} Unlisted"/><w:basedOn w:val="{}"/><w:next w:val="{}"/><w:pPr><w:outlineLvl w:val="9"/></w:pPr></w:style>"#, self.identifier(&heading)?, self.identifier("Normal")?));
+            }
+        }
         if self.builtin_needed.contains("Hyperlink") && !self.declared("Hyperlink") {
             content.push_str("<w:style w:type=\"character\" w:styleId=\"Hyperlink\"><w:name w:val=\"Hyperlink\"/><w:uiPriority w:val=\"99\"/><w:unhideWhenUsed/><w:rPr><w:color w:val=\"0563C1\"/><w:u w:val=\"single\"/></w:rPr></w:style>");
         }
         for name in ["Header", "Footer"] {
             if self.builtin_needed.contains(name) && !self.declared(name) {
                 content.push_str(&format!(r#"<w:style w:type="paragraph" w:styleId="{name}"><w:name w:val="{name}"/><w:basedOn w:val="{}"/><w:pPr><w:spacing w:after="0" w:line="276" w:lineRule="auto"/></w:pPr><w:rPr><w:color w:val="6B7280"/></w:rPr></w:style>"#, self.identifier("Normal")?));
+            }
+        }
+        for level in 1..=9 {
+            let name = format!("TOC{level}");
+            if self.builtin_needed.contains(&name) && !self.declared(&name) {
+                let after = contents::SPACE_AFTER * 20.0;
+                let left = contents::LEVEL_INDENT * 20.0 * f64::from(level - 1);
+                content.push_str(&format!(r#"<w:style w:type="paragraph" w:styleId="{name}"><w:name w:val="toc {level}"/><w:basedOn w:val="{normal}"/><w:next w:val="{normal}"/><w:uiPriority w:val="39"/><w:unhideWhenUsed/><w:pPr><w:spacing w:after="{after}"/><w:ind w:left="{left}"/></w:pPr></w:style>"#, normal = self.identifier("Normal")?));
             }
         }
         if self.builtin_needed.contains("Caption") && !self.declared("Caption") {
@@ -205,7 +222,7 @@ impl<'document> Styles<'document> {
             "<w:style w:type=\"{}\"{default} w:styleId=\"{}\"><w:name w:val=\"{}\"/>",
             declaration.kind.as_text(),
             xml::escape(self.identifier(&declaration.name)?)?,
-            xml::escape(&declaration.name)?
+            xml::escape(&word_name(&declaration.name))?
         );
         for (name, word_name) in [("based_on", "basedOn"), ("next", "next"), ("link", "link")] {
             if let Some(reference) = declaration
@@ -251,6 +268,19 @@ impl<'document> Styles<'document> {
         }
         result.push_str("</w:style>");
         Ok(result)
+    }
+}
+
+/// The name by which Word knows a style of its own for headings or contents.
+fn word_name(name: &str) -> String {
+    let normalized = normalize_style_name(name);
+    let level = normalized
+        .strip_prefix("heading")
+        .and_then(|level| level.parse().ok());
+    match (level, contents::style_level(&normalized)) {
+        (Some(level @ 1..=9), _) => format!("heading {level}"),
+        (_, Some(level)) => format!("toc {level}"),
+        _ => name.into(),
     }
 }
 

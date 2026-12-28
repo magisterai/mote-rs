@@ -1,0 +1,139 @@
+#document(default_font = "Aptos", default_size = pt(12), page = { size = "a5" })
+#style(name = "TOC1", type = "paragraph", based_on = "Normal", run = { bold = true, color = "#1d4ed8" }, paragraph = { spacing = { before = pt(6), after = pt(2) } })
+
+#contents(levels = 2)
+
++++
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 1]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 2]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 3]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 4]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 5]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 6]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 7]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 8]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 9]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 10]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 1, numbering = { format = "decimal" })[Numbered 11]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 2, numbering = { format = "decimal" })[Second level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+
+#heading(level = 3, numbering = { format = "decimal" })[Third level]
+
+A paragraph of the section, with enough words in it that it fills more than one line of the page and moves the headings after it along.
+

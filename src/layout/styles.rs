@@ -621,6 +621,11 @@ impl<'document> LayoutStyleResolver<'document> {
                 style.line_height = 1.0;
                 multiple = None;
             }
+            name if let Some(level) = crate::contents::style_level(name) => {
+                style.spacing_after = crate::contents::SPACE_AFTER;
+                style.indent_left += crate::contents::LEVEL_INDENT * (level - 1) as f64;
+                multiple = None;
+            }
             _ => return,
         }
         style.text.measurement.variant = FontVariant::from_emphasis(bold, italic);

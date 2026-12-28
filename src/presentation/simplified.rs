@@ -2,6 +2,7 @@
 //! note has no foot of a page there and a reference no pages to count, and yet
 //! neither keeps the rest of the page from being shown.
 use crate::{
+    contents,
     model::{Content, Element, ElementKind, Properties, Value},
     properties::text,
     references::Catalog,
@@ -26,6 +27,20 @@ pub(super) fn simplify(
         match element.kind {
             ElementKind::Footnote | ElementKind::Endnote => {
                 warn(&element, "is left out of", warnings);
+            }
+            ElementKind::Label if contents::is_label(&text(&element.attributes, "name")) => {}
+            ElementKind::Reference if contents::is_entry(&element.attributes) => {
+                if element.children.is_empty() {
+                    // The number of the page is the link of an entry.
+                    let url = format!("#{}", text(&element.attributes, "target"));
+                    let number = text(&element.attributes, "fallback");
+                    element.kind = ElementKind::Link;
+                    element.attributes = Properties::from([("url".into(), Value::String(url))]);
+                    element.children.push(Content::Text(number));
+                    output.push(Content::Element(element));
+                } else {
+                    output.append(&mut element.children);
+                }
             }
             ElementKind::Label => warn(&element, "is no target on", warnings),
             ElementKind::Reference => {

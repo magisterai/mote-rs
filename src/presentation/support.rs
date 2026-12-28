@@ -405,7 +405,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
             }
             match element.kind {
                 ElementKind::Heading => {
-                    allowed.push("level");
+                    allowed.extend(["level", "contents"]);
                     // A Markdown heading records its source syntax, which has no
                     // output to affect; only an authored custom marker is unsupported.
                     if matches!(text(attributes, "marker").as_str(), "#" | "setext") {

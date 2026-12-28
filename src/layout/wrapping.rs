@@ -260,10 +260,12 @@ pub(super) fn wrap(
     let mut lines = Vec::new();
     let mut current = Vec::new();
     let mut preserved_hard_break = false;
-    for mut group in groups(
+    let mut groups: std::collections::VecDeque<_> = groups(
         runs,
         options.word_exact_baseline || options.whole_point_baseline,
-    ) {
+    )
+    .into();
+    while let Some(mut group) = groups.pop_front() {
         let text = join(&group);
         if text == "\n" {
             preserved_hard_break = group.iter().any(|run| run.preserve_space);
@@ -278,6 +280,26 @@ pub(super) fn wrap(
             }
             let mut tab = group[0].with_text("    ");
             tab.synthetic_tab = true;
+            let indent = if lines.is_empty() {
+                options.first_indent
+            } else {
+                0.0
+            };
+            let column =
+                options.tab_origin + indent + measure(&current, measurer, options.layout_kerning)?;
+            let count = aligned_groups(&groups);
+            match alignment(&groups, count, column, options, measurer)? {
+                Some(true) => {
+                    current.push(tab);
+                    current.extend(groups.drain(..count).flatten());
+                    continue;
+                }
+                // Word takes the tab to the next line with the only word after it.
+                Some(false) if count == 1 && !trim(&current).is_empty() => {
+                    flush(&mut current, &mut lines, LineBreak::Soft, false);
+                }
+                _ => {}
+            }
             group = vec![tab];
         }
         if options.no_wrap {
@@ -344,6 +366,33 @@ pub(super) fn wrap(
         });
     }
     Ok(lines)
+}
+
+/// The number of groups up to the next tab or the end of the line.
+fn aligned_groups(groups: &std::collections::VecDeque<Vec<TextRun>>) -> usize {
+    let ends = |group: &Vec<TextRun>| matches!(join(group).as_str(), "\t" | "\n");
+    groups.iter().position(ends).unwrap_or(groups.len())
+}
+
+/// Whether the text after a tab has room before the stop that aligns its end, or
+/// nothing where the next stop does not.
+fn alignment(
+    groups: &std::collections::VecDeque<Vec<TextRun>>,
+    count: usize,
+    column: f64,
+    options: &LineOptions,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<Option<bool>, LayoutError> {
+    let Some(stops) = options.tab_stops.as_ref().filter(|_| count > 0) else {
+        return Ok(None);
+    };
+    let stop = super::placement::stop_after(stops, column);
+    if stop.alignment != super::TabAlignment::Right {
+        return Ok(None);
+    }
+    let text: Vec<_> = groups.iter().take(count).flatten().cloned().collect();
+    let width = measure(&trim(&text), measurer, options.layout_kerning)?;
+    Ok(Some(column + width <= stop.position + 0.01))
 }
 
 /// Returns whether Word narrows the spaces of a justified line to hold one more

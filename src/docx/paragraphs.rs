@@ -48,7 +48,20 @@ fn write_content(
     resources: &mut super::resources::Resources,
     flatten_blocks: bool,
 ) -> Result<String, Error> {
-    let mut paragraph = opening(attributes, styles, numbering_reference, resources)?;
+    let mut attributes = attributes.clone();
+    let first = attributes.remove(crate::contents::FIRST);
+    let last = attributes.remove(crate::contents::LAST);
+    let mut paragraph = opening(&attributes, styles, numbering_reference, resources)?;
+    if let Some(levels) = first {
+        paragraph.push_str(&format!(
+            concat!(
+                r#"<w:r><w:fldChar w:fldCharType="begin"/></w:r>"#,
+                r#"<w:r><w:instrText xml:space="preserve"> TOC \o "1-{}" \h \z \u </w:instrText></w:r>"#,
+                r#"<w:r><w:fldChar w:fldCharType="separate"/></w:r>"#
+            ),
+            levels.to_text()
+        ));
+    }
     let (bookmarks, bookmark_identifiers) = super::references::start_pending(resources)?;
     paragraph.push_str(&bookmarks);
     if leading_column_break {
@@ -61,6 +74,9 @@ fn write_content(
     };
     paragraph.push_str(&write_inlines(children, styles, resources)?);
     paragraph.push_str(&super::references::end_pending(&bookmark_identifiers));
+    if last.is_some() {
+        paragraph.push_str(r#"<w:r><w:fldChar w:fldCharType="end"/></w:r>"#);
+    }
     paragraph.push_str("</w:p>");
     Ok(paragraph)
 }
