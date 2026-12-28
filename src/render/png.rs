@@ -58,8 +58,9 @@ pub fn paint_png(
             .get(page_index)
             .and_then(|page| page.geometry)
             .unwrap_or(plan.geometry);
-        let width = (geometry.width * scale).ceil();
-        let height = (geometry.height * scale).ceil();
+        // A length in points is not exact, and gives no pixel of its own.
+        let [width, height] =
+            [geometry.width, geometry.height].map(|points| (points * scale - 1e-6).ceil());
         if width < 1.0
             || height < 1.0
             || width > f64::from(i32::MAX)

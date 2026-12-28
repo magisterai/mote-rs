@@ -301,3 +301,19 @@ fn pdf_fitted_font_sizes_preserve_their_font_format_precision() {
         );
     }
 }
+
+#[test]
+fn a_page_of_whole_pixels_has_no_column_or_row_more() {
+    let document =
+        mote::compile("#document(body = false, page = { size = \"16:9\" })\n\nText.").unwrap();
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let plan = render::plan_with_fonts(&document, &resolver, None, None).unwrap();
+    for (dots_per_inch, size) in [(96, (1280, 720)), (150, (2000, 1125)), (300, (4000, 2250))] {
+        let options = PngOptions {
+            dots_per_inch,
+            ..Default::default()
+        };
+        let pages = render::paint_png(&plan.output, &options).unwrap().output;
+        assert_eq!((pages[0].width, pages[0].height), size);
+    }
+}
