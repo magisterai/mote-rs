@@ -1,0 +1,27 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+#section(page_numbering = { start = 0 })[
+#footer[Page #page_number() of #page_number(kind = "total")]
+
+PAGE NUMBERS FROM ZERO: a cover that is counted as page zero, before the first page.
+
+#break()
+
+Page one.
+
+#break()
+
+Page two.
+]
+
+#section(page_numbering = { start = 5 })[
+Page five.
+
+#break()
+
+Page six.
+]
+
+#section[
+Page seven goes on.
+]

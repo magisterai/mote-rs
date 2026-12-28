@@ -212,7 +212,7 @@ impl PageMargins {
         page == self.first_page
     }
     pub fn number(&self, page: usize) -> usize {
-        (page as i64 + self.numbering_offset).max(1) as usize
+        (page as i64 + self.numbering_offset).max(0) as usize
     }
 }
 fn distance(properties: &Properties, name: &str, fallback: f64) -> f64 {

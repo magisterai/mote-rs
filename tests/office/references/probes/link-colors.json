@@ -1,0 +1,37 @@
+{
+  "package_sha256": "59e274e0385ce5451ebf3a22b8313f6dfeecf3def793fe7c7020edf2c35efd72",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "LINK COLORS: a link has the color of all links, and a part of it that states another keeps that.",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "A plain link here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 128.88,
+          "text": "A link with a red text in it.",
+          "x": 72.0
+        },
+        {
+          "baseline": 152.16,
+          "text": "A green span with a link in it.",
+          "x": 72.0
+        },
+        {
+          "baseline": 175.2,
+          "text": "A bold link and bold in a link.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

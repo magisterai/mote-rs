@@ -728,6 +728,15 @@
     "unmatched": 0,
     "vertical": 0.4
   },
+  "probes/link-colors": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/lists-in-tables": {
     "divided": 0,
     "horizontal": 0.1,
@@ -826,6 +835,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/page-numbers-from-zero": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
   },
   "probes/pages-without-a-body": {
     "divided": 0,
@@ -998,6 +1016,15 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/powerpoint-empty-lines": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-gradients": {
     "divided": 0,
     "horizontal": 0.2,
@@ -1060,6 +1087,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 1.0
+  },
+  "probes/powerpoint-link-colors": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/powerpoint-list-markers": {
     "divided": 0,

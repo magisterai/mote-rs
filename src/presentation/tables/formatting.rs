@@ -115,22 +115,18 @@ pub(super) fn resolve(
         format.apply(defaults);
     }
     if let Some(banding) = object(style, "banding") {
-        format.region(object(
-            banding,
-            if cell.origin_column.is_multiple_of(2) {
-                "odd_column"
-            } else {
-                "even_column"
-            },
-        ));
-        format.region(object(
-            banding,
-            if cell.origin_row.is_multiple_of(2) {
-                "odd"
-            } else {
-                "even"
-            },
-        ));
+        for (first, index, names) in [
+            (
+                "first_column",
+                cell.origin_column,
+                ["odd_column", "even_column"],
+            ),
+            ("first_row", cell.origin_row, ["odd", "even"]),
+        ] {
+            if let Some(band) = crate::tables::styles::band(style, first, index) {
+                format.region(object(banding, names[band]));
+            }
+        }
     }
     for (name, applies) in [
         ("first_row", cell.origin_row == 0),

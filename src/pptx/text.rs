@@ -68,7 +68,8 @@ pub(super) fn write(
                 continue;
             }
             if is_break(run) && !run.preserve_space {
-                output.push_str(&"<a:br/>".repeat(run.text.matches('\n').count()));
+                let line_break = format!("<a:br>{}</a:br>", mark("a:rPr", Some(&run.style)));
+                output.push_str(&line_break.repeat(run.text.matches('\n').count()));
                 at_start = true;
                 continue;
             }
@@ -99,13 +100,31 @@ pub(super) fn write(
                     relationships.len()
                 })
             });
-            output.push_str(&run_xml(document, &run, relationship)?);
+            let link = relationship.map(|identifier| (identifier, theme.colors[10].as_str()));
+            output.push_str(&run_xml(document, &run, link)?);
             at_start = run.preserve_space && run.text.ends_with('\n');
         }
-        output.push_str(r#"<a:endParaRPr lang="en-US"/>"#);
+        // An empty line at the end has the height that this states. Any other line would
+        // move by it.
+        let style = match paragraph.runs.last() {
+            None => Some(&paragraph.style.text),
+            Some(run) => (is_break(run) && !run.preserve_space).then_some(&run.style),
+        };
+        output.push_str(&mark("a:endParaRPr", style));
         output.push_str("</a:p>");
     }
     Ok(output)
+}
+/// Writes the properties of a break or of the end of a paragraph. Their size alone
+/// bears on a line, which PowerPoint measures in the font of the theme.
+fn mark(name: &str, style: Option<&TextStyle>) -> String {
+    let size = style.map_or(0.0, |style| style.measurement.size_points);
+    if size > 0.0 {
+        let size = crate::xml::drawing_font_size(size);
+        format!(r#"<{name} lang="en-US" sz="{size}"/>"#)
+    } else {
+        format!(r#"<{name} lang="en-US"/>"#)
+    }
 }
 /// Whether a run is nothing but one line break or several.
 fn is_break(run: &TextRun) -> bool {
@@ -214,12 +233,11 @@ fn properties(paragraph: &DrawingParagraph) -> Result<String, Error> {
 fn run_xml(
     document: &Document,
     run: &TextRun,
-    relationship: Option<usize>,
+    link: Option<(usize, &str)>,
 ) -> Result<String, Error> {
     if run.text.is_empty() {
         return Ok(String::new());
     }
-    let style = &run.style;
     // Every slide number has the same identifier, which need differ only among
     // the kinds of a field.
     let (begin, end) = if run.current_page_field.is_some() {
@@ -230,7 +248,42 @@ fn run_xml(
     } else {
         ("<a:r>", "</a:r>")
     };
-    let mut output = format!("{begin}<a:rPr lang=\"en-US\"");
+    let mut click = String::new();
+    if let Some((identifier, theme_color)) = link {
+        let tooltip = match &run.tooltip {
+            Some(tooltip) => format!(" tooltip=\"{}\"", escape(tooltip)?),
+            None => String::new(),
+        };
+        let action = if run.internal_target.is_some() {
+            " action=\"ppaction://hlinksldjump\""
+        } else {
+            ""
+        };
+        // PowerPoint shows a link in the color of the theme unless this says otherwise.
+        let own_color = if run.style.color == theme_color {
+            ""
+        } else {
+            concat!(
+                r#"<a:extLst><a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}">"#,
+                r#"<ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/>"#,
+                "</a:ext></a:extLst>"
+            )
+        };
+        click = format!(
+            "<a:hlinkClick r:id=\"rId{identifier}\"{action}{tooltip}>{own_color}</a:hlinkClick>"
+        );
+    }
+    Ok(format!(
+        "{begin}{}<a:t>{}</a:t>{end}",
+        run_properties(document, run, &click)?,
+        escape(&run.text)?
+    ))
+}
+
+/// Writes the properties of the text of a run, with what a click on it does.
+fn run_properties(document: &Document, run: &TextRun, click: &str) -> Result<String, Error> {
+    let style = &run.style;
+    let mut output = String::from("<a:rPr lang=\"en-US\"");
     if matches!(
         style.measurement.variant,
         FontVariant::Bold | FontVariant::BoldItalic
@@ -311,25 +364,11 @@ fn run_xml(
             escape(&font_name(document, &style.measurement.font))?
         ));
     }
-    if let Some(identifier) = relationship {
-        let tooltip = match &run.tooltip {
-            Some(tooltip) => format!(" tooltip=\"{}\"", escape(tooltip)?),
-            None => String::new(),
-        };
-        let action = if run.internal_target.is_some() {
-            " action=\"ppaction://hlinksldjump\""
-        } else {
-            ""
-        };
-        children.push(format!(
-            "<a:hlinkClick r:id=\"rId{identifier}\"{action}{tooltip}/>"
-        ));
+    if !click.is_empty() {
+        children.push(click.to_owned());
     }
     output.push_str(&children.write());
-    output.push_str("</a:rPr><a:t>");
-    output.push_str(&escape(&run.text)?);
-    output.push_str("</a:t>");
-    output.push_str(end);
+    output.push_str("</a:rPr>");
     Ok(output)
 }
 

@@ -364,7 +364,7 @@ fn plan_pass(
             pages.push(TextPage {
                 geometry: Some(geometry),
                 section_index,
-                page_number: (pages.len() as i64 + 1 + numbering_offset).max(1) as usize,
+                page_number: (pages.len() as i64 + 1 + numbering_offset).max(0) as usize,
                 without_body: true,
                 ..planned.next().cloned().unwrap_or_default()
             });
@@ -399,7 +399,7 @@ fn plan_pass(
                     pages.push(TextPage {
                         geometry: Some(previous_geometry),
                         section_index: section_index - 1,
-                        page_number: number.max(1) as usize,
+                        page_number: number.max(0) as usize,
                         is_left_empty: true,
                         ..Default::default()
                     });
@@ -452,7 +452,7 @@ fn plan_pass(
         let mut content = section.content.clone();
         super::fields::resolve(
             &mut content,
-            (cursor.page_number as i64 + numbering_offset).max(1) as usize,
+            (cursor.page_number as i64 + numbering_offset).max(0) as usize,
             inputs.total,
             Some(&mut next_field),
             &inputs.fields,
@@ -520,14 +520,14 @@ fn plan_pass(
             if page.geometry.is_none() {
                 page.geometry = Some(geometry.on_page(page_index + 1));
                 page.section_index = section_index;
-                page.page_number = (page_index as i64 + 1 + numbering_offset).max(1) as usize;
+                page.page_number = (page_index as i64 + 1 + numbering_offset).max(0) as usize;
             }
         }
         for (page_index, page) in pages.iter().enumerate() {
             for name in page.anchors.keys() {
                 reference_pages
                     .entry(name.clone())
-                    .or_insert((page_index as i64 + 1 + numbering_offset).max(1) as usize);
+                    .or_insert((page_index as i64 + 1 + numbering_offset).max(0) as usize);
             }
         }
         previous_geometry = geometry;
@@ -551,7 +551,7 @@ fn plan_pass(
             {
                 fields.insert(
                     identifier,
-                    (page_index as i64 + 1 + field_offsets[&identifier]).max(1) as usize,
+                    (page_index as i64 + 1 + field_offsets[&identifier]).max(0) as usize,
                 );
             }
         }

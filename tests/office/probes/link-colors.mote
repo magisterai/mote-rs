@@ -1,0 +1,11 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+LINK COLORS: a link has the color of all links, and a part of it that states another keeps that.
+
+A [plain link](https://example.com) here.
+
+A link with [#span(color = "#cc0000")[a red text]](https://example.com) in it.
+
+#span(color = "#009900")[A green span with a [link](https://example.com) in it.]
+
+A **[bold link](https://example.com)** and [**bold** in a link](https://example.com).

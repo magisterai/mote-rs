@@ -242,7 +242,9 @@ normalizers above. `first_row`, `last_row`, `first_column`, and `last_column`
 are region objects: each accepts the same normalized formatting fields as
 `cell`, plus nested `cell`, `paragraph`, and `text` objects. `banding` is an
 object whose `rows` and `columns` booleans request alternating regions; `odd`,
-`even`, `odd_column`, and `even_column` use the region-object rules. Extra fields
+`even`, `odd_column`, and `even_column` use the region-object rules. A row or a column
+that `first_row` or `first_column` sets apart belongs to no band, and the count of the
+bands begins behind it. Extra fields
 remain unchanged throughout. These normalized values do not select a region or
 paint a table during evaluation.
 

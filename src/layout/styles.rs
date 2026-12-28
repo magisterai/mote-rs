@@ -92,6 +92,8 @@ pub struct LayoutStyleResolver<'document> {
     /// Whether the text lies in a shape of a Word document, whose lists have the
     /// places of those in the text of the document.
     pub(crate) shape_of_document: bool,
+    /// The color that the theme of a deck gives the links of its slides.
+    pub(crate) slide_link: Option<String>,
     /// Single line heights of the named font files, as multiples of the size.
     font_line_heights: std::collections::BTreeMap<String, (f64, f64)>,
     pub(super) anchors: crate::references::Catalog,
@@ -104,6 +106,7 @@ impl<'document> LayoutStyleResolver<'document> {
             declarations: StyleResolver::new(document),
             word_document: true,
             shape_of_document: false,
+            slide_link: None,
             font_line_heights: Default::default(),
             anchors: crate::references::Catalog::build(document),
             reference_pages: Default::default(),
@@ -570,6 +573,20 @@ impl<'document> LayoutStyleResolver<'document> {
         } else {
             self.apply_fallback(style, name);
         }
+    }
+    /// The style of the text of a link, whose parts may state another.
+    pub(crate) fn link(&self, inherited: &TextStyle) -> TextStyle {
+        let mut style = inherited.clone();
+        if let Some(color) = &self.slide_link {
+            style.color.clone_from(color);
+            style.underline = true;
+        } else if self.find_declaration("Hyperlink").is_some() {
+            self.apply_named_run(&mut style, "Hyperlink");
+        } else {
+            style.color = "0563C1".into();
+            style.underline = true;
+        }
+        style
     }
     fn apply_named_run(&self, style: &mut TextStyle, name: &str) {
         if self.find_declaration(name).is_some() {

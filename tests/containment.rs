@@ -179,7 +179,7 @@ fn the_paragraphs_of_an_item_are_parted_as_those_of_a_markdown_item() {
                 .flat_map(|line| &line.fragments)
                 .map(|fragment| fragment.baseline)
                 .collect();
-            (lines, xml.matches("<a:br/>").count())
+            (lines, xml.matches("<a:br>").count())
         };
         let markdown = texts("- One\n\n  Two\n");
         assert_eq!(markdown.1, 2);

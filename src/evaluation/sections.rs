@@ -457,7 +457,7 @@ pub(super) fn evaluate_section(
         for (name, value) in &mut section.page_numbering {
             *value = match name.as_str() {
                 "restart" => normalize_boolean(value.clone(), span, "page_numbering.restart")?,
-                "start" => normalize_integer(value.clone(), span, "page_numbering.start", 1)?,
+                "start" => normalize_integer(value.clone(), span, "page_numbering.start", 0)?,
                 "format" => Value::String(value.to_text()),
                 _ => value.clone(),
             };

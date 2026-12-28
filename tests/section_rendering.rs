@@ -196,3 +196,34 @@ fn mixed_page_sizes_reach_both_painters() {
         vec![(300, 360), (360, 300), (300, 360)]
     );
 }
+
+#[test]
+fn a_section_may_number_its_first_page_zero() {
+    let source = "#section(page_numbering = { start = 0 })[\n#footer[Page #page_number()]\n\nCover.\n\n#break()\n\nText.\n]\n";
+    let document = mote::compile(source).unwrap();
+    let resolver = mote::source::FileAssetResolver::new(".").unwrap();
+    let planned = render::plan(&document, &resolver, None).unwrap();
+    let numbers: Vec<_> = planned
+        .output
+        .pages
+        .iter()
+        .map(|page| page.page_number)
+        .collect();
+    assert_eq!(numbers, [0, 1]);
+    let shown = |page: usize, text: &str| {
+        let mut lines = planned.output.pages[page].lines.iter();
+        lines.any(|line| {
+            let fragments = line.line.fragments.iter();
+            fragments
+                .map(|fragment| fragment.text.as_str())
+                .collect::<String>()
+                == text
+        })
+    };
+    assert!(shown(0, "Page 0") && shown(1, "Page 1"));
+    let package = mote::docx::emit(&document).unwrap();
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package)).unwrap();
+    let body = std::io::read_to_string(archive.by_name("word/document.xml").unwrap()).unwrap();
+    assert!(body.contains(r#"<w:pgNumType w:start="0"/>"#));
+    assert!(mote::compile("#section(page_numbering = { start = -1 })[Text]").is_err());
+}

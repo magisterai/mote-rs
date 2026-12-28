@@ -229,17 +229,14 @@ fn geometry_document(document: &Document, section: &Section) -> Result<Document,
 }
 
 fn page_numbering(section: &Section) -> Result<String, Error> {
-    let mut start =
-        crate::properties::number(&section.page_numbering, "start").unwrap_or(0.0) as i64;
-    if start == 0 && crate::properties::boolean(&section.page_numbering, "restart") {
-        start = 1;
-    }
+    let start = crate::properties::number(&section.page_numbering, "start")
+        .or_else(|| crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0));
     let format = crate::properties::text(&section.page_numbering, "format");
-    if start == 0 && format.is_empty() {
+    if start.is_none() && format.is_empty() {
         return Ok(String::new());
     }
     let mut result = String::from("<w:pgNumType");
-    if start > 0 {
+    if let Some(start) = start {
         result.push_str(&format!(r#" w:start="{start}""#));
     }
     if !format.is_empty() {

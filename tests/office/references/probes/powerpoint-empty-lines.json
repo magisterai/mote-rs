@@ -1,0 +1,167 @@
+{
+  "package_sha256": "07be01797d6b8cc8117f756513ed7d44c9e4d59329a1543d3cf14de01f6e7b7a",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 30.96,
+          "text": "First.",
+          "x": 20.0
+        },
+        {
+          "baseline": 36.96,
+          "text": "First.",
+          "x": 330.0
+        },
+        {
+          "baseline": 38.88,
+          "text": "First.",
+          "x": 640.0
+        },
+        {
+          "baseline": 60.0,
+          "text": "After an empty paragraph.",
+          "x": 20.0
+        },
+        {
+          "baseline": 73.92,
+          "text": "One",
+          "x": 20.0
+        },
+        {
+          "baseline": 79.92,
+          "text": "After an empty paragraph.",
+          "x": 330.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "After an empty paragraph.",
+          "x": 640.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "One",
+          "x": 330.0
+        },
+        {
+          "baseline": 102.96,
+          "text": "Two",
+          "x": 20.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "One",
+          "x": 640.0
+        },
+        {
+          "baseline": 116.88,
+          "text": "Three",
+          "x": 20.0
+        },
+        {
+          "baseline": 145.92,
+          "text": "After a break at the end.",
+          "x": 20.0
+        },
+        {
+          "baseline": 144.96,
+          "text": "Two",
+          "x": 330.0
+        },
+        {
+          "baseline": 158.88,
+          "text": "Two",
+          "x": 640.0
+        },
+        {
+          "baseline": 166.08,
+          "text": "Three",
+          "x": 330.0
+        },
+        {
+          "baseline": 182.88,
+          "text": "Three",
+          "x": 640.0
+        },
+        {
+          "baseline": 197.04,
+          "text": "After an empty span of 30 points.",
+          "x": 20.0
+        },
+        {
+          "baseline": 206.88,
+          "text": "Small",
+          "x": 20.0
+        },
+        {
+          "baseline": 209.04,
+          "text": "After a break at the end.",
+          "x": 330.0
+        },
+        {
+          "baseline": 227.04,
+          "text": "small",
+          "x": 20.0
+        },
+        {
+          "baseline": 230.88,
+          "text": "After a break at the end.",
+          "x": 640.0
+        },
+        {
+          "baseline": 240.0,
+          "text": "Last.",
+          "x": 20.0
+        },
+        {
+          "baseline": 266.88,
+          "text": "After an empty span of 30 points.",
+          "x": 330.0
+        },
+        {
+          "baseline": 278.88,
+          "text": "Small",
+          "x": 330.0
+        },
+        {
+          "baseline": 290.88,
+          "text": "After an empty span of 30",
+          "x": 640.0
+        },
+        {
+          "baseline": 299.04,
+          "text": "small",
+          "x": 330.0
+        },
+        {
+          "baseline": 314.88,
+          "text": "points.",
+          "x": 640.0
+        },
+        {
+          "baseline": 317.04,
+          "text": "Last.",
+          "x": 330.0
+        },
+        {
+          "baseline": 326.88,
+          "text": "Small",
+          "x": 640.0
+        },
+        {
+          "baseline": 347.04,
+          "text": "small",
+          "x": 640.0
+        },
+        {
+          "baseline": 366.96,
+          "text": "Last.",
+          "x": 640.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

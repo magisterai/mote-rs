@@ -97,7 +97,7 @@ fn section_and_story_validation_is_explicit() {
         "#section(properties={start=\"invalid\"})[]",
         "#section(properties={break=\"page\"})[]",
         "#section(vertical_alignment=\"top\")[]",
-        "#section(page_numbering={start=0})[]",
+        "#section(page_numbering={start=-1})[]",
         "#section(page_numbering={start=1.5})[]",
         "#section(page_numbering={restart=\"invalid\"})[]",
         "#section(page_number_start=1)[]",

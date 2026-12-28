@@ -242,7 +242,9 @@ normalizers above. <code>first_row</code>, <code>last_row</code>, <code>first_co
 are region objects: each accepts the same normalized formatting fields as
 <code>cell</code>, plus nested <code>cell</code>, <code>paragraph</code>, and <code>text</code> objects. <code>banding</code> is an
 object whose <code>rows</code> and <code>columns</code> booleans request alternating regions; <code>odd</code>,
-<code>even</code>, <code>odd_column</code>, and <code>even_column</code> use the region-object rules. Extra fields
+<code>even</code>, <code>odd_column</code>, and <code>even_column</code> use the region-object rules. A row or a column
+that <code>first_row</code> or <code>first_column</code> sets apart belongs to no band, and the count of the
+bands begins behind it. Extra fields
 remain unchanged throughout. These normalized values do not select a region or
 paint a table during evaluation.</p>
 <h2 id="3-availability-and-replacement">3. Availability and replacement<a class="anchor" href="#3-availability-and-replacement" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -603,7 +605,9 @@ normalizers above. `first_row`, `last_row`, `first_column`, and `last_column`
 are region objects: each accepts the same normalized formatting fields as
 `cell`, plus nested `cell`, `paragraph`, and `text` objects. `banding` is an
 object whose `rows` and `columns` booleans request alternating regions; `odd`,
-`even`, `odd_column`, and `even_column` use the region-object rules. Extra fields
+`even`, `odd_column`, and `even_column` use the region-object rules. A row or a column
+that `first_row` or `first_column` sets apart belongs to no band, and the count of the
+bands begins behind it. Extra fields
 remain unchanged throughout. These normalized values do not select a region or
 paint a table during evaluation.
 

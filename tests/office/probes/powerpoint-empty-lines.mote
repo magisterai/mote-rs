@@ -1,0 +1,69 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+
+#section[
+#box(position = { x = pt(20), y = pt(20), width = pt(280), height = pt(500) }, text = { size = pt(12) })[
+First.
+
+#paragraph[]
+
+After an empty paragraph.
+
+#paragraph[One#line_break()#line_break()Two]
+
+#paragraph[Three#line_break()]
+
+After a break at the end.
+
+#paragraph[#span(size = pt(30))[]]
+
+After an empty span of 30 points.
+
+#paragraph[#span(size = pt(8))[Small#line_break()#line_break()small]]
+
+Last.
+]
+
+#box(position = { x = pt(330), y = pt(20), width = pt(280), height = pt(500) })[
+First.
+
+#paragraph[]
+
+After an empty paragraph.
+
+#paragraph[One#line_break()#line_break()Two]
+
+#paragraph[Three#line_break()]
+
+After a break at the end.
+
+#paragraph[#span(size = pt(30))[]]
+
+After an empty span of 30 points.
+
+#paragraph[#span(size = pt(8))[Small#line_break()#line_break()small]]
+
+Last.
+]
+
+#box(position = { x = pt(640), y = pt(20), width = pt(280), height = pt(500) }, text = { size = pt(20), font = "Georgia" })[
+First.
+
+#paragraph[]
+
+After an empty paragraph.
+
+#paragraph[One#line_break()#line_break()Two]
+
+#paragraph[Three#line_break()]
+
+After a break at the end.
+
+#paragraph[#span(size = pt(30))[]]
+
+After an empty span of 30 points.
+
+#paragraph[#span(size = pt(8))[Small#line_break()#line_break()small]]
+
+Last.
+]
+]

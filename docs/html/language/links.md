@@ -39,7 +39,10 @@ plain text, and `[https://example.com](https://example.com)` is one link, which 
 destination. Literal code content does not recognize links.
 
 DOCX uses the Hyperlink character style; native output defaults to blue
-`0563C1` and underlined text. Nested spans can override these defaults. Wrapped
+`0563C1` and underlined text, unless the document declares a style `Hyperlink`. On a
+slide a link has the color that the style, or else the theme, gives links, and is always
+underlined. Nested spans can override these defaults, while the color of the text about
+a link has no effect on it. Wrapped
 links retain a destination for each visible fragment in PDF; PNG retains only
 the visual text. Format-specific details are tracked in the output tests.
 

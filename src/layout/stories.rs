@@ -122,7 +122,7 @@ fn declared_height(properties: &Properties) -> f64 {
 fn first_number(section: &Section) -> usize {
     crate::properties::number(&section.page_numbering, "start")
         .unwrap_or(1.0)
-        .max(1.0) as usize
+        .max(0.0) as usize
 }
 
 impl StoryLayout<'_, '_, '_> {

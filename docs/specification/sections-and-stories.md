@@ -22,7 +22,7 @@ with a warning. These properties must use the
 nested object. Unknown nested entries remain metadata and do not imply output
 support. A continuous section's following implicit section also starts continuously.
 
-`page_numbering` accepts `restart` (boolean), `start` (positive integer), and
+`page_numbering` accepts `restart` (boolean), `start` (an integer from 0), and
 `format` (a retained format string). Restarting without a start value selects 1.
 A start value supplies the section's first displayed page number. A page's
 physical position and displayed number are distinct.

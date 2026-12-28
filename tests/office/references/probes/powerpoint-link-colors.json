@@ -1,0 +1,52 @@
+{
+  "package_sha256": "7f643905605c6c614a113ca3a9d23b2ba968164b8d8009cf422c1e812cf04248",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "A plain link here.",
+          "x": 500.0
+        },
+        {
+          "baseline": 36.96,
+          "text": "A plain link here.",
+          "x": 20.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "A link with a red text in it.",
+          "x": 500.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "A link with a red text in it.",
+          "x": 20.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "A green span with a link in it.",
+          "x": 500.0
+        },
+        {
+          "baseline": 79.92,
+          "text": "A green span with a link in it.",
+          "x": 20.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "A bold link and bold in a link.",
+          "x": 500.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "A bold link and bold in a link.",
+          "x": 20.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

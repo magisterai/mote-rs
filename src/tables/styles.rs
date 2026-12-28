@@ -55,6 +55,13 @@ pub(crate) fn bands(properties: &Properties) -> (bool, bool) {
             || region(banding, "even_column"),
     )
 }
+/// The band of a row or a column: 0 for an odd and 1 for an even one. A first row or
+/// column that the style sets apart belongs to none, and the count begins behind it.
+pub(crate) fn band(style: &Properties, first: &str, index: usize) -> Option<usize> {
+    index
+        .checked_sub(usize::from(region(style, first)))
+        .map(|index| index % 2)
+}
 pub(crate) fn region(properties: &Properties, name: &str) -> bool {
     property_values::object(properties, name).is_some_and(|region| !region.is_empty())
 }
@@ -68,16 +75,9 @@ pub(crate) fn regions(
     let base = resolved(document, &property_values::text(&table.attributes, "style"));
     let mut regions = vec![base.clone()];
     if let Some(banding) = property_values::object(&base, "banding") {
-        let has_header = region(&base, "first_row");
-        if !has_header || row > 0 {
-            let name = if (row - usize::from(has_header)).is_multiple_of(2) {
-                "odd"
-            } else {
-                "even"
-            };
-            if let Some(band) = property_values::object(banding, name) {
-                regions.push(band.clone());
-            }
+        let name = band(&base, "first_row", row).map(|band| ["odd", "even"][band]);
+        if let Some(band) = name.and_then(|name| property_values::object(banding, name)) {
+            regions.push(band.clone());
         }
     }
     let cell_style = resolved(document, &property_values::text(&cell.attributes, "style"));

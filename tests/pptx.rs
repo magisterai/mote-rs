@@ -485,3 +485,76 @@ fn the_theme_names_the_typefaces_and_the_link_color_of_the_styles() {
         "{plain}"
     );
 }
+
+#[test]
+fn line_breaks_and_empty_paragraphs_state_the_size_of_their_text() {
+    let slide = first_slide(
+        r##"#section(body=false)[#box(position={width=inch(6),height=inch(3)},text={size=pt(12)})[
+One#line_break()two
+
+#paragraph[]
+
+#paragraph[#span(size=pt(30))[]]
+]]"##,
+    );
+    let slide = roxmltree::Document::parse(&slide).unwrap();
+    let sizes = |parent: &str, name: &str| -> Vec<String> {
+        let nodes = slide.descendants().filter(|node| {
+            node.tag_name().name() == name
+                && node
+                    .parent()
+                    .is_some_and(|node| node.tag_name().name() == parent)
+        });
+        nodes
+            .map(|node| node.attribute("sz").unwrap_or("none").to_owned())
+            .collect()
+    };
+    assert_eq!(sizes("br", "rPr"), ["1200"]);
+    assert_eq!(sizes("p", "endParaRPr"), ["none", "1200", "3000"]);
+}
+
+#[test]
+fn a_part_of_a_link_keeps_its_color() {
+    let slide = first_slide(
+        r##"#section(body=false)[#box(position={width=inch(6),height=inch(1)})[
+[Plain](https://example.com) and [#span(color="#cc0000")[red]](https://example.com)
+]]"##,
+    );
+    let slide = roxmltree::Document::parse(&slide).unwrap();
+    let links: Vec<_> = slide
+        .descendants()
+        .filter(|node| node.tag_name().name() == "rPr")
+        .filter_map(|run| {
+            let named = |name| {
+                run.descendants()
+                    .find(move |node| node.tag_name().name() == name)
+            };
+            named("hlinkClick")?;
+            let color = named("srgbClr")?.attribute("val")?;
+            Some((color.to_owned(), named("hlinkClr").is_some()))
+        })
+        .collect();
+    assert_eq!(links, [("2563EB".into(), false), ("CC0000".into(), true)]);
+}
+
+#[test]
+fn the_bands_of_a_table_begin_behind_its_first_row() {
+    let slide = first_slide(
+        r##"#style(name="Banded",type="table",table={first_row={fill="#111111"},banding={odd={fill="#222222"},even={fill="#333333"}}})
+#section(body=false)[#box(position={width=inch(6),height=inch(3)})[
+#table(style="Banded")[#row[#cell[A]] #row[#cell[B]] #row[#cell[C]] #row[#cell[D]]]
+]]"##,
+    );
+    let slide = roxmltree::Document::parse(&slide).unwrap();
+    let fills: Vec<_> = slide
+        .descendants()
+        .filter(|node| node.tag_name().name() == "tcPr")
+        .filter_map(|cell| {
+            let mut fills = cell
+                .children()
+                .filter(|node| node.tag_name().name() == "solidFill");
+            fills.next()?.first_element_child()?.attribute("val")
+        })
+        .collect();
+    assert_eq!(fills, ["111111", "222222", "333333", "222222"]);
+}

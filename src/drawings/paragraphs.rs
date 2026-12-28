@@ -119,6 +119,7 @@ fn resolve_runs(
                 output.push(run);
                 continue;
             }
+            ElementKind::Link => style = styles.link(&style),
             _ => {}
         }
         let mut children = resolve_runs(&element.children, &style, styles);
@@ -131,8 +132,6 @@ fn resolve_runs(
         }
         if element.kind == ElementKind::Link {
             for run in &mut children {
-                run.style.color = "2563EB".into();
-                run.style.underline = true;
                 let url = text(&element.attributes, "url");
                 match url
                     .strip_prefix('#')
@@ -157,6 +156,14 @@ fn paragraph(
 ) -> DrawingParagraph {
     let mut style = styles.drawing_paragraph(base, attributes, implicit);
     let runs = resolve_runs(content, &style.text, styles);
+    // An empty paragraph has the height of the text that its span would hold.
+    if runs.is_empty()
+        && let [Content::Element(span)] = content
+        && span.kind == ElementKind::Span
+    {
+        style.text = styles.inline(span, &style.text);
+        style.line_height = style.line_spacing.height(&style.text);
+    }
     let smallest = runs
         .iter()
         .filter(|run| !run.text.is_empty() && run.style.measurement.size_points > 0.0)

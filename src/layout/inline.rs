@@ -194,9 +194,7 @@ fn collect(
                     continue;
                 }
                 if element.kind == ElementKind::Link {
-                    let mut style = inherited.clone();
-                    style.color = "0563C1".into();
-                    style.underline = true;
+                    let style = styles.link(inherited);
                     let start = runs.len();
                     collect(&element.children, &style, styles, preserve_space, runs);
                     let url = element

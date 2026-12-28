@@ -21,7 +21,8 @@ pub(crate) fn resolve(
     defaults: TextDefaults,
 ) -> Result<Vec<DrawingParagraph>, LayoutError> {
     validate_content(content).map_err(LayoutError::Unsupported)?;
-    let styles = LayoutStyleResolver::for_drawing_text(document);
+    let mut styles = LayoutStyleResolver::for_drawing_text(document);
+    styles.slide_link = Some(theme.colors[10].clone());
     let native = defaults == TextDefaults::Resolved;
     let mut base = TextStyle::default();
     base.measurement.font = if native {
@@ -84,11 +85,6 @@ pub(crate) fn resolve(
     );
     for paragraph in &mut paragraphs {
         paragraph.style.mark_font = native.then(|| theme.body.clone());
-        for run in &mut paragraph.runs {
-            if run.link.is_some() || run.internal_target.is_some() {
-                run.style.color = theme.colors[10].clone();
-            }
-        }
     }
     Ok(paragraphs)
 }

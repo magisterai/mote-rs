@@ -1,0 +1,23 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+
+#section[
+#box(position = { x = pt(20), y = pt(20), width = pt(440), height = pt(240) })[
+A [plain link](https://example.com) here.
+
+A link with [#span(color = "#cc0000")[a red text]](https://example.com) in it.
+
+#span(color = "#009900")[A green span with a [link](https://example.com) in it.]
+
+A **[bold link](https://example.com)** and [**bold** in a link](https://example.com).
+]
+
+#box(position = { x = pt(500), y = pt(20), width = pt(440), height = pt(240) }, text = { size = pt(16), color = "#7c3aed" })[
+A [plain link](https://example.com) here.
+
+A link with [#span(color = "#cc0000")[a red text]](https://example.com) in it.
+
+#span(color = "#009900")[A green span with a [link](https://example.com) in it.]
+
+A **[bold link](https://example.com)** and [**bold** in a link](https://example.com).
+]
+]
