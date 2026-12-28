@@ -24,7 +24,9 @@ impl ChartPlanner<'_, '_> {
         if total <= 0.0 {
             return Ok(());
         }
-        let radius = ((layout.plot.width.min(layout.plot.height) / 2.0 - 1.0) * 0.87).max(1.0);
+        // Office leaves room about a pie for its labels.
+        let share = if chart.data_labels.enabled { 0.87 } else { 1.0 };
+        let radius = ((layout.plot.width.min(layout.plot.height) / 2.0 - 1.0) * share).max(1.0);
         let center = layout.plot.center();
         let mut angle = -PI / 2.0;
         let mut labels = Vec::new();

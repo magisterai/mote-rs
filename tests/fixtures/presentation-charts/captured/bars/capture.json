@@ -424,14 +424,14 @@
       }
     }
   },
-  "geometry_sha256": "bd21ab8bd8007e78eaf1310de1dedcdf2f7513f6faea9ce817cb47b3456f0790",
+  "geometry_sha256": "1bbb50f52e3c8010b5b4e5cdc29f7205b56634edf4d9d174acd3005a42610605",
   "native_png_files": {
     "reference-1.png": "828c1ed75295558f37018b7d716027067abd5b45614125eec3142721b9837f62",
     "reference-2.png": "64e8433a52ee8f34b1838dbe6888933d842829690703e2b1a24494669d899182",
     "reference-3.png": "2618b0a8cbe65136b63e2c0d43898f06424fc4134ef48e9d16eec44d8adb81cb",
     "reference-4.png": "303108e9300fdd0bef7e6761f5c4902287d581cdd17a5d309ccafbb661815793",
     "reference-5.png": "292ef01beeda555ae6d662fd7ee86ee9484535a0711197c5d0b95d64ca4ddc0f",
-    "reference-6.png": "153845890c9143e745a0d8f412f16eed14258b7fff3077e5147334c5a3753198"
+    "reference-6.png": "7f07dec53b209ac7622dab9e079b5a4ae62294966f91e67498c59ed627f46477"
   },
   "native_pdf_comparison": [
     {

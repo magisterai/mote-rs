@@ -1,0 +1,2402 @@
+{
+  "package_sha256": "b515166f7b066ef5cfeec1f7c8631f3467c81b61647b29327c06fa7490108ded",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 62.64,
+          "text": "CHART HORIZONTAL AXIS: the step of a horizontal value axis follows from the length of the axis, whether it starts at zero or",
+          "x": 54.0
+        },
+        {
+          "baseline": 75.12,
+          "text": "shows shares.",
+          "x": 54.0
+        },
+        {
+          "baseline": 95.52,
+          "text": "Chart 1: bar, values 84, 100, width 110 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 139.44,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 177.36,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 208.08,
+          "text": "60 80 100 120",
+          "x": 69.43
+        },
+        {
+          "baseline": 234.0,
+          "text": "Chart 2: bar, values 20, 46, width 110 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 277.92,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 315.84,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 346.56,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 346.56,
+          "text": "50",
+          "x": 143.38
+        },
+        {
+          "baseline": 372.24,
+          "text": "Chart 3: bar, values 3, 7.9, width 110 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 416.4,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 454.32,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 485.04,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 485.04,
+          "text": "5",
+          "x": 108.81
+        },
+        {
+          "baseline": 485.04,
+          "text": "10",
+          "x": 143.38
+        },
+        {
+          "baseline": 510.72,
+          "text": "Chart 4: percent stacked bar, values 30, 50, width 110 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 554.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 592.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 623.52,
+          "text": "0% 50% 100%",
+          "x": 68.12
+        },
+        {
+          "baseline": 649.2,
+          "text": "Chart 5: bar, values 84, 100, width 140 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "70 80 90 100 110",
+          "x": 69.43
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 6: bar, values 20, 46, width 140 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "20",
+          "x": 104.08
+        },
+        {
+          "baseline": 293.28,
+          "text": "40",
+          "x": 138.73
+        },
+        {
+          "baseline": 293.28,
+          "text": "60",
+          "x": 173.38
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 7: bar, values 3, 7.9, width 140 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 431.76,
+          "text": "5",
+          "x": 123.81
+        },
+        {
+          "baseline": 431.76,
+          "text": "10",
+          "x": 173.38
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 8: percent stacked bar, values 30, 50, width 140 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 570.24,
+          "text": "50%",
+          "x": 114.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "100%",
+          "x": 161.14
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 9: bar, values 84, 100, width 170 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "70",
+          "x": 69.43
+        },
+        {
+          "baseline": 708.72,
+          "text": "80",
+          "x": 102.32
+        },
+        {
+          "baseline": 708.72,
+          "text": "90 100 110",
+          "x": 135.2
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 10: bar, values 20, 46, width 170 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 154.8,
+          "text": "20",
+          "x": 114.08
+        },
+        {
+          "baseline": 154.8,
+          "text": "40",
+          "x": 158.73
+        },
+        {
+          "baseline": 154.8,
+          "text": "60",
+          "x": 203.38
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 11: bar, values 3, 7.9, width 170 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "5",
+          "x": 138.81
+        },
+        {
+          "baseline": 293.28,
+          "text": "10",
+          "x": 203.38
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 12: percent stacked bar, values 30, 50, width 170 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 431.76,
+          "text": "50%",
+          "x": 129.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "100%",
+          "x": 191.14
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 13: bar, values 84, 100, width 200 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "70",
+          "x": 69.43
+        },
+        {
+          "baseline": 570.24,
+          "text": "80",
+          "x": 109.82
+        },
+        {
+          "baseline": 570.24,
+          "text": "90",
+          "x": 150.2
+        },
+        {
+          "baseline": 570.24,
+          "text": "100",
+          "x": 188.18
+        },
+        {
+          "baseline": 570.24,
+          "text": "110",
+          "x": 228.57
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 14: bar, values 20, 46, width 200 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 708.72,
+          "text": "20",
+          "x": 124.08
+        },
+        {
+          "baseline": 708.72,
+          "text": "40",
+          "x": 178.73
+        },
+        {
+          "baseline": 708.72,
+          "text": "60",
+          "x": 233.38
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 15: bar, values 3, 7.9, width 200 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 154.8,
+          "text": "5",
+          "x": 153.81
+        },
+        {
+          "baseline": 154.8,
+          "text": "10",
+          "x": 233.38
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 16: percent stacked bar, values 30, 50, width 200 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 293.28,
+          "text": "50%",
+          "x": 144.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "100%",
+          "x": 221.14
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 17: bar, values 84, 100, width 230 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "70",
+          "x": 69.43
+        },
+        {
+          "baseline": 431.76,
+          "text": "80",
+          "x": 117.32
+        },
+        {
+          "baseline": 431.76,
+          "text": "90",
+          "x": 165.2
+        },
+        {
+          "baseline": 431.76,
+          "text": "100",
+          "x": 210.68
+        },
+        {
+          "baseline": 431.76,
+          "text": "110",
+          "x": 258.57
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 18: bar, values 20, 46, width 230 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 570.24,
+          "text": "10",
+          "x": 108.22
+        },
+        {
+          "baseline": 570.24,
+          "text": "20",
+          "x": 147.01
+        },
+        {
+          "baseline": 570.24,
+          "text": "30",
+          "x": 185.8
+        },
+        {
+          "baseline": 570.24,
+          "text": "40",
+          "x": 224.59
+        },
+        {
+          "baseline": 570.24,
+          "text": "50",
+          "x": 263.38
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 19: bar, values 3, 7.9, width 230 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 708.72,
+          "text": "2",
+          "x": 110.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "4",
+          "x": 149.42
+        },
+        {
+          "baseline": 708.72,
+          "text": "6",
+          "x": 188.21
+        },
+        {
+          "baseline": 708.72,
+          "text": "8",
+          "x": 227.0
+        },
+        {
+          "baseline": 708.72,
+          "text": "10",
+          "x": 263.38
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 20: percent stacked bar, values 30, 50, width 230 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 154.8,
+          "text": "20%",
+          "x": 103.28
+        },
+        {
+          "baseline": 154.8,
+          "text": "40%",
+          "x": 140.85
+        },
+        {
+          "baseline": 154.8,
+          "text": "60%",
+          "x": 178.41
+        },
+        {
+          "baseline": 154.8,
+          "text": "80% 100%",
+          "x": 215.98
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 21: bar, values 84, 100, width 260 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 293.28,
+          "text": "80",
+          "x": 106.36
+        },
+        {
+          "baseline": 293.28,
+          "text": "85",
+          "x": 143.28
+        },
+        {
+          "baseline": 293.28,
+          "text": "90",
+          "x": 180.2
+        },
+        {
+          "baseline": 293.28,
+          "text": "95",
+          "x": 217.13
+        },
+        {
+          "baseline": 293.28,
+          "text": "100 105",
+          "x": 251.65
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 22: bar, values 20, 46, width 260 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 431.76,
+          "text": "10",
+          "x": 114.22
+        },
+        {
+          "baseline": 431.76,
+          "text": "20",
+          "x": 159.01
+        },
+        {
+          "baseline": 431.76,
+          "text": "30",
+          "x": 203.8
+        },
+        {
+          "baseline": 431.76,
+          "text": "40",
+          "x": 248.59
+        },
+        {
+          "baseline": 431.76,
+          "text": "50",
+          "x": 293.38
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 23: bar, values 3, 7.9, width 260 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 570.24,
+          "text": "2",
+          "x": 116.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "4",
+          "x": 161.42
+        },
+        {
+          "baseline": 570.24,
+          "text": "6",
+          "x": 206.21
+        },
+        {
+          "baseline": 570.24,
+          "text": "8",
+          "x": 251.0
+        },
+        {
+          "baseline": 570.24,
+          "text": "10",
+          "x": 293.38
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 24: percent stacked bar, values 30, 50, width 260 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 708.72,
+          "text": "20%",
+          "x": 109.28
+        },
+        {
+          "baseline": 708.72,
+          "text": "40%",
+          "x": 152.85
+        },
+        {
+          "baseline": 708.72,
+          "text": "60%",
+          "x": 196.41
+        },
+        {
+          "baseline": 708.72,
+          "text": "80%",
+          "x": 239.98
+        },
+        {
+          "baseline": 708.72,
+          "text": "100%",
+          "x": 281.13
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 25: bar, values 84, 100, width 290 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 154.8,
+          "text": "80",
+          "x": 111.36
+        },
+        {
+          "baseline": 154.8,
+          "text": "85",
+          "x": 153.28
+        },
+        {
+          "baseline": 154.8,
+          "text": "90",
+          "x": 195.2
+        },
+        {
+          "baseline": 154.8,
+          "text": "95",
+          "x": 237.13
+        },
+        {
+          "baseline": 154.8,
+          "text": "100",
+          "x": 276.65
+        },
+        {
+          "baseline": 154.8,
+          "text": "105",
+          "x": 318.57
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 26: bar, values 20, 46, width 290 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "10",
+          "x": 120.22
+        },
+        {
+          "baseline": 293.28,
+          "text": "20",
+          "x": 171.01
+        },
+        {
+          "baseline": 293.28,
+          "text": "30",
+          "x": 221.8
+        },
+        {
+          "baseline": 293.28,
+          "text": "40",
+          "x": 272.59
+        },
+        {
+          "baseline": 293.28,
+          "text": "50",
+          "x": 323.38
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 27: bar, values 3, 7.9, width 290 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 431.76,
+          "text": "2",
+          "x": 122.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "4",
+          "x": 173.42
+        },
+        {
+          "baseline": 431.76,
+          "text": "6",
+          "x": 224.21
+        },
+        {
+          "baseline": 431.76,
+          "text": "8",
+          "x": 275.0
+        },
+        {
+          "baseline": 431.76,
+          "text": "10",
+          "x": 323.38
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 28: percent stacked bar, values 30, 50, width 290 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 570.24,
+          "text": "20%",
+          "x": 115.28
+        },
+        {
+          "baseline": 570.24,
+          "text": "40%",
+          "x": 164.85
+        },
+        {
+          "baseline": 570.24,
+          "text": "60%",
+          "x": 214.41
+        },
+        {
+          "baseline": 570.24,
+          "text": "80%",
+          "x": 263.98
+        },
+        {
+          "baseline": 570.24,
+          "text": "100%",
+          "x": 311.13
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 29: bar, values 84, 100, width 320 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 708.72,
+          "text": "80",
+          "x": 116.36
+        },
+        {
+          "baseline": 708.72,
+          "text": "85",
+          "x": 163.28
+        },
+        {
+          "baseline": 708.72,
+          "text": "90",
+          "x": 210.2
+        },
+        {
+          "baseline": 708.72,
+          "text": "95",
+          "x": 257.13
+        },
+        {
+          "baseline": 708.72,
+          "text": "100",
+          "x": 301.65
+        },
+        {
+          "baseline": 708.72,
+          "text": "105",
+          "x": 348.57
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 30: bar, values 20, 46, width 320 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 154.8,
+          "text": "10",
+          "x": 126.22
+        },
+        {
+          "baseline": 154.8,
+          "text": "20",
+          "x": 183.01
+        },
+        {
+          "baseline": 154.8,
+          "text": "30",
+          "x": 239.8
+        },
+        {
+          "baseline": 154.8,
+          "text": "40",
+          "x": 296.59
+        },
+        {
+          "baseline": 154.8,
+          "text": "50",
+          "x": 353.38
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 31: bar, values 3, 7.9, width 320 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "2",
+          "x": 128.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "4",
+          "x": 185.42
+        },
+        {
+          "baseline": 293.28,
+          "text": "6",
+          "x": 242.21
+        },
+        {
+          "baseline": 293.28,
+          "text": "8",
+          "x": 299.0
+        },
+        {
+          "baseline": 293.28,
+          "text": "10",
+          "x": 353.38
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 32: percent stacked bar, values 30, 50, width 320 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 431.76,
+          "text": "20%",
+          "x": 121.28
+        },
+        {
+          "baseline": 431.76,
+          "text": "40%",
+          "x": 176.85
+        },
+        {
+          "baseline": 431.76,
+          "text": "60%",
+          "x": 232.41
+        },
+        {
+          "baseline": 431.76,
+          "text": "80%",
+          "x": 287.98
+        },
+        {
+          "baseline": 431.76,
+          "text": "100%",
+          "x": 341.13
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 33: bar, values 84, 100, width 350 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 570.24,
+          "text": "80",
+          "x": 121.36
+        },
+        {
+          "baseline": 570.24,
+          "text": "85",
+          "x": 173.28
+        },
+        {
+          "baseline": 570.24,
+          "text": "90",
+          "x": 225.2
+        },
+        {
+          "baseline": 570.24,
+          "text": "95",
+          "x": 277.13
+        },
+        {
+          "baseline": 570.24,
+          "text": "100",
+          "x": 326.65
+        },
+        {
+          "baseline": 570.24,
+          "text": "105",
+          "x": 378.57
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 34: bar, values 20, 46, width 350 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 708.72,
+          "text": "10",
+          "x": 132.22
+        },
+        {
+          "baseline": 708.72,
+          "text": "20",
+          "x": 195.01
+        },
+        {
+          "baseline": 708.72,
+          "text": "30",
+          "x": 257.8
+        },
+        {
+          "baseline": 708.72,
+          "text": "40",
+          "x": 320.59
+        },
+        {
+          "baseline": 708.72,
+          "text": "50",
+          "x": 383.38
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 35: bar, values 3, 7.9, width 350 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 154.8,
+          "text": "1",
+          "x": 106.99
+        },
+        {
+          "baseline": 154.8,
+          "text": "2",
+          "x": 142.14
+        },
+        {
+          "baseline": 154.8,
+          "text": "3",
+          "x": 177.29
+        },
+        {
+          "baseline": 154.8,
+          "text": "4",
+          "x": 212.44
+        },
+        {
+          "baseline": 154.8,
+          "text": "5",
+          "x": 247.59
+        },
+        {
+          "baseline": 154.8,
+          "text": "6",
+          "x": 282.74
+        },
+        {
+          "baseline": 154.8,
+          "text": "7",
+          "x": 317.89
+        },
+        {
+          "baseline": 154.8,
+          "text": "8",
+          "x": 353.04
+        },
+        {
+          "baseline": 154.8,
+          "text": "9",
+          "x": 388.19
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 36: percent stacked bar, values 30, 50, width 350 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 293.28,
+          "text": "20%",
+          "x": 127.28
+        },
+        {
+          "baseline": 293.28,
+          "text": "40%",
+          "x": 188.85
+        },
+        {
+          "baseline": 293.28,
+          "text": "60%",
+          "x": 250.41
+        },
+        {
+          "baseline": 293.28,
+          "text": "80%",
+          "x": 311.98
+        },
+        {
+          "baseline": 293.28,
+          "text": "100%",
+          "x": 371.13
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 37: bar, values 84, 100, width 380 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 431.76,
+          "text": "80",
+          "x": 126.36
+        },
+        {
+          "baseline": 431.76,
+          "text": "85",
+          "x": 183.28
+        },
+        {
+          "baseline": 431.76,
+          "text": "90",
+          "x": 240.2
+        },
+        {
+          "baseline": 431.76,
+          "text": "95",
+          "x": 297.13
+        },
+        {
+          "baseline": 431.76,
+          "text": "100",
+          "x": 351.65
+        },
+        {
+          "baseline": 431.76,
+          "text": "105",
+          "x": 408.57
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 38: bar, values 20, 46, width 380 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 570.24,
+          "text": "10",
+          "x": 138.22
+        },
+        {
+          "baseline": 570.24,
+          "text": "20",
+          "x": 207.01
+        },
+        {
+          "baseline": 570.24,
+          "text": "30",
+          "x": 275.8
+        },
+        {
+          "baseline": 570.24,
+          "text": "40",
+          "x": 344.59
+        },
+        {
+          "baseline": 570.24,
+          "text": "50",
+          "x": 413.38
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 39: bar, values 3, 7.9, width 380 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 708.72,
+          "text": "1",
+          "x": 110.32
+        },
+        {
+          "baseline": 708.72,
+          "text": "2",
+          "x": 148.81
+        },
+        {
+          "baseline": 708.72,
+          "text": "3",
+          "x": 187.29
+        },
+        {
+          "baseline": 708.72,
+          "text": "4",
+          "x": 225.77
+        },
+        {
+          "baseline": 708.72,
+          "text": "5",
+          "x": 264.26
+        },
+        {
+          "baseline": 708.72,
+          "text": "6",
+          "x": 302.74
+        },
+        {
+          "baseline": 708.72,
+          "text": "7",
+          "x": 341.22
+        },
+        {
+          "baseline": 708.72,
+          "text": "8",
+          "x": 379.71
+        },
+        {
+          "baseline": 708.72,
+          "text": "9",
+          "x": 418.19
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 40: percent stacked bar, values 30, 50, width 380 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 154.8,
+          "text": "20%",
+          "x": 133.28
+        },
+        {
+          "baseline": 154.8,
+          "text": "40%",
+          "x": 200.85
+        },
+        {
+          "baseline": 154.8,
+          "text": "60%",
+          "x": 268.41
+        },
+        {
+          "baseline": 154.8,
+          "text": "80%",
+          "x": 335.98
+        },
+        {
+          "baseline": 154.8,
+          "text": "100%",
+          "x": 401.13
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 41: bar, values 84, 100, width 410 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 293.28,
+          "text": "80",
+          "x": 131.36
+        },
+        {
+          "baseline": 293.28,
+          "text": "85",
+          "x": 193.28
+        },
+        {
+          "baseline": 293.28,
+          "text": "90",
+          "x": 255.2
+        },
+        {
+          "baseline": 293.28,
+          "text": "95",
+          "x": 317.13
+        },
+        {
+          "baseline": 293.28,
+          "text": "100",
+          "x": 376.65
+        },
+        {
+          "baseline": 293.28,
+          "text": "105",
+          "x": 438.57
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 42: bar, values 20, 46, width 410 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 431.76,
+          "text": "5",
+          "x": 109.23
+        },
+        {
+          "baseline": 431.76,
+          "text": "10",
+          "x": 144.22
+        },
+        {
+          "baseline": 431.76,
+          "text": "15",
+          "x": 181.62
+        },
+        {
+          "baseline": 431.76,
+          "text": "20",
+          "x": 219.01
+        },
+        {
+          "baseline": 431.76,
+          "text": "25",
+          "x": 256.41
+        },
+        {
+          "baseline": 431.76,
+          "text": "30",
+          "x": 293.8
+        },
+        {
+          "baseline": 431.76,
+          "text": "35",
+          "x": 331.2
+        },
+        {
+          "baseline": 431.76,
+          "text": "40",
+          "x": 368.59
+        },
+        {
+          "baseline": 431.76,
+          "text": "45",
+          "x": 405.99
+        },
+        {
+          "baseline": 431.76,
+          "text": "50",
+          "x": 443.38
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 43: bar, values 3, 7.9, width 410 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 570.24,
+          "text": "1",
+          "x": 113.66
+        },
+        {
+          "baseline": 570.24,
+          "text": "2",
+          "x": 155.47
+        },
+        {
+          "baseline": 570.24,
+          "text": "3",
+          "x": 197.29
+        },
+        {
+          "baseline": 570.24,
+          "text": "4",
+          "x": 239.11
+        },
+        {
+          "baseline": 570.24,
+          "text": "5",
+          "x": 280.92
+        },
+        {
+          "baseline": 570.24,
+          "text": "6",
+          "x": 322.74
+        },
+        {
+          "baseline": 570.24,
+          "text": "7",
+          "x": 364.56
+        },
+        {
+          "baseline": 570.24,
+          "text": "8",
+          "x": 406.37
+        },
+        {
+          "baseline": 570.24,
+          "text": "9",
+          "x": 448.19
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 44: percent stacked bar, values 30, 50, width 410 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 708.72,
+          "text": "10% 20% 30% 40% 50% 60% 70% 80% 90% 100%",
+          "x": 102.5
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 45: bar, values 84, 100, width 440 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 154.8,
+          "text": "80",
+          "x": 136.36
+        },
+        {
+          "baseline": 154.8,
+          "text": "85",
+          "x": 203.28
+        },
+        {
+          "baseline": 154.8,
+          "text": "90",
+          "x": 270.2
+        },
+        {
+          "baseline": 154.8,
+          "text": "95",
+          "x": 337.13
+        },
+        {
+          "baseline": 154.8,
+          "text": "100",
+          "x": 401.65
+        },
+        {
+          "baseline": 154.8,
+          "text": "105",
+          "x": 468.57
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 46: bar, values 20, 46, width 440 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "5",
+          "x": 112.23
+        },
+        {
+          "baseline": 293.28,
+          "text": "10",
+          "x": 150.22
+        },
+        {
+          "baseline": 293.28,
+          "text": "15",
+          "x": 190.62
+        },
+        {
+          "baseline": 293.28,
+          "text": "20",
+          "x": 231.01
+        },
+        {
+          "baseline": 293.28,
+          "text": "25",
+          "x": 271.41
+        },
+        {
+          "baseline": 293.28,
+          "text": "30",
+          "x": 311.8
+        },
+        {
+          "baseline": 293.28,
+          "text": "35",
+          "x": 352.2
+        },
+        {
+          "baseline": 293.28,
+          "text": "40",
+          "x": 392.59
+        },
+        {
+          "baseline": 293.28,
+          "text": "45",
+          "x": 432.99
+        },
+        {
+          "baseline": 293.28,
+          "text": "50",
+          "x": 473.38
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 47: bar, values 3, 7.9, width 440 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 431.76,
+          "text": "1",
+          "x": 116.99
+        },
+        {
+          "baseline": 431.76,
+          "text": "2",
+          "x": 162.14
+        },
+        {
+          "baseline": 431.76,
+          "text": "3",
+          "x": 207.29
+        },
+        {
+          "baseline": 431.76,
+          "text": "4",
+          "x": 252.44
+        },
+        {
+          "baseline": 431.76,
+          "text": "5",
+          "x": 297.59
+        },
+        {
+          "baseline": 431.76,
+          "text": "6",
+          "x": 342.74
+        },
+        {
+          "baseline": 431.76,
+          "text": "7",
+          "x": 387.89
+        },
+        {
+          "baseline": 431.76,
+          "text": "8",
+          "x": 433.04
+        },
+        {
+          "baseline": 431.76,
+          "text": "9",
+          "x": 478.19
+        },
+        {
+          "baseline": 457.44,
+          "text": "Chart 48: percent stacked bar, values 30, 50, width 440 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 501.36,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 539.28,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 570.24,
+          "text": "10%",
+          "x": 105.5
+        },
+        {
+          "baseline": 570.24,
+          "text": "20%",
+          "x": 145.28
+        },
+        {
+          "baseline": 570.24,
+          "text": "30%",
+          "x": 185.06
+        },
+        {
+          "baseline": 570.24,
+          "text": "40%",
+          "x": 224.85
+        },
+        {
+          "baseline": 570.24,
+          "text": "50%",
+          "x": 264.63
+        },
+        {
+          "baseline": 570.24,
+          "text": "60%",
+          "x": 304.41
+        },
+        {
+          "baseline": 570.24,
+          "text": "70%",
+          "x": 344.19
+        },
+        {
+          "baseline": 570.24,
+          "text": "80%",
+          "x": 383.98
+        },
+        {
+          "baseline": 570.24,
+          "text": "90%",
+          "x": 423.76
+        },
+        {
+          "baseline": 570.24,
+          "text": "100%",
+          "x": 461.13
+        },
+        {
+          "baseline": 595.92,
+          "text": "Chart 49: bar, values 84, 100, width 470 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 639.84,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 677.76,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 708.72,
+          "text": "75",
+          "x": 69.43
+        },
+        {
+          "baseline": 708.72,
+          "text": "80",
+          "x": 141.36
+        },
+        {
+          "baseline": 708.72,
+          "text": "85",
+          "x": 213.28
+        },
+        {
+          "baseline": 708.72,
+          "text": "90",
+          "x": 285.2
+        },
+        {
+          "baseline": 708.72,
+          "text": "95",
+          "x": 357.13
+        },
+        {
+          "baseline": 708.72,
+          "text": "100",
+          "x": 426.65
+        },
+        {
+          "baseline": 708.72,
+          "text": "105",
+          "x": 498.57
+        },
+        {
+          "baseline": 734.4,
+          "text": "Chart 50: bar, values 20, 46, width 470 points.",
+          "x": 54.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 86.16,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 124.08,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 154.8,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 154.8,
+          "text": "5",
+          "x": 115.23
+        },
+        {
+          "baseline": 154.8,
+          "text": "10",
+          "x": 156.22
+        },
+        {
+          "baseline": 154.8,
+          "text": "15",
+          "x": 199.62
+        },
+        {
+          "baseline": 154.8,
+          "text": "20",
+          "x": 243.01
+        },
+        {
+          "baseline": 154.8,
+          "text": "25",
+          "x": 286.41
+        },
+        {
+          "baseline": 154.8,
+          "text": "30",
+          "x": 329.8
+        },
+        {
+          "baseline": 154.8,
+          "text": "35",
+          "x": 373.2
+        },
+        {
+          "baseline": 154.8,
+          "text": "40",
+          "x": 416.59
+        },
+        {
+          "baseline": 154.8,
+          "text": "45",
+          "x": 459.99
+        },
+        {
+          "baseline": 154.8,
+          "text": "50",
+          "x": 503.38
+        },
+        {
+          "baseline": 180.72,
+          "text": "Chart 51: bar, values 3, 7.9, width 470 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 224.64,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 262.56,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 293.28,
+          "text": "0",
+          "x": 71.84
+        },
+        {
+          "baseline": 293.28,
+          "text": "1",
+          "x": 120.32
+        },
+        {
+          "baseline": 293.28,
+          "text": "2",
+          "x": 168.81
+        },
+        {
+          "baseline": 293.28,
+          "text": "3",
+          "x": 217.29
+        },
+        {
+          "baseline": 293.28,
+          "text": "4",
+          "x": 265.77
+        },
+        {
+          "baseline": 293.28,
+          "text": "5",
+          "x": 314.26
+        },
+        {
+          "baseline": 293.28,
+          "text": "6",
+          "x": 362.74
+        },
+        {
+          "baseline": 293.28,
+          "text": "7",
+          "x": 411.22
+        },
+        {
+          "baseline": 293.28,
+          "text": "8",
+          "x": 459.71
+        },
+        {
+          "baseline": 293.28,
+          "text": "9",
+          "x": 508.19
+        },
+        {
+          "baseline": 318.96,
+          "text": "Chart 52: percent stacked bar, values 30, 50, width 470 points.",
+          "x": 54.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "B",
+          "x": 60.5
+        },
+        {
+          "baseline": 401.04,
+          "text": "A",
+          "x": 60.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "0%",
+          "x": 68.12
+        },
+        {
+          "baseline": 431.76,
+          "text": "10%",
+          "x": 108.5
+        },
+        {
+          "baseline": 431.76,
+          "text": "20%",
+          "x": 151.28
+        },
+        {
+          "baseline": 431.76,
+          "text": "30%",
+          "x": 194.06
+        },
+        {
+          "baseline": 431.76,
+          "text": "40%",
+          "x": 236.85
+        },
+        {
+          "baseline": 431.76,
+          "text": "50%",
+          "x": 279.63
+        },
+        {
+          "baseline": 431.76,
+          "text": "60%",
+          "x": 322.41
+        },
+        {
+          "baseline": 431.76,
+          "text": "70%",
+          "x": 365.19
+        },
+        {
+          "baseline": 431.76,
+          "text": "80%",
+          "x": 407.98
+        },
+        {
+          "baseline": 431.76,
+          "text": "90%",
+          "x": 450.76
+        },
+        {
+          "baseline": 431.76,
+          "text": "100%",
+          "x": 491.13
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

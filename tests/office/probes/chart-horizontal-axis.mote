@@ -1,0 +1,211 @@
+#document(default_font = "Helvetica", default_size = pt(9), page = { size = "letter" }, margin = { top = pt(54), right = pt(54), bottom = pt(54), left = pt(54) })
+
+CHART HORIZONTAL AXIS: the step of a horizontal value axis follows from the length of the axis, whether it starts at zero or shows shares.
+
+#paragraph[Chart 1: bar, values 84, 100, width 110 points.]
+
+#chart(kind = "bar", width = pt(110), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 2: bar, values 20, 46, width 110 points.]
+
+#chart(kind = "bar", width = pt(110), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 3: bar, values 3, 7.9, width 110 points.]
+
+#chart(kind = "bar", width = pt(110), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 4: percent stacked bar, values 30, 50, width 110 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(110), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 5: bar, values 84, 100, width 140 points.]
+
+#chart(kind = "bar", width = pt(140), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 6: bar, values 20, 46, width 140 points.]
+
+#chart(kind = "bar", width = pt(140), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 7: bar, values 3, 7.9, width 140 points.]
+
+#chart(kind = "bar", width = pt(140), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 8: percent stacked bar, values 30, 50, width 140 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(140), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 9: bar, values 84, 100, width 170 points.]
+
+#chart(kind = "bar", width = pt(170), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 10: bar, values 20, 46, width 170 points.]
+
+#chart(kind = "bar", width = pt(170), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 11: bar, values 3, 7.9, width 170 points.]
+
+#chart(kind = "bar", width = pt(170), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 12: percent stacked bar, values 30, 50, width 170 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(170), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 13: bar, values 84, 100, width 200 points.]
+
+#chart(kind = "bar", width = pt(200), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 14: bar, values 20, 46, width 200 points.]
+
+#chart(kind = "bar", width = pt(200), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 15: bar, values 3, 7.9, width 200 points.]
+
+#chart(kind = "bar", width = pt(200), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 16: percent stacked bar, values 30, 50, width 200 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(200), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 17: bar, values 84, 100, width 230 points.]
+
+#chart(kind = "bar", width = pt(230), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 18: bar, values 20, 46, width 230 points.]
+
+#chart(kind = "bar", width = pt(230), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 19: bar, values 3, 7.9, width 230 points.]
+
+#chart(kind = "bar", width = pt(230), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 20: percent stacked bar, values 30, 50, width 230 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(230), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 21: bar, values 84, 100, width 260 points.]
+
+#chart(kind = "bar", width = pt(260), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 22: bar, values 20, 46, width 260 points.]
+
+#chart(kind = "bar", width = pt(260), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 23: bar, values 3, 7.9, width 260 points.]
+
+#chart(kind = "bar", width = pt(260), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 24: percent stacked bar, values 30, 50, width 260 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(260), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 25: bar, values 84, 100, width 290 points.]
+
+#chart(kind = "bar", width = pt(290), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 26: bar, values 20, 46, width 290 points.]
+
+#chart(kind = "bar", width = pt(290), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 27: bar, values 3, 7.9, width 290 points.]
+
+#chart(kind = "bar", width = pt(290), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 28: percent stacked bar, values 30, 50, width 290 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(290), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 29: bar, values 84, 100, width 320 points.]
+
+#chart(kind = "bar", width = pt(320), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 30: bar, values 20, 46, width 320 points.]
+
+#chart(kind = "bar", width = pt(320), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 31: bar, values 3, 7.9, width 320 points.]
+
+#chart(kind = "bar", width = pt(320), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 32: percent stacked bar, values 30, 50, width 320 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(320), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 33: bar, values 84, 100, width 350 points.]
+
+#chart(kind = "bar", width = pt(350), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 34: bar, values 20, 46, width 350 points.]
+
+#chart(kind = "bar", width = pt(350), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 35: bar, values 3, 7.9, width 350 points.]
+
+#chart(kind = "bar", width = pt(350), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 36: percent stacked bar, values 30, 50, width 350 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(350), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 37: bar, values 84, 100, width 380 points.]
+
+#chart(kind = "bar", width = pt(380), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 38: bar, values 20, 46, width 380 points.]
+
+#chart(kind = "bar", width = pt(380), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 39: bar, values 3, 7.9, width 380 points.]
+
+#chart(kind = "bar", width = pt(380), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 40: percent stacked bar, values 30, 50, width 380 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(380), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 41: bar, values 84, 100, width 410 points.]
+
+#chart(kind = "bar", width = pt(410), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 42: bar, values 20, 46, width 410 points.]
+
+#chart(kind = "bar", width = pt(410), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 43: bar, values 3, 7.9, width 410 points.]
+
+#chart(kind = "bar", width = pt(410), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 44: percent stacked bar, values 30, 50, width 410 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(410), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 45: bar, values 84, 100, width 440 points.]
+
+#chart(kind = "bar", width = pt(440), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 46: bar, values 20, 46, width 440 points.]
+
+#chart(kind = "bar", width = pt(440), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 47: bar, values 3, 7.9, width 440 points.]
+
+#chart(kind = "bar", width = pt(440), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 48: percent stacked bar, values 30, 50, width 440 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(440), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)
+
+#paragraph[Chart 49: bar, values 84, 100, width 470 points.]
+
+#chart(kind = "bar", width = pt(470), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 84, 100 } } } }, legend = false)
+
+#paragraph[Chart 50: bar, values 20, 46, width 470 points.]
+
+#chart(kind = "bar", width = pt(470), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 20, 46 } } } }, legend = false)
+
+#paragraph[Chart 51: bar, values 3, 7.9, width 470 points.]
+
+#chart(kind = "bar", width = pt(470), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 3, 7.9 } } } }, legend = false)
+
+#paragraph[Chart 52: percent stacked bar, values 30, 50, width 470 points.]
+
+#chart(kind = "percent_stacked_bar", width = pt(470), height = pt(110), data = { categories = { "A", "B" }, series = { { name = "S1", values = { 30, 50 } }, { name = "S2", values = { 40, 60 } } } }, legend = false)

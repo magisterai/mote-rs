@@ -67,12 +67,8 @@ impl Scale {
     /// The width and height are those of the plot, and are zero where the plot
     /// is not yet known.
     pub fn for_chart(chart: &Chart, width: f64, height: f64, horizontal: bool) -> Self {
-        let length = if horizontal {
-            width.min(height)
-        } else {
-            height
-        };
-        let automatic = Self::automatic_for_chart(chart, length, width, horizontal);
+        let length = if horizontal { width } else { height };
+        let automatic = Self::automatic_for_chart(chart, length, horizontal);
         if (chart.value_minimum.is_none()
             && chart.value_maximum.is_none()
             && chart.value_step.is_none())
@@ -80,28 +76,14 @@ impl Scale {
         {
             return automatic;
         }
-        // The step of a stated range allows for enlarged labels as the automatic
-        // step does.
-        automatic.with_stated_range(
-            chart.value_minimum,
-            chart.value_maximum,
-            chart.value_step,
-            measured_length(chart, length),
-            horizontal,
-        )
+        automatic.with_stated_range(chart, parts(chart, length, horizontal))
     }
     /// A stated bound replaces the automatic one, and the step follows from the
     /// resulting range by the automatic rule. An unstated bound keeps its
     /// automatic value, moved outward to a whole number of steps; if the stated
     /// bound lies beyond that value, the automatic span is kept instead.
-    fn with_stated_range(
-        self,
-        stated_minimum: Option<f64>,
-        stated_maximum: Option<f64>,
-        stated_step: Option<f64>,
-        length: f64,
-        horizontal: bool,
-    ) -> Self {
+    fn with_stated_range(self, chart: &Chart, parts: f64) -> Self {
+        let (stated_minimum, stated_maximum) = (chart.value_minimum, chart.value_maximum);
         let span = self.maximum - self.minimum;
         let minimum = stated_minimum.unwrap_or_else(|| {
             let maximum = stated_maximum.unwrap_or(self.maximum);
@@ -116,13 +98,9 @@ impl Scale {
         } else {
             minimum + span
         });
-        let step = stated_step.unwrap_or_else(|| {
-            if horizontal {
-                horizontal_step(maximum - minimum, length)
-            } else {
-                step_at_least((maximum - minimum) / vertical_parts(length))
-            }
-        });
+        let step = chart
+            .value_step
+            .unwrap_or_else(|| step_at_least((maximum - minimum) / parts));
         Self {
             minimum: if stated_minimum.is_some() {
                 minimum
@@ -138,7 +116,7 @@ impl Scale {
             clips: stated_minimum.is_some() || stated_maximum.is_some(),
         }
     }
-    fn automatic_for_chart(chart: &Chart, length: f64, width: f64, horizontal: bool) -> Self {
+    fn automatic_for_chart(chart: &Chart, length: f64, horizontal: bool) -> Self {
         let stacked = chart.kind.contains("stacked");
         let percent = chart.kind.contains("percent_stacked");
         let (lowest, highest) = plotted_range(chart, stacked);
@@ -146,57 +124,23 @@ impl Scale {
         if !minimum.is_finite() || !maximum.is_finite() {
             return Self::automatic(minimum, maximum, 0.0);
         }
-        let length = measured_length(chart, length);
         if percent {
-            let (minimum, maximum, step) = match (minimum < 0.0, maximum > 0.0) {
-                (true, true) => (-100.0, 100.0, 20.0),
-                (true, false) => (-100.0, 0.0, if horizontal { 20.0 } else { 10.0 }),
-                _ => (0.0, 100.0, if horizontal { 20.0 } else { 10.0 }),
+            let minimum = if minimum < 0.0 { -100.0 } else { 0.0 };
+            let maximum = if maximum > 0.0 || minimum == 0.0 {
+                100.0
+            } else {
+                0.0
             };
-            // A default chart keeps its percentage step at every height; larger
-            // labels on a vertical axis take the finest step that separates them.
-            let enlarged = !horizontal
-                && chart.label_size > crate::charts::MEASURED_LABEL_SIZE
-                && length > 0.0;
-            let step = [step, 20.0, 50.0]
-                .into_iter()
-                .find(|candidate| {
-                    *candidate >= step
-                        && (!enlarged || length * candidate / (maximum - minimum) >= 12.5)
-                })
-                .unwrap_or(100.0);
-            return Self {
-                minimum,
-                maximum,
-                step,
-                clips: false,
+            // Shares are not padded, and a little narrower steps are taken for them.
+            let step = if horizontal {
+                step_at_least((maximum - minimum) / 1.05 / parts(chart, length, true)).min(50.0)
+            } else {
+                vertical_share_step(chart, maximum - minimum, measured_length(chart, length))
             };
+            return Self::automatic(minimum, maximum, step);
         }
         let (bottom, top) = padded_ends(lowest, highest);
-        if !horizontal {
-            return padded_scale(bottom, top, vertical_parts(length));
-        }
-        if bottom > 0.0 || top < 0.0 {
-            return padded_scale(bottom, top, horizontal_parts(measured_length(chart, width)));
-        }
-        if minimum >= 0.0 {
-            let (maximum, step) = positive_scale(maximum, length);
-            return Self::automatic(0.0, maximum, step);
-        }
-        if maximum <= 0.0 {
-            let (magnitude, step) = positive_scale(-minimum, 0.0);
-            return Self::automatic(-magnitude, 0.0, step);
-        }
-        let step = nice_step((maximum - minimum) / 6.0);
-        let mut lower = (minimum / step).floor() * step;
-        let mut upper = (maximum / step).ceil() * step;
-        if lower != 0.0 && (minimum / lower).abs() > 0.95 {
-            lower -= step;
-        }
-        if upper != 0.0 && maximum / upper > 0.95 {
-            upper += step;
-        }
-        Self::automatic(lower, upper, step)
+        padded_scale(bottom, top, parts(chart, length, horizontal))
     }
     pub fn validate(self) -> Result<Self, super::LayoutError> {
         if !self.minimum.is_finite()
@@ -308,49 +252,29 @@ fn padded_scale(bottom: f64, top: f64, parts: f64) -> Scale {
         step,
     )
 }
-/// The limit on the parts of a vertical axis lies midway in the range that
-/// Word's chart-value-axis probe admits.
-fn vertical_parts(length: f64) -> f64 {
-    if length > 0.0 {
-        ((length - 16.0) * 0.085).clamp(1.0, 10.0)
-    } else {
+/// The number of parts into which an axis of a length is divided at most. That of a
+/// vertical axis lies midway in the range that Word's chart-value-axis probe admits.
+/// A horizontal axis has a part for each 4 em of its labels, as Word's
+/// chart-axis-floor and chart-horizontal-axis probes show.
+fn parts(chart: &Chart, length: f64, horizontal: bool) -> f64 {
+    let parts = if length <= 0.0 {
         10.0
-    }
-}
-/// The limit on the parts of a horizontal axis that does not start at zero lies
-/// midway in the range that Word's chart-axis-floor probe admits.
-fn horizontal_parts(length: f64) -> f64 {
-    if length > 0.0 {
-        ((length - 13.0) / 35.5).clamp(1.0, 10.0)
+    } else if horizontal {
+        length / (4.0 * chart.label_size)
     } else {
-        10.0
-    }
+        (measured_length(chart, length) - 16.0) * 0.085
+    };
+    parts.clamp(1.0, 10.0)
 }
-/// The step of a stated horizontal range follows the rule of `positive_scale`
-/// with the range fixed: about six intervals, coarser while an interval is
-/// narrower than 12.5 points, and finer by one grade if that gives from five to
-/// ten intervals of sufficient width.
-fn horizontal_step(span: f64, length: f64) -> f64 {
-    let mut step = nice_step(span / 6.0);
-    if length <= 0.0 {
-        return step;
-    }
-    let wide_enough = |step: f64| length / (span / step).round().max(1.0) >= 12.5;
-    while !wide_enough(step) {
-        let next = nice_step(step * 2.0);
-        if next <= step {
-            break;
-        }
-        step = next;
-    }
-    let candidate = nice_step(step / 2.0);
-    if candidate < step
-        && (5.0..=10.0).contains(&(span / candidate).round())
-        && wide_enough(candidate)
-    {
-        step = candidate;
-    }
-    step
+/// A default chart keeps its percentage step at every height; larger labels take the
+/// finest step that separates them.
+fn vertical_share_step(chart: &Chart, span: f64, length: f64) -> f64 {
+    let step = if span > 100.0 { 20.0 } else { 10.0 };
+    let enlarged = chart.label_size > crate::charts::MEASURED_LABEL_SIZE && length > 0.0;
+    [step, 20.0, 50.0]
+        .into_iter()
+        .find(|candidate| *candidate >= step && (!enlarged || length * candidate / span >= 12.5))
+        .unwrap_or(100.0)
 }
 fn step_at_least(rough: f64) -> f64 {
     let power = 10.0_f64.powf(rough.log10().floor());
@@ -359,62 +283,6 @@ fn step_at_least(rough: f64) -> f64 {
         .into_iter()
         .find(|candidate| normalized <= candidate * (1.0 + 1e-9))
         .unwrap_or(10.0);
-    selected * power
-}
-fn positive_scale(maximum: f64, length: f64) -> (f64, f64) {
-    if maximum <= 0.0 || !maximum.is_finite() {
-        return (1.0, 0.2);
-    }
-    let upper = |step: f64| {
-        let mut upper = (maximum / step).ceil() * step;
-        if maximum / upper > 0.95 {
-            upper += step;
-        }
-        upper
-    };
-    let mut step = nice_step(maximum / 6.0);
-    let mut limit = upper(step);
-    if length <= 0.0 || step <= 0.0 {
-        return (limit, step);
-    }
-    loop {
-        let intervals = (limit / step).round();
-        if intervals <= 0.0 || length / intervals >= 12.5 {
-            break;
-        }
-        let next = nice_step(step * 2.0);
-        if next <= step {
-            break;
-        }
-        step = next;
-        limit = upper(step);
-    }
-    let candidate = nice_step(step / 2.0);
-    if candidate >= step {
-        return (limit, step);
-    }
-    let candidate_limit = upper(candidate);
-    let intervals = (candidate_limit / candidate).round();
-    if !(5.0..=10.0).contains(&intervals) || length / intervals < 12.5 {
-        return (limit, step);
-    }
-    (candidate_limit, candidate)
-}
-fn nice_step(rough: f64) -> f64 {
-    if rough <= 0.0 || !rough.is_finite() {
-        return 0.2;
-    }
-    let power = 10.0_f64.powf(rough.log10().floor());
-    let normalized = rough / power;
-    let selected = if normalized >= 50.0_f64.sqrt() {
-        10.0
-    } else if normalized >= 10.0_f64.sqrt() {
-        5.0
-    } else if normalized >= 2.0_f64.sqrt() {
-        2.0
-    } else {
-        1.0
-    };
     selected * power
 }
 pub(super) fn axis_label(value: f64, step: f64, percent: bool) -> String {
