@@ -485,7 +485,7 @@ pub(super) fn fit_height(
     Ok(height)
 }
 
-fn units(points: f64) -> i64 {
+pub(super) fn units(points: f64) -> i64 {
     (points * 12700.0).round() as i64
 }
 

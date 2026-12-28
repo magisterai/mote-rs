@@ -84,8 +84,12 @@ pub fn plan_with_fonts(
     let whole = pages::sections(document);
     let sections = parts.as_deref().unwrap_or(&whole);
     let mut images = crate::media::ImageCatalog::load(sections, resolver, source_name);
-    for section in sections.iter().filter(|part| part.body != Some(false)) {
-        images.prepare_all(&section.content);
+    for section in sections.iter() {
+        if section.body != Some(false) {
+            images.prepare_all(&section.content);
+        }
+        images.prepare_all(&section.header.content);
+        images.prepare_all(&section.footer.content);
     }
     // A page without a body that states its number is planned again once the
     // text before it has made its pages.

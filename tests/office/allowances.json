@@ -521,6 +521,15 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/header-objects": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 40,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/headers-and-footers": {
     "divided": 0,
     "horizontal": 0.1,
@@ -778,6 +787,15 @@
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-header-objects": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2

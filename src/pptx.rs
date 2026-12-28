@@ -84,7 +84,9 @@ pub fn emit_with_options(
     if let Some(fonts) = options.fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
-    let mut deck = Deck::resolve(document, &mut measurer).map_err(Error)?;
+    let parts = pages::parts(document).unwrap_or_default();
+    let of_stories = crate::media::ImageCatalog::load_stories(&parts, resolver, source_name);
+    let mut deck = Deck::resolve(document, &mut measurer, &of_stories).map_err(Error)?;
     deck.warnings.extend(contained);
     let images = crate::media::ImageCatalog::load_selected(
         crate::presentation::images::elements(&deck),

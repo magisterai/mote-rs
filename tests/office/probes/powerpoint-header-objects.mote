@@ -1,0 +1,26 @@
+#document(body = false, page = { size = "16:9" })
+
+#header[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(24))
+]
+#footer[Mote Limited, page #page_number()]
+
+# Logo in the header
+
+Text.
+
+#section[
+#header[
+Text above the picture
+
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(18), alignment = "right")
+]
+#footer[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(14), alignment = "center")
+
+Text below the picture
+]
+# Both in both
+
+Text.
+]

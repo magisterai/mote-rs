@@ -150,6 +150,12 @@ pub(crate) fn elements(deck: &super::Deck) -> impl Iterator<Item = &Element> {
     deck.slides.iter().flat_map(|slide| {
         let mut output: Vec<&Element> = slide.background.image.iter().collect();
         pictures(&slide.element.children, &mut output);
+        output.extend(
+            slide
+                .stories
+                .iter()
+                .filter_map(super::stories::Story::picture),
+        );
         output
     })
 }

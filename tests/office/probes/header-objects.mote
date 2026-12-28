@@ -1,0 +1,67 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(7), height = inch(5) }, margin = { top = pt(60), bottom = pt(60), left = pt(60), right = pt(60) })
+
+#section(properties = { start = "next_page" })[
+#header[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(24))
+]
+#footer[Page #page_number()]
+The body below a logo in the header.
+]
+
+#section(properties = { start = "next_page" })[
+#header[
+#table(width = pt(384), borders = { all = { style = "none" } })[
+#row[
+#cell(width = pt(192))[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(30))
+]
+#cell(width = pt(192))[
+#paragraph(alignment = "right")[Mote Limited]
+#paragraph(alignment = "right")[1 Long Street]
+]
+]
+]
+]
+The body below a letterhead in a table.
+]
+
+#section(properties = { start = "next_page" })[
+#header[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(40), alignment = "center")
+
+Text below the picture
+]
+#footer[
+Text above the picture
+
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(16), alignment = "right")
+]
+The body below a high header.
+]
+
+#section(properties = { start = "next_page" })[
+#header[
+# A heading
+
+- One item
+- Another item
+]
+#footer[
+#divider()
+
+Below a line
+]
+The body below a heading and a list.
+]
+
+#section(properties = { start = "next_page" })[
+#header[
+#paragraph(indent = { left = pt(40) }, border = { bottom = { style = "single", color = "#1d4ed8", width = pt(1) } })[Indented, with a line below]
+]
+#footer[
+| Left | Right |
+| --- | --- |
+| a | b |
+]
+The body.
+]

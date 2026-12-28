@@ -6,6 +6,7 @@ pub(crate) mod layouts;
 pub(crate) mod pages;
 mod simplified;
 pub(crate) mod stacks;
+mod stories;
 pub(crate) mod support;
 pub(crate) mod tables;
 pub(crate) mod text;
@@ -35,7 +36,7 @@ pub(crate) struct Slide {
     area: [i64; 4],
     /// The header and the footer, with the edge of the page to which each is
     /// next and its distance from the edge.
-    stories: Vec<Story>,
+    stories: Vec<stories::Story>,
     /// Whether the last object of the page is its footer.
     has_footer: bool,
     pub background: backgrounds::Background,
@@ -65,14 +66,6 @@ impl Slide {
         (self.has_footer && is(last)).then_some(r#"type="ftr" sz="quarter" idx="11""#)
     }
 }
-/// A header or a footer of a slide.
-pub(crate) struct Story {
-    text: Element,
-    is_header: bool,
-    /// Where the first line of a header or the last line of a footer stands, as
-    /// a document places it.
-    baseline: f64,
-}
 /// A slide before its loose content has places.
 struct Draft {
     element: Element,
@@ -84,12 +77,13 @@ impl Deck {
     pub fn resolve(
         document: &Document,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
+        images: &crate::media::ImageCatalog,
     ) -> Result<Self, String> {
         let parts = pages::parts(document).unwrap_or_default();
         let count = parts.iter().filter(|part| part.body == Some(false)).count();
         let numbers: Vec<_> = (1..=count).collect();
         let mut deck = Self::of_pages(document, &parts, &numbers, count)?;
-        deck.add_stories(document, &parts, measurer)?;
+        deck.add_stories(document, &parts, measurer, images)?;
         if count < parts.len() {
             deck.warnings
                 .push("the text of the document is left out of the presentation".into());
@@ -109,6 +103,7 @@ impl Deck {
         document: &Document,
         parts: &[crate::model::Section],
         measurer: &mut crate::measurement::TextMeasurer<'_>,
+        images: &crate::media::ImageCatalog,
     ) -> Result<(), String> {
         let pages = parts.iter().filter(|part| part.body == Some(false));
         let anchors = crate::references::Catalog::build(document);
@@ -118,32 +113,20 @@ impl Deck {
             let geometry = crate::layout::PageGeometry::from_section(part)
                 .map_err(|error| error.to_string())?;
             for (is_header, story) in [(true, &part.header), (false, &part.footer)] {
+                let mut story = story.clone();
                 let place = (geometry, index + 1, total);
-                let baselines =
-                    crate::layout::stories::baselines(story, is_header, place, document, measurer)
-                        .map_err(|error| error.to_string())?;
-                let baseline = if is_header {
-                    baselines.first()
-                } else {
-                    baselines.last()
-                };
-                let text = pages::story(document, part, is_header);
-                if let (Some(mut text), Some(baseline)) = (text, baseline) {
-                    simplified::simplify(&mut text.children, &anchors, &mut warnings);
-                    crate::containment::contain_story(&mut text.children, &mut warnings);
-                    crate::layout::fields::resolve(
-                        &mut text.children,
-                        index + 1,
-                        total,
-                        None,
-                        &Default::default(),
-                    );
-                    slide.stories.push(Story {
-                        text,
-                        is_header,
-                        baseline: *baseline,
-                    });
-                }
+                simplified::simplify(&mut story.content, &anchors, &mut warnings);
+                crate::containment::contain_story(&mut story.content, &mut warnings);
+                crate::layout::fields::resolve(
+                    &mut story.content,
+                    index + 1,
+                    total,
+                    None,
+                    &Default::default(),
+                );
+                slide.stories.extend(stories::pieces(
+                    &story, is_header, place, document, measurer, images,
+                )?);
             }
         }
         self.warnings.extend(warnings);
@@ -276,21 +259,10 @@ impl Deck {
                     if crate::drawings::lies_behind(object))
             });
             content = stacks::page(content, slide.area, &mut measures, &mut self.warnings)?;
-            for mut story in std::mem::take(&mut slide.stories) {
-                let [left, _, width, _] = slide.area;
-                let height = stacks::fit_height(&mut story.text, [left, 0, width], &mut measures)?;
-                let own = measures.baselines(&story.text)?;
-                let own = if story.is_header {
-                    own.first()
-                } else {
-                    own.last()
-                };
-                let own = own.copied().unwrap_or(story.baseline);
-                let top = ((story.baseline - own) * 12700.0).round() as i64;
-                let bounds = stacks::position([left, top, width, height]);
-                story.text.attributes.insert("position".into(), bounds);
-                content.push(crate::model::Content::Element(story.text));
-                slide.has_footer = !story.is_header;
+            for story in std::mem::take(&mut slide.stories) {
+                slide.has_footer = story.is_footer_text();
+                let object = story.placed(slide.area, &mut measures)?;
+                content.push(crate::model::Content::Element(object));
             }
             slide.element.children = stacks::elements(content, &mut measures, &mut self.warnings)?;
         }

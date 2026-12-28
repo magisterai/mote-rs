@@ -169,21 +169,10 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
                 &path,
                 &mut warnings,
             );
-            content(&story.content, &path, false, true, false, &mut warnings);
-            story_fallbacks(&story.content, &path, &mut warnings);
+            content(&story.content, &path, false, false, false, &mut warnings);
         }
     }
     warnings
-}
-fn story_fallbacks(nodes: &[Content], path: &str, warnings: &mut BTreeSet<String>) {
-    for node in nodes {
-        if let Content::Element(element) = node {
-            if element.kind == ElementKind::Table {
-                warnings.insert(format!("{path} table structure is flattened into visible text; cell geometry is not preserved"));
-            }
-            story_fallbacks(&element.children, path, warnings);
-        }
-    }
 }
 fn content(
     nodes: &[Content],

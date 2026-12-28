@@ -265,17 +265,10 @@ pub(super) fn area(geometry: &PageGeometry) -> [i64; 4] {
     .map(|points| (points * 12700.0).round() as i64)
 }
 
-/// The header or the footer of a page as a box of a slide, in the style that a
-/// document gives it.
-pub(super) fn story(document: &Document, part: &Section, is_header: bool) -> Option<Element> {
-    let (story, style) = if is_header {
-        (&part.header, "Header")
-    } else {
-        (&part.footer, "Footer")
-    };
-    if story.content.is_empty() {
-        return None;
-    }
+/// Text of a header or a footer as a box of a slide, in the style that a document
+/// gives it.
+pub(super) fn story(document: &Document, content: Vec<Content>, is_header: bool) -> Element {
+    let style = if is_header { "Header" } else { "Footer" };
     let mut paragraph = blank(Vec::new());
     paragraph.kind = ElementKind::Paragraph;
     paragraph
@@ -303,7 +296,7 @@ pub(super) fn story(document: &Document, part: &Section, is_header: bool) -> Opt
     if !style.alignment.is_empty() {
         text.insert("alignment".into(), Value::String(style.alignment));
     }
-    Some(Element {
+    Element {
         kind: ElementKind::Box,
         attributes: Properties::from([
             (
@@ -312,6 +305,6 @@ pub(super) fn story(document: &Document, part: &Section, is_header: bool) -> Opt
             ),
             ("text".into(), Value::Object(text)),
         ]),
-        ..blank(story.content.clone())
-    })
+        ..blank(content)
+    }
 }

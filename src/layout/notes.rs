@@ -94,6 +94,7 @@ impl NoteLayout {
         total: usize,
         styles: &LayoutStyleResolver<'_>,
         measurer: &mut TextMeasurer<'_>,
+        images: &crate::media::ImageCatalog,
     ) -> Result<Self, LayoutError> {
         let mut layout = Self::default();
         let separator = styles.paragraph(&empty_paragraph());
@@ -138,13 +139,13 @@ impl NoteLayout {
         if let Some(last) = sections.last()
             && !layout.endnotes.is_empty()
         {
-            layout.endnote_footer_heights = super::stories::footer_heights(
-                last,
-                layout.endnote_geometry,
-                total,
+            let mut stories = super::stories::StoryLayout {
                 styles,
                 measurer,
-            )?;
+                images,
+            };
+            layout.endnote_footer_heights =
+                stories.footer_heights(last, layout.endnote_geometry, total)?;
         }
         Ok(layout)
     }

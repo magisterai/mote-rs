@@ -1,0 +1,53 @@
+{
+  "package_sha256": "813a5984df3a11afb111ffafa45537714962082c855ccda13f48bb9d1aa8d60a",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 104.88,
+          "text": "Logo in the header",
+          "x": 72.0
+        },
+        {
+          "baseline": 138.96,
+          "text": "Text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 498.96,
+          "text": "Mote Limited, page 1",
+          "x": 72.0
+        }
+      ],
+      "width": 960.0
+    },
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 46.32,
+          "text": "Text above the picture",
+          "x": 72.0
+        },
+        {
+          "baseline": 104.88,
+          "text": "Both in both",
+          "x": 72.0
+        },
+        {
+          "baseline": 138.96,
+          "text": "Text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 498.96,
+          "text": "Text below the picture",
+          "x": 72.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

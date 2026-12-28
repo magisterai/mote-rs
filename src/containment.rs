@@ -70,7 +70,8 @@ impl Place {
         match element.kind {
             Box => self.holder == Page,
             Notes => self.direct && self.holder == Page,
-            Image => !self.slide || !matches!(self.holder, Frame | Passage),
+            // A header or a footer of a slide is parted at its pictures.
+            Image => !self.slide || self.direct || !matches!(self.holder, Frame | Passage),
             Table | Chart => !matches!(self.holder, Frame | Passage),
             Shape | Group | Line => matches!(self.holder, Flow | Page),
             Break | Figure | Caption | DefinitionList | Raw => {

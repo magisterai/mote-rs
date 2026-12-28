@@ -59,6 +59,22 @@ impl ImageCatalog {
         }
         catalog
     }
+    /// Loads and prepares the images of the headers and the footers alone.
+    pub fn load_stories(
+        sections: &[Section],
+        resolver: &dyn AssetResolver,
+        source_name: Option<&OsStr>,
+    ) -> Self {
+        let resolver = CachingAssetResolver::new(resolver);
+        let mut catalog = Self::default();
+        for section in sections {
+            for story in [&section.header, &section.footer] {
+                catalog.collect(&story.content, &resolver, source_name);
+                catalog.prepare_all(&story.content);
+            }
+        }
+        catalog
+    }
     fn collect(
         &mut self,
         content: &[Content],

@@ -11,6 +11,7 @@ use super::{
     },
     page_alignment,
     spacing::collapsed_spacing,
+    stories::StoryLayout,
     tolerances::BALANCE_TOLERANCE,
 };
 use crate::{
@@ -161,14 +162,15 @@ pub(super) fn plan(
                     .warnings
                     .push("document page fields did not stabilize after 6 layout passes".into());
             }
-            super::stories::place(
-                &mut result.plan,
-                &sections,
-                document,
+            let mut styles = LayoutStyleResolver::new(document);
+            styles.reference_pages = result.reference_pages;
+            styles.measure_font_line_heights(measurer);
+            let mut stories = StoryLayout {
+                styles: &styles,
                 measurer,
-                &result.reference_pages,
-                &result.layered,
-            )?;
+                images,
+            };
+            super::stories::place(&mut result.plan, &sections, &mut stories, &result.layered)?;
             super::references::finalize(&mut result.plan);
             return Ok(result.plan);
         }
@@ -325,9 +327,14 @@ fn plan_pass(
     styles.reference_pages = inputs.reference_pages.clone();
     styles.measure_font_line_heights(measurer);
     let mut sections = sections.to_vec();
-    super::stories::reserve_heights(&mut sections, inputs.total, &styles, measurer)?;
+    let mut stories = StoryLayout {
+        styles: &styles,
+        measurer,
+        images,
+    };
+    stories.reserve_heights(&mut sections, inputs.total)?;
     let mut notes =
-        super::notes::NoteLayout::prepare(&mut sections, inputs.total, &styles, measurer)?;
+        super::notes::NoteLayout::prepare(&mut sections, inputs.total, &styles, measurer, images)?;
     let mut reference_pages = BTreeMap::new();
     let mut numbers = BlockNumbers::default();
     let mut pages: Vec<TextPage> = Vec::new();
