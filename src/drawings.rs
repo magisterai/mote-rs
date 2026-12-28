@@ -209,6 +209,10 @@ pub(crate) fn effect_extent(size: [i64; 2], degrees: f64, room: [f64; 4]) -> Str
 pub(crate) fn text_properties(attributes: &Properties) -> Properties {
     let mut merged = attributes.clone();
     merged.remove("text");
+    // The opacity and the shadow of a frame are none of its text.
+    for name in crate::text_effects::ATTRIBUTES {
+        merged.remove(name);
+    }
     if let Some(text) = object(attributes, "text") {
         merged.extend(text.clone());
     }

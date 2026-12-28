@@ -57,6 +57,11 @@ is underlined, #highlight(fill = "#fef08a")[this] highlighted, and
 - The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
   `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
   `false` disables formatting inherited from an enclosing span or style.
+- A `#span` also takes `capitalization`, which is `"upper"`, `"lower"`, `"words"` or
+  `"default"`; `letter_spacing`, a length such as `pt(1)` or `pt(-0.2)`; `opacity`, a
+  percentage; and `shadow = { color, blur, distance, angle, opacity }`. A style takes
+  them in `run`, and a box or a shape in `text`. A shadow makes a line of a document
+  higher by its reach, as in Word.
 - The directives `#strong`, `#emphasis`, `#underline`, `#strike`, `#highlight`,
   `#superscript`, `#subscript`, `#small_caps` and `#code` each take one inline
   body.

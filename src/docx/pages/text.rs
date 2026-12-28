@@ -3,7 +3,7 @@ use super::{Error, Writer, xml};
 use crate::{
     drawings::paragraphs::{DrawingListMarker, DrawingParagraph},
     layout::{
-        LineSpacing, SLIDE_LINE_HEIGHT, TabAlignment, TabStop, TextRun, TextStyle,
+        Capitalization, LineSpacing, SLIDE_LINE_HEIGHT, TabAlignment, TabStop, TextRun, TextStyle,
         drawing_text::{TextFrame, within_frame},
     },
     measurement::FontVariant,
@@ -22,10 +22,12 @@ const RUN_PROPERTIES: &[&str] = &[
     "w:rFonts",
     "w:b",
     "w:i",
+    "w:caps",
     "w:smallCaps",
     "w:strike",
     "w:dstrike",
     "w:color",
+    "w:spacing",
     "w:kern",
     "w:sz",
     "w:szCs",
@@ -281,6 +283,7 @@ impl Writer<'_, '_> {
                 "i",
                 matches!(variant, FontVariant::Italic | FontVariant::BoldItalic),
             ),
+            ("caps", style.capitalization == Capitalization::Upper),
             ("smallCaps", style.small_caps),
             ("strike", style.strike && !style.double_strike),
             ("dstrike", style.double_strike),
@@ -294,6 +297,10 @@ impl Writer<'_, '_> {
                 r#"<w:color w:val="{}"/>"#,
                 xml::escape(&style.color)?
             ));
+        }
+        if style.spacing.added != 0 {
+            let twips = (f64::from(style.spacing.added) / 50.0).round();
+            children.push(format!(r#"<w:spacing w:val="{twips}"/>"#));
         }
         children.push(format!(r#"<w:kern w:val="{KERNED_FROM}"/>"#));
         let size = (style.full_size() * 2.0).round().max(1.0) as i64;
@@ -324,7 +331,7 @@ impl Writer<'_, '_> {
                 children.push(format!(r#"<w:vertAlign w:val="{name}"/>"#));
             }
         }
-        Ok(children.write())
+        Ok(children.write() + &crate::docx::run_properties::effects(style))
     }
 }
 

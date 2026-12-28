@@ -93,6 +93,11 @@ is underlined, <span class="token-directive">#highlight</span>(<span class="toke
 <li>The <code>#span</code> arguments are <code>font</code>, <code>size</code>, <code>color</code>, <code>highlight</code>, <code>bold</code>,
 <code>italic</code>, <code>underline</code>, <code>small_caps</code>, <code>strike</code> and <code>double_strike</code>. An explicit
 <code>false</code> disables formatting inherited from an enclosing span or style.</li>
+<li>A <code>#span</code> also takes <code>capitalization</code>, which is <code>"upper"</code>, <code>"lower"</code>, <code>"words"</code> or
+<code>"default"</code>; <code>letter_spacing</code>, a length such as <code>pt(1)</code> or <code>pt(-0.2)</code>; <code>opacity</code>, a
+percentage; and <code>shadow = { color, blur, distance, angle, opacity }</code>. A style takes
+them in <code>run</code>, and a box or a shape in <code>text</code>. A shadow makes a line of a document
+higher by its reach, as in Word.</li>
 <li>The directives <code>#strong</code>, <code>#emphasis</code>, <code>#underline</code>, <code>#strike</code>, <code>#highlight</code>,
 <code>#superscript</code>, <code>#subscript</code>, <code>#small_caps</code> and <code>#code</code> each take one inline
 body.</li>
@@ -184,6 +189,11 @@ is underlined, #highlight(fill = "#fef08a")[this] highlighted, and
 - The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
   `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
   `false` disables formatting inherited from an enclosing span or style.
+- A `#span` also takes `capitalization`, which is `"upper"`, `"lower"`, `"words"` or
+  `"default"`; `letter_spacing`, a length such as `pt(1)` or `pt(-0.2)`; `opacity`, a
+  percentage; and `shadow = { color, blur, distance, angle, opacity }`. A style takes
+  them in `run`, and a box or a shape in `text`. A shadow makes a line of a document
+  higher by its reach, as in Word.
 - The directives `#strong`, `#emphasis`, `#underline`, `#strike`, `#highlight`,
   `#superscript`, `#subscript`, `#small_caps` and `#code` each take one inline
   body.

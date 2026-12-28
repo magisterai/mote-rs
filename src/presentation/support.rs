@@ -17,6 +17,13 @@ const RUN: &[&str] = &[
     "strike",
     "double_strike",
     "small_caps",
+    "capitalization",
+    "letter_spacing",
+    "opacity",
+    "shadow",
+    // What the Word output notes with them.
+    crate::text_effects::SIZE,
+    crate::text_effects::COLOR,
 ];
 const PARAGRAPH: &[&str] = &[
     "alignment",

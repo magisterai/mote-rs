@@ -25,7 +25,7 @@ pub(super) fn paint(
         if let Some(path) = path.finish() {
             pixels.stroke_path(
                 &path,
-                &super::paint(&rule.color, true)?,
+                &super::paint(&rule.color, 255, true)?,
                 &tiny_skia::Stroke {
                     width: (rule.width * scale).max(1.0) as f32,
                     line_cap: if round_cap {
@@ -122,7 +122,7 @@ fn flat(
     if let Some(rectangle) = tiny_skia::Rect::from_ltrb(left, top, right, bottom) {
         pixels.fill_path(
             &tiny_skia::PathBuilder::from_rect(rectangle),
-            &super::paint(&rule.color, true)?,
+            &super::paint(&rule.color, 255, true)?,
             tiny_skia::FillRule::Winding,
             tiny_skia::Transform::identity(),
             clip,

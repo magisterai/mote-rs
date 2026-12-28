@@ -72,6 +72,10 @@ pub(super) fn inherited_text(container: &Element) -> Properties {
         "small_caps",
         "strike",
         "double_strike",
+        "capitalization",
+        "letter_spacing",
+        "opacity",
+        "shadow",
     ]
     .into_iter()
     .filter_map(|name| Some((name.to_owned(), text.get(name)?.clone())))

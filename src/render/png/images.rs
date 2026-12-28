@@ -1,4 +1,7 @@
-use crate::{layout::PositionedImage, media::sampling};
+use crate::{
+    layout::PositionedImage,
+    media::{RasterImage, sampling},
+};
 use tiny_skia::Pixmap;
 
 pub(super) fn paint(
@@ -124,4 +127,27 @@ fn blend(pixel: &mut [u8], sampled: [u16; 4]) {
             .min(65535)
             >> 8) as u8;
     }
+}
+
+/// Lays a picture whose pixels are those of the page upon it.
+pub(super) fn lay(
+    pixels: &mut Pixmap,
+    picture: &RasterImage,
+    [left, top]: [i32; 2],
+    clip: Option<&tiny_skia::Mask>,
+) {
+    let Some(mut layer) = Pixmap::new(picture.width, picture.height) else {
+        return;
+    };
+    for (target, pixel) in layer
+        .pixels_mut()
+        .iter_mut()
+        .zip(picture.pixels.as_chunks::<4>().0)
+    {
+        *target =
+            tiny_skia::ColorU8::from_rgba(pixel[0], pixel[1], pixel[2], pixel[3]).premultiply();
+    }
+    let paint = tiny_skia::PixmapPaint::default();
+    let place = tiny_skia::Transform::identity();
+    pixels.draw_pixmap(left, top, layer.as_ref(), &paint, place, clip);
 }

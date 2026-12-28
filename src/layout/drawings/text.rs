@@ -43,6 +43,10 @@ pub(super) fn prepare(
         "small_caps",
         "strike",
         "double_strike",
+        "capitalization",
+        "letter_spacing",
+        "opacity",
+        "shadow",
     ] {
         if let Some(value) = attributes.get(name) {
             defaults.entry(name.into()).or_insert_with(|| value.clone());

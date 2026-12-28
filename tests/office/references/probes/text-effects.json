@@ -1,0 +1,158 @@
+{
+  "package_sha256": "c557769d0ef99c8fc27c5252d8c673ad21ea4f4ea6d9e75796fb0419fbabae49",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "EFFECTS OF TEXT.",
+          "x": 72.0
+        },
+        {
+          "baseline": 114.72,
+          "text": "Spaced by two points AVATAR plain",
+          "x": 72.0
+        },
+        {
+          "baseline": 133.44,
+          "text": "text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 165.36,
+          "text": "Narrowed by half a point AVATAR plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 201.12,
+          "text": "UPPER CASE STRAßE ÉA, IT'S 12 plain",
+          "x": 72.0
+        },
+        {
+          "baseline": 219.84,
+          "text": "text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 251.76,
+          "text": "Each W ord Of It's A W ell-Known NASA",
+          "x": 72.0
+        },
+        {
+          "baseline": 279.36,
+          "text": "Line plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 315.12,
+          "text": "all small letters éa plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 350.64,
+          "text": "Forty percent of opacity plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 386.4,
+          "text": "Underlined at forty percent plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 423.84,
+          "text": "A soft shadow plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 466.8,
+          "text": "A sharp shadow plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 514.08,
+          "text": "A blue glow plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 570.72,
+          "text": "A shadow above, both faint plain text after",
+          "x": 72.0
+        },
+        {
+          "baseline": 607.44,
+          "text": "UPPER AND SMALL CAPITALS plain text",
+          "x": 72.0
+        },
+        {
+          "baseline": 626.16,
+          "text": "after",
+          "x": 72.0
+        },
+        {
+          "baseline": 658.32,
+          "text": "Spaced and underlined plain text after",
+          "x": 72.0
+        }
+      ],
+      "width": 504.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.56,
+          "text": "A PARAGRAPH IN A STYLE W ITH",
+          "x": 72.0
+        },
+        {
+          "baseline": 115.2,
+          "text": "EFFECTS and a part W ithout capitals THAT",
+          "x": 72.0
+        },
+        {
+          "baseline": 141.84,
+          "text": "GOES ON OVER THE END OF ITS LINE",
+          "x": 72.0
+        },
+        {
+          "baseline": 170.64,
+          "text": "Text with A Character Style in it.",
+          "x": 72.0
+        },
+        {
+          "baseline": 198.96,
+          "text": "R ight aligned",
+          "x": 273.6
+        },
+        {
+          "baseline": 228.96,
+          "text": "C entred",
+          "x": 206.04
+        },
+        {
+          "baseline": 259.44,
+          "text": "A shadow in an exact line",
+          "x": 72.0
+        },
+        {
+          "baseline": 287.04,
+          "text": "A shadow in a line of one and a half",
+          "x": 72.0
+        },
+        {
+          "baseline": 337.68,
+          "text": "IN A SHAPE",
+          "x": 72.0
+        },
+        {
+          "baseline": 401.28,
+          "text": "After.",
+          "x": 72.0
+        }
+      ],
+      "width": 504.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -1,0 +1,39 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+#box(position = { x = pt(20), y = pt(10), width = pt(560), height = pt(520) }, text = { size = pt(20), color = "#b91c1c" })[
+#span(letter_spacing = pt(2))[Spaced by two points AVATAR] after
+
+#span(letter_spacing = pt(-0.5))[Narrowed by half a point AVATAR] after
+
+#span(capitalization = "upper")[upper case straße éa, it's 12] after
+
+#span(capitalization = "words")[each word of it's a well-known NASA line] after
+
+#span(capitalization = "lower")[ALL Small LETTERS ÉA] after
+
+#span(opacity = 40)[Forty percent of opacity] after
+
+#span(opacity = 40, underline = true)[Underlined at forty percent] after
+
+#span(shadow = { blur = pt(4), distance = pt(3), angle = 45, opacity = 60 })[A soft shadow] after
+
+#span(shadow = { blur = pt(0), distance = pt(2), angle = 45, opacity = 40 })[A sharp shadow] after
+
+#span(shadow = { blur = pt(10), distance = pt(0), color = "#1d4ed8", opacity = 80 })[A blue glow] after
+
+#span(shadow = { blur = pt(3), distance = pt(5), angle = 270 }, opacity = 60)[A shadow above, both faint] after
+
+#span(capitalization = "upper", small_caps = true)[Upper and small capitals] after
+
+#span(letter_spacing = pt(3), underline = true)[Spaced and underlined] after
+]
+#box(position = { x = pt(600), y = pt(10), width = pt(340), height = pt(200) }, fill = "#dbeafe", text = { size = pt(28), capitalization = "upper", letter_spacing = pt(2), shadow = { blur = pt(6), distance = pt(4), angle = 45, opacity = 60 } })[
+The text of a box with effects
+]
+#box(position = { x = pt(600), y = pt(230), width = pt(340), height = pt(200) }, text = { size = pt(24), alignment = "right" })[
+#span(letter_spacing = pt(5))[Right aligned]
+
+#span(shadow = { blur = pt(12), distance = pt(8), angle = 45, opacity = 60 }, size = pt(40))[Large]
+]
+]

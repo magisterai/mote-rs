@@ -1,7 +1,7 @@
 mod fonts;
 mod images;
 mod paths;
-use super::{RenderError, Rendered, color, validate_plan};
+use super::{RenderError, Rendered, color, fonts::RasterFonts, shadows, validate_plan};
 use crate::{
     layout::{
         DocumentTextPlan, HighlightRectangle, ListMarker, ListMarkerKind, PageOperation, Rule,
@@ -33,6 +33,7 @@ pub fn paint_pdf_with_options(
     document.set_version(1, 7);
     let mut objects = Objects::default();
     let mut warnings = Vec::new();
+    let mut outlines = RasterFonts::default();
     let catalog = objects.allocate();
     let page_tree = objects.allocate();
     document.catalog(catalog).pages(page_tree);
@@ -226,20 +227,42 @@ pub fn paint_pdf_with_options(
                         images::paint(image, &mut content, &name, geometry.height);
                         page_images.push((name, reference));
                     }
-                    PageOperation::Text(index) => paint_line(
-                        &mut content,
-                        &page.lines[*index].line,
-                        geometry.height,
-                        &fonts,
-                        "",
-                    )?,
+                    PageOperation::Text(index) => {
+                        let line = &page.lines[*index].line;
+                        for (shadow, fragments) in shadows::shaded(&line.fragments) {
+                            let shade = shadows::paint(
+                                shadow,
+                                fragments,
+                                shadows::PDF_SCALE,
+                                &mut outlines,
+                            )?;
+                            let Some(shade) = shade else { continue };
+                            let image = shade.positioned(shadows::PDF_SCALE);
+                            let reference = images::write(&image, &mut document, &mut objects)?;
+                            let name = format!("Image{}", page_images.len() + 1);
+                            images::paint(&image, &mut content, &name, geometry.height);
+                            page_images.push((name, reference));
+                        }
+                        paint_line(
+                            &mut content,
+                            line,
+                            geometry.height,
+                            &fonts,
+                            "",
+                            &mut |alpha| paints.name(alpha, alpha, &mut document, &mut objects),
+                        )?
+                    }
                     PageOperation::Rectangle(rectangle) => {
                         paint_rectangle(&mut content, rectangle, geometry.height)?
                     }
                     PageOperation::Rule(rule) => paint_rule(&mut content, rule, geometry.height)?,
-                    PageOperation::ListMarker(marker) => {
-                        paint_marker(&mut content, marker, geometry.height, &fonts)?
-                    }
+                    PageOperation::ListMarker(marker) => paint_marker(
+                        &mut content,
+                        marker,
+                        geometry.height,
+                        &fonts,
+                        &mut |alpha| paints.name(alpha, alpha, &mut document, &mut objects),
+                    )?,
                 }
             }
         }
@@ -366,6 +389,7 @@ fn paint_line(
     page_height: f64,
     fonts: &fonts::Fonts,
     actual_text_suffix: &str,
+    opacity: &mut dyn FnMut(u8) -> String,
 ) -> Result<(), RenderError> {
     for rectangle in &line.highlights {
         paint_rectangle(content, rectangle, page_height)?;
@@ -418,6 +442,10 @@ fn paint_line(
         } else {
             rounded(fragment.style.measurement.size_points)
         };
+        if fragment.style.alpha < 255 {
+            let state = opacity(fragment.style.alpha);
+            content.save_state().set_parameters(Name(state.as_bytes()));
+        }
         content
             .set_fill_rgb(red, green, blue)
             .begin_text()
@@ -493,14 +521,23 @@ fn paint_line(
                 }
             }
         } else {
-            content
-                .set_text_matrix([1.0, 0.0, 0.0, 1.0, rounded(fragment.x), baseline])
-                .show(Str(&font.core_text(&fragment.text)?));
+            content.set_text_matrix([1.0, 0.0, 0.0, 1.0, rounded(fragment.x), baseline]);
+            let added = f64::from(fragment.spacing.added) / 1000.0;
+            if added != 0.0 {
+                content.set_char_spacing(added as f32);
+            }
+            content.show(Str(&font.core_text(&fragment.text)?));
+            if added != 0.0 {
+                content.set_char_spacing(0.0);
+            }
         }
         if synthetic_bold.is_some() {
             content.set_text_rendering_mode(pdf_writer::types::TextRenderingMode::Fill);
         }
         content.end_text();
+        if fragment.style.alpha < 255 {
+            content.restore_state();
+        }
     }
     if preserve_actual_text {
         content.end_marked_content();
@@ -512,6 +549,10 @@ fn paint_line(
         }
         let [red, green, blue] = color(&stroke.color)?
             .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
+        if stroke.alpha < 255 {
+            let state = opacity(stroke.alpha);
+            content.save_state().set_parameters(Name(state.as_bytes()));
+        }
         content.set_dash_pattern(stroke.dash.iter().map(|value| rounded(*value)), 0.0);
         content
             .set_stroke_rgb(red, green, blue)
@@ -522,6 +563,9 @@ fn paint_line(
         }
         content.stroke();
         content.set_dash_pattern([], 0.0);
+        if stroke.alpha < 255 {
+            content.restore_state();
+        }
     }
     Ok(())
 }
@@ -630,6 +674,7 @@ fn paint_marker(
     marker: &ListMarker,
     page_height: f64,
     fonts: &fonts::Fonts,
+    opacity: &mut dyn FnMut(u8) -> String,
 ) -> Result<(), RenderError> {
     let [red, green, blue] = color(&marker.color)?
         .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
@@ -637,12 +682,12 @@ fn paint_marker(
     match marker.kind {
         ListMarkerKind::Ordered => {
             if let Some(line) = &marker.text {
-                paint_line(content, line, page_height, fonts, " ")?;
+                paint_line(content, line, page_height, fonts, " ", opacity)?;
             }
         }
         ListMarkerKind::Bullet if marker.glyph_bullet() => {
             if let Some(line) = &marker.text {
-                paint_line(content, line, page_height, fonts, " ")?;
+                paint_line(content, line, page_height, fonts, " ", opacity)?;
             }
         }
         ListMarkerKind::Bullet => {

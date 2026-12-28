@@ -8,12 +8,20 @@ pub struct Spacing {
     /// Whether the width of each letter is a whole number of eighths of a point,
     /// as PowerPoint sets it. A pair is kerned by its exact distance.
     pub eighths: bool,
+    /// What follows each letter beside its width, in thousandths of a point.
+    pub added: i32,
+}
+impl Spacing {
+    /// What the letters of a text have between them beside their widths, in points.
+    pub(crate) fn within(self, text: &str) -> f64 {
+        f64::from(self.added) / 1000.0 * text.chars().count() as f64
+    }
 }
 impl From<bool> for Spacing {
     fn from(kerned: bool) -> Self {
         Self {
             kerned,
-            eighths: false,
+            ..Self::default()
         }
     }
 }

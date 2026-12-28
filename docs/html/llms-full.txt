@@ -877,6 +877,22 @@ The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
 `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
 `false` turns off formatting inherited from a style.
 
+A span can also change the letters that it shows, set them apart, let what lies behind
+them through and give them a shadow:
+
+```mote
+#span(capitalization = "upper", letter_spacing = pt(1.5))[Section one]
+
+#span(size = pt(26), color = "#1d4ed8", shadow = { blur = pt(4), distance = pt(2), angle = 45, opacity = 40 })[A title with a shadow]
+
+#span(size = pt(26), opacity = 40)[Faint]
+```
+
+`capitalization` is `"upper"`, `"lower"`, `"words"` for a capital at each word, or
+`"default"`. The same arguments stand in the `run` of a style and in the `text` of a box
+or a shape. A shadow makes a line of a document higher by what it reaches above and
+below the letters, as it does in Word.
+
 ## Breaks and tabs
 
 `#line_break()` begins a new line within a paragraph, and `#tab()` advances to the
@@ -3113,6 +3129,11 @@ is underlined, #highlight(fill = "#fef08a")[this] highlighted, and
 - The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
   `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
   `false` disables formatting inherited from an enclosing span or style.
+- A `#span` also takes `capitalization`, which is `"upper"`, `"lower"`, `"words"` or
+  `"default"`; `letter_spacing`, a length such as `pt(1)` or `pt(-0.2)`; `opacity`, a
+  percentage; and `shadow = { color, blur, distance, angle, opacity }`. A style takes
+  them in `run`, and a box or a shape in `text`. A shadow makes a line of a document
+  higher by its reach, as in Word.
 - The directives `#strong`, `#emphasis`, `#underline`, `#strike`, `#highlight`,
   `#superscript`, `#subscript`, `#small_caps` and `#code` each take one inline
   body.
@@ -3164,8 +3185,8 @@ document in Word.
 ```
 
 - The `run` table accepts the character formatting of `#span`: `font`, `size`,
-  `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike` and
-  `double_strike`.
+  `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`,
+  `double_strike`, `capitalization`, `letter_spacing`, `opacity` and `shadow`.
 - The `paragraph` table accepts the paragraph formatting of `#paragraph`:
   `alignment`, `spacing` (including `line`), `indent`, `border`, `fill`, `tabs`,
   `keep_with_next`, `keep_together`, `page_break_before` and `widow_control`.
@@ -6394,6 +6415,10 @@ without implying formatting support.
 | `bold`, `italic` | Boolean requests for the corresponding text appearance. |
 | `underline` | Boolean request for an underline. |
 | `small_caps` | Boolean request to display lowercase letters as small capitals. |
+| `capitalization` | `"default"`, `"upper"`, `"lower"` or `"words"`; see [below](#capitals-spacing-opacity-and-shadow). |
+| `letter_spacing` | Length after each letter beside its width, which may be negative. |
+| `opacity` | Percentage from 0 to 100. |
+| `shadow` | Shadow of the letters, with the fields of a [shape](drawings.md#appearance). |
 | `strike`, `double_strike` | Boolean requests for single and double strikethrough. |
 | `properties` | Attribute object whose entries override outer arguments. |
 
@@ -6419,6 +6444,35 @@ This creates an empty span inside an implicit paragraph, with no attributes.
 `preserve_space` retains its supplied value. Boolean true or text equal to `true`
 after trimming surrounding whitespace preserves DOCX line-edge whitespace.
 It does not expand span tabs or change native layout.
+
+## Capitals, spacing, opacity and shadow
+
+`capitalization` states how letters are shown, whatever the source has. `"upper"` shows
+capitals throughout, `"lower"` small letters, and `"words"` a capital at the beginning of
+each word, whose other letters stay. `"default"` ends what is inherited. Each letter
+stands for one, so that `ß` remains. Word and PowerPoint have a setting for capitals
+throughout, and their files keep the letters of the source; the other two are written
+as they are shown.
+
+`letter_spacing` follows every letter, the last one too. Word counts it in twentieths of
+a point.
+
+`opacity` applies to the text, its lines and its shadow. `shadow` has `color`, `blur`,
+`distance`, `angle` and `opacity`. Office scales the shadow of a text by its size; DOCX
+and PPTX undo this, so that the stated distances hold.
+
+Word counts a shadow among the letters. In a document, a line whose spacing is not exact
+is therefore higher by what the shadow reaches above and below them, in every output. On
+a slide it is not.
+
+These four belong to spans, to the `run` of a [style](styles-and-fonts.md) and to the
+`text` of a box or a shape. A paragraph takes them from its style alone.
+
+```mote
+#span(capitalization = "upper", letter_spacing = pt(1.5))[Section one]
+
+#span(size = pt(28), shadow = { blur = pt(4), distance = pt(2), angle = 45, opacity = 40 })[A title]
+```
 
 ## Nesting and precedence
 
@@ -6593,7 +6647,8 @@ Extra fields, including `style` and `properties`, are retained without
 normalization. Border and tab contents are also retained as supplied.
 
 The `run` object accepts `style`, `font`, `size`, `color`, `highlight`, `bold`,
-`italic`, `underline`, `small_caps`, `strike`, and `double_strike`, with the span
+`italic`, `underline`, `small_caps`, `strike`, `double_strike`, `capitalization`,
+`letter_spacing`, `opacity` and `shadow`, with the span
 normalization rules for size, colors, and booleans. Nested font/style values and
 extra fields remain as supplied. It also accepts `fill` and `background` as
 normalized colors.
@@ -8426,7 +8481,9 @@ are retained as metadata without implied output behavior.
 
 The optional `text` object supplies text defaults. It supports `font`, `size`,
 `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`, and
-`double_strike`, using the existing span rules. A numeric nested font name becomes
+`double_strike`, using the existing span rules, and the
+[effects of text](spans.md#capitals-spacing-opacity-and-shadow) `capitalization`,
+`letter_spacing`, `opacity` and `shadow`, which are not those of the frame. A numeric nested font name becomes
 a string. `alignment` accepts left, center, right, or justify;
 `vertical_alignment` accepts top, center, or bottom (`middle` means center).
 `margin` is a map of lengths, normally left, right, top, and bottom.

@@ -54,6 +54,7 @@ pub use styles::{BorderSide, LayoutStyleResolver, ParagraphBorders, ParagraphSty
 pub(crate) use tables::column_widths as table_column_widths;
 mod painting;
 mod paragraphs;
+pub use crate::text_effects::{Capitalization, TextShadow};
 pub use painting::{
     Gradient, GradientArea, LineCap, ListMarker, ListMarkerKind, PageOperation, PaintedPath,
     PathPaint, PathStroke, Rule, RuleRole,
@@ -91,6 +92,10 @@ pub struct TextStyle {
     pub rise: f64,
     pub code: bool,
     pub spacing: Spacing,
+    pub capitalization: Capitalization,
+    /// The opacity from 0 to 255.
+    pub alpha: u8,
+    pub shadow: Option<TextShadow>,
     /// The size in points that the text states, where it is drawn at a lesser size as
     /// a script or in small capitals.
     pub stated_size: Option<f64>,
@@ -122,6 +127,9 @@ impl Default for TextStyle {
             rise: 0.0,
             code: false,
             spacing: Spacing::default(),
+            capitalization: Capitalization::default(),
+            alpha: 255,
+            shadow: None,
             stated_size: None,
             list_marker: false,
         }

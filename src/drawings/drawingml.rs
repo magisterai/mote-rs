@@ -1,5 +1,6 @@
 //! Shared editable shape geometry, fills, shadows and connector strokes.
 use crate::{
+    layout::TextShadow,
     model::Properties,
     properties::{boolean, number, object, text},
 };
@@ -175,6 +176,31 @@ pub(crate) fn shadow(attributes: &Properties) -> Result<String, String> {
     Ok(format!(
         "<a:effectLst><a:outerShdw blurRad=\"{blur}\" dist=\"{distance}\" dir=\"{direction}\" algn=\"tl\" rotWithShape=\"0\"><a:srgbClr val=\"{color}\"><a:alpha val=\"{opacity}\"/></a:srgbClr></a:outerShdw></a:effectLst>"
     ))
+}
+/// An opacity from 0 to 255 in thousandths of a percent.
+pub(crate) fn thousandths(alpha: u8) -> i64 {
+    (f64::from(alpha) / 2.55).round() as i64 * 1000
+}
+/// The shadow of a text on a slide, whose size PowerPoint scales it by.
+pub(crate) fn text_shadow(shadow: &TextShadow, size: f64) -> String {
+    let [blur, distance, direction] = polar(shadow, crate::text_effects::slide_scale(size));
+    format!(
+        "<a:effectLst><a:outerShdw blurRad=\"{blur}\" dist=\"{distance}\" dir=\"{direction}\" algn=\"tl\" rotWithShape=\"0\"><a:srgbClr val=\"{}\"><a:alpha val=\"{}\"/></a:srgbClr></a:outerShdw></a:effectLst>",
+        shadow.color,
+        thousandths(shadow.alpha)
+    )
+}
+/// The blur and the distance of a shadow in drawing units, divided by a scale, and its
+/// direction.
+pub(crate) fn polar(shadow: &TextShadow, scale: f64) -> [i64; 3] {
+    let [across, down] = shadow.offset;
+    let direction = (down.atan2(across).to_degrees() * 60000.0).round() as i64;
+    let units = |points: f64| (points / scale * 12700.0).round() as i64;
+    [
+        units(shadow.blur),
+        units(across.hypot(down)),
+        direction.rem_euclid(21_600_000),
+    ]
 }
 fn length(attributes: &Properties, name: &str, fallback: i64) -> Result<i64, String> {
     attributes

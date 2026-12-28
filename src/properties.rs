@@ -2,7 +2,7 @@
 use crate::model::{Properties, Value};
 
 /// The run formatting that Word does not take from a paragraph.
-pub(crate) const PARAGRAPH_RUN_ATTRIBUTES: [&str; 10] = [
+pub(crate) const PARAGRAPH_RUN_ATTRIBUTES: [&str; 14] = [
     "font",
     "size",
     "color",
@@ -13,6 +13,10 @@ pub(crate) const PARAGRAPH_RUN_ATTRIBUTES: [&str; 10] = [
     "double_strike",
     "small_caps",
     "highlight",
+    "capitalization",
+    "letter_spacing",
+    "opacity",
+    "shadow",
 ];
 
 pub(crate) fn text(properties: &Properties, name: &str) -> String {

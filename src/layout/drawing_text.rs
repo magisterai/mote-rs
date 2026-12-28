@@ -65,7 +65,10 @@ pub(crate) fn within_frame(
         let mut runs = paragraph.runs.clone();
         for run in &mut runs {
             if is_slide(&style) {
-                run.style.spacing = slide_spacing(run.style.measurement.size_points);
+                run.style.spacing = Spacing {
+                    added: run.style.spacing.added,
+                    ..slide_spacing(run.style.measurement.size_points)
+                };
             }
         }
         if matches!(frame, TextFrame::TableCell) {
@@ -268,7 +271,19 @@ pub(crate) fn fit_with_frame(
         clip[1] -= overflow;
         clip[3] += overflow;
     }
-    page.operations.push(PageOperation::PushClip(clip));
+    // The shadow of a letter within the frame may lie beyond it.
+    let runs = paragraphs.iter().flat_map(|paragraph| &paragraph.runs);
+    let reach = runs
+        .filter_map(|run| run.style.shadow.as_ref())
+        .map(|shadow| shadow.blur + shadow.offset[0].hypot(shadow.offset[1]))
+        .fold(0.0, f64::max);
+    let [left, upper, width, height] = clip;
+    page.operations.push(PageOperation::PushClip([
+        left - reach,
+        upper - reach,
+        width + 2.0 * reach,
+        height + 2.0 * reach,
+    ]));
     let origin = top;
     let mut lowest_outline = f64::NEG_INFINITY;
     for (paragraph, original) in planned.into_iter().zip(paragraphs) {
@@ -343,6 +358,7 @@ fn slide_spacing(size: f64) -> Spacing {
     Spacing {
         kerned: size >= LEAST_KERNED_SIZE,
         eighths: true,
+        added: 0,
     }
 }
 

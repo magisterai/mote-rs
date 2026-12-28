@@ -17,6 +17,10 @@ const RUN_PROPERTIES: &[&str] = &[
     "small_caps",
     "strike",
     "double_strike",
+    "capitalization",
+    "letter_spacing",
+    "opacity",
+    "shadow",
 ];
 const PARAGRAPH_PROPERTIES: &[&str] = &[
     "alignment",

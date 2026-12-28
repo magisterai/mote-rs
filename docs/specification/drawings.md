@@ -164,7 +164,9 @@ are retained as metadata without implied output behavior.
 
 The optional `text` object supplies text defaults. It supports `font`, `size`,
 `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`, and
-`double_strike`, using the existing span rules. A numeric nested font name becomes
+`double_strike`, using the existing span rules, and the
+[effects of text](spans.md#capitals-spacing-opacity-and-shadow) `capitalization`,
+`letter_spacing`, `opacity` and `shadow`, which are not those of the frame. A numeric nested font name becomes
 a string. `alignment` accepts left, center, right, or justify;
 `vertical_alignment` accepts top, center, or bottom (`middle` means center).
 `margin` is a map of lengths, normally left, right, top, and bottom.

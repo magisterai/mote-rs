@@ -21,6 +21,10 @@
 - [x] `color` and `highlight`: normalized hexadecimal colors.
 - [x] `bold`, `italic`, `underline`, `small_caps`, `strike`, `double_strike`:
   normalized booleans, preserving omission and explicit false.
+- [x] `capitalization`: `default`, `upper`, `lower` or `words`.
+- [x] `letter_spacing`: length of either sign. `opacity`: percentage from 0 to 100.
+- [x] `shadow`: as that of a [shape](shape.md). The [text-effects](../../tests/office/probes/text-effects.mote)
+  and [powerpoint-text-effects](../../tests/office/probes/powerpoint-text-effects.mote) probes record all four.
 - [x] `properties`: check outer types, merge overrides, then normalize designated
   fields using the shared precedence rules.
 - [x] `preserve_space`: retain the supplied value; Boolean true or trimmed text

@@ -126,6 +126,7 @@ pub fn emit_with_options(
     }
     let filled = crate::contents::resolve(document, &pages, crate::contents::Unplaced::Awaited);
     let document = &*filled.document;
+    let document = &*crate::text_effects::resolved(document, true);
     let (document, contained) = crate::containment::contained(document);
     let document = &*document;
     let fonts = options.fonts;

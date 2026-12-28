@@ -2,6 +2,7 @@
 mod fonts;
 mod pdf;
 mod png;
+mod shadows;
 mod support;
 pub use pdf::{PdfOptions, paint_pdf, paint_pdf_with_options};
 pub use png::{PngOptions, RasterPage, paint_png};
@@ -105,6 +106,7 @@ fn plan_filled(
     source_name: Option<&OsStr>,
     fonts: Option<&dyn FontResolver>,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+    let document = &*crate::text_effects::resolved(document, false);
     let (document, contained) = crate::containment::contained(document);
     let document = &*document;
     let mut measurer = TextMeasurer::new(document, resolver, source_name);

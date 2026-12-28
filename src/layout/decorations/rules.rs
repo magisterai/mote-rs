@@ -83,6 +83,7 @@ pub(super) fn underlines(line: &[Ruled<'_>], office: Office) -> Vec<TextDecorati
                 if (stretch.end - fragment.x).abs() < 0.001
                     && (stretch.first.baseline - ruled.baseline).abs() < 0.001
                     && color(stretch.first.fragment) == color(fragment)
+                    && stretch.first.fragment.style.alpha == fragment.style.alpha
                     && stretch.first.fragment.style.underline_style == style.underline_style =>
             {
                 stretch.end = end;
@@ -140,6 +141,7 @@ impl Step {
             y: stretch.first.baseline + (self.top + self.thickness / 2.0) * unit,
             width: self.thickness * unit,
             color: color(stretch.first.fragment),
+            alpha: stretch.first.fragment.style.alpha,
             dash: self.dash.into_iter().map(|length| length * unit).collect(),
             wave: self.wave.map(|wave| Wave {
                 half_length: wave.half_length * unit,
@@ -232,6 +234,7 @@ pub(super) fn strikes(ruled: &Ruled<'_>, office: Office) -> Vec<TextDecoration> 
             y: fragment.baseline + (top + thickness / 2.0) * unit,
             width: thickness * unit,
             color: text_color(fragment),
+            alpha: fragment.style.alpha,
             dash: Vec::new(),
             wave: None,
         })

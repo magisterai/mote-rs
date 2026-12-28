@@ -1,5 +1,5 @@
 use super::{
-    LayoutError, LineOptions, LineSpacing, TextFragment, TextLine, TextRun,
+    Capitalization, LayoutError, LineOptions, LineSpacing, TextFragment, TextLine, TextRun,
     decorations::{Band, Ruled},
     placement, reductions, slide_lines, wrapping,
 };
@@ -65,6 +65,9 @@ pub fn plan_text(
         }
         typeset(run, measurer, options.word_exact_baseline);
         reductions::reduce_script(&mut run.style, slide, measurer)?;
+        if run.style.capitalization == Capitalization::Upper && run.formula.is_none() {
+            run.text = crate::casing::convert(&run.text, true);
+        }
     }
     let runs = small_caps(&runs, slide);
     let wrapped = wrapping::wrap(&runs, options, measurer)?;
@@ -111,8 +114,13 @@ pub fn plan_text(
                 continue;
             }
             ordinary_size = ordinary_size.max(run.style.full_size());
-            ascent = ascent.max(run.style.word_ascent());
-            descent = descent.max(run.style.word_descent());
+            // A shadow is a part of the letters for Word.
+            let [above, below] = match &run.style.shadow {
+                Some(shadow) if options.word_exact_baseline => shadow.reach(),
+                _ => [0.0; 2],
+            };
+            ascent = ascent.max(run.style.word_ascent() + above);
+            descent = descent.max(run.style.word_descent() + below);
             if !matches!(options.spacing, LineSpacing::Exact(_)) {
                 height = height.max(options.spacing.height(&run.style));
             }

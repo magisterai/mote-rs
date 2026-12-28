@@ -14,6 +14,10 @@ const RUN: &[&str] = &[
     "strike",
     "double_strike",
     "small_caps",
+    "capitalization",
+    "letter_spacing",
+    "opacity",
+    "shadow",
 ];
 const PARAGRAPH: &[&str] = &[
     "style",

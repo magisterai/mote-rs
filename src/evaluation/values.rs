@@ -79,6 +79,32 @@ pub(super) fn normalize_measure(
     normalize_length(value, span, property)
 }
 
+/// Normalizes a length of either sign.
+pub(super) fn signed_measure(
+    value: Value,
+    span: Span,
+    property: &str,
+) -> Result<Value, Diagnostic> {
+    let magnitude = match &value {
+        Value::Length { value, unit } if *value < 0.0 => Value::Length {
+            value: -value,
+            unit: *unit,
+        },
+        Value::Number(number) if *number < 0.0 => Value::Number(-number),
+        Value::String(text) if text.trim_start().starts_with('-') => {
+            Value::String(text.trim_start()[1..].into())
+        }
+        _ => return normalize_measure(value, span, property),
+    };
+    match normalize_measure(magnitude, span, property)? {
+        Value::Length { value, unit } => Ok(Value::Length {
+            value: -value,
+            unit,
+        }),
+        _ => unreachable!("a measure is a length"),
+    }
+}
+
 /// The places of the tab stops of a paragraph, in any of their forms.
 pub(super) fn validate_tabs(value: &Value, span: Span) -> Result<(), Diagnostic> {
     match value {

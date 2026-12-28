@@ -69,6 +69,22 @@ The `#span` arguments are `font`, `size`, `color`, `highlight`, `bold`,
 `italic`, `underline`, `small_caps`, `strike` and `double_strike`. An explicit
 `false` turns off formatting inherited from a style.
 
+A span can also change the letters that it shows, set them apart, let what lies behind
+them through and give them a shadow:
+
+```mote
+#span(capitalization = "upper", letter_spacing = pt(1.5))[Section one]
+
+#span(size = pt(26), color = "#1d4ed8", shadow = { blur = pt(4), distance = pt(2), angle = 45, opacity = 40 })[A title with a shadow]
+
+#span(size = pt(26), opacity = 40)[Faint]
+```
+
+`capitalization` is `"upper"`, `"lower"`, `"words"` for a capital at each word, or
+`"default"`. The same arguments stand in the `run` of a style and in the `text` of a box
+or a shape. A shadow makes a line of a document higher by what it reaches above and
+below the letters, as it does in Word.
+
 ## Breaks and tabs
 
 `#line_break()` begins a new line within a paragraph, and `#tab()` advances to the

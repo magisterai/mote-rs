@@ -66,6 +66,10 @@ without implying formatting support.</p>
 <tr><td><code>bold</code>, <code>italic</code></td><td>Boolean requests for the corresponding text appearance.</td></tr>
 <tr><td><code>underline</code></td><td>Boolean request for an underline.</td></tr>
 <tr><td><code>small_caps</code></td><td>Boolean request to display lowercase letters as small capitals.</td></tr>
+<tr><td><code>capitalization</code></td><td><code>"default"</code>, <code>"upper"</code>, <code>"lower"</code> or <code>"words"</code>; see <a href="#capitals-spacing-opacity-and-shadow">below</a>.</td></tr>
+<tr><td><code>letter_spacing</code></td><td>Length after each letter beside its width, which may be negative.</td></tr>
+<tr><td><code>opacity</code></td><td>Percentage from 0 to 100.</td></tr>
+<tr><td><code>shadow</code></td><td>Shadow of the letters, with the fields of a <a href="drawings.html#appearance">shape</a>.</td></tr>
 <tr><td><code>strike</code>, <code>double_strike</code></td><td>Boolean requests for single and double strikethrough.</td></tr>
 <tr><td><code>properties</code></td><td>Attribute object whose entries override outer arguments.</td></tr>
 </tbody></table>
@@ -83,6 +87,26 @@ node or surrounding content during evaluation.</p>
 <p><code>preserve_space</code> retains its supplied value. Boolean true or text equal to <code>true</code>
 after trimming surrounding whitespace preserves DOCX line-edge whitespace.
 It does not expand span tabs or change native layout.</p>
+<h2 id="capitals-spacing-opacity-and-shadow">Capitals, spacing, opacity and shadow<a class="anchor" href="#capitals-spacing-opacity-and-shadow" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p><code>capitalization</code> states how letters are shown, whatever the source has. <code>"upper"</code> shows
+capitals throughout, <code>"lower"</code> small letters, and <code>"words"</code> a capital at the beginning of
+each word, whose other letters stay. <code>"default"</code> ends what is inherited. Each letter
+stands for one, so that <code>ß</code> remains. Word and PowerPoint have a setting for capitals
+throughout, and their files keep the letters of the source; the other two are written
+as they are shown.</p>
+<p><code>letter_spacing</code> follows every letter, the last one too. Word counts it in twentieths of
+a point.</p>
+<p><code>opacity</code> applies to the text, its lines and its shadow. <code>shadow</code> has <code>color</code>, <code>blur</code>,
+<code>distance</code>, <code>angle</code> and <code>opacity</code>. Office scales the shadow of a text by its size; DOCX
+and PPTX undo this, so that the stated distances hold.</p>
+<p>Word counts a shadow among the letters. In a document, a line whose spacing is not exact
+is therefore higher by what the shadow reaches above and below them, in every output. On
+a slide it is not.</p>
+<p>These four belong to spans, to the <code>run</code> of a <a href="styles-and-fonts.html">style</a> and to the
+<code>text</code> of a box or a shape. A paragraph takes them from its style alone.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#span</span>(<span class="token-property">capitalization</span> = <span class="token-string">&quot;upper&quot;</span>, <span class="token-property">letter_spacing</span> = pt(<span class="token-number">1.5</span>))[Section one]
+
+<span class="token-directive">#span</span>(<span class="token-property">size</span> = pt(<span class="token-number">28</span>), <span class="token-property">shadow</span> = { <span class="token-property">blur</span> = pt(<span class="token-number">4</span>), <span class="token-property">distance</span> = pt(<span class="token-number">2</span>), <span class="token-property">angle</span> = <span class="token-number">45</span>, <span class="token-property">opacity</span> = <span class="token-number">40</span> })[A title]</code></pre></div>
 <h2 id="nesting-and-precedence">Nesting and precedence<a class="anchor" href="#nesting-and-precedence" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Evaluation retains each span's own attributes and child structure. Resolving
 formatting later starts with inherited text properties, applies a named style,
@@ -107,7 +131,7 @@ separately in the <a href="https://github.com/magisterai/mote-rs/blob/master/doc
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="formatting-attributes.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Formatting attributes</span></a><a class="pager-next" href="styles-and-fonts.html"><span class="pager-label">Next</span><span class="pager-title">Styles and fonts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/spans.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#attributes">Attributes</a></li><li class="toc-level-2"><a href="#nesting-and-precedence">Nesting and precedence</a></li><li class="toc-level-2"><a href="#invalid-uses">Invalid uses</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#attributes">Attributes</a></li><li class="toc-level-2"><a href="#capitals-spacing-opacity-and-shadow">Capitals, spacing, opacity and shadow</a></li><li class="toc-level-2"><a href="#nesting-and-precedence">Nesting and precedence</a></li><li class="toc-level-2"><a href="#invalid-uses">Invalid uses</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -144,6 +168,10 @@ without implying formatting support.
 | `bold`, `italic` | Boolean requests for the corresponding text appearance. |
 | `underline` | Boolean request for an underline. |
 | `small_caps` | Boolean request to display lowercase letters as small capitals. |
+| `capitalization` | `"default"`, `"upper"`, `"lower"` or `"words"`; see [below](#capitals-spacing-opacity-and-shadow). |
+| `letter_spacing` | Length after each letter beside its width, which may be negative. |
+| `opacity` | Percentage from 0 to 100. |
+| `shadow` | Shadow of the letters, with the fields of a [shape](drawings.md#appearance). |
 | `strike`, `double_strike` | Boolean requests for single and double strikethrough. |
 | `properties` | Attribute object whose entries override outer arguments. |
 
@@ -169,6 +197,35 @@ This creates an empty span inside an implicit paragraph, with no attributes.
 `preserve_space` retains its supplied value. Boolean true or text equal to `true`
 after trimming surrounding whitespace preserves DOCX line-edge whitespace.
 It does not expand span tabs or change native layout.
+
+## Capitals, spacing, opacity and shadow
+
+`capitalization` states how letters are shown, whatever the source has. `"upper"` shows
+capitals throughout, `"lower"` small letters, and `"words"` a capital at the beginning of
+each word, whose other letters stay. `"default"` ends what is inherited. Each letter
+stands for one, so that `ß` remains. Word and PowerPoint have a setting for capitals
+throughout, and their files keep the letters of the source; the other two are written
+as they are shown.
+
+`letter_spacing` follows every letter, the last one too. Word counts it in twentieths of
+a point.
+
+`opacity` applies to the text, its lines and its shadow. `shadow` has `color`, `blur`,
+`distance`, `angle` and `opacity`. Office scales the shadow of a text by its size; DOCX
+and PPTX undo this, so that the stated distances hold.
+
+Word counts a shadow among the letters. In a document, a line whose spacing is not exact
+is therefore higher by what the shadow reaches above and below them, in every output. On
+a slide it is not.
+
+These four belong to spans, to the `run` of a [style](styles-and-fonts.md) and to the
+`text` of a box or a shape. A paragraph takes them from its style alone.
+
+```mote
+#span(capitalization = "upper", letter_spacing = pt(1.5))[Section one]
+
+#span(size = pt(28), shadow = { blur = pt(4), distance = pt(2), angle = 45, opacity = 40 })[A title]
+```
 
 ## Nesting and precedence
 

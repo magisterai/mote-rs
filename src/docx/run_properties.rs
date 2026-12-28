@@ -1,5 +1,10 @@
 use super::{Error, check_attributes, fonts, styles::Styles, values, xml};
-use crate::model::{Element, ElementKind, Properties, Value};
+use crate::{
+    drawings::drawingml::{polar, thousandths},
+    layout::TextStyle,
+    model::{Element, ElementKind, Properties, Value},
+    text_effects,
+};
 
 pub(super) const ATTRIBUTES: &[&str] = &[
     "font",
@@ -12,6 +17,10 @@ pub(super) const ATTRIBUTES: &[&str] = &[
     "small_caps",
     "strike",
     "double_strike",
+    "capitalization",
+    "letter_spacing",
+    "opacity",
+    "shadow",
 ];
 
 #[derive(Clone, Default)]
@@ -32,6 +41,7 @@ impl RunFormatting {
             ElementKind::Span => {
                 let mut supported = ATTRIBUTES.to_vec();
                 supported.extend(["style", "preserve_space"]);
+                supported.extend([text_effects::SIZE, text_effects::COLOR]);
                 check_attributes(&element.attributes, &supported, "span");
                 if let Some(name) = element
                     .attributes
@@ -46,7 +56,9 @@ impl RunFormatting {
                         .attributes
                         .iter()
                         .filter(|(name, value)| {
-                            ATTRIBUTES.contains(&name.as_str())
+                            (ATTRIBUTES.contains(&name.as_str())
+                                || [text_effects::SIZE, text_effects::COLOR]
+                                    .contains(&name.as_str()))
                                 && !(name.as_str() == "font" && value.to_text().is_empty())
                         })
                         .map(|(name, value)| (name.clone(), value.clone())),
@@ -173,7 +185,11 @@ impl RunFormatting {
         {
             self.properties.remove("font");
         }
-        for property in ["size", "color", "underline"] {
+        for property in ["size", "color", "underline"]
+            .iter()
+            .chain(&text_effects::ATTRIBUTES)
+            .copied()
+        {
             if supplied.contains_key(property) {
                 self.properties.remove(property);
             }
@@ -215,6 +231,7 @@ impl RunFormatting {
         if declaration {
             supported.extend_from_slice(&["fill", "background"]);
         }
+        supported.extend([text_effects::SIZE, text_effects::COLOR]);
         check_attributes(&self.properties, &supported, "run");
         let mut result = String::new();
         if let Some(name) = &self.character_style {
@@ -223,14 +240,20 @@ impl RunFormatting {
         if let Some(name) = self.properties.get("font") {
             result.push_str(&fonts::run_fonts(styles.document, &name.to_text())?);
         }
+        let mut toggled = self.properties.clone();
+        if let Some(capitalization) = toggled.get("capitalization") {
+            let is_upper = capitalization.to_text() == "upper";
+            toggled.insert("capitalization".into(), Value::Boolean(is_upper));
+        }
         for (name, word_names) in [
             ("bold", &["b", "bCs"][..]),
             ("italic", &["i", "iCs"][..]),
+            ("capitalization", &["caps"][..]),
             ("small_caps", &["smallCaps"][..]),
             ("strike", &["strike"][..]),
             ("double_strike", &["dstrike"][..]),
         ] {
-            if let Some(value) = self.properties.get(name) {
+            if let Some(value) = toggled.get(name) {
                 let enabled = values::boolean(value)?;
                 for word_name in word_names {
                     result.push_str(&if enabled {
@@ -243,6 +266,12 @@ impl RunFormatting {
         }
         if let Some(color) = self.properties.get("color") {
             result.push_str(&format!("<w:color w:val=\"{}\"/>", values::color(color)?));
+        }
+        if let Some(units) =
+            crate::drawings::length_in_drawing_units(self.properties.get("letter_spacing"))
+        {
+            let twips = (units as f64 / 635.0).round();
+            result.push_str(&format!("<w:spacing w:val=\"{twips}\"/>"));
         }
         if declaration {
             for name in ["fill", "background", "highlight"] {
@@ -287,8 +316,58 @@ impl RunFormatting {
         if !declaration && let Some(highlight) = self.properties.get("highlight") {
             result.push_str(&shading(highlight)?);
         }
+        let mut style = TextStyle::default();
+        text_effects::apply(&mut style, &self.properties, true);
+        let known = |known: &str, stated: &str| {
+            let value = self.properties.get(known);
+            value.or_else(|| self.properties.get(stated)).cloned()
+        };
+        if let Some(size) =
+            crate::drawings::length_in_drawing_units(known(text_effects::SIZE, "size").as_ref())
+        {
+            style.measurement.size_points = size as f64 / 12700.0;
+        }
+        style.color = known(text_effects::COLOR, "color")
+            .map(|color| values::color(&color))
+            .transpose()?
+            .unwrap_or_else(|| "000000".into());
+        result.push_str(&effects(&style));
         Ok(result)
     }
+}
+
+/// The opacity and the shadow of a text, of which Word states the transparency. Word
+/// scales a shadow by the size of its text, which the values written undo.
+pub(super) fn effects(style: &TextStyle) -> String {
+    let transparency = |alpha: u8| 100_000 - thousandths(alpha);
+    let mut output = String::new();
+    if let Some(shadow) = &style.shadow {
+        let scale = text_effects::word_scale(style.full_size());
+        let [blur, distance, direction] = polar(shadow, scale);
+        output.push_str(&format!(
+            concat!(
+                r#"<w14:shadow w14:blurRad="{}" w14:dist="{}" w14:dir="{}" w14:sx="100000" "#,
+                r#"w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">"#,
+                r#"<w14:srgbClr w14:val="{}"><w14:alpha w14:val="{}"/></w14:srgbClr></w14:shadow>"#
+            ),
+            blur,
+            distance,
+            direction,
+            shadow.color,
+            transparency(shadow.alpha)
+        ));
+    }
+    if style.alpha < 255 {
+        output.push_str(&format!(
+            concat!(
+                r#"<w14:textFill><w14:solidFill><w14:srgbClr w14:val="{}">"#,
+                r#"<w14:alpha w14:val="{}"/></w14:srgbClr></w14:solidFill></w14:textFill>"#
+            ),
+            style.color,
+            transparency(style.alpha)
+        ));
+    }
+    output
 }
 
 fn shading(color: &Value) -> Result<String, Error> {

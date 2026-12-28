@@ -1,7 +1,8 @@
 use super::{Error, escape, package::Relationship};
 use crate::{
+    drawings::drawingml::thousandths,
     drawings::paragraphs::DrawingParagraph,
-    layout::{LineSpacing, TabAlignment, TextRun, TextStyle},
+    layout::{Capitalization, LineSpacing, TabAlignment, TextRun, TextStyle},
     measurement::FontVariant,
     model::{Content, Document, Properties},
     presentation::font_name,
@@ -259,8 +260,13 @@ fn run_xml(
     if style.superscript {
         output.push_str(" baseline=\"30000\"");
     }
-    if style.small_caps {
+    if style.capitalization == Capitalization::Upper {
+        output.push_str(" cap=\"all\"");
+    } else if style.small_caps {
         output.push_str(" cap=\"small\"");
+    }
+    if style.spacing.added != 0 {
+        output.push_str(&format!(" spc=\"{}\"", style.spacing.added / 10));
     }
     if style.measurement.size_points > 0.0 {
         output.push_str(&format!(
@@ -271,15 +277,26 @@ fn run_xml(
     output.push('>');
     let mut children = OrderedChildren::new(DRAWING_RUN_PROPERTIES);
     if !style.color.is_empty() {
-        children.push(format!(
-            "<a:solidFill><a:srgbClr val=\"{}\"/></a:solidFill>",
-            escape(&style.color)?
-        ));
+        let color = escape(&style.color)?;
+        let color = match style.alpha {
+            255 => format!("<a:srgbClr val=\"{color}\"/>"),
+            alpha => format!(
+                "<a:srgbClr val=\"{color}\"><a:alpha val=\"{}\"/></a:srgbClr>",
+                thousandths(alpha)
+            ),
+        };
+        children.push(format!("<a:solidFill>{color}</a:solidFill>"));
     }
     if style.underline && !style.underline_color.is_empty() {
         children.push(format!(
             "<a:uFill><a:solidFill><a:srgbClr val=\"{}\"/></a:solidFill></a:uFill>",
             escape(&style.underline_color)?
+        ));
+    }
+    if let Some(shadow) = &style.shadow {
+        children.push(crate::drawings::drawingml::text_shadow(
+            shadow,
+            shadow_size(style),
         ));
     }
     if let Some(color) = &style.highlight {
@@ -314,4 +331,12 @@ fn run_xml(
     output.push_str("</a:t>");
     output.push_str(end);
     Ok(output)
+}
+
+/// The size of a text for its shadow, where the text may leave it to the deck.
+fn shadow_size(style: &TextStyle) -> f64 {
+    match style.full_size() {
+        0.0 => 18.0,
+        size => size,
+    }
 }

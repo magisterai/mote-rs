@@ -339,20 +339,24 @@
     },
     {
       "example": "spans/3",
-      "model": "nested-span-overrides"
+      "model": "span-effects"
     },
     {
       "example": "spans/4",
+      "model": "nested-span-overrides"
+    },
+    {
+      "example": "spans/5",
       "invalid": "A span requires an inline body.",
       "diagnostic": "span requires one content body"
     },
     {
-      "example": "spans/5",
+      "example": "spans/6",
       "invalid": "A span cannot contain a paragraph block.",
       "diagnostic": "inline content cannot contain a block element"
     },
     {
-      "example": "spans/6",
+      "example": "spans/7",
       "invalid": "The span underline attribute is a boolean, not an underline-style name.",
       "diagnostic": "underline must be a boolean"
     },
@@ -6640,6 +6644,148 @@
               },
               "category": "block",
               "kind": "shape"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "span-effects": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "capitalization": "upper",
+                "letter_spacing": {
+                  "text": "1.5pt",
+                  "unit": "pt",
+                  "value": 1.5
+                }
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Section one"
+                }
+              ],
+              "kind": "span"
+            }
+          ],
+          "kind": "paragraph"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "shadow": {
+                  "angle": "45",
+                  "blur": {
+                    "text": "4pt",
+                    "unit": "pt",
+                    "value": 4.0
+                  },
+                  "distance": {
+                    "text": "2pt",
+                    "unit": "pt",
+                    "value": 2.0
+                  },
+                  "opacity": "40"
+                },
+                "size": {
+                  "text": "28pt",
+                  "unit": "pt",
+                  "value": 28.0
+                }
+              },
+              "category": "inline",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "A title"
+                }
+              ],
+              "kind": "span"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "capitalization": "upper",
+                    "letter_spacing": {
+                      "text": "1.5pt",
+                      "unit": "pt",
+                      "value": 1.5
+                    }
+                  },
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Section one"
+                    }
+                  ],
+                  "kind": "span"
+                }
+              ],
+              "kind": "paragraph"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "shadow": {
+                      "angle": "45",
+                      "blur": {
+                        "text": "4pt",
+                        "unit": "pt",
+                        "value": 4.0
+                      },
+                      "distance": {
+                        "text": "2pt",
+                        "unit": "pt",
+                        "value": 2.0
+                      },
+                      "opacity": "40"
+                    },
+                    "size": {
+                      "text": "28pt",
+                      "unit": "pt",
+                      "value": 28.0
+                    }
+                  },
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "A title"
+                    }
+                  ],
+                  "kind": "span"
+                }
+              ],
+              "kind": "paragraph"
             }
           ],
           "footer_properties": {},

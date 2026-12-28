@@ -345,6 +345,10 @@ fn validate_named_argument(
                 "bold" | "italic" | "underline" | "small_caps" | "strike" | "double_strike" => {
                     Some(ArgumentType::Boolean)
                 }
+                "capitalization" => Some(ArgumentType::String),
+                "letter_spacing" => Some(ArgumentType::Length),
+                "opacity" => Some(ArgumentType::NumberOrString),
+                "shadow" => Some(ArgumentType::Object),
                 _ => None,
             },
             Underline | Strike | Highlight | SmallCaps | Subscript | Superscript => match name {
@@ -546,6 +550,12 @@ pub(super) fn normalize_attribute(
             "bold" | "italic" | "underline" | "small_caps" | "strike" | "double_strike" => {
                 normalize_boolean(value, span, name)
             }
+            "capitalization" => {
+                normalize_enum(value, span, name, &crate::text_effects::CAPITALIZATIONS)
+            }
+            "letter_spacing" => signed_measure(value, span, name),
+            "opacity" => super::drawings::opacity(value, span),
+            "shadow" => super::drawings::shadow(value, span),
             _ => Ok(value),
         },
         List | OrderedList | ListItem => match name {

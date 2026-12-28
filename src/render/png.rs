@@ -5,11 +5,11 @@ mod paths;
 mod rotation;
 mod sheets;
 mod strokes;
-use super::{RenderError, Rendered, color, fonts::RasterFonts, validate_plan};
+use super::{RenderError, Rendered, color, fonts::RasterFonts, shadows, validate_plan};
 use crate::{
     layout::{
         DocumentTextPlan, HighlightRectangle, ListMarker, ListMarkerKind, PageOperation, Rule,
-        TextLine,
+        TextFragment, TextLine,
     },
     measurement::glyphs,
 };
@@ -236,13 +236,17 @@ pub fn paint_png(
         warnings: warnings.into_iter().collect(),
     })
 }
-fn paint(color_value: &str, antialias: bool) -> Result<Paint<'static>, RenderError> {
+pub(super) fn paint(
+    color_value: &str,
+    alpha: u8,
+    antialias: bool,
+) -> Result<Paint<'static>, RenderError> {
     let [red, green, blue] = color(color_value)?;
     let mut paint = Paint {
         anti_alias: antialias,
         ..Default::default()
     };
-    paint.set_color_rgba8(red, green, blue, 255);
+    paint.set_color_rgba8(red, green, blue, alpha);
     Ok(paint)
 }
 struct Outline {
@@ -344,57 +348,25 @@ fn paint_line(
     for rectangle in &line.highlights {
         fill_rectangle(pixels, rectangle, scale, clip)?;
     }
+    for (shadow, fragments) in shadows::shaded(&line.fragments) {
+        if let Some(shade) = shadows::paint(shadow, fragments, scale, fonts)? {
+            images::lay(pixels, &shade.picture, shade.corner, clip);
+        }
+    }
     for fragment in &line.fragments {
         if let Some(formula) = &fragment.formula {
             paint_formula(pixels, fragment, formula, scale, fonts, clip)?;
             continue;
         }
-        let selected = fonts.resolve(&fragment.font)?;
-        if selected.fallback {
+        if fonts.resolve(&fragment.font)?.fallback {
             warnings.insert(format!(
                 "PNG uses a bundled outline fallback for {} {}",
                 fragment.font.family,
                 fragment.font.variant.as_text()
             ));
         }
-        let face = Face::parse(&selected.bytes, selected.face_index)
-            .map_err(|_| RenderError::Invalid("invalid PNG font".into()))?;
-        let size = fragment.style.measurement.size_points * scale;
-        let outline_scale = (size * 64.0).round() / 64.0 / f64::from(face.units_per_em());
-        let baseline = (fragment.baseline * scale).round();
-        let origin = fragment.x * scale;
-        let brush = paint(&fragment.style.color, true)?;
-        let synthetic_bold = fragment.synthetic_bold();
-        for placement in glyphs::placements(&face, &fragment.text, size, scale, fragment.spacing)? {
-            let mut outline = Outline {
-                path: PathBuilder::new(),
-                scale: outline_scale,
-                origin: origin + placement.offset,
-                baseline,
-            };
-            face.outline_glyph(placement.glyph, &mut outline);
-            if let Some(path) = outline.path.finish() {
-                pixels.fill_path(
-                    &path,
-                    &brush,
-                    FillRule::Winding,
-                    Transform::identity(),
-                    clip,
-                );
-                if let Some(width) = synthetic_bold {
-                    pixels.stroke_path(
-                        &path,
-                        &brush,
-                        &tiny_skia::Stroke {
-                            width: (width * scale) as f32,
-                            ..Default::default()
-                        },
-                        Transform::identity(),
-                        clip,
-                    );
-                }
-            }
-        }
+        let brush = paint(&fragment.style.color, fragment.style.alpha, true)?;
+        paint_glyphs(pixels, fragment, [0.0; 2], scale, fonts, &brush, clip)?;
     }
     for decoration in &line.decorations {
         if decoration.wave.is_some() {
@@ -404,6 +376,10 @@ fn paint_line(
                 scale,
                 clip,
             )?;
+            continue;
+        }
+        if decoration.alpha < 255 {
+            paths::draw(pixels, &decoration.faint_line(), scale, clip)?;
             continue;
         }
         strokes::paint(
@@ -420,6 +396,48 @@ fn paint_line(
             scale,
             clip,
         )?;
+    }
+    Ok(())
+}
+
+/// Paints the letters of a fragment, moved by an offset in pixels.
+pub(super) fn paint_glyphs(
+    pixels: &mut Pixmap,
+    fragment: &TextFragment,
+    offset: [f64; 2],
+    scale: f64,
+    fonts: &mut RasterFonts,
+    brush: &Paint<'_>,
+    clip: Option<&tiny_skia::Mask>,
+) -> Result<(), RenderError> {
+    let selected = fonts.resolve(&fragment.font)?;
+    let face = Face::parse(&selected.bytes, selected.face_index)
+        .map_err(|_| RenderError::Invalid("invalid PNG font".into()))?;
+    let size = fragment.style.measurement.size_points * scale;
+    let outline_scale = (size * 64.0).round() / 64.0 / f64::from(face.units_per_em());
+    let baseline = (fragment.baseline * scale).round() + offset[1];
+    let origin = fragment.x * scale + offset[0];
+    let synthetic_bold = fragment.synthetic_bold();
+    for placement in glyphs::placements(&face, &fragment.text, size, scale, fragment.spacing)? {
+        let mut outline = Outline {
+            path: PathBuilder::new(),
+            scale: outline_scale,
+            origin: origin + placement.offset,
+            baseline,
+        };
+        face.outline_glyph(placement.glyph, &mut outline);
+        let Some(path) = outline.path.finish() else {
+            continue;
+        };
+        let identity = Transform::identity();
+        pixels.fill_path(&path, brush, FillRule::Winding, identity, clip);
+        if let Some(width) = synthetic_bold {
+            let stroke = tiny_skia::Stroke {
+                width: (width * scale) as f32,
+                ..Default::default()
+            };
+            pixels.stroke_path(&path, brush, &stroke, identity, clip);
+        }
     }
     Ok(())
 }
@@ -448,7 +466,7 @@ fn paint_formula(
         .map(|(bytes, index)| Face::parse(bytes, *index))
         .transpose()
         .map_err(invalid)?;
-    let brush = paint(&fragment.style.color, true)?;
+    let brush = paint(&fragment.style.color, 255, true)?;
     for glyph in &formula.glyphs {
         let face = match &text_face {
             Some(text_face) if glyph.in_text_font => text_face,
@@ -510,7 +528,7 @@ fn fill_rectangle(
     if let Some(bounds) = tiny_skia::Rect::from_ltrb(left, top, right, bottom) {
         pixels.fill_rect(
             bounds,
-            &paint(&rectangle.color, false)?,
+            &paint(&rectangle.color, 255, false)?,
             Transform::identity(),
             clip,
         );
@@ -556,7 +574,7 @@ fn paint_rule(
         {
             pixels.fill_rect(
                 bounds,
-                &paint(&rule.color, false)?,
+                &paint(&rule.color, 255, false)?,
                 Transform::identity(),
                 clip,
             );
@@ -624,7 +642,7 @@ fn paint_rule(
         if let Some(path) = path.finish() {
             pixels.stroke_path(
                 &path,
-                &paint(&rule.color, true)?,
+                &paint(&rule.color, 255, true)?,
                 &tiny_skia::Stroke {
                     width: (rule.width * scale).max(1.0) as f32,
                     line_cap: tiny_skia::LineCap::Round,
@@ -667,7 +685,7 @@ fn paint_marker(
             ) {
                 pixels.fill_path(
                     &path,
-                    &paint(&marker.color, true)?,
+                    &paint(&marker.color, 255, true)?,
                     FillRule::Winding,
                     Transform::identity(),
                     clip,
@@ -689,7 +707,7 @@ fn paint_marker(
     if let Some(path) = path.finish() {
         pixels.fill_path(
             &path,
-            &paint(&marker.color, true)?,
+            &paint(&marker.color, 255, true)?,
             FillRule::EvenOdd,
             Transform::identity(),
             clip,

@@ -91,6 +91,17 @@ fn vertical_alignment(value: Value, span: Span) -> Result<Value, Diagnostic> {
         &["top", "center", "bottom"],
     )
 }
+/// A share in percent, of which text and its shadow have one.
+pub(super) fn opacity(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let value = percent(value);
+    match value.to_text().parse::<f64>() {
+        Ok(percent) if (0.0..=100.0).contains(&percent) => Ok(value),
+        _ => Err(Diagnostic::new(
+            span,
+            "opacity must be a percentage from 0 to 100",
+        )),
+    }
+}
 fn percent(value: Value) -> Value {
     Value::String(value.to_text().trim().trim_end_matches('%').trim().into())
 }
@@ -144,27 +155,6 @@ fn corner(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
         fields.insert(name.into(), value);
     }
     Ok(())
-}
-/// Normalizes a length of either sign.
-fn signed_measure(value: Value, span: Span, property: &str) -> Result<Value, Diagnostic> {
-    let magnitude = match &value {
-        Value::Length { value, unit } if *value < 0.0 => Value::Length {
-            value: -value,
-            unit: *unit,
-        },
-        Value::Number(number) if *number < 0.0 => Value::Number(-number),
-        Value::String(text) if text.trim_start().starts_with('-') => {
-            Value::String(text.trim_start()[1..].into())
-        }
-        _ => return normalize_measure(value, span, property),
-    };
-    match normalize_measure(magnitude, span, property)? {
-        Value::Length { value, unit } => Ok(Value::Length {
-            value: -value,
-            unit,
-        }),
-        _ => unreachable!("a measure is a length"),
-    }
 }
 /// Normalizes the position of a group, of which every member is optional.
 pub(super) fn group_position(value: Value, span: Span) -> Result<Value, Diagnostic> {
@@ -249,7 +239,7 @@ fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {
     }
     Ok(Value::Object(fields))
 }
-fn shadow(value: Value, span: Span) -> Result<Value, Diagnostic> {
+pub(super) fn shadow(value: Value, span: Span) -> Result<Value, Diagnostic> {
     require_object(value, span, "shadow")?
         .into_iter()
         .map(|(name, value)| {

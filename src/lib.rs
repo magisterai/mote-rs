@@ -33,6 +33,7 @@ mod containment;
 mod contents;
 mod numbering;
 mod references;
+mod text_effects;
 
 /// Parse and evaluate with a selected resolver and optional logical source name.
 /// Resource requests are cached for this compilation. Custom failures never

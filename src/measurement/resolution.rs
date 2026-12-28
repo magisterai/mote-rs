@@ -181,6 +181,9 @@ impl<'source> TextMeasurer<'source> {
             Some(bytes) => OpenTypeFont::parse(bytes)?.measure(text, style.size_points, spacing)?,
             None => font.core.measure(text, style.size_points, style.variant)?,
         };
+        let added = spacing.within(&measurement.prepared_text);
+        measurement.layout_width += added;
+        measurement.paint_width += added;
         if let Some(rules) = FontRules::of_office(
             &style.font,
             style.variant,

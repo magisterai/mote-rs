@@ -418,7 +418,7 @@ impl<'document> LayoutStyleResolver<'document> {
             }
         }
     }
-    pub(super) fn apply_run(&self, style: &mut TextStyle, properties: &Properties) {
+    pub(crate) fn apply_run(&self, style: &mut TextStyle, properties: &Properties) {
         let font = values::text(properties, "font");
         if !font.is_empty() {
             self.apply_font(style, &font);
@@ -454,6 +454,7 @@ impl<'document> LayoutStyleResolver<'document> {
         if properties.contains_key("small_caps") {
             style.small_caps = values::boolean(properties, "small_caps");
         }
+        crate::text_effects::apply(style, properties, self.word_document);
     }
     fn apply_paragraph(&self, style: &mut ParagraphStyle, properties: &Properties) {
         let alignment = values::text(properties, "alignment");

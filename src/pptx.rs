@@ -87,7 +87,7 @@ pub fn emit_with_options(
         labels.into_iter().map(move |label| (label, index + 1))
     });
     let filled = contents::resolve(&document, &numbers.collect(), contents::Unplaced::Omitted);
-    let document = filled.document;
+    let document = crate::text_effects::resolved(&filled.document, false);
     let (document, contained) = crate::containment::contained(&document);
     let document = &*document;
     let mut measurer = crate::measurement::TextMeasurer::new(document, resolver, source_name);

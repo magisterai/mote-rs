@@ -176,7 +176,9 @@ are retained as metadata without implied output behavior.</p>
 <h2 id="shape-text">Shape text<a class="anchor" href="#shape-text" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The optional <code>text</code> object supplies text defaults. It supports <code>font</code>, <code>size</code>,
 <code>color</code>, <code>highlight</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>small_caps</code>, <code>strike</code>, and
-<code>double_strike</code>, using the existing span rules. A numeric nested font name becomes
+<code>double_strike</code>, using the existing span rules, and the
+<a href="spans.html#capitals-spacing-opacity-and-shadow">effects of text</a> <code>capitalization</code>,
+<code>letter_spacing</code>, <code>opacity</code> and <code>shadow</code>, which are not those of the frame. A numeric nested font name becomes
 a string. <code>alignment</code> accepts left, center, right, or justify;
 <code>vertical_alignment</code> accepts top, center, or bottom (<code>middle</code> means center).
 <code>margin</code> is a map of lengths, normally left, right, top, and bottom.</p>
@@ -441,7 +443,9 @@ are retained as metadata without implied output behavior.
 
 The optional `text` object supplies text defaults. It supports `font`, `size`,
 `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`, and
-`double_strike`, using the existing span rules. A numeric nested font name becomes
+`double_strike`, using the existing span rules, and the
+[effects of text](spans.md#capitals-spacing-opacity-and-shadow) `capitalization`,
+`letter_spacing`, `opacity` and `shadow`, which are not those of the frame. A numeric nested font name becomes
 a string. `alignment` accepts left, center, right, or justify;
 `vertical_alignment` accepts top, center, or bottom (`middle` means center).
 `margin` is a map of lengths, normally left, right, top, and bottom.

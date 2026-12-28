@@ -21,8 +21,8 @@ document in Word.
 ```
 
 - The `run` table accepts the character formatting of `#span`: `font`, `size`,
-  `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike` and
-  `double_strike`.
+  `color`, `highlight`, `bold`, `italic`, `underline`, `small_caps`, `strike`,
+  `double_strike`, `capitalization`, `letter_spacing`, `opacity` and `shadow`.
 - The `paragraph` table accepts the paragraph formatting of `#paragraph`:
   `alignment`, `spacing` (including `line`), `indent`, `border`, `fill`, `tabs`,
   `keep_with_next`, `keep_together`, `page_break_before` and `widow_control`.

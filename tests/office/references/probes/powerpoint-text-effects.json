@@ -1,0 +1,97 @@
+{
+  "package_sha256": "4ffe81819b46eb88b96acf068633b5b092904bc84b23424c2a191c22988059fc",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 28.08,
+          "text": "Spaced by two points AVATAR after",
+          "x": 20.0
+        },
+        {
+          "baseline": 36.0,
+          "text": "THE TEXT OF A BOX",
+          "x": 600.0
+        },
+        {
+          "baseline": 52.08,
+          "text": "Narrowed by half a point AVATAR after",
+          "x": 20.0
+        },
+        {
+          "baseline": 68.88,
+          "text": "W ITH EFFECTS",
+          "x": 600.0
+        },
+        {
+          "baseline": 76.08,
+          "text": "UPPER CASE STRAßE ÉA, IT'S 12 after",
+          "x": 20.0
+        },
+        {
+          "baseline": 100.08,
+          "text": "Each Word Of It's A Well-Known NASA Line after",
+          "x": 20.0
+        },
+        {
+          "baseline": 124.08,
+          "text": "all small letters éa after",
+          "x": 20.0
+        },
+        {
+          "baseline": 148.08,
+          "text": "after",
+          "x": 227.35
+        },
+        {
+          "baseline": 172.08,
+          "text": "after",
+          "x": 255.05
+        },
+        {
+          "baseline": 196.08,
+          "text": "A soft shadow after",
+          "x": 20.0
+        },
+        {
+          "baseline": 220.08,
+          "text": "A sharp shadow after",
+          "x": 20.0
+        },
+        {
+          "baseline": 244.08,
+          "text": "A blue glow after",
+          "x": 20.0
+        },
+        {
+          "baseline": 252.0,
+          "text": "Right aligned",
+          "x": 741.5
+        },
+        {
+          "baseline": 268.08,
+          "text": "after",
+          "x": 255.56
+        },
+        {
+          "baseline": 292.08,
+          "text": "UPPER AND SMALL CAPITALS after",
+          "x": 20.0
+        },
+        {
+          "baseline": 295.92,
+          "text": "Large",
+          "x": 845.39
+        },
+        {
+          "baseline": 316.08,
+          "text": "Spaced and underlined after",
+          "x": 20.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

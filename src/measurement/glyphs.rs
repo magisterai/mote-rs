@@ -55,7 +55,7 @@ pub(super) fn place(
             offset: position / 64.0,
             advance: advance / 64.0,
         });
-        position += advance;
+        position += advance + f64::from(spacing.added) / 1000.0 * scale * 64.0;
         previous = Some(glyph);
     }
     Ok(output)

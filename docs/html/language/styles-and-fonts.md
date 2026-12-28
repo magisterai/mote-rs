@@ -128,7 +128,8 @@ Extra fields, including `style` and `properties`, are retained without
 normalization. Border and tab contents are also retained as supplied.
 
 The `run` object accepts `style`, `font`, `size`, `color`, `highlight`, `bold`,
-`italic`, `underline`, `small_caps`, `strike`, and `double_strike`, with the span
+`italic`, `underline`, `small_caps`, `strike`, `double_strike`, `capitalization`,
+`letter_spacing`, `opacity` and `shadow`, with the span
 normalization rules for size, colors, and booleans. Nested font/style values and
 extra fields remain as supplied. It also accepts `fill` and `background` as
 normalized colors.

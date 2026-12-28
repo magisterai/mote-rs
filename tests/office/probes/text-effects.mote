@@ -1,0 +1,47 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(7), height = inch(11) })
+#style(name = "Loud", type = "paragraph", based_on = "Normal", run = { size = pt(16), capitalization = "upper", letter_spacing = pt(1), shadow = { blur = pt(2), distance = pt(1), angle = 90, opacity = 50 } })
+#style(name = "Quiet", type = "character", run = { capitalization = "words", opacity = 50 })
+
+EFFECTS OF TEXT.
+
+#span(size = pt(20), color = "#b91c1c", letter_spacing = pt(2))[Spaced by two points AVATAR] plain text after
+
+#span(size = pt(20), color = "#b91c1c", letter_spacing = pt(-0.5))[Narrowed by half a point AVATAR] plain text after
+
+#span(size = pt(20), color = "#b91c1c", capitalization = "upper")[upper case straße éa, it's 12] plain text after
+
+#span(size = pt(20), color = "#b91c1c", capitalization = "words")[each word of it's a well-known NASA line] plain text after
+
+#span(size = pt(20), color = "#b91c1c", capitalization = "lower")[ALL Small LETTERS ÉA] plain text after
+
+#span(size = pt(20), color = "#b91c1c", opacity = 40)[Forty percent of opacity] plain text after
+
+#span(size = pt(20), color = "#b91c1c", opacity = 40, underline = true)[Underlined at forty percent] plain text after
+
+#span(size = pt(20), color = "#b91c1c", shadow = { blur = pt(4), distance = pt(3), angle = 45, opacity = 60 })[A soft shadow] plain text after
+
+#span(size = pt(20), color = "#b91c1c", shadow = { blur = pt(0), distance = pt(2), angle = 45, opacity = 40 })[A sharp shadow] plain text after
+
+#span(size = pt(20), color = "#b91c1c", shadow = { blur = pt(10), distance = pt(0), color = "#1d4ed8", opacity = 80 })[A blue glow] plain text after
+
+#span(size = pt(20), color = "#b91c1c", shadow = { blur = pt(3), distance = pt(5), angle = 270 }, opacity = 60)[A shadow above, both faint] plain text after
+
+#span(size = pt(20), color = "#b91c1c", capitalization = "upper", small_caps = true)[Upper and small capitals] plain text after
+
+#span(size = pt(20), color = "#b91c1c", letter_spacing = pt(3), underline = true)[Spaced and underlined] plain text after
+
+#paragraph "Loud"[A paragraph in a style with effects #span(capitalization = "default")[and a part Without capitals] that goes on over the end of its line]
+
+Text with #span "Quiet"[a character style] in it.
+
+#paragraph(alignment = "right")[#span(size = pt(16), letter_spacing = pt(5))[Right aligned]]
+
+#paragraph(alignment = "center")[#span(size = pt(16), letter_spacing = pt(5))[Centred]]
+
+#paragraph(line_spacing = pt(20))[#span(size = pt(14), shadow = { blur = pt(6), distance = pt(4), angle = 90 })[A shadow in an exact line]]
+
+#paragraph(spacing = { line = { rule = "multiple", value = 1.5 } })[#span(size = pt(14), shadow = { blur = pt(6), distance = pt(4), angle = 90 })[A shadow in a line of one and a half]]
+
+#shape(position = { width = pt(260), height = pt(60) }, fill = "#dbeafe", opacity = 50, text = { size = pt(16), capitalization = "upper", letter_spacing = pt(1), opacity = 70 })[In a shape]
+
+After.

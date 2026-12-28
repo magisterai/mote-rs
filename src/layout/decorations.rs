@@ -25,6 +25,8 @@ pub struct TextDecoration {
     pub y: f64,
     pub width: f64,
     pub color: String,
+    /// The opacity from 0 to 255.
+    pub alpha: u8,
     pub dash: Vec<f64>,
     pub wave: Option<Wave>,
 }
@@ -120,6 +122,7 @@ fn append_decoration(decorations: &mut Vec<TextDecoration>, decoration: TextDeco
     if let Some(previous) = decorations.last_mut()
         && previous.kind == decoration.kind
         && previous.color == decoration.color
+        && previous.alpha == decoration.alpha
         && previous.width == decoration.width
         && previous.dash == decoration.dash
         && previous.wave == decoration.wave
@@ -133,6 +136,21 @@ fn append_decoration(decorations: &mut Vec<TextDecoration>, decoration: TextDeco
 }
 
 impl TextDecoration {
+    /// A straight line that lets through what lies behind it.
+    pub(crate) fn faint_line(&self) -> super::PaintedPath {
+        super::PaintedPath {
+            points: vec![[self.start, self.y], [self.end, self.y]],
+            further: Vec::new(),
+            closed: false,
+            fill: None,
+            stroke: Some(super::PathStroke {
+                paint: super::PathPaint::solid(self.color.clone(), self.alpha),
+                width: self.width,
+                dash: self.dash.clone(),
+                cap: super::LineCap::Flat,
+            }),
+        }
+    }
     /// A single band prevents overlapping short strokes from darkening raster edges.
     pub fn wave_outline(&self, width: f64) -> super::PaintedPath {
         let centerline = self.wave_points();
@@ -157,11 +175,7 @@ impl TextDecoration {
             further: Vec::new(),
             closed: true,
             stroke: None,
-            fill: Some(super::PathPaint {
-                color: self.color.clone(),
-                alpha: 255,
-                gradient: None,
-            }),
+            fill: Some(super::PathPaint::solid(self.color.clone(), self.alpha)),
         }
     }
 

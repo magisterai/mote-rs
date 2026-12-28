@@ -154,6 +154,9 @@ pub(super) fn normalize_style_property(
         "color" | "fill" | "background" | "highlight" => normalize_color(value, span, name),
         "bold" | "italic" | "underline" | "small_caps" | "keep_with_next" | "keep_together"
         | "page_break_before" | "widow_control" => normalize_boolean(value, span, name),
+        "capitalization" | "letter_spacing" | "opacity" | "shadow" => {
+            normalize_run_property(name, value, span)
+        }
         _ => Ok(value),
     }
 }
