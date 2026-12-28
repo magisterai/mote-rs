@@ -1,0 +1,155 @@
+{
+  "package_sha256": "6f5fdd65cc3dfd8cd36185202a3eb5f7dd1011db98bb0be925879f4946c6b5b4",
+  "pages": [
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "A LIST THAT FILLS ITS PAGE.",
+          "x": 40.08
+        },
+        {
+          "baseline": 71.52,
+          "text": "• One",
+          "x": 76.08
+        },
+        {
+          "baseline": 85.2,
+          "text": "• Two",
+          "x": 76.08
+        },
+        {
+          "baseline": 99.12,
+          "text": "• Three",
+          "x": 76.08
+        },
+        {
+          "baseline": 112.8,
+          "text": "• Four",
+          "x": 76.08
+        },
+        {
+          "baseline": 126.72,
+          "text": "• Five",
+          "x": 76.08
+        },
+        {
+          "baseline": 140.4,
+          "text": "• Six",
+          "x": 76.08
+        },
+        {
+          "baseline": 154.32,
+          "text": "• Seven",
+          "x": 76.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "A table that fills its page.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Cell",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "A table that does not fit.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Cell",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "A picture.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "• A list after a break",
+          "x": 76.08
+        },
+        {
+          "baseline": 65.52,
+          "text": "• W ith two items",
+          "x": 76.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 50.64,
+          "text": "A quotation.",
+          "x": 76.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 48.48,
+          "text": "code",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "After two breaks.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

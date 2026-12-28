@@ -275,7 +275,15 @@ pub(super) fn place_blocks(
                     pages,
                     columns,
                     geometry,
-                    *pending_spacing,
+                    super::tables::flow::Beside {
+                        pending: *pending_spacing,
+                        following: match blocks.get(index + 1) {
+                            Some(Block::Paragraph(next)) => {
+                                next.text.style.spacing_before + start_height(next, false)
+                            }
+                            _ => 0.0,
+                        },
+                    },
                     boundary,
                 )?);
                 *pending_spacing = 0.0;

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "35dad7896ae587cd577da1ccda8a3537d94195e9211461497a80facf9486d713",
+  "package_sha256": "84fb0f7429fdf89e4efbdd8271a0e4ea6a1069062252de73492664d4475c3a65",
   "pages": [
     {
       "height": 1099.92,
@@ -274,9 +274,255 @@
           "baseline": 261.36,
           "text": "Third row",
           "x": 45.12
+        }
+      ],
+      "width": 400.08
+    },
+    {
+      "height": 1099.92,
+      "lines": [
+        {
+          "baseline": 39.6,
+          "text": "Margin 1: margin 0, border 0.5 b.",
+          "x": 40.08
         },
         {
-          "baseline": 280.08,
+          "baseline": 61.44,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 75.6,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 89.52,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 103.44,
+          "text": "Margin 2: margin 0, border 1 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 125.04,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 139.92,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 153.84,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 167.52,
+          "text": "Margin 3: margin 0, border 3 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 189.36,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 206.16,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 220.08,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 233.76,
+          "text": "Margin 4: margin 0, border 6 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 255.6,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 275.52,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 289.2,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 303.12,
+          "text": "Margin 5: margin 1, border 3 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 325.92,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 343.68,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 359.52,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 374.16,
+          "text": "Margin 6: margin 2, border 3 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 398.16,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 416.88,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 434.64,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 450.48,
+          "text": "Margin 7: margin 2, border 6 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 474.24,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 496.08,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 513.84,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 529.68,
+          "text": "Margin 8: margin 4, border 6 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 555.6,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 579.36,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 601.2,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 618.96,
+          "text": "Margin 9: margin 5, border 6 b.",
+          "x": 40.08
+        },
+        {
+          "baseline": 645.84,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 670.56,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 694.32,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 713.28,
+          "text": "Margin 10: margin 0, border 3 t.",
+          "x": 40.08
+        },
+        {
+          "baseline": 734.88,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 751.68,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 765.6,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 779.52,
+          "text": "Margin 11: margin 0, border 0.5 t.",
+          "x": 40.08
+        },
+        {
+          "baseline": 801.12,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 815.52,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 829.44,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 843.12,
+          "text": "Margin 12: margin 2, border 6 t.",
+          "x": 40.08
+        },
+        {
+          "baseline": 866.88,
+          "text": "Head x",
+          "x": 45.12
+        },
+        {
+          "baseline": 890.88,
+          "text": "Second x",
+          "x": 45.12
+        },
+        {
+          "baseline": 908.64,
+          "text": "Third x",
+          "x": 45.12
+        },
+        {
+          "baseline": 924.48,
           "text": "End.",
           "x": 40.08
         }

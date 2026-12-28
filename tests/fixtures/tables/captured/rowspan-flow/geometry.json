@@ -73,28 +73,28 @@
           "fragments": [
             {
               "advance": 10.395,
-              "baseline": 124.48,
+              "baseline": 124.23,
               "size": 11.0,
               "text": "A ",
               "x": 26.25
             },
             {
               "advance": 40.348,
-              "baseline": 124.48,
+              "baseline": 124.23,
               "size": 11.0,
               "text": "merged ",
               "x": 36.644999999999996
             },
             {
               "advance": 23.232,
-              "baseline": 124.48,
+              "baseline": 124.23,
               "size": 11.0,
               "text": "label",
               "x": 76.993
             }
           ],
           "height": 15.179999999999998,
-          "top": 113.81,
+          "top": 113.56,
           "width": 73.975,
           "x": 26.25
         },

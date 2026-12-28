@@ -29,7 +29,8 @@ stated `width` grow in proportion. A table that cannot hold its longest words gr
 to the width of the text, and divides words only if that does not suffice. If only
 some columns state a width, the others take what these leave of the `width` of the
 table, each in proportion to its longest line, or that line itself if the table
-states no width. So does every column where none states a width. A column that states a width gives way only once the others are as
+states no width. So does every column where none states a width. A cell of several
+columns that states its width decides the column that the others leave open. A column that states a width gives way only once the others are as
 narrow as their longest words. A fixed
 table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
@@ -44,7 +45,9 @@ leading header rows. Exact heights may clip content; at_least permits expansion.
 A warning names a row whose exact height cuts off its content in native output.
 Ordinary rows may split across pages unless `cant_split` applies. The space after the
 last paragraph before the split stays on its page, and the next page takes what the
-space before the following paragraph has beyond it.
+space before the following paragraph has beyond it. In document layout a row whose first
+cell begins with a paragraph of `keep_with_next` stays with the next row, and the last row
+with the paragraph after the table.
 
 Cells accept nonnegative `width`, positive integer `colspan` and `rowspan`, and
 hexadecimal `fill`. Spans occupy logical grid columns and rows; following cells

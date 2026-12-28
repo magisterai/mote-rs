@@ -209,3 +209,34 @@ pub(crate) fn paragraph_units(children: &[Content]) -> Vec<(Properties, Vec<Cont
     }
     output
 }
+
+/// A cell that states its width: its first column, their number, and the width.
+pub(crate) type StatedWidth = (usize, usize, f64);
+
+/// The widths of the columns that the cells of a table state, or zero where none does. A
+/// cell of several columns decides the one whose width the others leave open, and divides
+/// what they leave equally if several are open.
+pub(crate) fn stated_column_widths(count: usize, cells: &[StatedWidth]) -> Vec<f64> {
+    let mut widths = vec![0.0_f64; count];
+    for (column, _, width) in cells.iter().filter(|(_, span, _)| *span == 1) {
+        widths[*column] = widths[*column].max(*width);
+    }
+    loop {
+        let open = |column: &usize, span: &usize| {
+            let columns = *column..(column + span).min(count);
+            let open: Vec<_> = columns.filter(|column| widths[*column] <= 0.0).collect();
+            open
+        };
+        let rests = cells.iter().filter_map(|(column, span, width)| {
+            let known: f64 = widths[*column..(column + span).min(count)].iter().sum();
+            let open = open(column, span);
+            (!open.is_empty() && *width > known).then_some((open, width - known))
+        });
+        let Some((open, rest)) = rests.min_by_key(|(open, _)| open.len()) else {
+            return widths;
+        };
+        for column in &open {
+            widths[*column] = rest / open.len() as f64;
+        }
+    }
+}

@@ -152,17 +152,20 @@ pub(super) fn resolve(
     cells: &[Constraint],
     fits_words: bool,
 ) -> Vec<f64> {
-    let mut explicit = vec![0.0_f64; count];
+    let stated: Vec<_> = cells
+        .iter()
+        .filter(|cell| cell.explicit > 0.0)
+        .map(|cell| (cell.column, cell.span, cell.explicit))
+        .collect();
+    let mut explicit = tables::stated_column_widths(count, &stated);
     let mut minimum = vec![default; count];
     let mut preferred = minimum.clone();
-    let mut has_explicit = false;
+    let has_explicit = !stated.is_empty();
     for cell in cells {
         for column in cell.column..(cell.column + cell.span).min(count) {
-            explicit[column] = explicit[column].max(cell.explicit / cell.span as f64);
             minimum[column] = minimum[column].max(cell.minimum / cell.span as f64);
             preferred[column] = preferred[column].max(cell.preferred / cell.span as f64);
         }
-        has_explicit |= cell.explicit > 0.0;
     }
     // Word gives a table the width that it states, even beyond the margins, and one of a
     // fixed layout the sum of the widths of its columns.
@@ -263,7 +266,9 @@ fn fit_words(stated: Vec<f64>, cells: &[Constraint], requested: f64, available: 
         return fit(longest, target);
     }
     if total <= target {
-        return widths.iter().map(|width| width * target / total).collect();
+        // Word rounds each to a whole twip.
+        let grown = widths.iter().map(|width| width * target / total);
+        return grown.map(|width| (width * 20.0).round() / 20.0).collect();
     }
     let share = (total - target) / (total - least);
     widths

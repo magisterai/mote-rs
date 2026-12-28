@@ -1,0 +1,481 @@
+{
+  "package_sha256": "a156d6e387631a6f821b1fd13e8e01a6bd7cfadc50e5bbe6ed77ba4c7d4f2445",
+  "pages": [
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "ROW S KEPT W ITH THE NEXT.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 1, first cell.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.48,
+          "text": "Row 3 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 5 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 6 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 7 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 143.28,
+          "text": "Row 8 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 2, second cell.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.48,
+          "text": "Row 3 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 142.8,
+          "text": "Row 4 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 5 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 6 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 7 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 8 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 143.28,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 3, both cells.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.48,
+          "text": "Row 3 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 5 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 6 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 7 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 143.28,
+          "text": "Row 8 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 4, a chain of three.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 3 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 5 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 6 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 143.28,
+          "text": "Row 7 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 8 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 5, all rows.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 3 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 143.28,
+          "text": "Row 5 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 6 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 7 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 8 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.96,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 6, before a divided row.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.48,
+          "text": "Row 3 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 5 Line 1",
+          "x": 46.32
+        },
+        {
+          "baseline": 90.24,
+          "text": "Line 2",
+          "x": 86.64
+        },
+        {
+          "baseline": 103.92,
+          "text": "Line 3",
+          "x": 86.64
+        },
+        {
+          "baseline": 117.84,
+          "text": "Line 4",
+          "x": 86.64
+        },
+        {
+          "baseline": 140.16,
+          "text": "Row 6 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 7 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 76.32,
+          "text": "Row 8 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.64,
+          "text": "Row 9 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Case 7, the last row and a paragraph.",
+          "x": 40.08
+        },
+        {
+          "baseline": 75.84,
+          "text": "Row 1 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 98.16,
+          "text": "Row 2 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 120.48,
+          "text": "Row 3 x",
+          "x": 46.32
+        }
+      ],
+      "width": 300.0
+    },
+    {
+      "height": 199.92,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "Row 4 x",
+          "x": 46.32
+        },
+        {
+          "baseline": 72.48,
+          "text": "After one.",
+          "x": 40.08
+        },
+        {
+          "baseline": 94.32,
+          "text": "After two.",
+          "x": 40.08
+        }
+      ],
+      "width": 300.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

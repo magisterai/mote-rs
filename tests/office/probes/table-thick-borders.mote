@@ -116,4 +116,126 @@ Mark 13: bottom half.
 #row[#cell[Third]#cell[row]]
 ]
 
++++
+
+Margin 1: margin 0, border 0.5 b.
+
+#style "S1" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S1")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(0.5), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(0.5), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 2: margin 0, border 1 b.
+
+#style "S2" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S2")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(1), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(1), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 3: margin 0, border 3 b.
+
+#style "S3" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S3")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 4: margin 0, border 6 b.
+
+#style "S4" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S4")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 5: margin 1, border 3 b.
+
+#style "S5" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(1), horizontal = pt(5) } } })
+
+#table(style = "S5")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 6: margin 2, border 3 b.
+
+#style "S6" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(2), horizontal = pt(5) } } })
+
+#table(style = "S6")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(3), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 7: margin 2, border 6 b.
+
+#style "S7" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(2), horizontal = pt(5) } } })
+
+#table(style = "S7")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 8: margin 4, border 6 b.
+
+#style "S8" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(4), horizontal = pt(5) } } })
+
+#table(style = "S8")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 9: margin 5, border 6 b.
+
+#style "S9" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } } })
+
+#table(style = "S9")[
+#row[#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[Head]#cell(borders = { all = { style = "none" }, bottom = { style = "single", width = pt(6), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Second]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 10: margin 0, border 3 t.
+
+#style "S10" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S10")[
+#row[#cell(borders = { all = { style = "none" } })[Head]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(3), color = "#000000" } })[Second]#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(3), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 11: margin 0, border 0.5 t.
+
+#style "S11" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(0), horizontal = pt(5) } } })
+
+#table(style = "S11")[
+#row[#cell(borders = { all = { style = "none" } })[Head]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(0.5), color = "#000000" } })[Second]#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(0.5), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
+Margin 12: margin 2, border 6 t.
+
+#style "S12" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(2), horizontal = pt(5) } } })
+
+#table(style = "S12")[
+#row[#cell(borders = { all = { style = "none" } })[Head]#cell(borders = { all = { style = "none" } })[x]]
+#row[#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(6), color = "#000000" } })[Second]#cell(borders = { all = { style = "none" }, top = { style = "single", width = pt(6), color = "#000000" } })[x]]
+#row[#cell(borders = { all = { style = "none" } })[Third]#cell(borders = { all = { style = "none" } })[x]]
+]
+
 End.

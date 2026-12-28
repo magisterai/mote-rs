@@ -113,6 +113,7 @@ pub(super) fn content_top(cell: &CellPlan, height: f64, force_top: bool) -> f64 
     if force_top {
         return cell.margins[0];
     }
+    let height = height - cell.border_below;
     match property_values::text(&cell.attributes, "vertical_alignment").as_str() {
         "center" | "middle" => ((height - cell.content_height) / 2.0).max(cell.margins[0]),
         "bottom" => height - cell.content_height - cell.margins[2],
@@ -216,10 +217,14 @@ fn row_slices(row: &RowPlan, row_index: usize, available: &[f64]) -> Option<Vec<
             }]);
         }
         // Word begins a row of a least height in an area only if the area
-        // holds that height.
+        // holds that height within the margins of the cells.
+        let margins = ordinary
+            .iter()
+            .map(|(_, cell)| cell.margins[0] + cell.margins[2])
+            .fold(0.0, f64::max);
         if output.is_empty()
             && let Some((least, false)) = row.authored_height
-            && least.min(row.height) > available_height + FIT_TOLERANCE
+            && (least + margins).min(row.height) > available_height + FIT_TOLERANCE
         {
             if frame < available.len() - 1 {
                 frame += 1;

@@ -1,0 +1,56 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = pt(300), height = pt(200) }, margin = { top = pt(40), bottom = pt(40), left = pt(40), right = pt(40) })
+
+A LIST THAT FILLS ITS PAGE.
+
+#list(spacing = { after = pt(0) })[
+#item[One]
+#item[Two]
+#item[Three]
+#item[Four]
+#item[Five]
+#item[Six]
+#item[Seven]
+]
+
+#break()
+
+A table that fills its page.
+
+#table[
+#row(height = pt(88), height_rule = "at_least")[#cell[Cell]]
+]
+
+#break()
+
+A table that does not fit.
+
+#table[
+#row(height = pt(91), height_rule = "at_least")[#cell[Cell]]
+]
+
+#break()
+
+A picture.
+
+#image("../../cases/assets/mote-logo.png", height = pt(80), spacing = { after = pt(0) })
+
+#break()
+
+- A list after a break
+- With two items
+
+#break()
+
+> A quotation.
+
+#break()
+
+```
+code
+```
+
+#break()
+
+#break()
+
+After two breaks.

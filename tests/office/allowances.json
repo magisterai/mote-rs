@@ -380,11 +380,11 @@
   "probes/cell-paragraph-shading": {
     "divided": 0,
     "horizontal": 0.2,
-    "marks": 482,
+    "marks": 291,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.5
+    "vertical": 0.3
   },
   "probes/chart-axis-floor": {
     "divided": 0,
@@ -736,6 +736,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.4
+  },
+  "probes/page-breaks": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 140,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
   },
   "probes/page-foot": {
     "divided": 0,
@@ -1223,6 +1232,15 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/table-kept-rows": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/table-narrow-columns": {
     "divided": 0,
     "horizontal": 0.9,
@@ -1293,7 +1311,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.3
+    "vertical": 0.4
   },
   "probes/table-wide-page": {
     "divided": 0,
@@ -1545,7 +1563,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.4
+    "vertical": 0.3
   },
   "word/24_headers_footers": {
     "divided": 0,
@@ -1554,7 +1572,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.2
+    "vertical": 0.4
   },
   "word/25_multiline_headers_footers": {
     "divided": 0,
@@ -1680,7 +1698,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.2
+    "vertical": 0.4
   },
   "word/39_image_transforms": {
     "divided": 0,
@@ -1758,10 +1776,10 @@
     "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.5
+    "vertical": 0.4
   },
   "word/48_full_page_tables_and_media": {
     "divided": 0,
@@ -1794,10 +1812,10 @@
     "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
-    "median": 0.5,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 2,
-    "vertical": 0.7
+    "vertical": 0.3
   },
   "word/52_recursive_table_cell_content": {
     "divided": 0,
@@ -1848,10 +1866,10 @@
     "divided": 0,
     "horizontal": 0.1,
     "marks": 730,
-    "median": 0.3,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.5
+    "vertical": 0.2
   },
   "word/58_nested_table_content": {
     "divided": 0,
@@ -1884,19 +1902,19 @@
     "divided": 0,
     "horizontal": 0.1,
     "marks": 44,
-    "median": 0.4,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.0
+    "vertical": 0.5
   },
   "word/62_default_style": {
     "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.4
+    "vertical": 0.2
   },
   "word/63_markdown_table_alignment": {
     "divided": 0,

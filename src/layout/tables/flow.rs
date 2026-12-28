@@ -18,13 +18,20 @@ struct RowPlacement {
     outer_clip: Option<[f64; 4]>,
 }
 
+/// What a table stands between.
+pub(in crate::layout) struct Beside {
+    /// The space above it.
+    pub pending: f64,
+    /// The height by which the paragraph after it begins.
+    pub following: f64,
+}
 pub(in crate::layout) fn place(
     table: &TablePlan,
     cursor: &mut FlowCursor,
     pages: &mut Vec<TextPage>,
     columns: &mut ColumnSeparators,
     geometry: PageGeometry,
-    pending: f64,
+    Beside { pending, following }: Beside,
     boundary: Option<super::super::sections::FlowBoundary>,
 ) -> Result<Vec<String>, LayoutError> {
     let mut warnings = Vec::new();
@@ -47,7 +54,13 @@ pub(in crate::layout) fn place(
         boundary,
         LeadingSpace {
             height: pending,
-            fit_height: pending + border + headers.opening_height(room) + closing,
+            fit_height: pending
+                + border
+                + closing
+                + headers
+                    .opening_height(room)
+                    .max(kept_rows_height(table, 0, following))
+                    .min(full_height(geometry, cursor.page_number) - border - closing),
         },
     );
     cursor.y += border;
@@ -59,6 +72,19 @@ pub(in crate::layout) fn place(
         let end = pagination::block_end(table, start);
         let height: f64 = table.rows[start..end].iter().map(|row| row.height).sum();
         let closing = table.closing_border_excess(end - 1);
+        if start > 0 && !table.rows[start - 1].keep_with_next && table.rows[start].keep_with_next {
+            let previous = *cursor;
+            let kept = kept_rows_height(table, start, following);
+            let whole = full_height(geometry, cursor.page_number) - headers.height - border;
+            let required = kept.min(whole - closing) + closing;
+            ensure_space(cursor, pages, columns, geometry, boundary, required);
+            if !cursor.is_in_area_of(&previous) {
+                headers.close_area(&previous, Some(start), &mut collector);
+                let height = table.rows[start].height;
+                let start = AreaStart { row: start, height };
+                headers.begin_area(start, cursor, pages, geometry, boundary, &mut collector)?;
+            }
+        }
         let mut available = vec![
             (page_content_bottom(pages, geometry, boundary, cursor.page_number)
                 - cursor.y
@@ -224,6 +250,27 @@ fn left_edge(table: &TablePlan, geometry: PageGeometry, cursor: &FlowCursor) -> 
         geometry.column_left(cursor.column_index),
         geometry.column_width(),
     )
+}
+/// The height that some rows that stay with each other take with the row after them, or
+/// with what follows the table, or zero if the first does not stay with the next.
+fn kept_rows_height(table: &TablePlan, first: usize, following: f64) -> f64 {
+    let kept = table.rows[first..].iter();
+    let count = kept.take_while(|row| row.keep_with_next).count();
+    if count == 0 {
+        return 0.0;
+    }
+    let end = first + count;
+    let rows: f64 = table.rows[first..end].iter().map(|row| row.height).sum();
+    let next = if end == table.rows.len() {
+        following
+    } else {
+        let end = pagination::block_end(table, end);
+        table.rows[first + count..end]
+            .iter()
+            .map(|row| row.height)
+            .sum()
+    };
+    rows + next
 }
 /// The row that begins an area to which the table has moved, and the height
 /// of the row, or of its first part, that the area must hold below the header

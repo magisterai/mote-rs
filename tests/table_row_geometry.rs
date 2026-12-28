@@ -57,12 +57,12 @@ fn second_row(first: &str, second: &str) -> f64 {
 fn only_the_top_border_of_the_next_row_takes_room_between_two() {
     let border = |side: &str| {
         format!(
-            "(borders = {{ {side} = {{ style = 'single', width = pt(6), color = '#000000' }} }})"
+            "(borders = {{ {side} = {{ style = 'single', width = pt(3), color = '#000000' }} }})"
         )
     };
     let plain = second_row("", "");
     assert_near(second_row(&border("bottom"), ""), plain);
-    assert_near(second_row("", &border("top")), plain + 6.0);
+    assert_near(second_row("", &border("top")), plain + 3.0);
 }
 
 #[test]
@@ -144,4 +144,43 @@ fn a_page_without_a_header_begins_at_its_margin() {
     };
     assert_near(first(""), 20.0);
     assert!(first("#header[Head]") > 36.0);
+}
+
+#[test]
+fn a_row_that_is_kept_with_the_next_moves_with_it() {
+    let table = |kept: usize| {
+        let rows: String = (1..=60)
+            .map(|row| {
+                let keep = if row == kept {
+                    "#paragraph(keep_with_next = true)"
+                } else {
+                    "#paragraph"
+                };
+                format!("#row[#cell[{keep}[Row {row}.]]]\n")
+            })
+            .collect();
+        let pages = pages(&format!("#table[\n{rows}]"));
+        lines(&pages[0]).len()
+    };
+    let plain = table(0);
+    assert_eq!(table(plain), plain - 1);
+    assert_eq!(table(plain - 2), plain);
+}
+
+#[test]
+fn a_cell_of_several_columns_decides_the_one_that_is_open() {
+    let source = "#table(layout = 'fixed')[
+#row[#cell(width = pt(60))[A]#cell(width = pt(200), colspan = 2)[B]]
+#row[#cell(colspan = 2, width = pt(100))[C]#cell[D]]
+]";
+    let page = &pages(source)[0];
+    let left = |text: &str| {
+        let line = page
+            .lines
+            .iter()
+            .find(|line| line.line.fragments[0].text == text);
+        line.unwrap().line.x
+    };
+    assert_near(left("B") - left("A"), 60.0);
+    assert_near(left("D") - left("C"), 100.0);
 }

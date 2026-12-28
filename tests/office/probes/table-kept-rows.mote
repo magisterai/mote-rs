@@ -1,0 +1,122 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = pt(300), height = pt(200) }, margin = { top = pt(40), bottom = pt(40), left = pt(40), right = pt(40) })
+
+ROWS KEPT WITH THE NEXT.
+
++++
+
+Case 1, first cell.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[Row 3]#cell[x]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[x]]
+#row[#cell[Row 5]#cell[x]]
+#row[#cell[Row 6]#cell[x]]
+#row[#cell[Row 7]#cell[x]]
+#row[#cell[Row 8]#cell[x]]
+#row[#cell[Row 9]#cell[x]]
+]
+
++++
+
+Case 2, second cell.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[Row 3]#cell[x]]
+#row[#cell[Row 4]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[Row 5]#cell[x]]
+#row[#cell[Row 6]#cell[x]]
+#row[#cell[Row 7]#cell[x]]
+#row[#cell[Row 8]#cell[x]]
+#row[#cell[Row 9]#cell[x]]
+]
+
++++
+
+Case 3, both cells.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[Row 3]#cell[x]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[Row 5]#cell[x]]
+#row[#cell[Row 6]#cell[x]]
+#row[#cell[Row 7]#cell[x]]
+#row[#cell[Row 8]#cell[x]]
+#row[#cell[Row 9]#cell[x]]
+]
+
++++
+
+Case 4, a chain of three.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 3]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 5]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[Row 6]#cell[x]]
+#row[#cell[Row 7]#cell[x]]
+#row[#cell[Row 8]#cell[x]]
+#row[#cell[Row 9]#cell[x]]
+]
+
++++
+
+Case 5, all rows.
+
+#table[
+#row[#cell[#paragraph(keep_with_next = true)[Row 1]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 2]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 3]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 5]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 6]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 7]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 8]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 9]]#cell[#paragraph(keep_with_next = true)[x]]]
+]
+
++++
+
+Case 6, before a divided row.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[Row 3]#cell[x]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[#paragraph(keep_with_next = true)[x]]]
+#row[#cell[Row 5]#cell[
+Line 1
+
+Line 2
+
+Line 3
+
+Line 4
+]]
+#row[#cell[Row 6]#cell[x]]
+#row[#cell[Row 7]#cell[x]]
+#row[#cell[Row 8]#cell[x]]
+#row[#cell[Row 9]#cell[x]]
+]
+
++++
+
+Case 7, the last row and a paragraph.
+
+#table[
+#row[#cell[Row 1]#cell[x]]
+#row[#cell[Row 2]#cell[x]]
+#row[#cell[Row 3]#cell[x]]
+#row[#cell[#paragraph(keep_with_next = true)[Row 4]]#cell[#paragraph(keep_with_next = true)[x]]]
+]
+
+After one.
+
+After two.

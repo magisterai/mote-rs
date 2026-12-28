@@ -32,8 +32,7 @@ pub(super) fn widths(
     if grid.column_count == 0 {
         return Ok(ColumnWidths::default());
     }
-    let mut widths = vec![0; grid.column_count];
-    let mut explicit = false;
+    let mut stated = Vec::new();
     for row in &grid.rows {
         for (column, cell) in row.iter().enumerate() {
             let Some(cell) = cell else { continue };
@@ -44,15 +43,16 @@ pub(super) fn widths(
             if let Some(width) = properties.get("width") {
                 let width = values::twips(width)?;
                 if width > 0 {
-                    explicit = true;
-                    for value in &mut widths[column..column + cell.column_span] {
-                        *value = (*value).max(width / cell.column_span as i64);
-                    }
+                    stated.push((column, cell.column_span, width as f64));
                 }
             }
         }
     }
-    if !explicit {
+    let mut widths: Vec<_> = tables::stated_column_widths(grid.column_count, &stated)
+        .into_iter()
+        .map(|width| width.round() as i64)
+        .collect();
+    if stated.is_empty() {
         if let Some(width) = table_width {
             let width = values::twips(width)?;
             if width > 0 {

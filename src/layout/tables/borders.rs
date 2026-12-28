@@ -178,9 +178,15 @@ pub(super) fn add_row_heights(plan: &mut TablePlan) {
                 .map(|(_, cell)| cell.borders[2].width)
                 .fold(0.0, f64::max),
         };
-        let row = &mut plan.rows[index];
-        if !matches!(row.authored_height, Some((_, true))) {
-            row.height += border;
+        if matches!(plan.rows[index].authored_height, Some((_, true))) {
+            continue;
+        }
+        plan.rows[index].height += border;
+        for (first, row) in plan.rows[..=index].iter_mut().enumerate() {
+            let ending = row.cells.iter_mut();
+            for cell in ending.filter(|cell| first + cell.row_span == index + 1) {
+                cell.border_below = border;
+            }
         }
     }
 }

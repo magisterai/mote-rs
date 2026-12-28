@@ -29,6 +29,9 @@ pub(super) struct RowPlan {
     pub authored_height: Option<(f64, bool)>,
     pub repeat_header: bool,
     pub cant_split: bool,
+    /// Whether the row stays with the one after it, or with the paragraph after the table,
+    /// as the first paragraph of its first cell decides in Word.
+    pub keep_with_next: bool,
     /// Whether an exact height cuts off the content of a cell of the row.
     pub cut_off: bool,
 }
@@ -51,6 +54,8 @@ pub(super) struct CellPlan {
     pub block_frames: Vec<super::LineFrame>,
     pub content_tops: Vec<f64>,
     pub content_height: f64,
+    /// The part of its rows that the border below the cell takes.
+    pub border_below: f64,
     borders: [borders::Candidate; 4],
 }
 impl TablePlan {
@@ -132,6 +137,16 @@ impl TablePlan {
         }
     }
 }
+/// Gives a row the upper margin that clears the border above it, where that is wider than
+/// the room that the top border of the row makes, and so is drawn into the row.
+fn clear_borders(rows: &mut [RowPlan]) {
+    for index in 1..rows.len() {
+        let overhang = rows[index - 1].widest_border(2) - rows[index].widest_border(0);
+        for cell in &mut rows[index].cells {
+            cell.margins[0] = cell.margins[0].max(overhang);
+        }
+    }
+}
 /// Gives all cells of a row the largest upper and lower margin among them, as Word does. A
 /// cell of several rows counts with its own margins in the first of them, and with those of
 /// the table in the others.
@@ -158,6 +173,10 @@ fn share_margins(rows: &mut [RowPlan], usual: [f64; 4]) {
 /// How far the text of a cell may stand over the edge of a side border in Word.
 const BORDER_OVERLAP: f64 = 0.5;
 
+/// The width that a cell or a table states, in the whole twips of a Word file, or zero.
+fn stated_width(width: Option<&crate::model::Value>) -> f64 {
+    (cells::points(width).unwrap_or(0.0) * 20.0).round() / 20.0
+}
 /// Word sizes an automatic column to its content, in whole twips.
 fn whole_twips(width: f64) -> f64 {
     (width * 20.0 - 1e-6).ceil() / 20.0
@@ -223,6 +242,7 @@ pub(super) fn prepare(
                 "repeat_header",
             ),
             cant_split: property_values::boolean(&source_rows[row_index].attributes, "cant_split"),
+            keep_with_next: false,
             cut_off: false,
             authored_height: {
                 let attributes = &source_rows[row_index].attributes;
@@ -285,7 +305,7 @@ pub(super) fn prepare(
             constraints.push(columns::Constraint {
                 column,
                 span: cell.column_span,
-                explicit: cells::points(attributes.get("width")).unwrap_or(0.0),
+                explicit: stated_width(attributes.get("width")),
                 preferred: whole_twips(intrinsic.preferred + margins[1] + margins[3]),
                 minimum: whole_twips(intrinsic.minimum + margins[1] + margins[3]),
                 widest: whole_twips(intrinsic.widest + margins[1] + margins[3]),
@@ -301,6 +321,7 @@ pub(super) fn prepare(
                 block_frames: Vec::new(),
                 content_tops: Vec::new(),
                 content_height: 0.0,
+                border_below: 0.0,
                 borders,
             });
             contents.push(content);
@@ -308,8 +329,8 @@ pub(super) fn prepare(
         plan.rows.push(row_plan);
     }
     share_margins(&mut plan.rows, default_margins);
-    let requested =
-        cells::points(tables::styles::table_property(table, &style, "width")).unwrap_or(0.0);
+    clear_borders(&mut plan.rows);
+    let requested = stated_width(tables::styles::table_property(table, &style, "width"));
     let is_fixed = tables::styles::table_property(table, &style, "layout")
         .is_some_and(|layout| layout.to_text() == "fixed");
     plan.widths = columns::resolve(
@@ -359,6 +380,11 @@ pub(super) fn prepare(
                 cell.blocks.extend(blocks);
             }
             super::blocks::join_identical_borders(&mut cell.blocks);
+            if cell.column == 0
+                && let Some(Block::Paragraph(first)) = cell.blocks.first()
+            {
+                row.keep_with_next = first.text.style.keep_with_next;
+            }
             let mut previous_after: f64 = 0.0;
             for block in &cell.blocks {
                 let (height, before, after) = cells::block_geometry(block);

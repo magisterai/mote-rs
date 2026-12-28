@@ -839,6 +839,7 @@ fn table_style(properties: &Properties, path: &str, warnings: &mut BTreeSet<Stri
             "cell",
             "paragraph",
             "text",
+            "layout",
             "banding",
             "first_row",
             "last_row",

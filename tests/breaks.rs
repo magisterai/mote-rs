@@ -132,16 +132,19 @@ fn a_break_within_a_line_of_text_is_reported() {
     }
 }
 
-const PAGE_BREAK_ALONE: &str = "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>";
+/// The end of a paragraph of the least height that holds a page break alone.
+const PAGE_BREAK_ALONE: &str =
+    "w:lineRule=\"exact\"/></w:pPr><w:r><w:br w:type=\"page\"/></w:r></w:p>";
 
 #[test]
-fn a_page_break_after_a_paragraph_or_a_heading_is_written_at_its_end() {
+fn a_page_break_is_written_at_the_end_of_the_block_before_it() {
     // A paragraph that holds a page break alone needs a line of room, and Word
     // leaves a page empty where the page before the break has none.
     for source in [
         "#paragraph[Before]\n#break()\n#paragraph[After]",
         "# Before\n\n#break()\n\n#paragraph[After]",
         "#paragraph[Before]\n#break()",
+        "- Before\n\n#break()\n\n#paragraph[After]",
     ] {
         let document = &support::package(source)["word/document.xml"];
         assert!(
@@ -153,7 +156,7 @@ fn a_page_break_after_a_paragraph_or_a_heading_is_written_at_its_end() {
 }
 
 #[test]
-fn a_page_break_after_another_block_is_written_in_a_paragraph_of_its_own() {
+fn a_page_break_after_a_table_or_a_break_is_written_in_a_paragraph_of_its_own() {
     for (source, alone) in [
         ("#break()\n#paragraph[After]", 1),
         ("#table[#row[#cell[Cell]]]\n#break()\n#paragraph[After]", 1),
@@ -162,7 +165,6 @@ fn a_page_break_after_another_block_is_written_in_a_paragraph_of_its_own() {
             "#paragraph[Before]\n#break()\n#break()\n#paragraph[After]",
             1,
         ),
-        ("- Item\n\n#break()\n\n#paragraph[After]", 1),
     ] {
         let document = &support::package(source)["word/document.xml"];
         assert_eq!(

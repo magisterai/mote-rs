@@ -40,7 +40,7 @@ pub(super) fn write_blocks(
     // A page break that follows a paragraph or a heading is written at its
     // end. A paragraph that holds the break alone needs a line of room, and
     // Word leaves a page empty where the page before the break has none.
-    let mut after_paragraph = false;
+    let mut after_block = false;
     for content in content {
         if let Some(labels) = crate::references::standalone_labels(content) {
             state.resources.pending_bookmarks.extend(labels);
@@ -67,14 +67,10 @@ pub(super) fn write_blocks(
             if !state.resources.pending_bookmarks.is_empty() {
                 let (opening, identifiers) =
                     super::references::start_pending(&mut state.resources)?;
-                body.push_str(
-                    &paragraph
-                        .replacen("<w:p>", &format!("<w:p>{opening}"), 1)
-                        .replace(
-                            "</w:p>",
-                            &format!("{}</w:p>", super::references::end_pending(&identifiers)),
-                        ),
-                );
+                let closing = super::references::end_pending(&identifiers);
+                let opening = format!("</w:pPr>{opening}");
+                let paragraph = paragraph.replacen("</w:pPr>", &opening, 1);
+                body.push_str(&paragraph.replace("</w:p>", &format!("{closing}</w:p>")));
                 at_flow_start = false;
                 continue;
             }
@@ -83,7 +79,9 @@ pub(super) fn write_blocks(
             }
             pending_column_break = kind == "column";
             if !pending_column_break {
-                if kind == "page" && after_paragraph && body.ends_with("</w:p>") {
+                // The break ends the block before it, since a paragraph of its own would
+                // go to the next page from a full one, and leave that empty.
+                if kind == "page" && after_block && body.ends_with("</w:p>") {
                     body.insert_str(
                         body.len() - "</w:p>".len(),
                         "<w:r><w:br w:type=\"page\"/></w:r>",
@@ -93,10 +91,10 @@ pub(super) fn write_blocks(
                 }
                 at_flow_start = false;
             }
-            after_paragraph = false;
+            after_block = false;
             continue;
         }
-        after_paragraph = false;
+        after_block = true;
         let leading_column_break = std::mem::take(&mut pending_column_break);
         // A block that is written as a paragraph begins with the break. A
         // paragraph that holds the break alone leaves its mark, an empty line,
@@ -223,7 +221,6 @@ pub(super) fn write_blocks(
             &mut state.resources,
         )?);
         at_flow_start = false;
-        after_paragraph = true;
     }
     if pending_column_break {
         body.push_str(break_paragraph("column")?);
@@ -243,7 +240,10 @@ pub(super) fn write_blocks(
 
 fn break_paragraph(kind: &str) -> Result<&'static str, Error> {
     match kind {
-        "page" => Ok("<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"),
+        "page" => Ok(concat!(
+            "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" ",
+            "w:lineRule=\"exact\"/></w:pPr><w:r><w:br w:type=\"page\"/></w:r></w:p>"
+        )),
         "column" => Ok(concat!(
             "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" ",
             "w:lineRule=\"exact\"/></w:pPr><w:r><w:br w:type=\"column\"/></w:r></w:p>"
