@@ -3,11 +3,11 @@
   "requests": "requests.json",
   "requests_sha256": "b4f28ba4937aef46576345c67b56b3e57d30e3122b136be1cc4eeaa51ee6f1aa",
   "expected": "expected.json",
-  "expected_sha256": "1e036055c5561dbccfdfdacf8881f313c83735f5d89643274bfad174e56fa9b3",
+  "expected_sha256": "4bde701c3eba08dcf33e84c73efb24bb7289e78b8eae20117b8f5ee2258e51e8",
   "case_count": 960,
   "coordinate_unit": "point",
   "absolute_tolerance_points": 1e-09,
-  "captured_at_utc": "2026-10-29T05:21:49.084136+00:00",
+  "captured_at_utc": "2026-12-28T00:00:00+00:00",
   "word_review_status": "unreviewed",
   "license": "fonts/LICENSE.md",
   "license_sha256": "937d1985d2d6d003b6efdfa47e098b96c69d55395175f154d7f56410c942f978"

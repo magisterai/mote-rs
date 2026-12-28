@@ -14,12 +14,12 @@
       "bytes": 799
     },
     "expected/cff-1.png": {
-      "sha256": "bef5908dce8710e37888f68152420efeaa9ec239435485e6c2fd5eee2b193b18",
-      "bytes": 7741
+      "sha256": "44a830bde5bdb717fe8c7eda2925e8d8f43e7cb6b840cd67936cd881c95c3c17",
+      "bytes": 7795
     },
     "expected/truetype-1.png": {
-      "sha256": "3d013396f0bf1827453345aa3222f3bd49524dd7c0402ad166d8a6d45f3edae3",
-      "bytes": 7798
+      "sha256": "5b1fc729efc30adfa1f376d3d4651c49a27fe81f2a09b2cae313bb31dd9c6777",
+      "bytes": 7808
     },
     "truetype.mote": {
       "sha256": "7dcf75f6f592fd291ef68b00bdae46b8fea5678bf9d005889fb562d4b119aec6",
@@ -30,7 +30,7 @@
       "bytes": 1616
     },
     "columns.mote": {
-      "sha256": "dcdff556ebf7c4bef05dc0f0fb41bc6b188dfa4fdc0d3138cac80fe644505b66",
+      "sha256": "97b51a7a846b79bb0b372fb2566574d8105efdc6863f3c2d310f786188e97651",
       "bytes": 1148
     }
   }

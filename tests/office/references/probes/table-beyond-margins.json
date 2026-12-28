@@ -1,0 +1,363 @@
+{
+  "package_sha256": "f8dce7613f3fdf0ef0c874397b5731cb3b56f8ed09859e6765847fda9cc3f3cb",
+  "pages": [
+    {
+      "height": 700.08,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "TABLES W IDER THAN THE TEXT, W HICH IS 300 POINTS W IDE.",
+          "x": 100.08
+        },
+        {
+          "baseline": 71.52,
+          "text": "Table 1: width = pt(420)",
+          "x": 100.08
+        },
+        {
+          "baseline": 97.68,
+          "text": "One",
+          "x": 106.32
+        },
+        {
+          "baseline": 97.68,
+          "text": "Two with a text that is long Three",
+          "x": 246.24
+        },
+        {
+          "baseline": 111.6,
+          "text": "enough to need more than",
+          "x": 246.24
+        },
+        {
+          "baseline": 125.28,
+          "text": "one line at a width of a",
+          "x": 246.24
+        },
+        {
+          "baseline": 139.2,
+          "text": "hundred points",
+          "x": 246.24
+        },
+        {
+          "baseline": 161.52,
+          "text": "a",
+          "x": 106.32
+        },
+        {
+          "baseline": 161.52,
+          "text": "b",
+          "x": 246.24
+        },
+        {
+          "baseline": 161.52,
+          "text": "c",
+          "x": 386.16
+        },
+        {
+          "baseline": 179.76,
+          "text": "Table 2: width = pt(420), alignment = center",
+          "x": 100.08
+        },
+        {
+          "baseline": 206.16,
+          "text": "One",
+          "x": 46.08
+        },
+        {
+          "baseline": 206.16,
+          "text": "Two",
+          "x": 186.0
+        },
+        {
+          "baseline": 206.16,
+          "text": "Three",
+          "x": 325.92
+        },
+        {
+          "baseline": 228.48,
+          "text": "a",
+          "x": 46.08
+        },
+        {
+          "baseline": 228.48,
+          "text": "b",
+          "x": 186.0
+        },
+        {
+          "baseline": 228.48,
+          "text": "c",
+          "x": 325.92
+        },
+        {
+          "baseline": 246.72,
+          "text": "Table 3: width = pt(420), alignment = right",
+          "x": 100.08
+        },
+        {
+          "baseline": 272.88,
+          "text": "One",
+          "x": -14.16
+        },
+        {
+          "baseline": 272.88,
+          "text": "Two",
+          "x": 125.76
+        },
+        {
+          "baseline": 272.88,
+          "text": "Three",
+          "x": 265.68
+        },
+        {
+          "baseline": 295.2,
+          "text": "a",
+          "x": -14.16
+        },
+        {
+          "baseline": 295.2,
+          "text": "b",
+          "x": 125.76
+        },
+        {
+          "baseline": 295.2,
+          "text": "c",
+          "x": 265.68
+        },
+        {
+          "baseline": 313.68,
+          "text": "Table 4: width = pt(420), layout = fixed",
+          "x": 100.08
+        },
+        {
+          "baseline": 339.84,
+          "text": "One",
+          "x": 106.32
+        },
+        {
+          "baseline": 339.84,
+          "text": "Two",
+          "x": 246.24
+        },
+        {
+          "baseline": 339.84,
+          "text": "Three",
+          "x": 386.16
+        },
+        {
+          "baseline": 362.16,
+          "text": "a",
+          "x": 106.32
+        },
+        {
+          "baseline": 362.16,
+          "text": "b",
+          "x": 246.24
+        },
+        {
+          "baseline": 362.16,
+          "text": "c",
+          "x": 386.16
+        },
+        {
+          "baseline": 380.64,
+          "text": "Table 5: width = pt(420), alignment = center [60, 300, 60]",
+          "x": 100.08
+        },
+        {
+          "baseline": 406.8,
+          "text": "One",
+          "x": 46.08
+        },
+        {
+          "baseline": 406.8,
+          "text": "Two with a text that is long enough to need more than one line at Three",
+          "x": 106.08
+        },
+        {
+          "baseline": 420.72,
+          "text": "a width of a hundred points",
+          "x": 106.08
+        },
+        {
+          "baseline": 443.04,
+          "text": "a",
+          "x": 46.08
+        },
+        {
+          "baseline": 443.04,
+          "text": "b",
+          "x": 106.08
+        },
+        {
+          "baseline": 443.04,
+          "text": "c",
+          "x": 406.08
+        },
+        {
+          "baseline": 461.28,
+          "text": "Table 6: layout = fixed [60, 300, 60]",
+          "x": 100.08
+        },
+        {
+          "baseline": 487.68,
+          "text": "One",
+          "x": 106.32
+        },
+        {
+          "baseline": 487.68,
+          "text": "Two",
+          "x": 166.32
+        },
+        {
+          "baseline": 487.68,
+          "text": "Three",
+          "x": 466.32
+        },
+        {
+          "baseline": 509.76,
+          "text": "a",
+          "x": 106.32
+        },
+        {
+          "baseline": 509.76,
+          "text": "b",
+          "x": 166.32
+        },
+        {
+          "baseline": 509.76,
+          "text": "c",
+          "x": 466.32
+        },
+        {
+          "baseline": 528.24,
+          "text": "Table 7: alignment = center [60, 300, 60]",
+          "x": 100.08
+        },
+        {
+          "baseline": 554.4,
+          "text": "One",
+          "x": 106.32
+        },
+        {
+          "baseline": 554.4,
+          "text": "Two with a text that is long enough to",
+          "x": 154.56
+        },
+        {
+          "baseline": 554.4,
+          "text": "Three",
+          "x": 354.48
+        },
+        {
+          "baseline": 568.32,
+          "text": "need more than one line at a width of a",
+          "x": 154.56
+        },
+        {
+          "baseline": 582.0,
+          "text": "hundred points",
+          "x": 154.56
+        },
+        {
+          "baseline": 604.32,
+          "text": "a",
+          "x": 106.32
+        },
+        {
+          "baseline": 604.32,
+          "text": "b",
+          "x": 154.56
+        },
+        {
+          "baseline": 604.32,
+          "text": "c",
+          "x": 354.48
+        },
+        {
+          "baseline": 622.8,
+          "text": "Table 8: width = pt(420) [60, 120, 60]",
+          "x": 100.08
+        },
+        {
+          "baseline": 648.96,
+          "text": "One",
+          "x": 106.32
+        },
+        {
+          "baseline": 648.96,
+          "text": "Two",
+          "x": 211.2
+        },
+        {
+          "baseline": 648.96,
+          "text": "Three",
+          "x": 421.2
+        }
+      ],
+      "width": 499.92
+    },
+    {
+      "height": 700.08,
+      "lines": [
+        {
+          "baseline": 54.0,
+          "text": "a",
+          "x": 106.32
+        },
+        {
+          "baseline": 54.0,
+          "text": "b",
+          "x": 211.2
+        },
+        {
+          "baseline": 54.0,
+          "text": "c",
+          "x": 421.2
+        },
+        {
+          "baseline": 72.48,
+          "text": "Table 9: width = pt(360), alignment = center [100, 200, 120]",
+          "x": 100.08
+        },
+        {
+          "baseline": 98.64,
+          "text": "One",
+          "x": 76.08
+        },
+        {
+          "baseline": 98.64,
+          "text": "Two",
+          "x": 162.96
+        },
+        {
+          "baseline": 98.64,
+          "text": "Three",
+          "x": 331.44
+        },
+        {
+          "baseline": 120.96,
+          "text": "a",
+          "x": 76.08
+        },
+        {
+          "baseline": 120.96,
+          "text": "b",
+          "x": 162.96
+        },
+        {
+          "baseline": 120.96,
+          "text": "c",
+          "x": 331.44
+        },
+        {
+          "baseline": 139.44,
+          "text": "End.",
+          "x": 100.08
+        }
+      ],
+      "width": 499.92
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

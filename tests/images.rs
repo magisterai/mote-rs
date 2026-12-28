@@ -309,9 +309,9 @@ fn unavailable_or_invalid_images_have_visible_placeholders_and_diagnostics() {
         .flat_map(|line| &line.fragments)
         .map(|fragment| fragment.text.as_str())
         .collect();
-    assert!(text.contains("[missing image: missing]"));
-    assert!(text.contains("[unsupported image: external]"));
-    assert!(text.contains("[unsupported image: invalid]"));
+    assert!(text.contains("[image: Missing diagram]"));
+    assert!(text.contains("[image: external]"));
+    assert!(text.contains("[image: invalid]"));
     assert!(
         planned
             .warnings
@@ -322,7 +322,7 @@ fn unavailable_or_invalid_images_have_visible_placeholders_and_diagnostics() {
     );
     let generated = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
     let parts = xml_support::unpack(generated.bytes);
-    assert!(parts["word/document.xml"].contains("[Image: Missing diagram]"));
+    assert!(parts["word/document.xml"].contains("[image: Missing diagram]"));
     assert_eq!(generated.warnings.len(), 3);
     assert!(
         generated
@@ -623,4 +623,40 @@ fn a_half_turned_content_is_painted_as_a_flipped_picture() {
         .count();
     assert_eq!(differing, 0);
     assert_ne!(turned, painted(""));
+}
+
+#[test]
+fn only_an_image_without_a_stated_size_fits_its_column() {
+    let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
+    let widths = |arguments: &str| {
+        let source = format!(
+            "#document(page = {{ width = pt(100), height = pt(300) }}, margin = {{ left = pt(20), right = pt(20) }})\n#image(\"pattern.png\"{arguments})"
+        );
+        let document = mote::compile(&source).unwrap();
+        let planned = render::plan(&document, &resolver, None).unwrap();
+        let placed = planned.output.pages[0]
+            .operations
+            .iter()
+            .find_map(|operation| {
+                let PageOperation::Image(image) = operation else {
+                    return None;
+                };
+                Some(image.bounds[2])
+            });
+        let package = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap();
+        let mut text = String::new();
+        let mut part = archive.by_name("word/document.xml").unwrap();
+        part.read_to_string(&mut text).unwrap();
+        let extent = text.split("extent cx=\"").nth(1).unwrap();
+        let written: f64 = extent.split('"').next().unwrap().parse().unwrap();
+        (placed.unwrap(), written / 12700.0, planned.warnings)
+    };
+    assert_eq!(widths(""), (60.0, 60.0, Vec::new()));
+    let (placed, written, warnings) = widths(", width = pt(90)");
+    assert_eq!((placed, written), (90.0, 90.0));
+    assert!(
+        warnings[0].contains("wider than its column"),
+        "{warnings:?}"
+    );
 }

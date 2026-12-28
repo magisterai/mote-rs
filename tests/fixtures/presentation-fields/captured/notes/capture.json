@@ -90,20 +90,20 @@
       "sha256": "c7d48b1e3d2ebf07e0ca612b7d677e3e7e81769d020b0411b580e5f1cd8f268c"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/fee69a003f50c1a8c5f6b24f9fcc373f17f9a41d45373b49636ad267115022ca.xml",
-      "sha256": "fee69a003f50c1a8c5f6b24f9fcc373f17f9a41d45373b49636ad267115022ca"
+      "path": "captured/parts/637a0a17dd40fd1d4aca23fc157feaa5076577343ef67e3456540a999dbbd370.xml",
+      "sha256": "637a0a17dd40fd1d4aca23fc157feaa5076577343ef67e3456540a999dbbd370"
     },
     "ppt/slides/slide2.xml": {
-      "path": "captured/parts/833af58ee6af3b93bdf9e63ec440ebba46ba0c4c12ad218b16b740de28d24166.xml",
-      "sha256": "833af58ee6af3b93bdf9e63ec440ebba46ba0c4c12ad218b16b740de28d24166"
+      "path": "captured/parts/ac3a7595675ed8c09115d202e77da5a509ad5d5a89ad25aa6211c819f58800e8.xml",
+      "sha256": "ac3a7595675ed8c09115d202e77da5a509ad5d5a89ad25aa6211c819f58800e8"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/10d3eb77eaa5ab583897203c31222976db34f46e394bc874abe53852d5b43198.xml",
-      "sha256": "10d3eb77eaa5ab583897203c31222976db34f46e394bc874abe53852d5b43198"
+      "path": "captured/parts/cc622046e8b17f00dfa71e0548d59c9a2d109c945fe5596550ad234d05b3e876.xml",
+      "sha256": "cc622046e8b17f00dfa71e0548d59c9a2d109c945fe5596550ad234d05b3e876"
     },
     "ppt/slides/slide4.xml": {
-      "path": "captured/parts/1825247d5899d152ca79bb3e667a32c1d06325b8ca135b050c86c897da12ea9c.xml",
-      "sha256": "1825247d5899d152ca79bb3e667a32c1d06325b8ca135b050c86c897da12ea9c"
+      "path": "captured/parts/7c8d7528922b2fded03fe818b883ea2b2ee7b5abb2a22efbd64b52f66a18c734.xml",
+      "sha256": "7c8d7528922b2fded03fe818b883ea2b2ee7b5abb2a22efbd64b52f66a18c734"
     },
     "ppt/tableStyles.xml": {
       "path": "captured/parts/eeab2b2783c9f2d1cb550147000113548dcf41147afd9c795ab5e566159eefce.xml",
@@ -118,7 +118,7 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "38d71e118e10aa30b9ef4074378b305d47d92a4e34d90ade97e2d634137cb9b1",
+  "geometry_sha256": "2cab15b254f1a9715f22ec7f5e56456abc5f7d5496eb6fc3b80023ee3e69cd0a",
   "native_png_files": {
     "reference-1.png": "01a12a5d53e8183df2c44016a06a48211a99eb0d3bc3df1fb6aee2d00b8f1a57",
     "reference-2.png": "8359e181646020bb7487eefa8a1aa09edcd3bab0837fdb28fa1ad836b0cf973a",

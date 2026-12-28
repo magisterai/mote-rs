@@ -1,0 +1,288 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = pt(300), height = pt(260) }, margin = { top = pt(40), bottom = pt(40), left = pt(40), right = pt(40) })
+
+ROWS THAT CONTINUE.
+
+Mark 0: before 0, after 0.
+
+#table[
+#row[
+#cell(margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 1 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 2 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 3 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 4 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 5 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 6 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 7 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 8 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 9 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 10 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 11 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 12 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 13 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Line 14 of 0]
+]
+]
+]
+
++++
+
+Mark 1: before 10, after 0.
+
+#table[
+#row[
+#cell(margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 1 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 2 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 3 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 4 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 5 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 6 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 7 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 8 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 9 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 10 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 11 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 12 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 13 of 1]
+
+#paragraph(spacing = { before = pt(10), after = pt(0) })[Line 14 of 1]
+]
+]
+]
+
++++
+
+Mark 2: before 0, after 10.
+
+#table[
+#row[
+#cell(margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 1 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 2 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 3 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 4 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 5 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 6 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 7 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 8 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 9 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 10 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 11 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 12 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 13 of 2]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 14 of 2]
+]
+]
+]
+
++++
+
+Mark 3: before 4, after 8.
+
+#table[
+#row[
+#cell(margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 1 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 2 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 3 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 4 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 5 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 6 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 7 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 8 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 9 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 10 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 11 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 12 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 13 of 3]
+
+#paragraph(spacing = { before = pt(4), after = pt(8) })[Line 14 of 3]
+]
+]
+]
+
++++
+
+Mark 4: before 12, after 6.
+
+#table[
+#row[
+#cell(margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 1 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 2 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 3 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 4 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 5 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 6 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 7 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 8 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 9 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 10 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 11 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 12 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 13 of 4]
+
+#paragraph(spacing = { before = pt(12), after = pt(6) })[Line 14 of 4]
+]
+]
+]
+
++++
+
+#paragraph(spacing = { before = pt(0), after = pt(0) })[Mark 0]
+
+#table[
+#row[
+#cell(fill = "#dddddd", margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 1 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 2 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 3 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 4 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 5 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 6 of 0]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 7 of 0]
+]
+]
+]
+
++++
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Mark 5]
+
+#table[
+#row[
+#cell(fill = "#dddddd", margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 1 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 2 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 3 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 4 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 5 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 6 of 5]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 7 of 5]
+]
+]
+]
+
++++
+#paragraph(spacing = { before = pt(0), after = pt(12) })[Mark 6]
+
+#table[
+#row[
+#cell(fill = "#dddddd", margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 1 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 2 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 3 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 4 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 5 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 6 of 6]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 7 of 6]
+]
+]
+]
+
++++
+#paragraph(spacing = { before = pt(0), after = pt(18) })[Mark 9]
+
+#table[
+#row[
+#cell(fill = "#dddddd", margin = { top = pt(5), bottom = pt(5) })[
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 1 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 2 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 3 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 4 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 5 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 6 of 9]
+
+#paragraph(spacing = { before = pt(0), after = pt(10) })[Line 7 of 9]
+]
+]
+]
+
++++
+
+End.

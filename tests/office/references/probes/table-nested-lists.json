@@ -1,0 +1,97 @@
+{
+  "package_sha256": "47945c69808b1b127b5cdf6dad8e75cefbaf36f2fecb5a2842f96478f802ecfe",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.6,
+          "text": "NESTED LISTS IN CELLS.",
+          "x": 72.0
+        },
+        {
+          "baseline": 110.4,
+          "text": "Mark 1: the text of the cell.",
+          "x": 72.0
+        },
+        {
+          "baseline": 137.76,
+          "text": "Paragraph of the cell",
+          "x": 78.24
+        },
+        {
+          "baseline": 151.44,
+          "text": "• Outer item",
+          "x": 114.24
+        },
+        {
+          "baseline": 167.28,
+          "text": "• Inner item with enough words in it to need a second line, which shows whether both",
+          "x": 132.24
+        },
+        {
+          "baseline": 181.2,
+          "text": "outputs measure the same letters in the same style.",
+          "x": 132.24
+        },
+        {
+          "baseline": 197.04,
+          "text": "• Innermost item",
+          "x": 150.24
+        },
+        {
+          "baseline": 212.64,
+          "text": "• Outer item",
+          "x": 114.24
+        },
+        {
+          "baseline": 228.48,
+          "text": "a. Ordered item",
+          "x": 114.24
+        },
+        {
+          "baseline": 244.32,
+          "text": "i. Ordered inner item",
+          "x": 132.24
+        },
+        {
+          "baseline": 270.72,
+          "text": "Mark 2: a style with a space before its paragraphs.",
+          "x": 72.0
+        },
+        {
+          "baseline": 298.08,
+          "text": "• Outer item",
+          "x": 114.24
+        },
+        {
+          "baseline": 313.68,
+          "text": "• Inner item",
+          "x": 132.24
+        },
+        {
+          "baseline": 329.52,
+          "text": "• Outer item",
+          "x": 114.24
+        },
+        {
+          "baseline": 345.36,
+          "text": "• Close item",
+          "x": 114.24
+        },
+        {
+          "baseline": 359.28,
+          "text": "• Item of a paragraph",
+          "x": 114.24
+        },
+        {
+          "baseline": 383.52,
+          "text": "End.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

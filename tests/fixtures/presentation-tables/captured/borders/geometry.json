@@ -26,13 +26,13 @@
         "top": 23.6,
         "height": 21.599999999999998,
         "x": 27.2,
-        "width": 70.3125,
+        "width": 70.335,
         "fragments": [
           {
             "text": "Preferred",
             "x": 27.2,
             "baseline": 39.6,
-            "advance": 70.3125,
+            "advance": 70.335,
             "size": 18
           }
         ]
@@ -50,13 +50,13 @@
         "top": 23.6,
         "height": 21.599999999999998,
         "x": 213.86661417322833,
-        "width": 83.0625,
+        "width": 83.07,
         "fragments": [
           {
             "text": "Competing",
             "x": 213.86661417322833,
             "baseline": 39.6,
-            "advance": 83.0625,
+            "advance": 83.07,
             "size": 18
           }
         ]
@@ -74,13 +74,13 @@
         "top": 23.6,
         "height": 21.599999999999998,
         "x": 400.53322834645667,
-        "width": 56.4375,
+        "width": 56.445,
         "fragments": [
           {
             "text": "Control",
             "x": 400.53322834645667,
             "baseline": 39.6,
-            "advance": 56.4375,
+            "advance": 56.445,
             "size": 18
           }
         ]
@@ -146,13 +146,13 @@
         "top": 93.6,
         "height": 21.599999999999998,
         "x": 400.53322834645667,
-        "width": 34.0,
+        "width": 34.014,
         "fragments": [
           {
             "text": "Dots",
             "x": 400.53322834645667,
             "baseline": 109.6,
-            "advance": 34.0,
+            "advance": 34.014,
             "size": 18
           }
         ]
@@ -349,13 +349,13 @@
         "top": 213.6,
         "height": 21.599999999999998,
         "x": 27.2,
-        "width": 80.0625,
+        "width": 80.07,
         "fragments": [
           {
             "text": "Borderless",
             "x": 27.2,
             "baseline": 229.6,
-            "advance": 80.0625,
+            "advance": 80.07,
             "size": 18
           }
         ]
@@ -373,13 +373,13 @@
         "top": 213.6,
         "height": 21.599999999999998,
         "x": 157.2,
-        "width": 56.4375,
+        "width": 56.445,
         "fragments": [
           {
             "text": "Control",
             "x": 157.2,
             "baseline": 229.6,
-            "advance": 56.4375,
+            "advance": 56.445,
             "size": 18
           }
         ]

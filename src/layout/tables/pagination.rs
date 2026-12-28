@@ -29,6 +29,8 @@ struct Segment {
     top: f64,
     bottom: f64,
     break_after: bool,
+    /// The space after a paragraph below its last line.
+    space_after: f64,
 }
 fn segments(cell: &CellPlan) -> Vec<Segment> {
     let mut output = Vec::new();
@@ -50,6 +52,11 @@ fn segments(cell: &CellPlan) -> Vec<Segment> {
                         top,
                         bottom: top + line.height,
                         break_after,
+                        space_after: if index + 1 == count {
+                            style.spacing_after
+                        } else {
+                            0.0
+                        },
                     });
                     top += line.height;
                 }
@@ -63,6 +70,7 @@ fn segments(cell: &CellPlan) -> Vec<Segment> {
                         top,
                         bottom: top + height,
                         break_after: true,
+                        space_after: 0.0,
                     });
                     top += height;
                     row = end;
@@ -72,6 +80,7 @@ fn segments(cell: &CellPlan) -> Vec<Segment> {
                 top,
                 bottom: top + cells::block_geometry(block).0,
                 break_after: true,
+                space_after: 0.0,
             }),
         }
     }
@@ -130,11 +139,13 @@ fn break_allowed(cell: &CellPlan, height: f64, cut: f64) -> bool {
 }
 fn offsets(cell: &CellPlan, row_height: f64) -> (Vec<f64>, f64) {
     let segments = segments(cell);
+    // Word leaves the space after a paragraph behind, for which the area must
+    // have room, and takes along what the space before the next one has beyond it.
     let mut offsets: Vec<f64> = segments
-        .iter()
-        .take(segments.len().saturating_sub(1))
-        .filter(|segment| segment.break_after)
-        .map(|segment| (cell.margins[0] + segment.bottom).max(0.0).min(row_height))
+        .windows(2)
+        .filter(|pair| pair[0].break_after)
+        .map(|pair| (pair[0].bottom + pair[0].space_after).min(pair[1].top))
+        .map(|offset| (cell.margins[0] + offset).max(0.0).min(row_height))
         .filter(|offset| *offset > TABLE_POSITION_TOLERANCE)
         .collect();
     let end = (cell.margins[0] + cell.content_height + cell.margins[2] + 0.5)

@@ -22,10 +22,9 @@ pub(super) fn write(
     match resources.images.get(element) {
         Ok(_) => {}
         Err(_) => {
-            let label = values::first_text(attributes, &["alt", "src"]).unwrap_or_default();
             return paragraphs::write(
                 &paragraph,
-                &[Content::Text(format!("[Image: {label}]"))],
+                &[Content::Text(media::replacement(attributes))],
                 styles,
                 None,
                 false,
@@ -77,10 +76,13 @@ pub(super) fn write_run(
                 .round() as i64,
             height,
         ),
-        _ => (
-            i64::from(asset.natural_width) * 9525,
-            i64::from(asset.natural_height) * 9525,
-        ),
+        _ => {
+            let natural =
+                [asset.natural_width, asset.natural_height].map(|size| f64::from(size) * 9525.0);
+            let share = (resources.picture_width * 12700.0 / natural[0]).min(1.0);
+            let [width, height] = natural.map(|size| (size * share).round() as i64);
+            (width, height)
+        }
     };
     let (relationship, media_name, drawing_identifier) = resources.image(asset);
     let name = values::first_text(attributes, &["name", "title"])

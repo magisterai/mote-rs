@@ -82,3 +82,11 @@ pub(crate) fn exact_row(row: usize, page_number: usize, nested: bool) -> String 
         }
     )
 }
+
+/// The warning for a picture of a document whose stated size exceeds its column.
+pub(crate) fn picture(element: &Element) -> String {
+    format!(
+        "image {:?} is wider than its column; state a lesser width, or none to have it fit",
+        property_text(&element.attributes, "src")
+    )
+}

@@ -1,0 +1,97 @@
+{
+  "package_sha256": "b30ce5eee5b81ac187a066eadfd3bce71fe4baf6efa83e05b4dfa8b4d67a95ae",
+  "pages": [
+    {
+      "height": 700.08,
+      "lines": [
+        {
+          "baseline": 39.6,
+          "text": "Mark 1.",
+          "x": 40.08
+        },
+        {
+          "baseline": 67.44,
+          "text": "A B C",
+          "x": 47.04
+        },
+        {
+          "baseline": 91.2,
+          "text": "D E",
+          "x": 47.04
+        },
+        {
+          "baseline": 114.96,
+          "text": "F G H",
+          "x": 47.04
+        },
+        {
+          "baseline": 134.88,
+          "text": "Mark 2.",
+          "x": 40.08
+        },
+        {
+          "baseline": 161.52,
+          "text": "A B C",
+          "x": 48.0
+        },
+        {
+          "baseline": 184.56,
+          "text": "D E",
+          "x": 48.0
+        },
+        {
+          "baseline": 207.36,
+          "text": "F G H",
+          "x": 48.0
+        },
+        {
+          "baseline": 226.08,
+          "text": "Mark 3.",
+          "x": 40.08
+        },
+        {
+          "baseline": 255.84,
+          "text": "A B C",
+          "x": 46.56
+        },
+        {
+          "baseline": 281.76,
+          "text": "D E",
+          "x": 46.56
+        },
+        {
+          "baseline": 307.44,
+          "text": "F G H",
+          "x": 46.56
+        },
+        {
+          "baseline": 329.28,
+          "text": "Mark 4.",
+          "x": 40.08
+        },
+        {
+          "baseline": 358.08,
+          "text": "A B C",
+          "x": 47.52
+        },
+        {
+          "baseline": 382.8,
+          "text": "D E",
+          "x": 47.52
+        },
+        {
+          "baseline": 407.76,
+          "text": "F G H",
+          "x": 47.52
+        },
+        {
+          "baseline": 428.64,
+          "text": "End.",
+          "x": 40.08
+        }
+      ],
+      "width": 199.92
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

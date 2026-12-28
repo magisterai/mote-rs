@@ -1,0 +1,130 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = pt(500), height = pt(900) }, margin = { top = pt(40), bottom = pt(40), left = pt(50), right = pt(50) })
+
+MARGINS OF CELLS IN ONE ROW.
+
+Mark 0.
+
+#table[
+#row[
+#cell(margin = { top = pt(2), bottom = pt(2) })[
+First
+]
+#cell(margin = { top = pt(12), bottom = pt(2) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 1.
+
+#table[
+#row[
+#cell(margin = { top = pt(2), bottom = pt(12) })[
+First
+]
+#cell(margin = { top = pt(12), bottom = pt(2) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 2.
+
+#table[
+#row[
+#cell(margin = { top = pt(2), bottom = pt(2) })[
+First
+
+more
+]
+#cell(margin = { top = pt(2), bottom = pt(12) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 3.
+
+#table[
+#row[
+#cell(margin = { top = pt(2), bottom = pt(2) })[
+First
+
+more
+
+lines
+]
+#cell(margin = { top = pt(12), bottom = pt(12) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 4.
+
+#table[
+#row[
+#cell(width = pt(100))[
+First
+]
+#cell(margin = { top = pt(12) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 5.
+
+#table[
+#row[
+#cell(margin = { top = pt(2), bottom = pt(2) }, vertical_alignment = "bottom")[
+First
+]
+#cell(margin = { top = pt(12), bottom = pt(12) })[
+Second
+]
+]
+#row[#cell[Next] #cell[row]]
+]
+
+Mark 6.
+
+#table[
+#row[
+#cell[
+#span(size = pt(6))[Small text]
+
+#span(size = pt(6))[in a cell]
+]
+#cell[Text]
+]
+#row[
+#cell(rowspan = 2, margin = { top = pt(2), bottom = pt(14) })[Over two rows]
+#cell[a]
+]
+#row[
+#cell(margin = { top = pt(9), bottom = pt(2) })[b]
+]
+]
+
+Mark 7.
+
+#style "Roomy" (type = "table", table = { cell = { margin = { vertical = pt(15), horizontal = pt(5) } } })
+
+#table(style = "Roomy")[
+#row(height = pt(54), height_rule = "at_least")[
+#cell(margin = { vertical = pt(8) })[At least 54]
+#cell(margin = { vertical = pt(9) })[points]
+]
+#row(height = pt(30), height_rule = "at_least")[
+#cell[At least 30]
+#cell[points]
+]
+]
+
+End.

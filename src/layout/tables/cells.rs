@@ -245,7 +245,11 @@ fn inherit_list_items(list: &mut Element, attributes: &Properties) {
             let item_geometry = geometry.apply(&item.attributes);
             let paragraph_defaults = tables::cell_defaults(&item.attributes, attributes, false);
             for child in &mut item.children {
-                if let Content::Element(paragraph) = child
+                if let Content::Element(nested) = child
+                    && matches!(nested.kind, ElementKind::List | ElementKind::OrderedList)
+                {
+                    inherit_list_items(nested, attributes);
+                } else if let Content::Element(paragraph) = child
                     && paragraph.kind == ElementKind::Paragraph
                 {
                     let authored =
@@ -320,13 +324,12 @@ pub(super) fn visible_height(cell: &super::CellPlan) -> f64 {
 pub(super) fn block_geometry(block: &Block) -> (f64, f64, f64) {
     match block {
         Block::Paragraph(paragraph) => (
-            paragraph
-                .text
-                .lines
-                .iter()
-                .map(|line| line.height)
-                .sum::<f64>()
-                .max(paragraph.text.style.line_height),
+            // The style gives an empty paragraph its height, and the text any other.
+            if paragraph.text.is_empty {
+                paragraph.text.style.line_height
+            } else {
+                paragraph.text.lines.iter().map(|line| line.height).sum()
+            },
             paragraph.text.style.spacing_before,
             paragraph.text.style.spacing_after,
         ),

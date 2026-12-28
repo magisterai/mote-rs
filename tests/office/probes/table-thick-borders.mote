@@ -1,0 +1,119 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { height = pt(1100), width = pt(400) }, margin = { top = pt(30), bottom = pt(30), left = pt(40), right = pt(40) })
+
+THICK BORDERS BETWEEN ROWS.
+
+#style "Open" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } }  })
+
+#style "Thin" (type = "table", table = { borders = { all = { style = "single", width = pt(0.5), color = "#888888" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } }  })
+
+#style "OpenHead" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } } , first_row = { borders = { bottom = { style = "single", width = pt(3), color = "#000000" } } } })
+
+#style "ThinHead" (type = "table", table = { borders = { all = { style = "single", width = pt(0.5), color = "#888888" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } } , first_row = { borders = { bottom = { style = "single", width = pt(3), color = "#000000" } } } })
+
+#style "Inside" (type = "table", table = { borders = { all = { style = "none" }, inside_h = { style = "single", width = pt(3), color = "#000000" } }, cell = { margin = { vertical = pt(5), horizontal = pt(5) } }  })
+
+Mark 1: open, head of style.
+
+#table(style = "OpenHead")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 2: open, bottom of cells.
+
+#table(style = "Open")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 3: open, bottom of one cell.
+
+#table(style = "Open")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 4: thin, top of cells.
+
+#table(style = "Thin")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[Second]#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 5: open, top of cells.
+
+#table(style = "Open")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[Second]#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 6: thin, top of one cell.
+
+#table(style = "Thin")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 7: bottom 3 and top 1.
+
+#table(style = "Thin")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(1), color = "#000000" } })[Second]#cell(borders = { top = { style = "single", width = pt(1), color = "#000000" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 8: bottom 1 and top 3.
+
+#table(style = "Thin")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(1), color = "#000000" } })[Head]#cell(borders = { bottom = { style = "single", width = pt(1), color = "#000000" } })[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[Second]#cell(borders = { top = { style = "single", width = pt(3), color = "#000000" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 9: inside 3.
+
+#table(style = "Inside")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 10: bottom 3 and no top.
+
+#table(style = "Thin")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Head]]
+#row[#cell(borders = { top = { style = "none" } })[Second]#cell(borders = { top = { style = "none" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 11: head and top 1.
+
+#table(style = "ThinHead")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell(borders = { top = { style = "single", width = pt(1), color = "#000000" } })[Second]#cell(borders = { top = { style = "single", width = pt(1), color = "#000000" } })[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+Mark 12: last row.
+
+#table(style = "Thin")[
+#row[#cell[Head]#cell[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[Third]#cell(borders = { bottom = { style = "single", width = pt(3), color = "#000000" } })[row]]
+]
+
+Mark 13: bottom half.
+
+#table(style = "Open")[
+#row[#cell(borders = { bottom = { style = "single", width = pt(0.5), color = "#000000" } })[Head]#cell(borders = { bottom = { style = "single", width = pt(0.5), color = "#000000" } })[Head]]
+#row[#cell[Second]#cell[row]]
+#row[#cell[Third]#cell[row]]
+]
+
+End.

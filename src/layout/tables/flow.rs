@@ -89,7 +89,9 @@ pub(in crate::layout) fn place(
                     frame += 1;
                 }
                 if advanced {
-                    headers.close_area(&foot, &mut collector);
+                    let is_whole = slice.offset <= TABLE_POSITION_TOLERANCE;
+                    let next = is_whole.then_some(slice.row);
+                    headers.close_area(&foot, next, &mut collector);
                     headers.begin_area(
                         AreaStart {
                             row: slice.row,
@@ -175,7 +177,7 @@ pub(in crate::layout) fn place(
                         required + closing,
                     );
                     if !cursor.is_in_area_of(&previous) {
-                        headers.close_area(&previous, &mut collector);
+                        headers.close_area(&previous, Some(row), &mut collector);
                         headers.begin_area(
                             AreaStart {
                                 row,
@@ -284,7 +286,13 @@ impl<'plan> HeaderRows<'plan> {
     }
     /// Closes the table at the foot of the area that it leaves, where `foot`
     /// is the cursor below the last row placed there.
-    fn close_area(&self, foot: &FlowCursor, collector: &mut borders::Collector) {
+    /// `next` is the row that begins the next area, unless a part of a row does.
+    fn close_area(
+        &self,
+        foot: &FlowCursor,
+        next: Option<usize>,
+        collector: &mut borders::Collector,
+    ) {
         let closing = self.table.rows.last().and_then(|row| {
             row.cells
                 .iter()
@@ -292,7 +300,8 @@ impl<'plan> HeaderRows<'plan> {
                 .max_by(|first, second| first.width.total_cmp(&second.width))
         });
         if let Some(closing) = closing {
-            collector.close(foot.page_number - 1, foot.y, closing);
+            let room = next.map(|row| self.table.row_top_border(row));
+            collector.close(foot.page_number - 1, foot.y, closing, room);
         }
     }
     /// Begins an area to which the table has moved: sets the top border of the

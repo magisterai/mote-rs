@@ -1,0 +1,68 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = pt(500), height = pt(700) }, margin = { left = pt(100), right = pt(100), top = pt(40), bottom = pt(40) })
+
+TABLES WIDER THAN THE TEXT, WHICH IS 300 POINTS WIDE.
+
+Table 1: width = pt(420) 
+
+#table(width = pt(420))[
+#row[#cell[One] #cell[Two with a text that is long enough to need more than one line at a width of a hundred points] #cell[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 2: width = pt(420), alignment = center 
+
+#table(width = pt(420), alignment = "center")[
+#row[#cell[One] #cell[Two] #cell[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 3: width = pt(420), alignment = right 
+
+#table(width = pt(420), alignment = "right")[
+#row[#cell[One] #cell[Two] #cell[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 4: width = pt(420), layout = fixed 
+
+#table(width = pt(420), layout = "fixed")[
+#row[#cell[One] #cell[Two] #cell[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 5: width = pt(420), alignment = center [60, 300, 60]
+
+#table(width = pt(420), alignment = "center")[
+#row[#cell(width = pt(60))[One] #cell(width = pt(300))[Two with a text that is long enough to need more than one line at a width of a hundred points] #cell(width = pt(60))[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 6: layout = fixed [60, 300, 60]
+
+#table(layout = "fixed")[
+#row[#cell(width = pt(60))[One] #cell(width = pt(300))[Two] #cell(width = pt(60))[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 7: alignment = center [60, 300, 60]
+
+#table(alignment = "center")[
+#row[#cell(width = pt(60))[One] #cell(width = pt(300))[Two with a text that is long enough to need more than one line at a width of a hundred points] #cell(width = pt(60))[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 8: width = pt(420) [60, 120, 60]
+
+#table(width = pt(420))[
+#row[#cell(width = pt(60))[One] #cell(width = pt(120))[Two] #cell(width = pt(60))[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+Table 9: width = pt(360), alignment = center [100, 200, 120]
+
+#table(width = pt(360), alignment = "center")[
+#row[#cell(width = pt(100))[One] #cell(width = pt(200))[Two] #cell(width = pt(120))[Three]]
+#row[#cell[a] #cell[b] #cell[c]]
+]
+
+End.

@@ -5,6 +5,7 @@ use super::{
     styles::Styles,
     values, xml,
 };
+use crate::layout::{LayoutError, PageGeometry};
 use crate::model::{Content, Document, Element, ElementKind, HeaderFooter, Section, Unit, Value};
 
 pub(super) struct StoryPart {
@@ -58,7 +59,12 @@ pub(super) fn write(
     styles: &Styles<'_>,
     state: &mut DocumentState,
 ) -> Result<String, Error> {
+    // Word opens a page that has no room for text, where nothing can be fitted.
+    let column_width = |geometry: Result<PageGeometry, LayoutError>| {
+        geometry.map_or(f64::INFINITY, |geometry| geometry.column_width())
+    };
     if planned.is_none() && document.sections.is_empty() {
+        state.resources.picture_width = column_width(PageGeometry::from_document(document));
         let mut body = write_blocks(&document.content, styles, state)?;
         close_final_table(&mut body);
         body.push_str(&configuration::section_properties(document)?);
@@ -75,6 +81,7 @@ pub(super) fn write(
     let has_even_pages = stories.any(|story| story.even.is_some());
     state.resources.has_even_pages = has_even_pages;
     for (index, section) in sections.iter().enumerate() {
+        state.resources.picture_width = column_width(PageGeometry::from_section(section));
         // The one paragraph of a page without a body anchors its objects.
         let mut anchors = String::new();
         let page = planned

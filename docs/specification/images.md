@@ -26,8 +26,11 @@ units: `#image("diagram.png", width = pt(144))` produces an image with a
 `alignment` is left, center, right, or justify. `spacing = { before = pt(4),
 after = pt(8) }` sets block spacing. `placement.width`/`height` are fallbacks for
 omitted direct dimensions; direct alignment wins over `placement.align`, then
-`placement.horizontal.alignment`. Native document images fit proportionally to
-the column width. Placement metadata does not create floating layout.
+`placement.horizontal.alignment`. An image of a document without a stated size is
+at most as wide as its column or its cell, in every output. A stated size holds
+even where it exceeds the column, of which native output warns, and widens the column
+of a table that is not fixed. An image that cannot be read leaves its `alt` text or
+its source in brackets. Placement metadata does not create floating layout.
 
 `placement` also accepts lengths `x`, `y`, and `margin` fields; `type` (inline,
 anchor, floating), `float` (none, top, bottom), `wrap` (inline, square, tight,

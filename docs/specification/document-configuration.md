@@ -50,7 +50,8 @@ width; portrait does not swap explicit dimensions.
 
 `margin.top`, `right`, `bottom`, and `left` give the body margins.
 `margin.header` and `margin.footer` give distances from the page edges to the
-header and footer areas; they do not create header or footer content.
+header and footer areas; they do not create header or footer content. A page without a
+header begins its text at `margin.top`, even where that is less than `margin.header`.
 `margin.gutter` reserves a binding margin. Each accepts a non-negative length,
 including zero. A number without a unit is an error, except zero.
 

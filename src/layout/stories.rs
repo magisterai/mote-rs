@@ -205,7 +205,7 @@ impl StoryLayout<'_, '_, '_> {
         };
         let mut output = TextPage::default();
         output.append_content_at(page, [0.0, top]);
-        Ok((output, height <= available + FIT_TOLERANCE))
+        Ok((output, height <= available.max(0.0) + FIT_TOLERANCE))
     }
 
     fn lay_out(

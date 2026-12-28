@@ -172,7 +172,7 @@
   },
   "powerpoint/20_international_text": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -217,7 +217,7 @@
   },
   "powerpoint/25_slide_edges": {
     "divided": 0,
-    "horizontal": 0.4,
+    "horizontal": 0.3,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -339,7 +339,7 @@
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.6
+    "vertical": 0.5
   },
   "probes/beyond-edges": {
     "divided": 0,
@@ -353,7 +353,7 @@
   "probes/block-gaps": {
     "divided": 0,
     "horizontal": 0.1,
-    "marks": 8,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -497,7 +497,7 @@
   "probes/equation-height": {
     "divided": 0,
     "horizontal": 8.4,
-    "marks": 3135,
+    "marks": 3132,
     "median": 1.5,
     "page_moves": 3,
     "unmatched": 126,
@@ -586,7 +586,7 @@
   },
   "probes/highlights": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -642,7 +642,7 @@
     "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
-    "median": 0.2,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.6
@@ -684,13 +684,13 @@
     "vertical": 0.4
   },
   "probes/long-document-georgia": {
-    "divided": 12,
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 13.9
+    "vertical": 0.3
   },
   "probes/long-document-times": {
     "divided": 0,
@@ -713,7 +713,7 @@
   "probes/nested-table-cell-end": {
     "divided": 0,
     "horizontal": 0.2,
-    "marks": 190,
+    "marks": 117,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -799,6 +799,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/picture-widths": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 1.1
   },
   "probes/powerpoint-arrowheads": {
     "divided": 0,
@@ -919,7 +928,7 @@
   },
   "probes/powerpoint-letter-spacing": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -1054,7 +1063,7 @@
   },
   "probes/script-sizes": {
     "divided": 0,
-    "horizontal": 0.2,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -1142,10 +1151,19 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/table-beyond-margins": {
+    "divided": 0,
+    "horizontal": 0.4,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/table-border-dashes": {
     "divided": 0,
     "horizontal": 0.1,
-    "marks": 114,
+    "marks": 121,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1154,7 +1172,7 @@
   "probes/table-border-lines": {
     "divided": 0,
     "horizontal": 0.7,
-    "marks": 4978,
+    "marks": 4981,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1187,6 +1205,15 @@
     "unmatched": 2,
     "vertical": 0.3
   },
+  "probes/table-crossing-borders": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 481,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/table-header-rows": {
     "divided": 0,
     "horizontal": 0.1,
@@ -1196,10 +1223,37 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/table-narrow-columns": {
+    "divided": 0,
+    "horizontal": 0.9,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/table-nested-lists": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 158,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/table-page-borders": {
     "divided": 0,
     "horizontal": 0.1,
-    "marks": 8,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-row-continuation": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1217,10 +1271,28 @@
   "probes/table-row-height": {
     "divided": 0,
     "horizontal": 0.1,
-    "marks": 145,
+    "marks": 141,
     "median": 0.2,
     "page_moves": 0,
-    "unmatched": 1,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-row-margins": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-thick-borders": {
+    "divided": 0,
+    "horizontal": 0.2,
+    "marks": 299,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
     "vertical": 0.3
   },
   "probes/table-wide-page": {
@@ -1252,7 +1324,7 @@
   },
   "probes/underlines": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -1288,7 +1360,7 @@
   },
   "word/03_nested_styles_layout": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
     "page_moves": 0,
@@ -1468,7 +1540,7 @@
   },
   "word/23_sections_headers_tables": {
     "divided": 0,
-    "horizontal": 0.1,
+    "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -1667,7 +1739,7 @@
   "word/45_chart_lua_json": {
     "divided": 0,
     "horizontal": 0.3,
-    "marks": 19,
+    "marks": 21,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1811,7 +1883,7 @@
   "word/61_table_borders": {
     "divided": 0,
     "horizontal": 0.1,
-    "marks": 54,
+    "marks": 44,
     "median": 0.4,
     "page_moves": 0,
     "unmatched": 0,

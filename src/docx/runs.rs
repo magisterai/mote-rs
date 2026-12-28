@@ -159,10 +159,8 @@ pub(super) fn write_formatted(
                 if let Some(image) = super::images::write_run(element, resources)? {
                     result.push_str(&image);
                 } else {
-                    let label = super::values::first_text(&element.attributes, &["alt", "src"])
-                        .unwrap_or_default();
                     result.push_str(&write_text(
-                        &format!("[Image: {label}]"),
+                        &crate::media::replacement(&element.attributes),
                         formatting,
                         styles,
                     )?);

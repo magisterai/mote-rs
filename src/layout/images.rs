@@ -27,6 +27,8 @@ pub(super) struct ImageBlock {
     pub before: f64,
     pub after: f64,
     pub alignment: String,
+    /// Whether the picture keeps its size, whatever the width of its column.
+    pub has_stated_size: bool,
     border: Option<PathStroke>,
     /// Whether the picture is turned over from side to side, and from top to
     /// bottom.
@@ -62,7 +64,9 @@ impl ImageBlock {
             width = natural_width;
             height = natural_height;
         }
-        if width > maximum_width {
+        // A stated size holds, even one that exceeds the column.
+        let has_stated_size = dimension("width") > 0.0 || dimension("height") > 0.0;
+        if !has_stated_size && width > maximum_width {
             height *= maximum_width / width;
             width = maximum_width;
         }
@@ -86,6 +90,7 @@ impl ImageBlock {
             image,
             width,
             height,
+            has_stated_size,
             rotation: crate::drawings::rotation(attributes),
             content: ContentPlacement::resolve(attributes),
             before,
@@ -194,13 +199,8 @@ fn about([left, top, width, height]: [f64; 4], distance: f64) -> [f64; 4] {
         height + 2.0 * distance,
     ]
 }
-pub(super) fn fallback(element: &Element, error: &str) -> Element {
-    let source = media::text(&element.attributes, "src");
-    let kind = if error.contains("could not be read") {
-        "missing"
-    } else {
-        "unsupported"
-    };
+/// The paragraph that stands in place of a picture that cannot be shown.
+pub(super) fn fallback(element: &Element) -> Element {
     let mut attributes = Properties::new();
     if let Some(spacing) = element.attributes.get("spacing") {
         attributes.insert("spacing".into(), spacing.clone());
@@ -210,8 +210,8 @@ pub(super) fn fallback(element: &Element, error: &str) -> Element {
         source_location: None,
         kind: crate::model::ElementKind::Paragraph,
         attributes,
-        children: vec![crate::model::Content::Text(format!(
-            "[{kind} image: {source}]"
+        children: vec![crate::model::Content::Text(media::replacement(
+            &element.attributes,
         ))],
     }
 }

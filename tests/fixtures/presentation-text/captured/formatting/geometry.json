@@ -16,20 +16,20 @@
         "top": 36,
         "height": 33.6,
         "x": 36,
-        "width": 176.078125,
+        "width": 176.0859375,
         "fragments": [
           {
             "text": "Formatted ",
             "x": 36,
             "baseline": 62.0,
-            "advance": 129.703125,
+            "advance": 129.705078125,
             "size": 28
           },
           {
             "text": "text",
-            "x": 165.703125,
+            "x": 165.705078125,
             "baseline": 62.0,
-            "advance": 46.375,
+            "advance": 46.380859375,
             "size": 28
           }
         ]
@@ -70,7 +70,7 @@
         "top": 131.0,
         "height": 1.0,
         "x": 50,
-        "width": 227.15625,
+        "width": 227.1552734375,
         "fragments": [
           {
             "text": "Normal ",
@@ -97,19 +97,19 @@
             "text": "italic",
             "x": 152.25,
             "baseline": 132.0,
-            "advance": 37.40625,
+            "advance": 37.4052734375,
             "size": 18
           },
           {
             "text": " ",
-            "x": 189.65625,
+            "x": 189.6552734375,
             "baseline": 132.0,
             "advance": 3.625,
             "size": 18
           },
           {
             "text": "underlined",
-            "x": 193.28125,
+            "x": 193.2802734375,
             "baseline": 132.0,
             "advance": 83.875,
             "size": 18
@@ -125,8 +125,8 @@
     },
     {
       "kind": "decoration",
-      "start": 193.28125,
-      "end": 277.15625,
+      "start": 193.2802734375,
+      "end": 277.1552734375,
       "y": 133.5,
       "width": 1.0,
       "color": "111827",
@@ -141,9 +141,9 @@
     {
       "kind": "rectangle",
       "bounds": [
-        98.34375,
+        98.3505859375,
         116.0,
-        85.65625,
+        85.662109375,
         22.0
       ],
       "color": "FFFF00",
@@ -160,32 +160,32 @@
         "top": 132.0,
         "height": 1.0,
         "x": 46,
-        "width": 143.125,
+        "width": 143.1376953125,
         "fragments": [
           {
             "text": "struck",
             "x": 46,
             "baseline": 133.0,
-            "advance": 48.71875,
+            "advance": 48.7255859375,
             "size": 18
           },
           {
             "text": " ",
-            "x": 94.71875,
+            "x": 94.7255859375,
             "baseline": 133.0,
             "advance": 3.625,
             "size": 18
           },
           {
             "text": "highlighted",
-            "x": 98.34375,
+            "x": 98.3505859375,
             "baseline": 133.0,
-            "advance": 85.65625,
+            "advance": 85.662109375,
             "size": 18
           },
           {
             "text": ".",
-            "x": 184.0,
+            "x": 184.0126953125,
             "baseline": 133.0,
             "advance": 5.125,
             "size": 18
@@ -202,7 +202,7 @@
     {
       "kind": "decoration",
       "start": 46,
-      "end": 94.71875,
+      "end": 94.7255859375,
       "y": 127.5,
       "width": 1.0,
       "color": "111827",
@@ -294,20 +294,20 @@
         "top": 162.6,
         "height": 21.599999999999998,
         "x": 44,
-        "width": 95.703125,
+        "width": 95.701171875,
         "fragments": [
           {
             "text": "Second ",
             "x": 44,
             "baseline": 179.0,
-            "advance": 62.875,
+            "advance": 62.87109375,
             "size": 18
           },
           {
             "text": "line.",
-            "x": 106.875,
+            "x": 106.87109375,
             "baseline": 179.0,
-            "advance": 32.828125,
+            "advance": 32.830078125,
             "size": 18
           }
         ]
@@ -325,7 +325,7 @@
         "top": 279.6,
         "height": 19.2,
         "x": 360.0,
-        "width": 48.0,
+        "width": 48.0078125,
         "fragments": [
           {
             "text": "\u2022",
@@ -338,7 +338,7 @@
             "text": "First",
             "x": 378.0,
             "baseline": 294.6,
-            "advance": 30.0,
+            "advance": 30.0078125,
             "size": 16
           }
         ]
@@ -540,13 +540,13 @@
         "top": 394.79999999999995,
         "height": 19.2,
         "x": 360.0,
-        "width": 74.640625,
+        "width": 74.6484375,
         "fragments": [
           {
             "text": "Pending",
             "x": 379.25,
             "baseline": 409.6,
-            "advance": 55.390625,
+            "advance": 55.3984375,
             "size": 16
           }
         ]

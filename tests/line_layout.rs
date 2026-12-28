@@ -15,6 +15,9 @@ fn captured_line_layout_matches_every_fragment_and_break() {
         serde_json::from_slice(&fs::read(root.join("expected.json")).unwrap()).unwrap();
     let actual = line_capture::measure_cases(&root, &requests).unwrap();
     assert_eq!(requests["cases"].as_array().unwrap().len(), 342);
+    if json_compare::refresh(&root, &actual) {
+        return;
+    }
     let mut differences = Vec::new();
     compare(&expected, &actual, "root", &mut differences);
     assert!(

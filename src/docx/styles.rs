@@ -104,6 +104,20 @@ impl<'document> Styles<'document> {
         is_cyclic
     }
 
+    /// Whether `Normal` gives paragraphs a space before them.
+    pub fn spaces_before(&self) -> bool {
+        let normal = StyleResolver::new(self.document).resolve_style("Normal");
+        let paragraph = &normal.paragraph;
+        let nested = crate::properties::object(paragraph, "spacing");
+        let stated = paragraph.get("spacing_before").or_else(|| {
+            let spacing = nested?;
+            spacing
+                .get("before")
+                .or_else(|| spacing.get("spacing_before"))
+        });
+        stated.is_some_and(|before| values::twips(before).is_ok_and(|before| before > 0))
+    }
+
     pub fn resolved_run(&self, name: &str) -> Result<Properties, Error> {
         self.identifier(name)?;
         let resolved = StyleResolver::new(self.document).resolve_style(name);

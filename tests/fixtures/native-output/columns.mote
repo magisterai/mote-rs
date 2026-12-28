@@ -1,4 +1,4 @@
-#document(page={width=pt(420),height=pt(340)},margin={top=pt(24),bottom=pt(24),left=pt(24),right=pt(24)},columns={count=3,gap=pt(15),separator=true},default_size=pt(11))
+#document(page={width=pt(420),height=pt(340)},margin={top=pt(36),bottom=pt(36),left=pt(24),right=pt(24)},columns={count=3,gap=pt(15),separator=true},default_size=pt(11))
 #heading(level=2)[Column flow]
 #paragraph(fill="#e5f2ff")[Text wraps naturally within its column. The page uses three columns and paints a rule only between columns that participate in the flow.]
 #list[#item[First item with enough text to wrap.]#item[Second item.]#item[Third item with a nested list.#ordered_list[#item[One]#item[Two]]]]

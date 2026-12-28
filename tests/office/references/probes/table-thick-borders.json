@@ -1,0 +1,288 @@
+{
+  "package_sha256": "35dad7896ae587cd577da1ccda8a3537d94195e9211461497a80facf9486d713",
+  "pages": [
+    {
+      "height": 1099.92,
+      "lines": [
+        {
+          "baseline": 39.6,
+          "text": "THICK BORDERS BETW EEN ROW S.",
+          "x": 40.08
+        },
+        {
+          "baseline": 61.44,
+          "text": "Mark 1: open, head of style.",
+          "x": 40.08
+        },
+        {
+          "baseline": 88.32,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 112.08,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 135.84,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 154.56,
+          "text": "Mark 2: open, bottom of cells.",
+          "x": 40.08
+        },
+        {
+          "baseline": 181.44,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 205.2,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 228.96,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 247.92,
+          "text": "Mark 3: open, bottom of one cell.",
+          "x": 40.08
+        },
+        {
+          "baseline": 274.56,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 298.56,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 322.32,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 341.04,
+          "text": "Mark 4: thin, top of cells.",
+          "x": 40.08
+        },
+        {
+          "baseline": 368.4,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 395.28,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 419.52,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 438.72,
+          "text": "Mark 5: open, top of cells.",
+          "x": 40.08
+        },
+        {
+          "baseline": 465.6,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 492.48,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 516.24,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 534.96,
+          "text": "Mark 6: thin, top of one cell.",
+          "x": 40.08
+        },
+        {
+          "baseline": 562.32,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 589.2,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 613.44,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 632.88,
+          "text": "Mark 7: bottom 3 and top 1.",
+          "x": 40.08
+        },
+        {
+          "baseline": 660.0,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 684.96,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 709.2,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 728.64,
+          "text": "Mark 8: bottom 1 and top 3.",
+          "x": 40.08
+        },
+        {
+          "baseline": 755.76,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 782.64,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 806.88,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 826.32,
+          "text": "Mark 9: inside 3.",
+          "x": 40.08
+        },
+        {
+          "baseline": 852.96,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 879.84,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 906.72,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 925.44,
+          "text": "Mark 10: bottom 3 and no top.",
+          "x": 40.08
+        },
+        {
+          "baseline": 952.8,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 976.56,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 1000.8,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 1020.24,
+          "text": "Mark 11: head and top 1.",
+          "x": 40.08
+        },
+        {
+          "baseline": 1047.6,
+          "text": "Head Head",
+          "x": 45.36
+        }
+      ],
+      "width": 400.08
+    },
+    {
+      "height": 1099.92,
+      "lines": [
+        {
+          "baseline": 45.6,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 69.84,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 89.28,
+          "text": "Mark 12: last row.",
+          "x": 40.08
+        },
+        {
+          "baseline": 116.64,
+          "text": "Head Head",
+          "x": 45.36
+        },
+        {
+          "baseline": 140.88,
+          "text": "Second row",
+          "x": 45.36
+        },
+        {
+          "baseline": 165.12,
+          "text": "Third row",
+          "x": 45.36
+        },
+        {
+          "baseline": 186.96,
+          "text": "Mark 13: bottom half.",
+          "x": 40.08
+        },
+        {
+          "baseline": 213.84,
+          "text": "Head Head",
+          "x": 45.12
+        },
+        {
+          "baseline": 237.6,
+          "text": "Second row",
+          "x": 45.12
+        },
+        {
+          "baseline": 261.36,
+          "text": "Third row",
+          "x": 45.12
+        },
+        {
+          "baseline": 280.08,
+          "text": "End.",
+          "x": 40.08
+        }
+      ],
+      "width": 400.08
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

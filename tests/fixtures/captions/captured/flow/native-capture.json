@@ -1,5 +1,5 @@
 {
-  "source_sha256": "33b5397b06cc13d337bccc17ed632851b3cb29c98a00d046c282d2011d3c189c",
+  "source_sha256": "e8d2b3d5b5ffdfbe19e4994b3abb36e6ed7358fa7c2c2609f9f43b7181f78109",
   "units": "points",
   "geometry_tolerance": 1e-08,
   "native_png_dpi": 72,
@@ -11,9 +11,9 @@
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "7dbcdeec92d6c4c87bc0c81833b9e894fb769e29b632766ba41e66e0d09af63d",
+    "geometry.json": "cd83dfb544ecbf079560a0f6f68d767c22d0349d9746ed0e250765b5332fe50d",
     "reference-2.png": "47ebab076c2648177ced170354fff1294b367f3c38ec62b82c22b78cdc69a8f7",
-    "reference-1.png": "963e8f3cd0d8864a4182f3fabde3379eaa362bf0fa86010310b62955b96afb7b",
+    "reference-1.png": "1fef0640a2750c6e2cb8d2d0f3930e9f80c74ce6ec996c36d33564e006e517fc",
     "reference-3.png": "8d5fa7435e8ad663317fd866a8f0faa2f1ca07e86f149a3b3662b3f706d24e8e"
   }
 }

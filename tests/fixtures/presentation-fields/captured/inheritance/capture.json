@@ -70,20 +70,20 @@
       "sha256": "c7d48b1e3d2ebf07e0ca612b7d677e3e7e81769d020b0411b580e5f1cd8f268c"
     },
     "ppt/slides/slide1.xml": {
-      "path": "captured/parts/a32e39d6f99f474532ea0ebdac991d31df7cf55536ddeefb6e5add5f3cca3958.xml",
-      "sha256": "a32e39d6f99f474532ea0ebdac991d31df7cf55536ddeefb6e5add5f3cca3958"
+      "path": "captured/parts/b602dc096e5e2a8d7c57724a6155cb006ded3bd1cecda39d546cba7b9c1d2cf0.xml",
+      "sha256": "b602dc096e5e2a8d7c57724a6155cb006ded3bd1cecda39d546cba7b9c1d2cf0"
     },
     "ppt/slides/slide2.xml": {
-      "path": "captured/parts/69b584d66cab70fceb641b0970e28ecb8fe00df6e0051223b9bb01a52ad68037.xml",
-      "sha256": "69b584d66cab70fceb641b0970e28ecb8fe00df6e0051223b9bb01a52ad68037"
+      "path": "captured/parts/02045599a507fd08476f95cb89fe3f4e3a577ab8ba382245325119b91810112f.xml",
+      "sha256": "02045599a507fd08476f95cb89fe3f4e3a577ab8ba382245325119b91810112f"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/5c806bd1a9ccfdace388088eb2f5d29cc567777c2e26a205f70b992f3f145429.xml",
-      "sha256": "5c806bd1a9ccfdace388088eb2f5d29cc567777c2e26a205f70b992f3f145429"
+      "path": "captured/parts/e70e36eba8e59c082c107e2a19a08320d601353585938be8e7aef66da307429b.xml",
+      "sha256": "e70e36eba8e59c082c107e2a19a08320d601353585938be8e7aef66da307429b"
     },
     "ppt/slides/slide4.xml": {
-      "path": "captured/parts/d8836f59d873a9f8cffb7c1d155568214f5794feccef5e734e61bbeabb04518e.xml",
-      "sha256": "d8836f59d873a9f8cffb7c1d155568214f5794feccef5e734e61bbeabb04518e"
+      "path": "captured/parts/d19d1134f52e5ad9fb79e618b53985ee85f2e9e05054aee13dc15e803821c1fe.xml",
+      "sha256": "d19d1134f52e5ad9fb79e618b53985ee85f2e9e05054aee13dc15e803821c1fe"
     },
     "ppt/slides/slide5.xml": {
       "path": "captured/parts/d2eef36447014d414c1ef79cd2b0702ce22bba521a86d6b25f219385dc79c95b.xml",
@@ -102,7 +102,7 @@
       "sha256": "68b4f5d291220b8b33db379c778f52fea5f8e138bf361c8c18f96c9f84c898b7"
     }
   },
-  "geometry_sha256": "d52c480bd576c15528dc0ccce9a9250b9e735abf1feb59bf1eeb13f4a107204b",
+  "geometry_sha256": "492d87fbf823142f55712bd75d0e09e2a2e436ab3cb6b9736f4724e0eca2bcaf",
   "native_png_files": {
     "reference-1.png": "75d28f1fcf0cc8a4c250224f30769928ebc7c559edad940b67aef837f3a319e2",
     "reference-2.png": "e069f0999d35a39f01c84808fee35bd34294be417629a26700be4f238073a01a",

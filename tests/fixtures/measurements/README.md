@@ -13,7 +13,7 @@ The 960 cases combine:
   OpenType/CFF form: 20 font configurations across regular, bold, italic and
   bold-italic variants.
 - Sizes of 9.5, 12, 12.5078125 and 24 points. The third size lies halfway between
-  two 1/64-point values and exercises size quantization.
+  two values of 1/64 point, which sizes are not rounded to.
 - Empty text, kerning pairs (`AV To Wa`), ligature letters (`office ffi`), accents
   and punctuation (`café € —…`), missing glyphs (`A☃字☃B`), and preserved spaces
   (`  A  B `).
@@ -59,20 +59,18 @@ missing cases and duplicate identifiers are errors or differences.
 
 ## Captured metric behavior
 
-File-backed glyph advances and extents use 26.6 fixed-point values, expressed as
-multiples of 1/64 point. Font size is rounded to that scale before glyph advances
-are scaled and rounded individually. Extents use the `hhea` ascent, descent and
-line gap; a library's higher-level preferred metrics may select different tables.
-Core metrics instead scale integer widths in thousandths of an em without that
-26.6 quantization and use their standard WinAnsi character repertoire.
+File-backed glyph advances and extents are exact multiples of the font's units at the
+stated size, and no advance is rounded before the next is added. Word adds them so: a
+line of 76 letters of Arial at 11 points measures 385.2 points there. The first captures
+rounded the size and each advance to 1/64 point, which made that line 0.2 points wider
+and broke some lines of long documents a word earlier than Word. Extents use the `hhea`
+ascent, descent and line gap; a library's higher-level preferred metrics may select
+different tables. Core metrics scale integer widths in thousandths of an em and use
+their standard WinAnsi character repertoire.
 
-Pair adjustments of TrueType and CFF fonts alike are scaled to the quantized
-requested size and rounded separately. At 12 points, regular Source Sans 3
-measures `AV To Wa` as 44.796875 points in both forms, against an unkerned layout
-width of 45.953125 points. The first capture scaled TrueType adjustments by
-`units_per_em / 64` points regardless of size. A review replaced it: the old scale
-drew Aptos headings with overlapping pairs such as `Te`, and it made a PNG
-page's kerning depend on its resolution. Any further change to these expectations
+Pair adjustments of TrueType and CFF fonts alike are scaled to the requested size. At 12
+points, regular Source Sans 3 measures `AV To Wa` as 45.924 points unkerned and 44.772
+points kerned, in both forms. Any further change to these expectations
 needs the same review.
 
 ## Comparison
@@ -98,7 +96,7 @@ The output directory must be new. `fixture_verified` means that fixture structur
 coverage and fingerprints passed; it says nothing about a candidate measurer.
 `matched` requires all candidate fields to agree, with an absolute tolerance of
 0.000000001 point for metrics only. That tolerance permits numeric serialization
-noise, not a different rounding policy. All other fields compare exactly.
+noise, not a rounding of the advances. All other fields compare exactly.
 Differences and invalid inputs return nonzero and appear in `report.json` when
 an output directory is supplied. Inputs are checked again after comparison.
 The candidate example reads requests, fonts and the capture's request identity;

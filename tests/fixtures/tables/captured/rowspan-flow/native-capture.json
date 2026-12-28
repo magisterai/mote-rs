@@ -12,11 +12,11 @@
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "3e9c1731eff98f23816b9cfd551342fbd6df4e107d895581be28911dec7018be",
-    "reference-1.png": "65682ee26a8d2e057d9d7afcb0d2c3aac8c664381711b106dc5eedd32bcc4b05",
-    "reference-2.png": "c378cdbe35db53aaa108dc6814e4adef1708bedc6d8a57d18dda15ee49489587",
-    "reference-3.png": "cb7fa06c380fef35656f4e61ec46ac400ca8bef781a14b51b6d787608d9d5151",
-    "reference-4.png": "cb88f0cd3d643ace03bd972ea53c3ac16a0e57caafedf8edcb3f1374e6a38300"
+    "geometry.json": "008c8f74ad1857bcb80e6e2414cc820a30361fb09d3e17a15e79669399cfba25",
+    "reference-1.png": "c65489de9c0bf0efb34359eaaa7f646f590b4238bf5d6ceba08088642e673b2f",
+    "reference-2.png": "f07549dcc3148b7d95ba33b2bd28b3fd1da47660d08f087a4cb2e0b4506b6068",
+    "reference-3.png": "421287aa5eeb6a45f22b0516187a0c07c4967ab1a3787b5445470a2cf2c20780",
+    "reference-4.png": "60f059a24590cc0ac2bbc1097e562cb8eee71fa2543e92625c800c074091bc02"
   },
   "geometry_font_discovery": "disabled",
   "raster_font_discovery": "installed",

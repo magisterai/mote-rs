@@ -1,4 +1,4 @@
-#document(page={width=pt(320),height=pt(230)},margin={top=pt(20),right=pt(20),bottom=pt(20),left=pt(20)})
+#document(page={width=pt(320),height=pt(230)},margin={top=pt(36),right=pt(20),bottom=pt(36),left=pt(20)})
 A table continuing through natural page flow.
 
 #table(width=pt(280),cell={margin={all=pt(4)}})[

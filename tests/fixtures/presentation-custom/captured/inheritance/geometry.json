@@ -35,23 +35,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 104.390625,
+            "advance": 104.386,
             "baseline": 49.0,
             "size": 26.0,
             "text": "Inherited ",
             "x": 52.0
           },
           {
-            "advance": 112.359375,
+            "advance": 112.365,
             "baseline": 49.0,
             "size": 26.0,
             "text": "properties",
-            "x": 156.390625
+            "x": 156.386
           }
         ],
         "height": 31.2,
         "top": 25.0,
-        "width": 216.75,
+        "width": 216.75099999999998,
         "x": 52.0
       }
     },
@@ -66,23 +66,23 @@
       "line": {
         "fragments": [
           {
-            "advance": 40.390625,
+            "advance": 40.395,
             "baseline": 148.0,
             "size": 20.0,
             "text": "First ",
             "x": 40.0
           },
           {
-            "advance": 91.375,
+            "advance": 91.385,
             "baseline": 148.0,
             "size": 20.0,
             "text": "paragraph.",
-            "x": 80.390625
+            "x": 80.39500000000001
           }
         ],
         "height": 24.0,
         "top": 130.0,
-        "width": 131.765625,
+        "width": 131.78,
         "x": 40.0
       }
     },
@@ -97,51 +97,51 @@
       "line": {
         "fragments": [
           {
-            "advance": 66.203125,
+            "advance": 66.205,
             "baseline": 188.0,
             "size": 20.0,
             "text": "Second ",
             "x": 40.0
           },
           {
-            "advance": 90.375,
+            "advance": 90.385,
             "baseline": 188.0,
             "size": 20.0,
             "text": "paragraph ",
-            "x": 106.203125
+            "x": 106.205
           },
           {
             "advance": 40.875,
             "baseline": 188.0,
             "size": 20.0,
             "text": "with ",
-            "x": 196.578125
+            "x": 196.59
           },
           {
             "advance": 39.875,
             "baseline": 188.0,
             "size": 20.0,
             "text": "bold",
-            "x": 237.453125
+            "x": 237.465
           },
           {
             "advance": 4.0,
             "baseline": 188.0,
             "size": 20.0,
             "text": " ",
-            "x": 277.328125
+            "x": 277.34000000000003
           },
           {
-            "advance": 36.484375,
+            "advance": 36.49,
             "baseline": 188.0,
             "size": 20.0,
             "text": "text.",
-            "x": 281.328125
+            "x": 281.34000000000003
           }
         ],
         "height": 24.0,
         "top": 170.0,
-        "width": 277.8125,
+        "width": 277.83,
         "x": 40.0
       }
     },
@@ -200,30 +200,30 @@
       "line": {
         "fragments": [
           {
-            "advance": 24.875,
-            "baseline": 498.226890625,
+            "advance": 24.882,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "Deck ",
             "x": 72.0
           },
           {
-            "advance": 30.34375,
-            "baseline": 498.226890625,
+            "advance": 30.326999999999998,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "footer ",
-            "x": 96.875
+            "x": 96.882
           },
           {
-            "advance": 5.46875,
-            "baseline": 498.226890625,
+            "advance": 5.467,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "1",
-            "x": 127.21875
+            "x": 127.209
           }
         ],
-        "height": 16.773109375,
-        "top": 487.226890625,
-        "width": 60.6875,
+        "height": 16.773899999999998,
+        "top": 487.2261,
+        "width": 60.676,
         "x": 72.0
       }
     }
@@ -259,27 +259,27 @@
         "top": 25,
         "height": 31.2,
         "x": 52,
-        "width": 245.8125,
+        "width": 245.79899999999998,
         "fragments": [
           {
             "text": "Optional ",
             "x": 52,
             "baseline": 49.0,
-            "advance": 99.6875,
+            "advance": 99.683,
             "size": 26
           },
           {
             "text": "body ",
-            "x": 151.6875,
+            "x": 151.683,
             "baseline": 49.0,
             "advance": 60.25,
             "size": 26
           },
           {
             "text": "omitted",
-            "x": 211.9375,
+            "x": 211.933,
             "baseline": 49.0,
-            "advance": 85.875,
+            "advance": 85.866,
             "size": 26
           }
         ]

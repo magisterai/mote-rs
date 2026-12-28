@@ -7,14 +7,14 @@
           "fragments": [
             {
               "advance": 20.79,
-              "baseline": 46.67,
+              "baseline": 34.67,
               "size": 11,
               "text": "One",
               "x": 60
             }
           ],
           "height": 15.179999999999998,
-          "top": 36,
+          "top": 24.0,
           "width": 20.79,
           "x": 60
         },
@@ -22,14 +22,14 @@
           "fragments": [
             {
               "advance": 20.779,
-              "baseline": 63.849999999999994,
+              "baseline": 51.849999999999994,
               "size": 11,
               "text": "Two",
               "x": 60
             }
           ],
           "height": 15.179999999999998,
-          "top": 53.18,
+          "top": 41.18,
           "width": 20.779,
           "x": 60
         },
@@ -37,21 +37,21 @@
           "fragments": [
             {
               "advance": 22,
-              "baseline": 85.53,
+              "baseline": 73.53,
               "size": 11,
               "text": "Cell ",
               "x": 30.25
             },
             {
               "advance": 28.127,
-              "baseline": 85.53,
+              "baseline": 73.53,
               "size": 11,
               "text": "target",
               "x": 52.25
             }
           ],
           "height": 15.179999999999998,
-          "top": 74.86,
+          "top": 62.86,
           "width": 50.126999999999995,
           "x": 30.25
         },
@@ -59,68 +59,42 @@
           "fragments": [
             {
               "advance": 42.801,
-              "baseline": 85.53,
+              "baseline": 73.53,
               "size": 11,
               "text": "Adjacent",
               "x": 92.4
             }
           ],
           "height": 15.179999999999998,
-          "top": 74.86,
+          "top": 62.86,
           "width": 42.801,
           "x": 92.4
         }
       ],
       "rules": [
         {
-          "color": "BFBFBF",
-          "dash": [],
-          "end": [
-            141.25,
-            70.61
-          ],
-          "start": [
-            24.25,
-            70.61
-          ],
-          "width": 0.5
-        },
-        {
-          "color": "BFBFBF",
-          "dash": [],
-          "end": [
-            141.25,
-            94.29
-          ],
-          "start": [
-            24.25,
-            94.29
-          ],
-          "width": 0.5
-        },
-        {
-          "color": "BFBFBF",
-          "dash": [],
-          "end": [
-            24.25,
-            94.53999999999999
-          ],
-          "start": [
-            24.25,
-            70.86
-          ],
-          "width": 0.5
-        },
-        {
           "color": "D9D9D9",
           "dash": [],
           "end": [
             86.4,
-            94.53999999999999
+            82.53999999999999
           ],
           "start": [
             86.4,
-            70.86
+            58.86
+          ],
+          "width": 0.5
+        },
+        {
+          "color": "BFBFBF",
+          "dash": [],
+          "end": [
+            24.25,
+            82.53999999999999
+          ],
+          "start": [
+            24.25,
+            58.86
           ],
           "width": 0.5
         },
@@ -129,11 +103,37 @@
           "dash": [],
           "end": [
             141.25,
-            94.53999999999999
+            82.53999999999999
           ],
           "start": [
             141.25,
-            70.86
+            58.86
+          ],
+          "width": 0.5
+        },
+        {
+          "color": "BFBFBF",
+          "dash": [],
+          "end": [
+            141.5,
+            58.61
+          ],
+          "start": [
+            24.0,
+            58.61
+          ],
+          "width": 0.5
+        },
+        {
+          "color": "BFBFBF",
+          "dash": [],
+          "end": [
+            141.5,
+            82.29
+          ],
+          "start": [
+            24.0,
+            82.29
           ],
           "width": 0.5
         }
@@ -146,21 +146,21 @@
           "fragments": [
             {
               "advance": 26.29,
-              "baseline": 46.67,
+              "baseline": 34.67,
               "size": 11,
               "text": "After ",
               "x": 24
             },
             {
               "advance": 30.569,
-              "baseline": 46.67,
+              "baseline": 34.67,
               "size": 11,
               "text": "break.",
               "x": 50.29
             }
           ],
           "height": 15.179999999999998,
-          "top": 36,
+          "top": 24.0,
           "width": 56.858999999999995,
           "x": 24
         },
@@ -168,70 +168,70 @@
           "fragments": [
             {
               "advance": 28.743,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "Page ",
               "x": 24
             },
             {
               "advance": 6.116,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "1",
               "x": 52.742999999999995
             },
             {
               "advance": 6.116,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": ", ",
               "x": 58.858999999999995
             },
             {
               "advance": 16.5,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "list ",
               "x": 64.975
             },
             {
               "advance": 6.116,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "?",
               "x": 81.475
             },
             {
               "advance": 6.116,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": ", ",
               "x": 87.591
             },
             {
               "advance": 30.569,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "break ",
               "x": 93.707
             },
             {
               "advance": 6.116,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": "?",
               "x": 124.276
             },
             {
               "advance": 3.058,
-              "baseline": 69.85,
+              "baseline": 57.849999999999994,
               "size": 11,
               "text": ".",
               "x": 130.392
             }
           ],
           "height": 15.179999999999998,
-          "top": 59.18,
+          "top": 47.18,
           "width": 109.44999999999999,
           "x": 24
         }

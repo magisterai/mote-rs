@@ -184,10 +184,10 @@
       }
     }
   },
-  "geometry_sha256": "6afa516cb5d46727d77e5ea350fafbb847d6f8e0f1c0f699b6c71cfa221cbf54",
+  "geometry_sha256": "be564a36607e290dd1a1137f486683c03a1dd6926d50a34474427fa48894e2a8",
   "native_png_files": {
-    "reference-1.png": "a4f381fcc972c5a499dc5911362692f47124d08582910a12799bca6366847a4e",
-    "reference-2.png": "cb205f716f5a4eaf23d482b6a7f1f5137ccd0b14214b30dd6eae0902b331d8bd"
+    "reference-1.png": "acc4078d5c731913e608962c067c157bd9f5e7dae8adb7e6a6f82d4cf94e122e",
+    "reference-2.png": "9caff418e1d3f0dedd82465d8df135fee6b55f4614158a7ac97875311794f32b"
   },
   "native_pdf_comparison": [
     {

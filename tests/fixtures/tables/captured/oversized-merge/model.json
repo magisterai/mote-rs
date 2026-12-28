@@ -2,9 +2,9 @@
   "document": {
     "margin": {
       "bottom": {
-        "text": "20pt",
+        "text": "36pt",
         "unit": "pt",
-        "value": 20
+        "value": 36
       },
       "left": {
         "text": "20pt",
@@ -17,9 +17,9 @@
         "value": 20
       },
       "top": {
-        "text": "20pt",
+        "text": "36pt",
         "unit": "pt",
-        "value": 20
+        "value": 36
       }
     },
     "page": {
@@ -51,9 +51,9 @@
   },
   "margin": {
     "top": {
-      "text": "20pt",
+      "text": "36pt",
       "unit": "pt",
-      "value": 20
+      "value": 36
     },
     "right": {
       "text": "20pt",
@@ -61,9 +61,9 @@
       "value": 20
     },
     "bottom": {
-      "text": "20pt",
+      "text": "36pt",
       "unit": "pt",
-      "value": 20
+      "value": 36
     },
     "left": {
       "text": "20pt",
@@ -72,9 +72,9 @@
     },
     "properties": {
       "bottom": {
-        "text": "20pt",
+        "text": "36pt",
         "unit": "pt",
-        "value": 20
+        "value": 36
       },
       "left": {
         "text": "20pt",
@@ -87,9 +87,9 @@
         "value": 20
       },
       "top": {
-        "text": "20pt",
+        "text": "36pt",
         "unit": "pt",
-        "value": 20
+        "value": 36
       }
     }
   },
@@ -114,9 +114,9 @@
       },
       "margin": {
         "top": {
-          "text": "20pt",
+          "text": "36pt",
           "unit": "pt",
-          "value": 20
+          "value": 36
         },
         "right": {
           "text": "20pt",
@@ -124,9 +124,9 @@
           "value": 20
         },
         "bottom": {
-          "text": "20pt",
+          "text": "36pt",
           "unit": "pt",
-          "value": 20
+          "value": 36
         },
         "left": {
           "text": "20pt",
@@ -135,9 +135,9 @@
         },
         "properties": {
           "bottom": {
-            "text": "20pt",
+            "text": "36pt",
             "unit": "pt",
-            "value": 20
+            "value": 36
           },
           "left": {
             "text": "20pt",
@@ -150,9 +150,9 @@
             "value": 20
           },
           "top": {
-            "text": "20pt",
+            "text": "36pt",
             "unit": "pt",
-            "value": 20
+            "value": 36
           }
         }
       },

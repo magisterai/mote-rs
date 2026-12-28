@@ -86,9 +86,8 @@ impl PageGeometry {
         }
         geometry.header_space = distance(&document.margin, "header", 36.0);
         geometry.footer_space = distance(&document.margin, "footer", 36.0);
-        geometry.margin_top = distance(&document.margin, "top", 72.0).max(geometry.header_space);
-        geometry.margin_bottom =
-            distance(&document.margin, "bottom", 72.0).max(geometry.footer_space);
+        geometry.margin_top = distance(&document.margin, "top", 72.0);
+        geometry.margin_bottom = distance(&document.margin, "bottom", 72.0);
         geometry.margin_left = distance(&document.margin, "left", 72.0);
         geometry.margin_right = distance(&document.margin, "right", 72.0);
         geometry.column_count = document.columns.count.unwrap_or(1).max(1) as usize;
@@ -121,8 +120,15 @@ impl PageGeometry {
             }
             let stated = distance(&document.margin, side, 72.0);
             let space = distance(&document.margin, kind, 36.0);
+            // A page without a header has its text at the margin, however far from the
+            // edge a header would stand.
             let reserving = |story: &crate::model::HeaderFooter| {
-                stated.max(space + distance(&story.properties, "height", 0.0))
+                let height = distance(&story.properties, "height", 0.0);
+                if height > 0.0 {
+                    stated.max(space + height)
+                } else {
+                    stated
+                }
             };
             first[index] = reserving(story.first.as_deref().unwrap_or(story));
             even[index] = reserving(story.even.as_deref().unwrap_or(story));

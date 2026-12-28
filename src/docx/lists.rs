@@ -23,7 +23,9 @@ pub(super) fn write(
         "list",
     );
     let level = list_layout::nesting_level(&list.attributes, inherited_level)?;
-    let layout = ListLayout::from_list(&list.attributes)?;
+    let mut layout = ListLayout::from_list(&list.attributes)?;
+    // The text of a cell takes no space from the style of its paragraphs.
+    layout.drops_spacing_before = state.table_cell_depth > 0 && styles.spaces_before();
     let ordered = list.kind == ElementKind::OrderedList;
     let mut identifiers = std::collections::BTreeMap::new();
     let mut output = String::new();
@@ -234,6 +236,17 @@ fn write_structured_item(
                         value: layout.spacing_after as f64 / 20.0,
                         unit: Unit::Point,
                     });
+            }
+            if layout.drops_spacing_before {
+                let nested = crate::properties::object(&attributes, "spacing");
+                let is_stated = nested.is_some_and(|spacing| {
+                    spacing.contains_key("before") || spacing.contains_key("spacing_before")
+                });
+                if !is_stated {
+                    attributes
+                        .entry("spacing_before".into())
+                        .or_insert(Value::Number(0.0));
+                }
             }
             let numbering = if first {
                 identifier.map(|identifier| (identifier, level))

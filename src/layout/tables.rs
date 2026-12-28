@@ -32,6 +32,14 @@ pub(super) struct RowPlan {
     /// Whether an exact height cuts off the content of a cell of the row.
     pub cut_off: bool,
 }
+impl RowPlan {
+    /// The width of the widest border on one side of the cells: 0 for the top, and on
+    /// clockwise.
+    fn widest_border(&self, side: usize) -> f64 {
+        let widths = self.cells.iter().map(|cell| cell.borders[side].width);
+        widths.fold(0.0, f64::max)
+    }
+}
 pub(super) struct CellPlan {
     pub column: usize,
     pub column_span: usize,
@@ -80,27 +88,18 @@ impl TablePlan {
     /// Word draws the table's bottom border beneath the last row on every page,
     /// in place of that row's own bottom border. The function returns the room
     /// the row needs at the foot of a page beyond its own height: the excess of
-    /// the table's bottom border over the row's.
+    /// the table's bottom border over the border for which the row has room.
     pub fn closing_border_excess(&self, row: usize) -> f64 {
-        let bottom_border = |row: Option<&RowPlan>| {
-            row.map_or(0.0, |row| {
-                row.cells
-                    .iter()
-                    .map(|cell| cell.borders[2].width)
-                    .fold(0.0, f64::max)
-            })
-        };
-        (bottom_border(self.rows.last()) - bottom_border(self.rows.get(row))).max(0.0)
+        if row + 1 >= self.rows.len() {
+            return 0.0;
+        }
+        let closing = self.rows.last().map_or(0.0, |row| row.widest_border(2));
+        (closing - self.row_top_border(row + 1)).max(0.0)
     }
     /// Returns the width of the top border of a row, which Word sets above the
     /// row that begins a page.
     pub fn row_top_border(&self, row: usize) -> f64 {
-        self.rows.get(row).map_or(0.0, |row| {
-            row.cells
-                .iter()
-                .map(|cell| cell.borders[0].width)
-                .fold(0.0, f64::max)
-        })
+        self.rows.get(row).map_or(0.0, |row| row.widest_border(0))
     }
     /// Returns the room the table takes in a cell: its grid and the halves of
     /// its left and right borders that lie outside the grid, which Word adds
@@ -133,10 +132,33 @@ impl TablePlan {
         }
     }
 }
-/// Word sizes an automatic column to its content, in whole twips.
+/// Gives all cells of a row the largest upper and lower margin among them, as Word does. A
+/// cell of several rows counts with its own margins in the first of them, and with those of
+/// the table in the others.
+fn share_margins(rows: &mut [RowPlan], usual: [f64; 4]) {
+    let mut largest = vec![[0.0_f64; 4]; rows.len()];
+    for (index, row) in rows.iter().enumerate() {
+        for cell in &row.cells {
+            for (offset, largest) in largest[index..].iter_mut().take(cell.row_span).enumerate() {
+                let margins = if offset == 0 { &cell.margins } else { &usual };
+                for side in [0, 2] {
+                    largest[side] = largest[side].max(margins[side]);
+                }
+            }
+        }
+    }
+    for (index, row) in rows.iter_mut().enumerate() {
+        for cell in &mut row.cells {
+            cell.margins[0] = largest[index][0];
+            cell.margins[2] = largest[index + cell.row_span.max(1) - 1][2];
+        }
+    }
+}
+
 /// How far the text of a cell may stand over the edge of a side border in Word.
 const BORDER_OVERLAP: f64 = 0.5;
 
+/// Word sizes an automatic column to its content, in whole twips.
 fn whole_twips(width: f64) -> f64 {
     (width * 20.0 - 1e-6).ceil() / 20.0
 }
@@ -285,6 +307,7 @@ pub(super) fn prepare(
         }
         plan.rows.push(row_plan);
     }
+    share_margins(&mut plan.rows, default_margins);
     let requested =
         cells::points(tables::styles::table_property(table, &style, "width")).unwrap_or(0.0);
     let is_fixed = tables::styles::table_property(table, &style, "layout")
@@ -383,8 +406,10 @@ pub(super) fn prepare(
                 let margins = row
                     .cells
                     .iter()
+                    .filter(|cell| cell.row_span == 1)
                     .map(|cell| cell.margins[0] + cell.margins[2])
-                    .fold(default_margins[0] + default_margins[2], f64::max);
+                    .reduce(f64::max)
+                    .unwrap_or(default_margins[0] + default_margins[2]);
                 row.height = row.height.max(height + margins);
             }
             None => {}
@@ -399,6 +424,6 @@ pub(super) fn prepare(
             plan.rows[start + span - 1].height += required - height;
         }
     }
-    borders::add_row_heights(&mut plan, &grid);
+    borders::add_row_heights(&mut plan);
     Ok(plan)
 }

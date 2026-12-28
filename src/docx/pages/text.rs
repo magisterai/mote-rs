@@ -208,6 +208,7 @@ impl Writer<'_, '_> {
             level_indent: 0,
             hanging: twips(-style.first_line),
             spacing_after: 0,
+            drops_spacing_before: false,
         };
         let numbering = self
             .state

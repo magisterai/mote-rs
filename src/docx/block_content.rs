@@ -44,6 +44,10 @@ pub(super) fn write(
                 .entry("style".into())
                 .or_insert(Value::String("CodeBlock".into()));
             let previous = state.resources.active_text.clone();
+            // The style decides the font and the size, and not the shape or the cell.
+            for name in ["font", "size"] {
+                state.resources.active_text.properties.remove(name);
+            }
             if crate::properties::boolean(&element.attributes, "preserve_space") {
                 state.resources.active_text.fixed_tabs = true;
             }

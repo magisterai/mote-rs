@@ -1,0 +1,35 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { height = pt(700), width = pt(200) }, margin = { top = pt(30), bottom = pt(30), left = pt(40), right = pt(40) })
+
+Mark 1.
+
+#table(borders = { inside_h = { style = "single", width = pt(2), color = "#FF0000" }, top = { style = "single", width = pt(2), color = "#FF8800" }, bottom = { style = "single", width = pt(2), color = "#FF8800" }, inside_v = { style = "single", width = pt(2), color = "#0000FF" }, left = { style = "single", width = pt(2), color = "#00AA00" }, right = { style = "single", width = pt(2), color = "#00AA00" } })[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell(colspan = 2)[E]]
+#row[#cell[F]#cell[G]#cell[H]]
+]
+
+Mark 2.
+
+#table(borders = { inside_h = { style = "single", width = pt(1), color = "#FF0000" }, top = { style = "single", width = pt(1), color = "#FF8800" }, bottom = { style = "single", width = pt(1), color = "#FF8800" }, inside_v = { style = "single", width = pt(4), color = "#0000FF" }, left = { style = "single", width = pt(4), color = "#00AA00" }, right = { style = "single", width = pt(4), color = "#00AA00" } })[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell(colspan = 2)[E]]
+#row[#cell[F]#cell[G]#cell[H]]
+]
+
+Mark 3.
+
+#table(borders = { inside_h = { style = "single", width = pt(4), color = "#FF0000" }, top = { style = "single", width = pt(4), color = "#FF8800" }, bottom = { style = "single", width = pt(4), color = "#FF8800" }, inside_v = { style = "single", width = pt(1), color = "#0000FF" }, left = { style = "single", width = pt(1), color = "#00AA00" }, right = { style = "single", width = pt(1), color = "#00AA00" } })[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell(colspan = 2)[E]]
+#row[#cell[F]#cell[G]#cell[H]]
+]
+
+Mark 4.
+
+#table(borders = { inside_h = { style = "single", width = pt(3), color = "#FF0000" }, top = { style = "single", width = pt(3), color = "#FF8800" }, bottom = { style = "single", width = pt(3), color = "#FF8800" }, inside_v = { style = "single", width = pt(3), color = "#0000FF" }, left = { style = "single", width = pt(3), color = "#00AA00" }, right = { style = "single", width = pt(3), color = "#00AA00" } })[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell(colspan = 2)[E]]
+#row[#cell[F]#cell[G]#cell[H]]
+]
+
+End.

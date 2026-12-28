@@ -55,21 +55,21 @@
   "pages": [
     {
       "path": "reference-1.png",
-      "sha256": "bb02ef807d704967083022d55057ec73f35fdda220b9238350c8bc9934ef2c2d",
+      "sha256": "8005909cae89e2d84ec764002897bb3d69a0b7917bc729d12c3c7847d603747a",
       "maximum": 47,
       "mean": 1.699,
       "outliers": 0
     },
     {
       "path": "reference-2.png",
-      "sha256": "76829aec8cdd78e4b7f52b2e3ab8f76fc5d803042162096744b4a8a657910dfc",
+      "sha256": "b44d88f6f3902d9dbd5f072e3d7f61b863733ad09b024ad35010952bf542bf8b",
       "maximum": 42,
       "mean": 1.723,
       "outliers": 0
     },
     {
       "path": "reference-3.png",
-      "sha256": "770400f127a00142640bd42a36d2ea521ec6cff580682d1b7a0dcf4c4ee4c788",
+      "sha256": "11beca8103f3e2de7a9526c56ec40568702af4cb4994334cbd0222ec079838aa",
       "maximum": 42,
       "mean": 1.723,
       "outliers": 0

@@ -79,6 +79,7 @@ fn resolve_runs(
             | ElementKind::SmallCaps
             | ElementKind::Subscript
             | ElementKind::Superscript => style = styles.inline(element, &style),
+            ElementKind::Code if styles.shape_of_document => style = styles.inline(element, &style),
             ElementKind::Code => {
                 let font = if styles.document.fonts.contains_key("mono") {
                     "mono"
@@ -179,6 +180,13 @@ fn paragraph(
         marker: None,
     }
 }
+/// An element with a style, unless it names another.
+fn styled(element: &Element, style: &str) -> Element {
+    let mut element = element.clone();
+    let named = element.attributes.entry("style".into());
+    named.or_insert(Value::String(style.into()));
+    element
+}
 /// Resolves the paragraphs of a text frame. The run formatting of the frame
 /// is applied to each plain paragraph as direct formatting, so that it
 /// overrides the `Normal` style and not the reverse.
@@ -264,10 +272,21 @@ pub(crate) fn resolve(
                 ));
             }
             ElementKind::Raw => {
-                let mut base = base.clone();
-                base.measurement.size_points = 14.0;
-                base.implicit_size = false;
-                let mut result = paragraph(&element.children, &base, &attributes, "Code", styles);
+                let mut result = if styles.shape_of_document {
+                    let mut style = styles.paragraph(&styled(element, "Code"));
+                    style.text.color = base.color.clone();
+                    DrawingParagraph {
+                        runs: resolve_runs(&element.children, &style.text, styles),
+                        style,
+                        task: None,
+                        marker: None,
+                    }
+                } else {
+                    let mut base = base.clone();
+                    base.measurement.size_points = 14.0;
+                    base.implicit_size = false;
+                    paragraph(&element.children, &base, &attributes, "Code", styles)
+                };
                 if properties::boolean(&element.attributes, "preserve_space") {
                     for run in &mut result.runs {
                         run.preserve_space = true;

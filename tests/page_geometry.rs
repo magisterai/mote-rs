@@ -18,6 +18,9 @@ fn source_page_and_column_geometry_matches_captures() {
     }
     assert_eq!(cases.len(), 23);
     let actual = json!({"schema_version":1,"cases":cases});
+    if json_compare::refresh(&root, &actual) {
+        return;
+    }
     let mut differences = Vec::new();
     json_compare::compare(&expected, &actual, "root", &mut differences);
     assert!(differences.is_empty(), "{}", differences.join("\n"));

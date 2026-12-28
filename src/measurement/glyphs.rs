@@ -9,7 +9,7 @@ pub struct GlyphPlacement {
     pub advance: f64,
 }
 
-/// Painter positions use the same per-glyph fixed-point rounding as measurements.
+/// Painters set the letters at the distances that the layout measured.
 /// The supplied size is in points for PDF and device pixels for raster output, of
 /// which `scale` make a point.
 pub(crate) fn placements(
@@ -29,8 +29,7 @@ pub(super) fn place(
     [size, scale]: [f64; 2],
     spacing: Spacing,
 ) -> Result<Vec<GlyphPlacement>, MeasurementError> {
-    let fixed = (size * 64.0).round();
-    let units = f64::from(face.units_per_em());
+    let unit = size / f64::from(face.units_per_em());
     let mut position = 0.0;
     let mut previous = None;
     let mut output = Vec::with_capacity(text.len());
@@ -39,23 +38,23 @@ pub(super) fn place(
             .glyph_index(character)
             .ok_or(MeasurementError::MissingReplacementGlyph)?;
         if let Some(previous) = previous.filter(|_| spacing.kerned) {
-            position += (f64::from(kerning.adjustment(previous, glyph)) * fixed / units).round();
+            position += f64::from(kerning.adjustment(previous, glyph)) * unit;
         }
         let width = face
             .glyph_hor_advance(glyph)
             .ok_or(MeasurementError::InvalidFont)?;
         let advance = if spacing.eighths {
-            eighths(width, face.units_per_em(), size / scale) as f64 * 8.0 * scale
+            eighths(width, face.units_per_em(), size / scale) as f64 / 8.0 * scale
         } else {
-            (f64::from(width) * fixed / units).round()
+            f64::from(width) * unit
         };
         output.push(GlyphPlacement {
             glyph,
             character,
-            offset: position / 64.0,
-            advance: advance / 64.0,
+            offset: position,
+            advance,
         });
-        position += advance + f64::from(spacing.added) / 1000.0 * scale * 64.0;
+        position += advance + f64::from(spacing.added) / 1000.0 * scale;
         previous = Some(glyph);
     }
     Ok(output)

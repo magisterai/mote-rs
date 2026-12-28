@@ -16,20 +16,20 @@
         "top": 30,
         "height": 21.599999999999998,
         "x": 40,
-        "width": 140.0625,
+        "width": 140.059,
         "fragments": [
           {
             "text": "Generated ",
             "x": 40,
             "baseline": 46.0,
-            "advance": 81.8125,
+            "advance": 81.814,
             "size": 18
           },
           {
             "text": "content",
-            "x": 121.8125,
+            "x": 121.814,
             "baseline": 46.0,
-            "advance": 58.25,
+            "advance": 58.245,
             "size": 18
           }
         ]
@@ -44,23 +44,23 @@
     {
       "kind": "text",
       "line": {
-        "top": 330.45378125,
-        "height": 16.773109375,
+        "top": 330.4522,
+        "height": 16.773899999999998,
         "x": 72.0,
-        "width": 47.21875,
+        "width": 47.20099999999999,
         "fragments": [
           {
             "text": "Lua ",
             "x": 72.0,
-            "baseline": 341.45378125,
-            "advance": 19.078125,
+            "baseline": 341.4522,
+            "advance": 19.073999999999998,
             "size": 11.0
           },
           {
             "text": "footer",
-            "x": 91.078125,
-            "baseline": 341.45378125,
-            "advance": 28.140625,
+            "x": 91.074,
+            "baseline": 341.4522,
+            "advance": 28.127,
             "size": 11.0
           }
         ]
@@ -70,16 +70,16 @@
     {
       "kind": "text",
       "line": {
-        "top": 347.226890625,
-        "height": 16.773109375,
+        "top": 347.2261,
+        "height": 16.773899999999998,
         "x": 72.0,
-        "width": 5.46875,
+        "width": 5.467,
         "fragments": [
           {
             "text": "1",
             "x": 72.0,
-            "baseline": 358.226890625,
-            "advance": 5.46875,
+            "baseline": 358.2261,
+            "advance": 5.467,
             "size": 11.0
           }
         ]

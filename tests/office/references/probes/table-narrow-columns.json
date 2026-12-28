@@ -1,0 +1,172 @@
+{
+  "package_sha256": "1670f59d766cc4063e860ef6183238070ed086375ae7c4f1dd66f6dd62d7c8b3",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 39.6,
+          "text": "NARROW COLUMNS.",
+          "x": 40.08
+        },
+        {
+          "baseline": 61.44,
+          "text": "Mark 1: letters.",
+          "x": 40.08
+        },
+        {
+          "baseline": 87.6,
+          "text": "A B C",
+          "x": 46.32
+        },
+        {
+          "baseline": 109.92,
+          "text": "D E F",
+          "x": 46.32
+        },
+        {
+          "baseline": 128.4,
+          "text": "Mark 2: digits and words.",
+          "x": 40.08
+        },
+        {
+          "baseline": 154.56,
+          "text": "1 Alpha beta 12",
+          "x": 46.32
+        },
+        {
+          "baseline": 176.88,
+          "text": "2 Gamma 7",
+          "x": 46.32
+        },
+        {
+          "baseline": 195.36,
+          "text": "Mark 3: digits beside long text.",
+          "x": 40.08
+        },
+        {
+          "baseline": 221.52,
+          "text": "1 Some words that are long enough to fill the whole line of the text",
+          "x": 46.32
+        },
+        {
+          "baseline": 235.44,
+          "text": "area and then to go on for a second line",
+          "x": 63.84
+        },
+        {
+          "baseline": 257.76,
+          "text": "2 Short",
+          "x": 46.32
+        },
+        {
+          "baseline": 276.0,
+          "text": "Mark 4: empty cells.",
+          "x": 40.08
+        },
+        {
+          "baseline": 302.4,
+          "text": "x",
+          "x": 58.56
+        },
+        {
+          "baseline": 324.72,
+          "text": "y",
+          "x": 58.56
+        },
+        {
+          "baseline": 342.96,
+          "text": "Mark 5: pipe.",
+          "x": 40.08
+        },
+        {
+          "baseline": 369.12,
+          "text": "No Name",
+          "x": 46.32
+        },
+        {
+          "baseline": 391.44,
+          "text": "1 Ann",
+          "x": 46.32
+        },
+        {
+          "baseline": 413.76,
+          "text": "2 Ben",
+          "x": 46.32
+        },
+        {
+          "baseline": 432.24,
+          "text": "Mark 6: stated width.",
+          "x": 40.08
+        },
+        {
+          "baseline": 458.4,
+          "text": "1",
+          "x": 46.32
+        },
+        {
+          "baseline": 458.4,
+          "text": "Alpha",
+          "x": 113.04
+        },
+        {
+          "baseline": 458.4,
+          "text": "12",
+          "x": 179.52
+        },
+        {
+          "baseline": 476.64,
+          "text": "Mark 7: span.",
+          "x": 40.08
+        },
+        {
+          "baseline": 503.04,
+          "text": "A B",
+          "x": 46.32
+        },
+        {
+          "baseline": 503.04,
+          "text": "C",
+          "x": 131.76
+        },
+        {
+          "baseline": 525.36,
+          "text": "D W ide text over two columns",
+          "x": 46.32
+        },
+        {
+          "baseline": 543.6,
+          "text": "Mark 8: digits beside two long texts.",
+          "x": 40.08
+        },
+        {
+          "baseline": 570.0,
+          "text": "1 Some words that are long enough to fill Another text that is",
+          "x": 46.32
+        },
+        {
+          "baseline": 583.68,
+          "text": "the whole line of the text area and then rather long as well, but",
+          "x": 63.84
+        },
+        {
+          "baseline": 597.6,
+          "text": "to go on for a second line",
+          "x": 63.84
+        },
+        {
+          "baseline": 597.6,
+          "text": "not as long",
+          "x": 251.52
+        },
+        {
+          "baseline": 615.84,
+          "text": "End.",
+          "x": 40.08
+        }
+      ],
+      "width": 400.08
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

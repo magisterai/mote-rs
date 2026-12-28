@@ -12,8 +12,8 @@
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "f251749ff884a554f7a8422267a416e0a086b3163e5dbd5c3d80bf71cdee0a68",
-    "reference-1.png": "3a15e1f1338ce5faecfd135b6ad020656c184a67bfee31b51396bb4623953eb8"
+    "geometry.json": "c439e852ec08086cab52cb94844c5000d74d3b25f28a1d6c40ac31aeaa341059",
+    "reference-1.png": "c43aa3cdbd59eee4ed819a7f72e988265d521e9a2fed7fa532563476311fe978"
   },
   "geometry_font_discovery": "disabled",
   "raster_font_discovery": "installed",

@@ -1,0 +1,182 @@
+{
+  "package_sha256": "c4a0ca4775dd1103dfdc3c9ee5121369beac1f505f0f89a43bb68a75dcca9539",
+  "pages": [
+    {
+      "height": 900.0,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "MARGINS OF CELLS IN ONE ROW .",
+          "x": 49.92
+        },
+        {
+          "baseline": 71.52,
+          "text": "Mark 0.",
+          "x": 49.92
+        },
+        {
+          "baseline": 105.6,
+          "text": "First Second",
+          "x": 56.16
+        },
+        {
+          "baseline": 126.0,
+          "text": "Next row",
+          "x": 56.16
+        },
+        {
+          "baseline": 144.24,
+          "text": "Mark 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 178.56,
+          "text": "First Second",
+          "x": 56.16
+        },
+        {
+          "baseline": 209.04,
+          "text": "Next row",
+          "x": 56.16
+        },
+        {
+          "baseline": 227.28,
+          "text": "Mark 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 251.52,
+          "text": "First Second",
+          "x": 56.16
+        },
+        {
+          "baseline": 265.44,
+          "text": "more",
+          "x": 56.16
+        },
+        {
+          "baseline": 295.68,
+          "text": "Next row",
+          "x": 56.16
+        },
+        {
+          "baseline": 313.92,
+          "text": "Mark 3.",
+          "x": 49.92
+        },
+        {
+          "baseline": 348.24,
+          "text": "First Second",
+          "x": 56.16
+        },
+        {
+          "baseline": 362.16,
+          "text": "more",
+          "x": 56.16
+        },
+        {
+          "baseline": 375.84,
+          "text": "lines",
+          "x": 56.16
+        },
+        {
+          "baseline": 406.32,
+          "text": "Next row",
+          "x": 56.16
+        },
+        {
+          "baseline": 424.56,
+          "text": "Mark 4.",
+          "x": 49.92
+        },
+        {
+          "baseline": 458.88,
+          "text": "First",
+          "x": 56.16
+        },
+        {
+          "baseline": 458.88,
+          "text": "Second",
+          "x": 156.24
+        },
+        {
+          "baseline": 481.2,
+          "text": "Next",
+          "x": 56.16
+        },
+        {
+          "baseline": 481.2,
+          "text": "row",
+          "x": 156.24
+        },
+        {
+          "baseline": 499.44,
+          "text": "Mark 5.",
+          "x": 49.92
+        },
+        {
+          "baseline": 533.76,
+          "text": "First Second",
+          "x": 56.16
+        },
+        {
+          "baseline": 564.0,
+          "text": "Next row",
+          "x": 56.16
+        },
+        {
+          "baseline": 582.48,
+          "text": "Mark 6.",
+          "x": 49.92
+        },
+        {
+          "baseline": 604.8,
+          "text": "Small text",
+          "x": 56.16
+        },
+        {
+          "baseline": 608.64,
+          "text": "Text",
+          "x": 132.24
+        },
+        {
+          "baseline": 613.2,
+          "text": "in a cell",
+          "x": 56.16
+        },
+        {
+          "baseline": 633.84,
+          "text": "Over two rows a",
+          "x": 56.16
+        },
+        {
+          "baseline": 671.04,
+          "text": "b",
+          "x": 132.24
+        },
+        {
+          "baseline": 689.28,
+          "text": "Mark 7.",
+          "x": 49.92
+        },
+        {
+          "baseline": 720.72,
+          "text": "At least 54 points",
+          "x": 55.2
+        },
+        {
+          "baseline": 799.2,
+          "text": "At least 30 points",
+          "x": 55.2
+        },
+        {
+          "baseline": 844.56,
+          "text": "End.",
+          "x": 49.92
+        }
+      ],
+      "width": 499.92
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

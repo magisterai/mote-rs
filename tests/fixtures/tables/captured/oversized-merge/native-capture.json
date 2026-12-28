@@ -1,5 +1,5 @@
 {
-  "source_sha256": "83f9cbb88d57667000fba762fede5155e983683903889f51fe5fdad703e813ee",
+  "source_sha256": "4a0d0d1ca9ab38b4c84454fd95c697cc4b9c9dec9ca099c745306f77073440c8",
   "units": "points",
   "geometry_tolerance": 1e-08,
   "native_png_dpi": 72,
@@ -12,10 +12,10 @@
   "pdf_comparison_dpi": 144,
   "pdf_changed_pixels": 0,
   "files": {
-    "geometry.json": "9979376bcb0412b076249696f6bf607e9d92c5f881fe18c74bef97be3657f264",
-    "reference-1.png": "a6112d50ed093fede2cf4895c423467ed2406c14294bde266bcb29d4fccbd1c3",
-    "reference-2.png": "a963fc2d6a2b0ffaf56c6b79e500261f56f1b9abf808061afa05d89cfbc558c9",
-    "reference-3.png": "0455bdd63819be054e97b81ea1c54cdc4a0c0e9ffc1ae0153e76e79f7ab43d69"
+    "geometry.json": "2e64d19b77f6900127b81d8a2c3dfd021259e667142d49d4a1c0464ed3de0e28",
+    "reference-1.png": "2c824bff53cc98e470f5c7409e6667df2f53f2da933abedfacc204959435f737",
+    "reference-2.png": "ffb93cfed2ede8ad9e12ea28df964402cea2276fd43a94926ee329c5a08812c6",
+    "reference-3.png": "f6160c806b2de65b5ebc3b370e8501b9668c00deb61a245a2935a6f4d8c27dc9"
   },
   "geometry_font_discovery": "disabled",
   "raster_font_discovery": "installed",

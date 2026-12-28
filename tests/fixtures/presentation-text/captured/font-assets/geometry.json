@@ -16,39 +16,39 @@
         "top": 36,
         "height": 24.0,
         "x": 36,
-        "width": 248.1875,
+        "width": 248.2,
         "fragments": [
           {
             "text": "Explicit ",
             "x": 36,
             "baseline": 54.0,
-            "advance": 64.625,
+            "advance": 64.63,
             "size": 20
           },
           {
             "text": "font ",
-            "x": 100.625,
+            "x": 100.63,
             "baseline": 54.0,
-            "advance": 38.296875,
+            "advance": 38.3,
             "size": 20
           },
           {
             "text": "files ",
-            "x": 138.921875,
+            "x": 138.93,
             "baseline": 54.0,
             "advance": 38.125,
             "size": 20
           },
           {
             "text": "measure ",
-            "x": 177.046875,
+            "x": 177.055,
             "baseline": 54.0,
-            "advance": 76.265625,
+            "advance": 76.27,
             "size": 20
           },
           {
             "text": "this",
-            "x": 253.3125,
+            "x": 253.325,
             "baseline": 54.0,
             "advance": 30.875,
             "size": 20
@@ -68,7 +68,7 @@
         "top": 60.0,
         "height": 24.0,
         "x": 36,
-        "width": 270.390625,
+        "width": 270.405,
         "fragments": [
           {
             "text": "shrinking",
@@ -88,21 +88,21 @@
             "text": "text ",
             "x": 123.875,
             "baseline": 78.0,
-            "advance": 35.34375,
+            "advance": 35.35,
             "size": 20
           },
           {
             "text": "without ",
-            "x": 159.21875,
+            "x": 159.225,
             "baseline": 78.0,
             "advance": 69.375,
             "size": 20
           },
           {
             "text": "installed-",
-            "x": 228.59375,
+            "x": 228.6,
             "baseline": 78.0,
-            "advance": 77.796875,
+            "advance": 77.805,
             "size": 20
           }
         ]
@@ -120,20 +120,20 @@
         "top": 84.0,
         "height": 24.0,
         "x": 36,
-        "width": 122.515625,
+        "width": 122.52,
         "fragments": [
           {
             "text": "font ",
             "x": 36,
             "baseline": 102.0,
-            "advance": 38.296875,
+            "advance": 38.3,
             "size": 20
           },
           {
             "text": "discovery.",
-            "x": 74.296875,
+            "x": 74.3,
             "baseline": 102.0,
-            "advance": 84.21875,
+            "advance": 84.22,
             "size": 20
           }
         ]
@@ -165,7 +165,7 @@
         "top": 144,
         "height": 28.799999999999997,
         "x": 36,
-        "width": 195.03125,
+        "width": 195.01999999999998,
         "fragments": [
           {
             "text": "The ",
@@ -185,14 +185,14 @@
             "text": "local ",
             "x": 137.125,
             "baseline": 166.0,
-            "advance": 52.890625,
+            "advance": 52.885,
             "size": 24
           },
           {
             "text": "font",
-            "x": 190.015625,
+            "x": 190.01,
             "baseline": 166.0,
-            "advance": 41.015625,
+            "advance": 41.01,
             "size": 24
           }
         ]
@@ -210,34 +210,34 @@
         "top": 172.8,
         "height": 28.799999999999997,
         "x": 36,
-        "width": 267.125,
+        "width": 267.13300000000004,
         "fragments": [
           {
             "text": "measures ",
             "x": 36,
             "baseline": 195.0,
-            "advance": 101.296875,
+            "advance": 101.299,
             "size": 24
           },
           {
             "text": "this ",
-            "x": 137.296875,
+            "x": 137.299,
             "baseline": 195.0,
             "advance": 41.75,
             "size": 24
           },
           {
             "text": "growing ",
-            "x": 179.046875,
+            "x": 179.049,
             "baseline": 195.0,
-            "advance": 86.296875,
+            "advance": 86.289,
             "size": 24
           },
           {
             "text": "text",
-            "x": 265.34375,
+            "x": 265.338,
             "baseline": 195.0,
-            "advance": 37.78125,
+            "advance": 37.795,
             "size": 24
           }
         ]
@@ -255,32 +255,32 @@
         "top": 201.60000000000002,
         "height": 28.799999999999997,
         "x": 36,
-        "width": 243.5,
+        "width": 243.487,
         "fragments": [
           {
             "text": "box ",
             "x": 36,
             "baseline": 223.0,
-            "advance": 41.34375,
+            "advance": 41.342,
             "size": 24
           },
           {
             "text": "before ",
-            "x": 77.34375,
+            "x": 77.342,
             "baseline": 223.0,
-            "advance": 69.65625,
+            "advance": 69.645,
             "size": 24
           },
           {
             "text": "either ",
-            "x": 147.0,
+            "x": 146.987,
             "baseline": 223.0,
             "advance": 63.875,
             "size": 24
           },
           {
             "text": "output",
-            "x": 210.875,
+            "x": 210.862,
             "baseline": 223.0,
             "advance": 68.625,
             "size": 24
@@ -300,20 +300,20 @@
         "top": 230.40000000000003,
         "height": 28.799999999999997,
         "x": 36,
-        "width": 86.96875,
+        "width": 86.96700000000001,
         "fragments": [
           {
             "text": "paints ",
             "x": 36,
             "baseline": 252.0,
-            "advance": 66.796875,
+            "advance": 66.799,
             "size": 24
           },
           {
             "text": "it.",
-            "x": 102.796875,
+            "x": 102.799,
             "baseline": 252.0,
-            "advance": 20.171875,
+            "advance": 20.168,
             "size": 24
           }
         ]

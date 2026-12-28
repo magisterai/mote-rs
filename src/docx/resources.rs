@@ -19,6 +19,8 @@ pub(super) struct Resources {
     pub warnings: Vec<String>,
     pub active_text: super::run_properties::RunFormatting,
     pub images: crate::media::ImageCatalog,
+    /// The width in points that a picture of no stated size takes at most.
+    pub picture_width: f64,
     pub media: Vec<(String, crate::media::ImageAsset)>,
 }
 pub(super) struct Relationship {
@@ -45,6 +47,7 @@ impl Default for Resources {
             warnings: Vec::new(),
             active_text: Default::default(),
             images: Default::default(),
+            picture_width: f64::INFINITY,
             media: Vec::new(),
         }
     }

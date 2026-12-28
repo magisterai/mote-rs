@@ -4,6 +4,7 @@ use super::{
     numbering::HeadingNumbers,
     paragraphs::plan_resolved_paragraph,
     resolve_inline, style_values as values,
+    tolerances::FIT_TOLERANCE,
 };
 use crate::{
     measurement::TextMeasurer,
@@ -149,9 +150,12 @@ pub(super) fn prepare_content(
                 match super::images::ImageBlock::prepare(element, images, width) {
                     Ok(mut image) => {
                         image.anchors = std::mem::take(&mut builder.pending_anchors);
+                        if !in_cell && image.width > width + FIT_TOLERANCE {
+                            builder.measurer.warn(super::overflow::picture(element));
+                        }
                         builder.blocks.push(Block::Image(Box::new(image)));
                     }
-                    Err(error) => builder.paragraph(&super::images::fallback(element, &error))?,
+                    Err(_) => builder.paragraph(&super::images::fallback(element))?,
                 }
                 builder.flow_start = false;
             }

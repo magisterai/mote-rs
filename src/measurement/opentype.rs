@@ -49,11 +49,10 @@ impl<'font> OpenTypeFont<'font> {
     ) -> Result<TextMeasurement, MeasurementError> {
         let spacing = spacing.into();
         let size_points = measured_size(size_points)?;
-        let scale = (size_points * 64.0 + 0.5) as i64;
-        let units_per_em = i64::from(self.face.units_per_em());
+        let scale = size_points / f64::from(self.face.units_per_em());
         let (prepared_text, missing_codepoints) =
             prepare_text(text, |character| self.face.glyph_index(character).is_some());
-        let mut advances = 0_i64;
+        let mut advances = 0.0;
         let mut adjustments = 0_i64;
         let mut previous = None;
         for character in prepared_text.chars() {
@@ -66,37 +65,28 @@ impl<'font> OpenTypeFont<'font> {
                 .glyph_hor_advance(glyph)
                 .ok_or(MeasurementError::InvalidFont)?;
             advances += if spacing.eighths {
-                eighths(advance, self.face.units_per_em(), size_points) * 8
+                eighths(advance, self.face.units_per_em(), size_points) as f64 / 8.0
             } else {
-                scaled_units(i64::from(advance), scale, units_per_em)
+                f64::from(advance) * scale
             };
             if let Some(previous) = previous {
-                // Each pair adjustment is scaled to the quantized size and
-                // rounded separately.
-                adjustments += scaled_units(
-                    i64::from(self.kerning.adjustment(previous, glyph)),
-                    scale,
-                    units_per_em,
-                );
+                adjustments += i64::from(self.kerning.adjustment(previous, glyph));
             }
             previous = Some(glyph);
         }
         let header = self.face.tables().hhea;
+        let adjustments = adjustments as f64 * scale;
+        let [ascent, descent, gap] =
+            [header.ascender, header.descender, header.line_gap].map(f64::from);
         Ok(TextMeasurement {
             prepared_text,
             missing_codepoints,
-            layout_width: (advances + if spacing.kerned { adjustments } else { 0 }) as f64 / 64.0,
-            paint_width: (advances + adjustments) as f64 / 64.0,
+            layout_width: advances + if spacing.kerned { adjustments } else { 0.0 },
+            paint_width: advances + adjustments,
             extents: FontExtents {
-                ascent: scaled_units(header.ascender.into(), scale, units_per_em) as f64 / 64.0,
-                descent: -scaled_units(header.descender.into(), scale, units_per_em) as f64 / 64.0,
-                height: scaled_units(
-                    i64::from(header.ascender) - i64::from(header.descender)
-                        + i64::from(header.line_gap),
-                    scale,
-                    units_per_em,
-                ) as f64
-                    / 64.0,
+                ascent: ascent * scale,
+                descent: -descent * scale,
+                height: (ascent - descent + gap) * scale,
                 ascent_share: ascent_share(&self.face),
                 rules: FontRules::of_face(&self.face, size_points),
                 scripts: FontScripts::of_face(&self.face),
@@ -124,9 +114,8 @@ impl OpenTypeFont<'_> {
         let (Some(left), Some(right)) = (glyph(left), glyph(right)) else {
             return 0.0;
         };
-        let scale = (size_points * 64.0 + 0.5) as i64;
-        let units = i64::from(self.kerning.across(left, right));
-        scaled_units(units, scale, i64::from(self.face.units_per_em())) as f64 / 64.0
+        let units = f64::from(self.kerning.across(left, right));
+        units * size_points / f64::from(self.face.units_per_em())
     }
 }
 
@@ -150,13 +139,4 @@ fn ascent_share(face: &Face<'_>) -> f64 {
     } else {
         0.8
     }
-}
-fn scaled_units(value: i64, scale: i64, units_per_em: i64) -> i64 {
-    let product = value * scale;
-    let rounding = if product >= 0 {
-        units_per_em / 2
-    } else {
-        -units_per_em / 2
-    };
-    (product + rounding) / units_per_em
 }

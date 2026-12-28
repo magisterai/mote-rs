@@ -1,0 +1,70 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { size = "letter" }, margin = { top = pt(40), bottom = pt(40), left = pt(72), right = pt(200) })
+
+PICTURES WIDER THAN THEIR COLUMN. The text is 340 points wide.
+
+Mark 1: no stated size, 900 points wide.
+
+#image("../../cases/assets/evidence_stack.png")
+
+Mark 2: a stated width of 420 points.
+
+#image("../../cases/assets/mote-logo.png", width = pt(420), height = pt(40))
+
+Mark 3: in a cell beside text.
+
+#table[
+#row[#cell[Beside]#cell[#image("../../cases/assets/mote-logo.png")]]
+]
+
+Mark 4: in a cell of a stated width.
+
+#table[
+#row[#cell(width = pt(100))[#image("../../cases/assets/mote-logo.png")]#cell(width = pt(200))[Beside]]
+]
+
++++
+
+Mark 5: a stated size wider than its cell.
+
+#table(width = pt(300))[
+#row[#cell(width = pt(100))[#image("../../cases/assets/mote-logo.png", width = pt(150))]#cell(width = pt(200))[Beside]]
+]
+
+#section(columns = { count = 2, gap = pt(20) }, properties = { start = "continuous" })[
+Mark 6: in a column.
+
+#image("../../cases/assets/evidence_stack.png")
+
+After it.
+]
+
+Mark 7: code in text of 24 points.
+
+#shape(kind = "rectangle", position = { x = pt(72), y = pt(420), width = pt(300), height = pt(50) }, text = { size = pt(24) })[Shape `code` text.]
+
+#shape(kind = "rectangle", position = { x = pt(72), y = pt(480), width = pt(300), height = pt(100) }, text = { size = pt(20) })[
+Before code.
+
+```
+let block = 1;
+let other = 2;
+```
+
+After code.
+]
+
+#style "Large" (type = "table", table = { text = { size = pt(20) } })
+
+#table(style = "Large")[
+#row[
+#cell[
+In a cell
+
+```
+let block = 1;
+```
+]
+]
+]
+
+End.

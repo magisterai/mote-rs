@@ -179,7 +179,12 @@ pub(super) fn write(
                 let formatting = self::styles::text_formatting(text, styles)?;
                 let previous = std::mem::replace(&mut state.resources.active_text, formatting);
                 state.table_cell_depth += 1;
+                let picture_width = state.resources.picture_width;
+                let own = attributes.contains_key("width").then_some(width).flatten();
+                let width = own.map_or(picture_width, |width| width as f64 / 20.0);
+                state.resources.picture_width = width - horizontal_margins(&attributes);
                 let result = write_cell_content(&cell.element.children, &attributes, styles, state);
+                state.resources.picture_width = picture_width;
                 state.table_cell_depth -= 1;
                 state.resources.active_text = previous;
                 let content = result?;
@@ -227,6 +232,15 @@ fn paragraph_attributes(actual: &Properties, cell: &Properties) -> Properties {
         }
     }
     attributes
+}
+/// The margins on both sides of the content of a cell, in points.
+fn horizontal_margins(attributes: &Properties) -> f64 {
+    let margin = property_values::object(attributes, "margin")
+        .map(tables::margins)
+        .unwrap_or_default();
+    let side = |name: &str| margin.get(name).map_or(Ok(120), values::twips);
+    let sides = ["left", "right"].map(|name| side(name).unwrap_or(120));
+    sides.iter().sum::<i64>() as f64 / 20.0
 }
 fn write_cell_content(
     children: &[Content],

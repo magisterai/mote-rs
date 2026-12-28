@@ -109,7 +109,8 @@ impl PageOperation {
             _ => None,
         }
     }
-    pub(crate) fn translate(&mut self, [horizontal, vertical]: [f64; 2]) {
+    /// Moves what the operation paints.
+    pub fn translate(&mut self, [horizontal, vertical]: [f64; 2]) {
         let move_point = |point: &mut [f64; 2]| {
             point[0] += horizontal;
             point[1] += vertical;

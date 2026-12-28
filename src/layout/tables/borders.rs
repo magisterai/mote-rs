@@ -162,58 +162,54 @@ fn winner<'candidate>(
         preferred
     }
 }
-pub(super) fn add_row_heights(plan: &mut TablePlan, grid: &tables::TableGrid) {
-    let borders: BTreeMap<_, _> = plan
-        .rows
-        .iter()
-        .enumerate()
-        .flat_map(|(row, cells)| {
-            cells
-                .cells
-                .iter()
-                .map(move |cell| ((row, cell.column), cell.borders.clone()))
-        })
-        .collect();
-    for (row_index, row) in plan.rows.iter_mut().enumerate() {
-        if matches!(row.authored_height, Some((_, true))) {
-            continue;
-        }
-        let mut width: f64 = 0.0;
-        for column in 0..grid.column_count {
-            let above = grid.rows[row_index]
-                .get(column)
-                .and_then(Option::as_ref)
-                .map(|cell| (cell.origin_row, cell.origin_column));
-            let below = grid
+/// Adds to each row the room for the border below it. Word makes room for the top
+/// border of the row that follows and for the bottom border of the last row, and
+/// draws a wider bottom border of any other row into the row that follows.
+pub(super) fn add_row_heights(plan: &mut TablePlan) {
+    for index in 0..plan.rows.len() {
+        let border = match plan.rows.get(index + 1) {
+            Some(next) => next.widest_border(0),
+            None => plan
                 .rows
-                .get(row_index + 1)
-                .and_then(|row| row.get(column))
-                .and_then(Option::as_ref)
-                .map(|cell| (cell.origin_row, cell.origin_column));
-            if above == below {
-                continue;
-            }
-            let empty = Candidate::default();
-            let above = above
-                .and_then(|origin| borders.get(&origin))
-                .map(|borders| &borders[2])
-                .unwrap_or(&empty);
-            let below = below
-                .and_then(|origin| borders.get(&origin))
-                .map(|borders| &borders[0])
-                .unwrap_or(&empty);
-            width = width.max(winner(above, below).width);
+                .iter()
+                .enumerate()
+                .flat_map(|(row, plan)| plan.cells.iter().map(move |cell| (row, cell)))
+                .filter(|(row, cell)| row + cell.row_span > index)
+                .map(|(_, cell)| cell.borders[2].width)
+                .fold(0.0, f64::max),
+        };
+        let row = &mut plan.rows[index];
+        if !matches!(row.authored_height, Some((_, true))) {
+            row.height += border;
         }
-        row.height += width;
     }
 }
-type EdgeGroups = BTreeMap<(usize, bool, i64), Vec<(f64, f64, Candidate)>>;
+/// The border of a cell along an edge of the table.
+struct Segment {
+    start: f64,
+    end: f64,
+    /// The side of the cell: 0 for the top, and on clockwise.
+    side: usize,
+    border: Candidate,
+}
+type EdgeGroups = BTreeMap<(usize, bool, i64), Vec<Segment>>;
+fn widest<'segment>(segments: impl Iterator<Item = &'segment Segment>) -> f64 {
+    segments
+        .map(|segment| segment.border.width)
+        .fold(0.0, f64::max)
+}
+/// Whether an edge has cells on one side alone.
+fn is_outer(segments: &[Segment]) -> bool {
+    segments
+        .iter()
+        .all(|segment| segment.side == segments[0].side)
+}
 #[derive(Default)]
 pub(super) struct Collector {
     segments: EdgeGroups,
-    /// The feet of the areas that the table has left before its end, each with
-    /// the page, the edge and the border that closes the table there.
-    closed: Vec<(usize, i64, Candidate)>,
+    /// The room that the rows made for the border at the foot of an area, by page and
+    /// edge.
+    rooms: BTreeMap<(usize, i64), f64>,
 }
 fn edge_key(position: f64) -> i64 {
     (position * 1000.0).round() as i64
@@ -221,9 +217,22 @@ fn edge_key(position: f64) -> i64 {
 impl Collector {
     /// Closes the table at the foot of an area that it leaves: Word draws the
     /// bottom border of the table beneath the last row there, in place of the
-    /// border of that row.
-    pub fn close(&mut self, page: usize, edge: f64, border: &Candidate) {
-        self.closed.push((page, edge_key(edge), border.clone()));
+    /// border of that row. A whole row made `room` for the border below it.
+    pub fn close(&mut self, page: usize, edge: f64, border: &Candidate, room: Option<f64>) {
+        let edge = edge_key(edge);
+        let Some(segments) = self.segments.get_mut(&(page, false, edge)) else {
+            return;
+        };
+        if let Some(room) = room {
+            self.rooms.insert((page, edge), room);
+        }
+        let own = widest(segments.iter());
+        self.rooms.entry((page, edge)).or_insert(own);
+        if border.width > own {
+            for segment in segments {
+                segment.border = border.clone();
+            }
+        }
     }
     pub fn cell(
         &mut self,
@@ -244,37 +253,44 @@ impl Collector {
                 self.segments
                     .entry((page, !horizontal, edge_key(fixed)))
                     .or_default()
-                    .push((start, end, borders[side].clone()));
+                    .push(Segment {
+                        start,
+                        end,
+                        side,
+                        border: borders[side].clone(),
+                    });
             }
         }
     }
-    pub fn append(mut self, pages: &mut [super::super::TextPage]) {
-        for (page, edge, border) in std::mem::take(&mut self.closed) {
-            let Some(mut segments) = self.segments.remove(&(page, false, edge)) else {
-                continue;
-            };
-            let own = segments
-                .iter()
-                .map(|(_, _, candidate)| candidate.width)
-                .fold(0.0, f64::max);
-            // The closing border begins where the border of the row began.
-            let excess = border.width - own;
-            if excess > 0.0 {
-                for (_, _, candidate) in &mut segments {
-                    *candidate = border.clone();
-                }
+    /// The top of the border along a horizontal edge. The rows make room above the
+    /// edge for the top border of the row below it, or for the last border of all.
+    fn border_top(&self, page: usize, edge: i64, segments: &[Segment]) -> f64 {
+        let room = self.rooms.get(&(page, edge)).copied().unwrap_or_else(|| {
+            let is_top = |segment: &&Segment| segment.side == 0;
+            if segments.iter().any(|segment| is_top(&segment)) {
+                widest(segments.iter().filter(is_top))
+            } else {
+                widest(segments.iter())
             }
-            self.segments
-                .entry((page, false, edge + edge_key(excess.max(0.0))))
-                .or_default()
-                .extend(segments);
-        }
-        let crossing = Crossing(&self.segments);
+        });
+        edge as f64 / 1000.0 - room
+    }
+    /// How far the first and the last border of the table reach beyond a corner.
+    fn beyond(&self, page: usize, node: f64) -> f64 {
+        let crossing = self.segments.get(&(page, true, edge_key(node)));
+        crossing
+            .filter(|segments| is_outer(segments))
+            .map_or(0.0, |segments| widest(segments.iter()) / 2.0)
+    }
+    pub fn append(self, pages: &mut [super::super::TextPage]) {
+        // Word draws a border across those that are no wider, the sides of the table
+        // over the borders between its cells, and its first and last border over all.
+        let mut lines = Vec::new();
         for ((page, vertical, fixed), segments) in &self.segments {
             let (page, vertical, fixed) = (*page, *vertical, *fixed);
             let mut points: Vec<f64> = segments
                 .iter()
-                .flat_map(|(start, end, _)| [*start, *end])
+                .flat_map(|segment| [segment.start, segment.end])
                 .collect();
             points.sort_by(f64::total_cmp);
             points.dedup_by(|left, right| (*left - *right).abs() <= 0.01);
@@ -282,9 +298,9 @@ impl Collector {
             for endpoints in points.windows(2) {
                 let middle = (endpoints[0] + endpoints[1]) / 2.0;
                 let mut selected = Candidate::default();
-                for (start, end, candidate) in segments {
-                    if middle > *start - 0.01 && middle < *end + 0.01 {
-                        selected = winner(&selected, candidate).clone();
+                for segment in segments {
+                    if middle > segment.start - 0.01 && middle < segment.end + 0.01 {
+                        selected = winner(&selected, &segment.border).clone();
                     }
                 }
                 if selected.width <= 0.0 {
@@ -302,45 +318,68 @@ impl Collector {
                     resolved.push((endpoints[0], endpoints[1], selected));
                 }
             }
-            for (start, end, candidate) in resolved {
-                // A row ends with the border beneath it, and the table begins
-                // with its top border, so a horizontal border lies wholly above
-                // the edge it belongs to; a vertical border straddles its edge.
-                let center =
-                    fixed as f64 / 1000.0 - if vertical { 0.0 } else { candidate.width / 2.0 };
-                let band = [center, candidate.width / 2.0];
-                let count = border_lines::count(&candidate.style);
-                let line = candidate.width / (2 * count - 1) as f64;
-                for index in 0..count {
-                    // The distance of the line from the middle of the border.
-                    let aside = (2.0 * index as f64 - (count - 1) as f64) * line;
-                    let [start, end] = [(start, 1.0), (end, -1.0)].map(|(node, inward)| {
-                        crossing.end((page, vertical), node, band, aside, inward)
-                    });
-                    let place = |along: f64| {
-                        if vertical {
-                            [center + aside, along]
-                        } else {
-                            [along, center + aside]
-                        }
-                    };
-                    BorderLine {
-                        role: RuleRole::TableBorder,
-                        style: &candidate.style,
-                        width: line,
-                        color: &candidate.color,
-                        start: place(start),
-                        end: place(end),
-                    }
-                    .paint(&mut pages[page].operations);
+            let is_outer = is_outer(segments);
+            let layer = match (is_outer, vertical) {
+                (false, _) => 0,
+                (true, true) => 1,
+                (true, false) => 2,
+            };
+            for (start, end, border) in resolved {
+                let center = if vertical {
+                    fixed as f64 / 1000.0
+                } else {
+                    self.border_top(page, fixed, segments) + border.width / 2.0
+                };
+                let count = border_lines::count(&border.style);
+                let [mut start, mut end] = [start, end];
+                if is_outer && !vertical && count == 1 {
+                    start -= self.beyond(page, start);
+                    end += self.beyond(page, end);
                 }
+                lines.push((
+                    (layer, edge_key(border.width), !vertical),
+                    page,
+                    center,
+                    [start, end],
+                    border,
+                ));
+            }
+        }
+        lines.sort_by_key(|(order, page, ..)| (*page, *order));
+        for ((_, _, horizontal), page, center, ends, border) in lines {
+            let vertical = !horizontal;
+            let band = [center, border.width / 2.0];
+            let count = border_lines::count(&border.style);
+            let line = border.width / (2 * count - 1) as f64;
+            for index in 0..count {
+                // The distance of the line from the middle of the border.
+                let aside = (2.0 * index as f64 - (count - 1) as f64) * line;
+                let [start, end] = [(ends[0], 1.0), (ends[1], -1.0)].map(|(node, inward)| {
+                    Crossing(&self).end((page, vertical), node, band, aside, inward)
+                });
+                let place = |along: f64| {
+                    if vertical {
+                        [center + aside, along]
+                    } else {
+                        [along, center + aside]
+                    }
+                };
+                BorderLine {
+                    role: RuleRole::TableBorder,
+                    style: &border.style,
+                    width: line,
+                    color: &border.color,
+                    start: place(start),
+                    end: place(end),
+                }
+                .paint(&mut pages[page].operations);
             }
         }
     }
 }
 
 /// Finds where the lines of a border of several end at the borders that cross it.
-struct Crossing<'segments>(&'segments EdgeGroups);
+struct Crossing<'collector>(&'collector Collector);
 
 impl Crossing<'_> {
     /// Returns the end of a line `aside` of the middle of its border at the node
@@ -356,20 +395,26 @@ impl Crossing<'_> {
         inward: f64,
     ) -> f64 {
         let beside = |sign: f64| {
-            let group = self.0.get(&(page, !vertical, edge_key(node)))?;
+            let group = self.0.segments.get(&(page, !vertical, edge_key(node)))?;
             let near = center + sign * (half + 0.5);
-            let covers = |(start, end, candidate): &&(f64, f64, Candidate)| {
-                *start < near && near < *end && border_lines::count(&candidate.style) > 1
+            let covers = |segment: &&Segment| {
+                let is_several = border_lines::count(&segment.border.style) > 1;
+                segment.start < near && near < segment.end && is_several
             };
-            group.iter().find(covers).map(|(_, _, candidate)| candidate)
+            let segment = group.iter().find(covers)?;
+            Some((&segment.border, group))
         };
         let side = if aside < 0.0 { -1.0 } else { 1.0 };
         let (own, other) = (beside(side), beside(-side));
-        let Some(border) = own.or(other) else {
+        let Some((border, group)) = own.or(other) else {
             return node;
         };
         let line = border.width / (2 * border_lines::count(&border.style) - 1) as f64;
-        let middle = node - if vertical { border.width / 2.0 } else { 0.0 };
+        let middle = if vertical {
+            self.0.border_top(page, edge_key(node), group) + border.width / 2.0
+        } else {
+            node
+        };
         let way = if own.is_some() { inward } else { -inward };
         // The corner of the two lines includes the width of the crossing one.
         middle + way * aside.abs() - inward * line / 2.0

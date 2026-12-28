@@ -57,44 +57,44 @@
       "line": {
         "fragments": [
           {
-            "advance": 72.25,
+            "advance": 72.248,
             "baseline": 44.8,
             "size": 18.0,
             "text": "Inherited ",
             "x": 50.4
           },
           {
-            "advance": 49.75,
+            "advance": 49.748,
             "baseline": 44.8,
             "size": 18.0,
             "text": "image ",
-            "x": 122.65
+            "x": 122.648
           },
           {
             "advance": 32.625,
             "baseline": 44.8,
             "size": 18.0,
             "text": "and ",
-            "x": 172.4
+            "x": 172.39600000000002
           },
           {
-            "advance": 35.46875,
+            "advance": 35.465,
             "baseline": 44.8,
             "size": 18.0,
             "text": "new ",
-            "x": 205.025
+            "x": 205.02100000000002
           },
           {
-            "advance": 38.25,
+            "advance": 38.247,
             "baseline": 44.8,
             "size": 18.0,
             "text": "color",
-            "x": 240.49375
+            "x": 240.48600000000002
           }
         ],
         "height": 21.599999999999998,
         "top": 28.8,
-        "width": 228.34375,
+        "width": 228.33300000000003,
         "x": 50.4
       }
     },
@@ -123,51 +123,51 @@
       "line": {
         "fragments": [
           {
-            "advance": 56.015625,
+            "advance": 56.013,
             "baseline": 116.8,
             "size": 18.0,
             "text": "Nested ",
             "x": 50.4
           },
           {
-            "advance": 94.0,
+            "advance": 94.013,
             "baseline": 116.8,
             "size": 18.0,
             "text": "background ",
-            "x": 106.415625
+            "x": 106.413
           },
           {
             "advance": 44.25,
             "baseline": 116.8,
             "size": 18.0,
             "text": "fields ",
-            "x": 200.415625
+            "x": 200.42600000000002
           },
           {
-            "advance": 51.1875,
+            "advance": 51.193,
             "baseline": 116.8,
             "size": 18.0,
             "text": "merge ",
-            "x": 244.665625
+            "x": 244.67600000000002
           },
           {
-            "advance": 51.8125,
+            "advance": 51.82,
             "baseline": 116.8,
             "size": 18.0,
             "text": "across ",
-            "x": 295.853125
+            "x": 295.86899999999997
           },
           {
-            "advance": 59.484375,
+            "advance": 59.498,
             "baseline": 116.8,
             "size": 18.0,
             "text": "layouts.",
-            "x": 347.665625
+            "x": 347.68899999999996
           }
         ],
         "height": 21.599999999999998,
         "top": 100.8,
-        "width": 356.75,
+        "width": 356.787,
         "x": 50.4
       }
     },
@@ -177,16 +177,16 @@
       "line": {
         "fragments": [
           {
-            "advance": 5.46875,
-            "baseline": 498.226890625,
+            "advance": 5.467,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "1",
             "x": 72.0
           }
         ],
-        "height": 16.773109375,
-        "top": 487.226890625,
-        "width": 5.46875,
+        "height": 16.773899999999998,
+        "top": 487.2261,
+        "width": 5.467,
         "x": 72.0
       }
     }
@@ -234,23 +234,23 @@
             "x": 50.4
           },
           {
-            "advance": 94.0,
+            "advance": 94.013,
             "baseline": 44.8,
             "size": 18.0,
             "text": "background ",
             "x": 101.15
           },
           {
-            "advance": 62.59375,
+            "advance": 62.606,
             "baseline": 44.8,
             "size": 18.0,
             "text": "override",
-            "x": 195.15
+            "x": 195.163
           }
         ],
         "height": 21.599999999999998,
         "top": 28.8,
-        "width": 207.34375,
+        "width": 207.369,
         "x": 50.4
       }
     },
@@ -286,65 +286,65 @@
             "x": 50.4
           },
           {
-            "advance": 50.640625,
+            "advance": 50.64,
             "baseline": 116.8,
             "size": 18.0,
             "text": "slide's ",
             "x": 82.275
           },
           {
-            "advance": 43.4375,
+            "advance": 43.44,
             "baseline": 116.8,
             "size": 18.0,
             "text": "color-",
-            "x": 132.915625
+            "x": 132.915
           },
           {
             "advance": 36.25,
             "baseline": 116.8,
             "size": 18.0,
             "text": "only ",
-            "x": 176.353125
+            "x": 176.355
           },
           {
-            "advance": 94.0,
+            "advance": 94.013,
             "baseline": 116.8,
             "size": 18.0,
             "text": "background ",
-            "x": 212.603125
+            "x": 212.605
           },
           {
-            "advance": 87.1875,
+            "advance": 87.195,
             "baseline": 116.8,
             "size": 18.0,
             "text": "suppresses ",
-            "x": 306.603125
+            "x": 306.61799999999994
           },
           {
             "advance": 28.375,
             "baseline": 116.8,
             "size": 18.0,
             "text": "the ",
-            "x": 393.790625
+            "x": 393.81299999999993
           },
           {
-            "advance": 71.875,
+            "advance": 71.873,
             "baseline": 116.8,
             "size": 18.0,
             "text": "inherited ",
-            "x": 422.165625
+            "x": 422.18799999999993
           },
           {
-            "advance": 50.625,
+            "advance": 50.623,
             "baseline": 116.8,
             "size": 18.0,
             "text": "image.",
-            "x": 494.040625
+            "x": 494.0609999999999
           }
         ],
         "height": 21.599999999999998,
         "top": 100.8,
-        "width": 494.265625,
+        "width": 494.28399999999993,
         "x": 50.4
       }
     },
@@ -354,30 +354,30 @@
       "line": {
         "fragments": [
           {
-            "advance": 25.15625,
-            "baseline": 498.226890625,
+            "advance": 25.145999999999997,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "Slide ",
             "x": 72.0
           },
           {
-            "advance": 30.34375,
-            "baseline": 498.226890625,
+            "advance": 30.326999999999998,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "footer ",
-            "x": 97.15625
+            "x": 97.146
           },
           {
-            "advance": 5.46875,
-            "baseline": 498.226890625,
+            "advance": 5.467,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "2",
-            "x": 127.5
+            "x": 127.473
           }
         ],
-        "height": 16.773109375,
-        "top": 487.226890625,
-        "width": 60.96875,
+        "height": 16.773899999999998,
+        "top": 487.2261,
+        "width": 60.94,
         "x": 72.0
       }
     }
@@ -425,23 +425,23 @@
             "x": 50.4
           },
           {
-            "advance": 49.75,
+            "advance": 49.748,
             "baseline": 44.8,
             "size": 18.0,
             "text": "image ",
             "x": 109.9
           },
           {
-            "advance": 59.265625,
+            "advance": 59.263,
             "baseline": 44.8,
             "size": 18.0,
             "text": "fallback",
-            "x": 159.65
+            "x": 159.648
           }
         ],
         "height": 21.599999999999998,
         "top": 28.8,
-        "width": 168.515625,
+        "width": 168.511,
         "x": 50.4
       }
     },
@@ -451,16 +451,16 @@
       "line": {
         "fragments": [
           {
-            "advance": 5.46875,
-            "baseline": 498.226890625,
+            "advance": 5.467,
+            "baseline": 498.2261,
             "size": 11.0,
             "text": "3",
             "x": 72.0
           }
         ],
-        "height": 16.773109375,
-        "top": 487.226890625,
-        "width": 5.46875,
+        "height": 16.773899999999998,
+        "top": 487.2261,
+        "width": 5.467,
         "x": 72.0
       }
     }

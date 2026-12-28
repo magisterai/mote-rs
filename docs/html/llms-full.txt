@@ -6961,7 +6961,8 @@ width; portrait does not swap explicit dimensions.
 
 `margin.top`, `right`, `bottom`, and `left` give the body margins.
 `margin.header` and `margin.footer` give distances from the page edges to the
-header and footer areas; they do not create header or footer content.
+header and footer areas; they do not create header or footer content. A page without a
+header begins its text at `margin.top`, even where that is less than `margin.header`.
 `margin.gutter` reserves a binding margin. Each accepts a non-negative length,
 including zero. A number without a unit is an error, except zero.
 
@@ -7240,8 +7241,11 @@ units: `#image("diagram.png", width = pt(144))` produces an image with a
 `alignment` is left, center, right, or justify. `spacing = { before = pt(4),
 after = pt(8) }` sets block spacing. `placement.width`/`height` are fallbacks for
 omitted direct dimensions; direct alignment wins over `placement.align`, then
-`placement.horizontal.alignment`. Native document images fit proportionally to
-the column width. Placement metadata does not create floating layout.
+`placement.horizontal.alignment`. An image of a document without a stated size is
+at most as wide as its column or its cell, in every output. A stated size holds
+even where it exceeds the column, of which native output warns, and widens the column
+of a table that is not fixed. An image that cannot be read leaves its `alt` text or
+its source in brackets. Placement metadata does not create floating layout.
 
 `placement` also accepts lengths `x`, `y`, and `margin` fields; `type` (inline,
 anchor, floating), `float` (none, top, bottom), `wrap` (inline, square, tight,
@@ -7357,7 +7361,7 @@ stated `width` grow in proportion. A table that cannot hold its longest words gr
 to the width of the text, and divides words only if that does not suffice. If only
 some columns state a width, the others take what these leave of the `width` of the
 table, each in proportion to its longest line, or that line itself if the table
-states no width. A column that states a width gives way only once the others are as
+states no width. So does every column where none states a width. A column that states a width gives way only once the others are as
 narrow as their longest words. A fixed
 table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
 or justify; justify uses left table placement. `style` names a table style as
@@ -7370,7 +7374,9 @@ Rows accept boolean `repeat_header` and `cant_split`, a nonnegative `height`,
 and `height_rule` of auto, at_least or exact. Repeated headers are the consecutive
 leading header rows. Exact heights may clip content; at_least permits expansion.
 A warning names a row whose exact height cuts off its content in native output.
-Ordinary rows may split across pages unless `cant_split` applies.
+Ordinary rows may split across pages unless `cant_split` applies. The space after the
+last paragraph before the split stays on its page, and the next page takes what the
+space before the following paragraph has beyond it.
 
 Cells accept nonnegative `width`, positive integer `colspan` and `rowspan`, and
 hexadecimal `fill`. Spans occupy logical grid columns and rows; following cells
@@ -7378,7 +7384,8 @@ use the next available column. `alignment` selects left, center, right or justif
 text. `vertical_alignment` accepts top, center, middle or bottom; middle
 normalizes to center. `margin` has top, right, bottom and left lengths; the older
 name `padding` is rejected. Margin shorthands apply in order: `all`, then
-`vertical`/`horizontal`, then individual edges. `no_wrap` is boolean. `text_direction` accepts ltr,
+`vertical`/`horizontal`, then individual edges. In document layout all cells of a row
+have the largest top and the largest bottom margin among them. `no_wrap` is boolean. `text_direction` accepts ltr,
 rtl, tb_rl or bt_lr. `style` supplies a named style for native cell formatting and applicable table-style
 regions. In presentation layout, an explicit cell alignment takes precedence
 over table-style paragraph alignment; an explicit paragraph alignment inside
@@ -7406,7 +7413,9 @@ are retained aliases that take precedence over `inside_h`/`inside_v`. Border
 point. `space` records a point distance in DOCX, and `val` is a fallback for
 `style`. `none` and `nil` remove the edge. Standard border values beyond the implemented subset
 remain listed in the attribute inventory; recording them does not imply painting
-support. Border conflicts are resolved once per shared physical edge.
+support. Border conflicts are resolved once per shared physical edge. In document layout
+the top border of a row takes room above it, and the bottom border of the last row below
+it. A wider bottom border of any other row is drawn into the row that follows.
 
 `properties` follows the usual flattened-override rules for all three directives.
 Nested cell content uses the definitions from earlier chapters: paragraphs,
@@ -10438,14 +10447,14 @@ layout and painting advances, font extents, variants and rounding behavior.
 The [measurement comparison tool](repository-tools.md#font-measurement-comparison)
 checks fixture integrity offline and compares independently generated result JSON
 without modifying the expectations. Its metric tolerance is too small to hide a
-different 1/64-point rounding policy.
+rounding of the advances.
 
 The measurement module implements core Helvetica, Times and Courier variants. Office
 sets the last two in Times New Roman and Courier New, whose line heights they take, and
 the PDF states the widths of every core font. The module also borrows static TrueType
 and OpenType/CFF faces. It prepares missing glyphs, measures layout and painting advances
-separately, and retains natural font extents. Its explicit 26.6 rounding and
-pair-positioning policy match all 960 captured
+separately, and retains natural font extents. Its unrounded advances and
+pair positioning match all 960 captured
 cases. Supported pair positioning uses the default Latin/default script's `kern`
 features, first matching pair adjustment, or the first legacy horizontal format-0
 subtable. This is character measurement, not script shaping.

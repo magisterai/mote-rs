@@ -120,6 +120,9 @@ pub(super) fn intrinsic(
                 Block::Image(image) => {
                     preferred = preferred.max(image.width + inset).max(floor);
                     widest = widest.max(image.width + inset);
+                    if image.has_stated_size {
+                        longest = longest.max(image.width + inset);
+                    }
                     minimum = minimum.max(floor);
                 }
                 Block::Drawing(drawing) => {
@@ -161,11 +164,16 @@ pub(super) fn resolve(
         }
         has_explicit |= cell.explicit > 0.0;
     }
+    // Word gives a table the width that it states, even beyond the margins, and one of a
+    // fixed layout the sum of the widths of its columns.
     let maximum = if requested > 0.0 {
-        available.min(requested)
+        requested
+    } else if !fits_words && !explicit.contains(&0.0) {
+        f64::INFINITY
     } else {
         available
     };
+    let available = available.max(requested);
     if has_explicit {
         if fits_words && explicit.contains(&0.0) {
             return fit_automatic(explicit, cells, requested, available);
@@ -186,6 +194,9 @@ pub(super) fn resolve(
             return fit_words(equal, cells, requested, available);
         }
         return equal;
+    }
+    if fits_words {
+        return fit_automatic(explicit, cells, requested, available);
     }
     if preferred.iter().sum::<f64>() <= maximum {
         return preferred;

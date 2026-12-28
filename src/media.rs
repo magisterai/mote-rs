@@ -218,6 +218,12 @@ pub(crate) fn prepare(
 }
 pub(crate) use crate::properties::{boolean, number, object, text};
 
+/// The text that stands in place of a picture that cannot be shown.
+pub(crate) fn replacement(attributes: &Properties) -> String {
+    let names = ["alt", "src"].map(|name| text(attributes, name));
+    let name = names.into_iter().find(|name| !name.is_empty());
+    format!("[image: {}]", name.unwrap_or_default())
+}
 pub(crate) fn image_alignment(attributes: &Properties) -> String {
     let direct = text(attributes, "alignment");
     if !direct.is_empty() {

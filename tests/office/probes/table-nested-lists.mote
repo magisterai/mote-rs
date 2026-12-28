@@ -1,0 +1,49 @@
+#document(default_font = "Helvetica", default_size = pt(10))
+
+NESTED LISTS IN CELLS.
+
+Mark 1: the text of the cell.
+
+#style "Slanted" (type = "table", table = { text = { italic = true, color = "#884400" } })
+
+#table(style = "Slanted")[
+#row[
+#cell[
+#paragraph[Paragraph of the cell]
+
+- Outer item
+  - Inner item with enough words in it to need a second line, which shows whether both outputs measure the same letters in the same style.
+    - Innermost item
+- Outer item
+
+#ordered_list(format = "lower_alpha")[
+#item[Ordered item
+#ordered_list(format = "lower_roman")[
+#item[Ordered inner item]
+]
+]
+]
+]
+]
+]
+
+Mark 2: a style with a space before its paragraphs.
+
+#style "Normal" (paragraph = { spacing = { before = pt(6), after = pt(9) } })
+
+#table[
+#row[
+#cell[
+- Outer item
+  - Inner item
+- Outer item
+
+#list(spacing = { after = pt(0) })[
+#item[Close item]
+#item[#paragraph[Item of a paragraph]]
+]
+]
+]
+]
+
+End.

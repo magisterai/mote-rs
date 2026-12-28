@@ -50,30 +50,30 @@
         {
           "fragments": [
             {
-              "advance": 43.395,
+              "advance": 39.127,
               "baseline": 37.849999999999994,
               "size": 11.0,
-              "text": "[missing ",
+              "text": "[image: ",
               "x": 24.0
             },
             {
-              "advance": 36.069,
+              "advance": 39.127,
               "baseline": 37.849999999999994,
               "size": 11.0,
-              "text": "image: ",
-              "x": 67.39500000000001
+              "text": "Header ",
+              "x": 63.127
             },
             {
-              "advance": 141.24,
+              "advance": 23.848,
               "baseline": 37.849999999999994,
               "size": 11.0,
-              "text": "../images/assets/pattern.png]",
-              "x": 103.464
+              "text": "logo]",
+              "x": 102.254
             }
           ],
           "height": 15.179999999999998,
           "top": 27.18,
-          "width": 220.704,
+          "width": 102.102,
           "x": 24
         },
         {

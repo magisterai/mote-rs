@@ -1,0 +1,59 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { height = pt(792), width = pt(400) }, margin = { top = pt(30), bottom = pt(30), left = pt(40), right = pt(40) })
+
+NARROW COLUMNS.
+
+Mark 1: letters.
+
+#table[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell[E]#cell[F]]
+]
+
+Mark 2: digits and words.
+
+#table[
+#row[#cell[1]#cell[Alpha beta]#cell[12]]
+#row[#cell[2]#cell[Gamma]#cell[7]]
+]
+
+Mark 3: digits beside long text.
+
+#table[
+#row[#cell[1]#cell[Some words that are long enough to fill the whole line of the text area and then to go on for a second line]]
+#row[#cell[2]#cell[Short]]
+]
+
+Mark 4: empty cells.
+
+#table[
+#row[#cell[]#cell[x]#cell[]]
+#row[#cell[]#cell[y]#cell[]]
+]
+
+Mark 5: pipe.
+
+| No | Name |
+|---|---|
+| 1 | Ann |
+| 2 | Ben |
+
+Mark 6: stated width.
+
+#table(width = pt(200))[
+#row[#cell[1]#cell[Alpha]#cell[12]]
+]
+
+Mark 7: span.
+
+#table[
+#row[#cell[A]#cell[B]#cell[C]]
+#row[#cell[D]#cell(colspan = 2)[Wide text over two columns]]
+]
+
+Mark 8: digits beside two long texts.
+
+#table[
+#row[#cell[1]#cell[Some words that are long enough to fill the whole line of the text area and then to go on for a second line]#cell[Another text that is rather long as well, but not as long]]
+]
+
+End.

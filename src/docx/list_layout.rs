@@ -7,6 +7,8 @@ pub(super) struct ListLayout {
     pub level_indent: i64,
     pub hanging: i64,
     pub spacing_after: i64,
+    /// Whether the space that the style gives paragraphs before them is taken back.
+    pub drops_spacing_before: bool,
 }
 
 impl ListLayout {
@@ -16,6 +18,7 @@ impl ListLayout {
             level_indent: 360,
             hanging: 360,
             spacing_after: 40,
+            drops_spacing_before: false,
         }
         .apply(attributes)
     }
@@ -78,8 +81,18 @@ impl ListLayout {
         Ok(self)
     }
 
+    /// The spacing of the items.
+    pub fn spacing(self) -> String {
+        let before = if self.drops_spacing_before {
+            " w:before=\"0\""
+        } else {
+            ""
+        };
+        format!("<w:spacing{before} w:after=\"{}\"/>", self.spacing_after)
+    }
+
     pub fn collect_paragraph_properties(self, children: &mut crate::xml::OrderedChildren) {
-        children.push(format!("<w:spacing w:after=\"{}\"/>", self.spacing_after));
+        children.push(self.spacing());
         children.push(format!(
             "<w:ind w:left=\"{}\" w:hanging=\"{}\"/>",
             self.left, self.hanging

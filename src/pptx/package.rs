@@ -319,12 +319,7 @@ pub(super) fn write(
                     continue;
                 }
                 placeholder = element.clone();
-                let source = crate::properties::text(&image.attributes, "src");
-                let label = if source.is_empty() {
-                    "[missing image]".into()
-                } else {
-                    format!("[image: {source}]")
-                };
+                let label = crate::media::replacement(&image.attributes);
                 placeholder.children = vec![Content::Text(label)];
                 &placeholder
             } else {

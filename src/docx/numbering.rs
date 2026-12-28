@@ -258,8 +258,9 @@ impl Numbering {
                             format!("%{}.", level + 1)
                         };
                         let properties = format!(
-                            "<w:spacing w:after=\"{}\"/><w:ind w:left=\"{left}\" w:hanging=\"{}\"/>",
-                            layout.spacing_after, layout.hanging
+                            "{}<w:ind w:left=\"{left}\" w:hanging=\"{}\"/>",
+                            layout.spacing(),
+                            layout.hanging
                         );
                         (label, properties)
                     }
