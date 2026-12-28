@@ -107,6 +107,9 @@ pub fn plan_text(
             (0.0, 0.0)
         };
         for run in &wrapped.runs {
+            if run.picture.is_some() {
+                continue;
+            }
             ordinary_size = ordinary_size.max(run.style.full_size());
             ascent = ascent.max(run.style.word_ascent());
             descent = descent.max(run.style.word_descent());
@@ -114,8 +117,35 @@ pub fn plan_text(
                 height = height.max(options.spacing.height(&run.style));
             }
         }
+        let picture_height = wrapped
+            .runs
+            .iter()
+            .filter_map(|run| run.picture.as_ref())
+            .map(|picture| picture.height)
+            .reduce(f64::max);
         // The highest ascender and the lowest descender may be those of two fonts.
-        if options.word_exact_baseline {
+        if let (Some(picture), LineSpacing::Multiple(multiple)) = (picture_height, options.spacing)
+        {
+            // The spacing beyond a single line is that of the text alone, or of the
+            // mark of the paragraph beside a picture alone.
+            let multiple = multiple.max(f64::EPSILON);
+            let beyond = (multiple - 1.0).max(0.0) / multiple;
+            if ascent > 0.0 {
+                let text = height.max((ascent + descent) * multiple);
+                ascent = ascent.max(picture);
+                height = ascent + descent + text * beyond;
+            } else {
+                ascent = picture;
+                height = picture + natural_height * beyond;
+                // A picture lower than the mark stands in a line of text.
+                if height < natural_height {
+                    ascent = picture.max(base_style.word_ascent());
+                    descent = base_style.word_descent();
+                    height = natural_height;
+                }
+            }
+        } else if options.word_exact_baseline {
+            ascent = ascent.max(picture_height.unwrap_or(0.0));
             height = match options.spacing {
                 LineSpacing::Multiple(multiple) => height.max((ascent + descent) * multiple),
                 LineSpacing::AtLeast(least) => height.max(least).max(ascent + descent),
@@ -126,6 +156,7 @@ pub fn plan_text(
             height = base_style.measurement.size_points * 1.18 * 1.15 * 1.02;
         }
         let trailing_space = match options.spacing {
+            LineSpacing::Multiple(_) if picture_height.is_some() => height - ascent - descent,
             LineSpacing::Multiple(multiple) if options.word_exact_baseline && multiple > 1.0 => {
                 height - height / multiple
             }
@@ -262,6 +293,35 @@ pub fn plan_text(
                     footnote_number: None,
                     formula: placed.run.formula.clone(),
                     checkbox: None,
+                    picture: None,
+                    style: placed.run.style,
+                });
+                continue;
+            }
+            if let Some(picture) = &placed.run.picture {
+                let empty = measurer.measure(&placed.run.style.measurement, "", false)?;
+                let extents = empty.measurement.extents;
+                ruled.push((extents.rules, extents.descent, baseline));
+                fragments.push(TextFragment {
+                    text: String::new(),
+                    spacing: Spacing::default(),
+                    x: placed.x,
+                    baseline,
+                    top: baseline - picture.height,
+                    height: picture.height,
+                    width: placed.width,
+                    advance: placed.advance,
+                    font: empty.font,
+                    missing_codepoints: Vec::new(),
+                    link: None,
+                    tooltip: None,
+                    internal_target: None,
+                    anchors: placed.run.anchors,
+                    current_page_field: None,
+                    footnote_number: None,
+                    formula: None,
+                    checkbox: None,
+                    picture: placed.run.picture.clone(),
                     style: placed.run.style,
                 });
                 continue;
@@ -296,6 +356,7 @@ pub fn plan_text(
                 footnote_number: placed.run.footnote_number,
                 formula: None,
                 checkbox: placed.run.checkbox,
+                picture: None,
                 text: measurement.prepared_text,
                 x: placed.x,
                 baseline,

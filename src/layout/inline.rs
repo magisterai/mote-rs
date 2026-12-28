@@ -26,6 +26,8 @@ pub fn resolve_inline(
             && previous.synthetic_tab == run.synthetic_tab
             && previous.math.is_none()
             && run.math.is_none()
+            && previous.image.is_none()
+            && run.image.is_none()
         {
             previous.text.push_str(&run.text);
         } else {
@@ -182,7 +184,9 @@ fn collect(
                     } else {
                         format!("[{label}]")
                     };
-                    runs.push(TextRun::new(placeholder, inherited.clone()));
+                    let mut run = TextRun::new(placeholder, inherited.clone());
+                    run.image = Some(Box::new(element.clone()));
+                    runs.push(run);
                     continue;
                 }
                 if element.kind == ElementKind::Link {

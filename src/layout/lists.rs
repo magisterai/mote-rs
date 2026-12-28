@@ -181,3 +181,18 @@ fn source_marker_start(marker: &str) -> Option<u64> {
     }
     digits.parse::<u64>().ok().filter(|number| *number > 0)
 }
+
+/// Gives a bullet the font that has it, where the font of the text may not.
+pub(super) fn set_bullet_font(style: &mut super::TextStyle, bullet: &str) {
+    let Some(font) = crate::numbering::bullet_font(bullet) else {
+        return;
+    };
+    style.measurement.font = font.into();
+    if font != "Arial" {
+        style.measurement.variant = crate::measurement::FontVariant::Regular;
+    }
+    if let Some((height, descent)) = super::styles::builtin_word_line_metrics(font) {
+        style.word_line_height = Some(height);
+        style.word_line_descent = Some(descent);
+    }
+}

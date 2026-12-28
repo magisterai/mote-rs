@@ -41,8 +41,9 @@ pub(super) struct WrittenText {
     pub drop: f64,
 }
 
-/// The lists that the paragraphs of an object continue, by their level.
-type Lists = std::collections::BTreeMap<usize, usize>;
+/// The lists that the paragraphs of an object continue, by their level, each with
+/// its bullet.
+type Lists = std::collections::BTreeMap<usize, (String, usize)>;
 
 impl Writer<'_, '_> {
     pub(super) fn text(
@@ -182,8 +183,9 @@ impl Writer<'_, '_> {
     ) -> Result<usize, Error> {
         let level = marker.level.min(8);
         lists.retain(|other, _| *other <= level);
-        if let Some(numbering) = lists.get(&level)
+        if let Some((bullet, numbering)) = lists.get(&level)
             && marker.number != 1
+            && (marker.ordered || *bullet == marker.text)
         {
             return Ok(*numbering);
         }
@@ -205,8 +207,11 @@ impl Writer<'_, '_> {
             hanging: twips(-style.first_line),
             spacing_after: 0,
         };
-        let numbering = self.state.numbering.for_list(&list, layout, level as u8)?;
-        lists.insert(level, numbering);
+        let numbering = self
+            .state
+            .numbering
+            .for_list(&list, &marker.text, layout, level as u8)?;
+        lists.insert(level, (marker.text.clone(), numbering));
         Ok(numbering)
     }
 

@@ -81,7 +81,8 @@ fn texts(
     let mut texts: Vec<_> = line
         .runs
         .iter()
-        .filter(|run| run.formula.is_none())
+        // A bullet of another font leaves the line of a slide as it is.
+        .filter(|run| run.formula.is_none() && !run.style.list_marker)
         .map(|run| run.style.measurement.clone())
         .collect();
     if texts.is_empty() || line.line_break != LineBreak::Soft {

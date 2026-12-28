@@ -73,6 +73,7 @@ pub(super) fn prepare_content(
         width,
         styles,
         measurer,
+        images,
         blocks: Vec::new(),
         numbers,
         in_cell,
@@ -281,6 +282,7 @@ struct BlockBuilder<'builder, 'document, 'assets> {
     width: f64,
     styles: &'builder LayoutStyleResolver<'document>,
     measurer: &'builder mut TextMeasurer<'assets>,
+    images: &'builder crate::media::ImageCatalog,
     blocks: Vec<Block>,
     numbers: &'builder mut BlockNumbers,
     in_cell: bool,
@@ -315,6 +317,7 @@ impl BlockBuilder<'_, '_, '_> {
         }
         let style = self.styles.paragraph(&element);
         let mut runs = resolve_inline(&element.children, &style.text, self.styles);
+        super::images::load_line_pictures(&mut runs, self.images, self.width)?;
         if element.kind == ElementKind::Raw
             && values::boolean(&element.attributes, "preserve_space")
         {
@@ -481,6 +484,7 @@ impl BlockBuilder<'_, '_, '_> {
                     }
                 }
                 let mut runs = resolve_inline(&element.children, &style.text, self.styles);
+                super::images::load_line_pictures(&mut runs, self.images, self.width)?;
                 if runs.iter().all(|run| run.text.is_empty()) {
                     if runs.is_empty() {
                         runs.push(TextRun::new("", style.text.clone()));
@@ -519,7 +523,7 @@ impl BlockBuilder<'_, '_, '_> {
                 } else if ordered {
                     cursor.next(&mut self.numbers.lists, item_level)?
                 } else {
-                    "•".into()
+                    crate::numbering::bullet(&item.attributes, &list.attributes)
                 };
                 let text = if task {
                     None
@@ -529,15 +533,18 @@ impl BlockBuilder<'_, '_, '_> {
                     marker_style.indent_left = 0.0;
                     marker_style.indent_right = 0.0;
                     marker_style.first_line = 0.0;
+                    if !ordered {
+                        super::lists::set_bullet_font(&mut marker_style.text, &marker_text);
+                    }
                     let measured = self
                         .measurer
-                        .measure(&style.text.measurement, &marker_text, false)?
+                        .measure(&marker_style.text.measurement, &marker_text, false)?
                         .measurement
                         .layout_width;
                     let paragraph = plan_resolved_paragraph(
-                        marker_style,
+                        marker_style.clone(),
                         Default::default(),
-                        &[TextRun::new(marker_text, style.text.clone())],
+                        &[TextRun::new(marker_text, marker_style.text)],
                         item_geometry.hanging.max(measured).max(1.0),
                         self.measurer,
                         false,
@@ -554,6 +561,17 @@ impl BlockBuilder<'_, '_, '_> {
                     11.0
                 };
                 let color = style.text.color.clone();
+                if unit_index == 0
+                    && let Some(line) = &text
+                    && let Some(marker) = line.fragments.first()
+                    && marker.style.word_line_height > style.text.word_line_height
+                {
+                    // The bullet shares in the height of the first line in Word.
+                    let mut room = TextRun::new(" ", marker.style.clone());
+                    room.fixed_advance = Some(0.0);
+                    room.preserve_space = true;
+                    runs.insert(0, room);
+                }
                 let paragraph = plan_resolved_paragraph(
                     style,
                     self.styles.borders(&element),

@@ -53,8 +53,8 @@ fn known_ignored_and_unknown_properties_warn() {
     let resolver = FileAssetResolver::new(".").unwrap();
     for (source, property) in [
         (
-            "#list(marker='x',style='Missing',indent={right=pt(4)},spacing={before=pt(3)})[#item[Text]]",
-            "list.marker",
+            "#list(style='Missing',indent={right=pt(4)},spacing={before=pt(3)})[#item[Text]]",
+            "list.style",
         ),
         (
             "#ordered_list(indent={right=pt(4)},spacing={before=pt(3)})[#item(indent={right=pt(4)},spacing={before=pt(3)})[Text]]",

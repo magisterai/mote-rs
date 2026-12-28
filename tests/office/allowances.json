@@ -359,6 +359,15 @@
     "unmatched": 2,
     "vertical": 0.2
   },
+  "probes/bullet-signs": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.3,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.7
+  },
   "probes/cell-paragraph-shading": {
     "divided": 0,
     "horizontal": 0.2,
@@ -584,6 +593,15 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/item-pictures": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 124,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/justified-lines": {
     "divided": 0,
     "horizontal": 0.0,
@@ -790,6 +808,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/powerpoint-bullet-signs": {
+    "divided": 0,
+    "horizontal": 18.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/powerpoint-core-fonts": {
     "divided": 0,

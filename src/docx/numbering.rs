@@ -45,7 +45,7 @@ struct NumberingDefinition {
 
 #[derive(PartialEq, Eq)]
 enum DefinitionKind {
-    List(ListLayout),
+    List { layout: ListLayout, bullet: String },
     Heading { separator: String },
 }
 
@@ -73,6 +73,7 @@ impl Numbering {
     pub fn for_list(
         &mut self,
         list: &Element,
+        bullet: &str,
         layout: ListLayout,
         level: u8,
     ) -> Result<usize, Error> {
@@ -90,7 +91,14 @@ impl Numbering {
         };
         let definition = self.definition_identifier(NumberingDefinition {
             format,
-            kind: DefinitionKind::List(layout),
+            kind: DefinitionKind::List {
+                layout,
+                bullet: match format {
+                    NumberFormat::Bullet if bullet.is_empty() => "•".into(),
+                    NumberFormat::Bullet => bullet.into(),
+                    _ => String::new(),
+                },
+            },
         });
         let identity = list
             .attributes
@@ -235,11 +243,17 @@ impl Numbering {
             ));
             for level in 0..9 {
                 let format = definition.format.word_name();
+                let mut font = String::new();
                 let (label, properties) = match &definition.kind {
-                    DefinitionKind::List(layout) => {
+                    DefinitionKind::List { layout, bullet } => {
                         let left = layout.left_at_level(level)?;
                         let label = if definition.format == NumberFormat::Bullet {
-                            "•".into()
+                            if let Some(name) = crate::numbering::bullet_font(bullet) {
+                                font = format!(
+                                    "<w:rPr><w:rFonts w:ascii=\"{name}\" w:hAnsi=\"{name}\" w:eastAsia=\"{name}\" w:cs=\"{name}\"/></w:rPr>"
+                                );
+                            }
+                            bullet.clone()
                         } else {
                             format!("%{}.", level + 1)
                         };
@@ -258,7 +272,7 @@ impl Numbering {
                         )
                     }
                 };
-                content.push_str(&format!("<w:lvl w:ilvl=\"{level}\"><w:start w:val=\"1\"/><w:numFmt w:val=\"{format}\"/><w:lvlText w:val=\"{}\"/><w:lvlJc w:val=\"left\"/><w:pPr>{properties}</w:pPr></w:lvl>", xml::escape(&label)?));
+                content.push_str(&format!("<w:lvl w:ilvl=\"{level}\"><w:start w:val=\"1\"/><w:numFmt w:val=\"{format}\"/><w:lvlText w:val=\"{}\"/><w:lvlJc w:val=\"left\"/><w:pPr>{properties}</w:pPr>{font}</w:lvl>", xml::escape(&label)?));
             }
             content.push_str("</w:abstractNum>");
         }

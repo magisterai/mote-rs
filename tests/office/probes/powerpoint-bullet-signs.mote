@@ -1,0 +1,38 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+#box(position = { x = pt(20), y = pt(20), width = pt(420), height = pt(500) }, text = { size = pt(16) })[
+#list[
+#item(marker = "–")[Item with an en dash]
+#item(marker = "—")[Item with an em dash]
+#item(marker = "▪")[Item with a small square]
+#item(marker = "■")[Item with a square]
+#item(marker = "◦")[Item with a white bullet]
+#item(marker = "○")[Item with a circle]
+#item(marker = "►")[Item with a pointer]
+#item(marker = "→")[Item with an arrow]
+#item(marker = "✓")[Item with a tick]
+#item(marker = "✔")[Item with a heavy tick]
+#item(marker = "✗")[Item with a cross]
+#item(marker = "➢")[Item with an arrowhead]
+#item(marker = "❖")[Item with a diamond]
+#item(marker = "★")[Item with a star]
+#item(marker = "o")[Item with a letter]
+#item(marker = ">>")[Item with two signs]
+]
+]
+#box(position = { x = pt(480), y = pt(20), width = pt(420), height = pt(400) }, text = { size = pt(20) })[
+#list(marker = "✓")[
+#item[One tick in a longer item, whose text goes on over the end of the line, so that the second line shows where the text of the item stands below its marker]
+#item[Two]
+#item[
+Three
+#list(marker = "–")[
+#item[Nested dash]
+#item[Nested dash]
+]
+]
+]
+After.
+]
+]

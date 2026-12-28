@@ -1,0 +1,47 @@
+#document(default_font = "Helvetica", default_size = pt(11))
+
+PICTURES IN ITEMS.
+
+#list[
+#item[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(40))
+]
+#item[
+Text before
+
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(40))
+]
+#item[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(40))
+
+Text after
+]
+#item[
+A longer text before the picture, which leaves little room on its line for anything that is wide
+
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(30))
+
+and text after it
+]
+#item[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(8))
+]
+#item[Plain]
+]
+
+Between.
+
+#ordered_list[
+#item[
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(60))
+]
+#item[Plain]
+]
+
+#blockquote[
+Quoted
+
+#image("../../cases/assets/mote-logo.png", alt = "Logo", height = pt(20))
+]
+
+After.

@@ -215,3 +215,27 @@ pub(super) fn fallback(element: &Element, error: &str) -> Element {
         ))],
     }
 }
+
+/// Loads the pictures within runs of text, none wider than the column. A picture that
+/// cannot be read leaves its description.
+pub(super) fn load_line_pictures(
+    runs: &mut [super::TextRun],
+    images: &ImageCatalog,
+    maximum_width: f64,
+) -> Result<(), LayoutError> {
+    for run in runs {
+        let Some(element) = &run.image else { continue };
+        let Ok(image) = ImageBlock::prepare(element, images, maximum_width) else {
+            continue;
+        };
+        let [width, height] = image.room();
+        run.text = "\u{FFFC}".into();
+        run.fixed_advance = Some(width);
+        run.picture = Some(Arc::new(super::LinePicture {
+            width,
+            height,
+            operations: image.place(0.0, width, 0.0)?,
+        }));
+    }
+    Ok(())
+}

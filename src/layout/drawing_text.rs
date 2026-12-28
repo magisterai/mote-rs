@@ -376,8 +376,13 @@ fn add_native_marker(
         spacer.preserve_space = true;
         prefix.push(spacer);
     } else if let Some(marker) = &paragraph.marker {
+        let mut run = TextRun::new(marker.text.clone(), style.clone());
+        run.style.list_marker = true;
+        if !marker.ordered {
+            super::lists::set_bullet_font(&mut run.style, &marker.text);
+        }
         let advance = measurer
-            .measure(&style.measurement, &marker.text, spacing)?
+            .measure(&run.style.measurement, &marker.text, spacing)?
             .measurement
             .layout_width;
         let hanging = if paragraph.style.first_line < 0.0 {
@@ -385,8 +390,6 @@ fn add_native_marker(
         } else {
             advance + space.paint_width
         };
-        let mut run = TextRun::new(marker.text.clone(), style.clone());
-        run.style.list_marker = true;
         prefix.push(run);
         let mut spacer = TextRun::new(" ", style);
         spacer.preserve_space = true;

@@ -136,8 +136,17 @@ fn joins_paragraphs(content: &[Content], place: Place) -> bool {
     place.holder == Holder::Passage && !place.cell && paragraphs.count() > 1
 }
 
+/// Whether the pictures of the content take lines of their own, since they stand
+/// among paragraphs that flow into one, and not within a sentence.
+fn parts_pictures(content: &[Content], place: Place) -> bool {
+    let mut paragraphs = elements(content).filter(|element| element.kind == ElementKind::Paragraph);
+    place.holder == Holder::Passage && !place.cell && paragraphs.next().is_some()
+}
+
 fn misplaced(content: &[Content], place: Place) -> bool {
     joins_paragraphs(content, place)
+        || parts_pictures(content, place)
+            && elements(content).any(|element| element.kind == ElementKind::Image)
         || content.iter().any(|node| {
             matches!(node, Content::Element(element)
             if !place.holds(element) || misplaced(&element.children, place.within(element)))
@@ -148,8 +157,12 @@ fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<Str
     let mut output: Vec<Content> = Vec::new();
     let mut parted = false;
     let joins = joins_paragraphs(content, place);
+    let parts = parts_pictures(content, place);
     for node in std::mem::take(content) {
         let replaced = matches!(&node, Content::Element(element) if !place.holds(element));
+        let is_picture =
+            matches!(&node, Content::Element(element) if element.kind == ElementKind::Image);
+        let is_line = replaced || parts && is_picture;
         let begins_paragraph = joins
             && matches!(&node, Content::Element(element) if element.kind == ElementKind::Paragraph);
         let mut nodes = match node {
@@ -166,7 +179,7 @@ fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<Str
                 continue;
             }
             // The text of an object is a line of its own in the paragraph.
-            if (replaced || parted)
+            if (is_line || parted)
                 && output.iter().any(Content::is_meaningful)
                 && nodes.iter().any(Content::is_meaningful)
             {
@@ -176,7 +189,7 @@ fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<Str
                 // As the paragraphs of a Markdown item are parted.
                 output.push(Content::Text("\n\n".into()));
             }
-            parted |= replaced;
+            parted |= is_line;
         }
         output.append(&mut nodes);
     }

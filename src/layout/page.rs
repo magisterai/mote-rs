@@ -117,6 +117,17 @@ impl TextPage {
                     })));
             }
         }
+        for fragment in &line.line.fragments {
+            for operation in fragment
+                .picture
+                .iter()
+                .flat_map(|picture| &picture.operations)
+            {
+                let mut operation = operation.clone();
+                operation.translate([fragment.x, fragment.top]);
+                self.operations.push(operation);
+            }
+        }
         self.operations.push(PageOperation::Text(self.lines.len()));
         self.lines.push(line);
     }

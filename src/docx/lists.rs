@@ -24,7 +24,8 @@ pub(super) fn write(
     );
     let level = list_layout::nesting_level(&list.attributes, inherited_level)?;
     let layout = ListLayout::from_list(&list.attributes)?;
-    let mut numbering_identifier = None;
+    let ordered = list.kind == ElementKind::OrderedList;
+    let mut identifiers = std::collections::BTreeMap::new();
     let mut output = String::new();
     for child in &list.children {
         let item = match child {
@@ -43,6 +44,11 @@ pub(super) fn write(
             "item",
         );
         let item_level = list_layout::nesting_level(&item.attributes, level)?;
+        let bullet = if ordered {
+            String::new()
+        } else {
+            crate::numbering::bullet(&item.attributes, &list.attributes)
+        };
         let checked = item
             .attributes
             .get("checked")
@@ -58,11 +64,11 @@ pub(super) fn write(
             || state.table_cell_depth > 0 && item.children.iter().any(is_paragraph)
         {
             let identifier = if checked.is_none() {
-                Some(match numbering_identifier {
-                    Some(identifier) => identifier,
+                Some(match identifiers.get(&bullet) {
+                    Some(identifier) => *identifier,
                     None => {
-                        let identifier = state.numbering.for_list(list, layout, level)?;
-                        numbering_identifier = Some(identifier);
+                        let identifier = state.numbering.for_list(list, &bullet, layout, level)?;
+                        identifiers.insert(bullet.clone(), identifier);
                         identifier
                     }
                 })
@@ -89,11 +95,11 @@ pub(super) fn write(
         inline.splice(0..0, bookmarks.into_iter().map(Content::Element));
         let mut properties = super::paragraph_properties::children();
         if checked.is_none() {
-            let identifier = match numbering_identifier {
-                Some(identifier) => identifier,
+            let identifier = match identifiers.get(&bullet) {
+                Some(identifier) => *identifier,
                 None => {
-                    let identifier = state.numbering.for_list(list, layout, level)?;
-                    numbering_identifier = Some(identifier);
+                    let identifier = state.numbering.for_list(list, &bullet, layout, level)?;
+                    identifiers.insert(bullet.clone(), identifier);
                     identifier
                 }
             };

@@ -125,6 +125,7 @@ impl SystemFontResolver {
                     ][variant_index],
                 )];
             }
+            "segoe ui symbol" if variant == FontVariant::Regular => ("seguisym.ttf", None),
             "cambria math" if variant == FontVariant::Regular => ("Cambria.ttc", None),
             "stix two math" if variant == FontVariant::Regular => {
                 return vec![PathBuf::from(

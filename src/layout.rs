@@ -153,6 +153,18 @@ pub struct TextRun {
     pub formula: Option<std::sync::Arc<Formula>>,
     /// The state of a checkbox, which the run draws in place of its text.
     pub checkbox: Option<bool>,
+    /// A picture within the text, which the layout loads from its element.
+    pub image: Option<Box<crate::model::Element>>,
+    pub picture: Option<std::sync::Arc<LinePicture>>,
+}
+
+/// A picture that stands on the baseline of a line of text.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LinePicture {
+    pub width: f64,
+    pub height: f64,
+    /// What draws the picture, from its upper left corner at zero.
+    pub operations: Vec<PageOperation>,
 }
 
 impl TextRun {
@@ -172,6 +184,8 @@ impl TextRun {
             math: None,
             formula: None,
             checkbox: None,
+            image: None,
+            picture: None,
         }
     }
     fn with_text(&self, text: &str) -> Self {
@@ -337,6 +351,8 @@ pub struct TextFragment {
     pub formula: Option<std::sync::Arc<Formula>>,
     /// The state of a checkbox, painted in place of the fragment's text.
     pub checkbox: Option<bool>,
+    /// A picture on the baseline, painted in place of the fragment's text.
+    pub picture: Option<std::sync::Arc<LinePicture>>,
 }
 
 impl TextFragment {

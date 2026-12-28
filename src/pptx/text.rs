@@ -173,7 +173,16 @@ fn properties(paragraph: &DrawingParagraph) -> Result<String, Error> {
             };
             children.push_str(&format!("<a:buAutoNum type=\"{format}\"{start}/>"));
         } else {
-            children.push_str(&format!("<a:buChar char=\"{}\"/>", escape(&marker.text)?));
+            // PowerPoint takes these two for pictures unless they stand in Wingdings.
+            let (font, sign) = match marker.text.as_str() {
+                "▪" => (Some("Wingdings"), "§"),
+                "✔" => (Some("Wingdings"), "ü"),
+                sign => (crate::numbering::bullet_font(sign), sign),
+            };
+            if let Some(font) = font {
+                children.push_str(&format!("<a:buFont typeface=\"{font}\"/>"));
+            }
+            children.push_str(&format!("<a:buChar char=\"{}\"/>", escape(sign)?));
         }
     }
     if !style.tab_stops.is_empty() {

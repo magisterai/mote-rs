@@ -404,11 +404,7 @@ fn resolve_list(
                     .unwrap_or_else(|_| number.to_string())
             )
         } else {
-            [&item.attributes, &element.attributes]
-                .iter()
-                .map(|attributes| text(attributes, "marker"))
-                .find(|marker| !matches!(marker.as_str(), "" | "-" | "+" | "*"))
-                .unwrap_or_else(|| "•".into())
+            crate::numbering::bullet(&item.attributes, &element.attributes)
         };
         paragraph.marker = Some(DrawingListMarker {
             level,

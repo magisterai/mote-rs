@@ -197,17 +197,13 @@ fn visit(content: &[Content], cell_depth: usize, flattened: bool, warnings: &mut
                         warn(element, &format!("{group}.{field}"), advice, warnings);
                     }
                 }
-                if element.kind != ElementKind::ListItem {
-                    for property in ["marker", "style"] {
-                        if attributes.contains_key(property) {
-                            warn(
-                                element,
-                                property,
-                                "the standard list appearance is retained; use inline spans for text formatting",
-                                warnings,
-                            );
-                        }
-                    }
+                if element.kind != ElementKind::ListItem && attributes.contains_key("style") {
+                    warn(
+                        element,
+                        "style",
+                        "the standard list appearance is retained; use inline spans for text formatting",
+                        warnings,
+                    );
                 }
             }
             ElementKind::Chart => {

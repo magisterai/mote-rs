@@ -1,0 +1,137 @@
+{
+  "package_sha256": "dae6e7cd77f24fd57852332c64f3e623e077c8e751b1de1869edb2bcdc8fa039",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "– Item with an en dash",
+          "x": 38.0
+        },
+        {
+          "baseline": 37.92,
+          "text": "✓ One tick in a longer item, whose text goes on",
+          "x": 498.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "— Item with an em dash",
+          "x": 38.0
+        },
+        {
+          "baseline": 61.92,
+          "text": "over the end of the line, so that the second line",
+          "x": 498.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "§ Item with a small square",
+          "x": 38.0
+        },
+        {
+          "baseline": 85.92,
+          "text": "shows where the text of the item stands below",
+          "x": 498.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "■ Item with a square",
+          "x": 38.0
+        },
+        {
+          "baseline": 109.92,
+          "text": "its marker",
+          "x": 498.0
+        },
+        {
+          "baseline": 112.08,
+          "text": "◦ Item with a white bullet",
+          "x": 38.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "○ Item with a circle",
+          "x": 38.0
+        },
+        {
+          "baseline": 133.92,
+          "text": "✓ Two",
+          "x": 498.0
+        },
+        {
+          "baseline": 150.0,
+          "text": "► Item with a pointer",
+          "x": 38.0
+        },
+        {
+          "baseline": 157.92,
+          "text": "✓ Three",
+          "x": 498.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "→ Item with an arrow",
+          "x": 38.0
+        },
+        {
+          "baseline": 181.92,
+          "text": "– Nested dash",
+          "x": 525.0
+        },
+        {
+          "baseline": 187.92,
+          "text": "✓ Item with a tick",
+          "x": 38.0
+        },
+        {
+          "baseline": 205.92,
+          "text": "– Nested dash",
+          "x": 525.0
+        },
+        {
+          "baseline": 208.08,
+          "text": "ü Item with a heavy tick",
+          "x": 20.0
+        },
+        {
+          "baseline": 227.04,
+          "text": "✗ Item with a cross",
+          "x": 38.0
+        },
+        {
+          "baseline": 229.92,
+          "text": "After.",
+          "x": 480.0
+        },
+        {
+          "baseline": 246.0,
+          "text": "➢ Item with an arrowhead",
+          "x": 38.0
+        },
+        {
+          "baseline": 264.96,
+          "text": "❖ Item with a diamond",
+          "x": 38.0
+        },
+        {
+          "baseline": 283.92,
+          "text": "★ Item with a star",
+          "x": 38.0
+        },
+        {
+          "baseline": 304.08,
+          "text": "o Item with a letter",
+          "x": 20.0
+        },
+        {
+          "baseline": 323.04,
+          "text": ">>Item with two signs",
+          "x": 20.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

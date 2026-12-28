@@ -235,7 +235,7 @@ impl ListMarker {
         self.text
             .as_ref()
             .and_then(|line| line.fragments.first())
-            .is_some_and(|fragment| fragment.font.bytes.is_some())
+            .is_some_and(|fragment| fragment.font.bytes.is_some() || fragment.text != "•")
     }
 
     pub fn bullet_disc(&self) -> ([f64; 2], f64) {

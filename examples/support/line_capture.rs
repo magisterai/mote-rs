@@ -61,6 +61,8 @@ pub fn measure_cases(root: &Path, requests: &Value) -> Result<Value, Box<dyn Err
                 tooltip: None,
                 formula: None,
                 checkbox: None,
+                image: None,
+                picture: None,
                 internal_target: None,
                 anchors: Vec::new(),
                 current_page_field: None,

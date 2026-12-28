@@ -353,7 +353,7 @@ fn content(
                 }
             }
             ElementKind::List | ElementKind::OrderedList => {
-                allowed.extend(["format", "tight", "level", "indent", "spacing"]);
+                allowed.extend(["format", "tight", "level", "indent", "spacing", "marker"]);
                 if element.kind == ElementKind::OrderedList {
                     allowed.extend(["id", "start", "restart"]);
                 }
@@ -440,11 +440,6 @@ fn content(
         unknown(attributes, &allowed, &path, warnings);
         if element.kind == ElementKind::Image {
             image_properties(attributes, &path, warnings);
-            if flattened {
-                warnings.insert(format!(
-                    "{path} uses a visible image placeholder inside flattened text"
-                ));
-            }
         } else if element.kind == ElementKind::Shape {
             for (group, fields) in [
                 ("position", &["x", "y", "width", "height"][..]),
@@ -510,14 +505,6 @@ fn content(
             if attributes.contains_key("checkbox") && !attributes.contains_key("checked") {
                 warnings.insert(format!(
                     "{path}.checkbox does not create a native task marker; use checked"
-                ));
-            }
-            if !drawing
-                && let Some(marker) = attributes.get("marker")
-                && !source_marker(&marker.to_text())
-            {
-                warnings.insert(format!(
-                    "{path}.marker is retained; custom native marker text is unsupported"
                 ));
             }
             if !has_text(&element.children) {
@@ -702,25 +689,11 @@ fn has_text(nodes: &[Content]) -> bool {
     nodes.iter().any(|node| match node {
         Content::Text(text) => !text.is_empty(),
         Content::Element(element) => {
-            !matches!(element.kind, ElementKind::List | ElementKind::OrderedList)
-                && has_text(&element.children)
+            element.kind == ElementKind::Image
+                || !matches!(element.kind, ElementKind::List | ElementKind::OrderedList)
+                    && has_text(&element.children)
         }
     })
-}
-fn source_marker(marker: &str) -> bool {
-    let mut marker = marker.trim();
-    for suffix in ["[ ]", "[x]", "[X]"] {
-        if let Some(prefix) = marker.strip_suffix(suffix)
-            && (prefix.is_empty() || prefix.ends_with([' ', '\t']))
-        {
-            marker = prefix.trim();
-            break;
-        }
-    }
-    matches!(marker, "" | "-" | "+" | "*")
-        || marker.strip_suffix('.').is_some_and(|digits| {
-            !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
-        })
 }
 
 fn image_properties(attributes: &Properties, path: &str, warnings: &mut BTreeSet<String>) {
