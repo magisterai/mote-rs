@@ -1,0 +1,62 @@
+{
+  "package_sha256": "98d8b9f036c913dae68f072af9e625b6789bbfd3736eead651d838eff895ea01",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "Aptos: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "Calibri: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "Arial: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 92.88,
+          "text": "Times New Roman: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 112.08,
+          "text": "Helvetica: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "Georgia: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and bold ✓ and italic ✗.",
+          "x": 20.0
+        },
+        {
+          "baseline": 420.48,
+          "text": "Yes",
+          "x": 27.2
+        },
+        {
+          "baseline": 420.48,
+          "text": "✓",
+          "x": 127.2
+        },
+        {
+          "baseline": 420.48,
+          "text": "No",
+          "x": 227.2
+        },
+        {
+          "baseline": 420.48,
+          "text": "✗",
+          "x": 327.2
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

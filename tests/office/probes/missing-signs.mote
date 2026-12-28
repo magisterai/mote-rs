@@ -1,0 +1,39 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+MISSING SIGNS: a sign that the font of the text lacks comes from another font, and does so in every output.
+
+#span(font = "Aptos")[Aptos: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Calibri")[Calibri: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Arial")[Arial: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Times New Roman")[Times New Roman: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Helvetica")[Helvetica: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Georgia")[Georgia: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Aptos")[One ✓ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Aptos")[One ⇒ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Aptos")[One ① sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Calibri")[One ✓ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Calibri")[One ⇒ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Calibri")[One ① sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Arial")[One ✓ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Arial")[One ⇒ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Arial")[One ① sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Times New Roman")[One ✓ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Times New Roman")[One ⇒ sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]
+
+#span(font = "Times New Roman")[One ① sign in the first line, whose text runs on so far that a second line follows it, and shows by its distance from the line above how high that is.]

@@ -181,9 +181,11 @@ impl FontResolver for SystemFontResolver {
         variant: FontVariant,
     ) -> Result<Option<ResolvedAsset>, String> {
         let family = normalize_family(family);
-        // Word emboldens the light face of Calibri, which has no bold one.
+        // Office emboldens the light face of Calibri and the signs, which have no bold one.
         let variant = match (family.as_str(), variant) {
-            ("calibri light", FontVariant::Bold) => FontVariant::Regular,
+            ("calibri light" | "segoe ui symbol" | "cambria math", FontVariant::Bold) => {
+                FontVariant::Regular
+            }
             ("calibri light", FontVariant::BoldItalic) => FontVariant::Italic,
             _ => variant,
         };

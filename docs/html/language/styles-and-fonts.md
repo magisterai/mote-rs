@@ -387,6 +387,13 @@ A style cannot be based directly on itself:
 The [style](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/style.md) and [font](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/font.md) checklists
 separate these language contracts from later output work.
 
+## Signs that a font lacks
+
+Native output takes a sign that the font of its text lacks, such as `✓`, from another
+font as Office does: from Cambria Math, Arial or Segoe UI Symbol, if one of them is
+available. Coloured signs are drawn in the colour of the text. A sign that none of them
+has is replaced by `?`, of which a warning tells.
+
 ---
 
 Previous: [Spans](spans.md) · Next: [Document configuration](document-configuration.md) · Index of every page: [llms.txt](../llms.txt)

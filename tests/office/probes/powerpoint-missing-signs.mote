@@ -1,0 +1,24 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+
+#section[
+#box(position = { x = pt(20), y = pt(20), width = pt(900), height = pt(480) })[
+
+#span(font = "Aptos", size = pt(16))[Aptos: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Calibri", size = pt(16))[Calibri: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Arial", size = pt(16))[Arial: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Times New Roman", size = pt(16))[Times New Roman: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Helvetica", size = pt(16))[Helvetica: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+
+#span(font = "Georgia", size = pt(16))[Georgia: ✓ ✗ ★ ☐ ◆ ➤ ⇒ ▲ ① ⌘ and **bold ✓** and _italic ✗_.]
+]
+
+#box(position = { x = pt(20), y = pt(400), width = pt(400), height = pt(60) })[
+#table[
+#row[#cell[Yes] #cell[✓] #cell[No] #cell[✗]]
+]
+]
+]

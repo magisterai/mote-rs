@@ -20,6 +20,7 @@ pub(crate) mod presentation;
 mod reductions;
 pub(crate) mod references;
 mod sections;
+mod signs;
 mod slide_lines;
 mod spacing;
 pub(crate) mod stories;

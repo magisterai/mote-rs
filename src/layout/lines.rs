@@ -69,7 +69,7 @@ pub fn plan_text(
             run.text = crate::casing::convert(&run.text, true);
         }
     }
-    let runs = small_caps(&runs, slide);
+    let runs = super::signs::supply(&small_caps(&runs, slide), slide, measurer);
     let wrapped = wrapping::wrap(&runs, options, measurer)?;
     let mut lines = Vec::new();
     for (index, wrapped) in wrapped.into_iter().enumerate() {
