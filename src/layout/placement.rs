@@ -140,6 +140,19 @@ pub(super) fn stop_after(tab_stops: &[TabStop], column: f64) -> TabStop {
     })
 }
 
+/// The place of the column at which an item begins, behind a marker that ends at
+/// the stated place. Its indent is a tab stop beside those of its paragraph, and
+/// the default ones follow only where the marker reaches beyond them all.
+pub(super) fn item_start(tab_stops: &[TabStop], marker_end: f64, indent: f64) -> f64 {
+    tab_stops
+        .iter()
+        .map(|stop| stop.position)
+        .chain([indent])
+        .filter(|position| *position > marker_end + 0.01)
+        .min_by(f64::total_cmp)
+        .unwrap_or_else(|| stop_after(&[], marker_end).position)
+}
+
 /// Right, centre and decimal stops align the text that follows, up to the next tab.
 fn resolve_tabs(
     fragments: Fragments,

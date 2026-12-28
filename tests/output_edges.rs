@@ -118,7 +118,7 @@ fn empty_presentations_keep_declared_geometry_in_both_native_formats() {
 }
 
 #[test]
-fn zero_hanging_list_markers_fit_before_the_text_and_checkboxes_begin_the_line() {
+fn zero_hanging_list_markers_begin_at_the_indent_and_their_text_at_the_next_stop() {
     let resolver = FileAssetResolver::new(".").unwrap();
     for directive in ["list", "ordered_list"] {
         for item in ["#item[Content]", "#item(checked=true)[Content]"] {
@@ -154,7 +154,7 @@ fn zero_hanging_list_markers_fit_before_the_text_and_checkboxes_begin_the_line()
                 assert!((marker.slot[0] - text.line.x).abs() < 1e-8);
                 assert!(content.x >= marker.slot[0] + marker.slot[2]);
             } else {
-                assert!((marker.slot[0] + marker.slot[2] - text.line.x).abs() < 1e-8);
+                assert!((text.line.x - marker.slot[0] - 36.0).abs() < 1e-8);
             }
             assert!(!render::paint_pdf(&plan).unwrap().is_empty());
             assert_eq!(

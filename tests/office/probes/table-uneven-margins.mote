@@ -1,0 +1,28 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+CELL MARGINS AND ALIGNMENT: text at the middle and the foot of a cell with a larger margin above than below.
+
+#style "M," (type = "table", table = { borders = { all = { style = "single", width = pt(0.5) } }, cell = { margin = { top = pt(20), bottom = pt(4), horizontal = pt(5) } } })
+
+#table(style = "M,", width = pt(400))[
+  #row(height = pt(70), height_rule = "at_least")[
+    #cell(vertical_alignment = "top")[Text top]
+    #cell(vertical_alignment = "center")[Text center]
+    #cell(vertical_alignment = "bottom")[Text bottom]
+  ]
+]
+
+Between.
+
+#style "M " (type = "table", table = { borders = { all = { style = "single", width = pt(0.5) } }, cell = { margin = { top = pt(2), bottom = pt(16), horizontal = pt(5) } } })
+
+#table(style = "M ", width = pt(400))[
+  #row(height = pt(70), height_rule = "at_least")[
+    #cell(vertical_alignment = "top")[Text top]
+    #cell(vertical_alignment = "center")[Text center]
+    #cell(vertical_alignment = "bottom")[Text bottom]
+  ]
+]
+
+Between.
+

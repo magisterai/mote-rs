@@ -1,0 +1,62 @@
+{
+  "package_sha256": "097cfd77631d6a6854cd9033582bc660813f176b7401c3de4d03f5e07b372e86",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "CELL MARGINS AND ALIGNMENT: text at the middle and the foot of a cell with a larger margin",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "above than below.",
+          "x": 72.0
+        },
+        {
+          "baseline": 141.36,
+          "text": "Text top",
+          "x": 77.28
+        },
+        {
+          "baseline": 168.96,
+          "text": "Text center",
+          "x": 210.48
+        },
+        {
+          "baseline": 196.32,
+          "text": "Text bottom",
+          "x": 343.92
+        },
+        {
+          "baseline": 216.0,
+          "text": "Between.",
+          "x": 72.0
+        },
+        {
+          "baseline": 241.68,
+          "text": "Text top",
+          "x": 77.28
+        },
+        {
+          "baseline": 269.04,
+          "text": "Text center",
+          "x": 210.48
+        },
+        {
+          "baseline": 296.4,
+          "text": "Text bottom",
+          "x": 343.92
+        },
+        {
+          "baseline": 328.08,
+          "text": "Between.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

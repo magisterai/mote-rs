@@ -207,6 +207,17 @@ impl<'document> LayoutStyleResolver<'document> {
             "Normal".into()
         }
     }
+    /// The style of a paragraph that states nothing, which is also that of the
+    /// paragraph that Word has around a picture or a chart.
+    pub(super) fn plain_paragraph(&self) -> ParagraphStyle {
+        self.paragraph(&Element {
+            source_name: None,
+            source_location: None,
+            kind: ElementKind::Paragraph,
+            attributes: Properties::new(),
+            children: Vec::new(),
+        })
+    }
     pub fn paragraph(&self, element: &Element) -> ParagraphStyle {
         let mut style = ParagraphStyle {
             text: self.default_text(),

@@ -1,0 +1,88 @@
+{
+  "package_sha256": "6dbf1e3880308433cc4e93f3906baa88220894989181577baa2a422bbfcb558f",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "DIVIDED ROW W ITH AN EMPTY LINE: a cell whose paragraph ends with a line break beside",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "others at the foot of a page.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Room above the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 680.64,
+          "text": "Monthly percentage of Target:",
+          "x": 78.24
+        },
+        {
+          "baseline": 680.64,
+          "text": "Actual:",
+          "x": 344.88
+        },
+        {
+          "baseline": 695.76,
+          "text": "new registrations with a",
+          "x": 78.24
+        },
+        {
+          "baseline": 697.92,
+          "text": "Renews",
+          "x": 344.88
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "validated presence in",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Creates",
+          "x": 211.44
+        },
+        {
+          "baseline": 102.24,
+          "text": "the country of the one",
+          "x": 78.24
+        },
+        {
+          "baseline": 117.36,
+          "text": "who registers it",
+          "x": 78.24
+        },
+        {
+          "baseline": 145.2,
+          "text": "Next row",
+          "x": 78.24
+        },
+        {
+          "baseline": 145.2,
+          "text": "Next",
+          "x": 211.44
+        },
+        {
+          "baseline": 145.2,
+          "text": "Next",
+          "x": 344.88
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

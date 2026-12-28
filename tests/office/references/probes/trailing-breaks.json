@@ -1,0 +1,87 @@
+{
+  "package_sha256": "94d1e147d6dddf4259226f2534374dfc2d7b0f4d55c8fb66c38a2496f2c125f6",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "TRAILING BREAKS: a line break at the end of a paragraph, an item and a cell begins one more",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "line.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "One break",
+          "x": 72.0
+        },
+        {
+          "baseline": 182.4,
+          "text": "Between.",
+          "x": 72.0
+        },
+        {
+          "baseline": 205.68,
+          "text": "Two breaks",
+          "x": 72.0
+        },
+        {
+          "baseline": 259.2,
+          "text": "Between.",
+          "x": 72.0
+        },
+        {
+          "baseline": 320.88,
+          "text": "After a break alone.",
+          "x": 72.0
+        },
+        {
+          "baseline": 343.92,
+          "text": "• An item with a break",
+          "x": 108.0
+        },
+        {
+          "baseline": 376.32,
+          "text": "• The next item",
+          "x": 108.0
+        },
+        {
+          "baseline": 398.16,
+          "text": "A cell with a break",
+          "x": 78.24
+        },
+        {
+          "baseline": 398.16,
+          "text": "Beside it",
+          "x": 228.24
+        },
+        {
+          "baseline": 437.04,
+          "text": "Next",
+          "x": 78.24
+        },
+        {
+          "baseline": 437.04,
+          "text": "row",
+          "x": 228.24
+        },
+        {
+          "baseline": 456.72,
+          "text": "After the table.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

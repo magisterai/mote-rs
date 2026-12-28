@@ -26,7 +26,8 @@ units: `#image("diagram.png", width = pt(144))` produces an image with a
 144-point width. The asset is resolved during output, not language evaluation.
 
 `alignment` is left, center, right, or justify. `spacing = { before = pt(4),
-after = pt(8) }` sets block spacing. `placement.width`/`height` are fallbacks for
+after = pt(8) }` sets block spacing; a side that is not stated has that of the
+`Normal` style. `placement.width`/`height` are fallbacks for
 omitted direct dimensions; direct alignment wins over `placement.align`, then
 `placement.horizontal.alignment`. An image of a document without a stated size is
 at most as wide as its column or its cell, in every output. A stated size holds

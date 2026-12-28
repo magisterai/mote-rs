@@ -259,7 +259,7 @@ pub(super) fn wrap(
 ) -> Result<Vec<WrappedLine>, LayoutError> {
     let mut lines = Vec::new();
     let mut current = Vec::new();
-    let mut preserved_hard_break = false;
+    let mut follows_break = false;
     let mut groups: std::collections::VecDeque<_> = groups(
         runs,
         options.word_exact_baseline || options.whole_point_baseline,
@@ -268,11 +268,11 @@ pub(super) fn wrap(
     while let Some(mut group) = groups.pop_front() {
         let text = join(&group);
         if text == "\n" {
-            preserved_hard_break = group.iter().any(|run| run.preserve_space);
+            follows_break = true;
             flush(&mut current, &mut lines, LineBreak::Hard, true);
             continue;
         }
-        preserved_hard_break = false;
+        follows_break = false;
         if text == "\t" {
             // One that merely indents the source is no more than a space there.
             if !group[0].synthetic_tab && !group[0].preserve_space && trim(&current).is_empty() {
@@ -353,12 +353,8 @@ pub(super) fn wrap(
             current.append(&mut group);
         }
     }
-    flush(
-        &mut current,
-        &mut lines,
-        LineBreak::Final,
-        preserved_hard_break,
-    );
+    // A break at the end begins one more line, as it does in Word and PowerPoint.
+    flush(&mut current, &mut lines, LineBreak::Final, follows_break);
     if lines.is_empty() {
         lines.push(WrappedLine {
             runs: Vec::new(),

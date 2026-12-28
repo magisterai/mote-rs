@@ -5622,7 +5622,8 @@ and no body; its empty parentheses make it a call:
 ```
 
 The paragraph contains text, a line-break element, and more text. The break
-does not contribute a space on either side.
+does not contribute a space on either side. A break at the end of a paragraph
+begins an empty line.
 
 Markdown can request a hard line break with a backslash immediately followed by
 a source line ending. Two or more ordinary spaces immediately before a line
@@ -7239,7 +7240,8 @@ units: `#image("diagram.png", width = pt(144))` produces an image with a
 144-point width. The asset is resolved during output, not language evaluation.
 
 `alignment` is left, center, right, or justify. `spacing = { before = pt(4),
-after = pt(8) }` sets block spacing. `placement.width`/`height` are fallbacks for
+after = pt(8) }` sets block spacing; a side that is not stated has that of the
+`Normal` style. `placement.width`/`height` are fallbacks for
 omitted direct dimensions; direct alignment wins over `placement.align`, then
 `placement.horizontal.alignment`. An image of a document without a stated size is
 at most as wide as its column or its cell, in every output. A stated size holds
@@ -8667,8 +8669,9 @@ array, a `series` entry that is not a table with a `values` array, a `series` or
 array, and a value that is not numeric.
 Arrays retain their different lengths. Editable workbook columns preserve exactly
 the supplied category and series entries, matching their chart caches; missing
-cells stay absent. Native Cartesian plots use zero for a missing category value
-and ignore values beyond the category labels.
+cells stay absent. As in Word and PowerPoint, a chart shows only as many categories
+as its longest series has values, and a line, an area or the columns of a shorter
+series end with its last value. Values beyond the category labels are ignored.
 
 ## Dimensions and appearance
 

@@ -1,0 +1,37 @@
+{
+  "package_sha256": "80e8dcebc4bdb0b896f0d52a80d98f1cd3a6d4f06e63c6af905dc8a17059a889",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 36.96,
+          "text": "Before.",
+          "x": 40.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "One break",
+          "x": 40.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "Between.",
+          "x": 40.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "Two breaks",
+          "x": 40.0
+        },
+        {
+          "baseline": 187.92,
+          "text": "After.",
+          "x": 40.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

@@ -121,7 +121,8 @@ and no body; its empty parentheses make it a call:
 ```
 
 The paragraph contains text, a line-break element, and more text. The break
-does not contribute a space on either side.
+does not contribute a space on either side. A break at the end of a paragraph
+begins an empty line.
 
 Markdown can request a hard line break with a backslash immediately followed by
 a source line ending. Two or more ordinary spaces immediately before a line

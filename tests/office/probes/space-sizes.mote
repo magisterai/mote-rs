@@ -1,0 +1,19 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+SPACES OF ANOTHER SIZE: a space that is larger than its text, within, before and behind the words of a line.
+
+One#span(size = pt(22))[ ]two in the first line, whose text runs on so far that a second and a third line of the paragraph follow it, and each of them shows by its distance from the line above how high that line is in Word and in the other outputs.
+
+One#span(size = pt(22), highlight = "#FAFAFF")[ ]two in the first line, whose text runs on so far that a second and a third line of the paragraph follow it, and each of them shows by its distance from the line above how high that line is in Word and in the other outputs.
+
+A line without one, whose text runs on so far that a second line of the paragraph follows it, and shows by its distance how high it is.
+
+Large#span(size = pt(22))[x]letter in the first line, whose text runs on so far that a second and a third line of the paragraph follow it, and each of them shows by its distance from the line above how high that line is.
+
+One#span(size = pt(22))[#tab()]tab in the first line, whose text runs on so far that a second line of the paragraph follows it, and shows by its distance from the line above how high that line is.
+
+One#span(size = pt(22))[ ]kept space in the first line, whose text runs on so far that a second line of the paragraph follows it, and shows by its distance from the line above how high that line is.
+
+#span(size = pt(22))[ x]#span(size = pt(22))[ ]
+
+Last.

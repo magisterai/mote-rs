@@ -1,0 +1,107 @@
+{
+  "package_sha256": "c617d6c1d3b8730254b7a49866a4e45dee2d50e102f988ddbc7e0f3ce7184465",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "SPACES OF ANOTHER SIZE: a space that is larger than its text, within, before and behind the",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "words of a line.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "One two in the first line, whose text runs on so far that a second and a third line of the",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "paragraph follow it, and each of them shows by its distance from the line above how high that",
+          "x": 72.0
+        },
+        {
+          "baseline": 151.2,
+          "text": "line is in W ord and in the other outputs.",
+          "x": 72.0
+        },
+        {
+          "baseline": 174.48,
+          "text": "One two in the first line, whose text runs on so far that a second and a third line of the",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.6,
+          "text": "paragraph follow it, and each of them shows by its distance from the line above how high that",
+          "x": 72.0
+        },
+        {
+          "baseline": 204.96,
+          "text": "line is in W ord and in the other outputs.",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.0,
+          "text": "A line without one, whose text runs on so far that a second line of the paragraph follows it, and",
+          "x": 72.0
+        },
+        {
+          "baseline": 243.36,
+          "text": "shows by its distance how high it is.",
+          "x": 72.0
+        },
+        {
+          "baseline": 277.2,
+          "text": "Largexletter in the first line, whose text runs on so far that a second and a third line of the",
+          "x": 72.0
+        },
+        {
+          "baseline": 296.88,
+          "text": "paragraph follow it, and each of them shows by its distance from the line above how high that",
+          "x": 72.0
+        },
+        {
+          "baseline": 312.0,
+          "text": "line is.",
+          "x": 72.0
+        },
+        {
+          "baseline": 335.28,
+          "text": "One tab in the first line, whose text runs on so far that a second line of the paragraph follows",
+          "x": 72.0
+        },
+        {
+          "baseline": 350.4,
+          "text": "it, and shows by its distance from the line above how high that line is.",
+          "x": 72.0
+        },
+        {
+          "baseline": 384.48,
+          "text": "One kept space in the first line, whose text runs on so far that a second line of the paragraph",
+          "x": 72.0
+        },
+        {
+          "baseline": 403.92,
+          "text": "follows it, and shows by its distance from the line above how high that line is.",
+          "x": 72.0
+        },
+        {
+          "baseline": 438.0,
+          "text": "x",
+          "x": 72.0
+        },
+        {
+          "baseline": 465.6,
+          "text": "Last.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -115,7 +115,10 @@ pub(super) fn content_top(cell: &CellPlan, height: f64, force_top: bool) -> f64 
     }
     let height = height - cell.border_below;
     match property_values::text(&cell.attributes, "vertical_alignment").as_str() {
-        "center" | "middle" => ((height - cell.content_height) / 2.0).max(cell.margins[0]),
+        "center" | "middle" => {
+            let room = height - cell.margins[0] - cell.margins[2] - cell.content_height;
+            cell.margins[0] + (room / 2.0).max(0.0)
+        }
         "bottom" => height - cell.content_height - cell.margins[2],
         _ => cell.margins[0],
     }

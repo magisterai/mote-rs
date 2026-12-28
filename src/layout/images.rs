@@ -78,7 +78,7 @@ impl ImageBlock {
         let after = spacing
             .and_then(|spacing| spacing.get("after"))
             .and_then(style_values::points)
-            .unwrap_or(8.0);
+            .unwrap_or(0.0);
         let border =
             media::object(attributes, "border").and_then(super::drawings::geometry::stroke);
         let link = attributes

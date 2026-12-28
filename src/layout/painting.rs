@@ -471,7 +471,7 @@ impl ParagraphPainting {
             } else {
                 prepared_marker.hanging
             };
-            let slot_left = placement.frame.x - slot_width;
+            let slot_left = horizontal + paragraph.continuation_frame.x - prepared_marker.hanging;
             marker.slot = if marker.kind == ListMarkerKind::Task {
                 [line.x, placement.top, marker.font_size, placement.height]
             } else {

@@ -1,0 +1,15 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff", default_font = "Helvetica")
+
+#section[
+  #box(position = { x = pt(40), y = pt(20), width = pt(700), height = pt(400) })[
+Before.
+
+#paragraph[One break#line_break()]
+
+Between.
+
+#paragraph[Two breaks#line_break()#line_break()]
+
+After.
+  ]
+]

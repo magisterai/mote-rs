@@ -3,6 +3,7 @@ use super::{
     lists::{ListCursor, ListGeometry, ListNumbers},
     numbering::HeadingNumbers,
     paragraphs::plan_resolved_paragraph,
+    placement::item_start,
     resolve_inline, style_values as values,
     tolerances::FIT_TOLERANCE,
 };
@@ -150,6 +151,13 @@ pub(super) fn prepare_content(
                 match super::images::ImageBlock::prepare(element, images, width) {
                     Ok(mut image) => {
                         image.anchors = std::mem::take(&mut builder.pending_anchors);
+                        let plain = styles.plain_paragraph();
+                        if !explicit_before(&element.attributes) {
+                            image.before = plain.spacing_before;
+                        }
+                        if !explicit_spacing(&element.attributes, "after") {
+                            image.after = plain.spacing_after;
+                        }
                         if !in_cell && image.width > width + FIT_TOLERANCE {
                             builder.measurer.warn(super::overflow::picture(element));
                         }
@@ -559,6 +567,11 @@ impl BlockBuilder<'_, '_, '_> {
                         line
                     })
                 };
+                if let Some(marker) = text.as_ref().filter(|_| unit_index == 0) {
+                    let marker_end = style.indent_left - item_geometry.hanging + marker.width;
+                    style.first_line = item_start(&style.tab_stops, marker_end, style.indent_left)
+                        - style.indent_left;
+                }
                 let font_size = if style.text.measurement.size_points > 0.0 {
                     style.text.measurement.size_points
                 } else {

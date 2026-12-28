@@ -112,7 +112,8 @@ does not create a new paragraph. The <code>line_break</code> directive takes no 
 and no body; its empty parentheses make it a call:</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[First line<span class="token-directive">#line_break</span>()Second line]</code></pre></div>
 <p>The paragraph contains text, a line-break element, and more text. The break
-does not contribute a space on either side.</p>
+does not contribute a space on either side. A break at the end of a paragraph
+begins an empty line.</p>
 <p>Markdown can request a hard line break with a backslash immediately followed by
 a source line ending. Two or more ordinary spaces immediately before a line
 ending also request a hard break; those spaces are consumed as syntax. A lone
@@ -283,7 +284,8 @@ and no body; its empty parentheses make it a call:
 ```
 
 The paragraph contains text, a line-break element, and more text. The break
-does not contribute a space on either side.
+does not contribute a space on either side. A break at the end of a paragraph
+begins an empty line.
 
 Markdown can request a hard line break with a backslash immediately followed by
 a source line ending. Two or more ordinary spaces immediately before a line

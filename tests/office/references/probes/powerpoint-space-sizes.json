@@ -1,0 +1,37 @@
+{
+  "package_sha256": "f60e7e80511c7aebd0192890d0cec12c988b2c76318a3ccbe838357cfcea38a8",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 36.96,
+          "text": "One two in the first line, whose text runs on so far that a second line of the paragraph",
+          "x": 40.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "follows it, and shows by its distance how high it is in both.",
+          "x": 40.0
+        },
+        {
+          "baseline": 100.08,
+          "text": "One two in the first line, whose text runs on so far that a second line of the paragraph",
+          "x": 40.0
+        },
+        {
+          "baseline": 127.92,
+          "text": "follows it, and shows by its distance how high it is in both.",
+          "x": 40.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "Last line.",
+          "x": 40.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

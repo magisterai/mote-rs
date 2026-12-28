@@ -87,6 +87,14 @@ impl SystemFontResolver {
                 ][variant_index],
                 None,
             ),
+            "calibri light" => (
+                if matches!(variant, FontVariant::Regular | FontVariant::Bold) {
+                    "calibril.ttf"
+                } else {
+                    "calibrili.ttf"
+                },
+                None,
+            ),
             "verdana" => {
                 let name = [
                     "Verdana.ttf",
@@ -173,6 +181,12 @@ impl FontResolver for SystemFontResolver {
         variant: FontVariant,
     ) -> Result<Option<ResolvedAsset>, String> {
         let family = normalize_family(family);
+        // Word emboldens the light face of Calibri, which has no bold one.
+        let variant = match (family.as_str(), variant) {
+            ("calibri light", FontVariant::Bold) => FontVariant::Regular,
+            ("calibri light", FontVariant::BoldItalic) => FontVariant::Italic,
+            _ => variant,
+        };
         let mut reason = None;
         for path in self.candidates(&family, variant) {
             if !path.is_file() {

@@ -1,0 +1,30 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+DIVIDED ROW WITH AN EMPTY LINE: a cell whose paragraph ends with a line break beside others at the foot of a page.
+
+#paragraph(spacing = { before = pt(0), after = pt(540) })[Room above the table.]
+
+#table(width = pt(400))[
+  #row[
+    #cell[
+      #paragraph(spacing = { after = pt(2) })[Monthly percentage of new registrations with a validated presence in the country of the one who registers it]
+    ]
+    #cell[
+      #paragraph(spacing = { after = pt(2) })[Target:]
+
+      #paragraph(spacing = { after = pt(2) })[Creates#line_break()]
+
+      #paragraph(spacing = { after = pt(2) })[]
+    ]
+    #cell[
+      #paragraph(spacing = { after = pt(2) })[Actual:]
+
+      #paragraph(spacing = { after = pt(2) })[Renews]
+    ]
+  ]
+  #row[
+    #cell[Next row]
+    #cell[Next]
+    #cell[Next]
+  ]
+]

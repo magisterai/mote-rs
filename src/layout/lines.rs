@@ -109,8 +109,10 @@ pub fn plan_text(
             height = 0.0;
             (0.0, 0.0)
         };
+        // A space beside words has no part in the height of a line in Word.
+        let holds_words = options.word_exact_baseline && !wrapped.runs.iter().all(is_space);
         for run in &wrapped.runs {
-            if run.picture.is_some() {
+            if run.picture.is_some() || holds_words && is_space(run) {
                 continue;
             }
             ordinary_size = ordinary_size.max(run.style.full_size());
@@ -491,4 +493,11 @@ fn append_caps(run: &TextRun, text: &str, small: bool, slide: bool, output: &mut
         reductions::reduce_capitals(&mut run.style, slide);
     }
     output.push(run);
+}
+
+fn is_space(run: &TextRun) -> bool {
+    run.picture.is_none()
+        && run.formula.is_none()
+        && run.fixed_advance.is_none()
+        && run.text.chars().all(|letter| matches!(letter, ' ' | '\t'))
 }

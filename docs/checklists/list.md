@@ -94,8 +94,10 @@ inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
 [block tests](../../tests/native_blocks.rs).
 
-Native zero-hanging lists preserve the text origin and allocate measured marker
-space immediately to its left. A native task item, like its Word and PowerPoint
+After its marker, the first line of an item begins at the next tab stop of its
+paragraph, as in Word. The indent of the item is one of these stops, and a marker
+that reaches beyond them all leads to the next multiple of 36 points. The marker
+of a list without a hanging indent therefore stands at the indent itself. A native task item, like its Word and PowerPoint
 outputs, begins its hanging first line with the MS Gothic ballot box glyph, one
 em wide at the resolved font size, and a space; the line takes the height Word
 gives that glyph. A native bullet is the disc of the ArialMT U+2022 glyph, which

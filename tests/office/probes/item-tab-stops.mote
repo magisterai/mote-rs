@@ -1,0 +1,111 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+ITEM TAB STOPS: after its marker an item begins at the next tab stop, be it before or behind its indent.
+
+#style "T0" extends "Normal" (paragraph = { tabs = { { position = pt(20), alignment = "left" } } })
+#style "T1" extends "Normal" (paragraph = { tabs = { { position = pt(31.2), alignment = "left" } } })
+#style "T2" extends "Normal" (paragraph = { tabs = { { position = pt(8), alignment = "left" } } })
+#style "T3" extends "Normal" (paragraph = { tabs = { { position = pt(50), alignment = "left" } } })
+#style "T4" extends "Normal" (paragraph = { tabs = { { position = pt(20), alignment = "left" }, { position = pt(28), alignment = "left" }, { position = pt(31), alignment = "left" } } })
+#style "T5" extends "Normal" (paragraph = { tabs = { { position = pt(30), alignment = "right" } } })
+
+#paragraph[Without a stop of its own:]
+
+- Item runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.
+
+#paragraph[A stop at 20 pt:]
+
+#list[
+  #item[#paragraph "T0"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T0"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A stop at 31.2 pt:]
+
+#list[
+  #item[#paragraph "T1"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T1"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A stop at 8 pt:]
+
+#list[
+  #item[#paragraph "T2"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T2"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A stop at 50 pt:]
+
+#list[
+  #item[#paragraph "T3"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T3"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A stop at 20, 28 and 31 pt:]
+
+#list[
+  #item[#paragraph "T4"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T4"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A stop at 30 pt, aligned right:]
+
+#list[
+  #item[#paragraph "T5"[Bullet runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#ordered_list[
+  #item[#paragraph "T5"[Number runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[A marker wider than its room:]
+
+#ordered_list(start = 1000)[
+  #item[Wide runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]
+]
+
+#ordered_list(start = 1000)[
+  #item[#paragraph "T3"[Wide with a stop at 50 pt runs on over the end of the line, so that the start of its second line shows the indent of the item beside that of the first one.]]
+]
+
+#paragraph[Short items at a stop of 30 pt, aligned right:]
+
+#list[
+  #item[#paragraph "T5"[Short]]
+]
+
+#paragraph[An indent of 54 pt with a room of 36 pt:]
+
+#list(indent = { left = pt(54), hanging = pt(36) })[
+  #item[Short]
+]
+
+#list(indent = { left = pt(54), hanging = pt(36) })[
+  #item[#paragraph "T0"[Short, with a stop at 20 pt]]
+  #item[#paragraph "T1"[Short, with a stop at 31.2 pt]]
+]
+
+#paragraph[No room for the marker:]
+
+#list(indent = { left = pt(36), hanging = pt(0) })[
+  #item[A bullet at the indent]
+]
+
+#ordered_list(indent = { left = pt(40), hanging = pt(0) })[
+  #item[A number at the indent]
+]
