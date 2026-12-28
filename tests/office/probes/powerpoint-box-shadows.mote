@@ -1,0 +1,16 @@
+#document(body = false, page = { size = "16:9" })
+
+#section[
+  #box(position = { x = pt(40), y = pt(30), width = pt(220), height = pt(80) }, fill = "#dbeafe", shadow = { blur = pt(8), distance = pt(6), color = "#000000", opacity = 0.5 })[Box 1]
+  #box(position = { x = pt(350), y = pt(30), width = pt(220), height = pt(80) }, fill = "#ffffff", border = { color = "#64748b", width = pt(2) }, shadow = { blur = pt(8), distance = pt(6), color = "#000000", opacity = 0.5 })[Box 2]
+  #box(position = { x = pt(660), y = pt(30), width = pt(220), height = pt(80) }, border = { color = "#64748b", width = pt(3) }, shadow = { blur = pt(8), distance = pt(6), color = "#000000", opacity = 0.5 })[Box 3]
+  #box(position = { x = pt(40), y = pt(155), width = pt(220), height = pt(80) }, fill = "#dbeafe", shadow = { blur = pt(20), distance = pt(0), color = "#1d4ed8", opacity = 80 })[Box 4]
+  #box(position = { x = pt(350), y = pt(155), width = pt(220), height = pt(80) }, fill = "#ffffff", border = { color = "#64748b", width = pt(2) }, shadow = { blur = pt(20), distance = pt(0), color = "#1d4ed8", opacity = 80 })[Box 5]
+  #box(position = { x = pt(660), y = pt(155), width = pt(220), height = pt(80) }, border = { color = "#64748b", width = pt(3) }, shadow = { blur = pt(20), distance = pt(0), color = "#1d4ed8", opacity = 80 })[Box 6]
+  #box(position = { x = pt(40), y = pt(280), width = pt(220), height = pt(80) }, fill = "#dbeafe", shadow = { blur = pt(0), distance = pt(10), angle = 45, color = "#dc2626" })[Box 7]
+  #box(position = { x = pt(350), y = pt(280), width = pt(220), height = pt(80) }, fill = "#ffffff", border = { color = "#64748b", width = pt(2) }, shadow = { blur = pt(0), distance = pt(10), angle = 45, color = "#dc2626" })[Box 8]
+  #box(position = { x = pt(660), y = pt(280), width = pt(220), height = pt(80) }, border = { color = "#64748b", width = pt(3) }, shadow = { blur = pt(0), distance = pt(10), angle = 45, color = "#dc2626" })[Box 9]
+  #box(position = { x = pt(40), y = pt(405), width = pt(220), height = pt(80) }, fill = "#dbeafe", shadow = { color = "#000000" })[Box 10]
+  #box(position = { x = pt(350), y = pt(405), width = pt(220), height = pt(80) }, fill = "#ffffff", border = { color = "#64748b", width = pt(2) }, shadow = { color = "#000000" })[Box 11]
+  #box(position = { x = pt(660), y = pt(405), width = pt(220), height = pt(80) }, border = { color = "#64748b", width = pt(3) }, shadow = { color = "#000000" })[Box 12]
+]

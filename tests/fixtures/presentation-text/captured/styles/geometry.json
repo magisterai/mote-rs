@@ -267,7 +267,7 @@
         "top": 115,
         "height": 22,
         "x": 36,
-        "width": 226.5625,
+        "width": 244.5,
         "fragments": [
           {
             "advance": 9.0,
@@ -305,25 +305,18 @@
             "x": 144.0
           },
           {
-            "advance": 18.0625,
-            "baseline": 132.0,
-            "size": 17.0,
-            "text": "    ",
-            "x": 180.0
-          },
-          {
             "advance": 40.75,
             "baseline": 132.0,
             "size": 17.0,
             "text": "After ",
-            "x": 198.0625
+            "x": 216.0
           },
           {
             "advance": 23.75,
             "baseline": 132.0,
             "size": 17.0,
             "text": "tab",
-            "x": 238.8125
+            "x": 256.75
           }
         ]
       },

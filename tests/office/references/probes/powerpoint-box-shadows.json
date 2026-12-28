@@ -1,0 +1,72 @@
+{
+  "package_sha256": "4bfe33e6ed20c17c202db5b2b0ff130ab0ded4411f659b39702fca08022f0bc5",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 47.04,
+          "text": "Box 1",
+          "x": 40.0
+        },
+        {
+          "baseline": 47.04,
+          "text": "Box 2",
+          "x": 350.0
+        },
+        {
+          "baseline": 47.04,
+          "text": "Box 3",
+          "x": 660.0
+        },
+        {
+          "baseline": 172.08,
+          "text": "Box 4",
+          "x": 40.0
+        },
+        {
+          "baseline": 172.08,
+          "text": "Box 5",
+          "x": 350.0
+        },
+        {
+          "baseline": 172.08,
+          "text": "Box 6",
+          "x": 660.0
+        },
+        {
+          "baseline": 296.88,
+          "text": "Box 7",
+          "x": 40.0
+        },
+        {
+          "baseline": 296.88,
+          "text": "Box 8",
+          "x": 350.0
+        },
+        {
+          "baseline": 296.88,
+          "text": "Box 9",
+          "x": 660.0
+        },
+        {
+          "baseline": 421.92,
+          "text": "Box 10",
+          "x": 40.0
+        },
+        {
+          "baseline": 421.92,
+          "text": "Box 11",
+          "x": 350.0
+        },
+        {
+          "baseline": 421.92,
+          "text": "Box 12",
+          "x": 660.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

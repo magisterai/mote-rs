@@ -42,7 +42,6 @@ impl Shadow {
                     alpha,
                     ..self.paint.clone()
                 };
-                let edge = self.deviation() * reach(share, 0.0, true);
                 if filled {
                     let mut contours = areas.iter().zip(&outward).filter_map(|(points, sign)| {
                         self.contour(points, *sign, share, border_width / 2.0)
@@ -60,7 +59,7 @@ impl Shadow {
                         .into_iter()
                         .collect::<Vec<_>>();
                 }
-                let width = border_width + 2.0 * edge;
+                let width = self.line_width(border_width, share);
                 let Some(border) = border.filter(|_| width > 0.0) else {
                     return Vec::new();
                 };
@@ -80,6 +79,31 @@ impl Shadow {
                     .collect()
             })
             .collect()
+    }
+
+    /// Returns the width at which a blurred line has the stated share of its
+    /// opacity, or zero for a share that a line so thin has nowhere.
+    fn line_width(&self, width: f64, share: f64) -> f64 {
+        if self.blur == 0.0 {
+            return width;
+        }
+        let half = width / 2.0 / self.deviation();
+        let blurred_line = |distance: f64| {
+            blurred(distance - half, 0.0, true) - blurred(distance + half, 0.0, true)
+        };
+        let (mut near, mut far) = (0.0, half + 6.0);
+        if blurred_line(near) <= share {
+            return 0.0;
+        }
+        for _ in 0..24 {
+            let middle = (near + far) / 2.0;
+            if blurred_line(middle) > share {
+                near = middle;
+            } else {
+                far = middle;
+            }
+        }
+        (near + far) * self.deviation()
     }
 
     fn deviation(&self) -> f64 {
@@ -297,6 +321,23 @@ mod tests {
             assert!((blurred(distance, 0.0, true) - share).abs() < 1e-4);
             assert!((reach(share, 0.0, true) - distance).abs() < 1e-3);
         }
+    }
+
+    #[test]
+    fn a_blurred_line_is_the_fainter_the_thinner_it_is() {
+        let shadow = Shadow {
+            paint: PathPaint {
+                color: "000000".into(),
+                alpha: 255,
+            },
+            offset: [0.0; 2],
+            blur: 3.0,
+        };
+        // A line of two deviations has at most the share within one of them.
+        assert_eq!(shadow.line_width(2.0, 0.69), 0.0);
+        assert!(shadow.line_width(2.0, 0.67) > 0.0);
+        // A wide line is blurred at its edges alone.
+        assert!((shadow.line_width(40.0, 0.5) - 40.0).abs() < 1e-3);
     }
 
     #[test]

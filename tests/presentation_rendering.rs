@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 use std::{fs, path::Path};
 
 #[test]
-fn text_box_shadows_preserve_native_layout_and_report_the_output_limit() {
+fn the_shadow_of_a_text_box_leaves_its_text_in_place() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/presentation-text");
     let source = fs::read_to_string(root.join("shadows.mote")).unwrap();
     let document = mote::compile_with_options(
@@ -26,12 +26,6 @@ fn text_box_shadows_preserve_native_layout_and_report_the_output_limit() {
         shadowed
             .warnings
             .iter()
-            .any(|warning| warning.contains("omit text-box shadows"))
-    );
-    assert!(
-        shadowed
-            .warnings
-            .iter()
             .any(|warning| warning.contains("shadow.enabled"))
     );
 
@@ -44,10 +38,9 @@ fn text_box_shadows_preserve_native_layout_and_report_the_output_limit() {
         }
     }
     let plain = render::plan(&without_shadows, &resolver, None).unwrap();
-    assert_eq!(
-        presentation_capture::projection(&shadowed.output),
-        presentation_capture::projection(&plain.output)
-    );
+    for (shadowed, plain) in shadowed.output.pages.iter().zip(&plain.output.pages) {
+        assert_eq!(shadowed.lines, plain.lines);
+    }
     assert!(
         !plain
             .warnings
@@ -1384,7 +1377,7 @@ fn a_box_governs_the_fit_of_its_image_and_the_text_of_its_paragraphs_and_table()
         assert_eq!(
             warnings,
             [
-                "content[0].slide[0].box[0].image.width has no effect on a slide: the box sets the size of its image"
+                "page[0].content[0].box[0].image.width has no effect on a slide: the box sets the size of its image"
             ]
         );
     }
@@ -1457,14 +1450,50 @@ fn unknown_members_of_effects_and_displacements_warn_and_still_render() {
     .unwrap();
     let package = mote::pptx::emit_with_warnings(&document).unwrap();
     let expected = [
-        "content[0].slide[0].shape.animate[0].to",
-        "content[0].slide[0].shape.animate[1].by.z",
-        "content[0].slide[0].shape.animate[1].from",
-        "content[0].slide[0].shape.animate[2].duration",
-        "content[0].slide[1].group.position.depth",
+        "page[0].content[0].shape.animate[0].to",
+        "page[0].content[0].shape.animate[1].by.z",
+        "page[0].content[0].shape.animate[1].from",
+        "page[0].content[0].shape.animate[2].duration",
+        "page[0].content[1].group.position.depth",
     ]
     .map(|path| format!("{path} is retained without a presentation output effect"));
     assert_eq!(package.warnings, expected);
     let xml = slide_xml(package.bytes);
     assert_eq!(xml.matches("presetID=").count(), 3);
+}
+
+#[test]
+fn a_box_casts_a_shadow_beneath_its_fill() {
+    use mote::layout::PageOperation;
+    let source = |look: &str| {
+        format!(
+            "#document(body = false, page = {{ size = \"16:9\" }})\n#section[\n#box(position = {{ x = pt(20), y = pt(20), width = pt(200), height = pt(80) }}, {look} shadow = {{ blur = pt(6), distance = pt(4), color = \"#000000\" }})[Text]\n]"
+        )
+    };
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let plan = |look: &str| {
+        let document = mote::compile(&source(look)).unwrap();
+        render::plan_with_fonts(&document, &resolver, None, None).unwrap()
+    };
+    let filled = plan("fill = \"#dbeafe\",");
+    assert!(
+        !filled
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("shadow"))
+    );
+    let operations = &filled.output.pages[0].operations;
+    let fill = operations
+        .iter()
+        .position(|operation| matches!(operation, PageOperation::PaintedRectangle { .. }));
+    let shadow = operations
+        .iter()
+        .position(|operation| matches!(operation, PageOperation::Path(_)));
+    assert!(shadow.unwrap() < fill.unwrap());
+    let open = plan("");
+    assert!(
+        open.warnings
+            .iter()
+            .any(|warning| warning.contains("casts a shadow in PowerPoint alone"))
+    );
 }

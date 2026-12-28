@@ -106,7 +106,7 @@ fn plan(
                 &mut deck.warnings,
             )?;
         }
-        let slide_path = format!("content[{index}].slide");
+        let slide_path = format!("page[{index}].content");
         place(
             &slide.element.children,
             &slide_path,
@@ -311,20 +311,38 @@ fn place_object(
     if prepared.bounds[2] <= 0.0 || prepared.bounds[3] <= 0.0 {
         return Ok(());
     }
-    if let Some(shadow) = object(&element.attributes, "shadow")
-        && number(shadow, "opacity") != Some(0.0)
-    {
-        context
-            .warnings
-            .push("native slides omit text-box shadows".into());
-    }
     if prepared.fitted.is_cut_off() {
         context
             .warnings
             .push(overflow::slide_frame_text(element, path));
     }
-    if let Some(rectangle) = rectangle(prepared.bounds, &element.attributes) {
-        page.operations.push(rectangle);
+    if let Some(PageOperation::PaintedRectangle {
+        bounds,
+        fill,
+        stroke,
+    }) = rectangle(prepared.bounds, &element.attributes)
+    {
+        let shadow = super::drawings::geometry::box_shadow(
+            &element.attributes,
+            bounds,
+            fill.is_some(),
+            stroke.as_ref(),
+        );
+        page.operations
+            .extend(shadow.into_iter().map(PageOperation::Path));
+        page.operations.push(PageOperation::PaintedRectangle {
+            bounds,
+            fill,
+            stroke,
+        });
+    }
+    if !element.attributes.contains_key("fill")
+        && super::drawings::geometry::casts_shadow(&element.attributes)
+    {
+        context.warnings.push(format!(
+            "the text of {} casts a shadow in PowerPoint alone, since the box has no fill",
+            overflow::slide_object(element, path)
+        ));
     }
     page.append_content(prepared.fitted.page);
     Ok(())

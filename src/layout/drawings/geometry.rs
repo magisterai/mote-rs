@@ -236,6 +236,24 @@ fn shadow(attributes: &Properties) -> Option<Shadow> {
     })
 }
 
+pub(crate) fn casts_shadow(attributes: &Properties) -> bool {
+    shadow(attributes).is_some()
+}
+
+/// The shadow that a text box with the bounds casts.
+pub(crate) fn box_shadow(
+    attributes: &Properties,
+    [left, top, width, height]: [f64; 4],
+    filled: bool,
+    border: Option<&PathStroke>,
+) -> Vec<PaintedPath> {
+    let (right, bottom) = (left + width, top + height);
+    let corners = vec![[left, top], [right, top], [right, bottom], [left, bottom]];
+    shadow(attributes).map_or_else(Vec::new, |shadow| {
+        shadow.paths(&[(corners, true)], filled, border)
+    })
+}
+
 pub(crate) fn text_rectangle(attributes: &Properties) -> [f64; 4] {
     let bounds = rectangle(attributes);
     if bounds[2] <= 0.0 || bounds[3] <= 0.0 {
