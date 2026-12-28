@@ -35,10 +35,12 @@ pub(super) fn needed(document: &Document) -> Result<BTreeSet<String>, Error> {
     collect(&document.content, &mut names)?;
     for section in &document.sections {
         for (style, story) in [("Header", &section.header), ("Footer", &section.footer)] {
-            if !story.content.is_empty() {
-                names.insert(style.into());
+            for story in story.all() {
+                if !story.content.is_empty() {
+                    names.insert(style.into());
+                }
+                collect(&story.content, &mut names)?;
             }
-            collect(&story.content, &mut names)?;
         }
     }
     for declaration in document.styles.values() {

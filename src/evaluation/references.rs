@@ -11,7 +11,8 @@ pub(super) fn validate(state: &EvaluationState) -> Result<(), Diagnostic> {
     let active_stories: std::collections::BTreeSet<_> = state
         .sections
         .iter()
-        .flat_map(|section| [section.header.declaration_id, section.footer.declaration_id])
+        .flat_map(crate::model::Section::stories)
+        .map(|story| story.declaration_id)
         .collect();
     let active = |location: &&NamedLocation| {
         location

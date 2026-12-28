@@ -18,6 +18,19 @@ pub struct PageGeometry {
     pub column_count: usize,
     pub column_gap: f64,
     pub column_separator: bool,
+    /// What other pages of a section leave to their headers and footers.
+    pub page_margins: PageMargins,
+}
+/// The upper and the lower margin of the pages whose headers and footers are not those
+/// of every other page.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct PageMargins {
+    pub first: Option<[f64; 2]>,
+    pub even: Option<[f64; 2]>,
+    /// The page of the document on which the section begins.
+    pub first_page: usize,
+    /// What a page adds to its place in the document for its number.
+    pub numbering_offset: i64,
 }
 impl Default for PageGeometry {
     fn default() -> Self {
@@ -33,6 +46,7 @@ impl Default for PageGeometry {
             column_count: 1,
             column_gap: DEFAULT_COLUMN_GAP,
             column_separator: false,
+            page_margins: PageMargins::default(),
         }
     }
 }
@@ -91,18 +105,28 @@ impl PageGeometry {
             columns: section.columns.clone(),
             ..Default::default()
         };
-        for (side, kind, story) in [
+        let mut first = [72.0; 2];
+        let mut even = [72.0; 2];
+        for (index, (side, kind, story)) in [
             ("top", "header", &section.header),
             ("bottom", "footer", &section.footer),
-        ] {
+        ]
+        .into_iter()
+        .enumerate()
+        {
             if !document.margin.contains_key(kind)
                 && let Some(distance) = story.properties.get("distance")
             {
                 document.margin.insert(kind.into(), distance.clone());
             }
-            let reserved =
-                distance(&document.margin, kind, 36.0) + distance(&story.properties, "height", 0.0);
-            let margin = distance(&document.margin, side, 72.0).max(reserved);
+            let stated = distance(&document.margin, side, 72.0);
+            let space = distance(&document.margin, kind, 36.0);
+            let reserving = |story: &crate::model::HeaderFooter| {
+                stated.max(space + distance(&story.properties, "height", 0.0))
+            };
+            first[index] = reserving(story.first.as_deref().unwrap_or(story));
+            even[index] = reserving(story.even.as_deref().unwrap_or(story));
+            let margin = reserving(story);
             document.margin.insert(
                 side.into(),
                 crate::model::Value::Length {
@@ -111,7 +135,27 @@ impl PageGeometry {
                 },
             );
         }
-        Self::from_document(&document)
+        let has = |pages: fn(&crate::model::HeaderFooter) -> bool| section.stories().any(pages);
+        Ok(Self {
+            page_margins: PageMargins {
+                first: has(|story| story.first.is_some()).then_some(first),
+                even: has(|story| story.even.is_some()).then_some(even),
+                ..Default::default()
+            },
+            ..Self::from_document(&document)?
+        })
+    }
+    /// The geometry of a page of the document, which its header and its footer decide.
+    pub fn on_page(mut self, page: usize) -> Self {
+        let margins = self.page_margins;
+        let first = margins.first.filter(|_| margins.is_first(page));
+        let even = margins
+            .even
+            .filter(|_| margins.number(page).is_multiple_of(2));
+        if let Some([top, bottom]) = first.or(even) {
+            (self.margin_top, self.margin_bottom) = (top, bottom);
+        }
+        self
     }
     pub fn content_width(&self) -> f64 {
         self.width - self.margin_left - self.margin_right
@@ -155,6 +199,14 @@ impl PageGeometry {
             ));
         }
         Ok(())
+    }
+}
+impl PageMargins {
+    pub fn is_first(&self, page: usize) -> bool {
+        page == self.first_page
+    }
+    pub fn number(&self, page: usize) -> usize {
+        (page as i64 + self.numbering_offset).max(1) as usize
     }
 }
 fn distance(properties: &Properties, name: &str, fallback: f64) -> f64 {

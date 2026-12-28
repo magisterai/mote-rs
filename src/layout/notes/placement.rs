@@ -28,8 +28,11 @@ impl NoteLayout {
     ) {
         for (number, notes) in &self.pages {
             let page = &mut pages[number - 1];
-            let mut top =
-                page.geometry.unwrap_or(geometry).content_bottom() - self.stack_height(notes);
+            let mut top = page
+                .geometry
+                .unwrap_or(geometry.on_page(*number))
+                .content_bottom()
+                - self.stack_height(notes);
             let first = &self.footnotes[notes[0] - 1];
             separator(
                 page,
@@ -99,7 +102,7 @@ impl NoteLayout {
                 let ordinary_bottom = if continuation {
                     self.endnote_continuation_bottom(geometry, cursor.page_number)
                 } else {
-                    geometry.content_bottom()
+                    geometry.on_page(cursor.page_number).content_bottom()
                 };
                 let bottom = pages[cursor.page_number - 1]
                     .note_body_bottom
@@ -107,7 +110,7 @@ impl NoteLayout {
                 if cursor.y + leading + line.height > bottom + FIT_TOLERANCE {
                     let available = self
                         .endnote_continuation_bottom(geometry, cursor.page_number + 1)
-                        - geometry.margin_top
+                        - geometry.on_page(cursor.page_number + 1).margin_top
                         - self.separator_band;
                     if line.height > available + FIT_TOLERANCE {
                         warnings.push(

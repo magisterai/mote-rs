@@ -171,8 +171,9 @@ pub(crate) fn validate(document: &Document) -> Result<(), String> {
         None => layouts.validate_content(&document.content, false)?,
     }
     for section in &document.sections {
-        layouts.validate_content(&section.header.content, false)?;
-        layouts.validate_content(&section.footer.content, false)?;
+        for story in section.stories() {
+            layouts.validate_content(&story.content, false)?;
+        }
     }
     Ok(())
 }

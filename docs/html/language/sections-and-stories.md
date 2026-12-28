@@ -40,7 +40,22 @@ At document level, a declaration supplies the default story for subsequent
 content. Changing a story after content begins starts a new implicit section;
 earlier sections keep their stories. Inside an explicit section, declarations
 replace that section's inherited story. An empty body clears it. These declarations
-produce no body content. Separate first-page or odd/even stories are not defined.
+produce no body content.
+
+`pages` names the pages that show the story:
+
+- `"first"`: the first page. At document level that is the first page of the
+  document, or of the section that follows the declaration, and no later section
+  repeats it. Inside a section it is the first page of that section. A continuous
+  section that begins within a page has no first page of its own.
+- `"even"`: the pages whose displayed number is even. The first page takes precedence.
+- Without the argument, every other page.
+
+A page for which no story is declared shows that of every other page. The three
+stories of a section share the greatest `height` and the first `distance` that they
+state. The body of each page begins below the header of that page. Once a document
+has a story for even pages, a section that numbers its pages anew with the parity of
+the page before it begins after an empty page, as it does in Word.
 
 `#page_number()` is an inline field with no body or positional arguments. Its
 `kind` is `current` (the default) or `total` (the document's physical page count).

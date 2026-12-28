@@ -47,6 +47,23 @@ field, evaluated when the pages are laid out:
 The body starts here.
 ```
 
+The argument `pages` declares a header or a footer for particular pages: `"first"`
+for the first page and `"even"` for those with an even number. An empty body leaves
+the page without one, as a title page usually is:
+
+```mote
+#header[Quarterly report]
+#header(pages = "first")[]
+#footer[#paragraph(alignment = "right")[#page_number()]]
+#footer(pages = "even")[#paragraph(alignment = "left")[#page_number()]]
+
+# Quarterly report
+
+The body starts here.
+```
+
+Within a `#section`, `pages = "first"` means the first page of that section.
+
 A header can hold a whole line of formatted text. The research note on the
 [introduction](../index.md) sets its running header with two character styles and
 a right-aligned tab stop:
@@ -100,10 +117,6 @@ The first page.
 
 The second page.
 ```
-
-> [!NOTE]
-> A document has a single header and footer for all its pages: there are no
-> separate first-page or even-page headers.
 
 ## A section on the same page
 

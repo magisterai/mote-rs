@@ -88,6 +88,10 @@ pub(super) fn write(
             settings = settings.replace("  <w:compat>", &format!(r#"<w:{kind}Pr><w:{kind} w:id="-1"/><w:{kind} w:id="0"/></w:{kind}Pr>  <w:compat>"#));
         }
     }
+    if resources.has_even_pages {
+        let stop = "  <w:defaultTabStop w:val=\"720\"/>\n";
+        settings = settings.replace(stop, &format!("{stop}  <w:evenAndOddHeaders/>\n"));
+    }
     if !font_table.files.is_empty() {
         content_types = content_types.replace(
             "  <Override PartName=\"/word/document.xml\"",

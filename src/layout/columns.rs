@@ -16,6 +16,7 @@ impl ColumnSeparators {
         if !geometry.column_separator || geometry.column_count < 2 {
             return;
         }
+        let geometry = geometry.on_page(cursor.page_number);
         let extent = self
             .extents
             .entry(cursor.page_number)
@@ -28,7 +29,7 @@ impl ColumnSeparators {
             let top = if page_number == self.first_page {
                 self.first_top
             } else {
-                geometry.margin_top
+                geometry.on_page(page_number).margin_top
             };
             if bottom <= top {
                 continue;

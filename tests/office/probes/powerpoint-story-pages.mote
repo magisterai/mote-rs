@@ -1,0 +1,28 @@
+#document(body = false, page = { size = "16:9" })
+#header[Every other slide #page_number()]
+#header(pages = "first")[]
+#header(pages = "even")[Even slide #page_number()]
+#footer[Foot #page_number()]
+#footer(pages = "first")[Foot of the first slide]
+
+# The title slide
+
++++
+
+# The second slide
+
+- With text
+
++++
+
+# The third slide
+
+#section[
+#header(pages = "first")[First of a section]
+
+# The fourth slide
+
++++
+
+# The fifth slide
+]

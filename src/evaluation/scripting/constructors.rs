@@ -163,14 +163,16 @@ fn declaration(
                 "{name} requires one content body"
             )));
         }
-        let properties = crate::evaluation::sections::story_properties(name, named, span)
+        let (pages, properties) = crate::evaluation::sections::story_properties(name, named, span)
             .map_err(mlua::Error::external)?;
         state.set_story(
             name == "header",
+            pages,
             crate::model::HeaderFooter {
                 declaration_id: span.start + 1,
                 properties,
                 content: arguments.flat_map(values::into_content).collect(),
+                ..Default::default()
             },
         );
     } else {

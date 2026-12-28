@@ -9,10 +9,48 @@ use crate::{
 };
 use std::ops::{Deref, DerefMut};
 
+/// The pages of a section that show a header or a footer.
+#[derive(Clone, Copy)]
+pub(super) enum StoryPages {
+    First,
+    Even,
+    Other,
+}
+
+/// The headers or the footers that a section or the document declares.
+#[derive(Default)]
+struct Declared {
+    first: Option<HeaderFooter>,
+    even: Option<HeaderFooter>,
+    other: Option<HeaderFooter>,
+}
+impl Declared {
+    fn set(&mut self, pages: StoryPages, story: HeaderFooter) {
+        let place = match pages {
+            StoryPages::First => &mut self.first,
+            StoryPages::Even => &mut self.even,
+            StoryPages::Other => &mut self.other,
+        };
+        *place = Some(story);
+    }
+
+    /// What a section shows, which leaves the first page of the document to no
+    /// section after it.
+    fn resolve(self, inherited: &mut Self) -> HeaderFooter {
+        let first = inherited.first.take();
+        let other = self.other.or_else(|| inherited.other.clone());
+        let even = self.even.or_else(|| inherited.even.clone());
+        HeaderFooter {
+            first: self.first.or(first).map(Box::new),
+            even: even.map(Box::new),
+            ..other.unwrap_or_default()
+        }
+    }
+}
 #[derive(Default)]
 struct StoryCapture {
-    header: Option<HeaderFooter>,
-    footer: Option<HeaderFooter>,
+    header: Declared,
+    footer: Declared,
 }
 #[derive(Default)]
 pub(super) struct EvaluationState<'resolver> {
@@ -31,8 +69,7 @@ pub(super) struct EvaluationState<'resolver> {
     pub references: Vec<super::references::NamedLocation>,
     pub story_declaration: Option<usize>,
     pub style_references: Vec<(String, Diagnostic)>,
-    default_header: HeaderFooter,
-    default_footer: HeaderFooter,
+    inherited: StoryCapture,
     captures: Vec<StoryCapture>,
     new_implicit_section: bool,
     declared_sections: bool,
@@ -77,8 +114,6 @@ impl EvaluationState<'_> {
                 page: self.document.page.clone(),
                 margin: self.document.margin.clone(),
                 columns: self.document.columns.clone(),
-                header: self.default_header.clone(),
-                footer: self.default_footer.clone(),
                 start: if continuous {
                     "continuous".into()
                 } else {
@@ -88,35 +123,28 @@ impl EvaluationState<'_> {
             });
             self.new_implicit_section = false;
         }
-        self.document
-            .sections
-            .last_mut()
-            .unwrap()
-            .content
-            .extend_from_slice(content);
+        let section = self.document.sections.last_mut().unwrap();
+        // A section without anything to show is left out, and takes no header.
+        let is_empty = !section.content.iter().any(Content::is_meaningful);
+        if is_empty && content.iter().any(Content::is_meaningful) {
+            section.header = Declared::default().resolve(&mut self.inherited.header);
+            section.footer = Declared::default().resolve(&mut self.inherited.footer);
+        }
+        section.content.extend_from_slice(content);
     }
-    pub(super) fn set_story(&mut self, header: bool, story: HeaderFooter) {
+    pub(super) fn set_story(&mut self, header: bool, pages: StoryPages, story: HeaderFooter) {
         self.declared_sections = true;
-        if let Some(capture) = self.captures.last_mut() {
-            *if header {
-                &mut capture.header
-            } else {
-                &mut capture.footer
-            } = Some(story);
+        let is_inherited = self.captures.is_empty();
+        let capture = self.captures.last_mut().unwrap_or(&mut self.inherited);
+        let declared = if header {
+            &mut capture.header
         } else {
-            *if header {
-                &mut self.default_header
-            } else {
-                &mut self.default_footer
-            } = story;
-            if self
-                .document
-                .sections
-                .last()
-                .is_some_and(|section| !section.content.is_empty())
-            {
-                self.new_implicit_section = true;
-            }
+            &mut capture.footer
+        };
+        declared.set(pages, story);
+        let has_content = |section: &Section| !section.content.is_empty();
+        if is_inherited && self.document.sections.last().is_some_and(has_content) {
+            self.new_implicit_section = true;
         }
     }
     pub fn finish(mut self) -> Document {
@@ -128,6 +156,7 @@ impl EvaluationState<'_> {
                 );
             }
             end_sections(&mut self.document);
+            self.document.sections.iter_mut().for_each(share_pages);
         } else {
             self.document.sections.clear();
         }
@@ -181,6 +210,42 @@ fn end_sections(document: &mut Document) {
         .sections
         .retain(|section| section.explicit || section.content.iter().any(Content::is_meaningful));
 }
+/// Word has a first page and even pages for the header and the footer together, and
+/// one height and one distance for all pages of a section.
+fn share_pages(section: &mut Section) {
+    let has_first = section.stories().any(|story| story.first.is_some());
+    let has_even = section.stories().any(|story| story.even.is_some());
+    if !has_first && !has_even {
+        return;
+    }
+    for story in [&mut section.header, &mut section.footer] {
+        let mut other = story.clone();
+        (other.first, other.even) = (None, None);
+        let other = Box::new(other);
+        if has_first {
+            story.first.get_or_insert_with(|| other.clone());
+        }
+        if has_even {
+            story.even.get_or_insert(other);
+        }
+        let stated = |name| {
+            story
+                .all()
+                .filter_map(move |story| story.properties.get(name))
+        };
+        let height = stated("height")
+            .max_by_key(|height| crate::drawings::length_in_drawing_units(Some(height)))
+            .cloned();
+        let distance = stated("distance").next().cloned();
+        for (properties, _) in story.all_mut() {
+            for (name, value) in [("height", &height), ("distance", &distance)] {
+                if let Some(value) = value {
+                    properties.insert(name.into(), value.clone());
+                }
+            }
+        }
+    }
+}
 fn check_body(call: &Call, span: Span) -> Result<(), Diagnostic> {
     if call.bodies.len() != 1
         || call
@@ -203,17 +268,19 @@ pub(super) fn evaluate_story(
 ) -> Result<(), Diagnostic> {
     check_body(call, span)?;
     let arguments = evaluate_named_arguments(&call.arguments, state)?;
-    let properties = story_properties(&call.name, arguments, span)?;
+    let (pages, properties) = story_properties(&call.name, arguments, span)?;
     let previous_story = state.story_declaration.replace(span.start + 1);
     let content = evaluate_body(&call.bodies[0], ContentMode::Block, context, state);
     state.story_declaration = previous_story;
     let content = content?;
     state.set_story(
         call.name == "header",
+        pages,
         HeaderFooter {
             declaration_id: span.start + 1,
             properties,
             content,
+            ..Default::default()
         },
     );
     Ok(())
@@ -222,15 +289,29 @@ pub(super) fn story_properties(
     directive: &str,
     arguments: std::collections::BTreeMap<String, super::expressions::EvaluatedArgument>,
     span: Span,
-) -> Result<Properties, Diagnostic> {
+) -> Result<(StoryPages, Properties), Diagnostic> {
     for (name, argument) in &arguments {
-        if !matches!(name.as_str(), "properties" | "height" | "distance") {
+        if !matches!(
+            name.as_str(),
+            "pages" | "properties" | "height" | "distance"
+        ) {
             return Err(Diagnostic::new(
                 argument.span,
                 format!("unknown {directive} argument {name:?}"),
             ));
         }
     }
+    let pages = match arguments.get("pages") {
+        None => StoryPages::Other,
+        Some(argument) => {
+            let name = format!("{directive} pages");
+            let value = argument.value.clone();
+            match normalize_enum(value, argument.span, &name, &["first", "even"])? {
+                Value::String(pages) if pages == "first" => StoryPages::First,
+                _ => StoryPages::Even,
+            }
+        }
+    };
     let mut properties = arguments
         .get("properties")
         .map(|argument| require_object(argument.value.clone(), argument.span, "properties"))
@@ -244,7 +325,7 @@ pub(super) fn story_properties(
             properties.insert(name.into(), normalize_measure(value, span, name)?);
         }
     }
-    Ok(properties)
+    Ok((pages, properties))
 }
 pub(super) fn evaluate_section(
     call: &Call,
@@ -385,12 +466,8 @@ pub(super) fn evaluate_section(
     state.captures.push(StoryCapture::default());
     let content = evaluate_body(&call.bodies[0], ContentMode::Block, context, state)?;
     let capture = state.captures.pop().unwrap();
-    section.header = capture
-        .header
-        .unwrap_or_else(|| state.default_header.clone());
-    section.footer = capture
-        .footer
-        .unwrap_or_else(|| state.default_footer.clone());
+    section.header = capture.header.resolve(&mut state.inherited.header);
+    section.footer = capture.footer.resolve(&mut state.inherited.footer);
     section.content = content.clone();
     state.document.sections.push(section);
     state.new_implicit_section = true;

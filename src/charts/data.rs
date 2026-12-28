@@ -149,12 +149,9 @@ fn resolve_series(name: String, values: &[Value]) -> Result<Series, Error> {
 pub(crate) fn validate_document(document: &crate::model::Document) -> Result<(), Error> {
     validate_content(&document.content)?;
     for section in &document.sections {
-        for content in [
-            &section.content,
-            &section.header.content,
-            &section.footer.content,
-        ] {
-            validate_content(content)?;
+        validate_content(&section.content)?;
+        for story in section.stories() {
+            validate_content(&story.content)?;
         }
     }
     Ok(())

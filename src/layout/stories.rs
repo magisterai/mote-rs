@@ -11,7 +11,9 @@ use super::{
 use crate::{
     measurement::TextMeasurer,
     media::ImageCatalog,
-    model::{Content, Document, Element, ElementKind, HeaderFooter, Section, Unit, Value},
+    model::{
+        Content, Document, Element, ElementKind, HeaderFooter, Properties, Section, Unit, Value,
+    },
 };
 
 /// The height of the paragraph with which Word closes a story after a table.
@@ -48,9 +50,11 @@ pub(super) fn place(
             continue;
         }
         let geometry = page.geometry.unwrap_or(plan.geometry);
+        let is_first = geometry.page_margins.is_first(index + 1);
         let body = page.operations.len();
         let section = &sections[page.section_index];
         for (is_header, story) in [(true, &section.header), (false, &section.footer)] {
+            let story = story.on_page(is_first, page.page_number);
             let place = (geometry, page.page_number, total);
             let (mut laid, is_whole) = layout.placed(story, is_header, place)?;
             if !is_whole {
@@ -110,8 +114,8 @@ pub(crate) fn places(
     })
 }
 
-fn declared_height(story: &HeaderFooter) -> f64 {
-    let height = story.properties.get("height");
+fn declared_height(properties: &Properties) -> f64 {
+    let height = properties.get("height");
     height.and_then(super::style_values::points).unwrap_or(0.0)
 }
 
@@ -142,17 +146,19 @@ impl StoryLayout<'_, '_, '_> {
                 (&mut section.header, "Header"),
                 (&mut section.footer, "Footer"),
             ] {
-                let height = self.lay_out(&story.content, style_name, place)?.height;
-                if height > declared_height(story) {
-                    // The page geometry holds whole twips, so the height rises to
-                    // the next whole twip lest the last line lose its room.
-                    story.properties.insert(
-                        "height".into(),
-                        Value::Length {
-                            value: (height * 20.0).ceil() / 20.0,
-                            unit: Unit::Point,
-                        },
-                    );
+                for (properties, content) in story.all_mut() {
+                    let height = self.lay_out(content, style_name, place)?.height;
+                    if height > declared_height(properties) {
+                        // The page geometry holds whole twips, so the height rises to
+                        // the next whole twip lest the last line lose its room.
+                        properties.insert(
+                            "height".into(),
+                            Value::Length {
+                                value: (height * 20.0).ceil() / 20.0,
+                                unit: Unit::Point,
+                            },
+                        );
+                    }
                 }
             }
         }
@@ -170,8 +176,9 @@ impl StoryLayout<'_, '_, '_> {
         (0..total)
             .map(|index| {
                 let place = (geometry, first_number(section) + index, total);
-                let footer = self.lay_out(&section.footer.content, "Footer", place)?;
-                Ok(declared_height(&section.footer).max(footer.height))
+                let story = section.footer.on_page(false, place.1);
+                let footer = self.lay_out(&story.content, "Footer", place)?;
+                Ok(declared_height(&story.properties).max(footer.height))
             })
             .collect()
     }

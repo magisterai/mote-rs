@@ -1,0 +1,108 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(5), height = inch(3) }, margin = { top = pt(50), bottom = pt(50), left = pt(50), right = pt(50), header = pt(20), footer = pt(20) })
+#header[Every other page #page_number()]
+#header(pages = "first")[
+First page
+
+It has a second line
+
+and a third
+]
+#header(pages = "even")[
+Even page #page_number()
+
+with a second line
+]
+#footer[Foot #page_number()]
+#footer(pages = "even")[
+Even foot
+
+of two lines
+]
+
+Line 1 of the first section.
+
+Line 2 of the first section.
+
+Line 3 of the first section.
+
+Line 4 of the first section.
+
+Line 5 of the first section.
+
+Line 6 of the first section.
+
+Line 7 of the first section.
+
+Line 8 of the first section.
+
+Line 9 of the first section.
+
+Line 10 of the first section.
+
+Line 11 of the first section.
+
+Line 12 of the first section.
+
+Line 13 of the first section.
+
+Line 14 of the first section.
+
+Line 15 of the first section.
+
+Line 16 of the first section.
+
+Line 17 of the first section.
+
+Line 18 of the first section.
+
+Line 19 of the first section.
+
+Line 20 of the first section.
+
+Line 21 of the first section.
+
+Line 22 of the first section.
+
+#section(properties = { start = "next_page" })[
+Section two, which has no first page of its own.
+
+A line of section two.
+
++++
+
+Its second page.
+]
+
+#section(properties = { start = "next_page" })[
+#header(pages = "first")[]
+
+Section three, whose first page has no header.
+
++++
+
+Its second page.
+]
+
+#section(properties = { start = "continuous" })[
+#header(pages = "first")[First of section four]
+
+Section four begins within a page.
+
++++
+
+The page after the one on which it began.
+
++++
+
+And one more.
+]
+
+#section(properties = { start = "next_page" }, page_numbering = { start = 1 })[
+#header(pages = "first")[First of section five]
+
+Section five numbers its pages anew.
+
++++
+
+Page two of it.
+]

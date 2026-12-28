@@ -95,12 +95,13 @@ pub(super) fn place_blocks(
         // sets at the head of a page.
         let mut after_page_break = std::mem::take(&mut heads_page);
         let above_notes = has_notes(pages, cursor.page_number);
+        let full_height = full_height(geometry, cursor.page_number);
         let kept_height = |leading: f64| {
             kept_blocks_height(
                 &blocks[index..],
                 &kept_with_next[index..],
                 leading,
-                geometry.content_bottom() - geometry.margin_top,
+                full_height,
                 above_notes,
             )
         };
@@ -295,7 +296,7 @@ pub(super) fn place_blocks(
                 if paragraph.style.page_break_before
                     && (cursor.body_started
                         || cursor.column_index > 0
-                        || cursor.y > geometry.margin_top)
+                        || cursor.y > geometry.on_page(cursor.page_number).margin_top)
                 {
                     new_page(cursor, pages, columns, geometry);
                     *pending_spacing = 0.0;
@@ -308,12 +309,8 @@ pub(super) fn place_blocks(
                     paragraph.style.spacing_before
                 };
                 let leading = collapsed_spacing(*pending_spacing, before);
-                let minimum = keep_height(
-                    &blocks[index..],
-                    geometry.content_bottom() - geometry.margin_top,
-                    above_notes,
-                )
-                .max(kept_height(leading));
+                let minimum = keep_height(&blocks[index..], full_height, above_notes)
+                    .max(kept_height(leading));
                 if paragraph
                     .lines
                     .iter()
@@ -361,6 +358,7 @@ pub(super) fn place_blocks(
                         space_after: paragraph.style.spacing_after,
                     },
                     |page_number| {
+                        let geometry = geometry.on_page(page_number);
                         let mut area = FlowArea::from(geometry);
                         area.content_bottom =
                             page_content_bottom(pages, geometry, boundary, page_number);
@@ -447,10 +445,11 @@ fn new_page(
 ) {
     columns.note(cursor, geometry);
     pages.push(TextPage::default());
+    let top = geometry.on_page(pages.len()).margin_top;
     *cursor = FlowCursor {
         page_number: pages.len(),
-        current_top: geometry.margin_top,
-        y: geometry.margin_top,
+        current_top: top,
+        y: top,
         ..Default::default()
     };
 }
@@ -464,7 +463,8 @@ pub(super) fn ensure_space(
 ) {
     // A block that a whole page cannot hold gains nothing by a move from the
     // head of a page, and stays there as it does in Word.
-    let heads_whole_page = cursor.y <= geometry.margin_top + AREA_START_TOLERANCE
+    let top = geometry.on_page(cursor.page_number).margin_top;
+    let heads_whole_page = cursor.y <= top + AREA_START_TOLERANCE
         && boundary.is_none_or(|boundary| boundary.page != cursor.page_number);
     if !heads_whole_page
         && cursor.y + height
@@ -538,6 +538,11 @@ pub(super) fn pass_block(
     cursor.y += height;
     cursor.body_started = true;
     columns.note(cursor, geometry);
+}
+/// The height of the page to which a block moves that its own page cannot hold.
+pub(super) fn full_height(geometry: PageGeometry, page: usize) -> f64 {
+    let next = geometry.on_page(page + 1);
+    next.content_bottom() - next.margin_top
 }
 pub(super) fn next_area(
     cursor: &mut FlowCursor,

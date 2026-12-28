@@ -26,17 +26,16 @@ impl Catalog {
         } else {
             let mut stories = std::collections::BTreeSet::new();
             for section in &document.sections {
-                if section.header.declaration_id == 0
-                    || stories.insert(section.header.declaration_id)
-                {
-                    catalog.scan_flow(&section.header.content);
-                }
+                let mut scan = |catalog: &mut Self, story: &crate::model::HeaderFooter| {
+                    for story in story.all() {
+                        if story.declaration_id == 0 || stories.insert(story.declaration_id) {
+                            catalog.scan_flow(&story.content);
+                        }
+                    }
+                };
+                scan(&mut catalog, &section.header);
                 catalog.scan_flow(&section.content);
-                if section.footer.declaration_id == 0
-                    || stories.insert(section.footer.declaration_id)
-                {
-                    catalog.scan_flow(&section.footer.content);
-                }
+                scan(&mut catalog, &section.footer);
             }
         }
         catalog

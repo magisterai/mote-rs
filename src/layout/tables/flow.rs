@@ -3,7 +3,8 @@ use super::super::{
     TextPage,
     columns::ColumnSeparators,
     document::{
-        LeadingSpace, ensure_space, next_area, page_content_bottom, pass_block, place_leading,
+        LeadingSpace, ensure_space, full_height, next_area, page_content_bottom, pass_block,
+        place_leading,
     },
     drawings::Drawing,
     painting::ParagraphPainting,
@@ -75,7 +76,7 @@ pub(in crate::layout) fn place(
             );
         }
         available.push(
-            (geometry.content_bottom() - geometry.margin_top - headers.height - border - closing)
+            (full_height(geometry, cursor.page_number) - headers.height - border - closing)
                 .max(0.0),
         );
         if let Some(slices) = pagination::plan(table, start, end, headers.count, &available) {
@@ -150,8 +151,7 @@ pub(in crate::layout) fn place(
                 pass_block(cursor, columns, geometry, slice.height);
             }
         } else {
-            let oversized =
-                height > geometry.content_bottom() - geometry.margin_top + FIT_TOLERANCE;
+            let oversized = height > full_height(geometry, cursor.page_number) + FIT_TOLERANCE;
             let degrade_rowspans = oversized && end > start + 1;
             if degrade_rowspans {
                 warnings.push(format!("table row group {} exceeds a complete frame and has no safe continuation; rowspans are reduced to individual rows and content may be clipped", start + 1));

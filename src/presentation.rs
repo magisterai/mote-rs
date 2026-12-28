@@ -113,7 +113,7 @@ impl Deck {
             let geometry = crate::layout::PageGeometry::from_section(part)
                 .map_err(|error| error.to_string())?;
             for (is_header, story) in [(true, &part.header), (false, &part.footer)] {
-                let mut story = story.clone();
+                let mut story = story.on_page(false, index + 1).clone();
                 let place = (geometry, index + 1, total);
                 simplified::simplify(&mut story.content, &anchors, &mut warnings);
                 crate::containment::contain_story(&mut story.content, &mut warnings);

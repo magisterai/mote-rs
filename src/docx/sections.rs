@@ -65,11 +65,15 @@ pub(super) fn write(
         return Ok(body);
     }
     let mut body = String::new();
-    let mut previous_header = false;
-    let mut previous_footer = false;
+    // Which of the stories for the several pages the section before has.
+    let mut written_headers = [false; 3];
+    let mut written_footers = [false; 3];
     let sections = planned
         .as_ref()
         .map_or(&document.sections[..], |planned| planned.parts);
+    let mut stories = sections.iter().flat_map(Section::stories);
+    let has_even_pages = stories.any(|story| story.even.is_some());
+    state.resources.has_even_pages = has_even_pages;
     for (index, section) in sections.iter().enumerate() {
         // The one paragraph of a page without a body anchors its objects.
         let mut anchors = String::new();
@@ -92,27 +96,38 @@ pub(super) fn write(
             body.push_str(&write_blocks(&section.content, styles, state)?);
         }
         let mut prefix = String::new();
-        let mut has_background = false;
-        for (kind, story, previous) in [
-            ("header", &section.header, previous_header),
-            ("footer", &section.footer, previous_footer),
+        let is_titled = section.stories().any(|story| story.first.is_some());
+        for (kind, story, written) in [
+            ("header", &section.header, &mut written_headers),
+            ("footer", &section.footer, &mut written_footers),
         ] {
             let background =
                 behind.filter(|(page, _)| kind == "header" && page.background.is_stated());
-            has_background |= background.is_some();
-            if !story.content.is_empty() || previous || background.is_some() {
+            // A section inherits what it leaves out from the section before it.
+            for (index, (pages, story)) in [
+                ("default", Some(story)),
+                ("first", is_titled.then(|| story.on_page(true, 1))),
+                ("even", has_even_pages.then(|| story.on_page(false, 2))),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let Some(story) = story else { continue };
+                let has_own = !story.content.is_empty() || background.is_some();
+                if !has_own && !written[index] {
+                    continue;
+                }
+                written[index] = has_own;
                 let background = |state: &mut DocumentState| match background {
                     Some((page, pages)) => pages.background(page, document, measurer, state),
                     None => Ok(String::new()),
                 };
                 let relationship = write_story(kind, story, background, styles, state)?;
                 prefix.push_str(&format!(
-                    r#"<w:{kind}Reference w:type="default" r:id="{relationship}"/>"#
+                    r#"<w:{kind}Reference w:type="{pages}" r:id="{relationship}"/>"#
                 ));
             }
         }
-        previous_header = !section.header.content.is_empty() || has_background;
-        previous_footer = !section.footer.content.is_empty();
         if !section.start.is_empty() {
             let start = match section.start.as_str() {
                 "continuous" => "continuous",
@@ -132,7 +147,8 @@ pub(super) fn write(
             values::vertical_alignment(&alignment, "section")
         }
         .map(|alignment| format!(r#"<w:vAlign w:val="{alignment}"/>"#))
-        .unwrap_or_default();
+        .unwrap_or_default()
+            + if is_titled { "<w:titlePg/>" } else { "" };
         let properties = configuration::section_geometry(&geometry, &prefix, &numbering, &suffix)?;
         if section.body == Some(false) {
             let is_last = index + 1 == sections.len();

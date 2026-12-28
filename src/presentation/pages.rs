@@ -50,6 +50,14 @@ pub(crate) fn parts(document: &Document) -> Option<Vec<Section>> {
             if index > 0 {
                 part.page_numbering = Properties::new();
             }
+            // Each page is a section of its own, and only the first of them is the
+            // first page of the section.
+            for story in [&mut part.header, &mut part.footer] {
+                let first = story.first.take().filter(|_| index == 0);
+                if let Some(first) = first {
+                    *story = *first;
+                }
+            }
             parts.push(part);
         }
     }

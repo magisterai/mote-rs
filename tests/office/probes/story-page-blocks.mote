@@ -1,0 +1,169 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(5), height = inch(3.4) }, margin = { top = pt(50), bottom = pt(50), left = pt(50), right = pt(50), header = pt(20), footer = pt(20) })
+#header[Every other page]
+#header(pages = "first")[
+First page
+
+of three
+
+lines
+]
+#footer(pages = "even")[
+Even foot
+
+of three
+
+lines
+]
+
+Before the table.
+
+| Name | Text |
+|---|---|
+| Row 1 | Text of row 1 |
+| Row 2 | Text of row 2 |
+| Row 3 | Text of row 3 |
+| Row 4 | Text of row 4 |
+| Row 5 | Text of row 5 |
+| Row 6 | Text of row 6 |
+| Row 7 | Text of row 7 |
+| Row 8 | Text of row 8 |
+| Row 9 | Text of row 9 |
+| Row 10 | Text of row 10 |
+| Row 11 | Text of row 11 |
+| Row 12 | Text of row 12 |
+| Row 13 | Text of row 13 |
+| Row 14 | Text of row 14 |
+| Row 15 | Text of row 15 |
+| Row 16 | Text of row 16 |
+| Row 17 | Text of row 17 |
+| Row 18 | Text of row 18 |
+| Row 19 | Text of row 19 |
+| Row 20 | Text of row 20 |
+| Row 21 | Text of row 21 |
+| Row 22 | Text of row 22 |
+| Row 23 | Text of row 23 |
+| Row 24 | Text of row 24 |
+| Row 25 | Text of row 25 |
+| Row 26 | Text of row 26 |
+| Row 27 | Text of row 27 |
+| Row 28 | Text of row 28 |
+| Row 29 | Text of row 29 |
+| Row 30 | Text of row 30 |
+
+After the table.
+
+More text 1.
+
+More text 2.
+
+### A heading
+
+kept with its paragraph, which takes more than one line so that the rule for widows and orphans has something to decide at the foot of a page.
+
+Notes 1.
+
+Notes 2.
+
+Notes 3.
+
+Text with a note.#footnote[A note at the foot of an even or an odd page.]
+
+Filling 1.
+
+Filling 2.
+
+Filling 3.
+
+Filling 4.
+
+Another.#footnote[A second note.]
+
+End 1.
+
+End 2.
+
+End 3.
+
+#section(columns = { count = 2, separator = true }, properties = { start = "next_page" })[
+#header(pages = "first")[
+First page of the columns
+
+with a second
+
+and a third line
+]
+
+Column line 1.
+
+Column line 2.
+
+Column line 3.
+
+Column line 4.
+
+Column line 5.
+
+Column line 6.
+
+Column line 7.
+
+Column line 8.
+
+Column line 9.
+
+Column line 10.
+
+Column line 11.
+
+Column line 12.
+
+Column line 13.
+
+Column line 14.
+
+Column line 15.
+
+Column line 16.
+
+Column line 17.
+
+Column line 18.
+
+Column line 19.
+
+Column line 20.
+
+Column line 21.
+
+Column line 22.
+
+Column line 23.
+
+Column line 24.
+
+Column line 25.
+
+Column line 26.
+
+Column line 27.
+
+Column line 28.
+
+Column line 29.
+
+Column line 30.
+
+Column line 31.
+
+Column line 32.
+
+Column line 33.
+
+Column line 34.
+
+Column line 35.
+
+Column line 36.
+]
+
+The end of the document.

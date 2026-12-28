@@ -1,0 +1,434 @@
+{
+  "package_sha256": "f18cde64e744cda27e289083da21e0b754f8bcdfa02e024889aae9d84e166221",
+  "pages": [
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "First page",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "It has a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "and a third",
+          "x": 49.92
+        },
+        {
+          "baseline": 76.08,
+          "text": "Line 1 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 99.36,
+          "text": "Line 2 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 122.4,
+          "text": "Line 3 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 145.68,
+          "text": "Line 4 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 1",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Even page 2",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "Line 5 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 84.24,
+          "text": "Line 6 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.28,
+          "text": "Line 7 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.56,
+          "text": "Line 8 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 153.6,
+          "text": "Line 9 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.16,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "of two lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page 3",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Line 10 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Line 11 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "Line 12 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.08,
+          "text": "Line 13 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 153.36,
+          "text": "Line 14 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 3",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Even page 4",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "Line 15 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 84.24,
+          "text": "Line 16 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.28,
+          "text": "Line 17 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.56,
+          "text": "Line 18 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 153.6,
+          "text": "Line 19 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.16,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "of two lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page 5",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Line 20 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Line 21 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "Line 22 of the first section.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 5",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Even page 6",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "Section two, which has no first page of its own.",
+          "x": 49.92
+        },
+        {
+          "baseline": 84.24,
+          "text": "A line of section two.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.16,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "of two lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page 7",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Its second page.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 7",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 60.48,
+          "text": "Section three, whose first page has no header.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 8",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page 9",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Its second page.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Section four begins within a page.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 9",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Even page 10",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "The page after the one on which it began.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.16,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "of two lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page 11",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "And one more.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 11",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "First of section five",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Section five numbers its pages anew.",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "Foot 1",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 216.0,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Even page 2",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second line",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "Page two of it.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.16,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 191.28,
+          "text": "of two lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

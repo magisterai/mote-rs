@@ -54,8 +54,9 @@ impl ImageCatalog {
             if section.body != Some(false) {
                 catalog.collect(&section.content, &resolver, source_name);
             }
-            catalog.collect(&section.header.content, &resolver, source_name);
-            catalog.collect(&section.footer.content, &resolver, source_name);
+            for story in section.stories() {
+                catalog.collect(&story.content, &resolver, source_name);
+            }
         }
         catalog
     }
@@ -68,7 +69,7 @@ impl ImageCatalog {
         let resolver = CachingAssetResolver::new(resolver);
         let mut catalog = Self::default();
         for section in sections {
-            for story in [&section.header, &section.footer] {
+            for story in section.stories() {
                 catalog.collect(&story.content, &resolver, source_name);
                 catalog.prepare_all(&story.content);
             }

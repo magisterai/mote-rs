@@ -1375,6 +1375,23 @@ field, evaluated when the pages are laid out:
 The body starts here.
 ```
 
+The argument `pages` declares a header or a footer for particular pages: `"first"`
+for the first page and `"even"` for those with an even number. An empty body leaves
+the page without one, as a title page usually is:
+
+```mote
+#header[Quarterly report]
+#header(pages = "first")[]
+#footer[#paragraph(alignment = "right")[#page_number()]]
+#footer(pages = "even")[#paragraph(alignment = "left")[#page_number()]]
+
+# Quarterly report
+
+The body starts here.
+```
+
+Within a `#section`, `pages = "first"` means the first page of that section.
+
 A header can hold a whole line of formatted text. The research note on the
 [introduction](../index.md) sets its running header with two character styles and
 a right-aligned tab stop:
@@ -1428,10 +1445,6 @@ The first page.
 
 The second page.
 ```
-
-> [!NOTE]
-> A document has a single header and footer for all its pages: there are no
-> separate first-page or even-page headers.
 
 ## A section on the same page
 
@@ -3309,6 +3322,20 @@ The field `#page_number()` displays the current page, and
 `#page_number(kind = "total")` the number of pages. A field is evaluated at
 layout, so the numbers remain correct when the text reflows.
 
+## Particular pages
+
+The `pages` argument declares a header or a footer for particular pages. The value
+`"first"` stands for the first page of the document or, within a section, of that
+section; `"even"` stands for the pages with an even number. The first page takes
+precedence, and a declaration without the argument covers every other page.
+
+```mote
+#header[Quarterly report]
+#header(pages = "first")[]
+#footer[Page #page_number()]
+#footer(pages = "even")[#page_number() · Quarterly report]
+```
+
 ## Spacing
 
 - The `distance` argument is the distance from the page edge to the header or
@@ -3356,11 +3383,9 @@ the break falls.
 
 ## Limits
 
-- A document has no separate first-page, odd-page or even-page headers.
 - The PDF and PNG output displays page numbers in decimal; a `format` string takes
   effect only in DOCX.
-- A table or image in a header becomes plain text in PDF and PNG output, and a
-  chart is omitted. Headers and footers are therefore best kept to text.
+- A table in the header or the footer of a slide becomes text in PPTX.
 - Text that exceeds the reserved space is cut, with a warning.
 
 
@@ -7332,7 +7357,22 @@ At document level, a declaration supplies the default story for subsequent
 content. Changing a story after content begins starts a new implicit section;
 earlier sections keep their stories. Inside an explicit section, declarations
 replace that section's inherited story. An empty body clears it. These declarations
-produce no body content. Separate first-page or odd/even stories are not defined.
+produce no body content.
+
+`pages` names the pages that show the story:
+
+- `"first"`: the first page. At document level that is the first page of the
+  document, or of the section that follows the declaration, and no later section
+  repeats it. Inside a section it is the first page of that section. A continuous
+  section that begins within a page has no first page of its own.
+- `"even"`: the pages whose displayed number is even. The first page takes precedence.
+- Without the argument, every other page.
+
+A page for which no story is declared shows that of every other page. The three
+stories of a section share the greatest `height` and the first `distance` that they
+state. The body of each page begins below the header of that page. Once a document
+has a story for even pages, a section that numbers its pages anew with the parity of
+the page before it begins after an empty page, as it does in Word.
 
 `#page_number()` is an inline field with no body or positional arguments. Its
 `kind` is `current` (the default) or `total` (the document's physical page count).

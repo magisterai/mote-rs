@@ -30,6 +30,7 @@ pub(super) fn content_bottom(
     boundary: Option<FlowBoundary>,
     page: usize,
 ) -> f64 {
+    let geometry = geometry.on_page(page);
     boundary
         .filter(|boundary| boundary.page == page)
         .map(|boundary| boundary.bottom.min(geometry.content_bottom()))
@@ -138,11 +139,8 @@ pub(super) fn plan(
             // The page is planned already.
             section.content.clear();
         }
-        for content in [
-            &mut section.content,
-            &mut section.header.content,
-            &mut section.footer.content,
-        ] {
+        remove_paragraph_run_attributes(&mut section.content);
+        for content in section.story_contents_mut() {
             remove_paragraph_run_attributes(content);
         }
     }
@@ -266,13 +264,13 @@ impl SectionBlocks<'_> {
         let top = if page == start.cursor.page_number {
             start.cursor.current_top
         } else {
-            self.geometry.margin_top
+            self.geometry.on_page(page).margin_top
         };
         let bottom = placement.pages[page - 1]
             .note_body_bottom
             .filter(|_| page == start.cursor.page_number)
-            .map_or(self.geometry.content_bottom(), |bottom| {
-                bottom.min(self.geometry.content_bottom())
+            .map_or(self.geometry.on_page(page).content_bottom(), |bottom| {
+                bottom.min(self.geometry.on_page(page).content_bottom())
             });
         let maximum = bottom - top;
         let height = (end.column_index as f64 * maximum + end.y - top + *placement.pending_spacing)
@@ -350,13 +348,16 @@ fn plan_pass(
     let mut field_offsets = BTreeMap::new();
     let mut planned = planned.pages.iter();
     let last_text = sections.iter().rposition(has_body);
+    let mut every_story = sections.iter().flat_map(Section::stories);
+    let has_even_pages = every_story.any(|story| story.even.is_some());
     for (section_index, section) in sections.iter().enumerate() {
-        let geometry = PageGeometry::from_section(section)?;
+        let mut geometry = PageGeometry::from_section(section)?;
         let mut restart =
             crate::properties::number(&section.page_numbering, "start").or_else(|| {
                 crate::properties::boolean(&section.page_numbering, "restart").then_some(1.0)
             });
         if !has_body(section) {
+            separate_sides(&mut pages, restart, has_even_pages);
             if let Some(number) = restart {
                 numbering_offset = number as i64 - (pages.len() as i64 + 1);
             }
@@ -378,6 +379,15 @@ fn plan_pass(
             || section.start != "continuous" && !next_column
             || !same_page(geometry, previous_geometry)
             || !next_column && cursor.y >= geometry.content_bottom();
+        if !new_page {
+            // The page has the header and the footer of the section before.
+            let previous = previous_geometry.on_page(cursor.page_number);
+            let margins = &mut geometry.page_margins;
+            if *margins != Default::default() || previous.page_margins != Default::default() {
+                margins.first = Some([previous.margin_top, previous.margin_bottom]);
+                margins.first_page = cursor.page_number;
+            }
+        }
         if new_page {
             let number = restart.map_or(pages.len() as i64 + 1 + numbering_offset, |number| {
                 number as i64
@@ -395,7 +405,14 @@ fn plan_pass(
                     });
                 }
             }
+            separate_sides(&mut pages, restart, has_even_pages);
             pages.push(TextPage::default());
+            geometry.page_margins.first_page = pages.len();
+            if let Some(number) = restart {
+                numbering_offset = number as i64 - pages.len() as i64;
+            }
+            geometry.page_margins.numbering_offset = numbering_offset;
+            let top = geometry.on_page(pages.len()).margin_top;
             // An empty paragraph ends a section in Word, or one without a height
             // after a table. The space before the first block of the next section
             // collapses with the space after it, and loses it.
@@ -409,8 +426,8 @@ fn plan_pass(
             };
             cursor = FlowCursor {
                 page_number: pages.len(),
-                current_top: geometry.margin_top,
-                y: geometry.margin_top - pending_spacing,
+                current_top: top,
+                y: top - pending_spacing,
                 ..Default::default()
             };
         } else if next_column {
@@ -422,12 +439,14 @@ fn plan_pass(
             // after the preceding paragraph, with which the space before the
             // first block of the section collapses.
             cursor.column_index = 0;
-            cursor.current_top = (cursor.y + pending_spacing).max(geometry.margin_top);
+            let top = geometry.on_page(cursor.page_number).margin_top;
+            cursor.current_top = (cursor.y + pending_spacing).max(top);
             cursor.y = cursor.current_top - pending_spacing;
         }
         if let Some(number) = restart {
             numbering_offset = number as i64 - cursor.page_number as i64;
         }
+        geometry.page_margins.numbering_offset = numbering_offset;
         let first_page = pages.len();
         let first_field = next_field;
         let mut content = section.content.clone();
@@ -499,7 +518,7 @@ fn plan_pass(
         }
         for (page_index, page) in pages.iter_mut().enumerate() {
             if page.geometry.is_none() {
-                page.geometry = Some(geometry);
+                page.geometry = Some(geometry.on_page(page_index + 1));
                 page.section_index = section_index;
                 page.page_number = (page_index as i64 + 1 + numbering_offset).max(1) as usize;
             }
@@ -557,6 +576,22 @@ fn has_parity(number: i64, start: &str) -> bool {
         "odd_page" => number % 2 != 0,
         "even_page" => number % 2 == 0,
         _ => true,
+    }
+}
+/// Leaves a page empty where a section numbers its pages anew with the parity of the
+/// page before, as Word does once even pages have their own header or footer.
+fn separate_sides(pages: &mut Vec<TextPage>, restart: Option<f64>, has_even_pages: bool) {
+    let (Some(number), Some(last)) = (restart, pages.last()) else {
+        return;
+    };
+    if has_even_pages && (number as usize).is_multiple_of(2) == last.page_number.is_multiple_of(2) {
+        pages.push(TextPage {
+            geometry: last.geometry,
+            section_index: last.section_index,
+            page_number: last.page_number + 1,
+            is_left_empty: true,
+            ..Default::default()
+        });
     }
 }
 fn has_body(section: &Section) -> bool {

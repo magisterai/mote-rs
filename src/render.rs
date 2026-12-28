@@ -88,8 +88,9 @@ pub fn plan_with_fonts(
         if section.body != Some(false) {
             images.prepare_all(&section.content);
         }
-        images.prepare_all(&section.header.content);
-        images.prepare_all(&section.footer.content);
+        for story in section.stories() {
+            images.prepare_all(&story.content);
+        }
     }
     // A page without a body that states its number is planned again once the
     // text before it has made its pages.

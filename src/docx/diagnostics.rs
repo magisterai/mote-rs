@@ -99,8 +99,9 @@ pub(super) fn collect(document: &Document) -> Vec<String> {
     } else {
         for section in &document.sections {
             visit(&section.content, 0, false, &mut warnings);
-            visit(&section.header.content, 0, false, &mut warnings);
-            visit(&section.footer.content, 0, false, &mut warnings);
+            for story in section.stories() {
+                visit(&story.content, 0, false, &mut warnings);
+            }
         }
     }
     for style in document.styles.values() {

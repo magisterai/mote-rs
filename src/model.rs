@@ -199,6 +199,44 @@ pub struct HeaderFooter {
     pub declaration_id: usize,
     pub properties: Properties,
     pub content: Vec<Content>,
+    /// What the first page of the section shows in its place.
+    pub first: Option<Box<HeaderFooter>>,
+    /// What the pages with an even number show in its place.
+    pub even: Option<Box<HeaderFooter>>,
+}
+
+impl HeaderFooter {
+    /// What a page shows, which is the first of its section or has the number.
+    pub fn on_page(&self, is_first: bool, number: usize) -> &Self {
+        let first = self.first.as_deref().filter(|_| is_first);
+        let even = self.even.as_deref().filter(|_| number.is_multiple_of(2));
+        first.or(even).unwrap_or(self)
+    }
+
+    /// What the several pages show.
+    pub fn all(&self) -> impl Iterator<Item = &Self> {
+        let others = [self.first.as_deref(), self.even.as_deref()];
+        std::iter::once(self).chain(others.into_iter().flatten())
+    }
+
+    pub fn all_mut(&mut self) -> impl Iterator<Item = (&mut Properties, &mut Vec<Content>)> {
+        let others = [self.first.as_deref_mut(), self.even.as_deref_mut()];
+        let others = others.into_iter().flatten();
+        std::iter::once((&mut self.properties, &mut self.content))
+            .chain(others.map(|other| (&mut other.properties, &mut other.content)))
+    }
+}
+
+impl Section {
+    /// The headers and the footers of all pages.
+    pub fn stories(&self) -> impl Iterator<Item = &HeaderFooter> {
+        self.header.all().chain(self.footer.all())
+    }
+
+    pub fn story_contents_mut(&mut self) -> impl Iterator<Item = &mut Vec<Content>> {
+        let stories = self.header.all_mut().chain(self.footer.all_mut());
+        stories.map(|(_, content)| content)
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]

@@ -67,6 +67,7 @@ fn plan(
         column_count: 1,
         column_gap: 0.0,
         column_separator: false,
+        page_margins: Default::default(),
     };
     let mut pages = Vec::new();
     for (index, slide) in deck.slides.iter().enumerate() {

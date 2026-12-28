@@ -48,10 +48,14 @@
     "images": 1
   },
   "agents-references-headers-and-footers-2": {
+    "digest": "1dfefe4cc46ed572e0100615dea000720740d10ac576ad905bed3c887dce0fb4",
+    "images": 0
+  },
+  "agents-references-headers-and-footers-3": {
     "digest": "244bb720d875c5691625fee6f12c49d94746a2d064a4293c06c5406826f4def0",
     "images": 1
   },
-  "agents-references-headers-and-footers-3": {
+  "agents-references-headers-and-footers-4": {
     "digest": "fbfc62b56fbfd0c77bf7c77d87d290dc2b47e2475aadb30798b9eb8f4b791db7",
     "images": 2
   },
@@ -460,6 +464,10 @@
     "images": 1
   },
   "guides-pages-10": {
+    "digest": "5ffa8bd64d412d469870ddd7ff009e69710a8d58cc90d56942c03de5dfd5800f",
+    "images": 2
+  },
+  "guides-pages-11": {
     "digest": "b3bcf78feff4d8fff48863d48363ec0254ead58f2b4923d502a05696809b411b",
     "images": 1
   },
@@ -472,27 +480,27 @@
     "images": 1
   },
   "guides-pages-4": {
-    "digest": "d111f4ae28475d577d6ad32ff1f59ddea6624ec14a45f6834e5f3e1fe53a9488",
+    "digest": "4e3a2cb7ba2ae922e911c220495da1d2420deee80ab5382a09ff5dfac7a6347c",
     "images": 1
   },
   "guides-pages-5": {
+    "digest": "d111f4ae28475d577d6ad32ff1f59ddea6624ec14a45f6834e5f3e1fe53a9488",
+    "images": 1
+  },
+  "guides-pages-6": {
     "digest": "589057e442732d8235ef85b8e2c1b388c457aa6dcea5ac9929acec2bc938af74",
     "images": 3
   },
-  "guides-pages-6": {
+  "guides-pages-7": {
     "digest": "20bce593148f928c607079d9e2efa011dc73ca9863e6d711ede39db378a6cf9c",
     "images": 2
   },
-  "guides-pages-7": {
+  "guides-pages-8": {
     "digest": "47052c7a451e77d023a7f8aa12b5b92b2053ce2ff9d3b6627ffbdebd306b9899",
     "images": 1
   },
-  "guides-pages-8": {
-    "digest": "62945191d5eca513f391fff7982df34d4f3894090068ae1abbc7275167854dfe",
-    "images": 2
-  },
   "guides-pages-9": {
-    "digest": "5ffa8bd64d412d469870ddd7ff009e69710a8d58cc90d56942c03de5dfd5800f",
+    "digest": "62945191d5eca513f391fff7982df34d4f3894090068ae1abbc7275167854dfe",
     "images": 2
   },
   "guides-shapes-1": {

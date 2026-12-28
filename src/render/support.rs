@@ -163,13 +163,15 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
         }
         for (kind, story) in [("header", &section.header), ("footer", &section.footer)] {
             let path = format!("{path}.{kind}");
-            unknown(
-                &story.properties,
-                &["height", "distance"],
-                &path,
-                &mut warnings,
-            );
-            content(&story.content, &path, false, false, false, &mut warnings);
+            for story in story.all() {
+                unknown(
+                    &story.properties,
+                    &["height", "distance"],
+                    &path,
+                    &mut warnings,
+                );
+                content(&story.content, &path, false, false, false, &mut warnings);
+            }
         }
     }
     warnings

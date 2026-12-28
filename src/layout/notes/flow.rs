@@ -43,7 +43,7 @@ impl NoteLayout {
         let foot = |pages: &[TextPage], page_number: usize| {
             pages[page_number - 1]
                 .geometry
-                .unwrap_or(geometry)
+                .unwrap_or(geometry.on_page(page_number))
                 .content_bottom()
         };
         let paragraph = &prepared.text;
@@ -143,7 +143,8 @@ impl NoteLayout {
                     }
                     let bottom = self.body_bottom(&candidate, foot(pages, cursor.page_number));
                     let fits = cursor.y + height_above_notes <= bottom + FIT_TOLERANCE;
-                    let fresh = cursor.y <= geometry.margin_top + AREA_START_TOLERANCE;
+                    let top = geometry.on_page(cursor.page_number).margin_top;
+                    let fresh = cursor.y <= top + AREA_START_TOLERANCE;
                     if fits || fresh || attempt == 1 {
                         if !fits {
                             warnings.push("native oversized footnote exceeds its page-bottom reservation on a fresh page".into());

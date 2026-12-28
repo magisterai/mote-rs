@@ -91,7 +91,9 @@ pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<Str
     let root = Place::root(slide);
     let stories = |section: &crate::model::Section| {
         let place = Place::root(false);
-        misplaced(&section.header.content, place) || misplaced(&section.footer.content, place)
+        section
+            .stories()
+            .any(|story| misplaced(&story.content, place))
     };
     // The sections hold the content of a document that has any.
     let is_misplaced = if document.sections.is_empty() {
@@ -111,8 +113,8 @@ pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<Str
     for section in &mut document.sections {
         let place = Place::root(is_slide(section.body));
         contain(&mut section.content, place, &mut warnings);
-        for story in [&mut section.header, &mut section.footer] {
-            contain(&mut story.content, Place::root(false), &mut warnings);
+        for content in section.story_contents_mut() {
+            contain(content, Place::root(false), &mut warnings);
         }
     }
     (Cow::Owned(document), warnings)

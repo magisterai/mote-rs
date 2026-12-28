@@ -266,8 +266,9 @@ fn finish_document(mut document: EvaluationState<'_>) -> Result<Document, Diagno
     drawings::connect(&mut document.content)?;
     for section in &mut document.sections {
         drawings::connect(&mut section.content)?;
-        drawings::connect(&mut section.header.content)?;
-        drawings::connect(&mut section.footer.content)?;
+        for content in section.story_contents_mut() {
+            drawings::connect(content)?;
+        }
     }
     Ok(document)
 }

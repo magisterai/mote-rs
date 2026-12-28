@@ -28,6 +28,7 @@ pub(super) fn align(
         if page.note_body_bottom.is_some() {
             continue;
         }
+        let geometry = geometry.on_page(first_page + index);
         let lines = page.lines.iter().map(|line| line.top + line.line.height);
         let reach = lines
             .chain(reaches.get(&(first_page + index)).copied())

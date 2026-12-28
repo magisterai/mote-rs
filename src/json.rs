@@ -265,14 +265,18 @@ fn section_as_json(section: &crate::model::Section) -> Result<JsonValue, serde_j
     }
     for (name, story) in [("header", &section.header), ("footer", &section.footer)] {
         if !story.content.is_empty() {
-            output[name] = JsonValue::Array(
-                story
-                    .content
-                    .iter()
-                    .map(content_as_json)
-                    .collect::<Result<_, _>>()?,
-            );
+            output[name] = story_as_json(story)?;
+        }
+        for (pages, story) in [("first", &story.first), ("even", &story.even)] {
+            if let Some(story) = story {
+                output[format!("{pages}_{name}")] = story_as_json(story)?;
+            }
         }
     }
     Ok(output)
+}
+
+fn story_as_json(story: &crate::model::HeaderFooter) -> Result<JsonValue, serde_json::Error> {
+    let content = story.content.iter().map(content_as_json);
+    Ok(JsonValue::Array(content.collect::<Result<_, _>>()?))
 }

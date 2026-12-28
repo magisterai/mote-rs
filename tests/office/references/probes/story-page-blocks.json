@@ -1,0 +1,812 @@
+{
+  "package_sha256": "1dfc45bff20c9e277c757666bd70c53724967b410e379c28dadcc8f2e986d09f",
+  "pages": [
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "First page",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "lines",
+          "x": 49.92
+        },
+        {
+          "baseline": 76.08,
+          "text": "Before the table.",
+          "x": 49.92
+        },
+        {
+          "baseline": 103.92,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 127.44,
+          "text": "Row 1 Text of row 1",
+          "x": 56.16
+        },
+        {
+          "baseline": 151.2,
+          "text": "Row 2 Text of row 2",
+          "x": 56.16
+        },
+        {
+          "baseline": 174.96,
+          "text": "Row 3 Text of row 3",
+          "x": 56.16
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 4 Text of row 4",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 5 Text of row 5",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 6 Text of row 6",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 7 Text of row 7",
+          "x": 56.16
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 8 Text of row 8",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 9 Text of row 9",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 10 Text of row 10",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 11 Text of row 11",
+          "x": 56.16
+        },
+        {
+          "baseline": 183.6,
+          "text": "Row 12 Text of row 12",
+          "x": 56.16
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 13 Text of row 13",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 14 Text of row 14",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 15 Text of row 15",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 16 Text of row 16",
+          "x": 56.16
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 17 Text of row 17",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 18 Text of row 18",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 19 Text of row 19",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 20 Text of row 20",
+          "x": 56.16
+        },
+        {
+          "baseline": 183.6,
+          "text": "Row 21 Text of row 21",
+          "x": 56.16
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 22 Text of row 22",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 23 Text of row 23",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 24 Text of row 24",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 25 Text of row 25",
+          "x": 56.16
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 65.04,
+          "text": "Name Text",
+          "x": 56.16
+        },
+        {
+          "baseline": 88.8,
+          "text": "Row 26 Text of row 26",
+          "x": 56.16
+        },
+        {
+          "baseline": 112.32,
+          "text": "Row 27 Text of row 27",
+          "x": 56.16
+        },
+        {
+          "baseline": 136.08,
+          "text": "Row 28 Text of row 28",
+          "x": 56.16
+        },
+        {
+          "baseline": 159.84,
+          "text": "Row 29 Text of row 29",
+          "x": 56.16
+        },
+        {
+          "baseline": 183.6,
+          "text": "Row 30 Text of row 30",
+          "x": 56.16
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "After the table.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "More text 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "More text 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 61.68,
+          "text": "A heading",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.04,
+          "text": "kept with its paragraph, which takes more than one",
+          "x": 49.92
+        },
+        {
+          "baseline": 98.16,
+          "text": "line so that the rule for widows and orphans has",
+          "x": 49.92
+        },
+        {
+          "baseline": 113.28,
+          "text": "something to decide at the foot of a page.",
+          "x": 49.92
+        },
+        {
+          "baseline": 136.56,
+          "text": "Notes 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 159.84,
+          "text": "Notes 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 182.88,
+          "text": "Notes 3.",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 57.36,
+          "text": "1",
+          "x": 130.56
+        },
+        {
+          "baseline": 60.48,
+          "text": "Text with a note.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Filling 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "Filling 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 166.56,
+          "text": "1 A note at the foot of an even or an odd page.",
+          "x": 49.92
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Filling 3.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Filling 4.",
+          "x": 49.92
+        },
+        {
+          "baseline": 103.92,
+          "text": "2",
+          "x": 91.44
+        },
+        {
+          "baseline": 107.04,
+          "text": "Another.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.08,
+          "text": "End 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 182.16,
+          "text": "2 A second note.",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "End 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "End 3.",
+          "x": 49.92
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "First page of the columns",
+          "x": 49.92
+        },
+        {
+          "baseline": 45.84,
+          "text": "with a second",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.96,
+          "text": "and a third line",
+          "x": 49.92
+        },
+        {
+          "baseline": 76.08,
+          "text": "Column line 1.",
+          "x": 49.92
+        },
+        {
+          "baseline": 76.08,
+          "text": "Column line 7.",
+          "x": 198.0
+        },
+        {
+          "baseline": 99.36,
+          "text": "Column line 2.",
+          "x": 49.92
+        },
+        {
+          "baseline": 99.36,
+          "text": "Column line 8.",
+          "x": 198.0
+        },
+        {
+          "baseline": 122.4,
+          "text": "Column line 3.",
+          "x": 49.92
+        },
+        {
+          "baseline": 122.4,
+          "text": "Column line 9.",
+          "x": 198.0
+        },
+        {
+          "baseline": 145.68,
+          "text": "Column line 4.",
+          "x": 49.92
+        },
+        {
+          "baseline": 145.68,
+          "text": "Column line 10.",
+          "x": 198.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "Column line 5.",
+          "x": 49.92
+        },
+        {
+          "baseline": 168.96,
+          "text": "Column line 11.",
+          "x": 198.0
+        },
+        {
+          "baseline": 192.0,
+          "text": "Column line 6.",
+          "x": 49.92
+        },
+        {
+          "baseline": 192.0,
+          "text": "Column line 12.",
+          "x": 198.0
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Column line 13.",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Column line 19.",
+          "x": 198.0
+        },
+        {
+          "baseline": 83.76,
+          "text": "Column line 14.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Column line 20.",
+          "x": 198.0
+        },
+        {
+          "baseline": 107.04,
+          "text": "Column line 15.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "Column line 21.",
+          "x": 198.0
+        },
+        {
+          "baseline": 130.08,
+          "text": "Column line 16.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.08,
+          "text": "Column line 22.",
+          "x": 198.0
+        },
+        {
+          "baseline": 153.36,
+          "text": "Column line 17.",
+          "x": 49.92
+        },
+        {
+          "baseline": 153.36,
+          "text": "Column line 23.",
+          "x": 198.0
+        },
+        {
+          "baseline": 176.4,
+          "text": "Column line 18.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.4,
+          "text": "Column line 24.",
+          "x": 198.0
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Column line 25.",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "Column line 31.",
+          "x": 198.0
+        },
+        {
+          "baseline": 83.76,
+          "text": "Column line 26.",
+          "x": 49.92
+        },
+        {
+          "baseline": 83.76,
+          "text": "Column line 32.",
+          "x": 198.0
+        },
+        {
+          "baseline": 107.04,
+          "text": "Column line 27.",
+          "x": 49.92
+        },
+        {
+          "baseline": 107.04,
+          "text": "Column line 33.",
+          "x": 198.0
+        },
+        {
+          "baseline": 130.08,
+          "text": "Column line 28.",
+          "x": 49.92
+        },
+        {
+          "baseline": 130.08,
+          "text": "Column line 34.",
+          "x": 198.0
+        },
+        {
+          "baseline": 153.36,
+          "text": "Column line 29.",
+          "x": 49.92
+        },
+        {
+          "baseline": 153.36,
+          "text": "Column line 35.",
+          "x": 198.0
+        },
+        {
+          "baseline": 176.4,
+          "text": "Column line 30.",
+          "x": 49.92
+        },
+        {
+          "baseline": 176.4,
+          "text": "Column line 36.",
+          "x": 198.0
+        }
+      ],
+      "width": 360.0
+    },
+    {
+      "height": 244.8,
+      "lines": [
+        {
+          "baseline": 30.48,
+          "text": "Every other page",
+          "x": 49.92
+        },
+        {
+          "baseline": 60.48,
+          "text": "The end of the document.",
+          "x": 49.92
+        },
+        {
+          "baseline": 189.84,
+          "text": "Even foot",
+          "x": 49.92
+        },
+        {
+          "baseline": 204.96,
+          "text": "of three",
+          "x": 49.92
+        },
+        {
+          "baseline": 220.08,
+          "text": "lines",
+          "x": 49.92
+        }
+      ],
+      "width": 360.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

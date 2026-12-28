@@ -14,6 +14,8 @@ pub(super) struct Resources {
     drawing_count: usize,
     pub charts: Vec<super::charts::ChartPart>,
     pub stories: Vec<super::sections::StoryPart>,
+    /// Whether a header or a footer is that of the pages with an even number.
+    pub has_even_pages: bool,
     pub warnings: Vec<String>,
     pub active_text: super::run_properties::RunFormatting,
     pub images: crate::media::ImageCatalog,
@@ -39,6 +41,7 @@ impl Default for Resources {
             drawing_count: 0,
             charts: Vec::new(),
             stories: Vec::new(),
+            has_even_pages: false,
             warnings: Vec::new(),
             active_text: Default::default(),
             images: Default::default(),

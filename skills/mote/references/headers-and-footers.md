@@ -21,6 +21,20 @@ The field `#page_number()` displays the current page, and
 `#page_number(kind = "total")` the number of pages. A field is evaluated at
 layout, so the numbers remain correct when the text reflows.
 
+## Particular pages
+
+The `pages` argument declares a header or a footer for particular pages. The value
+`"first"` stands for the first page of the document or, within a section, of that
+section; `"even"` stands for the pages with an even number. The first page takes
+precedence, and a declaration without the argument covers every other page.
+
+```mote
+#header[Quarterly report]
+#header(pages = "first")[]
+#footer[Page #page_number()]
+#footer(pages = "even")[#page_number() · Quarterly report]
+```
+
 ## Spacing
 
 - The `distance` argument is the distance from the page edge to the header or
@@ -68,9 +82,7 @@ the break falls.
 
 ## Limits
 
-- A document has no separate first-page, odd-page or even-page headers.
 - The PDF and PNG output displays page numbers in decimal; a `format` string takes
   effect only in DOCX.
-- A table or image in a header becomes plain text in PDF and PNG output, and a
-  chart is omitted. Headers and footers are therefore best kept to text.
+- A table in the header or the footer of a slide becomes text in PPTX.
 - Text that exceeds the reserved space is cut, with a warning.
