@@ -179,11 +179,11 @@ pub(crate) fn border_for_side(
                 _ => position.origin_column + position.column_span >= columns,
             };
             let names = if outside {
-                [side, "outside", "all"]
+                &[side, "outside", "all"][..]
             } else if matches!(side, "top" | "bottom") {
-                ["insideH", "inside", "all"]
+                &["insideH", "inside_h", "inside", "all"]
             } else {
-                ["insideV", "inside", "all"]
+                &["insideV", "inside_v", "inside", "all"]
             };
             names.iter().find_map(|name| table.get(*name))
         })?;

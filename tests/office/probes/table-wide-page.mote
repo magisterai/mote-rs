@@ -1,0 +1,54 @@
+#document(default_font = "Helvetica", default_size = pt(10), page = { width = inch(14), height = inch(8.5) })
+
+#table(width = inch(11), layout = "fixed")[
+#row[
+#cell(width = inch(2))[Two inches]
+#cell(width = inch(9))[Nine inches]
+]
+#row[
+#cell[a]
+#cell[b]
+]
+]
+
+#table(width = inch(12))[
+#row[
+#cell[Half]
+#cell[Half]
+]
+]
+
+#table(layout = "fixed")[
+#row[
+#cell[Fixed without a width, and a long text that would go on and on over the whole of the page if it could do so]
+#cell[Short]
+#cell[Another rather long text that would go on over the page if there were room for it]
+]
+]
+
+#table[
+#row[
+#cell[Automatic, and a long text that would go on and on over the whole of the page if it could do so]
+#cell[Short]
+#cell[Another rather long text that would go on over the page if there were room for it, and there is some]
+]
+]
+
+#table[
+#row[
+#cell(width = inch(8))[Eight inches]
+#cell[The rest]
+]
+]
+
+#table(layout = "fixed")[
+#row[
+#cell(colspan = 2)[Over two columns of a table of fixed layout]
+#cell[Third]
+]
+#row[
+#cell[Wide words]
+#cell[i]
+#cell[MMMMMMMM]
+]
+]

@@ -566,6 +566,15 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/item-paragraphs": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 63,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/justified-lines": {
     "divided": 0,
     "horizontal": 0.0,
@@ -782,6 +791,15 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/powerpoint-item-paragraphs": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
   "probes/powerpoint-letter-spacing": {
     "divided": 0,
     "horizontal": 0.1,
@@ -853,6 +871,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/powerpoint-table-inside-lines": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 26,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.1
   },
   "probes/powerpoint-underlines": {
     "divided": 0,
@@ -1024,6 +1051,15 @@
     "page_moves": 0,
     "unmatched": 1,
     "vertical": 0.3
+  },
+  "probes/table-wide-page": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 1,
+    "vertical": 0.2
   },
   "probes/tabs-and-justification": {
     "divided": 0,

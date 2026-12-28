@@ -1,0 +1,12 @@
+#document(body = false, page = { size = "16:9" })
+
+#table(borders = { inside_h = { style = "single", color = "#ff0000", width = pt(2) }, inside_v = { style = "dashed", color = "#0000ff", width = pt(2) }, outside = { style = "single", color = "#000000" } })[
+#row[
+#cell[A]
+#cell[B]
+]
+#row[
+#cell[C]
+#cell[D]
+]
+]

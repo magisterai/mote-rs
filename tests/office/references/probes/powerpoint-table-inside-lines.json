@@ -1,0 +1,32 @@
+{
+  "package_sha256": "08915dcb76662a84617643bfd3758169b545f4adac3292e07a9ce94fa163d0b6",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 92.64,
+          "text": "A",
+          "x": 79.2
+        },
+        {
+          "baseline": 92.64,
+          "text": "B",
+          "x": 487.2
+        },
+        {
+          "baseline": 121.44,
+          "text": "C",
+          "x": 79.2
+        },
+        {
+          "baseline": 121.44,
+          "text": "D",
+          "x": 487.2
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

@@ -66,8 +66,8 @@ pub(super) fn write(
                 at_start = false;
                 continue;
             }
-            if run.text == "\n" && !run.preserve_space {
-                output.push_str("<a:br/>");
+            if is_break(run) && !run.preserve_space {
+                output.push_str(&"<a:br/>".repeat(run.text.matches('\n').count()));
                 at_start = true;
                 continue;
             }
@@ -76,8 +76,8 @@ pub(super) fn write(
                 if run.text.trim().is_empty() && !run.synthetic_tab {
                     let next = paragraph.runs[index + 1..]
                         .iter()
-                        .find(|next| !next.text.trim().is_empty() || next.text == "\n");
-                    if at_start || next.is_some_and(|next| next.text == "\n") {
+                        .find(|next| !next.text.trim().is_empty() || next.text.contains('\n'));
+                    if at_start || next.is_some_and(is_break) {
                         continue;
                     }
                     run.text = " ".into();
@@ -102,6 +102,10 @@ pub(super) fn write(
         output.push_str("</a:p>");
     }
     Ok(output)
+}
+/// Whether a run is nothing but one line break or several.
+fn is_break(run: &TextRun) -> bool {
+    run.text.contains('\n') && run.text.trim().is_empty()
 }
 fn properties(paragraph: &DrawingParagraph) -> Result<String, Error> {
     let style = &paragraph.style;

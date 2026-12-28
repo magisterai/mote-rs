@@ -28,6 +28,8 @@ struct Place {
     name: &'static str,
     direct: bool,
     slide: bool,
+    /// Whether in a cell of a document, whose items hold paragraphs of their own.
+    cell: bool,
 }
 
 impl Place {
@@ -37,6 +39,7 @@ impl Place {
             name: if slide { "page without a body" } else { "text" },
             direct: true,
             slide,
+            cell: false,
         }
     }
 
@@ -56,6 +59,7 @@ impl Place {
             holder,
             name,
             direct: false,
+            cell: self.cell || element.kind == Cell && !self.slide,
             ..self
         }
     }
@@ -120,22 +124,33 @@ pub(crate) fn contain_story(content: &mut Vec<Content>, warnings: &mut BTreeSet<
         name: "header or footer",
         direct: true,
         slide: true,
+        cell: false,
     };
     contain(content, place, warnings);
 }
 
+/// Whether the paragraphs of the content flow into one.
+fn joins_paragraphs(content: &[Content], place: Place) -> bool {
+    let paragraphs = elements(content).filter(|element| element.kind == ElementKind::Paragraph);
+    place.holder == Holder::Passage && !place.cell && paragraphs.count() > 1
+}
+
 fn misplaced(content: &[Content], place: Place) -> bool {
-    content.iter().any(|node| {
-        matches!(node, Content::Element(element)
+    joins_paragraphs(content, place)
+        || content.iter().any(|node| {
+            matches!(node, Content::Element(element)
             if !place.holds(element) || misplaced(&element.children, place.within(element)))
-    })
+        })
 }
 
 fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<String>) {
     let mut output: Vec<Content> = Vec::new();
     let mut parted = false;
+    let joins = joins_paragraphs(content, place);
     for node in std::mem::take(content) {
         let replaced = matches!(&node, Content::Element(element) if !place.holds(element));
+        let begins_paragraph = joins
+            && matches!(&node, Content::Element(element) if element.kind == ElementKind::Paragraph);
         let mut nodes = match node {
             Content::Element(element) if replaced => replacement(element, place, warnings),
             Content::Element(mut element) => {
@@ -156,6 +171,9 @@ fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<Str
             {
                 output.push(inline(ElementKind::LineBreak, Vec::new()));
                 parted = false;
+            } else if begins_paragraph && output.iter().any(Content::is_meaningful) {
+                // As the paragraphs of a Markdown item are parted.
+                output.push(Content::Text("\n\n".into()));
             }
             parted |= replaced;
         }

@@ -219,3 +219,42 @@ fn a_shape_in_a_table_cell_is_drawn_at_its_own_place_on_the_page() {
     ));
     assert_eq!(in_nested_cell, in_body);
 }
+
+/// The widths of the grid of the first table of a Word file, in twips.
+fn grid(source: &str) -> Vec<i64> {
+    let document = &xml_support::package(source)["word/document.xml"];
+    document
+        .split("<w:gridCol w:w=\"")
+        .skip(1)
+        .map(|rest| rest.split('"').next().unwrap().parse().unwrap())
+        .collect()
+}
+
+#[test]
+fn the_columns_of_a_word_table_go_beyond_the_width_of_a_letter() {
+    let page = "#document(page = { width = inch(14), height = inch(8) })\n";
+    let stated = "#table[\n#row[\n#cell(width = inch(2))[A]\n#cell(width = inch(9))[B]\n]\n]";
+    assert_eq!(grid(&format!("{page}{stated}")), [2880, 12960]);
+    // A table of fixed layout has the widths that the layout measures.
+    let long = "word ".repeat(60);
+    let measured =
+        format!("{page}#table(layout = \"fixed\")[\n#row[\n#cell[{long}]\n#cell[B]\n]\n]");
+    let columns = grid(&measured);
+    assert!(columns.iter().sum::<i64>() > 16_000, "{columns:?}");
+}
+
+#[test]
+fn both_spellings_of_the_inside_borders_are_drawn_on_a_slide() {
+    let lines = |horizontal: &str, vertical: &str| {
+        let source = format!(
+            "#document(body = false)\n#table(borders = {{ {horizontal} = {{ color = \"#ff0000\" }}, {vertical} = {{ color = \"#00ff00\" }} }})[\n#row[\n#cell[A]\n#cell[B]\n]\n#row[\n#cell[C]\n#cell[D]\n]\n]"
+        );
+        let document = mote::compile(&source).unwrap();
+        let resolver = FileAssetResolver::new(".").unwrap();
+        let package = mote::pptx::emit_with_assets(&document, &resolver, None).unwrap();
+        xml_support::unpack(package.bytes)["ppt/slides/slide1.xml"].clone()
+    };
+    let written = lines("inside_h", "inside_v");
+    assert!(written.contains("FF0000") && written.contains("00FF00"));
+    assert_eq!(written, lines("insideH", "insideV"));
+}

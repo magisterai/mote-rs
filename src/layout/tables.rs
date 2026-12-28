@@ -137,6 +137,17 @@ impl TablePlan {
 fn whole_twips(width: f64) -> f64 {
     (width * 20.0 - 1e-6).ceil() / 20.0
 }
+/// The widths of the columns of a table of a document, in points.
+pub(crate) fn column_widths(
+    table: &Element,
+    available: f64,
+    styles: &LayoutStyleResolver<'_>,
+    measurer: &mut TextMeasurer<'_>,
+    images: &ImageCatalog,
+) -> Result<Vec<f64>, LayoutError> {
+    let numbers = &mut Default::default();
+    Ok(prepare(table, available, styles, measurer, images, numbers)?.widths)
+}
 pub(super) fn prepare(
     table: &Element,
     available: f64,

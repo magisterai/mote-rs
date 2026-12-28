@@ -121,7 +121,6 @@ pub(super) fn widths(
             *width = natural;
         }
     }
-    fit(&mut widths);
     Ok(ColumnWidths { widths, automatic })
 }
 fn fit(widths: &mut [i64]) {

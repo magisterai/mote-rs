@@ -156,3 +156,33 @@ fn an_object_stands_as_its_text_where_it_cannot_stand_itself() {
         plan.warnings
     );
 }
+
+#[test]
+fn the_paragraphs_of_an_item_are_parted_as_those_of_a_markdown_item() {
+    for slide in ["", "#document(body = false)\n"] {
+        let texts = |source: &str| {
+            let document = mote::compile(&format!("{slide}{source}")).unwrap();
+            let plan = render::plan_with_fonts(&document, &resolver(), None, None).unwrap();
+            let slides = mote::pptx::emit_with_options(
+                &document,
+                &resolver(),
+                None,
+                &OfficeOptions::default(),
+            )
+            .unwrap();
+            let mut archive = zip::ZipArchive::new(std::io::Cursor::new(slides.bytes)).unwrap();
+            let mut part = archive.by_name("ppt/slides/slide1.xml").unwrap();
+            let mut xml = String::new();
+            std::io::Read::read_to_string(&mut part, &mut xml).unwrap();
+            let lines: Vec<f64> = plan.output.pages[0]
+                .text_lines()
+                .flat_map(|line| &line.fragments)
+                .map(|fragment| fragment.baseline)
+                .collect();
+            (lines, xml.matches("<a:br/>").count())
+        };
+        let markdown = texts("- One\n\n  Two\n");
+        assert_eq!(markdown.1, 2);
+        assert_eq!(texts("#list[\n#item[\nOne\n\nTwo\n]\n]"), markdown);
+    }
+}

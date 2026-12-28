@@ -125,6 +125,11 @@ pub fn emit_with_options(
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
+    let document = tables::measured::stated(document, &mut measurer, || {
+        let sections = crate::presentation::pages::sections(document);
+        crate::media::ImageCatalog::load(&sections, resolver, source_name)
+    })?;
+    let document = &*document;
     let (mut embedded, mut font_warnings) = (EmbeddedFonts::new(), Vec::new());
     if options.embed_fonts {
         let plan = crate::render::plan_with_fonts(document, resolver, source_name, fonts)

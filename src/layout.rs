@@ -50,6 +50,7 @@ pub use inline::resolve_inline;
 pub(crate) use slide_lines::share_above as slide_share_above;
 pub(crate) use styles::SLIDE_LINE_HEIGHT;
 pub use styles::{BorderSide, LayoutStyleResolver, ParagraphBorders, ParagraphStyle};
+pub(crate) use tables::column_widths as table_column_widths;
 mod painting;
 mod paragraphs;
 pub use painting::{

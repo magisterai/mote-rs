@@ -1,0 +1,41 @@
+#document(body = false, page = { size = "16:9" })
+
+#list[
+#item[
+First paragraph.
+
+Second paragraph.
+]
+#item[
+#paragraph[One]
+#paragraph[Two]
+#paragraph[Three]
+]
+]
+
+- Markdown one
+
+  Markdown two
+
++++
+
+> Quoted one
+>
+> Quoted two
+
+#blockquote[
+Explicit one.
+
+Explicit two.
+]
+
+#definition_list[
+#term[Term]
+#definition[
+Means one.
+
+Means two.
+]
+]
+
+After.
