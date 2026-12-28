@@ -36,11 +36,11 @@ fn tab_body_positionals_and_nonobject_properties_are_invalid() {
 }
 
 #[test]
-fn ordinary_edge_tabs_trim_while_preserved_tabs_survive() {
+fn a_tab_begins_a_line_and_is_trimmed_at_its_end_unless_preserved() {
     for (source, expected_tabs) in [
-        ("#paragraph[#tab()  text  #tab()]", 0),
+        ("#paragraph[#tab()  text  #tab()]", 1),
         ("#paragraph[before#tab()#tab()after]", 2),
-        ("#paragraph[before#line_break()#tab()after]", 0),
+        ("#paragraph[before#line_break()#tab()after]", 1),
         ("#paragraph[before#tab()#line_break()after]", 0),
         ("#paragraph[#code(preserve_space = true)[#tab()]  text]", 1),
         ("#paragraph[text  #code(preserve_space = true)[#tab()]]", 1),

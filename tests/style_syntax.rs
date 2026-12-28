@@ -265,11 +265,8 @@ fn named_declarations_retain_validation_and_resolution_failures() {
     ] {
         let named = compile(named, false).unwrap();
         compare_models(&named, &compile(call, false).unwrap());
-        // An undeclared parent is left out with a warning; a cycle cannot be written.
-        assert_eq!(
-            mote::docx::emit(&named).is_err(),
-            call.contains("\"Second\"")
-        );
+        // An undeclared parent and a cycle are left out with a warning.
+        assert!(mote::docx::emit(&named).is_ok());
     }
 }
 

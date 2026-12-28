@@ -74,7 +74,7 @@ before-spacing remains. Numbering supports hierarchy, formats, separators, seque
 IDs, starts and restarts. Label/prefix remain metadata. Disabled numbering allocates
 no instance; restart at one creates an instance without a start override.
 The [numbering capture](../../tests/fixtures/docx/heading-numbering/README.md)
-verifies these mappings. Real Word review is unreviewed.
+verifies these mappings.
 See the [heading captures](../../tests/fixtures/docx/headings/README.md) and
 [style capture](../../tests/fixtures/docx/heading-styles/README.md).
 
@@ -108,4 +108,4 @@ painted as those of a paragraph are; the
 List item child blocks and quote child blocks flatten to inline text; nested lists
 inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
-[block tests](../../tests/native_blocks.rs). Office visual review remains unreviewed.
+[block tests](../../tests/native_blocks.rs).

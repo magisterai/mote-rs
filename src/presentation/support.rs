@@ -137,11 +137,11 @@ pub(super) fn style_warnings(document: &Document) -> BTreeSet<String> {
 pub(super) fn slide_warnings(slides: &[Element]) -> BTreeSet<String> {
     let mut warnings = BTreeSet::new();
     for (index, slide) in slides.iter().enumerate() {
-        inspect(slide, &format!("content[{index}].slide"), &mut warnings);
+        inspect(slide, &format!("page[{index}].content"), &mut warnings);
         // A picture that no box holds has the size that it states.
         for (place, node) in slide.children.iter().enumerate() {
             if matches!(node, Content::Element(element) if element.kind == ElementKind::Image) {
-                let path = format!("content[{index}].slide[{place}].image");
+                let path = format!("page[{index}].content[{place}].image");
                 for name in ["width", "height"] {
                     warnings.remove(&unused_size(&path, name));
                 }

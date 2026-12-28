@@ -41,8 +41,7 @@ geometry presets and three-dimensional transforms are not enabled merely by
 retaining their metadata. DrawingML cannot state both a crop and a gap: where
 `content` leaves a gap beside a cropped edge, DOCX and PPTX show the cropped part
 of the picture there, while native output leaves the gap. Images inside
-flattened quote/list text use a visible native placeholder. Office visual review
-remains unreviewed.
+flattened quote/list text use a visible native placeholder.
 
 A single image inside a positioned `box` supports contain/cover/stretch, crop,
 flips, effects, whole-picture rotation and links. The box owns its frame and an

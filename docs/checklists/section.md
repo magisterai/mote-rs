@@ -11,7 +11,8 @@
   the pages of a section without a body.
 - [x] `page`, `margin`, `columns`: inherit document geometry and override named fields.
 - [x] `properties.start`: next_page, continuous, even_page, odd_page, next_column.
-- [x] `properties.vertical_alignment`: top, center, bottom, justified (both normalizes to justified).
+- [x] `properties.vertical_alignment`: top, center, bottom, justified (both normalizes to justified,
+  which PDF and PNG draw as top).
 - [x] `page_numbering.restart`, `start`, `format`: boolean, positive integer and retained number-format string.
 - [x] Section-local header/footer declarations, inherited defaults and explicit empty-story resets.
 - [x] Retain unknown nested properties; reject legacy flat section and page-numbering aliases.
@@ -19,8 +20,7 @@
 Language and model behavior is covered by [section tests](../../tests/sections.rs)
 and the [specification](../specification/sections-and-stories.md).
 [Output captures](../../tests/fixtures/sections-stories/README.md) cover complete
-DOCX packages and native geometry/raster regression tests. Microsoft Word review
-remains unreviewed.
+DOCX packages and native geometry/raster regression tests.
 
 Native support notes: current/total page fields are decimal. Number-format strings,
 section vertical alignment, and odd/even or next-column section starts retain

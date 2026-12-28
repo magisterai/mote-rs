@@ -39,6 +39,8 @@ A file may hold both, and each output takes what it can show:
 
 No output refuses a file for what it holds. What a page cannot show costs a warning: a
 footnote, for one, is left out of a slide, which has no text whose foot could hold it.
+A picture or a table in a cell of a slide, which can hold text alone, is shown as its
+description or its text.
 A file of text alone becomes slides
 in PowerPoint, one for each heading of the first level and each `+++`.
 

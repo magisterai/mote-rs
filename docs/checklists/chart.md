@@ -168,7 +168,6 @@ allocated frames; bar labels paint above all series marks. Top/bottom legends
 wrap into rows and side legends reserve measured label heights. A left legend
 has separate space beside the value-axis title. These behaviors have
 [combined captures](../../tests/fixtures/rendering-audit/README.md).
-Office render review is unreviewed.
 
 Unsupported standard families remain in the linked inventories: 3D and combination
 charts, scatter/bubble/radar/stock/surface charts, chart drawings, arbitrary formulas

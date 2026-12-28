@@ -59,7 +59,8 @@ geometry and overrides the fields it supplies. Its authored arguments remain in
 <code>properties</code>; its resolved geometry is stored separately.</p>
 <p><code>properties.start</code> selects <code>next_page</code>, <code>continuous</code>, <code>even_page</code>, <code>odd_page</code>, or
 <code>next_column</code>. <code>properties.vertical_alignment</code> selects <code>top</code>, <code>center</code>, <code>bottom</code>,
-or <code>justified</code>; <code>both</code> normalizes to <code>justified</code>. These properties must use the
+or <code>justified</code>; <code>both</code> normalizes to <code>justified</code>. PDF and PNG draw <code>justified</code> as <code>top</code>,
+with a warning. These properties must use the
 nested object. Unknown nested entries remain metadata and do not imply output
 support. A continuous section's following implicit section also starts continuously.</p>
 <p><code>page_numbering</code> accepts <code>restart</code> (boolean), <code>start</code> (positive integer), and
@@ -124,7 +125,8 @@ geometry and overrides the fields it supplies. Its authored arguments remain in
 
 `properties.start` selects `next_page`, `continuous`, `even_page`, `odd_page`, or
 `next_column`. `properties.vertical_alignment` selects `top`, `center`, `bottom`,
-or `justified`; `both` normalizes to `justified`. These properties must use the
+or `justified`; `both` normalizes to `justified`. PDF and PNG draw `justified` as `top`,
+with a warning. These properties must use the
 nested object. Unknown nested entries remain metadata and do not imply output
 support. A continuous section's following implicit section also starts continuously.
 

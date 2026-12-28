@@ -15,7 +15,7 @@
 
 See [language semantics](../specification/figures-and-captions.md),
 [model/package tests](../../tests/captions.rs), and
-[native tests](../../tests/caption_rendering.rs). Office visual review is unreviewed.
+[native tests](../../tests/caption_rendering.rs).
 
 DOCX emits editable SEQ fields and number bookmarks. Native body captions paint
 numbered text. Captions in native cells and running stories omit numbering while

@@ -191,7 +191,10 @@ fn lay_backgrounds(
         .iter()
         .map(|backdrop| backdrop.as_ref().and_then(|_| backgrounds.next()))
         .collect();
-    for page in pages.iter_mut().filter(|page| !page.without_body) {
+    for page in pages
+        .iter_mut()
+        .filter(|page| !page.without_body && !page.is_left_empty)
+    {
         if let Some(Some(background)) = backgrounds.get(page.section_index) {
             page.lay_upon(background.clone());
         }

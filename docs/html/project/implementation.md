@@ -446,10 +446,10 @@ its documented fallback font and size. Font aliases map the three script
 groups without inventing missing mappings. The font table names physical
 script-specific typefaces. `word_line_height` remains metadata for later layout.
 
-Unknown nested properties, missing style references, cycles and unsupported
-output values fail explicitly. Declared style sizes must round to a positive
+Unknown nested properties, missing style references and a style that is based on
+itself give warnings; an output value beyond the range of Word fails. Declared style sizes must round to a positive
 half-point value. Table styles are emitted with conditional regions; font
-embedding in DOCX remains deferred. These are output limits; their language/model support is
+embedding is an option. These are output limits; their language/model support is
 unchanged. Authored exact line heights are preserved without estimating clipping.
 
 Headings use built-in styles for levels one through six, with declared overrides
@@ -480,8 +480,9 @@ Standalone checkboxes share control allocation with task items.
 
 Block quotes emit one paragraph with the fallback BlockQuote style or a declared
 style, plus direct borders, shading and geometry. Nested blocks supply inline text
-without separate paragraphs or numbered markers. Nested block formatting remains
-unsupported and fails explicitly. Following paragraphs retain their own formatting.
+without separate paragraphs or numbered markers. Before any output is written,
+[containment](https://github.com/magisterai/mote-rs/blob/master/src/containment.rs) puts the text or the description of an object in
+the place of one that its holder cannot hold. Following paragraphs retain their own formatting.
 
 Font measurement is not required for DOCX emission; Word performs layout and
 pagination. Production dependencies add ZIP/DEFLATE and UTC metadata support;

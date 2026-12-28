@@ -28,7 +28,6 @@
 
 These entries inventory the approved language boundary. Output support is separate
 from attribute retention; unsupported output properties must report diagnostics.
-Office visual review remains pending.
 
 Evidence: [language definition](../specification/imports.md),
 [implementation tests](../../tests/imports.rs), and

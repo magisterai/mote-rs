@@ -1,6 +1,6 @@
 # Presentations and positioned boxes
 
-> Deck declarations, explicit slides, positioned content and text properties.
+> Positioned boxes, groups, text properties and the animation of objects.
 
 A presentation is a sequence of [pages without a body](https://github.com/magisterai/mote-rs/blob/master/docs/specification/pages.md), each of which is a
 slide. This chapter defines what stands on such a page beside the text, images,

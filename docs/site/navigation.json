@@ -432,7 +432,7 @@
             {
               "path": "language/presentations",
               "source": "docs/specification/presentations.md",
-              "description": "Deck declarations, explicit slides, positioned content and text properties."
+              "description": "Positioned boxes, groups, text properties and the animation of objects."
             },
             {
               "path": "language/presentation-layouts",

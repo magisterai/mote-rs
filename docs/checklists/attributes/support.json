@@ -1856,7 +1856,7 @@
   },
   "w:CT_Columns/@equalWidth": {
     "status": "partial",
-    "note": "columns.equal_width retains explicit booleans; DOCX supports equal-width columns and rejects false. Individual widths remain unsupported.",
+    "note": "DOCX writes columns of equal widths. columns.widths is accepted and has no effect yet.",
     "evidence": [
       "docs/specification/document-configuration.md",
       "tests/configuration.rs",

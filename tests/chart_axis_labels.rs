@@ -557,7 +557,7 @@ fn a_label_reduced_below_the_chart_text_size_is_reported_once_for_its_chart() {
     assert_eq!(on_slide.len(), 1, "{on_slide:?}");
     assert!(
         on_slide[0]
-            .starts_with("the category labels of content[0].slide[0].box[0].chart are reduced"),
+            .starts_with("the category labels of page[0].content[0].box[0].chart are reduced"),
         "{on_slide:?}"
     );
 }

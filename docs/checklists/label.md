@@ -9,7 +9,7 @@
 
 See [language semantics](../specification/anchors-and-references.md),
 [model/package tests](../../tests/references.rs), and
-[native tests](../../tests/reference_rendering.rs). Office visual review is unreviewed.
+[native tests](../../tests/reference_rendering.rs).
 
 Native page destinations require placed body content. Labels in running stories,
 mid-paragraph labels, trailing labels, and labels before lists or breaks retain

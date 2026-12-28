@@ -92,7 +92,7 @@ additional direct paragraph controls.
 DOCX maps alignment, spacing and its aliases, indentation, pagination flags,
 outline levels 0–9, shading, borders, tab stops and named paragraph styles.
 [Captured structural comparisons](../../tests/fixtures/docx/paragraph-formatting/README.md)
-cover these mappings; page layout and real Word review remain unreviewed.
+cover these mappings.
 Native PDF/PNG implements paragraph measurement and pagination; its painting
 limits and captures are described below. Custom tab stops, leaders and Word's
 half-inch default stops control native placement; see the
@@ -171,4 +171,4 @@ single and thick are drawn as a single line and reported. See the
 List item child blocks and quote child blocks flatten to inline text; nested lists
 inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
-[block tests](../../tests/native_blocks.rs). Office visual review remains unreviewed.
+[block tests](../../tests/native_blocks.rs).

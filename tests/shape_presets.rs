@@ -208,11 +208,11 @@ fn an_adjusting_argument_warns_on_a_kind_that_it_does_not_adjust() {
     assert_eq!(
         planned(&document).warnings,
         [
-            "content[0].slide[0].shape.angles has an effect only on a pie, arc, block_arc or circular_arrow shape",
-            "content[0].slide[0].shape.angles.middle is retained without a presentation output effect",
-            "content[0].slide[0].shape.corner_radius has an effect only on a round_rect shape",
-            "content[0].slide[0].shape.tail has an effect only on a rect_callout, round_rect_callout or ellipse_callout shape",
-            "content[0].slide[0].shape.thickness has an effect only on a block_arc, donut or frame shape",
+            "page[0].content[0].shape.angles has an effect only on a pie, arc, block_arc or circular_arrow shape",
+            "page[0].content[0].shape.angles.middle is retained without a presentation output effect",
+            "page[0].content[0].shape.corner_radius has an effect only on a round_rect shape",
+            "page[0].content[0].shape.tail has an effect only on a rect_callout, round_rect_callout or ellipse_callout shape",
+            "page[0].content[0].shape.thickness has an effect only on a block_arc, donut or frame shape",
         ]
     );
     let error = mote::compile("#shape(kind = \"pie\", position = { width = pt(60), height = pt(60) }, angles = { start = \"north\" })").unwrap_err();

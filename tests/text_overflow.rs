@@ -64,13 +64,13 @@ fn a_slide_box_warns_once_where_its_text_passes_its_frame() {
     assert_eq!(
         slide_warnings(&text_box("name='Title',text={size=pt(60)},", "1", title)),
         [format!(
-            "the text of content[0].slide[0].box \"Title\" exceeds its frame; {SHRINK_OR_ENLARGE}"
+            "the text of page[0].content[0].box \"Title\" exceeds its frame; {SHRINK_OR_ENLARGE}"
         )]
     );
     assert_eq!(
         slide_warnings(&text_box("text={size=pt(60)},", "1", title)),
         [format!(
-            "the text of content[0].slide[0].box exceeds its frame; {SHRINK_OR_ENLARGE}"
+            "the text of page[0].content[0].box exceeds its frame; {SHRINK_OR_ENLARGE}"
         )]
     );
     for fitting in [
@@ -89,7 +89,7 @@ fn a_word_wider_than_its_box_breaks_within_the_word_and_warns_where_it_passes_th
     assert_eq!(
         slide_warnings(&text_box("text={size=pt(60)},", "1.5", word)),
         [format!(
-            "the text of content[0].slide[0].box exceeds its frame; {SHRINK_OR_ENLARGE}"
+            "the text of page[0].content[0].box exceeds its frame; {SHRINK_OR_ENLARGE}"
         )]
     );
     assert_eq!(
@@ -104,7 +104,7 @@ fn text_that_shrinking_cannot_fit_warns_without_proposing_to_shrink() {
     assert_eq!(
         slide_warnings(&text_box("text={size=pt(60),fit='shrink'},", "0.2", &text)),
         [
-            "the text of content[0].slide[0].box exceeds its frame at the least size of \
+            "the text of page[0].content[0].box exceeds its frame at the least size of \
              text.fit = \"shrink\"; enlarge the frame or shorten the text"
         ]
     );
@@ -123,7 +123,7 @@ fn a_slide_shape_warns_once_where_its_text_passes_its_frame() {
     assert_eq!(
         slide_warnings(&shape("0.5", "text={size=pt(24)},", text)),
         [format!(
-            "the text of content[0].slide[1].group[0].shape \"Badge\" exceeds its frame; \
+            "the text of page[0].content[1].group[0].shape \"Badge\" exceeds its frame; \
              {SHRINK_OR_ENLARGE}"
         )]
     );
@@ -165,7 +165,7 @@ fn a_slide_table_row_grows_to_hold_its_text_and_warns_where_the_table_passes_its
     assert_eq!(
         slide_warnings(&slide_table("1", header)),
         [
-            "the rows of the table in content[0].slide[0].box \"Launchers\" grow beyond its \
+            "the rows of the table in page[0].content[0].box \"Launchers\" grow beyond its \
              frame to hold their text; enlarge the frame or shorten the text"
         ]
     );
@@ -222,7 +222,7 @@ fn rotated_text_too_long_for_its_slide_table_cell_warns() {
             "Rotated text far too long for the height of its row"
         )),
         [
-            "the text of row 1 column 2 of the table in content[0].slide[0].box exceeds its \
+            "the text of row 1 column 2 of the table in page[0].content[0].box exceeds its \
              cell; enlarge the cell or shorten the text"
         ]
     );
@@ -387,7 +387,7 @@ fn a_table_that_cannot_fit_its_box_still_warns_and_states_the_same_heights_in_bo
     assert_eq!(
         slide_warnings(&table),
         [
-            "the rows of the table in content[0].slide[0].box grow beyond its frame to hold \
+            "the rows of the table in page[0].content[0].box grow beyond its frame to hold \
              their text; enlarge the frame or shorten the text"
         ]
     );

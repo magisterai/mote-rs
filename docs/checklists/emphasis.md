@@ -41,7 +41,7 @@ Style and font references are recorded without resolving their declarations.
 DOCX supports italic intent and nested inline overrides, with Latin and
 complex-script properties. Direct attributes on emphasis remain outside the DOCX
 mapping; each is ignored with a warning. [Structural evidence](../../tests/fixtures/docx/inline-formatting/README.md)
-is captured; real Word review is unreviewed and native PDF/PNG uses the shared text plan. See the
+is captured, and native PDF/PNG uses the shared text plan. See the
 [native output fixtures](../../tests/fixtures/native-output/README.md).
 
 ## Specification inventory

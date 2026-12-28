@@ -38,4 +38,3 @@ in which every endnote lies within 0.3 point of Word.
 
 [Combined rendering captures](../../tests/fixtures/rendering-audit/README.md)
 also cover definition endnotes alongside formatted footnotes and document kerning.
-Word review is unreviewed.

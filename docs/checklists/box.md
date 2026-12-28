@@ -71,9 +71,9 @@ Editable positioned text supports paragraph/run/list formatting, theme fonts and
 colors, margins, alignment, clipping, fills, borders, shadows and links. Shrinking/resizing
 uses the shared native measurement result.
 Native PDF/PNG covers the same positioned-text subset, with source-relative font
-assets and fixed geometry/raster captures. Text-box shadows are omitted with a
-diagnostic; box geometry and text fitting are preserved. Zero-opacity shadows
-produce no omission warning. PowerPoint review remains pending. See
+assets and fixed geometry/raster captures. A box with a fill or a border casts its
+shadow; that of the text of a box without a fill is left to PowerPoint, with a
+warning. See
 [package captures](../../tests/fixtures/presentation-text/README.md).
 
 The [language definition](../specification/presentations.md) and

@@ -88,15 +88,21 @@ pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<Str
         let place = Place::root(false);
         misplaced(&section.header.content, place) || misplaced(&section.footer.content, place)
     };
-    if !misplaced(&document.content, root)
-        && !document.sections.iter().any(|section| {
+    // The sections hold the content of a document that has any.
+    let is_misplaced = if document.sections.is_empty() {
+        misplaced(&document.content, root)
+    } else {
+        document.sections.iter().any(|section| {
             misplaced(&section.content, Place::root(is_slide(section.body))) || stories(section)
         })
-    {
+    };
+    if !is_misplaced {
         return (Cow::Borrowed(document), warnings);
     }
     let mut document = document.clone();
-    contain(&mut document.content, root, &mut warnings);
+    if document.sections.is_empty() {
+        contain(&mut document.content, root, &mut warnings);
+    }
     for section in &mut document.sections {
         let place = Place::root(is_slide(section.body));
         contain(&mut section.content, place, &mut warnings);

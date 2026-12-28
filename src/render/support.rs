@@ -124,22 +124,22 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
         let path = format!("section[{index}]");
         unknown(
             &section.section_properties,
-            &["start"],
+            &["start", "vertical_alignment"],
             &format!("{path}.properties"),
             &mut warnings,
         );
+        let alignment = crate::properties::text(&section.section_properties, "vertical_alignment");
+        if matches!(alignment.as_str(), "justified" | "both") {
+            warnings.insert(format!(
+                "{path}.properties.vertical_alignment \"justified\" is drawn as \"top\""
+            ));
+        }
         unknown(
             &section.page_numbering,
             &["restart", "start"],
             &format!("{path}.page_numbering"),
             &mut warnings,
         );
-        if matches!(
-            section.start.as_str(),
-            "even_page" | "odd_page" | "next_column"
-        ) {
-            warnings.insert(format!("{path}.properties.start={} begins a new native page; parity and next-column section starts are unsupported", section.start));
-        }
         unknown(
             &section.page,
             &["size", "width", "height", "orientation"],

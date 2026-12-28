@@ -17,8 +17,8 @@
 - [x] Reject flat page/margin aliases and invalid geometry objects or values.
 - [x] `columns.count`: positive integer, including an integer string.
 - [x] `columns.gap`: non-negative length; `separator`: normalized boolean.
-- [x] `columns.equal_width`: normalized boolean retained in the model; equal-width
-  output only. Unequal widths need individual column geometry and remain unsupported.
+- [x] `columns.widths`: a list of non-negative lengths, one for each column, which gives their
+  number where `count` is omitted. No output supports it yet: the columns are equally wide.
 - [x] Repeated column declarations merge fields; omitted count creates no columns.
 - [x] `default_font`: literal typeface or declared font alias, including script mappings
   and a Latin fallback for a script-only alias.
@@ -57,8 +57,7 @@ rounding, repeated declarations and overflow failures are covered by
 [configuration tests](../../tests/configuration.rs) and
 [DOCX configuration tests](../../tests/docx_configuration.rs), including frozen
 package/model captures. A field without a Word mapping is ignored with a
-warning, and a value outside the output range fails at output. Native layout and real
-Word visual review remain unreviewed.
+warning, and a value outside the output range fails at output.
 
 [Specification](../specification/document-configuration.md),
 [evaluator](../../src/evaluation/configuration.rs), and

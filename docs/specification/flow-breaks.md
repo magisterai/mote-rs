@@ -67,7 +67,6 @@ A body is invalid:
 #break()[Text]
 ```
 
-DOCX supports top-level block breaks. Nested breaks can be represented in a
-quote or list-item body, but their output is not yet supported and fails
-explicitly. Section-related break types will be introduced with explicit
+A page or column break has no effect within a quote or a list item, which every
+output reports, and a line break begins a line there. Section-related break types will be introduced with explicit
 sections; they are not aliases for these three types.

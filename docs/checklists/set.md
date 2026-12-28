@@ -14,7 +14,6 @@
 
 These entries inventory the approved language boundary. Output support is separate
 from attribute retention; unsupported output properties must report diagnostics.
-Office visual review remains pending.
 
 Evidence: [language definition](../specification/scoped-defaults.md),
 [implementation tests](../../tests/scoped_defaults.rs), and

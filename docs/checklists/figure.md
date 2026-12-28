@@ -28,7 +28,7 @@ and `offset`. Normalization and retention do not establish a layout effect.
 
 See [language semantics](../specification/figures-and-captions.md),
 [model/package tests](../../tests/captions.rs), and
-[native tests](../../tests/caption_rendering.rs). Office visual review is unreviewed.
+[native tests](../../tests/caption_rendering.rs).
 
 Native figures honor caption position; DOCX preserves authored child order.
 Place the caption on the intended side and use direct `alignment` for consistent

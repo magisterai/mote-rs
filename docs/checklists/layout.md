@@ -43,4 +43,4 @@ relationships, inherited color maps, transitions, timing,
 animation, and other unimplemented standard properties remain in the linked
 inventories. These checkboxes do not imply support for them or Office conformance.
 
-The [language definition](../specification/presentation-layouts.md), [validation tests](../../tests/presentation_layouts.rs) and [built-in captures](../../tests/fixtures/presentation-layouts/README.md) cover built-in slots and resolution. The [custom captures](../../tests/fixtures/presentation-custom/README.md) cover inheritance, metadata and source-relative assets. JSON inspection omits declarations; direct model tests cover them. PowerPoint review remains pending.
+The [language definition](../specification/presentation-layouts.md), [validation tests](../../tests/presentation_layouts.rs) and [built-in captures](../../tests/fixtures/presentation-layouts/README.md) cover built-in slots and resolution. The [custom captures](../../tests/fixtures/presentation-custom/README.md) cover inheritance, metadata and source-relative assets. JSON inspection omits declarations; direct model tests cover them.

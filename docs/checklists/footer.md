@@ -11,8 +11,7 @@
 Language and model behavior is covered by [section tests](../../tests/sections.rs)
 and the [specification](../specification/sections-and-stories.md).
 [Output captures](../../tests/fixtures/sections-stories/README.md) cover complete
-DOCX packages and native geometry/raster regression tests. Microsoft Word review
-remains unreviewed.
+DOCX packages and native geometry/raster regression tests.
 
 First-page and separate odd/even stories are inventoried standard capabilities;
 they have no Mote authoring mapping in the current compatibility scope. Native

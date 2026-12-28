@@ -27,6 +27,7 @@ mod tolerances;
 pub use decorations::{DecorationKind, HighlightRectangle, TextDecoration, Wave};
 mod flow;
 mod page;
+mod page_alignment;
 pub use document::plan_document_text;
 pub use page::{DocumentTextPlan, PlacedTextLine, TextPage};
 mod geometry;

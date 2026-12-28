@@ -53,7 +53,7 @@ omitted with a source-located warning. Within table cells, directly authored
 paragraph boundaries and their supported formatting are retained. Empty quotes
 remain paragraphs; an empty style reference suppresses the fallback reference. Formatting does not escape the quote.
 See [quote captures](../../tests/fixtures/docx/block-quotes/README.md) and
-[tests](../../tests/docx_quotes.rs). Word review remains unreviewed.
+[tests](../../tests/docx_quotes.rs).
 
 ## Specification inventory
 
@@ -84,7 +84,7 @@ other sides, widths, and border styles are outside that painting behavior.
 List item child blocks and quote child blocks flatten to inline text; nested lists
 inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
-[block tests](../../tests/native_blocks.rs). Office visual review remains unreviewed.
+[block tests](../../tests/native_blocks.rs).
 
 Nested headings contribute inline text in DOCX list-item and quote content; their
 heading formatting warns rather than applying independently. Nested dividers are

@@ -54,7 +54,7 @@ a restart replaces the instance used for later continuation. Format and geometry
 distinguish definitions. Source markers supply an omitted starting value from the
 first item only. The [ordered-list captures](../../tests/fixtures/docx/ordered-lists/README.md)
 and [continuation capture](../../tests/fixtures/docx/list-continuation/README.md)
-verify all package parts. Word review remains unreviewed. Other item-content
+verify all package parts. Other item-content
 limits match [bullet lists](list.md#output-limits).
 
 ## Specification inventory
@@ -87,4 +87,4 @@ other sides, widths, and border styles are outside that painting behavior.
 List item child blocks and quote child blocks flatten to inline text; nested lists
 inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
-[block tests](../../tests/native_blocks.rs). Office visual review remains unreviewed.
+[block tests](../../tests/native_blocks.rs).

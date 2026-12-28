@@ -51,7 +51,6 @@ on the end and covers it. The
 holds these measures, which Word shares. The native PNG painter draws the cap and
 the opacity that the stroke states, as the PDF painter does
 ([test](../../tests/presentation_rendering.rs)).
-PowerPoint visual review remains unreviewed independently of model support.
 
 ## Connection sites
 

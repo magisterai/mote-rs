@@ -43,4 +43,3 @@ in which every note carries Word's number and lies within 0.3 point of Word.
 [Combined rendering captures](../../tests/fixtures/rendering-audit/README.md)
 also cover note references inside semantic formatting and definition terms,
 document kerning, note-band reservation and inherited editable run properties.
-Word review is unreviewed.

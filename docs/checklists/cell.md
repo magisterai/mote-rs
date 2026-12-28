@@ -52,8 +52,6 @@ text area, as Word's export of the
 shows and the [top border tests](../../tests/table_page_borders.rs) hold. The fill of a list item in a cell is not painted, and is reported.
 `text_direction` and `no_wrap` affect editable DOCX only and produce native support warnings.
 
-Microsoft Word visual review remains unreviewed.
-
 Positioned-slide cells have [captured coverage](../../tests/fixtures/presentation-tables/README.md)
 for merged slots, conditional style precedence, margins, vertical text, clipping
 and shared physical edges. PowerPoint

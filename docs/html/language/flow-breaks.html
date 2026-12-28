@@ -84,9 +84,8 @@ and reports a warning.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#paragraph</span>[Before<span class="token-directive">#break</span>()After]</code></pre></div>
 <p>A body is invalid:</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#break</span>()[Text]</code></pre></div>
-<p>DOCX supports top-level block breaks. Nested breaks can be represented in a
-quote or list-item body, but their output is not yet supported and fails
-explicitly. Section-related break types will be introduced with explicit
+<p>A page or column break has no effect within a quote or a list item, which every
+output reports, and a line break begins a line there. Section-related break types will be introduced with explicit
 sections; they are not aliases for these three types.</p>
 </article>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="document-configuration.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Document configuration</span></a><a class="pager-next" href="links.html"><span class="pager-label">Next</span><span class="pager-title">Links<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
@@ -169,9 +168,8 @@ A body is invalid:
 #break()[Text]
 ```
 
-DOCX supports top-level block breaks. Nested breaks can be represented in a
-quote or list-item body, but their output is not yet supported and fails
-explicitly. Section-related break types will be introduced with explicit
+A page or column break has no effect within a quote or a list item, which every
+output reports, and a line break begins a line there. Section-related break types will be introduced with explicit
 sections; they are not aliases for these three types.
 
 ---

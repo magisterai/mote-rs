@@ -36,7 +36,6 @@ and variable-font interpolation remain unsupported. `word_line_height` calibrate
 native document flow; drawing text uses its own line-spacing profile.
 [Combined rendering tests](../../tests/rendering_audit.rs) cover declared-font
 notes and monospace text in slides and document shapes.
-Real Word font/layout review remains unreviewed.
 
 ## Specification inventory
 

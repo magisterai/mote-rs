@@ -115,7 +115,7 @@ Every page of this site is published as HTML and as Markdown at the same path: r
 
 - [Shapes and lines](language/drawings.md): Positioned geometry, appearance, shape text, and connector markers.
 - [Charts](language/charts.md): Chart data, kinds, dimensions, appearance, legends and labels.
-- [Presentations and positioned boxes](language/presentations.md): Deck declarations, explicit slides, positioned content and text properties.
+- [Presentations and positioned boxes](language/presentations.md): Positioned boxes, groups, text properties and the animation of objects.
 - [Named presentation layouts](language/presentation-layouts.md): Typed slots, built-in geometry, custom declarations, inheritance and property overrides.
 
 ## Language reference · Further topics

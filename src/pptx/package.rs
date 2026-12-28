@@ -192,7 +192,7 @@ pub(super) fn write(
         let mut items = Vec::new();
         super::groups::items(
             &slide.element.children,
-            &format!("content[{index}].slide"),
+            &format!("page[{index}].content"),
             &mut items,
         );
         let mut timeline = super::timing::Timeline::default();

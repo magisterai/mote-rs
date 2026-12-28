@@ -17,7 +17,8 @@ geometry and overrides the fields it supplies. Its authored arguments remain in
 
 `properties.start` selects `next_page`, `continuous`, `even_page`, `odd_page`, or
 `next_column`. `properties.vertical_alignment` selects `top`, `center`, `bottom`,
-or `justified`; `both` normalizes to `justified`. These properties must use the
+or `justified`; `both` normalizes to `justified`. PDF and PNG draw `justified` as `top`,
+with a warning. These properties must use the
 nested object. Unknown nested entries remain metadata and do not imply output
 support. A continuous section's following implicit section also starts continuously.
 

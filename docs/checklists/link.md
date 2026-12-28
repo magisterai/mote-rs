@@ -22,6 +22,6 @@ standard fields do not introduce new Mote attributes. See also [run properties](
 ## Output limits and evidence
 
 Internal anchors need their own language definition. Link metadata does not imply
-screen-tip or target-frame output. Office rendering remains unreviewed.
+screen-tip or target-frame output.
 
 [Language definition](../specification/links.md), [evaluation and output tests](../../tests/links.rs), and three frozen model/package captures cover these entries.

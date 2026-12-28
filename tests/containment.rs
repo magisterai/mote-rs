@@ -73,6 +73,13 @@ fn write(document: &Document) -> Result<Vec<String>, String> {
     let plan = render::plan_with_fonts(document, &resolver, None, None)
         .map_err(|error| format!("PDF: {error}"))?;
     render::paint_pdf(&plan.output).map_err(|error| format!("PDF: {error}"))?;
+    let small = render::PngOptions {
+        dots_per_inch: 18,
+        ..Default::default()
+    };
+    let images =
+        render::paint_png(&plan.output, &small).map_err(|error| format!("PNG: {error}"))?;
+    assert_eq!(images.output.len(), plan.output.pages.len().max(1));
     let word = mote::docx::emit_with_options(document, &resolver, None, &options)
         .map_err(|error| format!("DOCX: {error}"))?;
     let slides = mote::pptx::emit_with_options(document, &resolver, None, &options)

@@ -38,8 +38,6 @@ that names the row and the page on which its table begins; a nested table is
 named as such. DOCX output measures no content and gives no such warning. See
 the [overflow tests](../../tests/text_overflow.rs).
 
-Microsoft Word visual review remains unreviewed.
-
 Positioned-slide rows use their containing box and explicit heights rather than
 page fragmentation. The height of a slide row is a minimum: the row grows to
 hold the text of its cells, as PowerPoint grows it. The rows that state no

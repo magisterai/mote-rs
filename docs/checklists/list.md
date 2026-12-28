@@ -61,8 +61,7 @@ the list attribute scope. Item paragraphs flatten into one paragraph;
 independent child-paragraph formatting is omitted with a warning. In table
 cells, paragraph boundaries are retained, and list-item spacing is independent
 of inherited cell paragraph before/after spacing. See the
-[bullet captures](../../tests/fixtures/docx/bullet-lists/README.md). Word review
-remains unreviewed.
+[bullet captures](../../tests/fixtures/docx/bullet-lists/README.md).
 
 ## Specification inventory
 
@@ -93,7 +92,7 @@ other sides, widths, and border styles are outside that painting behavior.
 List item child blocks and quote child blocks flatten to inline text; nested lists
 inside list items retain their own markers. See the
 [native block captures](../../tests/fixtures/native-blocks/README.md) and
-[block tests](../../tests/native_blocks.rs). Office visual review remains unreviewed.
+[block tests](../../tests/native_blocks.rs).
 
 Native zero-hanging lists preserve the text origin and allocate measured marker
 space immediately to its left. A native task item, like its Word and PowerPoint

@@ -80,8 +80,6 @@ that these properties have no effect. First/last-column regions and column bandi
 also remain editable-output capabilities. See the [capture notes](../../tests/fixtures/tables/README.md)
 for comparison coverage and font requirements.
 
-Microsoft Word visual review remains unreviewed.
-
 Positioned-slide table output is inventoried separately from document flow:
 box geometry, table width/alignment, explicit column widths, row heights,
 row/column merges, cell margins/fills/text direction/alignment, declared table
@@ -94,7 +92,6 @@ from the slack of the others; native output and PPTX state the same heights.
 Both outputs warn where the rows cannot fit and pass the lower edge of the
 box, and where rotated text is cut off in its cell.
 See the [overflow tests](../../tests/text_overflow.rs).
-PowerPoint visual review remains unreviewed.
 
 The [focused table cases](../../tests/cases/README.md) and
 [alignment tests](../../tests/table_alignment.rs) also cover Markdown column

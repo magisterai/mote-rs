@@ -109,13 +109,26 @@ fn column_start_suppresses_only_implicit_heading_spacing() {
 }
 
 #[test]
-fn nested_break_output_fails_instead_of_disappearing() {
+fn a_break_within_a_line_of_text_is_reported() {
     for source in [
         "#blockquote[Before#break()After]",
         "#list[#item[Before#break()After]]",
     ] {
         let document = compile(source).unwrap();
-        assert!(mote::docx::emit(&document).is_err(), "{source}");
+        let package = mote::docx::emit_with_assets(
+            &document,
+            &mote::source::FileAssetResolver::new(".").unwrap(),
+            None,
+        )
+        .unwrap();
+        assert!(
+            package
+                .warnings
+                .iter()
+                .any(|warning| warning.starts_with("break is left out of a")),
+            "{source}: {:?}",
+            package.warnings
+        );
     }
 }
 
