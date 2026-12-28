@@ -776,8 +776,8 @@ pub(crate) const DESCENT_SHARE: f64 = 0.195;
 
 /// Returns the line height that Word gives a family and the part of it below the
 /// baseline, as multiples of the font size, for a family whose file may be
-/// absent. Aptos and Courier New take the ascender and descender of their
-/// horizontal headers. Word sets Helvetica a fifth of its size above those. The
+/// absent. Aptos, Courier New and Times New Roman, in which Word sets Times, take
+/// the ascender, the descender and the line gap of their horizontal headers. Word sets Helvetica a fifth of its size above those. The
 /// MS Gothic values were measured in Word at 11 and 22 points.
 pub(super) fn builtin_word_line_metrics(family: &str) -> Option<(f64, f64)> {
     match family.trim().to_lowercase().as_str() {
@@ -785,6 +785,7 @@ pub(super) fn builtin_word_line_metrics(family: &str) -> Option<(f64, f64)> {
             Some((2320.0 / 2048.0, 615.0 / 2048.0))
         }
         "helvetica" => Some((1.2, 0.23)),
+        "times" => Some((2355.0 / 2048.0, 443.0 / 2048.0)),
         "ms gothic" => Some((1.2964, 0.284)),
         "aptos" => Some((2500.0 / 2048.0, 577.0 / 2048.0)),
         _ => None,

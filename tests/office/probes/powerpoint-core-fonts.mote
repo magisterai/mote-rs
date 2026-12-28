@@ -1,0 +1,20 @@
+#document(body = false, page = { size = "16:9" }, background = "#ffffff")
+
+#section[
+  #box(position = { x = pt(20), y = pt(20), width = pt(220), height = pt(300) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
+    #paragraph(font = "Times", size = pt(40))[Ha0a]
+    #paragraph(font = "Times", size = pt(40))[Ha0b]
+  ]
+  #box(position = { x = pt(250), y = pt(20), width = pt(220), height = pt(300) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
+    #paragraph(font = "Times New Roman", size = pt(40))[Ha1a]
+    #paragraph(font = "Times New Roman", size = pt(40))[Ha1b]
+  ]
+  #box(position = { x = pt(480), y = pt(20), width = pt(220), height = pt(300) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
+    #paragraph(font = "Courier", size = pt(40))[Ha2a]
+    #paragraph(font = "Courier", size = pt(40))[Ha2b]
+  ]
+  #box(position = { x = pt(710), y = pt(20), width = pt(220), height = pt(300) }, margin = { top = pt(0), right = pt(0), bottom = pt(0), left = pt(0) }, vertical_alignment = "top")[
+    #paragraph(font = "Courier New", size = pt(40))[Ha3a]
+    #paragraph(font = "Courier New", size = pt(40))[Ha3b]
+  ]
+]

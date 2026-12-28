@@ -42,22 +42,23 @@ const SHARE: Scale = Scale::new(1000.0, 0.0005);
 /// so that both painters draw the same outlines.
 fn standard_font(font: &StandardFont) -> Option<(FontData, u32)> {
     use StandardFont::*;
-    let (family, index) = match font {
-        Helvetica => ("Helvetica", 0),
-        HelveticaBold => ("Helvetica", 1),
-        HelveticaOblique => ("Helvetica", 2),
-        HelveticaBoldOblique => ("Helvetica", 3),
-        TimesRoman => ("Times", 0),
-        TimesBold => ("Times", 1),
-        TimesItalic => ("Times", 2),
-        TimesBoldItalic => ("Times", 3),
-        Courier => ("Courier", 0),
-        CourierBold => ("Courier", 1),
-        CourierOblique => ("Courier", 2),
-        CourierBoldOblique => ("Courier", 3),
+    let microsoft = |name| (format!("Supplemental/{name}.ttf"), 0);
+    let (file, index) = match font {
+        Helvetica => ("Helvetica.ttc".into(), 0),
+        HelveticaBold => ("Helvetica.ttc".into(), 1),
+        HelveticaOblique => ("Helvetica.ttc".into(), 2),
+        HelveticaBoldOblique => ("Helvetica.ttc".into(), 3),
+        TimesRoman => microsoft("Times New Roman"),
+        TimesBold => microsoft("Times New Roman Bold"),
+        TimesItalic => microsoft("Times New Roman Italic"),
+        TimesBoldItalic => microsoft("Times New Roman Bold Italic"),
+        Courier => microsoft("Courier New"),
+        CourierBold => microsoft("Courier New Bold"),
+        CourierOblique => microsoft("Courier New Italic"),
+        CourierBoldOblique => microsoft("Courier New Bold Italic"),
         _ => return None,
     };
-    let bytes = std::fs::read(format!("/System/Library/Fonts/{family}.ttc")).ok()?;
+    let bytes = std::fs::read(format!("/System/Library/Fonts/{file}")).ok()?;
     Some((Arc::new(bytes), index))
 }
 

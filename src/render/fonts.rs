@@ -38,8 +38,9 @@ impl RasterFonts {
         Ok(&self.fonts[&key])
     }
 }
-/// The installed files that hold the outlines of a core font, or outlines of
-/// the same widths, in order of preference, each with the index of its face.
+/// The installed files that hold the outlines of a core font, in order of
+/// preference, each with the index of its face. Word sets Helvetica in the face of
+/// macOS, and Times and Courier in Times New Roman and Courier New.
 fn core_font_files(family: &str, variant: FontVariant) -> [(String, u32); 2] {
     let (face_index, variant_name) = match variant {
         FontVariant::Regular => (0, ""),
@@ -47,18 +48,16 @@ fn core_font_files(family: &str, variant: FontVariant) -> [(String, u32); 2] {
         FontVariant::Italic => (2, " Italic"),
         FontVariant::BoldItalic => (3, " Bold Italic"),
     };
-    let equivalent = match family {
-        "Times" => "Times New Roman",
-        "Courier" => "Courier New",
-        _ => "Arial",
+    let system = (format!("/System/Library/Fonts/{family}.ttc"), face_index);
+    let microsoft = |name| {
+        let path = format!("/System/Library/Fonts/Supplemental/{name}{variant_name}.ttf");
+        (path, 0)
     };
-    [
-        (format!("/System/Library/Fonts/{family}.ttc"), face_index),
-        (
-            format!("/System/Library/Fonts/Supplemental/{equivalent}{variant_name}.ttf"),
-            0,
-        ),
-    ]
+    match family {
+        "Times" => [microsoft("Times New Roman"), system],
+        "Courier" => [microsoft("Courier New"), system],
+        _ => [system, microsoft("Arial")],
+    }
 }
 /// Reads the first installed file of a core font whose face is accepted.
 fn installed_core_font(

@@ -1,0 +1,52 @@
+{
+  "package_sha256": "39c60f5feee7f413a757fbcee0b0b8cdb8ca7ceb904553efac0a9ecb49796ad6",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 56.88,
+          "text": "Ha0a",
+          "x": 20.0
+        },
+        {
+          "baseline": 56.88,
+          "text": "Ha1a",
+          "x": 250.0
+        },
+        {
+          "baseline": 55.92,
+          "text": "Ha2a",
+          "x": 480.0
+        },
+        {
+          "baseline": 55.92,
+          "text": "Ha3a",
+          "x": 710.0
+        },
+        {
+          "baseline": 104.88,
+          "text": "Ha0b",
+          "x": 20.0
+        },
+        {
+          "baseline": 104.88,
+          "text": "Ha1b",
+          "x": 250.0
+        },
+        {
+          "baseline": 103.92,
+          "text": "Ha2b",
+          "x": 480.0
+        },
+        {
+          "baseline": 103.92,
+          "text": "Ha3b",
+          "x": 710.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

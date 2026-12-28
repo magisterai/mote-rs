@@ -127,10 +127,26 @@ impl Fonts {
                     document, objects, reference, bytes, face_index, &entry, index,
                 )?
             } else {
-                document
-                    .type1_font(reference)
-                    .base_font(Name(core_pdf_name(&entry.selection)?.as_bytes()))
+                // The widths of the layout are stated, since a reader's own can differ.
+                let codes: BTreeMap<u8, f32> = entry
+                    .characters
+                    .iter()
+                    .filter_map(|character| {
+                        let width = entry.selection.core_width(*character)?;
+                        Some((win_ansi(*character)?, f32::from(width)))
+                    })
+                    .collect();
+                let mut font = document.type1_font(reference);
+                font.base_font(Name(core_pdf_name(&entry.selection)?.as_bytes()))
                     .encoding_predefined(Name(b"WinAnsiEncoding"));
+                if let (Some((first, _)), Some((last, _))) =
+                    (codes.first_key_value(), codes.last_key_value())
+                {
+                    font.first_char(*first).last_char(*last).widths(
+                        (*first..=*last).map(|code| codes.get(&code).copied().unwrap_or_default()),
+                    );
+                }
+                font.finish();
                 Default::default()
             };
             entries.push(Font {

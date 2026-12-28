@@ -486,10 +486,12 @@ The <a href="repository-tools.html#font-measurement-comparison">measurement comp
 checks fixture integrity offline and compares independently generated result JSON
 without modifying the expectations. Its metric tolerance is too small to hide a
 different 1/64-point rounding policy.</p>
-<p>The measurement module implements core Helvetica, Times and Courier variants,
-plus borrowed static TrueType and OpenType/CFF faces. It prepares missing glyphs,
-measures layout and painting advances separately, and retains natural font extents.
-Its explicit 26.6 rounding and pair-positioning policy match all 960 captured
+<p>The measurement module implements core Helvetica, Times and Courier variants. Office
+sets the last two in Times New Roman and Courier New, whose line heights they take, and
+the PDF states the widths of every core font. The module also borrows static TrueType
+and OpenType/CFF faces. It prepares missing glyphs, measures layout and painting advances
+separately, and retains natural font extents. Its explicit 26.6 rounding and
+pair-positioning policy match all 960 captured
 cases. Supported pair positioning uses the default Latin/default script's <code>kern</code>
 features, first matching pair adjustment, or the first legacy horizontal format-0
 subtable. This is character measurement, not script shaping.</p>
@@ -1384,10 +1386,12 @@ checks fixture integrity offline and compares independently generated result JSO
 without modifying the expectations. Its metric tolerance is too small to hide a
 different 1/64-point rounding policy.
 
-The measurement module implements core Helvetica, Times and Courier variants,
-plus borrowed static TrueType and OpenType/CFF faces. It prepares missing glyphs,
-measures layout and painting advances separately, and retains natural font extents.
-Its explicit 26.6 rounding and pair-positioning policy match all 960 captured
+The measurement module implements core Helvetica, Times and Courier variants. Office
+sets the last two in Times New Roman and Courier New, whose line heights they take, and
+the PDF states the widths of every core font. The module also borrows static TrueType
+and OpenType/CFF faces. It prepares missing glyphs, measures layout and painting advances
+separately, and retains natural font extents. Its explicit 26.6 rounding and
+pair-positioning policy match all 960 captured
 cases. Supported pair positioning uses the default Latin/default script's `kern`
 features, first matching pair adjustment, or the first legacy horizontal format-0
 subtable. This is character measurement, not script shaping.
