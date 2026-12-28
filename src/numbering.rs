@@ -33,7 +33,7 @@ pub(crate) fn bullet_font(bullet: &str) -> Option<&'static str> {
     let is_common = |character: char| crate::measurement::win_ansi(character).is_some();
     if bullet.chars().all(is_common) {
         None
-    } else if bullet.chars().all(|sign| "▪▫■□◦○●►→".contains(sign)) {
+    } else if bullet.chars().all(|sign| "▪▫■□◦○●►→˂˃".contains(sign)) {
         Some("Arial")
     } else {
         Some("Segoe UI Symbol")
