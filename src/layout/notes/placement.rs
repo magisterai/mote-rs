@@ -1,11 +1,12 @@
 //! Paint note stories into the same ordered page plan as body content.
-use super::NoteLayout;
+use super::{NoteLayout, NoteLine};
 use crate::layout::{
     FlowCursor, LayoutError, PageGeometry, PageOperation, PlacedTextLine, Rule, RuleRole, TextPage,
 };
 use crate::layout::{
     columns::ColumnSeparators,
     document::{ensure_space, next_area, page_content_bottom, pass_block},
+    spacing::collapsed_spacing,
     tolerances::FIT_TOLERANCE,
 };
 
@@ -34,24 +35,28 @@ impl NoteLayout {
                 .content_bottom()
                 - self.stack_height(notes);
             let first = &self.footnotes[notes[0] - 1];
+            let further = self.separator_height(first.before) - self.separator_band;
             separator(
                 page,
                 first.left,
-                top - self.separator_rise,
+                top - further - self.separator_rise,
                 first.width.min(144.0),
             );
+            let mut after: Option<f64> = None;
             for number in notes {
-                let left = self.footnotes[number - 1].left;
-                for line in &self.footnotes[number - 1].lines {
+                let note = &self.footnotes[number - 1];
+                top += after.map_or(0.0, |after| collapsed_spacing(after, note.before));
+                after = Some(note.after);
+                for NoteLine { line, gap } in &note.lines {
+                    top += gap;
                     let mut line = line.clone();
-                    line.translate(left, top);
+                    line.translate(note.left, top);
                     top += line.height;
                     page.push_line(PlacedTextLine {
                         top: top - line.height,
                         line,
                     });
                 }
-                top += self.footnotes[number - 1].after;
             }
         }
     }
@@ -71,9 +76,11 @@ impl NoteLayout {
         let first_height = self.endnotes[0]
             .lines
             .first()
-            .map(|line| line.height)
+            .map(|line| line.line.height)
             .unwrap_or(0.0);
-        let required = self.separator_band + first_height;
+        // Word keeps the space before the first endnote beside that of the separator.
+        let first_band = self.separator_band + self.endnotes[0].before;
+        let required = first_band + first_height;
         if pending_spacing > 0.0 {
             let previous = *cursor;
             if cursor.y + pending_spacing + required
@@ -90,15 +97,16 @@ impl NoteLayout {
             cursor.y + self.separator_band - self.separator_rise,
             width.min(144.0),
         );
-        cursor.y += self.separator_band;
+        cursor.y += first_band;
         let mut continuation = false;
         for (index, note) in self.endnotes.iter().enumerate() {
             let mut leading = if index == 0 {
                 0.0
             } else {
-                self.endnotes[index - 1].after
+                collapsed_spacing(self.endnotes[index - 1].after, note.before)
             };
-            for line in &note.lines {
+            for NoteLine { line, gap } in &note.lines {
+                leading += gap;
                 let ordinary_bottom = if continuation {
                     self.endnote_continuation_bottom(geometry, cursor.page_number)
                 } else {

@@ -31,6 +31,7 @@ mod block_content;
 mod captions;
 mod containment;
 mod contents;
+mod notes;
 mod numbering;
 mod references;
 mod text_effects;

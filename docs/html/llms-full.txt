@@ -7729,6 +7729,18 @@ The first is a footnote with `id = "method"`; the second is an endnote.
 Notes in notes or running stories retain their model structure, but outputs may
 need visible fallbacks because those placements do not have ordinary note semantics.
 
+A paragraph of a note keeps its style, its alignment, its indents and its spacing. One
+that names no style takes the style `Footnote` or `Endnote` if the document declares it,
+and `Normal` otherwise. Word knows these styles as its own `footnote text` and
+`endnote text`.
+
+```mote
+#style "Footnote" extends "Normal" (
+  run = { size = pt(8) },
+  paragraph = { spacing = { after = pt(2) }, indent = { left = pt(14), hanging = pt(14) } }
+)
+```
+
 ## Markdown footnotes
 
 `[^name]` inserts a footnote. A definition at the beginning of a line has the form
@@ -9692,8 +9704,10 @@ delimiters in Word; a nested fraction takes the text shifts, with the display
 gaps in PowerPoint. The ink of successive rows of a matrix or an alignment is
 0.31 em apart in Word and 0.38 em in PowerPoint, and their baselines at least a
 line of the math font apart. A matrix cell of plain characters takes only that
-line. A large operator with limits is followed in Word by a space, which Office
-output gives it as its argument. If the limits fall beside the operator in the
+line. A large operator is followed by a space, which Office
+output gives it as its argument, and which a thin one parts from an operator without
+limits. The upper limit of an integral stands at the end of its sign, and the lower
+one beneath its slant. If the limits fall beside the operator in the
 text style, Word sets them as the scripts of a character. A subscript and a
 superscript that would meet are parted equally in Word. An overbrace rises
 0.375 em above its body in Word and 0.44 em in PowerPoint, and an underbrace

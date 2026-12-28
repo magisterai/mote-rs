@@ -434,6 +434,10 @@
       "model": "notes-2"
     },
     {
+      "example": "notes/3",
+      "model": "notes-3"
+    },
+    {
       "example": "bindings/1",
       "model": "bindings-1"
     },
@@ -7438,6 +7442,78 @@
       ]
     },
     "notes-2": {
+      "columns": {},
+      "content": [],
+      "margin": {},
+      "page": {},
+      "styles": [
+        {
+          "based_on": "Normal",
+          "name": "Footnote",
+          "paragraph": {
+            "indent": {
+              "hanging": {
+                "text": "14pt",
+                "unit": "pt",
+                "value": 14.0
+              },
+              "left": {
+                "text": "14pt",
+                "unit": "pt",
+                "value": 14.0
+              }
+            },
+            "spacing": {
+              "after": {
+                "text": "2pt",
+                "unit": "pt",
+                "value": 2.0
+              }
+            }
+          },
+          "properties": {
+            "based_on": "Normal",
+            "paragraph": {
+              "indent": {
+                "hanging": {
+                  "text": "14pt",
+                  "unit": "pt",
+                  "value": 14.0
+                },
+                "left": {
+                  "text": "14pt",
+                  "unit": "pt",
+                  "value": 14.0
+                }
+              },
+              "spacing": {
+                "after": {
+                  "text": "2pt",
+                  "unit": "pt",
+                  "value": 2.0
+                }
+              }
+            },
+            "run": {
+              "size": {
+                "text": "8pt",
+                "unit": "pt",
+                "value": 8.0
+              }
+            }
+          },
+          "run": {
+            "size": {
+              "text": "8pt",
+              "unit": "pt",
+              "value": 8.0
+            }
+          },
+          "type": "paragraph"
+        }
+      ]
+    },
+    "notes-3": {
       "page": {},
       "margin": {},
       "columns": {},

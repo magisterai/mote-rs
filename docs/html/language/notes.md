@@ -29,6 +29,18 @@ The first is a footnote with `id = "method"`; the second is an endnote.
 Notes in notes or running stories retain their model structure, but outputs may
 need visible fallbacks because those placements do not have ordinary note semantics.
 
+A paragraph of a note keeps its style, its alignment, its indents and its spacing. One
+that names no style takes the style `Footnote` or `Endnote` if the document declares it,
+and `Normal` otherwise. Word knows these styles as its own `footnote text` and
+`endnote text`.
+
+```mote
+#style "Footnote" extends "Normal" (
+  run = { size = pt(8) },
+  paragraph = { spacing = { after = pt(2) }, indent = { left = pt(14), hanging = pt(14) } }
+)
+```
+
 ## Markdown footnotes
 
 `[^name]` inserts a footnote. A definition at the beginning of a line has the form

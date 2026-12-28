@@ -27,7 +27,7 @@ flow with continuation separators. Native markers use decimal footnote and
 lower-Roman endnote numbers. The notes of a table stand at the foot of the page of
 the row, or of the part of a divided row, that refers to them, for which each page
 keeps room. Running stories, figure descendants, sections with more than one column,
-rich block note bodies, and dynamic note fields retain visible inline fallbacks, and
+note bodies with other blocks than paragraphs, and dynamic note fields retain visible inline fallbacks, and
 the diagnostic names the context that cannot hold the note.
 Oversized footnotes warn and may extend above the page; they are not split.
 Endnote continuation reserves measured visible footer content as well as any

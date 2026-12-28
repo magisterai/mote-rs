@@ -277,6 +277,52 @@ fn the_notes_of_a_table_stand_at_the_foot_of_the_pages_of_their_rows() {
 }
 
 #[test]
+fn the_paragraphs_of_a_note_keep_their_styles() {
+    let source = "#style \"Footnote\" extends \"Normal\" (run = { size = pt(8) }, paragraph = { spacing = { before = pt(0), after = pt(2) }, indent = { left = pt(20), hanging = pt(20) } })
+#style \"Large\" extends \"Normal\" (run = { size = pt(14) }, paragraph = { spacing = { before = pt(6), after = pt(4) } })
+
+Text#footnote[Small note.]#footnote[
+#paragraph \"Large\"[Large note.]
+
+#paragraph[Further words.]
+].
+";
+    let planned = planned(source);
+    assert_eq!(planned.warnings, Vec::<String>::new());
+    let page = &planned.output.pages[0];
+    let size = |text: &str| {
+        line_containing(page, text).line.fragments[0]
+            .style
+            .measurement
+            .size_points
+    };
+    assert_eq!(size("Small note"), 8.0);
+    assert_eq!(size("Large note"), 14.0);
+    assert_eq!(size("Further words"), 8.0);
+    let [small, large, further] =
+        ["Small note", "Large note", "Further words"].map(|text| line_containing(page, text));
+    let gap =
+        |upper: &PlacedTextLine, lower: &PlacedTextLine| lower.top - upper.top - upper.line.height;
+    assert!((gap(small, large) - 6.0).abs() < 1e-6);
+    assert!((gap(large, further) - 4.0).abs() < 1e-6);
+
+    let document = mote::compile(source).unwrap();
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let package = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+    let archive = zip::ZipArchive::new(std::io::Cursor::new(package.bytes));
+    let part = |name: &str| {
+        std::io::read_to_string(archive.clone().unwrap().by_name(name).unwrap()).unwrap()
+    };
+    assert!(part("word/styles.xml").contains(r#"<w:name w:val="footnote text"/>"#));
+    assert_eq!(
+        part("word/footnotes.xml")
+            .matches(r#"<w:pStyle w:val="Footnote"/>"#)
+            .count(),
+        2
+    );
+}
+
+#[test]
 fn a_flattened_note_names_the_context_that_cannot_hold_it() {
     for (source, kind, context, fallback) in [
         (

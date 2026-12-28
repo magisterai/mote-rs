@@ -65,6 +65,14 @@ metadata and do not establish note formatting or output controls.</p>
 The first is a footnote with <code>id = "method"</code>; the second is an endnote.
 Notes in notes or running stories retain their model structure, but outputs may
 need visible fallbacks because those placements do not have ordinary note semantics.</p>
+<p>A paragraph of a note keeps its style, its alignment, its indents and its spacing. One
+that names no style takes the style <code>Footnote</code> or <code>Endnote</code> if the document declares it,
+and <code>Normal</code> otherwise. Word knows these styles as its own <code>footnote text</code> and
+<code>endnote text</code>.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#style</span> <span class="token-string">&quot;Footnote&quot;</span> extends <span class="token-string">&quot;Normal&quot;</span> (
+  run = { size = pt(<span class="token-number">8</span>) },
+  paragraph = { spacing = { after = pt(<span class="token-number">2</span>) }, indent = { left = pt(<span class="token-number">14</span>), hanging = pt(<span class="token-number">14</span>) } }
+)</code></pre></div>
 <h2 id="markdown-footnotes">Markdown footnotes<a class="anchor" href="#markdown-footnotes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><code>[^name]</code> inserts a footnote. A definition at the beginning of a line has the form
 <code>[^name]: content</code>; its body extends to the end of that line. Definitions may follow
@@ -122,6 +130,18 @@ The paragraph contains two inline note elements, each with a paragraph body.
 The first is a footnote with `id = "method"`; the second is an endnote.
 Notes in notes or running stories retain their model structure, but outputs may
 need visible fallbacks because those placements do not have ordinary note semantics.
+
+A paragraph of a note keeps its style, its alignment, its indents and its spacing. One
+that names no style takes the style `Footnote` or `Endnote` if the document declares it,
+and `Normal` otherwise. Word knows these styles as its own `footnote text` and
+`endnote text`.
+
+```mote
+#style "Footnote" extends "Normal" (
+  run = { size = pt(8) },
+  paragraph = { spacing = { after = pt(2) }, indent = { left = pt(14), hanging = pt(14) } }
+)
+```
 
 ## Markdown footnotes
 

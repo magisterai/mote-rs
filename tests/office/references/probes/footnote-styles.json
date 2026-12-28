@@ -1,0 +1,167 @@
+{
+  "package_sha256": "80ec996abdb8b0974f30d87ef2aa7b163ea31b2027b9260346f983fbc13eabc7",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "FOOTNOTE STYLES: a paragraph of a note has the style that it names, or that of all notes.",
+          "x": 72.0
+        },
+        {
+          "baseline": 102.72,
+          "text": "1",
+          "x": 107.52
+        },
+        {
+          "baseline": 102.72,
+          "text": "2",
+          "x": 162.72
+        },
+        {
+          "baseline": 105.84,
+          "text": "Implied and again here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 125.76,
+          "text": "3",
+          "x": 107.52
+        },
+        {
+          "baseline": 128.88,
+          "text": "Named here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 149.04,
+          "text": "4",
+          "x": 100.8
+        },
+        {
+          "baseline": 152.16,
+          "text": "Direct here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 172.08,
+          "text": "5",
+          "x": 109.2
+        },
+        {
+          "baseline": 175.2,
+          "text": "Several here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 195.36,
+          "text": "6",
+          "x": 92.88
+        },
+        {
+          "baseline": 198.48,
+          "text": "Last here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 218.64,
+          "text": "i",
+          "x": 128.16
+        },
+        {
+          "baseline": 218.64,
+          "text": "ii",
+          "x": 191.76
+        },
+        {
+          "baseline": 221.76,
+          "text": "An endnote and another here.",
+          "x": 72.0
+        },
+        {
+          "baseline": 268.08,
+          "text": "i  An endnote in the style of all endnotes that runs on so far that it needs a second line at the foot of its page, as notes with an",
+          "x": 72.0
+        },
+        {
+          "baseline": 277.68,
+          "text": "address or a full title often do in reports of this kind.",
+          "x": 86.2
+        },
+        {
+          "baseline": 297.6,
+          "text": "ii One in a style of its own.",
+          "x": 72.0
+        },
+        {
+          "baseline": 321.12,
+          "text": "And its second paragraph.",
+          "x": 72.0
+        },
+        {
+          "baseline": 542.4,
+          "text": "1  A note in the style of all notes that runs on so far that it needs a second line at the foot of its page, as notes with an address or a",
+          "x": 72.0
+        },
+        {
+          "baseline": 552.0,
+          "text": "full title often do in reports of this kind.",
+          "x": 86.2
+        },
+        {
+          "baseline": 564.72,
+          "text": "2  A second note.",
+          "x": 72.0
+        },
+        {
+          "baseline": 584.4,
+          "text": "3 A note in a style of its own that runs on so far that it needs a second line at the foot of",
+          "x": 72.0
+        },
+        {
+          "baseline": 606.0,
+          "text": "its page, as notes with an address or a full title often do in reports of this kind.",
+          "x": 72.0
+        },
+        {
+          "baseline": 629.52,
+          "text": "4 A note with an alignment and an indent that runs on so far that it needs a second line at the foot of its page, as",
+          "x": 143.52
+        },
+        {
+          "baseline": 639.12,
+          "text": "notes with an address or a full title often do in reports of this kind.",
+          "x": 309.65
+        },
+        {
+          "baseline": 651.6,
+          "text": "5  The first paragraph of a note that runs on so far that it needs a second line at the foot of its page, as notes with an address or a",
+          "x": 72.0
+        },
+        {
+          "baseline": 661.2,
+          "text": "full title often do in reports of this kind.",
+          "x": 86.2
+        },
+        {
+          "baseline": 673.92,
+          "text": "The second one.",
+          "x": 72.0
+        },
+        {
+          "baseline": 693.6,
+          "text": "The third one in another style.",
+          "x": 72.0
+        },
+        {
+          "baseline": 717.12,
+          "text": "6  The last note.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

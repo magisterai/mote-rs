@@ -285,12 +285,18 @@ impl<'document> Styles<'document> {
     }
 }
 
-/// The name by which Word knows a style of its own for headings or contents.
+/// The name by which Word knows a style of its own for headings, contents or notes.
 fn word_name(name: &str) -> String {
     let normalized = normalize_style_name(name);
     let level = normalized
         .strip_prefix("heading")
         .and_then(|level| level.parse().ok());
+    let note = crate::notes::STYLES
+        .iter()
+        .find(|(_, name)| normalize_style_name(name) == normalized);
+    if let Some((_, name)) = note {
+        return format!("{} text", name.to_lowercase());
+    }
     match (level, contents::style_level(&normalized)) {
         (Some(level @ 1..=9), _) => format!("heading {level}"),
         (_, Some(level)) => format!("toc {level}"),

@@ -1,6 +1,6 @@
 //! Stable note selection, numbering, and page reservations for native document flow.
 use super::{
-    LayoutError, LayoutStyleResolver, LineOptions, PageGeometry, TextLine, TextPage, TextRun,
+    LayoutError, LayoutStyleResolver, PageGeometry, TextLine, TextPage, spacing::collapsed_spacing,
 };
 use crate::{
     measurement::TextMeasurer,
@@ -16,15 +16,26 @@ pub(super) const NUMBER: &str = "__layout_note_number";
 /// the size of the text of the separator paragraph.
 const SEPARATOR_HEIGHT: f64 = 0.48;
 
+struct NoteLine {
+    line: TextLine,
+    /// The space above the first line of a further paragraph.
+    gap: f64,
+}
 struct Note {
-    lines: Vec<TextLine>,
-    height: f64,
-    /// The space after the note's paragraph, which Word keeps below each note.
+    lines: Vec<NoteLine>,
+    /// The space above the first and below the last paragraph of the note.
+    before: f64,
     after: f64,
     /// The left edge of the text area of the section that holds the reference.
     left: f64,
     /// The width of the text area of the section that holds the reference.
     width: f64,
+}
+impl Note {
+    fn height(&self) -> f64 {
+        let lines = self.lines.iter();
+        lines.map(|line| line.gap + line.line.height).sum()
+    }
 }
 /// A context in which a note story cannot be placed, so that the note keeps
 /// its content inline.
@@ -65,7 +76,7 @@ impl Obstacle {
                 "a note story cannot be placed outside the text of a paragraph".into()
             }
             Self::UnstableContent => {
-                "a note story cannot hold a block, a page number or a reference".into()
+                "a note story cannot hold another block than a paragraph, a page number or a reference".into()
             }
         }
     }
@@ -80,6 +91,7 @@ pub(super) struct NoteLayout {
     /// The height of the separator rule above the foot of that paragraph, its
     /// space after included.
     separator_rise: f64,
+    separator_after: f64,
     endnote_footer_heights: Vec<f64>,
     /// The geometry of the last section, in which the endnotes are set.
     endnote_geometry: PageGeometry,
@@ -99,6 +111,7 @@ impl NoteLayout {
         let mut layout = Self::default();
         let separator = styles.paragraph(&empty_paragraph());
         layout.separator_band = separator.line_height + separator.spacing_after;
+        layout.separator_after = separator.spacing_after;
         // Word draws the rule in the line of the separator paragraph, about
         // half the size of its text above the foot of the line without the
         // space that a line multiple adds, as its exports of the notes cases
@@ -212,12 +225,6 @@ impl NoteLayout {
                                 .into(),
                         );
                     }
-                    if element.kind == ElementKind::Footnote {
-                        let alignment = styles.paragraph(&empty_paragraph()).alignment;
-                        if !alignment.is_empty() && alignment != "left" {
-                            self.warnings.push("native footnotes use left alignment instead of document paragraph alignment".into());
-                        }
-                    }
                 }
                 continue;
             }
@@ -240,11 +247,23 @@ impl NoteLayout {
         }
         Ok(())
     }
+    /// The height of some footnotes from the first line to the space after the last.
     fn stack_height(&self, numbers: &[usize]) -> f64 {
-        numbers
-            .iter()
-            .map(|number| self.footnotes[number - 1].height + self.footnotes[number - 1].after)
-            .sum::<f64>()
+        let mut height = 0.0;
+        let mut after = 0.0;
+        for (index, number) in numbers.iter().enumerate() {
+            let note = &self.footnotes[number - 1];
+            if index > 0 {
+                height += collapsed_spacing(after, note.before);
+            }
+            height += note.height();
+            after = note.after;
+        }
+        height + after
+    }
+    /// The height of the separator above a note with some space before it.
+    fn separator_height(&self, before: f64) -> f64 {
+        self.separator_band + (before - self.separator_after).max(0.0)
     }
     /// The notes of a page together with further ones that no page has yet.
     fn joined(&self, page: usize, numbers: &[usize]) -> Vec<usize> {
@@ -302,7 +321,8 @@ impl NoteLayout {
         if height <= 0.0 {
             content_bottom
         } else {
-            content_bottom - height - self.separator_band
+            let before = self.footnotes[numbers[0] - 1].before;
+            content_bottom - height - self.separator_height(before)
         }
     }
 }
@@ -319,11 +339,12 @@ fn child_flow(kind: ElementKind, inline: bool) -> (bool, bool) {
     }
 }
 fn stable_content(content: &[Content]) -> bool {
-    let content = match content {
-        [Content::Element(element)] if element.kind == ElementKind::Paragraph => &element.children,
-        content => content,
-    };
-    stable_content_inline(content)
+    content.iter().all(|node| match node {
+        Content::Element(element) if element.kind == ElementKind::Paragraph => {
+            stable_content_inline(&element.children)
+        }
+        node => stable_content_inline(std::slice::from_ref(node)),
+    })
 }
 
 fn stable_content_inline(content: &[Content]) -> bool {
@@ -367,61 +388,44 @@ fn measure(
     measurer: &mut TextMeasurer<'_>,
     geometry: PageGeometry,
 ) -> Result<Note, LayoutError> {
-    let style = styles.paragraph(&empty_paragraph());
-    let mut content = element.children.clone();
-    let prefix = Content::Text(format!("{marker} "));
-    match content.first_mut() {
-        Some(Content::Element(first)) if first.kind == ElementKind::Paragraph => {
-            first.children.insert(0, prefix)
-        }
-        _ => content.insert(
-            0,
-            Content::Element(Element {
-                children: vec![prefix],
-                ..empty_paragraph()
-            }),
-        ),
-    }
-    let mut runs = Vec::new();
-    for (index, node) in content.iter().enumerate() {
-        if crate::references::text(std::slice::from_ref(node)).is_empty() {
-            continue;
-        }
-        if index > 0 {
-            let mut newline = TextRun::new("\n", style.text.clone());
-            newline.preserve_space = true;
-            runs.push(newline);
-        }
-        let children = match node {
-            Content::Element(element) => element.children.as_slice(),
-            _ => std::slice::from_ref(node),
-        };
-        runs.extend(super::resolve_inline(children, &style.text, styles));
-    }
     let width = geometry.width - geometry.margin_left - geometry.margin_right;
-    let options = LineOptions {
-        width,
-        base_style: style.text,
-        base_line_height: Some(style.line_height),
-        spacing: style.line_spacing,
-        layout_kerning: false,
-        word_exact_baseline: style.word_exact_baseline,
-        whole_point_baseline: style.whole_point_baseline,
-        mark_font: style.mark_font.clone(),
-        ..Default::default()
-    };
-    let mut lines = super::plan_text(&runs, &options, measurer)?;
-    for line in &mut lines {
-        for fragment in &mut line.fragments {
-            fragment.anchors.clear();
-        }
-    }
-    let height = lines.iter().map(|line| line.height).sum();
-    Ok(Note {
-        lines,
-        height,
-        after: style.spacing_after,
+    let mut note = Note {
+        lines: Vec::new(),
+        before: 0.0,
+        after: 0.0,
         left: geometry.margin_left,
         width,
-    })
+    };
+    let mut blocks = crate::notes::blocks(element, styles.document());
+    if blocks.is_empty() {
+        blocks.push(Content::Element(empty_paragraph()));
+    }
+    for (index, block) in blocks.iter_mut().enumerate() {
+        let Content::Element(paragraph) = block else {
+            continue;
+        };
+        if index == 0 {
+            let prefix = Content::Text(format!("{marker} "));
+            paragraph.children.insert(0, prefix);
+        }
+        let planned =
+            super::paragraphs::plan_paragraph_text(paragraph, width, styles, measurer, false)?;
+        let mut gap = planned.style.spacing_before;
+        if index == 0 {
+            note.before = std::mem::take(&mut gap);
+        } else {
+            gap = collapsed_spacing(note.after, gap);
+        }
+        note.after = planned.style.spacing_after;
+        for mut line in planned.lines {
+            for fragment in &mut line.fragments {
+                fragment.anchors.clear();
+            }
+            note.lines.push(NoteLine {
+                line,
+                gap: std::mem::take(&mut gap),
+            });
+        }
+    }
+    Ok(note)
 }

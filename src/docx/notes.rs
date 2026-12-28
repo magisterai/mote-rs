@@ -1,9 +1,9 @@
 //! Note references and independently related note stories.
 use super::{
-    Error, document::DocumentState, resources::Resources, run_properties::RunFormatting, runs,
-    sections::write_story_blocks, styles::Styles, xml,
+    Error, document::DocumentState, paragraphs, resources::Resources,
+    run_properties::RunFormatting, runs, sections::write_story_blocks, styles::Styles, xml,
 };
-use crate::model::{Content, Element, ElementKind};
+use crate::model::{Content, Element, ElementKind, Properties};
 
 #[derive(Default)]
 pub(super) struct NoteCollection {
@@ -68,13 +68,21 @@ pub(super) fn write_parts(styles: &Styles<'_>, state: &mut DocumentState) -> Res
         );
         for (index, note) in notes.iter().enumerate() {
             content.push_str(&format!(r#"<w:{kind} w:id="{}">"#, index + 1));
-            let (children, remaining) = match note.children.first() {
+            let blocks = crate::notes::blocks(note, styles.document);
+            let plain = Properties::new();
+            let (attributes, children, remaining) = match blocks.first() {
                 Some(Content::Element(first)) if first.kind == ElementKind::Paragraph => {
-                    (first.children.as_slice(), &note.children[1..])
+                    (&first.attributes, first.children.as_slice(), &blocks[1..])
                 }
-                _ => (&[][..], note.children.as_slice()),
+                _ => (&plain, &[][..], blocks.as_slice()),
             };
-            content.push_str(&format!("<w:p><w:r><w:{kind}Ref/></w:r>"));
+            content.push_str(&paragraphs::opening(
+                attributes,
+                styles,
+                None,
+                &mut state.resources,
+            )?);
+            content.push_str(&format!("<w:r><w:{kind}Ref/></w:r>"));
             if !children.is_empty() {
                 content.push_str(r#"<w:r><w:t xml:space="preserve"> </w:t></w:r>"#);
                 content.push_str(&runs::write_formatted(
@@ -85,8 +93,7 @@ pub(super) fn write_parts(styles: &Styles<'_>, state: &mut DocumentState) -> Res
                 )?);
             }
             content.push_str("</w:p>");
-            let remaining = crate::model::wrap_block_content(remaining);
-            content.push_str(&write_story_blocks(&remaining, styles, state)?);
+            content.push_str(&write_story_blocks(remaining, styles, state)?);
             content.push_str(&format!("</w:{kind}>"));
         }
         content.push_str(&format!("</w:{plural}>"));

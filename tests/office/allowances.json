@@ -542,19 +542,28 @@
   "probes/equation-line-multiple-108": {
     "divided": 0,
     "horizontal": 4.6,
-    "marks": 708,
+    "marks": 765,
     "median": 0.3,
     "page_moves": 0,
-    "unmatched": 26,
+    "unmatched": 27,
     "vertical": 2.7
   },
   "probes/equation-line-multiple-150": {
     "divided": 0,
     "horizontal": 4.6,
-    "marks": 433,
+    "marks": 450,
     "median": 0.8,
     "page_moves": 0,
-    "unmatched": 26,
+    "unmatched": 27,
+    "vertical": 3.0
+  },
+  "probes/equation-operators": {
+    "divided": 0,
+    "horizontal": 0.4,
+    "marks": 272,
+    "median": 1.4,
+    "page_moves": 0,
+    "unmatched": 23,
     "vertical": 3.0
   },
   "probes/exact-line-baseline": {
@@ -592,6 +601,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/footnote-styles": {
+    "divided": 0,
+    "horizontal": 0.3,
+    "marks": 584,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
   },
   "probes/gradients": {
     "divided": 0,
@@ -2063,7 +2081,7 @@
   "word/66_inline_equations_flow": {
     "divided": 1,
     "horizontal": 25.7,
-    "marks": 293,
+    "marks": 297,
     "median": 0.6,
     "page_moves": 0,
     "unmatched": 121,

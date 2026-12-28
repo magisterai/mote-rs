@@ -207,6 +207,9 @@ impl<'document> LayoutStyleResolver<'document> {
             "Normal".into()
         }
     }
+    pub(super) fn document(&self) -> &Document {
+        self.document
+    }
     /// The style of a paragraph that states nothing, which is also that of the
     /// paragraph that Word has around a picture or a chart.
     pub(super) fn plain_paragraph(&self) -> ParagraphStyle {

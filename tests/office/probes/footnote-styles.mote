@@ -1,0 +1,30 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+#style "Footnote" extends "Normal" (run = { size = pt(8) }, paragraph = { spacing = { before = pt(3), after = pt(1), line = { rule = "multiple", value = 1 } }, indent = { left = pt(14.2), hanging = pt(14.2) }, tabs = { { position = pt(14.2), alignment = "left" } } })
+#style "Large note" extends "Normal" (run = { size = pt(12), italic = true }, paragraph = { spacing = { before = pt(6), after = pt(6), line = { rule = "multiple", value = 1.5 } } })
+#style "Endnote" extends "Footnote" (run = { color = "#336699" })
+
+FOOTNOTE STYLES: a paragraph of a note has the style that it names, or that of all notes.
+
+Implied#footnote[#tab()A note in the style of all notes that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports of this kind.] and again#footnote[#tab()A second note.] here.
+
+Named#footnote[#paragraph "Large note"[A note in a style of its own that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports of this kind.]] here.
+
+Direct#footnote[#paragraph(alignment = "right", indent = { left = pt(60), hanging = pt(0) })[A note with an alignment and an indent that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports of this kind.]] here.
+
+Several#footnote[
+#paragraph[#tab()The first paragraph of a note that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports of this kind.]
+
+#paragraph[The second one.]
+
+#paragraph "Large note"[The third one in another style.]
+] here.
+
+Last#footnote[#tab()The last note.] here.
+
+An endnote#endnote[#tab()An endnote in the style of all endnotes that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports of this kind.] and another#endnote[
+
+#paragraph "Large note"[One in a style of its own.]
+
+#paragraph[And its second paragraph.]
+] here.
