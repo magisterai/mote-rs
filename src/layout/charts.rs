@@ -25,6 +25,7 @@ use text::ChartMeasurement;
 pub(super) struct ChartBlock {
     content: PlannedChart,
     name: String,
+    pub width: f64,
     pub height: f64,
     pub before: f64,
     pub after: f64,
@@ -49,6 +50,7 @@ impl ChartBlock {
             return Ok(Self {
                 content: PlannedChart::default(),
                 name: String::new(),
+                width: 0.0,
                 height: 0.0,
                 before: 0.0,
                 after: 0.0,
@@ -74,6 +76,7 @@ impl ChartBlock {
         Ok(Self {
             content,
             name: crate::properties::text(&element.attributes, "name"),
+            width,
             height,
             before: paragraph.spacing_before,
             after: paragraph.spacing_after,

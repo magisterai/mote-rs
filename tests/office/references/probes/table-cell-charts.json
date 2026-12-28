@@ -1,0 +1,247 @@
+{
+  "package_sha256": "d99fa9f8946d675f7d81f48690ac44066a74aee9be368841ca15c92157ac503f",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 81.6,
+          "text": "CHARTS IN CELLS.",
+          "x": 72.0
+        },
+        {
+          "baseline": 108.0,
+          "text": "Text above",
+          "x": 312.24
+        },
+        {
+          "baseline": 119.04,
+          "text": "Sales",
+          "x": 169.66
+        },
+        {
+          "baseline": 132.72,
+          "text": "Sales",
+          "x": 367.66
+        },
+        {
+          "baseline": 137.52,
+          "text": "6",
+          "x": 84.75
+        },
+        {
+          "baseline": 151.44,
+          "text": "5",
+          "x": 84.75
+        },
+        {
+          "baseline": 165.6,
+          "text": "4",
+          "x": 84.75
+        },
+        {
+          "baseline": 179.52,
+          "text": "3",
+          "x": 84.75
+        },
+        {
+          "baseline": 193.44,
+          "text": "2",
+          "x": 84.75
+        },
+        {
+          "baseline": 207.36,
+          "text": "1",
+          "x": 84.75
+        },
+        {
+          "baseline": 207.84,
+          "text": "A B C",
+          "x": 368.87
+        },
+        {
+          "baseline": 220.68,
+          "text": "0",
+          "x": 84.75
+        },
+        {
+          "baseline": 233.28,
+          "text": "A",
+          "x": 126.11
+        },
+        {
+          "baseline": 233.28,
+          "text": "B",
+          "x": 187.84
+        },
+        {
+          "baseline": 233.28,
+          "text": "C",
+          "x": 249.24
+        },
+        {
+          "baseline": 237.6,
+          "text": "Text below",
+          "x": 312.24
+        },
+        {
+          "baseline": 264.48,
+          "text": "Between.",
+          "x": 72.0
+        },
+        {
+          "baseline": 290.64,
+          "text": "Automatic",
+          "x": 78.24
+        },
+        {
+          "baseline": 301.92,
+          "text": "Sales",
+          "x": 262.16
+        },
+        {
+          "baseline": 320.4,
+          "text": "6",
+          "x": 141.25
+        },
+        {
+          "baseline": 334.32,
+          "text": "5",
+          "x": 141.25
+        },
+        {
+          "baseline": 348.24,
+          "text": "4",
+          "x": 141.25
+        },
+        {
+          "baseline": 362.4,
+          "text": "3",
+          "x": 141.25
+        },
+        {
+          "baseline": 376.32,
+          "text": "2",
+          "x": 141.25
+        },
+        {
+          "baseline": 390.24,
+          "text": "1",
+          "x": 141.25
+        },
+        {
+          "baseline": 404.16,
+          "text": "0",
+          "x": 141.25
+        },
+        {
+          "baseline": 415.92,
+          "text": "A",
+          "x": 194.61
+        },
+        {
+          "baseline": 415.92,
+          "text": "B",
+          "x": 280.34
+        },
+        {
+          "baseline": 415.92,
+          "text": "C",
+          "x": 365.74
+        },
+        {
+          "baseline": 447.12,
+          "text": "Between.",
+          "x": 72.0
+        },
+        {
+          "baseline": 484.56,
+          "text": "Sales",
+          "x": 241.66
+        },
+        {
+          "baseline": 517.2,
+          "text": "C",
+          "x": 84.75
+        },
+        {
+          "baseline": 545.04,
+          "text": "B",
+          "x": 85.54
+        },
+        {
+          "baseline": 573.12,
+          "text": "A",
+          "x": 85.67
+        },
+        {
+          "baseline": 598.8,
+          "text": "0",
+          "x": 96.88
+        },
+        {
+          "baseline": 598.8,
+          "text": "1",
+          "x": 151.14
+        },
+        {
+          "baseline": 598.8,
+          "text": "2",
+          "x": 205.4
+        },
+        {
+          "baseline": 598.8,
+          "text": "3",
+          "x": 259.66
+        },
+        {
+          "baseline": 630.0,
+          "text": "After a chart wider than its cell.",
+          "x": 72.0
+        },
+        {
+          "baseline": 652.8,
+          "text": "𝑎",
+          "x": 148.21
+        },
+        {
+          "baseline": 656.88,
+          "text": "!",
+          "x": 171.81
+        },
+        {
+          "baseline": 656.4,
+          "text": "Text above",
+          "x": 258.24
+        },
+        {
+          "baseline": 660.48,
+          "text": "+ 𝑥",
+          "x": 165.94
+        },
+        {
+          "baseline": 667.2,
+          "text": "𝑏",
+          "x": 148.31
+        },
+        {
+          "baseline": 671.76,
+          "text": "%𝑦",
+          "x": 335.76
+        },
+        {
+          "baseline": 694.32,
+          "text": "Text below",
+          "x": 258.24
+        },
+        {
+          "baseline": 712.8,
+          "text": "After equations in cells.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

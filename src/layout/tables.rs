@@ -134,6 +134,9 @@ impl TablePlan {
     }
 }
 /// Word sizes an automatic column to its content, in whole twips.
+/// How far the text of a cell may stand over the edge of a side border in Word.
+const BORDER_OVERLAP: f64 = 0.5;
+
 fn whole_twips(width: f64) -> f64 {
     (width * 20.0 - 1e-6).ceil() / 20.0
 }
@@ -222,7 +225,24 @@ pub(super) fn prepare(
                 row_index,
                 grid.rows.len(),
             );
-            let margins = cells::margins(&attributes);
+            let borders = borders::resolve(
+                styles.document,
+                table,
+                &attributes,
+                [
+                    row_index,
+                    column,
+                    cell.row_span,
+                    cell.column_span,
+                    grid.rows.len(),
+                    grid.column_count,
+                ],
+            );
+            let mut margins = cells::margins(&attributes);
+            // The text keeps clear of a side border that is wider than its margin.
+            for side in [1, 3] {
+                margins[side] = margins[side].max(borders[side].width / 2.0 - BORDER_OVERLAP);
+            }
             let mut content = cells::content(&cell.element.children, &attributes);
             cells::inherit_image_alignment(
                 &mut content,
@@ -249,19 +269,6 @@ pub(super) fn prepare(
                 widest: whole_twips(intrinsic.widest + margins[1] + margins[3]),
                 longest: whole_twips(intrinsic.longest + margins[1] + margins[3]),
             });
-            let borders = borders::resolve(
-                styles.document,
-                table,
-                &attributes,
-                [
-                    row_index,
-                    column,
-                    cell.row_span,
-                    cell.column_span,
-                    grid.rows.len(),
-                    grid.column_count,
-                ],
-            );
             row_plan.cells.push(CellPlan {
                 column,
                 column_span: cell.column_span,

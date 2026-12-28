@@ -157,10 +157,6 @@ fn content_with_spacing(
             preserve_style_spacing,
         );
         let mut element = original.clone();
-        if matches!(element.kind, ElementKind::Chart | ElementKind::Math) {
-            element.kind = ElementKind::Paragraph;
-            element.children = vec![Content::Text(super::super::fallbacks::text(original))];
-        }
         match element.kind {
             ElementKind::Paragraph | ElementKind::Heading => {
                 let mut inherited = attributes.clone();

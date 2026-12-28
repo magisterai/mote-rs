@@ -1,4 +1,7 @@
-use super::super::{PageOperation, Rule, RuleRole};
+use super::super::{
+    RuleRole,
+    border_lines::{self, BorderLine},
+};
 use super::*;
 use crate::model::{Document, Value};
 use std::collections::BTreeMap;
@@ -7,6 +10,7 @@ pub(super) struct Candidate {
     specified: bool,
     priority: u8,
     weight: u8,
+    /// The room that the lines of the border take across it.
     pub width: f64,
     color: String,
     style: String,
@@ -46,7 +50,7 @@ fn candidate(value: &Value, priority: u8, fallback: &str) -> Candidate {
             "thick" => 2,
             _ => 1,
         },
-        width: width.max(0.0),
+        width: border_lines::extent(&style, width.max(0.0)),
         color: super::super::style_values::color(&properties, "color")
             .unwrap_or_else(|| fallback.into()),
         style,
@@ -265,7 +269,9 @@ impl Collector {
                 .or_default()
                 .extend(segments);
         }
-        for ((page, vertical, fixed), segments) in self.segments {
+        let crossing = Crossing(&self.segments);
+        for ((page, vertical, fixed), segments) in &self.segments {
+            let (page, vertical, fixed) = (*page, *vertical, *fixed);
             let mut points: Vec<f64> = segments
                 .iter()
                 .flat_map(|(start, end, _)| [*start, *end])
@@ -276,7 +282,7 @@ impl Collector {
             for endpoints in points.windows(2) {
                 let middle = (endpoints[0] + endpoints[1]) / 2.0;
                 let mut selected = Candidate::default();
-                for (start, end, candidate) in &segments {
+                for (start, end, candidate) in segments {
                     if middle > *start - 0.01 && middle < *end + 0.01 {
                         selected = winner(&selected, candidate).clone();
                     }
@@ -289,6 +295,7 @@ impl Collector {
                     && previous.width == selected.width
                     && previous.color == selected.color
                     && previous.style == selected.style
+                    && border_lines::count(&selected.style) == 1
                 {
                     *end = endpoints[1];
                 } else {
@@ -299,54 +306,72 @@ impl Collector {
                 // A row ends with the border beneath it, and the table begins
                 // with its top border, so a horizontal border lies wholly above
                 // the edge it belongs to; a vertical border straddles its edge.
-                let fixed =
+                let center =
                     fixed as f64 / 1000.0 - if vertical { 0.0 } else { candidate.width / 2.0 };
-                let place = |along: f64| {
-                    if vertical {
-                        [fixed, along]
-                    } else {
-                        [along, fixed]
-                    }
-                };
-                let mut push = |start: f64, end: f64, dash: Vec<f64>| {
-                    pages[page].operations.push(PageOperation::Stroke {
-                        rule: Rule {
-                            role: RuleRole::TableBorder,
-                            start: place(start),
-                            end: place(end),
-                            width: candidate.width,
-                            color: candidate.color.clone(),
-                        },
-                        dash,
-                        round_cap: false,
+                let band = [center, candidate.width / 2.0];
+                let count = border_lines::count(&candidate.style);
+                let line = candidate.width / (2 * count - 1) as f64;
+                for index in 0..count {
+                    // The distance of the line from the middle of the border.
+                    let aside = (2.0 * index as f64 - (count - 1) as f64) * line;
+                    let [start, end] = [(start, 1.0), (end, -1.0)].map(|(node, inward)| {
+                        crossing.end((page, vertical), node, band, aside, inward)
                     });
-                };
-                let Some(dash) = dash(&candidate) else {
-                    push(start, end, Vec::new());
-                    continue;
-                };
-                // The dashes of Word begin at whole periods from the edge of the
-                // page, so that a border may begin within one.
-                let period = 2.0 * dash;
-                let begun = (start / period).floor() * period;
-                if start < begun + dash {
-                    push(start, end.min(begun + dash), Vec::new());
-                }
-                if begun + period < end {
-                    push(begun + period, end, vec![dash; 2]);
+                    let place = |along: f64| {
+                        if vertical {
+                            [center + aside, along]
+                        } else {
+                            [along, center + aside]
+                        }
+                    };
+                    BorderLine {
+                        role: RuleRole::TableBorder,
+                        style: &candidate.style,
+                        width: line,
+                        color: &candidate.color,
+                        start: place(start),
+                        end: place(end),
+                    }
+                    .paint(&mut pages[page].operations);
                 }
             }
         }
     }
 }
 
-/// Returns the length of a dash or a dot of a border and of the gap after it, as
-/// Word's exports of borders of half a point to three points show them.
-fn dash(border: &Candidate) -> Option<f64> {
-    const SCALE: f64 = 0.96;
-    match border.style.as_str() {
-        "dashed" => Some(4.0 * SCALE * border.width),
-        "dotted" => Some(SCALE * border.width),
-        _ => None,
+/// Finds where the lines of a border of several end at the borders that cross it.
+struct Crossing<'segments>(&'segments EdgeGroups);
+
+impl Crossing<'_> {
+    /// Returns the end of a line `aside` of the middle of its border at the node
+    /// where another border crosses it. The lines of a cell meet in its corner, and
+    /// the outermost meet beyond the node. The band of the border is given by its
+    /// middle and half its width, and `inward` is the way into the border.
+    fn end(
+        &self,
+        (page, vertical): (usize, bool),
+        node: f64,
+        [center, half]: [f64; 2],
+        aside: f64,
+        inward: f64,
+    ) -> f64 {
+        let beside = |sign: f64| {
+            let group = self.0.get(&(page, !vertical, edge_key(node)))?;
+            let near = center + sign * (half + 0.5);
+            let covers = |(start, end, candidate): &&(f64, f64, Candidate)| {
+                *start < near && near < *end && border_lines::count(&candidate.style) > 1
+            };
+            group.iter().find(covers).map(|(_, _, candidate)| candidate)
+        };
+        let side = if aside < 0.0 { -1.0 } else { 1.0 };
+        let (own, other) = (beside(side), beside(-side));
+        let Some(border) = own.or(other) else {
+            return node;
+        };
+        let line = border.width / (2 * border_lines::count(&border.style) - 1) as f64;
+        let middle = node - if vertical { border.width / 2.0 } else { 0.0 };
+        let way = if own.is_some() { inward } else { -inward };
+        // The corner of the two lines includes the width of the crossing one.
+        middle + way * aside.abs() - inward * line / 2.0
     }
 }

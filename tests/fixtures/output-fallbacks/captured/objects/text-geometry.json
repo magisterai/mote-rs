@@ -68,54 +68,6 @@
         "baseline": 111.35,
         "fragments": [
           {
-            "advance": 33.627,
-            "baseline": 111.35,
-            "font": "Helvetica",
-            "height": 10.175,
-            "missing_codepoints": [],
-            "size": 11.0,
-            "text": "[chart: ",
-            "top": 103.452,
-            "variant": "regular",
-            "width": 33.627,
-            "x": 78.25
-          },
-          {
-            "advance": 22.0,
-            "baseline": 111.35,
-            "font": "Helvetica",
-            "height": 10.175,
-            "missing_codepoints": [],
-            "size": 11.0,
-            "text": "Cell ",
-            "top": 103.452,
-            "variant": "regular",
-            "width": 22.0,
-            "x": 111.87700000000001
-          },
-          {
-            "advance": 29.348,
-            "baseline": 111.35,
-            "font": "Helvetica",
-            "height": 10.175,
-            "missing_codepoints": [],
-            "size": 11.0,
-            "text": "totals]",
-            "top": 103.452,
-            "variant": "regular",
-            "width": 29.348,
-            "x": 133.877
-          }
-        ],
-        "height": 15.179999999999998,
-        "top": 100.67999999999999,
-        "width": 84.975,
-        "x": 78.25
-      },
-      {
-        "baseline": 111.35,
-        "fragments": [
-          {
             "advance": 36.685,
             "baseline": 111.35,
             "font": "Helvetica",
@@ -126,7 +78,7 @@
             "top": 103.452,
             "variant": "regular",
             "width": 36.685,
-            "x": 175.25
+            "x": 162.25
           },
           {
             "advance": 18.348,
@@ -139,7 +91,7 @@
             "top": 103.452,
             "variant": "regular",
             "width": 18.348,
-            "x": 211.935
+            "x": 198.935
           },
           {
             "advance": 27.511,
@@ -152,59 +104,182 @@
             "top": 103.452,
             "variant": "regular",
             "width": 27.511,
-            "x": 230.28300000000002
+            "x": 217.28300000000002
           }
         ],
         "height": 15.179999999999998,
         "top": 100.67999999999999,
         "width": 82.544,
-        "x": 175.25
+        "x": 162.25
       },
       {
-        "baseline": 139.02999999999997,
+        "baseline": 121.32000000000001,
+        "fragments": [
+          {
+            "advance": 27.1875,
+            "baseline": 121.32000000000001,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 17.078125,
+            "missing_codepoints": [],
+            "size": 14.0,
+            "text": "Cell ",
+            "top": 108.17937500000001,
+            "variant": "regular",
+            "width": 27.1875,
+            "x": 83.328125
+          },
+          {
+            "advance": 34.65625,
+            "baseline": 121.32000000000001,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 17.078125,
+            "missing_codepoints": [],
+            "size": 14.0,
+            "text": "totals",
+            "top": 108.17937500000001,
+            "variant": "regular",
+            "width": 34.65625,
+            "x": 110.515625
+          }
+        ],
+        "height": 16.8504,
+        "top": 108.69480000000001,
+        "width": 61.84375,
+        "x": 83.328125
+      },
+      {
+        "baseline": 140.04000000000002,
+        "fragments": [
+          {
+            "advance": 4.8125,
+            "baseline": 140.04000000000002,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 10.984375,
+            "missing_codepoints": [],
+            "size": 9.0,
+            "text": "5",
+            "top": 131.586875,
+            "variant": "regular",
+            "width": 4.8125,
+            "x": 92.125625
+          }
+        ],
+        "height": 10.8324,
+        "top": 131.9238,
+        "width": 4.8125,
+        "x": 92.125625
+      },
+      {
+        "baseline": 151.82999999999998,
+        "fragments": [
+          {
+            "advance": 4.8125,
+            "baseline": 151.82999999999998,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 10.984375,
+            "missing_codepoints": [],
+            "size": 9.0,
+            "text": "0",
+            "top": 143.37687499999998,
+            "variant": "regular",
+            "width": 4.8125,
+            "x": 92.125625
+          }
+        ],
+        "height": 10.8324,
+        "top": 143.7138,
+        "width": 4.8125,
+        "x": 92.125625
+      },
+      {
+        "baseline": 163.53,
+        "fragments": [
+          {
+            "advance": 4.8125,
+            "baseline": 163.53,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 10.984375,
+            "missing_codepoints": [],
+            "size": 9.0,
+            "text": "1",
+            "top": 155.076875,
+            "variant": "regular",
+            "width": 4.8125,
+            "x": 111.32734375
+          }
+        ],
+        "height": 10.8324,
+        "top": 155.4138,
+        "width": 4.8125,
+        "x": 111.32734375
+      },
+      {
+        "baseline": 163.53,
+        "fragments": [
+          {
+            "advance": 4.8125,
+            "baseline": 163.53,
+            "font": "95980114fcfd42f2f9c446dae429b70582bf2f03097d68433ea9e7d85a49da0b",
+            "height": 10.984375,
+            "missing_codepoints": [],
+            "size": 9.0,
+            "text": "2",
+            "top": 155.076875,
+            "variant": "regular",
+            "width": 4.8125,
+            "x": 128.33828125
+          }
+        ],
+        "height": 10.8324,
+        "top": 155.4138,
+        "width": 4.8125,
+        "x": 128.33828125
+      },
+      {
+        "baseline": 195.85,
         "fragments": [
           {
             "advance": 26.29,
-            "baseline": 139.02999999999997,
+            "baseline": 195.85,
             "font": "Helvetica",
             "height": 10.175,
             "missing_codepoints": [],
             "size": 11.0,
             "text": "After ",
-            "top": 131.13199999999998,
+            "top": 187.952,
             "variant": "regular",
             "width": 26.29,
             "x": 72.0
           },
           {
             "advance": 18.348,
-            "baseline": 139.02999999999997,
+            "baseline": 195.85,
             "font": "Helvetica",
             "height": 10.175,
             "missing_codepoints": [],
             "size": 11.0,
             "text": "the ",
-            "top": 131.13199999999998,
+            "top": 187.952,
             "variant": "regular",
             "width": 18.348,
             "x": 98.28999999999999
           },
           {
             "advance": 26.906,
-            "baseline": 139.02999999999997,
+            "baseline": 195.85,
             "font": "Helvetica",
             "height": 10.175,
             "missing_codepoints": [],
             "size": 11.0,
             "text": "table.",
-            "top": 131.13199999999998,
+            "top": 187.952,
             "variant": "regular",
             "width": 26.906,
             "x": 116.638
           }
         ],
         "height": 15.179999999999998,
-        "top": 128.35999999999999,
+        "top": 185.18,
         "width": 71.544,
         "x": 72.0
       }

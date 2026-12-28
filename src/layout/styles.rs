@@ -10,6 +10,9 @@ use crate::{
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct BorderSide {
+    /// The style of Word, such as `single` or `dashed`.
+    pub style: String,
+    /// The width of one line of the border.
     pub width: f64,
     pub space: f64,
     pub color: String,
@@ -176,6 +179,7 @@ impl<'document> LayoutStyleResolver<'document> {
             );
         } else if normalize_style_name(&name) == "horizontalrule" {
             borders.bottom = Some(BorderSide {
+                style: "single".into(),
                 width: DEFAULT_BORDER_WIDTH,
                 space: 0.0,
                 color: "D1D5DB".into(),
@@ -705,7 +709,11 @@ impl ParagraphBorders {
 
 impl BorderSide {
     pub fn outset(&self) -> f64 {
-        self.space + self.width
+        self.space + self.extent()
+    }
+    /// The room that the lines of the border take.
+    pub fn extent(&self) -> f64 {
+        super::border_lines::extent(&self.style, self.width)
     }
 }
 
@@ -739,6 +747,7 @@ fn border_side(value: &Value) -> Option<BorderSide> {
     };
     let Some(fields) = fields else {
         return Some(BorderSide {
+            style: value.to_text(),
             width: DEFAULT_BORDER_WIDTH,
             space: 0.0,
             color: DEFAULT_BORDER_COLOR.into(),
@@ -760,6 +769,7 @@ fn border_side(value: &Value) -> Option<BorderSide> {
             .map(|eighths| eighths / 8.0),
     };
     Some(BorderSide {
+        style,
         width: width
             .filter(|width| *width > 0.0)
             .unwrap_or(DEFAULT_BORDER_WIDTH),

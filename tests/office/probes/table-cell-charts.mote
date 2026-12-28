@@ -1,0 +1,62 @@
+#document(default_font = "Helvetica", default_size = pt(10))
+
+CHARTS IN CELLS.
+
+#table(width = inch(6.5), layout = "fixed")[
+#row[
+#cell(width = inch(3.25))[
+#chart(kind = "column", width = inch(3), height = inch(2), title = "Sales", data = { categories = { "A", "B", "C" }, series = { { name = "S", values = { 3, 5, 2 } } } })
+]
+#cell(width = inch(3.25))[
+Text above
+
+#chart(kind = "pie", width = inch(2), height = inch(1.5), title = "Sales", data = { categories = { "A", "B", "C" }, series = { { name = "S", values = { 3, 5, 2 } } } })
+
+Text below
+]
+]
+]
+
+Between.
+
+#table[
+#row[
+#cell[Automatic]
+#cell[
+#chart(kind = "line", width = inch(4), height = inch(2), title = "Sales", data = { categories = { "A", "B", "C" }, series = { { name = "S", values = { 3, 5, 2 } } } })
+]
+]
+]
+
+Between.
+
+#table(width = inch(3), layout = "fixed")[
+#row[
+#cell(width = inch(3))[
+#chart(kind = "bar", width = inch(5), height = inch(2), title = "Sales", data = { categories = { "A", "B", "C" }, series = { { name = "S", values = { 3, 5, 2 } } } })
+]
+]
+]
+
+After a chart wider than its cell.
+
+#table(width = inch(5), layout = "fixed")[
+#row[
+#cell(width = inch(2.5))[
+\[
+\frac{a}{b} + x^2
+\]
+]
+#cell(width = inch(2.5))[
+Text above
+
+\[
+\sqrt{y}
+\]
+
+Text below
+]
+]
+]
+
+After equations in cells.

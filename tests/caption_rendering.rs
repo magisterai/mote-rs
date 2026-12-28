@@ -135,16 +135,13 @@ fn caption_targets_follow_the_placed_caption_after_natural_pagination() {
 }
 #[test]
 fn caption_numbering_limits_remain_explicit() {
-    for case in ["nested", "stories"] {
-        let rendered = planned(case);
-        assert!(
-            rendered
-                .warnings
-                .iter()
-                .any(|warning| warning.contains("reference numbering can differ")),
-            "{case}"
-        );
-    }
+    let nested = planned("nested");
+    assert!(
+        nested
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("reference numbering can differ"))
+    );
     let rendered = planned("image");
     assert!(
         rendered

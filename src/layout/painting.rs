@@ -437,7 +437,7 @@ fn shading_reach(borders: &crate::layout::ParagraphBorders) -> [f64; 2] {
     });
     [
         SIDE_RULE_CLEARANCE + left,
-        SIDE_RULE_CLEARANCE + right.space + right.width / 2.0,
+        SIDE_RULE_CLEARANCE + right.space + right.extent() - right.width / 2.0,
     ]
 }
 
@@ -459,35 +459,57 @@ fn paint_borders(
     let right = left + box_frame.width;
     let top = placement.top;
     let bottom = placement.top + placement.height;
-    let mut rule = |start: [f64; 2], end: [f64; 2], side: &crate::layout::BorderSide| {
-        page.operations.push(PageOperation::Rule(Rule {
-            role: crate::layout::RuleRole::Generic,
-            start,
-            end,
-            width: side.width,
-            color: side.color.clone(),
-        }));
-    };
     let reach = |side: &Option<crate::layout::BorderSide>| {
         SIDE_RULE_CLEARANCE + side.as_ref().map_or(0.0, crate::layout::BorderSide::outset)
     };
     let left_edge = left - reach(&borders.left);
     let right_edge = right + reach(&borders.right);
     let side_top = joined_top.unwrap_or(top);
-    if let Some(side) = &borders.left {
-        let x = left - SIDE_RULE_CLEARANCE - side.space - side.width / 2.0;
-        rule([x, side_top], [x, bottom], side);
-    }
-    if let Some(side) = &borders.right {
-        let x = right + SIDE_RULE_CLEARANCE + side.space + side.width / 2.0;
-        rule([x, side_top], [x, bottom], side);
-    }
-    if first && let Some(side) = &borders.top {
-        let y = top + side.width / 2.0;
-        rule([left_edge, y], [right_edge, y], side);
-    }
-    if last && let Some(side) = &borders.bottom {
-        let y = bottom - side.width / 2.0;
-        rule([left_edge, y], [right_edge, y], side);
+    let edges = [
+        borders.left.as_ref(),
+        borders.top.as_ref().filter(|_| first),
+        borders.right.as_ref(),
+        borders.bottom.as_ref().filter(|_| last),
+    ];
+    // The lines of a border of several meet those of the next side one by one,
+    // from the outermost to the innermost.
+    let inset = |edge: usize, line: usize| {
+        let side = edges[edge % 4];
+        side.filter(|side| super::border_lines::count(&side.style) > 1)
+            .map_or(0.0, |side| 2.0 * side.width * line as f64)
+    };
+    // The top and the bottom lie over the sides.
+    for index in [0, 2, 1, 3] {
+        let Some(side) = edges[index] else { continue };
+        for line in 0..super::border_lines::count(&side.style) {
+            let across = side.width * (2 * line) as f64 + side.width / 2.0;
+            let (start, end) = if index % 2 == 0 {
+                let x = if index == 0 {
+                    left_edge + across
+                } else {
+                    right_edge - across
+                };
+                ([x, side_top + inset(1, line)], [x, bottom - inset(3, line)])
+            } else {
+                let y = if index == 1 {
+                    top + across
+                } else {
+                    bottom - across
+                };
+                (
+                    [left_edge + inset(0, line), y],
+                    [right_edge - inset(2, line), y],
+                )
+            };
+            super::border_lines::BorderLine {
+                role: crate::layout::RuleRole::Generic,
+                style: &side.style,
+                width: side.width,
+                color: &side.color,
+                start,
+                end,
+            }
+            .paint(&mut page.operations);
+        }
     }
 }

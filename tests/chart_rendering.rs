@@ -208,23 +208,11 @@ fn native_chart_support_boundaries_and_numeric_failures_are_explicit() {
             "{source}"
         );
     }
-    let document = mote::compile("#table[#row[#cell[#chart(data={values={1}})]]]").unwrap();
-    let fallback = render::plan(&document, &resolver, None).unwrap();
-    assert!(
-        fallback
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("chart geometry"))
-    );
-    assert!(
-        fallback
-            .output
-            .pages
-            .iter()
-            .flat_map(|page| &page.lines)
-            .flat_map(|placed| &placed.line.fragments)
-            .any(|fragment| fragment.text == "[chart]")
-    );
+}
+
+#[test]
+fn chart_attributes_without_a_native_effect_are_reported() {
+    let resolver = FileAssetResolver::new(".").unwrap();
     let document =
         mote::compile("#chart(data={values={1}},axis={value={major_unit=10}},style='Retained')")
             .unwrap();
@@ -239,6 +227,28 @@ fn native_chart_support_boundaries_and_numeric_failures_are_explicit() {
             .iter()
             .any(|warning| warning.contains("style"))
     );
+}
+
+#[test]
+fn a_chart_in_a_cell_is_drawn_and_gives_the_row_its_height() {
+    let document = mote::compile(
+        "#table[#row[#cell[#chart(width=inch(2),height=inch(1.5),data={values={1}})]]]\n\nBelow.",
+    )
+    .unwrap();
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let plan = render::plan(&document, &resolver, None).unwrap();
+    assert!(plan.warnings.is_empty(), "{:?}", plan.warnings);
+    let page = &plan.output.pages[0];
+    let bars = page
+        .operations
+        .iter()
+        .filter(|operation| matches!(operation, mote::layout::PageOperation::Rectangle(_)));
+    assert!(bars.count() > 0);
+    let below = page
+        .lines
+        .iter()
+        .find(|line| line.line.fragments[0].text.starts_with("Below"));
+    assert!(below.unwrap().top > 72.0 + 108.0);
 }
 
 #[test]

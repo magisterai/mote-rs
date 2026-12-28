@@ -307,11 +307,6 @@ fn content(
                 }
             }
             ElementKind::Chart => {
-                if in_cell {
-                    warnings.insert(format!(
-                        "{path} chart geometry is omitted from native table cells"
-                    ));
-                }
                 allowed.extend_from_slice(charts::warnings(
                     attributes, &path, flattened, true, warnings,
                 ));
@@ -652,7 +647,7 @@ fn nested(
                 Some(value) => value.to_text(),
                 None => continue,
             };
-            if !matches!(style.as_str(), "" | "single" | "thick" | "none" | "nil") {
+            if !crate::layout::border_lines::is_drawn(&style) {
                 warnings.insert(format!(
                     "{path}.border.{side} style {style:?} is drawn as a single line"
                 ));
@@ -835,11 +830,10 @@ fn table_fields(properties: &Properties, path: &str, warnings: &mut BTreeSet<Str
             } else {
                 value.to_text()
             };
-            if !matches!(
-                style.as_str(),
-                "" | "single" | "none" | "nil" | "dotted" | "dashed"
-            ) {
-                warnings.insert(format!("{path}.borders.{side} uses a single native stroke for {style:?}; border conflict priority is retained"));
+            if !crate::layout::border_lines::is_drawn(&style) {
+                warnings.insert(format!(
+                    "{path}.borders.{side} style {style:?} is drawn as a single line"
+                ));
             }
         }
     }

@@ -1,6 +1,7 @@
 //! Native text geometry shared by output painters.
 
 mod blocks;
+pub(crate) mod border_lines;
 mod captions;
 pub(crate) mod charts;
 mod columns;
@@ -9,7 +10,6 @@ mod dividers;
 mod document;
 pub(crate) mod drawing_text;
 pub(crate) mod drawings;
-mod fallbacks;
 pub(crate) mod fields;
 pub(crate) mod lists;
 mod notes;

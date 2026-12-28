@@ -112,6 +112,11 @@ pub(super) fn intrinsic(
                         widest = widest.max(line_width + inset);
                     }
                 }
+                Block::Chart(chart) => {
+                    preferred = preferred.max(chart.width + inset).max(floor);
+                    widest = widest.max(chart.width + inset);
+                    minimum = minimum.max(floor);
+                }
                 Block::Image(image) => {
                     preferred = preferred.max(image.width + inset).max(floor);
                     widest = widest.max(image.width + inset);

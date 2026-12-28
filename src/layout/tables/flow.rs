@@ -546,8 +546,8 @@ fn place_cell<'plan>(
                 }
                 None => drawings.push(drawing),
             },
-            // Cell content holds a chart as its fallback paragraph.
-            Block::Chart(_) | Block::Break(_) => {}
+            Block::Chart(chart) => chart.place(page, object_left, block_top),
+            Block::Break(_) => {}
         }
         painting.clear_fill();
     }

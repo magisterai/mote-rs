@@ -1,0 +1,188 @@
+{
+  "package_sha256": "9cafd47117f070639350355d315930e0c4fe39703e8d4ce213392ad84990affb",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "PARAGRAPH BORDERS: the height that each style takes, and its look.",
+          "x": 60.0
+        },
+        {
+          "baseline": 71.52,
+          "text": "Below single 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 93.6,
+          "text": "Below single 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 117.12,
+          "text": "Below single 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 141.84,
+          "text": "Below thick 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 164.16,
+          "text": "Below thick 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 187.44,
+          "text": "Below thick 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 212.16,
+          "text": "Below double 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 235.68,
+          "text": "Below double 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 261.84,
+          "text": "Below double 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 292.56,
+          "text": "Below triple 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 317.04,
+          "text": "Below triple 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 346.32,
+          "text": "Below triple 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 383.04,
+          "text": "Below dotted 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 405.36,
+          "text": "Below dotted 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 428.64,
+          "text": "Below dotted 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 453.6,
+          "text": "Below dashed 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 475.92,
+          "text": "Below dashed 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 499.2,
+          "text": "Below dashed 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 523.92,
+          "text": "Below dotDash 0.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 546.24,
+          "text": "Below dotDash 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 569.52,
+          "text": "Below dotDash 3",
+          "x": 60.0
+        },
+        {
+          "baseline": 602.88,
+          "text": "Around double 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 630.48,
+          "text": "in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and",
+          "x": 60.0
+        },
+        {
+          "baseline": 644.4,
+          "text": "ends on each of the four sides of the box",
+          "x": 60.0
+        },
+        {
+          "baseline": 674.64,
+          "text": "Between.",
+          "x": 60.0
+        },
+        {
+          "baseline": 702.0,
+          "text": "Around dashed 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 729.6,
+          "text": "in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and",
+          "x": 60.0
+        },
+        {
+          "baseline": 743.28,
+          "text": "ends on each of the four sides of the box",
+          "x": 60.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 49.68,
+          "text": "Between.",
+          "x": 60.0
+        },
+        {
+          "baseline": 77.04,
+          "text": "Around dotted 1.5",
+          "x": 60.0
+        },
+        {
+          "baseline": 104.64,
+          "text": "in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and",
+          "x": 60.0
+        },
+        {
+          "baseline": 118.32,
+          "text": "ends on each of the four sides of the box",
+          "x": 60.0
+        },
+        {
+          "baseline": 145.68,
+          "text": "Between.",
+          "x": 60.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

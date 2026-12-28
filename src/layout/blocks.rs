@@ -126,13 +126,10 @@ pub(super) fn prepare_content(
                 builder.flow_start = false;
             }
             ElementKind::Chart => {
-                if in_cell {
-                    return Err(LayoutError::Unsupported(
-                        "native charts in table cells are not yet supported".into(),
-                    ));
-                }
+                // Word cuts off a chart that is wider than its cell.
+                let room = if in_cell { f64::INFINITY } else { width };
                 let mut chart =
-                    super::charts::ChartBlock::prepare(element, width, styles, builder.measurer)?;
+                    super::charts::ChartBlock::prepare(element, room, styles, builder.measurer)?;
                 chart.anchors = std::mem::take(&mut builder.pending_anchors);
                 if chart.height > 0.0 {
                     builder.flow_start = false;

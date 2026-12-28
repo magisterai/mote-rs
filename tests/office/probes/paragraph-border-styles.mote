@@ -1,0 +1,64 @@
+#document(default_font = "Helvetica", default_size = pt(10), margin = { top = pt(40), bottom = pt(40), left = pt(60), right = pt(60) })
+
+PARAGRAPH BORDERS: the height that each style takes, and its look.
+
+#paragraph(border = { bottom = { style = "single", width = pt(0.5), color = "#1d4ed8" } })[Below single 0.5]
+
+#paragraph(border = { bottom = { style = "single", width = pt(1.5), color = "#1d4ed8" } })[Below single 1.5]
+
+#paragraph(border = { bottom = { style = "single", width = pt(3), color = "#1d4ed8" } })[Below single 3]
+
+#paragraph(border = { bottom = { style = "thick", width = pt(0.5), color = "#1d4ed8" } })[Below thick 0.5]
+
+#paragraph(border = { bottom = { style = "thick", width = pt(1.5), color = "#1d4ed8" } })[Below thick 1.5]
+
+#paragraph(border = { bottom = { style = "thick", width = pt(3), color = "#1d4ed8" } })[Below thick 3]
+
+#paragraph(border = { bottom = { style = "double", width = pt(0.5), color = "#1d4ed8" } })[Below double 0.5]
+
+#paragraph(border = { bottom = { style = "double", width = pt(1.5), color = "#1d4ed8" } })[Below double 1.5]
+
+#paragraph(border = { bottom = { style = "double", width = pt(3), color = "#1d4ed8" } })[Below double 3]
+
+#paragraph(border = { bottom = { style = "triple", width = pt(0.5), color = "#1d4ed8" } })[Below triple 0.5]
+
+#paragraph(border = { bottom = { style = "triple", width = pt(1.5), color = "#1d4ed8" } })[Below triple 1.5]
+
+#paragraph(border = { bottom = { style = "triple", width = pt(3), color = "#1d4ed8" } })[Below triple 3]
+
+#paragraph(border = { bottom = { style = "dotted", width = pt(0.5), color = "#1d4ed8" } })[Below dotted 0.5]
+
+#paragraph(border = { bottom = { style = "dotted", width = pt(1.5), color = "#1d4ed8" } })[Below dotted 1.5]
+
+#paragraph(border = { bottom = { style = "dotted", width = pt(3), color = "#1d4ed8" } })[Below dotted 3]
+
+#paragraph(border = { bottom = { style = "dashed", width = pt(0.5), color = "#1d4ed8" } })[Below dashed 0.5]
+
+#paragraph(border = { bottom = { style = "dashed", width = pt(1.5), color = "#1d4ed8" } })[Below dashed 1.5]
+
+#paragraph(border = { bottom = { style = "dashed", width = pt(3), color = "#1d4ed8" } })[Below dashed 3]
+
+#paragraph(border = { bottom = { style = "dotDash", width = pt(0.5), color = "#1d4ed8" } })[Below dotDash 0.5]
+
+#paragraph(border = { bottom = { style = "dotDash", width = pt(1.5), color = "#1d4ed8" } })[Below dotDash 1.5]
+
+#paragraph(border = { bottom = { style = "dotDash", width = pt(3), color = "#1d4ed8" } })[Below dotDash 3]
+
+#paragraph(border = { all = { style = "double", width = pt(1.5), space = pt(4), color = "#b91c1c" } })[Around double 1.5
+
+in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and ends on each of the four sides of the box]
+
+Between.
+
+#paragraph(border = { all = { style = "dashed", width = pt(1.5), space = pt(4), color = "#b91c1c" } })[Around dashed 1.5
+
+in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and ends on each of the four sides of the box]
+
+Between.
+
+#paragraph(border = { all = { style = "dotted", width = pt(1.5), space = pt(4), color = "#b91c1c" } })[Around dotted 1.5
+
+in two lines of text, so that the sides are long enough to show how the pattern goes on, and where it begins and ends on each of the four sides of the box]
+
+Between.
+

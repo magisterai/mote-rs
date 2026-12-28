@@ -1,0 +1,67 @@
+#document(default_font = "Helvetica", default_size = pt(10), margin = { top = pt(40), bottom = pt(40), left = pt(60), right = pt(60) })
+
+TABLE BORDERS of two and of three lines.
+
+#table(width = inch(4), borders = { all = { style = "double", width = pt(0.5), color = "#1d4ed8" } })[
+#row[#cell[double 0.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "double", width = pt(1.5), color = "#1d4ed8" } })[
+#row[#cell[double 1.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "double", width = pt(3), color = "#1d4ed8" } })[
+#row[#cell[double 3] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "triple", width = pt(0.5), color = "#1d4ed8" } })[
+#row[#cell[triple 0.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "triple", width = pt(1.5), color = "#1d4ed8" } })[
+#row[#cell[triple 1.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "triple", width = pt(3), color = "#1d4ed8" } })[
+#row[#cell[triple 3] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "dotDash", width = pt(0.5), color = "#1d4ed8" } })[
+#row[#cell[dotDash 0.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "dotDash", width = pt(1.5), color = "#1d4ed8" } })[
+#row[#cell[dotDash 1.5] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+
+#table(width = inch(4), borders = { all = { style = "dotDash", width = pt(3), color = "#1d4ed8" } })[
+#row[#cell[dotDash 3] #cell[Second cell]]
+#row[#cell[Second row] #cell[Last cell]]
+]
+
+Between.
+

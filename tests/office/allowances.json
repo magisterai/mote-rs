@@ -701,6 +701,15 @@
     "unmatched": 0,
     "vertical": 0.6
   },
+  "probes/paragraph-border-styles": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 2347,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/paragraph-borders": {
     "divided": 0,
     "horizontal": 0.1,
@@ -1015,6 +1024,24 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/table-border-lines": {
+    "divided": 0,
+    "horizontal": 0.7,
+    "marks": 4978,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-cell-charts": {
+    "divided": 0,
+    "horizontal": 7.5,
+    "marks": 1103,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 4,
+    "vertical": 1.8
   },
   "probes/table-column-automatic": {
     "divided": 0,
