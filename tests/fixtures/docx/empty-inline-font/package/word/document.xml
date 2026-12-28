@@ -32,6 +32,8 @@
         <w:rPr>
           <w:rStyle w:val="Accent"/>
           <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/>
+          <w:i/>
+          <w:iCs/>
         </w:rPr>
         <w:t xml:space="preserve">style and empty font</w:t>
       </w:r>

@@ -1,5 +1,5 @@
 //! Painter-neutral page plans and composition of prepared content.
-use super::{PageGeometry, PageOperation, TextLine};
+use super::{ListMarker, ListMarkerKind, PageGeometry, PageOperation, TextLine};
 
 #[cfg(test)]
 mod tests;
@@ -100,6 +100,19 @@ impl TextPage {
     pub(super) fn push_line(&mut self, line: PlacedTextLine) {
         for fragment in &line.line.fragments {
             self.place_anchors(&fragment.anchors, [fragment.x, line.top]);
+            if let Some(checked) = fragment.checkbox {
+                let size = fragment.style.measurement.size_points;
+                self.operations
+                    .push(PageOperation::ListMarker(Box::new(ListMarker {
+                        kind: ListMarkerKind::Task,
+                        checked,
+                        slot: [fragment.x, line.top, size, line.line.height],
+                        baseline: fragment.baseline,
+                        font_size: size,
+                        color: fragment.style.color.clone(),
+                        text: None,
+                    })));
+            }
         }
         self.operations.push(PageOperation::Text(self.lines.len()));
         self.lines.push(line);

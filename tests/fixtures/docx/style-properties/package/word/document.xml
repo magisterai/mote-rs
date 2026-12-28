@@ -29,6 +29,8 @@
       <w:r>
         <w:rPr>
           <w:rStyle w:val="Style2"/>
+          <w:b/>
+          <w:bCs/>
         </w:rPr>
         <w:t xml:space="preserve">title</w:t>
       </w:r>
@@ -38,6 +40,8 @@
       <w:r>
         <w:rPr>
           <w:rStyle w:val="Style"/>
+          <w:i/>
+          <w:iCs/>
         </w:rPr>
         <w:t xml:space="preserve">question</w:t>
       </w:r>

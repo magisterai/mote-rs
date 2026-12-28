@@ -893,7 +893,7 @@
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 0.8
+    "vertical": 0.3
   },
   "word/03_nested_styles_layout": {
     "horizontal": 0.1,
@@ -905,7 +905,7 @@
   },
   "word/04_expanded_markdown": {
     "horizontal": 0.1,
-    "marks": 320,
+    "marks": 323,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
@@ -913,15 +913,15 @@
   },
   "word/05_full_page_markdown_report": {
     "horizontal": 0.2,
-    "marks": 128,
-    "median": 0.2,
+    "marks": 126,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
-    "vertical": 1.6
+    "vertical": 0.3
   },
   "word/06_full_page_layout_review": {
     "horizontal": 0.2,
-    "marks": 80,
+    "marks": 8,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -937,7 +937,7 @@
   },
   "word/08_lists": {
     "horizontal": 0.0,
-    "marks": 867,
+    "marks": 869,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -985,7 +985,7 @@
   },
   "word/14_glyph_coverage": {
     "horizontal": 0.0,
-    "marks": 207,
+    "marks": 409,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
@@ -1017,7 +1017,7 @@
   },
   "word/18_preserve_space": {
     "horizontal": 0.0,
-    "marks": 40,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1081,7 +1081,7 @@
   },
   "word/26_columns_longform": {
     "horizontal": 0.2,
-    "marks": 98,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1089,7 +1089,7 @@
   },
   "word/27_columns_layout": {
     "horizontal": 0.2,
-    "marks": 76,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1097,7 +1097,7 @@
   },
   "word/28_natural_column_balancing": {
     "horizontal": 0.0,
-    "marks": 12,
+    "marks": 0,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,

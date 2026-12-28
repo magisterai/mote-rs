@@ -260,11 +260,12 @@ pub fn plan_text(
                     current_page_field: None,
                     footnote_number: None,
                     formula: placed.run.formula.clone(),
+                    checkbox: None,
                     style: placed.run.style,
                 });
                 continue;
             }
-            if placed.run.fixed_advance.is_some() {
+            if placed.run.fixed_advance.is_some() && placed.run.checkbox.is_none() {
                 continue;
             }
             let spacing = wrapping::spacing(&placed.run, options.layout_kerning);
@@ -293,6 +294,7 @@ pub fn plan_text(
                 current_page_field: placed.run.current_page_field,
                 footnote_number: placed.run.footnote_number,
                 formula: None,
+                checkbox: placed.run.checkbox,
                 text: measurement.prepared_text,
                 x: placed.x,
                 baseline,

@@ -58,7 +58,7 @@ pub(super) fn write_caption(
             styles,
         )?);
         let mut instruction = format!(
-            r" SEQ {} \* {}",
+            r" SEQ {} \* {} \* MERGEFORMAT",
             numbering.sequence,
             super::sections::field_number_format(&numbering.format)
         );

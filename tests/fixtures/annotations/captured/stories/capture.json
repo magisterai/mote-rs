@@ -56,8 +56,8 @@
       "sha256": "0788d9ed150ad0999c2fa886aa7294ffab3333ef2f6795feb8f326d448f1db10"
     },
     "word/settings.xml": {
-      "path": "parts/fab64df4aecf6d49e2b37322a912f48fbf548f1fee7690ec909eda51a1a0d2bc.xml",
-      "sha256": "fab64df4aecf6d49e2b37322a912f48fbf548f1fee7690ec909eda51a1a0d2bc"
+      "path": "parts/74fc10911075274965032f81a09ad7c62f63708b413ae408124e7aa5a602466c.xml",
+      "sha256": "74fc10911075274965032f81a09ad7c62f63708b413ae408124e7aa5a602466c"
     },
     "word/styles.xml": {
       "path": "parts/0df77f2a202bb3468d9cd26d5a8e0f37aabe1dffca70c24f180e9cc7b130356e.xml",
@@ -67,7 +67,7 @@
   "pages": [
     {
       "path": "page-1.png",
-      "sha256": "19d031d38920d7a555b37cd64a50b3a55d29897e91c20363839f969b4eaf4f03",
+      "sha256": "830f55c84c994eb06a2591aa9a6e5564d8be387fbe783c14ee9bdd89f57e8a80",
       "maximum": 64,
       "mean": 12,
       "outliers": 0
@@ -76,6 +76,6 @@
   "warnings": [],
   "text_geometry": {
     "path": "text-geometry.json",
-    "sha256": "5a9a2899f3581283614a3cda8bad13e86c36ce312474c38d2f38cc2309b23268"
+    "sha256": "ada231b7957b1aeaf3e318fab3076cc80379ec351f49d3dd28286cc880ba4fff"
   }
 }

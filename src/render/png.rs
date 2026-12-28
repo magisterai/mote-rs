@@ -667,11 +667,6 @@ fn paint_marker(
         }
         ListMarkerKind::Bullet => {
             let ([center_x, center_y], radius) = marker.bullet_disc();
-            let color = marker
-                .text
-                .as_ref()
-                .and_then(|line| line.fragments.first())
-                .map_or("111827", |fragment| fragment.style.color.as_str());
             if let Some(path) = PathBuilder::from_circle(
                 (center_x * scale) as f32,
                 (center_y * scale) as f32,
@@ -679,7 +674,7 @@ fn paint_marker(
             ) {
                 pixels.fill_path(
                     &path,
-                    &paint(color, true)?,
+                    &paint(&marker.color, true)?,
                     FillRule::Winding,
                     Transform::identity(),
                     clip,
@@ -701,7 +696,7 @@ fn paint_marker(
     if let Some(path) = path.finish() {
         pixels.fill_path(
             &path,
-            &paint("111827", true)?,
+            &paint(&marker.color, true)?,
             FillRule::EvenOdd,
             Transform::identity(),
             clip,

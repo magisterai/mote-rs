@@ -1,5 +1,5 @@
 {
-  "package_sha256": "eef96cedf993846a8e955ccb39159d94f1b4d5138de377a10fd9a645fd0621fd",
+  "package_sha256": "2c0416c48b7740a1ccfbbe3f0d0b161c5d7ae9ea18710cf6b41581e60f0a5ca0",
   "pages": [
     {
       "height": 792.0,
@@ -74,5 +74,5 @@
       "width": 792.0
     }
   ],
-  "renderer": "Microsoft Word 16.114.1"
+  "renderer": "Microsoft Word 16.109.1"
 }

@@ -102,6 +102,7 @@ fn prepared_content() -> TextPage {
             slot: [20.0, 20.0, 50.0, 20.0],
             baseline: line.baseline,
             font_size: 11.0,
+            color: "111827".into(),
             text: Some(line),
         })),
         PageOperation::PopRotation,

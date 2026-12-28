@@ -293,6 +293,7 @@ pub(crate) fn fit_with_frame(
                     ],
                     baseline: top + line.baseline,
                     font_size: paragraph.style.text.measurement.size_points,
+                    color: paragraph.style.text.color.clone(),
                     text: None,
                 })));
         }

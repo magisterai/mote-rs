@@ -34,6 +34,11 @@
       <w:r>
         <w:rPr>
           <w:rStyle w:val="Accent"/>
+          <w:b w:val="0"/>
+          <w:bCs w:val="0"/>
+          <w:i w:val="0"/>
+          <w:iCs w:val="0"/>
+          <w:smallCaps w:val="0"/>
           <w:sz w:val="24"/>
           <w:szCs w:val="24"/>
         </w:rPr>
@@ -44,6 +49,9 @@
           <w:rStyle w:val="Accent"/>
           <w:b/>
           <w:bCs/>
+          <w:i w:val="0"/>
+          <w:iCs w:val="0"/>
+          <w:smallCaps w:val="0"/>
           <w:sz w:val="24"/>
           <w:szCs w:val="24"/>
         </w:rPr>
@@ -52,6 +60,11 @@
       <w:r>
         <w:rPr>
           <w:rStyle w:val="Accent"/>
+          <w:b w:val="0"/>
+          <w:bCs w:val="0"/>
+          <w:i w:val="0"/>
+          <w:iCs w:val="0"/>
+          <w:smallCaps w:val="0"/>
           <w:sz w:val="24"/>
           <w:szCs w:val="24"/>
         </w:rPr>

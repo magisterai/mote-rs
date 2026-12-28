@@ -79,6 +79,10 @@ pub(super) fn write(
                 .for_item(&item.attributes, item_level)?
                 .collect_paragraph_properties(&mut properties);
         }
+        properties.push(numbering::marker_format(
+            &state.resources.active_text,
+            styles,
+        )?);
         output.push_str(&format!("<w:p><w:pPr>{}</w:pPr>", properties.write()));
         if let Some(checked) = checked {
             output.push_str(&state.resources.controls.write_checkbox(

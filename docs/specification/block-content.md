@@ -37,8 +37,9 @@ warn; editable Word has its own minimum border width.
 A standalone run of at least three hyphens, asterisks or underscores is the
 Markdown form. The run is contiguous; trailing horizontal whitespace is allowed.
 Underlined headings take precedence when a preceding eligible text line exists.
-A divider is a line across the page, on pages with and
-[without a body](pages.md). Within a box, they produce the supported text-rule fallback.
+A divider is a line across the page, half a point wide unless `width` states
+otherwise, on pages with and [without a body](pages.md). Within a box, they produce
+the supported text-rule fallback.
 
 ## Definition lists
 

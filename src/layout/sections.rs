@@ -210,7 +210,11 @@ impl SectionBlocks<'_> {
                 // Word gives the paragraph that carries a continuous section break
                 // no height, so the next section inherits the pending paragraph
                 // spacing of the previous content. It begins below the lowest of
-                // the columns, each with the space after its last block.
+                // the columns, each with the space after its last block, as the
+                // line between them ends.
+                let mut foot = end;
+                foot.y += pending_spacing;
+                separators.note(&foot, geometry);
                 let balanced = boundary
                     .filter(|boundary| boundary.page == cursor.page_number)
                     .map(|boundary| boundary.bottom);

@@ -632,6 +632,9 @@ fn paint_marker(
     page_height: f64,
     fonts: &fonts::Fonts,
 ) -> Result<(), RenderError> {
+    let [red, green, blue] = color(&marker.color)?
+        .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
+    content.set_fill_rgb(red, green, blue);
     match marker.kind {
         ListMarkerKind::Ordered => {
             if let Some(line) = &marker.text {
@@ -645,19 +648,9 @@ fn paint_marker(
         }
         ListMarkerKind::Bullet => {
             let ([center_x, center_y], radius) = marker.bullet_disc();
-            let color_value = marker
-                .text
-                .as_ref()
-                .and_then(|line| line.fragments.first())
-                .map(|fragment| fragment.style.color.as_str())
-                .unwrap_or("111827");
-            let [red, green, blue] = color(color_value)?
-                .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
-            content.set_fill_rgb(red, green, blue);
             circle(content, center_x, page_height - center_y, radius);
         }
         ListMarkerKind::Task => {
-            content.set_fill_rgb(0.067, 0.094, 0.153);
             for contour in marker.task_contours() {
                 let [x, y] = contour[0];
                 content.move_to(rounded(x), rounded(page_height - y));

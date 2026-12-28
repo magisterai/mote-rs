@@ -157,6 +157,7 @@ pub(super) const SETTINGS: &str = r#"<?xml version="1.0" encoding="UTF-8" standa
   <w:zoom w:percent="100"/>
   <w:defaultTabStop w:val="720"/>
   <w:compat>
+    <w:ulTrailSpace/>
     <w:doNotExpandShiftReturn/>
     <w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
   </w:compat>

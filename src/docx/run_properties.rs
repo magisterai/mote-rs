@@ -173,9 +173,16 @@ impl RunFormatting {
         {
             self.properties.remove("font");
         }
-        for property in ["size", "color", "bold", "italic", "underline", "small_caps"] {
+        for property in ["size", "color", "underline"] {
             if supplied.contains_key(property) {
                 self.properties.remove(property);
+            }
+        }
+        // Word reverses these where the style of the paragraph or of the table states
+        // them as well, unless the run states them itself.
+        for property in ["bold", "italic", "small_caps"] {
+            if let Some(value) = supplied.get(property) {
+                self.properties.insert(property.into(), value.clone());
             }
         }
         if supplied.contains_key("underline") {

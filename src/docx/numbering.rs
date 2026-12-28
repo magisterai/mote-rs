@@ -324,6 +324,19 @@ fn positive_integer(value: &Value, context: &str) -> Result<i64, Error> {
     Ok(number as i64)
 }
 
+/// Word draws the marker of an item in the format of the paragraph mark.
+pub(super) fn marker_format(
+    formatting: &super::run_properties::RunFormatting,
+    styles: &super::styles::Styles<'_>,
+) -> Result<String, super::Error> {
+    let format = formatting.write(styles)?;
+    Ok(if format.is_empty() {
+        format
+    } else {
+        format!("<w:rPr>{format}</w:rPr>")
+    })
+}
+
 pub(super) fn paragraph_reference(identifier: usize, level: u8) -> String {
     format!("<w:numPr><w:ilvl w:val=\"{level}\"/><w:numId w:val=\"{identifier}\"/></w:numPr>")
 }

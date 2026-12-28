@@ -174,6 +174,7 @@ pub struct ListMarker {
     pub slot: [f64; 4],
     pub baseline: f64,
     pub font_size: f64,
+    pub color: String,
     pub text: Option<TextLine>,
 }
 
@@ -414,7 +415,7 @@ impl ParagraphPainting {
 /// Word's PDF export, whose device unit is 0.48 point, shows three units at
 /// every width from 0.5 to 6 points and every space from 0 to 20 points; 1.5
 /// points is the round length within that unit.
-const SIDE_RULE_CLEARANCE: f64 = 1.5;
+pub(super) const SIDE_RULE_CLEARANCE: f64 = 1.5;
 
 /// Returns the distances by which the shading passes the left and the right
 /// edge of the box of a paragraph. Word measures both from the right rule: the

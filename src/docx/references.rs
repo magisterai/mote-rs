@@ -85,8 +85,8 @@ pub(super) fn write(
     if inferred_number && display == "number" {
         let target_name = crate::references::label_bookmark("MoteN", &target);
         return Ok(format!(
-            r#"<w:fldSimple w:instr=" REF {target_name} \h ">{}</w:fldSimple>"#,
-            runs::write_text(&text, &linked, styles)?
+            r#"<w:fldSimple w:instr=" REF {target_name} \h \* MERGEFORMAT ">{}</w:fldSimple>"#,
+            runs::write_text(&text, formatting, styles)?
         ));
     }
     let children = if !element.children.is_empty()

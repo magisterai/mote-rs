@@ -117,7 +117,7 @@ pub(super) fn place_blocks(
                     divider.before
                 };
                 let leading = collapsed_spacing(*pending_spacing, before);
-                let required = divider.width.max(kept_height(leading));
+                let required = divider.height().max(kept_height(leading));
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
@@ -127,7 +127,7 @@ pub(super) fn place_blocks(
                     cursor.y,
                     geometry.column_width(),
                 );
-                pass_block(cursor, columns, geometry, divider.width);
+                pass_block(cursor, columns, geometry, divider.height());
                 *pending_spacing = divider.after;
             }
             Block::Chart(chart) => {
@@ -209,11 +209,14 @@ pub(super) fn place_blocks(
                         }
                         Some(Block::Divider(divider)) => {
                             heads_page = true;
-                            (divider.before, divider.width)
+                            (divider.before, BREAK_LINE_HEIGHT)
                         }
                         _ => (0.0, BREAK_LINE_HEIGHT),
                     };
                     before_block.1 = collapsed_spacing(*pending_spacing, before) + height;
+                    let mut foot = *cursor;
+                    foot.y += before_block.1;
+                    columns.note(&foot, geometry);
                     next_area(cursor, pages, columns, geometry);
                     if !heads_page {
                         cursor.y += BREAK_LINE_HEIGHT;
@@ -655,7 +658,7 @@ fn kept_blocks_height(
                     paragraph.style.spacing_after,
                 )
             }
-            Block::Divider(divider) => (divider.width, divider.before, divider.after),
+            Block::Divider(divider) => (divider.height(), divider.before, divider.after),
             Block::Chart(chart) => (chart.height, chart.before, chart.after),
             Block::Drawing(drawing) => match &drawing.flow {
                 Some(flow) => (flow.height, flow.before, flow.after),

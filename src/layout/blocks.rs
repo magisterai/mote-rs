@@ -558,6 +558,7 @@ impl BlockBuilder<'_, '_, '_> {
                 } else {
                     11.0
                 };
+                let color = style.text.color.clone();
                 let paragraph = plan_resolved_paragraph(
                     style,
                     self.styles.borders(&element),
@@ -583,6 +584,7 @@ impl BlockBuilder<'_, '_, '_> {
                                 slot: [0.0; 4],
                                 baseline: 0.0,
                                 font_size,
+                                color,
                                 text,
                             },
                         }),

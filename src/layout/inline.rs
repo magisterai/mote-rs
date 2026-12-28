@@ -132,7 +132,6 @@ fn collect(
                 }
                 if element.kind == ElementKind::Checkbox {
                     let mut style = inherited.clone();
-                    styles.apply_font(&mut style, "Helvetica");
                     // Word draws the control with an MS Gothic glyph, which
                     // sets the height of its line.
                     if style.word_line_height.is_some()
@@ -143,14 +142,11 @@ fn collect(
                         style.word_line_descent = Some(descent);
                     }
                     style.small_caps = false;
-                    runs.push(TextRun::new(
-                        if crate::properties::boolean(&element.attributes, "checked") {
-                            "[x]"
-                        } else {
-                            "[ ]"
-                        },
-                        style,
-                    ));
+                    let mut run = TextRun::new(" ", style);
+                    run.preserve_space = true;
+                    run.fixed_advance = Some(run.style.measurement.size_points);
+                    run.checkbox = Some(crate::properties::boolean(&element.attributes, "checked"));
+                    runs.push(run);
                     continue;
                 }
                 if element.kind == ElementKind::Math {

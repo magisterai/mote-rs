@@ -39,8 +39,8 @@
       "sha256": "0788d9ed150ad0999c2fa886aa7294ffab3333ef2f6795feb8f326d448f1db10"
     },
     "word/settings.xml": {
-      "path": "captured/parts/2c305a2ca4e34e70b1a1ef7901f9fdf70789689683b3b5b50351fd0df905ade9.xml",
-      "sha256": "2c305a2ca4e34e70b1a1ef7901f9fdf70789689683b3b5b50351fd0df905ade9"
+      "path": "captured/parts/d115eed38f7522643504e86bd5c9f8b23483cd78f5f64f368fea7fdf63fe589b.xml",
+      "sha256": "d115eed38f7522643504e86bd5c9f8b23483cd78f5f64f368fea7fdf63fe589b"
     },
     "word/styles.xml": {
       "path": "captured/parts/f9d377f07e2611d830139039ca22c17473f80d475b55d8918fa3aed8357fc328.xml",
@@ -50,7 +50,7 @@
   "pages": [
     {
       "path": "reference-1.png",
-      "sha256": "e3b8fcf9e50d5ff19c2a4bda60814230dd5ba23aeda56553df9d513d17830a1a",
+      "sha256": "8390c26544967ecff5074a1f1ad7617be57c5fe5cc765085b04db3a0658bd1a4",
       "maximum": 48,
       "mean": 7.645,
       "outliers": 0

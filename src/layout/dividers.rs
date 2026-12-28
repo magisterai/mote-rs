@@ -1,11 +1,18 @@
 //! Horizontal document rules with ordinary block spacing and flow.
-use super::{LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage, style_values};
+use super::{
+    LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage, painting::SIDE_RULE_CLEARANCE,
+    style_values,
+};
 use crate::{
     model::{Document, Element, ElementKind, Properties, Value},
     properties,
 };
 
+/// The exact line height of the style `HorizontalRule`.
+const EMPTY_LINE_HEIGHT: f64 = 1.0;
+
 pub(crate) struct Divider {
+    /// The width of the line.
     pub width: f64,
     pub color: String,
     pub before: f64,
@@ -51,7 +58,7 @@ impl Divider {
             .attributes
             .get("width")
             .and_then(style_values::points)
-            .unwrap_or(1.0);
+            .unwrap_or(0.5);
         let spacing = properties::object(&element.attributes, "spacing");
         let before = spacing
             .and_then(|spacing| {
@@ -73,17 +80,22 @@ impl Divider {
             color: style_values::color(&element.attributes, "color")
                 .or_else(|| styles.border_color(&element))
                 .unwrap_or(style.text.color),
-            before: before.unwrap_or(style.spacing_before + 2.0),
+            before: before.unwrap_or(style.spacing_before),
             after: after.unwrap_or(style.spacing_after),
             anchors: Vec::new(),
         }
     }
+    /// Word draws the line as the lower border of an empty paragraph.
+    pub fn height(&self) -> f64 {
+        EMPTY_LINE_HEIGHT + self.width
+    }
     pub fn place(&self, page: &mut TextPage, left: f64, top: f64, width: f64) {
         page.place_anchors(&self.anchors, [left, top]);
+        let middle = top + EMPTY_LINE_HEIGHT + self.width / 2.0;
         page.operations.push(PageOperation::Rule(Rule {
             role: RuleRole::Divider,
-            start: [left, top + self.width / 2.0],
-            end: [left + width, top + self.width / 2.0],
+            start: [left - SIDE_RULE_CLEARANCE, middle],
+            end: [left + width + SIDE_RULE_CLEARANCE, middle],
             width: self.width,
             color: self.color.clone(),
         }));

@@ -149,6 +149,8 @@ pub struct TextRun {
     /// is available, and otherwise measures its source text.
     pub math: Option<Box<crate::model::Element>>,
     pub formula: Option<std::sync::Arc<Formula>>,
+    /// The state of a checkbox, which the run draws in place of its text.
+    pub checkbox: Option<bool>,
 }
 
 impl TextRun {
@@ -167,6 +169,7 @@ impl TextRun {
             footnote_number: None,
             math: None,
             formula: None,
+            checkbox: None,
         }
     }
     fn with_text(&self, text: &str) -> Self {
@@ -330,6 +333,8 @@ pub struct TextFragment {
     /// A typeset equation, painted in place of the fragment's text, which
     /// holds the equation's characters for text extraction.
     pub formula: Option<std::sync::Arc<Formula>>,
+    /// The state of a checkbox, painted in place of the fragment's text.
+    pub checkbox: Option<bool>,
 }
 
 impl TextFragment {

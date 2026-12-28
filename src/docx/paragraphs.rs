@@ -89,6 +89,7 @@ pub(super) fn opening(
     }
     if let Some((identifier, level)) = numbering_reference {
         properties.push(numbering::paragraph_reference(identifier, level));
+        properties.push(numbering::marker_format(&resources.active_text, styles)?);
     }
     paragraph_properties::collect(&attributes, &mut properties)?;
     let properties = properties.write();
