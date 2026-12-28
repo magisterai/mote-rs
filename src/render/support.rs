@@ -267,7 +267,9 @@ fn content(
             }
             ElementKind::Checkbox => {
                 allowed.extend(["checked", "kind", "name", "title"]);
-                warnings.insert(format!("{path} uses a textual checkbox fallback"));
+                if drawing {
+                    warnings.insert(format!("{path} is omitted from native drawing text"));
+                }
             }
             ElementKind::Field => {
                 allowed.extend(["name", "code"]);

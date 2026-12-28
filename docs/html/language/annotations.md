@@ -43,10 +43,10 @@ attributes.
 
 DOCX preserves editable checkboxes, field instructions and comments. Comments in
 running or annotation stories flatten with a warning; a legacy checkbox title
-has no output effect. Native document output uses `[x]` and `[ ]` for checkboxes,
-omits general fields, and retains comment body text. Presentation text retains
-comment bodies and omits standalone controls and general fields. These fallbacks
-warn; they do not imply interactive controls or annotation placement.
+has no output effect. Native document output draws the box of a checkbox as Word
+does, without a control to press; it omits general fields and retains comment body
+text, both with a warning. Presentation text retains comment bodies and omits
+standalone controls and general fields, and warns as well.
 
 DOCX maps metadata `title` and `author`; PPTX maps `title`. Other metadata is
 retained without package or native rendering effects.
