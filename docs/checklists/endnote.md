@@ -18,7 +18,7 @@ the last section, in the geometry of that section, with continuation
 separators, each drawn in its line as the
 [footnote separator](footnote.md) is; their numbering is continuous through all
 sections. Native markers
-use decimal footnote and lower-Roman endnote numbers. Table cells, running stories,
+use decimal footnote and lower-Roman endnote numbers. Running stories,
 figure descendants, sections with more than one column, rich block note bodies,
 and dynamic note fields retain visible inline fallbacks, and the diagnostic
 names the context that cannot hold the note. If the last section has more than

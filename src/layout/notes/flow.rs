@@ -13,7 +13,7 @@ use crate::layout::{
     tolerances::{AREA_START_TOLERANCE, FIT_TOLERANCE},
 };
 
-pub(in crate::layout) struct NoteFlowContext<'scope> {
+pub(in crate::layout) struct FlowContext<'scope> {
     pub pages: &'scope mut Vec<TextPage>,
     pub cursor: &'scope mut FlowCursor,
     pub columns: &'scope mut ColumnSeparators,
@@ -27,10 +27,10 @@ impl NoteLayout {
         prepared: &PreparedParagraph,
         leading: f64,
         minimum: f64,
-        context: NoteFlowContext<'_>,
+        context: FlowContext<'_>,
         painting: &mut ParagraphPainting,
     ) -> Result<(), LayoutError> {
-        let NoteFlowContext {
+        let FlowContext {
             pages,
             cursor,
             columns,
@@ -38,38 +38,21 @@ impl NoteLayout {
             boundary,
             warnings,
         } = context;
-        // The foot of a page belongs to the section that owns the page, which
-        // is an earlier section if a continuous section shares the page.
-        let foot = |pages: &[TextPage], page_number: usize| {
-            pages[page_number - 1]
-                .geometry
-                .unwrap_or(geometry.on_page(page_number))
-                .content_bottom()
-        };
         let paragraph = &prepared.text;
         let height = fitting_height(&paragraph.lines);
-        let unassigned: Vec<_> = paragraph
+        let numbers: Vec<_> = paragraph
             .lines
             .iter()
             .flat_map(|line| &line.fragments)
             .filter_map(|fragment| fragment.footnote_number)
-            .filter(|number| !self.assigned.contains(number))
             .collect();
-        let mut candidate = self
-            .pages
-            .get(&cursor.page_number)
-            .cloned()
-            .unwrap_or_default();
-        for number in unassigned {
-            if !candidate.contains(&number) {
-                candidate.push(number);
-            }
-        }
+        let candidate = self.joined(cursor.page_number, &numbers);
         if (minimum > 0.0
             || paragraph.lines.len() > 1
                 && (paragraph.style.keep_together || paragraph.style.widow_control))
             && cursor.y + leading + height
-                > self.body_bottom(&candidate, foot(pages, cursor.page_number)) + FIT_TOLERANCE
+                > self.body_bottom(&candidate, Self::foot(pages, cursor.page_number, geometry))
+                    + FIT_TOLERANCE
         {
             warnings.push("native footnote reservation takes precedence over paragraph keep and widow/orphan preferences".into());
         }
@@ -131,17 +114,9 @@ impl NoteLayout {
                 // The second attempt is always a fresh frame. An oversized note is
                 // retained visibly with a warning rather than causing a retry loop.
                 for attempt in 0..2 {
-                    let mut candidate = self
-                        .pages
-                        .get(&cursor.page_number)
-                        .cloned()
-                        .unwrap_or_default();
-                    for number in &numbers {
-                        if !candidate.contains(number) {
-                            candidate.push(*number);
-                        }
-                    }
-                    let bottom = self.body_bottom(&candidate, foot(pages, cursor.page_number));
+                    let candidate = self.joined(cursor.page_number, &numbers);
+                    let foot = Self::foot(pages, cursor.page_number, geometry);
+                    let bottom = self.body_bottom(&candidate, foot);
                     let fits = cursor.y + height_above_notes <= bottom + FIT_TOLERANCE;
                     let top = geometry.on_page(cursor.page_number).margin_top;
                     let fresh = cursor.y <= top + AREA_START_TOLERANCE;
@@ -149,11 +124,7 @@ impl NoteLayout {
                         if !fits {
                             warnings.push("native oversized footnote exceeds its page-bottom reservation on a fresh page".into());
                         }
-                        for number in &numbers {
-                            self.assigned.insert(*number);
-                        }
-                        self.pages.insert(cursor.page_number, candidate);
-                        pages[cursor.page_number - 1].note_body_bottom = Some(bottom);
+                        self.assign(cursor.page_number, &numbers, pages, geometry);
                         break;
                     }
                     next_area(cursor, pages, columns, geometry);

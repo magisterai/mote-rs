@@ -1,6 +1,6 @@
 //! Native note placement in documents that hold explicit sections.
 use mote::{
-    layout::{DocumentTextPlan, PlacedTextLine, TextPage},
+    layout::{DocumentTextPlan, PageOperation, PlacedTextLine, RuleRole, TextPage},
     render::{self, Rendered},
     source::FileAssetResolver,
 };
@@ -213,14 +213,72 @@ fn endnotes_cited_in_several_sections_follow_the_last_section() {
 }
 
 #[test]
+fn the_notes_of_a_table_stand_at_the_foot_of_the_pages_of_their_rows() {
+    let rows: String = (1..=30)
+        .map(|row| format!("  #row[#cell[Row {row}.#footnote[Note {row}.]] #cell[Value]]\n"))
+        .collect();
+    let long: String = (1..=80)
+        .map(|part| {
+            let note = if part % 20 == 0 {
+                "#footnote[Part.]"
+            } else {
+                ""
+            };
+            format!("Sentence {part} of a long cell.{note} ")
+        })
+        .collect();
+    let source = format!(
+        "#table[\n{rows}]\n\n#break()\n\n#table[\n  #row[#cell[{long}] #cell[Beside]]\n]\n"
+    );
+    let planned = planned(&source);
+    assert_eq!(planned.warnings, Vec::<String>::new());
+    let mut notes = 0;
+    for page in &planned.output.pages {
+        let rule = page
+            .operations
+            .iter()
+            .find_map(|operation| match operation {
+                PageOperation::Rule(rule) if rule.role == RuleRole::NoteSeparator => {
+                    Some(rule.start[1])
+                }
+                _ => None,
+            });
+        let is_note = |line: &&PlacedTextLine| {
+            let text = line_text(line);
+            text.contains(" Note ") || text.ends_with(" Part.")
+        };
+        for note in page.lines.iter().filter(is_note) {
+            notes += 1;
+            assert!(note.top > rule.expect("a page with notes has a separator"));
+        }
+        if let Some(rule) = rule {
+            let body = page.lines.iter().filter(|line| line.top < rule);
+            assert!(
+                body.map(|line| line.top + line.line.height)
+                    .fold(0.0, f64::max)
+                    <= rule
+            );
+        }
+        // Each row stands on the page of its note.
+        for row in 1..=30 {
+            let holds = |text: String| {
+                page.lines
+                    .iter()
+                    .any(|line| line_text(line).contains(&text))
+            };
+            assert_eq!(
+                holds(format!("Row {row}.")),
+                holds(format!("Note {row}.")),
+                "row {row}"
+            );
+        }
+    }
+    assert_eq!(notes, 34);
+}
+
+#[test]
 fn a_flattened_note_names_the_context_that_cannot_hold_it() {
     for (source, kind, context, fallback) in [
-        (
-            "Body.\n\n#section[\n  #table[#row[#cell[Cell#footnote[Cell note.]]]]\n]\n",
-            "footnote",
-            "in a table cell",
-            "Cell note.",
-        ),
         (
             "Body.\n\n#section(columns = { count = 2 })[Column#footnote[Column note.].]\n",
             "footnote",

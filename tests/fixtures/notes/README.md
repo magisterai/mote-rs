@@ -20,5 +20,6 @@ The independent `endnote-footer` case retains a larger explicit reservation.
 Both continue naturally without overlapping footer text. Sources remain unchanged.
 
 `fallbacks` holds a two-column section and a single-column section. The notes in
-the columns, in the table cell and in the figure stay inline; the endnote of the
+the columns and in the figure stay inline, and that of the table cell stands at the
+foot of its page; the endnote of the
 single-column section is placed after the content of that last section.

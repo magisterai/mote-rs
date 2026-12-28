@@ -269,12 +269,17 @@ pub(super) fn place_blocks(
                         *pending_spacing = 0.0;
                     }
                 }
-                warnings.extend(super::tables::flow::place(
+                super::tables::flow::place(
                     table,
-                    cursor,
-                    pages,
-                    columns,
-                    geometry,
+                    notes,
+                    super::notes::FlowContext {
+                        pages,
+                        cursor,
+                        columns,
+                        geometry,
+                        boundary,
+                        warnings,
+                    },
                     super::tables::flow::Beside {
                         pending: *pending_spacing,
                         following: match blocks.get(index + 1) {
@@ -284,8 +289,7 @@ pub(super) fn place_blocks(
                             _ => 0.0,
                         },
                     },
-                    boundary,
-                )?);
+                )?;
                 *pending_spacing = 0.0;
             }
             Block::Paragraph(prepared) => {
@@ -329,7 +333,7 @@ pub(super) fn place_blocks(
                         prepared,
                         leading,
                         minimum,
-                        super::notes::NoteFlowContext {
+                        super::notes::FlowContext {
                             pages,
                             cursor,
                             columns,

@@ -3,6 +3,7 @@ mod borders;
 mod cells;
 mod columns;
 pub(super) mod flow;
+mod notes;
 mod pagination;
 use super::{LayoutError, LayoutStyleResolver, blocks::Block, spacing::collapsed_spacing};
 use crate::{

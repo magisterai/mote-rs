@@ -1,12 +1,14 @@
 //! Stable note selection, numbering, and page reservations for native document flow.
-use super::{LayoutError, LayoutStyleResolver, LineOptions, PageGeometry, TextLine, TextRun};
+use super::{
+    LayoutError, LayoutStyleResolver, LineOptions, PageGeometry, TextLine, TextPage, TextRun,
+};
 use crate::{
     measurement::TextMeasurer,
     model::{Content, Element, ElementKind, Properties, Section, Value},
 };
 use std::collections::{BTreeMap, BTreeSet};
 mod flow;
-pub(super) use flow::NoteFlowContext;
+pub(super) use flow::FlowContext;
 mod placement;
 
 pub(super) const NUMBER: &str = "__layout_note_number";
@@ -30,7 +32,6 @@ struct Note {
 enum Obstacle {
     Header,
     Footer,
-    TableCell,
     SectionColumns,
     LastSectionColumns,
     EnclosingNote,
@@ -43,7 +44,6 @@ impl Obstacle {
         match self {
             Self::Header => "a note story cannot be placed in a header".into(),
             Self::Footer => "a note story cannot be placed in a footer".into(),
-            Self::TableCell => "a note story cannot be placed in a table cell".into(),
             Self::SectionColumns => {
                 "a note story cannot be placed in a section with more than one column".into()
             }
@@ -222,9 +222,7 @@ impl NoteLayout {
                 continue;
             }
             let (children_inline, visible) = child_flow(element.kind, inline);
-            let inner_obstacle = if element.kind == ElementKind::Cell {
-                Some(Obstacle::TableCell)
-            } else if visible {
+            let inner_obstacle = if visible {
                 None
             } else if children_inline {
                 Some(Obstacle::OutsideParagraph)
@@ -247,6 +245,55 @@ impl NoteLayout {
             .iter()
             .map(|number| self.footnotes[number - 1].height + self.footnotes[number - 1].after)
             .sum::<f64>()
+    }
+    /// The notes of a page together with further ones that no page has yet.
+    fn joined(&self, page: usize, numbers: &[usize]) -> Vec<usize> {
+        let mut joined = self.pages.get(&page).cloned().unwrap_or_default();
+        for number in numbers {
+            if !self.assigned.contains(number) && !joined.contains(number) {
+                joined.push(*number);
+            }
+        }
+        joined
+    }
+    /// The foot of a page belongs to the section that owns the page, which is an
+    /// earlier section if a continuous section shares the page.
+    fn foot(pages: &[TextPage], page: usize, geometry: PageGeometry) -> f64 {
+        pages
+            .get(page - 1)
+            .and_then(|page| page.geometry)
+            .unwrap_or(geometry.on_page(page))
+            .content_bottom()
+    }
+    /// The height that further notes take from the body of a page.
+    pub fn further_height(
+        &self,
+        page: usize,
+        numbers: &[usize],
+        pages: &[TextPage],
+        geometry: PageGeometry,
+    ) -> f64 {
+        let foot = Self::foot(pages, page, geometry);
+        let present = self.pages.get(&page).map_or(&[][..], Vec::as_slice);
+        self.body_bottom(present, foot) - self.body_bottom(&self.joined(page, numbers), foot)
+    }
+    /// Gives a page the notes to which it refers, in their order.
+    pub fn assign(
+        &mut self,
+        page: usize,
+        numbers: &[usize],
+        pages: &mut [TextPage],
+        geometry: PageGeometry,
+    ) {
+        let mut joined = self.joined(page, numbers);
+        if joined.is_empty() {
+            return;
+        }
+        joined.sort_unstable();
+        self.assigned.extend(&joined);
+        let bottom = self.body_bottom(&joined, Self::foot(pages, page, geometry));
+        pages[page - 1].note_body_bottom = Some(bottom);
+        self.pages.insert(page, joined);
     }
     /// Returns the lowest position of body text above the given footnotes on
     /// a page whose text area ends at `content_bottom`.

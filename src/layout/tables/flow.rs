@@ -1,16 +1,19 @@
 use super::super::{
     FlowCursor, HighlightRectangle, LineFrame, LinePlacement, PageGeometry, PageOperation,
     TextPage,
-    columns::ColumnSeparators,
     document::{
         LeadingSpace, ensure_space, full_height, next_area, page_content_bottom, pass_block,
         place_leading,
     },
     drawings::Drawing,
+    notes::{FlowContext, NoteLayout},
     painting::ParagraphPainting,
     tolerances::{FIT_TOLERANCE, TABLE_POSITION_TOLERANCE},
 };
-use super::*;
+use super::{
+    notes::{Pages, row_numbers, slice_numbers},
+    *,
+};
 
 struct RowPlacement {
     origin: [f64; 2],
@@ -27,20 +30,34 @@ pub(in crate::layout) struct Beside {
 }
 pub(in crate::layout) fn place(
     table: &TablePlan,
-    cursor: &mut FlowCursor,
-    pages: &mut Vec<TextPage>,
-    columns: &mut ColumnSeparators,
-    geometry: PageGeometry,
+    notes: &mut NoteLayout,
+    context: FlowContext<'_>,
     Beside { pending, following }: Beside,
-    boundary: Option<super::super::sections::FlowBoundary>,
-) -> Result<Vec<String>, LayoutError> {
-    let mut warnings = Vec::new();
+) -> Result<(), LayoutError> {
+    let FlowContext {
+        pages,
+        cursor,
+        columns,
+        geometry,
+        boundary,
+        warnings,
+    } = context;
     if table.rows.is_empty() {
-        return Ok(warnings);
+        return Ok(());
     }
     let border = table.top_border();
     let headers = HeaderRows::of(table);
     let closing = table.closing_border_excess(table.opening_rows() - 1);
+    let note_height = |notes: &NoteLayout, pages: &[TextPage], page: usize, rows: &[RowPlan]| {
+        notes.further_height(page, &row_numbers(rows), pages, geometry)
+    };
+    // The header rows stay with the row below them, and those notes with both.
+    let opening_notes = if headers.count > 0 {
+        let rows = &table.rows[..table.opening_rows()];
+        note_height(notes, pages, cursor.page_number, rows)
+    } else {
+        0.0
+    };
     let room = page_content_bottom(pages, geometry, boundary, cursor.page_number)
         - cursor.y
         - pending
@@ -57,6 +74,7 @@ pub(in crate::layout) fn place(
             fit_height: pending
                 + border
                 + closing
+                + opening_notes
                 + headers
                     .opening_height(room)
                     .max(kept_rows_height(table, 0, following))
@@ -64,7 +82,7 @@ pub(in crate::layout) fn place(
         },
     );
     cursor.y += border;
-    warn_of_cut_off_rows(table, cursor.page_number, false, &mut warnings);
+    warn_of_cut_off_rows(table, cursor.page_number, false, warnings);
     let mut collector = borders::Collector::default();
     let mut start = 0;
     let mut anchored = false;
@@ -74,7 +92,17 @@ pub(in crate::layout) fn place(
         let closing = table.closing_border_excess(end - 1);
         if start > 0 && !table.rows[start - 1].keep_with_next && table.rows[start].keep_with_next {
             let previous = *cursor;
-            let kept = kept_rows_height(table, start, following);
+            let count = table.rows[start..]
+                .iter()
+                .take_while(|row| row.keep_with_next);
+            let kept_end = (start + count.count() + 1).min(table.rows.len());
+            let kept = kept_rows_height(table, start, following)
+                + note_height(
+                    notes,
+                    pages,
+                    cursor.page_number,
+                    &table.rows[start..kept_end],
+                );
             let whole = full_height(geometry, cursor.page_number) - headers.height - border;
             let required = kept.min(whole - closing) + closing;
             ensure_space(cursor, pages, columns, geometry, boundary, required);
@@ -105,7 +133,14 @@ pub(in crate::layout) fn place(
             (full_height(geometry, cursor.page_number) - headers.height - border - closing)
                 .max(0.0),
         );
-        if let Some(slices) = pagination::plan(table, start, end, headers.count, &available) {
+        let divided = Pages {
+            notes,
+            pages,
+            geometry,
+            first: cursor.page_number,
+        }
+        .plan(table, start..end, headers.count, &available);
+        if let Some(slices) = divided {
             let mut frame = 0;
             for slice in slices {
                 let advanced = slice.frame > frame;
@@ -176,6 +211,8 @@ pub(in crate::layout) fn place(
                         true,
                     );
                 }
+                let numbers = slice_numbers(table, &slice);
+                notes.assign(cursor.page_number, &numbers, pages, geometry);
                 pass_block(cursor, columns, geometry, slice.height);
             }
         } else {
@@ -193,6 +230,9 @@ pub(in crate::layout) fn place(
                     } else {
                         height
                     };
+                    let last = if degrade_rowspans { row + 1 } else { end };
+                    let rows = &table.rows[row..last];
+                    let below = note_height(notes, pages, cursor.page_number, rows);
                     let previous = *cursor;
                     ensure_space(
                         cursor,
@@ -200,7 +240,7 @@ pub(in crate::layout) fn place(
                         columns,
                         geometry,
                         boundary,
-                        required + closing,
+                        required + closing + below,
                     );
                     if !cursor.is_in_area_of(&previous) {
                         headers.close_area(&previous, Some(row), &mut collector);
@@ -234,6 +274,8 @@ pub(in crate::layout) fn place(
                     &mut collector,
                     cursor.page_number - 1,
                 )?;
+                let numbers = row_numbers(&table.rows[row..row + 1]);
+                notes.assign(cursor.page_number, &numbers, pages, geometry);
                 cursor.y += table.rows[row].height;
             }
         }
@@ -243,7 +285,7 @@ pub(in crate::layout) fn place(
     }
     collector.append(pages);
     cursor.body_started = true;
-    Ok(warnings)
+    Ok(())
 }
 fn left_edge(table: &TablePlan, geometry: PageGeometry, cursor: &FlowCursor) -> f64 {
     table.left(

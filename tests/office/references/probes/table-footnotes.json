@@ -1,0 +1,699 @@
+{
+  "package_sha256": "72666b3bf36f27518f3dafb3e708182301d4c3eba5988c7414dc4e544df42561",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "FOOTNOTES IN TABLES: the notes of a row stand at the foot of its page, and the row finds its",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "room above them.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Room above the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 617.52,
+          "text": "1",
+          "x": 109.44
+        },
+        {
+          "baseline": 620.64,
+          "text": "Row 1",
+          "x": 78.24
+        },
+        {
+          "baseline": 620.64,
+          "text": "Value 1",
+          "x": 312.24
+        },
+        {
+          "baseline": 707.28,
+          "text": "1 Note row 1.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 84.0,
+          "text": "2",
+          "x": 109.44
+        },
+        {
+          "baseline": 87.12,
+          "text": "Row 2",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Value 2",
+          "x": 312.24
+        },
+        {
+          "baseline": 107.52,
+          "text": "3",
+          "x": 109.44
+        },
+        {
+          "baseline": 110.64,
+          "text": "Row 3",
+          "x": 78.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "Value 3",
+          "x": 312.24
+        },
+        {
+          "baseline": 131.28,
+          "text": "4",
+          "x": 109.44
+        },
+        {
+          "baseline": 134.4,
+          "text": "Row 4",
+          "x": 78.24
+        },
+        {
+          "baseline": 134.4,
+          "text": "Value 4",
+          "x": 312.24
+        },
+        {
+          "baseline": 155.04,
+          "text": "5",
+          "x": 109.44
+        },
+        {
+          "baseline": 158.16,
+          "text": "Row 5",
+          "x": 78.24
+        },
+        {
+          "baseline": 158.16,
+          "text": "Value 5",
+          "x": 312.24
+        },
+        {
+          "baseline": 178.8,
+          "text": "6",
+          "x": 109.44
+        },
+        {
+          "baseline": 181.92,
+          "text": "Row 6",
+          "x": 78.24
+        },
+        {
+          "baseline": 181.92,
+          "text": "Value 6",
+          "x": 312.24
+        },
+        {
+          "baseline": 202.32,
+          "text": "7",
+          "x": 109.44
+        },
+        {
+          "baseline": 205.44,
+          "text": "Row 7",
+          "x": 78.24
+        },
+        {
+          "baseline": 205.44,
+          "text": "Value 7",
+          "x": 312.24
+        },
+        {
+          "baseline": 225.12,
+          "text": "Text after the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 591.36,
+          "text": "2 Note row 2.",
+          "x": 72.0
+        },
+        {
+          "baseline": 614.64,
+          "text": "3 Note row 3.",
+          "x": 72.0
+        },
+        {
+          "baseline": 637.92,
+          "text": "4 Note row 4.",
+          "x": 72.0
+        },
+        {
+          "baseline": 660.96,
+          "text": "5 Note row 5.",
+          "x": 72.0
+        },
+        {
+          "baseline": 684.24,
+          "text": "6 Note row 6.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "7 Note row 7.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Room above the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 572.16,
+          "text": "Before",
+          "x": 78.24
+        },
+        {
+          "baseline": 572.16,
+          "text": "Row before",
+          "x": 312.24
+        },
+        {
+          "baseline": 595.92,
+          "text": "A1 has some words in it. A2 has some",
+          "x": 78.24
+        },
+        {
+          "baseline": 595.92,
+          "text": "B1 has some words in it. B2 has some",
+          "x": 312.24
+        },
+        {
+          "baseline": 607.92,
+          "text": "8",
+          "x": 107.52
+        },
+        {
+          "baseline": 607.92,
+          "text": "11",
+          "x": 341.52
+        },
+        {
+          "baseline": 611.04,
+          "text": "words in it. A3 has some words in it. A4 has words in it. B3 has some words in it. B4 has",
+          "x": 78.24
+        },
+        {
+          "baseline": 626.4,
+          "text": "some words in it. A5 has some words in it. A6 some words in it. B5 has some words in it. B6",
+          "x": 78.24
+        },
+        {
+          "baseline": 684.24,
+          "text": "8 Note A2.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "11 Note B2.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "has some words in it. A7 has some words in has some words in it. B7 has some words in",
+          "x": 78.24
+        },
+        {
+          "baseline": 102.24,
+          "text": "it. A8 has some words in it. A9 has some",
+          "x": 89.84
+        },
+        {
+          "baseline": 102.24,
+          "text": "it. B8 has some words in it. B9 has some",
+          "x": 323.84
+        },
+        {
+          "baseline": 114.24,
+          "text": "9",
+          "x": 107.52
+        },
+        {
+          "baseline": 117.36,
+          "text": "words in it. A10 has some words in it. A11 words in it. B10 has some words in it. B11",
+          "x": 78.24
+        },
+        {
+          "baseline": 132.72,
+          "text": "has some words in it. A12 has some words in has some words in it. B12 has some words in",
+          "x": 78.24
+        },
+        {
+          "baseline": 147.84,
+          "text": "it. A13 has some words in it. A14 has some it. B13 has some words in it. B14 has some",
+          "x": 89.84
+        },
+        {
+          "baseline": 159.84,
+          "text": "10",
+          "x": 107.52
+        },
+        {
+          "baseline": 159.84,
+          "text": "12",
+          "x": 341.52
+        },
+        {
+          "baseline": 162.96,
+          "text": "words in it. A15 has some words in it. A16 words in it. B15 has some words in it. B16",
+          "x": 78.24
+        },
+        {
+          "baseline": 178.08,
+          "text": "has some words in it.",
+          "x": 78.24
+        },
+        {
+          "baseline": 178.08,
+          "text": "has some words in it.",
+          "x": 312.24
+        },
+        {
+          "baseline": 201.84,
+          "text": "Next",
+          "x": 78.24
+        },
+        {
+          "baseline": 201.84,
+          "text": "Row after",
+          "x": 312.24
+        },
+        {
+          "baseline": 660.96,
+          "text": "9 Note A9.",
+          "x": 72.0
+        },
+        {
+          "baseline": 684.24,
+          "text": "10 Note A14.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "12 Note B14.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Room above the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 529.2,
+          "text": "13",
+          "x": 104.64
+        },
+        {
+          "baseline": 532.32,
+          "text": "Head",
+          "x": 78.24
+        },
+        {
+          "baseline": 532.32,
+          "text": "Head",
+          "x": 312.24
+        },
+        {
+          "baseline": 552.72,
+          "text": "14",
+          "x": 109.44
+        },
+        {
+          "baseline": 555.84,
+          "text": "Row 1",
+          "x": 78.24
+        },
+        {
+          "baseline": 555.84,
+          "text": "Value 1",
+          "x": 312.24
+        },
+        {
+          "baseline": 576.48,
+          "text": "15",
+          "x": 109.44
+        },
+        {
+          "baseline": 579.6,
+          "text": "Row 2",
+          "x": 78.24
+        },
+        {
+          "baseline": 579.6,
+          "text": "Value 2",
+          "x": 312.24
+        },
+        {
+          "baseline": 630.72,
+          "text": "13 Note of the head.",
+          "x": 72.0
+        },
+        {
+          "baseline": 653.76,
+          "text": "14 Note long 1 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 668.88,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 692.16,
+          "text": "15 Note long 2 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 84.0,
+          "text": "13",
+          "x": 104.64
+        },
+        {
+          "baseline": 87.12,
+          "text": "Head",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Head",
+          "x": 312.24
+        },
+        {
+          "baseline": 107.52,
+          "text": "16",
+          "x": 109.44
+        },
+        {
+          "baseline": 110.64,
+          "text": "Row 3",
+          "x": 78.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "Value 3",
+          "x": 312.24
+        },
+        {
+          "baseline": 131.28,
+          "text": "17",
+          "x": 109.44
+        },
+        {
+          "baseline": 134.4,
+          "text": "Row 4",
+          "x": 78.24
+        },
+        {
+          "baseline": 134.4,
+          "text": "Value 4",
+          "x": 312.24
+        },
+        {
+          "baseline": 155.04,
+          "text": "18",
+          "x": 109.44
+        },
+        {
+          "baseline": 158.16,
+          "text": "Row 5",
+          "x": 78.24
+        },
+        {
+          "baseline": 158.16,
+          "text": "Value 5",
+          "x": 312.24
+        },
+        {
+          "baseline": 178.8,
+          "text": "19",
+          "x": 109.44
+        },
+        {
+          "baseline": 181.92,
+          "text": "Row 6",
+          "x": 78.24
+        },
+        {
+          "baseline": 181.92,
+          "text": "Value 6",
+          "x": 312.24
+        },
+        {
+          "baseline": 202.32,
+          "text": "20",
+          "x": 109.44
+        },
+        {
+          "baseline": 205.44,
+          "text": "Row 7",
+          "x": 78.24
+        },
+        {
+          "baseline": 205.44,
+          "text": "Value 7",
+          "x": 312.24
+        },
+        {
+          "baseline": 222.0,
+          "text": "21",
+          "x": 227.28
+        },
+        {
+          "baseline": 225.12,
+          "text": "Text after with a note of its own.",
+          "x": 72.0
+        },
+        {
+          "baseline": 515.52,
+          "text": "16 Note long 3 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 530.64,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 553.92,
+          "text": "17 Note long 4 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 569.04,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 592.32,
+          "text": "18 Note long 5 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 607.44,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 630.72,
+          "text": "19 Note long 6 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 645.84,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 668.88,
+          "text": "20 Note long 7 that runs on so far that it needs a second line at the foot of its page, as notes",
+          "x": 72.0
+        },
+        {
+          "baseline": 684.24,
+          "text": "with an address or a full title often do in reports.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "21 Note of the text.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "Room above the table.",
+          "x": 72.0
+        },
+        {
+          "baseline": 599.04,
+          "text": "22",
+          "x": 115.44
+        },
+        {
+          "baseline": 602.16,
+          "text": "Merged",
+          "x": 78.24
+        },
+        {
+          "baseline": 602.16,
+          "text": "Beside",
+          "x": 312.24
+        },
+        {
+          "baseline": 622.8,
+          "text": "23",
+          "x": 364.32
+        },
+        {
+          "baseline": 625.92,
+          "text": "Beside too",
+          "x": 312.24
+        },
+        {
+          "baseline": 684.24,
+          "text": "22 Note merged.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "23 Note beside.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 84.0,
+          "text": "26",
+          "x": 339.84
+        },
+        {
+          "baseline": 88.56,
+          "text": "24",
+          "x": 131.04
+        },
+        {
+          "baseline": 87.12,
+          "text": "Outer",
+          "x": 312.24
+        },
+        {
+          "baseline": 91.68,
+          "text": "Inner one",
+          "x": 84.48
+        },
+        {
+          "baseline": 91.68,
+          "text": "x",
+          "x": 174.48
+        },
+        {
+          "baseline": 112.08,
+          "text": "25",
+          "x": 129.84
+        },
+        {
+          "baseline": 115.2,
+          "text": "Inner two",
+          "x": 84.48
+        },
+        {
+          "baseline": 115.2,
+          "text": "y",
+          "x": 174.48
+        },
+        {
+          "baseline": 140.4,
+          "text": "27",
+          "x": 99.12
+        },
+        {
+          "baseline": 143.52,
+          "text": "Last",
+          "x": 78.24
+        },
+        {
+          "baseline": 143.52,
+          "text": "Row",
+          "x": 312.24
+        },
+        {
+          "baseline": 637.92,
+          "text": "24 Note inner one.",
+          "x": 72.0
+        },
+        {
+          "baseline": 660.96,
+          "text": "25 Note inner two.",
+          "x": 72.0
+        },
+        {
+          "baseline": 684.24,
+          "text": "26 Note outer.",
+          "x": 72.0
+        },
+        {
+          "baseline": 707.28,
+          "text": "27 Note last.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

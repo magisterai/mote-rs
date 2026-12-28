@@ -404,6 +404,15 @@
     "unmatched": 0,
     "vertical": 3.2
   },
+  "probes/chart-category-labels": {
+    "divided": 0,
+    "horizontal": 215.7,
+    "marks": 7369,
+    "median": 0.7,
+    "page_moves": 0,
+    "unmatched": 119,
+    "vertical": 29.9
+  },
   "probes/chart-horizontal-axis": {
     "divided": 0,
     "horizontal": 16.0,
@@ -917,6 +926,15 @@
     "unmatched": 0,
     "vertical": 0.1
   },
+  "probes/powerpoint-chart-category-labels": {
+    "divided": 1,
+    "horizontal": 452.3,
+    "marks": 0,
+    "median": 0.5,
+    "page_moves": 0,
+    "unmatched": 75,
+    "vertical": 9.0
+  },
   "probes/powerpoint-contents": {
     "divided": 0,
     "horizontal": 0.0,
@@ -1285,6 +1303,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.2
+  },
+  "probes/table-footnotes": {
+    "divided": 0,
+    "horizontal": 0.2,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 2,
+    "vertical": 0.4
   },
   "probes/table-header-rows": {
     "divided": 0,

@@ -1,0 +1,126 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+FOOTNOTES IN TABLES: the notes of a row stand at the foot of its page, and the row finds its room above them.
+
+#paragraph(spacing = { before = pt(0), after = pt(480) })[Room above the table.]
+
+#table(width = pt(468))[
+  #row[
+    #cell[Row 1#footnote[Note row 1.]]
+    #cell[Value 1]
+  ]
+  #row[
+    #cell[Row 2#footnote[Note row 2.]]
+    #cell[Value 2]
+  ]
+  #row[
+    #cell[Row 3#footnote[Note row 3.]]
+    #cell[Value 3]
+  ]
+  #row[
+    #cell[Row 4#footnote[Note row 4.]]
+    #cell[Value 4]
+  ]
+  #row[
+    #cell[Row 5#footnote[Note row 5.]]
+    #cell[Value 5]
+  ]
+  #row[
+    #cell[Row 6#footnote[Note row 6.]]
+    #cell[Value 6]
+  ]
+  #row[
+    #cell[Row 7#footnote[Note row 7.]]
+    #cell[Value 7]
+  ]
+]
+
+Text after the table.
+
+#break()
+
+
+#paragraph(spacing = { before = pt(0), after = pt(470) })[Room above the table.]
+
+#table(width = pt(468))[
+  #row[
+    #cell[Before]
+    #cell[Row before]
+  ]
+  #row[
+    #cell[A1 has some words in it. A2 has some words#footnote[Note A2.] in it. A3 has some words in it. A4 has some words in it. A5 has some words in it. A6 has some words in it. A7 has some words in it. A8 has some words in it. A9 has some words#footnote[Note A9.] in it. A10 has some words in it. A11 has some words in it. A12 has some words in it. A13 has some words in it. A14 has some words#footnote[Note A14.] in it. A15 has some words in it. A16 has some words in it.]
+    #cell[B1 has some words in it. B2 has some words#footnote[Note B2.] in it. B3 has some words in it. B4 has some words in it. B5 has some words in it. B6 has some words in it. B7 has some words in it. B8 has some words in it. B9 has some words in it. B10 has some words in it. B11 has some words in it. B12 has some words in it. B13 has some words in it. B14 has some words#footnote[Note B14.] in it. B15 has some words in it. B16 has some words in it.]
+  ]
+  #row[
+    #cell[Next]
+    #cell[Row after]
+  ]
+]
+
+#break()
+
+
+#paragraph(spacing = { before = pt(0), after = pt(430) })[Room above the table.]
+
+#table(width = pt(468))[
+  #row(repeat_header = true)[
+    #cell[Head#footnote[Note of the head.]]
+    #cell[Head]
+  ]
+  #row[
+    #cell[Row 1#footnote[Note long 1 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 1]
+  ]
+  #row[
+    #cell[Row 2#footnote[Note long 2 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 2]
+  ]
+  #row[
+    #cell[Row 3#footnote[Note long 3 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 3]
+  ]
+  #row[
+    #cell[Row 4#footnote[Note long 4 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 4]
+  ]
+  #row[
+    #cell[Row 5#footnote[Note long 5 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 5]
+  ]
+  #row[
+    #cell[Row 6#footnote[Note long 6 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 6]
+  ]
+  #row[
+    #cell[Row 7#footnote[Note long 7 that runs on so far that it needs a second line at the foot of its page, as notes with an address or a full title often do in reports.]]
+    #cell[Value 7]
+  ]
+]
+
+Text after with a note of its own.#footnote[Note of the text.]
+
+#break()
+
+
+#paragraph(spacing = { before = pt(0), after = pt(500) })[Room above the table.]
+
+#table(width = pt(468))[
+  #row[
+    #cell(rowspan = 2)[Merged#footnote[Note merged.]]
+    #cell[Beside]
+  ]
+  #row[
+    #cell[Beside too#footnote[Note beside.]]
+  ]
+  #row[
+    #cell[#table(width = pt(180))[
+#row[#cell[Inner one#footnote[Note inner one.]] #cell[x]]
+#row[#cell[Inner two#footnote[Note inner two.]] #cell[y]]
+]]
+    #cell[Outer#footnote[Note outer.]]
+  ]
+  #row[
+    #cell[Last#footnote[Note last.]]
+    #cell[Row]
+  ]
+]
