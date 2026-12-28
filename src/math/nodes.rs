@@ -47,10 +47,6 @@ pub(super) enum Node {
         limit: Box<Node>,
         upper: bool,
     },
-    NaryOperator {
-        symbol: &'static str,
-        location: &'static str,
-    },
     Nary {
         symbol: &'static str,
         location: &'static str,
@@ -294,7 +290,6 @@ impl Node {
                     part("lim", limit)
                 )
             }
-            Self::NaryOperator { symbol, .. } => Self::text(*symbol).xml(options),
             Self::Nary {
                 symbol,
                 location,

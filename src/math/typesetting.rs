@@ -502,10 +502,6 @@ impl Typesetter<'_> {
                 };
                 atoms.push(atom(class, layout));
             }
-            Node::NaryOperator { symbol, .. } => {
-                let layout = self.operator(symbol, style);
-                atoms.push(atom(Class::Operator, layout));
-            }
             Node::Nary {
                 symbol,
                 location,
@@ -516,7 +512,9 @@ impl Typesetter<'_> {
                 // Word sets limits that fall beside an operator in the text
                 // style as the scripts of any other character.
                 operator.single = self.word && *location == "undOvr";
-                let layout = if *location == "undOvr" && style.display() {
+                let layout = if subscript.is_none() && superscript.is_none() {
+                    operator
+                } else if *location == "undOvr" && style.display() {
                     let over = superscript
                         .as_deref()
                         .map(|node| self.node(node, style.script()));
@@ -525,6 +523,11 @@ impl Typesetter<'_> {
                         .map(|node| self.node(node, style.subscript()));
                     self.limits(operator, over, under, style)
                 } else {
+                    // The upper limit stands at the end of a slanted sign, and the
+                    // lower one beneath its slope.
+                    if *location == "subSup" {
+                        operator.width -= operator.italic;
+                    }
                     self.scripts(
                         operator,
                         subscript.as_deref(),
@@ -533,17 +536,21 @@ impl Typesetter<'_> {
                     )
                 };
                 atoms.push(atom(Class::Operator, layout));
-                // Office output gives the operator a space as its argument,
-                // which Word draws and PowerPoint does not.
-                if self.word {
-                    atoms.push(Atom {
-                        class: None,
-                        layout: Layout {
-                            width: self.space_width(style),
-                            ..Layout::default()
-                        },
-                    });
+                // Office output gives the operator a space as its argument, which a
+                // thin one parts from a sign without limits, though not from an
+                // integral in PowerPoint.
+                let mut width = self.space_width(style);
+                let is_bare = subscript.is_none() && superscript.is_none();
+                if is_bare && (self.word || *location == "undOvr") {
+                    width += self.space(Class::Operator, Class::Ordinary, style);
                 }
+                atoms.push(Atom {
+                    class: None,
+                    layout: Layout {
+                        width,
+                        ..Layout::default()
+                    },
+                });
             }
             Node::LimitOperator(name) => {
                 let layout = self.word(name, style);

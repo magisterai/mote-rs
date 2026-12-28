@@ -79,16 +79,14 @@ impl<'a> Parser<'a> {
             }
         }
         match base {
-            Node::NaryOperator { symbol, location }
-                if subscript.is_some() || superscript.is_some() =>
-            {
-                Node::Nary {
-                    symbol,
-                    location,
-                    subscript,
-                    superscript,
-                }
-            }
+            Node::Nary {
+                symbol, location, ..
+            } => Node::Nary {
+                symbol,
+                location,
+                subscript,
+                superscript,
+            },
             Node::LimitOperator(name) if subscript.is_some() || superscript.is_some() => {
                 let upper = superscript.is_some();
                 Node::Limit {
@@ -240,7 +238,12 @@ impl<'a> Parser<'a> {
                     "iiint" => ("∭", "subSup"),
                     _ => ("∮", "subSup"),
                 };
-                Node::NaryOperator { symbol, location }
+                Node::Nary {
+                    symbol,
+                    location,
+                    subscript: None,
+                    superscript: None,
+                }
             }
             _ => {
                 if let Some(symbol) = symbols::symbol(&name) {

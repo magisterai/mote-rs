@@ -1,0 +1,253 @@
+{
+  "package_sha256": "baf7034f96d97fe28ad790f0f6984ee1dba4f91502167055fdf60c86b96f45ab",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "OPERATORS: sums and integrals with and without limits.",
+          "x": 72.0
+        },
+        {
+          "baseline": 102.0,
+          "text": "!",
+          "x": 302.9
+        },
+        {
+          "baseline": 114.48,
+          "text": "!\t𝑥",
+          "x": 311.78
+        },
+        {
+          "baseline": 124.8,
+          "text": "\"",
+          "x": 298.85
+        },
+        {
+          "baseline": 141.6,
+          "text": "#",
+          "x": 302.9
+        },
+        {
+          "baseline": 154.08,
+          "text": "!\t𝑥",
+          "x": 311.78
+        },
+        {
+          "baseline": 164.4,
+          "text": "!",
+          "x": 298.85
+        },
+        {
+          "baseline": 180.0,
+          "text": "$",
+          "x": 300.64
+        },
+        {
+          "baseline": 192.48,
+          "text": "!\t𝑥",
+          "x": 314.05
+        },
+        {
+          "baseline": 202.8,
+          "text": "%$",
+          "x": 296.58
+        },
+        {
+          "baseline": 219.6,
+          "text": "&",
+          "x": 302.71
+        },
+        {
+          "baseline": 232.08,
+          "text": "!\t𝑥",
+          "x": 311.97
+        },
+        {
+          "baseline": 242.4,
+          "text": "’",
+          "x": 298.66
+        },
+        {
+          "baseline": 269.04,
+          "text": "$\t𝑥",
+          "x": 309.92
+        },
+        {
+          "baseline": 279.36,
+          "text": "(",
+          "x": 300.71
+        },
+        {
+          "baseline": 297.6,
+          "text": "!",
+          "x": 305.09
+        },
+        {
+          "baseline": 310.08,
+          "text": "%\t𝑥",
+          "x": 313.97
+        },
+        {
+          "baseline": 320.4,
+          "text": "\"",
+          "x": 301.03
+        },
+        {
+          "baseline": 347.28,
+          "text": "%\t𝑥",
+          "x": 312.59
+        },
+        {
+          "baseline": 357.6,
+          "text": ")",
+          "x": 302.41
+        },
+        {
+          "baseline": 374.16,
+          "text": "!",
+          "x": 307.27
+        },
+        {
+          "baseline": 386.64,
+          "text": "&\t𝑥",
+          "x": 316.16
+        },
+        {
+          "baseline": 396.96,
+          "text": "\"",
+          "x": 303.22
+        },
+        {
+          "baseline": 413.76,
+          "text": "!",
+          "x": 302.9
+        },
+        {
+          "baseline": 426.24,
+          "text": "$\t𝑥",
+          "x": 311.78
+        },
+        {
+          "baseline": 436.56,
+          "text": "\"",
+          "x": 298.85
+        },
+        {
+          "baseline": 463.2,
+          "text": "!\t𝑥",
+          "x": 309.76
+        },
+        {
+          "baseline": 473.52,
+          "text": "\"",
+          "x": 300.87
+        },
+        {
+          "baseline": 490.32,
+          "text": "!",
+          "x": 302.9
+        },
+        {
+          "baseline": 502.8,
+          "text": "!\t𝑥",
+          "x": 311.78
+        },
+        {
+          "baseline": 538.08,
+          "text": "!\t𝑥",
+          "x": 310.39
+        },
+        {
+          "baseline": 571.92,
+          "text": "’\t𝑥",
+          "x": 313.24
+        },
+        {
+          "baseline": 598.32,
+          "text": "1",
+          "x": 313.29
+        },
+        {
+          "baseline": 606.72,
+          "text": "’",
+          "x": 292.56
+        },
+        {
+          "baseline": 614.16,
+          "text": "𝑘",
+          "x": 313.14
+        },
+        {
+          "baseline": 642.14,
+          "text": "*’\t𝑥",
+          "x": 317.37
+        },
+        {
+          "baseline": 666.24,
+          "text": "!",
+          "x": 76.69
+        },
+        {
+          "baseline": 671.2,
+          "text": "∫\t,",
+          "x": 83.65
+        },
+        {
+          "baseline": 674.4,
+          "text": "\"",
+          "x": 75.07
+        },
+        {
+          "baseline": 684.24,
+          "text": "#",
+          "x": 77.98
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 78.48,
+          "text": "!",
+          "x": 102.9
+        },
+        {
+          "baseline": 85.23,
+          "text": "Text ∫\t𝑥 text",
+          "x": 72.0
+        },
+        {
+          "baseline": 89.76,
+          "text": "\"",
+          "x": 100.67
+        },
+        {
+          "baseline": 110.67,
+          "text": "Text ∫\t𝑥 text",
+          "x": 72.0
+        },
+        {
+          "baseline": 133.89,
+          "text": "Text ∑\t𝑥 text",
+          "x": 72.0
+        },
+        {
+          "baseline": 157.47,
+          "text": "Text ∮\t𝑥 text",
+          "x": 72.0
+        },
+        {
+          "baseline": 162.0,
+          "text": "(",
+          "x": 100.83
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

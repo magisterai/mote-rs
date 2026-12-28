@@ -1,5 +1,5 @@
 {
-  "package_sha256": "edc798ff3edb4a49167bc2a8d880b27adebbfff8226e0d724d0d61d980d76328",
+  "package_sha256": "f033af66d54ce6e89a9f76a2e9051a0ebeba4a2df92fc618d2a701bcd1dd50ad",
   "pages": [
     {
       "height": 792.0,
@@ -957,460 +957,29 @@
           "x": 72.0
         },
         {
-          "baseline": 693.12,
+          "baseline": 698.16,
           "text": "!",
-          "x": 304.88
+          "x": 304.01
         },
         {
-          "baseline": 693.12,
+          "baseline": 698.16,
           "text": "!",
-          "x": 355.7
+          "x": 369.54
         },
         {
-          "baseline": 696.45,
-          "text": "e∑(𝑥 − 𝑥)∑(𝑦 − 𝑦)",
-          "x": 251.28
+          "baseline": 701.49,
+          "text": "/4\t(𝑥 − 𝑥) 4\t(𝑦 − 𝑦)",
+          "x": 237.36
         },
         {
-          "baseline": 698.64,
+          "baseline": 703.68,
           "text": "#",
-          "x": 277.49
+          "x": 276.62
         },
         {
-          "baseline": 698.64,
+          "baseline": 703.68,
           "text": "#",
-          "x": 328.15
-        },
-        {
-          "baseline": 715.2,
-          "text": "Mark 038 before.",
-          "x": 72.0
-        }
-      ],
-      "width": 612.0
-    },
-    {
-      "height": 792.0,
-      "lines": [
-        {
-          "baseline": 82.08,
-          "text": "∑(𝑥 − 𝑥)(𝑦 − 𝑦)",
-          "x": 274.18
-        },
-        {
-          "baseline": 84.48,
-          "text": "#",
-          "x": 292.29
-        },
-        {
-          "baseline": 84.48,
-          "text": "#",
-          "x": 330.07
-        },
-        {
-          "baseline": 90.48,
-          "text": "𝑟=",
-          "x": 241.31
-        },
-        {
-          "baseline": 97.2,
-          "text": "!",
-          "x": 314.78
-        },
-        {
-          "baseline": 97.2,
-          "text": "!",
-          "x": 365.6
-        },
-        {
-          "baseline": 100.32,
-          "text": "e∑(𝑥 − 𝑥)∑(𝑦 − 𝑦)",
-          "x": 261.12
-        },
-        {
-          "baseline": 102.72,
-          "text": "#",
-          "x": 287.39
-        },
-        {
-          "baseline": 102.72,
-          "text": "#",
-          "x": 338.05
-        },
-        {
-          "baseline": 119.52,
-          "text": "Mark 039 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 130.08,
-          "text": "!",
-          "x": 248.83
-        },
-        {
-          "baseline": 130.08,
-          "text": "!",
-          "x": 273.3
-        },
-        {
-          "baseline": 130.08,
-          "text": "!",
-          "x": 297.89
-        },
-        {
-          "baseline": 130.08,
-          "text": "!",
-          "x": 322.8
-        },
-        {
-          "baseline": 134.16,
-          "text": "(𝑎+ 𝑏) + 𝑏 + 𝑎 + 𝑓 + 𝑦 + 𝑓 + 𝑎",
-          "x": 214.02
-        },
-        {
-          "baseline": 136.32,
-          "text": "\" \"",
-          "x": 368.83
-        },
-        {
-          "baseline": 136.32,
-          "text": "\"",
-          "x": 392.89
-        },
-        {
-          "baseline": 152.64,
-          "text": "Mark 040 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 166.8,
-          "text": "Inline 040 holds 𝑎+ 𝑏= 𝑐 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 186.24,
-          "text": "Mark 041 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 196.8,
-          "text": "!",
-          "x": 155.57
-        },
-        {
-          "baseline": 196.56,
-          "text": "!",
-          "x": 180.45
-        },
-        {
-          "baseline": 200.88,
-          "text": "Inline 041 holds 𝑥 + 𝑦 = 𝑧 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 203.28,
-          "text": "\"",
-          "x": 179.33
-        },
-        {
-          "baseline": 203.04,
-          "text": "#",
-          "x": 204.92
-        },
-        {
-          "baseline": 220.08,
-          "text": "Mark 042 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 230.64,
-          "text": "!",
-          "x": 183.92
-        },
-        {
-          "baseline": 230.64,
-          "text": "!",
-          "x": 208.39
-        },
-        {
-          "baseline": 234.72,
-          "text": "Inline 042 holds (𝑎+ 𝑏) + 𝑏 + 𝑓 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 236.88,
-          "text": "\"",
-          "x": 230.66
-        },
-        {
-          "baseline": 253.92,
-          "text": "Mark 043 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 263.52,
-          "text": ".",
-          "x": 149.11
-        },
-        {
-          "baseline": 270.0,
-          "text": "Inline 043 holds  in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 275.52,
-          "text": "/",
-          "x": 149.21
-        },
-        {
-          "baseline": 291.6,
-          "text": "Mark 044 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 302.4,
-          "text": ".0/",
-          "x": 149.11
-        },
-        {
-          "baseline": 308.88,
-          "text": "Inline 044 holds  in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 314.4,
-          "text": "102",
-          "x": 149.38
-        },
-        {
-          "baseline": 330.72,
-          "text": "Mark 045 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 346.1,
-          "text": "Inline 045 holds √𝑥 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 365.28,
-          "text": "Mark 046 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 378.72,
-          "text": "!",
-          "x": 192.09
-        },
-        {
-          "baseline": 382.08,
-          "text": "Inline 046 holds e(𝑎+ 𝑏) in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 401.28,
-          "text": "Mark 047 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 411.6,
-          "text": "$",
-          "x": 156.91
-        },
-        {
-          "baseline": 411.84,
-          "text": "!",
-          "x": 185.13
-        },
-        {
-          "baseline": 415.91,
-          "text": "Inline 047 holds ∑\t𝑘 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 418.56,
-          "text": "%&\"",
-          "x": 156.91
-        },
-        {
-          "baseline": 435.12,
-          "text": "Mark 048 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 445.68,
-          "text": "\"",
-          "x": 155.56
-        },
-        {
-          "baseline": 452.41,
-          "text": "Inline 048 holds ∫\t𝑥\t𝑑𝑥 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 456.96,
-          "text": "’",
-          "x": 153.33
-        },
-        {
-          "baseline": 473.04,
-          "text": "Mark 049 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 484.8,
-          "text": "∑(+ *+)(6 *6)",
-          "x": 195.41
-        },
-        {
-          "baseline": 486.48,
-          "text": "#",
-          "x": 192.63
-        },
-        {
-          "baseline": 486.48,
-          "text": "#",
-          "x": 217.87
-        },
-        {
-          "baseline": 491.28,
-          "text": "Inline 049 holds 𝑟=",
-          "x": 72.0
-        },
-        {
-          "baseline": 491.28,
-          "text": "in a line of text.",
-          "x": 247.29
-        },
-        {
-          "baseline": 495.12,
-          "text": "\"",
-          "x": 205.43
-        },
-        {
-          "baseline": 495.12,
-          "text": "\"",
-          "x": 240.85
-        },
-        {
-          "baseline": 497.52,
-          "text": "7∑(+ *+) ∑(6 *6)",
-          "x": 168.96
-        },
-        {
-          "baseline": 499.2,
-          "text": "#",
-          "x": 188.57
-        },
-        {
-          "baseline": 499.2,
-          "text": "#",
-          "x": 223.68
-        },
-        {
-          "baseline": 515.76,
-          "text": "Mark 050 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 526.56,
-          "text": "\"",
-          "x": 169.98
-        },
-        {
-          "baseline": 528.48,
-          "text": "$",
-          "x": 184.59
-        },
-        {
-          "baseline": 533.03,
-          "text": "Inline 050 holds 𝑥= ∑\t𝑥 in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 535.56,
-          "text": "#&\" #",
-          "x": 209.95
-        },
-        {
-          "baseline": 538.56,
-          "text": "$",
-          "x": 169.63
-        },
-        {
-          "baseline": 554.64,
-          "text": "Mark 051 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 564.0,
-          "text": "$",
-          "x": 184.43
-        },
-        {
-          "baseline": 567.36,
-          "text": "\"",
-          "x": 174.05
-        },
-        {
-          "baseline": 573.84,
-          "text": "Inline 051 holds D1+ E in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 579.36,
-          "text": "$",
-          "x": 173.7
-        },
-        {
-          "baseline": 595.92,
-          "text": "Mark 052 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 609.12,
-          "text": "𝑎 𝑏",
-          "x": 153.13
-        },
-        {
-          "baseline": 614.88,
-          "text": "Inline 052 holds F G in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 622.08,
-          "text": "𝑐 𝑑",
-          "x": 153.62
-        },
-        {
-          "baseline": 638.16,
-          "text": "Mark 053 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 646.8,
-          "text": "$",
-          "x": 155.16
-        },
-        {
-          "baseline": 656.84,
-          "text": "Inline 053 holds 𝑒% in a line of text.",
-          "x": 72.0
-        },
-        {
-          "baseline": 676.08,
-          "text": "Mark 054 before.",
-          "x": 72.0
-        },
-        {
-          "baseline": 689.28,
-          "text": "𝜕𝑢",
-          "x": 299.65
-        },
-        {
-          "baseline": 705.12,
-          "text": "𝜕𝑥",
-          "x": 299.85
+          "x": 341.99
         }
       ],
       "width": 612.0
@@ -1420,281 +989,712 @@
       "lines": [
         {
           "baseline": 88.08,
+          "text": "Mark 038 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 101.96,
+          "text": "∑\t(𝑥 − 𝑥)(𝑦 − 𝑦)",
+          "x": 285.02
+        },
+        {
+          "baseline": 104.4,
+          "text": "#",
+          "x": 295.33
+        },
+        {
+          "baseline": 104.4,
+          "text": "#",
+          "x": 333.11
+        },
+        {
+          "baseline": 110.4,
+          "text": "𝑟=",
+          "x": 234.31
+        },
+        {
+          "baseline": 117.12,
+          "text": "!",
+          "x": 313.87
+        },
+        {
+          "baseline": 117.12,
+          "text": "!",
+          "x": 372.61
+        },
+        {
+          "baseline": 120.18,
+          "text": "e∑\t(𝑥 − 𝑥) ∑\t(𝑦 − 𝑦)",
+          "x": 254.16
+        },
+        {
+          "baseline": 122.64,
+          "text": "#",
+          "x": 286.47
+        },
+        {
+          "baseline": 122.64,
+          "text": "#",
+          "x": 345.06
+        },
+        {
+          "baseline": 139.44,
+          "text": "Mark 039 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 150.0,
+          "text": "!",
+          "x": 248.83
+        },
+        {
+          "baseline": 150.0,
+          "text": "!",
+          "x": 273.3
+        },
+        {
+          "baseline": 150.0,
+          "text": "!",
+          "x": 297.89
+        },
+        {
+          "baseline": 150.0,
+          "text": "!",
+          "x": 322.8
+        },
+        {
+          "baseline": 154.08,
+          "text": "(𝑎+ 𝑏) + 𝑏 + 𝑎 + 𝑓 + 𝑦 + 𝑓 + 𝑎",
+          "x": 214.02
+        },
+        {
+          "baseline": 156.24,
+          "text": "\" \"",
+          "x": 368.83
+        },
+        {
+          "baseline": 156.24,
+          "text": "\"",
+          "x": 392.89
+        },
+        {
+          "baseline": 172.56,
+          "text": "Mark 040 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 186.96,
+          "text": "Inline 040 holds 𝑎+ 𝑏= 𝑐 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 206.16,
+          "text": "Mark 041 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 216.96,
+          "text": "!",
+          "x": 155.57
+        },
+        {
+          "baseline": 216.72,
+          "text": "!",
+          "x": 180.45
+        },
+        {
+          "baseline": 221.04,
+          "text": "Inline 041 holds 𝑥 + 𝑦 = 𝑧 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 223.44,
+          "text": "\"",
+          "x": 179.33
+        },
+        {
+          "baseline": 223.2,
+          "text": "#",
+          "x": 204.92
+        },
+        {
+          "baseline": 240.24,
+          "text": "Mark 042 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 250.56,
+          "text": "!",
+          "x": 183.92
+        },
+        {
+          "baseline": 250.56,
+          "text": "!",
+          "x": 208.39
+        },
+        {
+          "baseline": 254.64,
+          "text": "Inline 042 holds (𝑎+ 𝑏) + 𝑏 + 𝑓 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 256.8,
+          "text": "\"",
+          "x": 230.66
+        },
+        {
+          "baseline": 274.08,
+          "text": "Mark 043 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 283.44,
+          "text": ".",
+          "x": 149.11
+        },
+        {
+          "baseline": 289.92,
+          "text": "Inline 043 holds  in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 295.44,
+          "text": "/",
+          "x": 149.21
+        },
+        {
+          "baseline": 311.52,
+          "text": "Mark 044 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 322.56,
+          "text": ".0/",
+          "x": 149.11
+        },
+        {
+          "baseline": 329.04,
+          "text": "Inline 044 holds  in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 334.56,
+          "text": "102",
+          "x": 149.38
+        },
+        {
+          "baseline": 350.64,
+          "text": "Mark 045 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 366.02,
+          "text": "Inline 045 holds √𝑥 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 385.44,
+          "text": "Mark 046 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 398.88,
+          "text": "!",
+          "x": 192.09
+        },
+        {
+          "baseline": 402.24,
+          "text": "Inline 046 holds e(𝑎+ 𝑏) in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 421.44,
+          "text": "Mark 047 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 431.52,
+          "text": "$",
+          "x": 156.91
+        },
+        {
+          "baseline": 431.76,
+          "text": "!",
+          "x": 185.13
+        },
+        {
+          "baseline": 435.83,
+          "text": "Inline 047 holds ∑\t𝑘 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 438.48,
+          "text": "%&\"",
+          "x": 156.91
+        },
+        {
+          "baseline": 455.04,
+          "text": "Mark 048 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 465.6,
+          "text": "\"",
+          "x": 155.56
+        },
+        {
+          "baseline": 472.33,
+          "text": "Inline 048 holds ∫\t𝑥\t𝑑𝑥 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 476.88,
+          "text": "’",
+          "x": 153.33
+        },
+        {
+          "baseline": 492.96,
+          "text": "Mark 049 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 504.92,
+          "text": "∑\t(+ *+)(7 *7)",
+          "x": 189.89
+        },
+        {
+          "baseline": 506.64,
+          "text": "#",
+          "x": 197.94
+        },
+        {
+          "baseline": 506.64,
+          "text": "#",
+          "x": 223.18
+        },
+        {
+          "baseline": 511.44,
+          "text": "Inline 049 holds 𝑟=",
+          "x": 72.0
+        },
+        {
+          "baseline": 511.44,
+          "text": "in a line of text.",
+          "x": 254.81
+        },
+        {
+          "baseline": 515.28,
+          "text": "\"",
+          "x": 208.52
+        },
+        {
+          "baseline": 515.28,
+          "text": "\"",
+          "x": 248.38
+        },
+        {
+          "baseline": 517.62,
+          "text": "8∑\t(+ *+) ∑\t(7 *7)",
+          "x": 168.96
+        },
+        {
+          "baseline": 519.36,
+          "text": "#",
+          "x": 191.67
+        },
+        {
+          "baseline": 519.36,
+          "text": "#",
+          "x": 231.2
+        },
+        {
+          "baseline": 535.92,
+          "text": "Mark 050 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 546.48,
+          "text": "\"",
+          "x": 169.98
+        },
+        {
+          "baseline": 548.4,
+          "text": "$",
+          "x": 184.59
+        },
+        {
+          "baseline": 552.95,
+          "text": "Inline 050 holds 𝑥= ∑\t𝑥 in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 555.48,
+          "text": "#&\" #",
+          "x": 209.95
+        },
+        {
+          "baseline": 558.48,
+          "text": "$",
+          "x": 169.63
+        },
+        {
+          "baseline": 574.56,
+          "text": "Mark 051 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 583.92,
+          "text": "$",
+          "x": 184.43
+        },
+        {
+          "baseline": 587.28,
+          "text": "\"",
+          "x": 174.05
+        },
+        {
+          "baseline": 593.76,
+          "text": "Inline 051 holds D1+ E in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 599.28,
+          "text": "$",
+          "x": 173.7
+        },
+        {
+          "baseline": 615.84,
+          "text": "Mark 052 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 629.04,
+          "text": "𝑎 𝑏",
+          "x": 153.13
+        },
+        {
+          "baseline": 634.8,
+          "text": "Inline 052 holds F G in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 642.0,
+          "text": "𝑐 𝑑",
+          "x": 153.62
+        },
+        {
+          "baseline": 658.08,
+          "text": "Mark 053 before.",
+          "x": 72.0
+        },
+        {
+          "baseline": 666.72,
+          "text": "$",
+          "x": 155.16
+        },
+        {
+          "baseline": 676.76,
+          "text": "Inline 053 holds 𝑒% in a line of text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 696.24,
+          "text": "Mark 054 before.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 81.36,
+          "text": "𝜕𝑢",
+          "x": 299.65
+        },
+        {
+          "baseline": 97.2,
+          "text": "𝜕𝑥",
+          "x": 299.85
+        },
+        {
+          "baseline": 113.28,
           "text": "Mark 055 before.",
           "x": 72.0
         },
         {
-          "baseline": 98.64,
+          "baseline": 123.84,
           "text": "𝑎 𝑐",
           "x": 293.84
         },
         {
-          "baseline": 114.24,
+          "baseline": 139.44,
           "text": "𝑏 𝑑",
           "x": 293.96
         },
         {
-          "baseline": 120.64,
+          "baseline": 145.84,
           "text": "I O",
           "x": 285.84
         },
         {
-          "baseline": 123.12,
+          "baseline": 148.32,
           "text": "𝑒 𝑔",
           "x": 294.19
         },
         {
-          "baseline": 138.96,
+          "baseline": 164.16,
           "text": "𝑓 ℎ",
           "x": 293.86
         },
         {
-          "baseline": 157.44,
+          "baseline": 182.64,
           "text": "Mark 056 before.",
           "x": 72.0
         },
         {
-          "baseline": 173.76,
+          "baseline": 198.72,
           "text": "𝜕𝑢 𝜕𝑢",
           "x": 287.79
         },
         {
-          "baseline": 189.28,
+          "baseline": 214.24,
           "text": "⎛𝜕𝑥 𝜕𝑦⎞",
           "x": 279.36
         },
         {
-          "baseline": 200.4,
+          "baseline": 225.36,
           "text": "⎜",
           "x": 279.36
         },
         {
-          "baseline": 200.4,
+          "baseline": 225.36,
           "text": "⎟",
           "x": 324.24
         },
         {
-          "baseline": 203.04,
+          "baseline": 228.0,
           "text": "𝜕𝑣 𝜕𝑣",
           "x": 287.93
         },
         {
-          "baseline": 218.88,
+          "baseline": 243.84,
           "text": "𝜕𝑥 𝜕𝑦",
           "x": 287.99
         },
         {
-          "baseline": 224.16,
+          "baseline": 249.12,
           "text": "⎝",
           "x": 279.36
         },
         {
-          "baseline": 224.16,
+          "baseline": 249.12,
           "text": "⎠",
           "x": 324.24
         },
         {
-          "baseline": 240.24,
+          "baseline": 265.2,
           "text": "Mark 057 before.",
           "x": 72.0
         },
         {
-          "baseline": 251.04,
+          "baseline": 276.24,
           "text": "𝑎",
           "x": 302.8
         },
         {
-          "baseline": 263.76,
+          "baseline": 288.96,
           "text": "r s",
           "x": 296.4
         },
         {
-          "baseline": 266.64,
+          "baseline": 291.84,
           "text": "𝑏",
           "x": 302.91
         },
         {
-          "baseline": 275.52,
+          "baseline": 300.72,
           "text": "𝑐",
           "x": 303.3
         },
         {
-          "baseline": 291.6,
+          "baseline": 316.8,
           "text": "Mark 058 before.",
           "x": 72.0
         },
         {
-          "baseline": 304.32,
+          "baseline": 329.52,
           "text": "1",
           "x": 302.95
         },
         {
-          "baseline": 318.96,
+          "baseline": 344.16,
           "text": "𝑎 𝑑",
           "x": 285.16
         },
         {
-          "baseline": 325.44,
+          "baseline": 350.64,
           "text": "𝑐− 𝑓",
           "x": 293.39
         },
         {
-          "baseline": 330.96,
+          "baseline": 356.16,
           "text": "𝑏 𝑒",
           "x": 285.28
         },
         {
-          "baseline": 347.28,
+          "baseline": 372.48,
           "text": "Mark 059 before.",
           "x": 72.0
         },
         {
-          "baseline": 370.75,
+          "baseline": 395.71,
           "text": "/1+ 𝑥",
           "x": 285.6
         },
         {
-          "baseline": 371.76,
+          "baseline": 396.72,
           "text": "√",
           "x": 312.96
         },
         {
-          "baseline": 394.32,
+          "baseline": 419.28,
           "text": "Mark 060 before.",
           "x": 72.0
         },
         {
-          "baseline": 410.64,
+          "baseline": 435.84,
           "text": "𝑎 𝑐",
           "x": 297.11
         },
         {
-          "baseline": 417.12,
+          "baseline": 442.32,
           "text": "+",
           "x": 305.95
         },
         {
-          "baseline": 422.64,
+          "baseline": 447.84,
           "text": "𝑏 𝑑",
           "x": 297.22
         },
         {
-          "baseline": 428.28,
+          "baseline": 453.48,
           "text": "1",
           "x": 288.72
         },
         {
-          "baseline": 431.52,
+          "baseline": 456.72,
           "text": "𝑒",
           "x": 316.97
         },
         {
-          "baseline": 438.0,
+          "baseline": 463.2,
           "text": "1+",
           "x": 297.44
         },
         {
-          "baseline": 443.52,
+          "baseline": 468.72,
           "text": "𝑓",
           "x": 316.64
         },
         {
-          "baseline": 465.6,
+          "baseline": 490.8,
           "text": "Mark 061 before.",
           "x": 72.0
         },
         {
-          "baseline": 482.08,
+          "baseline": 507.04,
           "text": "√𝑏",
           "x": 299.28
         },
         {
-          "baseline": 500.64,
+          "baseline": 525.6,
           "text": "Mark 062 before.",
           "x": 72.0
         },
         {
-          "baseline": 511.2,
+          "baseline": 536.4,
           "text": "𝑎",
           "x": 302.8
         },
         {
-          "baseline": 527.04,
+          "baseline": 552.24,
           "text": "𝑏",
           "x": 302.91
         },
         {
-          "baseline": 543.12,
+          "baseline": 568.32,
           "text": "Mark 063 before.",
           "x": 72.0
         },
         {
-          "baseline": 556.08,
+          "baseline": 581.04,
           "text": "1",
           "x": 313.21
         },
         {
-          "baseline": 564.48,
+          "baseline": 589.44,
           "text": "𝑥=",
           "x": 263.73
         },
         {
-          "baseline": 570.48,
+          "baseline": 595.44,
           "text": "1",
           "x": 322.96
         },
         {
-          "baseline": 576.96,
+          "baseline": 601.92,
           "text": "𝑎+",
           "x": 284.25
         },
         {
-          "baseline": 582.24,
+          "baseline": 607.2,
           "text": "1",
           "x": 332.6
         },
         {
-          "baseline": 588.72,
+          "baseline": 613.68,
           "text": "𝑏+",
           "x": 303.75
         },
         {
-          "baseline": 594.0,
+          "baseline": 618.96,
           "text": "1",
           "x": 341.86
         },
         {
-          "baseline": 600.48,
+          "baseline": 625.44,
           "text": "𝑐+",
           "x": 323.03
         },
         {
-          "baseline": 606.24,
+          "baseline": 631.2,
           "text": "𝑑",
           "x": 341.54
         },
         {
-          "baseline": 622.32,
+          "baseline": 647.52,
           "text": "Mark 064 before.",
           "x": 72.0
         },
         {
-          "baseline": 636.24,
+          "baseline": 661.44,
           "text": "𝑎",
           "x": 306.93
         },
         {
-          "baseline": 644.52,
+          "baseline": 669.72,
           "text": "/",
           "x": 298.56
         },
         {
-          "baseline": 652.08,
+          "baseline": 677.28,
           "text": "𝑏",
           "x": 307.04
         },
         {
-          "baseline": 669.12,
+          "baseline": 694.32,
           "text": "Mark 065 before.",
           "x": 72.0
         }

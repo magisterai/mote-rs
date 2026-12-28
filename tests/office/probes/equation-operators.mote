@@ -1,0 +1,45 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+OPERATORS: sums and integrals with and without limits.
+
+\[\int_{0}^{1} x\]
+
+\[\int_{1}^{2} x\]
+
+\[\int_{-\infty}^{\infty} x\]
+
+\[\int_{a}^{b} x\]
+
+\[\oint_{\gamma} x\]
+
+\[\iint_{0}^{1} x\]
+
+\[\iint_{D} x\]
+
+\[\iiint_{0}^{1} x\]
+
+\[\oint_{0}^{1} x\]
+
+\[\int_{0} x\]
+
+\[\int^{1} x\]
+
+\[\int x\]
+
+\[\sum x\]
+
+\[\sum \frac{1}{k}\]
+
+\[\sqrt{\sum x}\]
+
+\[\frac{\int_0^1 x}{2}\]
+
++++
+
+Text $\int_{0}^{1} x$ text
+
+Text $\int x$ text
+
+Text $\sum x$ text
+
+Text $\oint_{\gamma} x$ text
