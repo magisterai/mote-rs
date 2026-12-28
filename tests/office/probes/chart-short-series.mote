@@ -1,0 +1,11 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+SHORT SERIES: charts with fewer values than categories.
+
+#chart(kind = "line", width = pt(400), height = pt(140), data = { categories = { "First", "Second", "Third", "Fourth", "Fifth", "Sixth" }, series = { { name = "Long", values = { 3, 4, 5, 4, 3 } }, { name = "Short", values = { 2, 3, 4 } } } })
+
+#chart(kind = "column", width = pt(400), height = pt(140), data = { categories = { "First", "Second", "Third", "Fourth", "Fifth", "Sixth" }, series = { { name = "Long", values = { 3, 4, 5, 4, 3 } }, { name = "Short", values = { 2, 3, 4 } } } })
+
+#chart(kind = "stacked_area", width = pt(400), height = pt(140), data = { categories = { "First", "Second", "Third", "Fourth", "Fifth", "Sixth" }, series = { { name = "Long", values = { 3, 4, 5, 4, 3 } }, { name = "Short", values = { 2, 3, 4 } } } })
+
+#chart(kind = "pie", width = pt(300), height = pt(140), legend = "right", data = { categories = { "First", "Second", "Third", "Fourth" }, series = { { name = "Short", values = { 3, 4 } } } })

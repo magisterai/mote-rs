@@ -182,18 +182,17 @@ fn resolve(
                 },
         )
     };
-    // A side legend is centred beneath the space of the chart title.
+    // A side legend is centred beneath the space of the chart title, if any.
     let side_legend_top = if title_height > 0.0 {
         title_distance(31.0, 0.94, chart.title_size())
     } else {
-        31.0
+        0.6
     };
     if chart.legend.enabled && matches!(position, "left" | "right") {
         let reserve = (legend_width
             + super::legend::key_width(chart)
             + 17.0 * label_scale
             + chart.small_label_shift(4.5))
-        .max(56.0)
         .min(bounds.width * 0.28);
         if position == "left" {
             legend = Rectangle::new(

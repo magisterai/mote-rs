@@ -1,0 +1,27 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+SIDE LEGENDS: legends beside charts with and without a title.
+
+#chart(kind = "pie", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "doughnut", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "column", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } }, { name = "Two", values = { 2, 3, 4 } } } })
+
+#chart(kind = "pie", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "doughnut", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "column", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } }, { name = "Two", values = { 2, 3, 4 } } } })
+
+#chart(kind = "pie", title = "A title", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "doughnut", title = "A title", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "column", title = "A title", width = pt(300), height = pt(150), legend = "right", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } }, { name = "Two", values = { 2, 3, 4 } } } })
+
+#chart(kind = "pie", title = "A title", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "doughnut", title = "A title", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } } } })
+
+#chart(kind = "column", title = "A title", width = pt(300), height = pt(150), legend = "left", data = { categories = { "First", "Second", "Third" }, series = { { name = "One", values = { 3, 4, 2 } }, { name = "Two", values = { 2, 3, 4 } } } })

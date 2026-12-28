@@ -1,0 +1,439 @@
+{
+  "package_sha256": "d1b91a04c865d85909b1c8692999e10fe1226d7b017ee9ce1f2e055b2e2ed64c",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "SIDE LEGENDS: legends beside charts with and without a title.",
+          "x": 72.0
+        },
+        {
+          "baseline": 155.52,
+          "text": "First",
+          "x": 332.34
+        },
+        {
+          "baseline": 172.32,
+          "text": "Second",
+          "x": 332.34
+        },
+        {
+          "baseline": 189.36,
+          "text": "Third",
+          "x": 332.34
+        },
+        {
+          "baseline": 313.44,
+          "text": "First",
+          "x": 332.34
+        },
+        {
+          "baseline": 330.48,
+          "text": "Second",
+          "x": 332.34
+        },
+        {
+          "baseline": 347.28,
+          "text": "Third",
+          "x": 332.34
+        },
+        {
+          "baseline": 424.32,
+          "text": "4.5",
+          "x": 78.5
+        },
+        {
+          "baseline": 437.28,
+          "text": "4",
+          "x": 85.88
+        },
+        {
+          "baseline": 450.24,
+          "text": "3.5",
+          "x": 78.5
+        },
+        {
+          "baseline": 462.96,
+          "text": "3",
+          "x": 85.88
+        },
+        {
+          "baseline": 475.92,
+          "text": "2.5",
+          "x": 78.5
+        },
+        {
+          "baseline": 480.0,
+          "text": "One",
+          "x": 345.59
+        },
+        {
+          "baseline": 488.64,
+          "text": "2",
+          "x": 85.88
+        },
+        {
+          "baseline": 496.8,
+          "text": "Two",
+          "x": 345.59
+        },
+        {
+          "baseline": 501.6,
+          "text": "1.5",
+          "x": 78.5
+        },
+        {
+          "baseline": 514.56,
+          "text": "1",
+          "x": 85.88
+        },
+        {
+          "baseline": 527.28,
+          "text": "0.5",
+          "x": 78.5
+        },
+        {
+          "baseline": 540.24,
+          "text": "0",
+          "x": 85.88
+        },
+        {
+          "baseline": 552.0,
+          "text": "First",
+          "x": 127.72
+        },
+        {
+          "baseline": 552.0,
+          "text": "Second",
+          "x": 196.15
+        },
+        {
+          "baseline": 552.0,
+          "text": "Third",
+          "x": 275.78
+        },
+        {
+          "baseline": 629.52,
+          "text": "First",
+          "x": 89.76
+        },
+        {
+          "baseline": 646.32,
+          "text": "Second",
+          "x": 89.76
+        },
+        {
+          "baseline": 663.36,
+          "text": "Third",
+          "x": 89.76
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 132.24,
+          "text": "First",
+          "x": 89.76
+        },
+        {
+          "baseline": 149.28,
+          "text": "Second",
+          "x": 89.76
+        },
+        {
+          "baseline": 166.08,
+          "text": "Third",
+          "x": 89.76
+        },
+        {
+          "baseline": 243.12,
+          "text": "4.5",
+          "x": 116.68
+        },
+        {
+          "baseline": 256.08,
+          "text": "4",
+          "x": 124.06
+        },
+        {
+          "baseline": 269.04,
+          "text": "3.5",
+          "x": 116.68
+        },
+        {
+          "baseline": 281.76,
+          "text": "3",
+          "x": 124.06
+        },
+        {
+          "baseline": 294.72,
+          "text": "2.5",
+          "x": 116.68
+        },
+        {
+          "baseline": 298.8,
+          "text": "One",
+          "x": 89.76
+        },
+        {
+          "baseline": 307.68,
+          "text": "2",
+          "x": 124.06
+        },
+        {
+          "baseline": 315.6,
+          "text": "Two",
+          "x": 89.76
+        },
+        {
+          "baseline": 320.4,
+          "text": "1.5",
+          "x": 116.68
+        },
+        {
+          "baseline": 333.36,
+          "text": "1",
+          "x": 124.06
+        },
+        {
+          "baseline": 346.08,
+          "text": "0.5",
+          "x": 116.68
+        },
+        {
+          "baseline": 359.04,
+          "text": "0",
+          "x": 124.06
+        },
+        {
+          "baseline": 370.8,
+          "text": "First",
+          "x": 165.9
+        },
+        {
+          "baseline": 370.8,
+          "text": "Second",
+          "x": 234.32
+        },
+        {
+          "baseline": 370.8,
+          "text": "Third",
+          "x": 313.96
+        },
+        {
+          "baseline": 408.72,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 461.28,
+          "text": "First",
+          "x": 332.34
+        },
+        {
+          "baseline": 478.32,
+          "text": "Second",
+          "x": 332.34
+        },
+        {
+          "baseline": 495.12,
+          "text": "Third",
+          "x": 332.34
+        },
+        {
+          "baseline": 566.64,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 619.44,
+          "text": "First",
+          "x": 332.34
+        },
+        {
+          "baseline": 636.24,
+          "text": "Second",
+          "x": 332.34
+        },
+        {
+          "baseline": 653.04,
+          "text": "Third",
+          "x": 332.34
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 92.64,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 111.36,
+          "text": "5",
+          "x": 78.5
+        },
+        {
+          "baseline": 129.12,
+          "text": "4",
+          "x": 78.5
+        },
+        {
+          "baseline": 147.12,
+          "text": "3",
+          "x": 78.5
+        },
+        {
+          "baseline": 153.84,
+          "text": "One",
+          "x": 345.59
+        },
+        {
+          "baseline": 165.12,
+          "text": "2",
+          "x": 78.5
+        },
+        {
+          "baseline": 170.64,
+          "text": "Two",
+          "x": 345.59
+        },
+        {
+          "baseline": 183.12,
+          "text": "1",
+          "x": 78.5
+        },
+        {
+          "baseline": 201.12,
+          "text": "0",
+          "x": 78.5
+        },
+        {
+          "baseline": 212.88,
+          "text": "First",
+          "x": 121.57
+        },
+        {
+          "baseline": 212.88,
+          "text": "Second",
+          "x": 192.46
+        },
+        {
+          "baseline": 212.88,
+          "text": "Third",
+          "x": 274.55
+        },
+        {
+          "baseline": 250.8,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 303.36,
+          "text": "First",
+          "x": 89.76
+        },
+        {
+          "baseline": 320.16,
+          "text": "Second",
+          "x": 89.76
+        },
+        {
+          "baseline": 337.2,
+          "text": "Third",
+          "x": 89.76
+        },
+        {
+          "baseline": 408.72,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 461.28,
+          "text": "First",
+          "x": 89.76
+        },
+        {
+          "baseline": 478.32,
+          "text": "Second",
+          "x": 89.76
+        },
+        {
+          "baseline": 495.12,
+          "text": "Third",
+          "x": 89.76
+        },
+        {
+          "baseline": 566.64,
+          "text": "A title",
+          "x": 204.74
+        },
+        {
+          "baseline": 585.36,
+          "text": "5",
+          "x": 116.68
+        },
+        {
+          "baseline": 603.12,
+          "text": "4",
+          "x": 116.68
+        },
+        {
+          "baseline": 621.12,
+          "text": "3",
+          "x": 116.68
+        },
+        {
+          "baseline": 627.84,
+          "text": "One",
+          "x": 89.76
+        },
+        {
+          "baseline": 639.12,
+          "text": "2",
+          "x": 116.68
+        },
+        {
+          "baseline": 644.64,
+          "text": "Two",
+          "x": 89.76
+        },
+        {
+          "baseline": 657.12,
+          "text": "1",
+          "x": 116.68
+        },
+        {
+          "baseline": 675.12,
+          "text": "0",
+          "x": 116.68
+        },
+        {
+          "baseline": 686.88,
+          "text": "First",
+          "x": 159.75
+        },
+        {
+          "baseline": 686.88,
+          "text": "Second",
+          "x": 230.63
+        },
+        {
+          "baseline": 686.88,
+          "text": "Third",
+          "x": 312.73
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

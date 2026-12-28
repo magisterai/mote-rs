@@ -15,7 +15,7 @@ impl ChartPlanner<'_, '_> {
         let mut labels = Vec::new();
         if count > 0 {
             for (series_index, series) in chart.series.iter().enumerate() {
-                let points: Vec<_> = (0..count)
+                let points: Vec<_> = (0..count.min(series.values.len()))
                     .map(|index| {
                         [
                             layout.plot.category_center(count, index),
@@ -75,7 +75,7 @@ impl ChartPlanner<'_, '_> {
             for (series_index, series) in chart.series.iter().enumerate() {
                 let mut upper = Vec::with_capacity(count);
                 let mut lower = Vec::with_capacity(count);
-                for index in 0..count {
+                for index in 0..count.min(series.values.len()) {
                     let mut value = super::series_value(series, index);
                     if percent {
                         let total = super::category_total(chart, index);

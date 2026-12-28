@@ -87,8 +87,9 @@ array, a <code>series</code> entry that is not a table with a <code>values</code
 array, and a value that is not numeric.
 Arrays retain their different lengths. Editable workbook columns preserve exactly
 the supplied category and series entries, matching their chart caches; missing
-cells stay absent. Native Cartesian plots use zero for a missing category value
-and ignore values beyond the category labels.</p>
+cells stay absent. As in Word and PowerPoint, a chart shows only as many categories
+as its longest series has values, and a line, an area or the columns of a shorter
+series end with its last value. Values beyond the category labels are ignored.</p>
 <h2 id="dimensions-and-appearance">Dimensions and appearance<a class="anchor" href="#dimensions-and-appearance" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p><code>title</code> accepts a string or number and normalizes it to text. A title object
 instead supplies <code>text</code> together with optional formatting: <code>size</code> (a length),
@@ -315,8 +316,9 @@ array, a `series` entry that is not a table with a `values` array, a `series` or
 array, and a value that is not numeric.
 Arrays retain their different lengths. Editable workbook columns preserve exactly
 the supplied category and series entries, matching their chart caches; missing
-cells stay absent. Native Cartesian plots use zero for a missing category value
-and ignore values beyond the category labels.
+cells stay absent. As in Word and PowerPoint, a chart shows only as many categories
+as its longest series has values, and a line, an area or the columns of a shorter
+series end with its last value. Values beyond the category labels are ignored.
 
 ## Dimensions and appearance
 

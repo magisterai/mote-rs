@@ -2220,6 +2220,11 @@
   ],
   [
     {
+      "closed": true,
+      "fill": {
+        "alpha": 255,
+        "color": "2563EB"
+      },
       "kind": "path",
       "points": [
         [
@@ -2331,14 +2336,14 @@
           154.76999999999998
         ]
       ],
-      "closed": true,
-      "fill": {
-        "color": "2563EB",
-        "alpha": 255
-      },
       "stroke": null
     },
     {
+      "closed": true,
+      "fill": {
+        "alpha": 255,
+        "color": "059669"
+      },
       "kind": "path",
       "points": [
         [
@@ -2550,14 +2555,14 @@
           290.1
         ]
       ],
-      "closed": true,
-      "fill": {
-        "color": "059669",
-        "alpha": 255
-      },
       "stroke": null
     },
     {
+      "closed": true,
+      "fill": {
+        "alpha": 255,
+        "color": "D97706"
+      },
       "kind": "path",
       "points": [
         [
@@ -2869,91 +2874,91 @@
           109.66
         ]
       ],
-      "closed": true,
-      "fill": {
-        "color": "D97706",
-        "alpha": 255
-      },
       "stroke": null
     },
     {
-      "kind": "text",
-      "line": {
-        "top": 80.01480000000001,
-        "height": 16.8504,
-        "x": 238.59326171875,
-        "width": 98.8134765625,
-        "fragments": [
-          {
-            "text": "Short ",
-            "x": 238.59326171875,
-            "baseline": 92.64,
-            "advance": 35.4169921875,
-            "size": 14.0
-          },
-          {
-            "text": "categories",
-            "x": 274.01025390625,
-            "baseline": 92.64,
-            "advance": 63.396484375,
-            "size": 14.0
-          }
-        ]
-      },
       "clip": [
-        72,
+        72.0,
         77.55111111111111,
-        432,
+        432.0,
         21.77777777777778
       ],
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 35.4169921875,
+            "baseline": 92.64,
+            "size": 14.0,
+            "text": "Short ",
+            "x": 238.59326171875
+          },
+          {
+            "advance": 63.396484375,
+            "baseline": 92.64,
+            "size": 14.0,
+            "text": "categories",
+            "x": 274.01025390625
+          }
+        ],
+        "height": 16.8504,
+        "top": 80.01480000000001,
+        "width": 98.8134765625,
+        "x": 238.59326171875
+      },
       "rotation": null
     },
     {
-      "kind": "rectangle",
       "bounds": [
         275.7975390625,
         306.53,
         5.04,
         5.04
       ],
-      "color": "2563EB"
+      "color": "2563EB",
+      "kind": "rectangle"
     },
     {
-      "kind": "text",
-      "line": {
-        "top": 303.6338,
-        "height": 10.8324,
-        "x": 282.9075390625,
-        "width": 16.294921875,
-        "fragments": [
-          {
-            "text": "One",
-            "x": 282.9075390625,
-            "baseline": 311.75,
-            "advance": 16.294921875,
-            "size": 9.0
-          }
-        ]
-      },
       "clip": [
         282.9075390625,
         301.85,
         19.294921875,
         14.4
       ],
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 16.294921875,
+            "baseline": 311.75,
+            "size": 9.0,
+            "text": "One",
+            "x": 282.9075390625
+          }
+        ],
+        "height": 10.8324,
+        "top": 303.6338,
+        "width": 16.294921875,
+        "x": 282.9075390625
+      },
       "rotation": null
     },
     {
-      "kind": "rectangle",
       "bounds": [
-        72,
+        72.0,
         368.65999999999997,
-        432,
+        432.0,
         182.44
       ],
-      "color": "FCE7F3"
+      "color": "FCE7F3",
+      "kind": "rectangle"
     },
     {
+      "closed": true,
+      "fill": {
+        "alpha": 255,
+        "color": "2563EB"
+      },
       "kind": "path",
       "points": [
         [
@@ -3565,14 +3570,14 @@
           369.65999999999997
         ]
       ],
-      "closed": true,
-      "fill": {
-        "color": "2563EB",
-        "alpha": 255
-      },
       "stroke": null
     },
     {
+      "closed": true,
+      "fill": {
+        "alpha": 255,
+        "color": "FCE7F3"
+      },
       "kind": "path",
       "points": [
         [
@@ -4000,148 +4005,73 @@
           457.20765527571456
         ]
       ],
-      "closed": true,
-      "fill": {
-        "color": "FCE7F3",
-        "alpha": 255
-      },
       "stroke": null
     },
     {
-      "kind": "text",
-      "line": {
-        "top": 340.0148,
-        "height": 16.8504,
-        "x": 250.5869140625,
-        "width": 74.826171875,
-        "fragments": [
-          {
-            "text": "Short ",
-            "x": 250.5869140625,
-            "baseline": 352.64,
-            "advance": 35.4169921875,
-            "size": 14.0
-          },
-          {
-            "text": "values",
-            "x": 286.00390625,
-            "baseline": 352.64,
-            "advance": 39.4091796875,
-            "size": 14.0
-          }
-        ]
-      },
       "clip": [
-        72,
+        72.0,
         337.55111111111114,
-        432,
+        432.0,
         21.77777777777778
       ],
+      "kind": "text",
+      "line": {
+        "fragments": [
+          {
+            "advance": 35.4169921875,
+            "baseline": 352.64,
+            "size": 14.0,
+            "text": "Short ",
+            "x": 250.5869140625
+          },
+          {
+            "advance": 39.4091796875,
+            "baseline": 352.64,
+            "size": 14.0,
+            "text": "values",
+            "x": 286.00390625
+          }
+        ],
+        "height": 16.8504,
+        "top": 340.0148,
+        "width": 74.826171875,
+        "x": 250.5869140625
+      },
       "rotation": null
     },
     {
-      "kind": "rectangle",
       "bounds": [
-        242.92728515625,
+        275.7975390625,
         566.53,
         5.04,
         5.04
       ],
-      "color": "2563EB"
+      "color": "2563EB",
+      "kind": "rectangle"
     },
     {
-      "kind": "text",
-      "line": {
-        "top": 563.6338000000001,
-        "height": 10.8324,
-        "x": 250.03728515625,
-        "width": 16.294921875,
-        "fragments": [
-          {
-            "text": "One",
-            "x": 250.03728515625,
-            "baseline": 571.75,
-            "advance": 16.294921875,
-            "size": 9.0
-          }
-        ]
-      },
       "clip": [
-        250.03728515625,
+        282.9075390625,
         561.85,
         19.294921875,
         14.4
       ],
-      "rotation": null
-    },
-    {
-      "kind": "rectangle",
-      "bounds": [
-        275.33220703125,
-        566.53,
-        5.04,
-        5.04
-      ],
-      "color": "059669"
-    },
-    {
       "kind": "text",
       "line": {
-        "top": 563.6338000000001,
-        "height": 10.8324,
-        "x": 282.44220703125,
-        "width": 15.7587890625,
         "fragments": [
           {
-            "text": "Two",
-            "x": 282.44220703125,
+            "advance": 16.294921875,
             "baseline": 571.75,
-            "advance": 15.7587890625,
-            "size": 9.0
+            "size": 9.0,
+            "text": "One",
+            "x": 282.9075390625
           }
-        ]
-      },
-      "clip": [
-        282.44220703125,
-        561.85,
-        18.7587890625,
-        14.4
-      ],
-      "rotation": null
-    },
-    {
-      "kind": "rectangle",
-      "bounds": [
-        307.20099609375,
-        566.53,
-        5.04,
-        5.04
-      ],
-      "color": "D97706"
-    },
-    {
-      "kind": "text",
-      "line": {
-        "top": 563.6338000000001,
+        ],
         "height": 10.8324,
-        "x": 314.31099609375,
-        "width": 21.76171875,
-        "fragments": [
-          {
-            "text": "Three",
-            "x": 314.31099609375,
-            "baseline": 571.75,
-            "advance": 21.76171875,
-            "size": 9.0
-          }
-        ]
+        "top": 563.6338000000001,
+        "width": 16.294921875,
+        "x": 282.9075390625
       },
-      "clip": [
-        314.31099609375,
-        561.85,
-        24.76171875,
-        14.4
-      ],
       "rotation": null
     }
   ]

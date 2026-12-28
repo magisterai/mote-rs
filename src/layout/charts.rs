@@ -17,7 +17,7 @@ use super::{
 use crate::{
     charts::{Chart, Series},
     measurement::TextMeasurer,
-    model::{Element, ElementKind, Properties},
+    model::Element,
 };
 use geometry::Rectangle;
 use text::ChartMeasurement;
@@ -58,7 +58,7 @@ impl ChartBlock {
             });
         }
         let content = plan_chart(
-            &chart,
+            chart,
             [0.0, 0.0, round_coordinate(width), round_coordinate(height)],
             "Aptos",
             crate::charts::WORD_TEXT_COLOR,
@@ -66,13 +66,7 @@ impl ChartBlock {
             false,
             measurer,
         )?;
-        let paragraph = styles.paragraph(&Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Paragraph,
-            attributes: Properties::new(),
-            children: Vec::new(),
-        });
+        let paragraph = styles.plain_paragraph();
         Ok(Self {
             content,
             name: crate::properties::text(&element.attributes, "name"),
@@ -120,7 +114,7 @@ pub(crate) fn plan_slide(
     }
     let font = presentation_font(document, theme);
     plan_chart(
-        &chart,
+        chart,
         bounds,
         font,
         &theme.colors[0],
@@ -141,7 +135,7 @@ pub(crate) fn presentation_font<'theme>(
 }
 
 fn plan_chart(
-    chart: &Chart,
+    mut chart: Chart,
     bounds: [f64; 4],
     font: &str,
     text_color: &str,
@@ -169,6 +163,10 @@ fn plan_chart(
             chart.kind
         )));
     }
+    // Word and PowerPoint show the categories of the longest series alone.
+    let longest = chart.series.iter().map(|series| series.values.len()).max();
+    chart.categories.truncate(longest.unwrap_or_default());
+    let chart = &chart;
     let mut planner = ChartPlanner {
         measurement: ChartMeasurement::new(font, text_color, measurer),
         leader_color: text_color.into(),

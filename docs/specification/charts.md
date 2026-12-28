@@ -56,8 +56,9 @@ array, a `series` entry that is not a table with a `values` array, a `series` or
 array, and a value that is not numeric.
 Arrays retain their different lengths. Editable workbook columns preserve exactly
 the supplied category and series entries, matching their chart caches; missing
-cells stay absent. Native Cartesian plots use zero for a missing category value
-and ignore values beyond the category labels.
+cells stay absent. As in Word and PowerPoint, a chart shows only as many categories
+as its longest series has values, and a line, an area or the columns of a shorter
+series end with its last value. Values beyond the category labels are ignored.
 
 ## Dimensions and appearance
 
