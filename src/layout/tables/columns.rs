@@ -100,13 +100,12 @@ pub(super) fn intrinsic(
                             line_width += width;
                             let text = super::super::wrapping::join(&group);
                             if !text.trim().is_empty() {
-                                minimum = minimum.max(width + inset);
                                 let word =
                                     super::super::wrapping::slice(&group, 0, text.trim_end().len());
-                                longest = longest.max(
-                                    super::super::wrapping::measure(&word, measurer, false)?
-                                        + inset,
-                                );
+                                let word = super::super::wrapping::measure(&word, measurer, false)?
+                                    + inset;
+                                minimum = minimum.max(word);
+                                longest = longest.max(word);
                             }
                         }
                         preferred = preferred.max(line_width + inset);

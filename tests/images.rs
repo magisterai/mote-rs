@@ -577,10 +577,13 @@ fn the_content_of_an_image_is_placed_within_a_frame_that_stays() {
     }
     assert_eq!(planned(",content={scale=100}"), (plain, plain_body));
 
-    // A flip exchanges the sides of the source, and what is cropped stays so.
+    // A flip exchanges the sides of the source. What is cropped stays so: a path shows
+    // what remains, and another draws the border of the frame.
     let (_, body) = planned(",content={x=10},flip_horizontal=true,crop={left=50}");
     assert!(
-        body.contains("<a:srcRect l=\"55000\" t=\"0\" r=\"-5000\" b=\"0\"/>"),
+        body.contains("<a:srcRect l=\"55000\" t=\"0\" r=\"0\" b=\"0\"/>")
+            && body.contains(" stroke=\"0\">")
+            && body.contains(" fill=\"none\">"),
         "{body}"
     );
     for invalid in [

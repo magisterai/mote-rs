@@ -116,3 +116,30 @@ fn word_keeps_the_format_of_a_caption_number_and_of_a_reference_to_it() {
         );
     }
 }
+
+#[test]
+fn a_justified_line_narrows_its_spaces_by_a_quarter_at_most_for_one_more_word() {
+    let text = "The water board measured the minutes of the previous session because of it";
+    let lines = |right: f64| {
+        let source = format!(
+            "#document(default_font='Helvetica',default_size=pt(11),margin={{left=pt(72),right=pt(72)}})\n#paragraph(alignment='justify',indent={{right=pt({right})}})[{text}]"
+        );
+        let page = page(&source);
+        page.text_lines()
+            .map(|line| line.x + line.width)
+            .collect::<Vec<_>>()
+    };
+    // The text is 372.96 points wide, and stands in a column of 468.
+    let narrowed = lines(97.0);
+    assert_eq!(narrowed.len(), 1);
+    assert!((narrowed[0] - 443.0).abs() < 0.1, "{narrowed:?}");
+    assert_eq!(lines(99.0).len(), 2);
+}
+
+#[test]
+fn an_item_keeps_the_tab_stops_of_its_paragraph_in_the_word_file() {
+    let parts = package_support::package(
+        "- #paragraph(tabs={{position=inch(4),alignment='right',leader='dot'}})[Item#tab()42]",
+    );
+    assert!(parts["word/document.xml"].contains(r#"w:leader="dot""#));
+}

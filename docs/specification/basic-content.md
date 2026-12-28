@@ -173,6 +173,10 @@ Alignment uses one of these exact, case-sensitive string values:
 
 Spaces inside the string are part of the value; they are not ignored.
 
+A justified line in a document holds one more word if its spaces narrow by no more than a
+quarter for it, and the line without the word would widen them by more than twice as much,
+as in Word.
+
 `spacing` is a property object with `before`, `after`, or both. Each field
 specifies a non-negative distance outside the block. Use a length helper or a
 quoted magnitude followed by a supported unit, such as `"12pt"`. A quoted length

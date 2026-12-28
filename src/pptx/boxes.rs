@@ -77,14 +77,13 @@ pub(super) fn write(
         theme,
         relationships,
     )?;
-    // PowerPoint measures the mark that ends a paragraph too. That of a title would be in
-    // the font of headings, and set its line higher than in a text box.
-    let content = match placeholder {
-        Some(_) => content.replace(
-            super::text::PARAGRAPH_END,
-            r#"<a:endParaRPr lang="en-US"><a:latin typeface="+mn-lt"/></a:endParaRPr>"#,
-        ),
-        None => content,
+    // The text of a title, and the mark that ends its paragraph, would otherwise have the
+    // font of headings.
+    let list_style = match placeholder {
+        Some(_) => {
+            r#"<a:lstStyle><a:lvl1pPr><a:defRPr><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></a:lstStyle>"#
+        }
+        None => "<a:lstStyle/>",
     };
     let nonvisual = placeholder.map_or_else(
         || r#"<p:cNvSpPr txBox="1"/><p:nvPr/>"#.into(),
@@ -95,7 +94,7 @@ pub(super) fn write(
         },
     );
     Ok(format!(
-        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/>{nonvisual}</p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}{line}{shadow}</p:spPr><p:txBody>{body}<a:lstStyle/>{content}</p:txBody></p:sp>"#
+        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/>{nonvisual}</p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}{line}{shadow}</p:spPr><p:txBody>{body}{list_style}{content}</p:txBody></p:sp>"#
     ))
 }
 /// The title of a slide that shows none, above its upper edge, where PowerPoint

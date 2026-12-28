@@ -1,4 +1,4 @@
-use super::{LayoutError, LineBreak, LineOptions, TextRun};
+use super::{Alignment, LayoutError, LineBreak, LineOptions, TextRun};
 use crate::measurement::{MeasurementStyle, Spacing, TextMeasurer};
 use std::collections::BTreeSet;
 use unicode_segmentation::UnicodeSegmentation;
@@ -294,6 +294,7 @@ pub(super) fn wrap(
             if (!whitespace || preserved)
                 && measure(&trim(&candidate), measurer, options.layout_kerning)? > width
                 && !trim(&current).is_empty()
+                && !narrows(&trim(&current), &trim(&candidate), width, options, measurer)?
             {
                 flush(&mut current, &mut lines, LineBreak::Soft, false);
                 continue;
@@ -338,6 +339,41 @@ pub(super) fn wrap(
         });
     }
     Ok(lines)
+}
+
+/// Returns whether Word narrows the spaces of a justified line to hold one more
+/// word: each by a quarter at most, in whole twentieths of a point, and only if the
+/// line without the word would widen its own by more than twice as much.
+fn narrows(
+    without: &[TextRun],
+    with: &[TextRun],
+    width: f64,
+    options: &LineOptions,
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<bool, LayoutError> {
+    if options.alignment != Alignment::Justify
+        || !options.word_exact_baseline
+        || with.iter().any(|run| run.synthetic_tab)
+    {
+        return Ok(false);
+    }
+    // The room beside the text, its spaces, and the most by which they narrow.
+    let mut room = |runs: &[TextRun]| -> Result<[f64; 3], LayoutError> {
+        let (mut spaces, mut most) = (0.0, 0.0);
+        for run in runs {
+            let count = run.text.matches(' ').count() as f64;
+            if count > 0.0 && run.fixed_advance.is_none() {
+                let space = measure(&[run.with_text(" ")], measurer, options.layout_kerning)?;
+                spaces += count * space;
+                most += count * (space * 5.0).floor() / 20.0;
+            }
+        }
+        let natural = measure(runs, measurer, options.layout_kerning)?;
+        Ok([width - natural, spaces, most])
+    };
+    let [short, spaces, most] = room(with)?;
+    let [left, fewer, _] = room(without)?;
+    Ok(-short <= most && left / fewer > 2.0 * -short / spaces)
 }
 
 fn flush(

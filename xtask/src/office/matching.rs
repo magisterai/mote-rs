@@ -24,6 +24,8 @@ pub(crate) struct Comparison {
     pub unmatched: usize,
     /// Lines whose matched words lie on another page.
     pub page_moves: usize,
+    /// Lines that begin with a word which the other rendering holds within a line.
+    pub divided: usize,
     pub maximum_vertical: f64,
     pub median_vertical: f64,
     pub maximum_horizontal: f64,
@@ -201,6 +203,32 @@ pub(crate) fn compare(office: &[Page], native: &[Page]) -> Comparison {
         .iter()
         .map(|&(_, index)| native_words[index].line)
         .collect();
+    for pair in pairs.windows(2) {
+        let [(before, before_native), (after, after_native)] = [pair[0], pair[1]];
+        let one_line =
+            |words: &[Word], first: usize, second: usize| words[first].line == words[second].line;
+        // The next line lies just below; the parts of a row, columns and notes do not.
+        let next_line = |words: &[Word], lines: &[LineEntry<'_>], first: usize, second: usize| {
+            let (above, below) = (&lines[words[first].line], &lines[words[second].line]);
+            above.page == below.page && (3.0..30.0).contains(&(below.baseline - above.baseline))
+        };
+        if after == before + 1
+            && after_native == before_native + 1
+            && (one_line(&office_words, before, after)
+                && next_line(&native_words, &native_lines, before_native, after_native)
+                || one_line(&native_words, before_native, after_native)
+                    && next_line(&office_words, &office_lines, before, after))
+        {
+            comparison.divided += 1;
+            let line = &office_lines[office_words[after].line];
+            comparison.details.push(format!(
+                "divided: page {} at the word {} of Office's “{}”",
+                line.page + 1,
+                office_words[after].key,
+                line.text
+            ));
+        }
+    }
     let with_words = |words: &[Word]| words.iter().map(|word| word.line).collect::<BTreeSet<_>>();
     for (label, lines, candidates, matched) in [
         (

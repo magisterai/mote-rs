@@ -50,9 +50,38 @@ pub(super) fn write(
             .transpose()?;
         let checkbox = controls::checkbox_properties(&item.attributes)?;
         check_attributes(&checkbox, &["checked", "kind", "name", "title"], "checkbox");
-        if state.table_cell_depth > 0 && item.children.iter().any(|child|matches!(child,Content::Element(element) if element.kind==ElementKind::Paragraph)) {
-            let identifier=if checked.is_none() {Some(match numbering_identifier {Some(identifier)=>identifier,None=>{let identifier=state.numbering.for_list(list,layout,level)?;numbering_identifier=Some(identifier);identifier}})}else{None};
-            write_structured_item(&mut output,item,item_level,layout,StructuredMarker{identifier,checked,checkbox:&checkbox},styles,state)?;
+        let is_paragraph = |child: &Content| matches!(child, Content::Element(element) if element.kind == ElementKind::Paragraph);
+        // Outside a table an item that is one paragraph has its format, and any other flows
+        // into one.
+        let (own, _) = split_item_children(&item.children);
+        if matches!(&own[..], [only] if is_paragraph(only))
+            || state.table_cell_depth > 0 && item.children.iter().any(is_paragraph)
+        {
+            let identifier = if checked.is_none() {
+                Some(match numbering_identifier {
+                    Some(identifier) => identifier,
+                    None => {
+                        let identifier = state.numbering.for_list(list, layout, level)?;
+                        numbering_identifier = Some(identifier);
+                        identifier
+                    }
+                })
+            } else {
+                None
+            };
+            write_structured_item(
+                &mut output,
+                item,
+                item_level,
+                layout,
+                StructuredMarker {
+                    identifier,
+                    checked,
+                    checkbox: &checkbox,
+                },
+                styles,
+                state,
+            )?;
             continue;
         }
         let (mut inline, nested) = split_item_children(&item.children);

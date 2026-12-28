@@ -158,13 +158,14 @@ impl<'a> Pictures<'a> {
                 frame[axis + 2] = framed.size[axis];
             }
         }
+        let cropped = [crop.left, crop.top, crop.right, crop.bottom];
         let crop = match &framed {
-            Some(framed) => framed.source_rectangle([crop.left, crop.top, crop.right, crop.bottom]),
+            Some(framed) => framed.source_rectangle(cropped),
             None => crop_xml(crop.compose(placement.crop)),
         };
         let geometry = framed.map_or_else(
             || r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(),
-            |framed| framed.geometry(),
+            |framed| framed.geometry(cropped),
         );
         let [left, top, width, height] = frame.map(|value| value.round() as i64);
         let mut transform = String::from("<a:xfrm");

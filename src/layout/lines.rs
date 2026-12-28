@@ -82,6 +82,7 @@ pub fn plan_text(
             alignment: options.alignment,
             line_break: wrapped.line_break,
             kerning: options.layout_kerning,
+            narrowed: options.word_exact_baseline,
             tab_stops: options.tab_stops.as_deref(),
             tab_origin: options.tab_origin,
         };

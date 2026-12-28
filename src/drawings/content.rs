@@ -24,7 +24,11 @@ pub(crate) struct FramedPicture {
     /// The parts of the source beyond the left, top, right and bottom edges. A
     /// negative part is a gap.
     edges: [f64; 4],
-    outline: Option<[[f64; 2]; 4]>,
+    /// The size of the content.
+    extent: [f64; 2],
+    /// The corners of the frame.
+    outline: [[f64; 2]; 4],
+    turned: bool,
 }
 
 impl ContentPlacement {
@@ -92,8 +96,9 @@ impl ContentPlacement {
         FramedPicture {
             size,
             edges,
-            outline: (self.rotation != 0.0)
-                .then(|| [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]].map(corner)),
+            extent: [width, height],
+            outline: [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]].map(corner),
+            turned: self.rotation != 0.0,
         }
     }
 }
@@ -103,33 +108,91 @@ impl FramedPicture {
     /// parts are cropped beforehand: left, top, right and bottom.
     pub fn source_rectangle(&self, cropped: [f64; 4]) -> String {
         let remaining = [0, 1].map(|axis| 1.0 - cropped[axis] - cropped[axis + 2]);
+        let mut edges = self.edges;
+        // Office fits the source to the box about the path that it fills.
+        if cropped != [0.0; 4] {
+            let visible = self.visible();
+            let visible = if visible.is_empty() {
+                self.outline.to_vec()
+            } else {
+                visible
+            };
+            for axis in [0, 1] {
+                let along = || visible.iter().map(|point| point[axis] / self.extent[axis]);
+                edges[axis] = self.edges[axis] + along().fold(f64::INFINITY, f64::min);
+                edges[axis + 2] = 1.0 - self.edges[axis] - along().fold(0.0, f64::max);
+            }
+        }
         let fields: String = ["l", "t", "r", "b"]
             .into_iter()
             .enumerate()
             .map(|(edge, name)| {
-                let part = cropped[edge] + self.edges[edge] * remaining[edge % 2];
+                let part = cropped[edge] + edges[edge] * remaining[edge % 2];
                 format!(r#" {name}="{}""#, (part * 100_000.0).round() as i64)
             })
             .collect();
         format!("<a:srcRect{fields}/>")
     }
 
-    /// Writes the outline of the picture, whose size is in drawing units.
-    pub fn geometry(&self) -> String {
-        let Some(outline) = &self.outline else {
+    /// Writes the outline of the picture, whose size is in drawing units. The source
+    /// goes on where it is cropped, so that the outline of a cropped picture ends the
+    /// picture there, and draws the border by a path of its own.
+    pub fn geometry(&self, cropped: [f64; 4]) -> String {
+        let visible = self.visible();
+        let paths = if cropped != [0.0; 4] && visible != self.outline {
+            self.path(r#" stroke="0""#, &visible) + &self.path(r#" fill="none""#, &self.outline)
+        } else if self.turned {
+            self.path("", &self.outline)
+        } else {
             return r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into();
         };
-        let units = |length: f64| length.round() as i64;
-        let point = |[x, y]: [f64; 2]| format!(r#"<a:pt x="{}" y="{}"/>"#, units(x), units(y));
-        let lines: String = outline[1..]
-            .iter()
-            .map(|corner| format!("<a:lnTo>{}</a:lnTo>", point(*corner)))
-            .collect();
         format!(
-            r#"<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="{}" h="{}"><a:moveTo>{}</a:moveTo>{lines}<a:close/></a:path></a:pathLst></a:custGeom>"#,
-            units(self.size[0]),
-            units(self.size[1]),
-            point(outline[0])
+            r#"<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>{paths}</a:pathLst></a:custGeom>"#
         )
+    }
+
+    fn path(&self, attributes: &str, points: &[[f64; 2]]) -> String {
+        if points.is_empty() {
+            return String::new();
+        }
+        let units = |length: f64| length.round() as i64;
+        let lines: String = points
+            .iter()
+            .enumerate()
+            .map(|(index, [x, y])| {
+                let command = if index == 0 { "moveTo" } else { "lnTo" };
+                let (x, y) = (units(*x), units(*y));
+                format!(r#"<a:{command}><a:pt x="{x}" y="{y}"/></a:{command}>"#)
+            })
+            .collect();
+        let [width, height] = self.size.map(units);
+        format!(r#"<a:path w="{width}" h="{height}"{attributes}>{lines}<a:close/></a:path>"#)
+    }
+
+    /// Cuts the outline of the frame at the edges of the content.
+    fn visible(&self) -> Vec<[f64; 2]> {
+        let mut points = self.outline.to_vec();
+        for (axis, extent) in self.extent.into_iter().enumerate() {
+            let start = -self.edges[axis] * extent;
+            for (bound, inward) in [(start, 1.0), (start + extent, -1.0)] {
+                let within = |point: &[f64; 2]| (point[axis] - bound) * inward;
+                let mut kept = Vec::new();
+                for (index, point) in points.iter().enumerate() {
+                    let next = &points[(index + 1) % points.len()];
+                    let (here, there) = (within(point), within(next));
+                    if here >= 0.0 {
+                        kept.push(*point);
+                    }
+                    if here * there < 0.0 {
+                        let share = here / (here - there);
+                        kept.push(
+                            [0, 1].map(|axis| point[axis] + share * (next[axis] - point[axis])),
+                        );
+                    }
+                }
+                points = kept;
+            }
+        }
+        points
     }
 }

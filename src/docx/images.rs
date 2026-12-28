@@ -132,7 +132,7 @@ pub(super) fn write_run(
         }
     }
     output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{}{}</pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>",
-        framed.map_or_else(|| r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(), |framed| framed.geometry()),
+        framed.map_or_else(|| r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(), |framed| framed.geometry(cropped(attributes))),
         border_xml(attributes, length_in_drawing_units)?));
     Ok(Some(output))
 }

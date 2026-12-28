@@ -1,5 +1,6 @@
 {
   "powerpoint/01_plain_markdown_deck": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -8,6 +9,7 @@
     "vertical": 0.2
   },
   "powerpoint/02_explicit_boxes": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -16,6 +18,7 @@
     "vertical": 0.1
   },
   "powerpoint/03_slide_features_links": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -24,6 +27,7 @@
     "vertical": 0.2
   },
   "powerpoint/04_text_box_styling": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -32,6 +36,7 @@
     "vertical": 0.1
   },
   "powerpoint/05_alignment_grid": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -40,6 +45,7 @@
     "vertical": 0.1
   },
   "powerpoint/06_table_fidelity": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -48,6 +54,7 @@
     "vertical": 0.1
   },
   "powerpoint/07_shapes_lines": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 1442,
     "median": 0.1,
@@ -56,6 +63,7 @@
     "vertical": 0.2
   },
   "powerpoint/08_text_autofit": {
+    "divided": 0,
     "horizontal": 583.2,
     "marks": 1277,
     "median": 0.1,
@@ -64,6 +72,7 @@
     "vertical": 0.2
   },
   "powerpoint/09_text_tables_charts": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 6,
     "median": 0.1,
@@ -72,6 +81,7 @@
     "vertical": 0.3
   },
   "powerpoint/10_chart_properties": {
+    "divided": 0,
     "horizontal": 1.7,
     "marks": 638,
     "median": 0.1,
@@ -80,6 +90,7 @@
     "vertical": 3.4
   },
   "powerpoint/11_chart_exhaustive": {
+    "divided": 0,
     "horizontal": 6.0,
     "marks": 9125,
     "median": 0.1,
@@ -88,6 +99,7 @@
     "vertical": 7.3
   },
   "powerpoint/12_chart_defaults": {
+    "divided": 0,
     "horizontal": 1.4,
     "marks": 70,
     "median": 0.1,
@@ -96,6 +108,7 @@
     "vertical": 2.1
   },
   "powerpoint/13_chart_lua_json": {
+    "divided": 0,
     "horizontal": 2.5,
     "marks": 141,
     "median": 0.2,
@@ -104,6 +117,7 @@
     "vertical": 4.5
   },
   "powerpoint/14_standard_stacked_content": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -112,6 +126,7 @@
     "vertical": 0.1
   },
   "powerpoint/15_image_transforms": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -120,6 +135,7 @@
     "vertical": 0.1
   },
   "powerpoint/16_background_images": {
+    "divided": 0,
     "horizontal": 0.5,
     "marks": 0,
     "median": 0.1,
@@ -128,6 +144,7 @@
     "vertical": 0.1
   },
   "powerpoint/17_table_cell_flow": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -136,6 +153,7 @@
     "vertical": 0.2
   },
   "powerpoint/18_math_layout": {
+    "divided": 0,
     "horizontal": 6.3,
     "marks": 929,
     "median": 0.6,
@@ -144,6 +162,7 @@
     "vertical": 3.5
   },
   "powerpoint/19_shape_text_bounds": {
+    "divided": 0,
     "horizontal": 249.7,
     "marks": 0,
     "median": 0.1,
@@ -152,6 +171,7 @@
     "vertical": 2.9
   },
   "powerpoint/20_international_text": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -160,6 +180,7 @@
     "vertical": 0.2
   },
   "powerpoint/21_named_layouts": {
+    "divided": 0,
     "horizontal": 0.5,
     "marks": 0,
     "median": 0.1,
@@ -168,6 +189,7 @@
     "vertical": 1.8
   },
   "powerpoint/22_named_layouts_lua_json": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -176,6 +198,7 @@
     "vertical": 1.7
   },
   "powerpoint/23_markdown_core": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 642,
     "median": 0.1,
@@ -184,6 +207,7 @@
     "vertical": 0.9
   },
   "powerpoint/24_media_charts": {
+    "divided": 0,
     "horizontal": 1.3,
     "marks": 4,
     "median": 0.1,
@@ -192,6 +216,7 @@
     "vertical": 0.3
   },
   "powerpoint/25_slide_edges": {
+    "divided": 0,
     "horizontal": 0.4,
     "marks": 0,
     "median": 0.1,
@@ -200,6 +225,7 @@
     "vertical": 0.2
   },
   "powerpoint/26_table_borders": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 22,
     "median": 0.1,
@@ -208,6 +234,7 @@
     "vertical": 0.2
   },
   "powerpoint/27_default_style": {
+    "divided": 0,
     "horizontal": 0.6,
     "marks": 0,
     "median": 0.1,
@@ -216,6 +243,7 @@
     "vertical": 1.1
   },
   "powerpoint/28_table_alignment": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -224,6 +252,7 @@
     "vertical": 0.2
   },
   "powerpoint/29_table_spacing": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -232,6 +261,7 @@
     "vertical": 0.2
   },
   "powerpoint/30_table_margins": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -240,6 +270,7 @@
     "vertical": 0.2
   },
   "powerpoint/31_markdown_table_alignment": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -248,6 +279,7 @@
     "vertical": 0.2
   },
   "powerpoint/32_groups": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -256,6 +288,7 @@
     "vertical": 0.2
   },
   "powerpoint/33_stacked_boxes": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -264,6 +297,7 @@
     "vertical": 0.2
   },
   "powerpoint/34_animation": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -272,6 +306,7 @@
     "vertical": 0.2
   },
   "powerpoint/35_turned_objects": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -280,14 +315,16 @@
     "vertical": 0.2
   },
   "powerpoint/36_image_content": {
+    "divided": 0,
     "horizontal": 0.0,
-    "marks": 2774,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.1
   },
   "powerpoint/37_shape_outlines": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -296,6 +333,7 @@
     "vertical": 0.1
   },
   "probes/automatic-line-height": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -304,6 +342,7 @@
     "vertical": 0.6
   },
   "probes/block-gaps": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 8,
     "median": 0.1,
@@ -312,6 +351,7 @@
     "vertical": 0.2
   },
   "probes/break-opportunities": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -320,6 +360,7 @@
     "vertical": 0.2
   },
   "probes/cell-paragraph-shading": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 482,
     "median": 0.1,
@@ -328,14 +369,25 @@
     "vertical": 0.5
   },
   "probes/chart-axis-floor": {
+    "divided": 0,
     "horizontal": 4.0,
-    "marks": 4251,
+    "marks": 3035,
     "median": 0.1,
     "page_moves": 0,
-    "unmatched": 5,
+    "unmatched": 0,
     "vertical": 3.2
   },
+  "probes/chart-horizontal-axis": {
+    "divided": 0,
+    "horizontal": 16.0,
+    "marks": 7638,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 9,
+    "vertical": 0.9
+  },
   "probes/chart-value-axis": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -344,6 +396,7 @@
     "vertical": 0.3
   },
   "probes/column-balance": {
+    "divided": 1,
     "horizontal": 288.0,
     "marks": 128,
     "median": 0.1,
@@ -352,6 +405,7 @@
     "vertical": 13.7
   },
   "probes/column-breaks": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 42,
     "median": 0.1,
@@ -360,6 +414,7 @@
     "vertical": 0.4
   },
   "probes/column-flow": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 126,
     "median": 0.1,
@@ -368,6 +423,7 @@
     "vertical": 0.4
   },
   "probes/column-gap": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 534,
     "median": 0.1,
@@ -376,6 +432,7 @@
     "vertical": 0.3
   },
   "probes/drawing-layers": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -384,6 +441,7 @@
     "vertical": 0.3
   },
   "probes/east-asian-line-height": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -392,6 +450,7 @@
     "vertical": 0.2
   },
   "probes/equation-height": {
+    "divided": 0,
     "horizontal": 8.4,
     "marks": 3135,
     "median": 1.5,
@@ -400,6 +459,7 @@
     "vertical": 25.4
   },
   "probes/equation-line-multiple-108": {
+    "divided": 0,
     "horizontal": 4.6,
     "marks": 708,
     "median": 0.3,
@@ -408,6 +468,7 @@
     "vertical": 2.7
   },
   "probes/equation-line-multiple-150": {
+    "divided": 0,
     "horizontal": 4.6,
     "marks": 433,
     "median": 0.8,
@@ -416,6 +477,7 @@
     "vertical": 3.0
   },
   "probes/exact-line-baseline": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -424,6 +486,7 @@
     "vertical": 0.1
   },
   "probes/figure-keep": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -432,6 +495,7 @@
     "vertical": 0.3
   },
   "probes/foot-above-notes": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -440,6 +504,7 @@
     "vertical": 0.4
   },
   "probes/footnote-spacing": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -448,6 +513,7 @@
     "vertical": 0.3
   },
   "probes/headers-and-footers": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -456,6 +522,7 @@
     "vertical": 0.3
   },
   "probes/highlights": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -464,6 +531,7 @@
     "vertical": 0.7
   },
   "probes/images-in-flow": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -472,6 +540,7 @@
     "vertical": 0.4
   },
   "probes/inline-code-breaks": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.5,
@@ -480,6 +549,7 @@
     "vertical": 1.8
   },
   "probes/inline-drawings": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -487,7 +557,17 @@
     "unmatched": 0,
     "vertical": 0.2
   },
+  "probes/justified-lines": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.6
+  },
   "probes/keep-with-next-blocks": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -496,6 +576,7 @@
     "vertical": 0.2
   },
   "probes/line-baseline": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -504,6 +585,7 @@
     "vertical": 0.4
   },
   "probes/lists-in-tables": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 201,
     "median": 0.1,
@@ -512,15 +594,17 @@
     "vertical": 0.2
   },
   "probes/long-document-calibri": {
-    "horizontal": 1.3,
+    "divided": 0,
+    "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
-    "unmatched": 1,
+    "unmatched": 0,
     "vertical": 0.4
   },
   "probes/long-document-georgia": {
-    "horizontal": 1.5,
+    "divided": 12,
+    "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -528,7 +612,8 @@
     "vertical": 13.9
   },
   "probes/long-document-times": {
-    "horizontal": 1.8,
+    "divided": 0,
+    "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -536,6 +621,7 @@
     "vertical": 0.3
   },
   "probes/mixed-line-height": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -544,6 +630,7 @@
     "vertical": 0.5
   },
   "probes/nested-table-cell-end": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 190,
     "median": 0.1,
@@ -552,6 +639,7 @@
     "vertical": 0.2
   },
   "probes/page-backgrounds": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -560,6 +648,7 @@
     "vertical": 0.5
   },
   "probes/page-break": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 38,
     "median": 0.2,
@@ -568,6 +657,7 @@
     "vertical": 0.4
   },
   "probes/page-foot": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -576,6 +666,7 @@
     "vertical": 0.3
   },
   "probes/pages-without-a-body": {
+    "divided": 0,
     "horizontal": 0.5,
     "marks": 0,
     "median": 0.2,
@@ -584,6 +675,7 @@
     "vertical": 0.6
   },
   "probes/paragraph-borders": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 59,
     "median": 0.1,
@@ -592,6 +684,7 @@
     "vertical": 0.2
   },
   "probes/paragraph-shading": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 1960,
     "median": 0.1,
@@ -600,6 +693,7 @@
     "vertical": 0.4
   },
   "probes/paragraph-spacing": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -608,6 +702,7 @@
     "vertical": 0.3
   },
   "probes/picture-borders": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -616,6 +711,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-arrowheads": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -624,6 +720,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-baselines": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -632,6 +729,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-border-dashes": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 30,
     "median": 0.1,
@@ -640,6 +738,7 @@
     "vertical": 0.1
   },
   "probes/powerpoint-break-opportunities": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -648,6 +747,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-highlights": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -656,6 +756,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-letter-spacing": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -664,6 +765,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-line-height": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -672,6 +774,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-line-spacing": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -680,6 +783,7 @@
     "vertical": 1.0
   },
   "probes/powerpoint-list-markers": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -688,6 +792,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-pages-without-a-body": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -696,6 +801,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-picture-borders": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -704,6 +810,7 @@
     "vertical": 0.1
   },
   "probes/powerpoint-scripts": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -712,6 +819,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-shape-kinds": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 12,
     "median": 0.1,
@@ -720,6 +828,7 @@
     "vertical": 0.2
   },
   "probes/powerpoint-underlines": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 164,
     "median": 0.1,
@@ -728,6 +837,7 @@
     "vertical": 0.2
   },
   "probes/quotes-and-lists-across-pages": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 104,
     "median": 0.2,
@@ -736,6 +846,7 @@
     "vertical": 0.2
   },
   "probes/radical-height": {
+    "divided": 0,
     "horizontal": 15.5,
     "marks": 1421,
     "median": 0.3,
@@ -744,6 +855,7 @@
     "vertical": 7.9
   },
   "probes/script-position": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -752,6 +864,7 @@
     "vertical": 0.7
   },
   "probes/script-sizes": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -760,6 +873,7 @@
     "vertical": 0.9
   },
   "probes/section-endnotes": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.2,
@@ -768,6 +882,7 @@
     "vertical": 0.3
   },
   "probes/section-footnotes": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.2,
@@ -776,6 +891,7 @@
     "vertical": 0.3
   },
   "probes/shape-kinds": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 16,
     "median": 0.1,
@@ -784,6 +900,7 @@
     "vertical": 0.2
   },
   "probes/shape-lists": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.3,
@@ -792,6 +909,7 @@
     "vertical": 0.4
   },
   "probes/shape-page-foot": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -800,6 +918,7 @@
     "vertical": 0.2
   },
   "probes/shape-text": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -808,6 +927,7 @@
     "vertical": 0.3
   },
   "probes/table-border-dashes": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 114,
     "median": 0.1,
@@ -816,6 +936,7 @@
     "vertical": 0.2
   },
   "probes/table-column-automatic": {
+    "divided": 0,
     "horizontal": 0.7,
     "marks": 0,
     "median": 0.1,
@@ -824,6 +945,7 @@
     "vertical": 0.3
   },
   "probes/table-column-minimum": {
+    "divided": 0,
     "horizontal": 0.8,
     "marks": 0,
     "median": 0.1,
@@ -832,6 +954,7 @@
     "vertical": 0.3
   },
   "probes/table-header-rows": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -840,6 +963,7 @@
     "vertical": 0.3
   },
   "probes/table-page-borders": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 8,
     "median": 0.1,
@@ -848,6 +972,7 @@
     "vertical": 0.3
   },
   "probes/table-row-division": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -856,6 +981,7 @@
     "vertical": 0.3
   },
   "probes/table-row-height": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 145,
     "median": 0.2,
@@ -864,6 +990,7 @@
     "vertical": 0.3
   },
   "probes/tabs-and-justification": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 26,
     "median": 0.1,
@@ -872,6 +999,7 @@
     "vertical": 0.3
   },
   "probes/underlines": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -880,6 +1008,7 @@
     "vertical": 0.2
   },
   "word/01_plain_markdown_basics": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 84,
     "median": 0.2,
@@ -888,6 +1017,7 @@
     "vertical": 0.2
   },
   "word/02_plain_markdown_longform": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -896,6 +1026,7 @@
     "vertical": 0.3
   },
   "word/03_nested_styles_layout": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -904,6 +1035,7 @@
     "vertical": 0.2
   },
   "word/04_expanded_markdown": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 323,
     "median": 0.2,
@@ -912,6 +1044,7 @@
     "vertical": 0.3
   },
   "word/05_full_page_markdown_report": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 126,
     "median": 0.1,
@@ -920,6 +1053,7 @@
     "vertical": 0.3
   },
   "word/06_full_page_layout_review": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 8,
     "median": 0.1,
@@ -928,6 +1062,7 @@
     "vertical": 0.2
   },
   "word/07_warning_authority": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.2,
@@ -936,6 +1071,7 @@
     "vertical": 0.3
   },
   "word/08_lists": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 869,
     "median": 0.1,
@@ -944,6 +1080,7 @@
     "vertical": 0.4
   },
   "word/09_definition_lists": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -952,6 +1089,7 @@
     "vertical": 0.3
   },
   "word/10_rich_numbering": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -960,6 +1098,7 @@
     "vertical": 0.5
   },
   "word/11_wrapped_nested_list_boundary": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 77,
     "median": 0.2,
@@ -968,6 +1107,7 @@
     "vertical": 0.3
   },
   "word/12_unbreakable_tokens": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -976,6 +1116,7 @@
     "vertical": 0.3
   },
   "word/13_mixed_size_inline_runs": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 42,
     "median": 0.2,
@@ -984,6 +1125,7 @@
     "vertical": 0.4
   },
   "word/14_glyph_coverage": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 409,
     "median": 0.2,
@@ -992,6 +1134,7 @@
     "vertical": 1.6
   },
   "word/15_cjk_line_breaking": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.6,
@@ -1000,14 +1143,16 @@
     "vertical": 0.9
   },
   "word/16_justified_text": {
+    "divided": 0,
     "horizontal": 0.1,
-    "marks": 173,
+    "marks": 0,
     "median": 0.2,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.4
   },
   "word/17_inline_code_font": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -1016,6 +1161,7 @@
     "vertical": 0.6
   },
   "word/18_preserve_space": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1024,6 +1170,7 @@
     "vertical": 0.2
   },
   "word/19_keep_with_next": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1032,6 +1179,7 @@
     "vertical": 0.2
   },
   "word/20_keep_together": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1040,6 +1188,7 @@
     "vertical": 0.2
   },
   "word/21_page_break_before": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1048,6 +1197,7 @@
     "vertical": 0.1
   },
   "word/22_widow_control": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1056,6 +1206,7 @@
     "vertical": 0.1
   },
   "word/23_sections_headers_tables": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1064,6 +1215,7 @@
     "vertical": 0.4
   },
   "word/24_headers_footers": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 62,
     "median": 0.1,
@@ -1072,6 +1224,7 @@
     "vertical": 0.2
   },
   "word/25_multiline_headers_footers": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1080,6 +1233,7 @@
     "vertical": 0.2
   },
   "word/26_columns_longform": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1088,6 +1242,7 @@
     "vertical": 0.3
   },
   "word/27_columns_layout": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1096,6 +1251,7 @@
     "vertical": 0.3
   },
   "word/28_natural_column_balancing": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -1104,6 +1260,7 @@
     "vertical": 0.2
   },
   "word/29_section_transition": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1112,6 +1269,7 @@
     "vertical": 0.2
   },
   "word/30_media_references_notes": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 1140,
     "median": 0.1,
@@ -1120,6 +1278,7 @@
     "vertical": 0.2
   },
   "word/31_reference_parity": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1128,6 +1287,7 @@
     "vertical": 0.4
   },
   "word/32_forward_page_reference_reflow": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1136,6 +1296,7 @@
     "vertical": 0.4
   },
   "word/33_annotation_story_placement": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1144,6 +1305,7 @@
     "vertical": 0.3
   },
   "word/34_notes_one_page": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1152,6 +1314,7 @@
     "vertical": 0.2
   },
   "word/35_notes_two_page": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1160,6 +1323,7 @@
     "vertical": 0.2
   },
   "word/36_footnote_page_pressure": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1168,6 +1332,7 @@
     "vertical": 0.2
   },
   "word/37_endnote_page_pressure": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1176,6 +1341,7 @@
     "vertical": 0.3
   },
   "word/38_layout_images": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1184,6 +1350,7 @@
     "vertical": 0.2
   },
   "word/39_image_transforms": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1192,6 +1359,7 @@
     "vertical": 0.3
   },
   "word/40_image_horizontal_positioning": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,
@@ -1200,6 +1368,7 @@
     "vertical": 0.3
   },
   "word/41_anchored_image_wrap": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 1.1,
@@ -1208,6 +1377,7 @@
     "vertical": 1.3
   },
   "word/42_editable_drawingml_shapes": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 48,
     "median": 0.2,
@@ -1216,6 +1386,7 @@
     "vertical": 0.2
   },
   "word/43_chart_properties": {
+    "divided": 0,
     "horizontal": 1.2,
     "marks": 1252,
     "median": 0.2,
@@ -1224,6 +1395,7 @@
     "vertical": 3.5
   },
   "word/44_chart_defaults": {
+    "divided": 0,
     "horizontal": 1.9,
     "marks": 92,
     "median": 0.1,
@@ -1232,6 +1404,7 @@
     "vertical": 4.4
   },
   "word/45_chart_lua_json": {
+    "divided": 0,
     "horizontal": 0.3,
     "marks": 19,
     "median": 0.1,
@@ -1240,7 +1413,8 @@
     "vertical": 0.2
   },
   "word/46_longform_tables": {
-    "horizontal": 2.0,
+    "divided": 0,
+    "horizontal": 0.4,
     "marks": 0,
     "median": 0.1,
     "page_moves": 0,
@@ -1248,6 +1422,7 @@
     "vertical": 0.4
   },
   "word/47_table_feature_overview": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -1256,6 +1431,7 @@
     "vertical": 0.5
   },
   "word/48_full_page_tables_and_media": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1264,6 +1440,7 @@
     "vertical": 0.4
   },
   "word/49_spanning_table_components": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 62,
     "median": 0.1,
@@ -1272,6 +1449,7 @@
     "vertical": 0.5
   },
   "word/50_table_column_widths": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.1,
@@ -1280,6 +1458,7 @@
     "vertical": 0.4
   },
   "word/51_table_cell_block_image": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.5,
@@ -1288,6 +1467,7 @@
     "vertical": 0.7
   },
   "word/52_recursive_table_cell_content": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 21,
     "median": 0.1,
@@ -1296,6 +1476,7 @@
     "vertical": 0.4
   },
   "word/53_table_multi_page": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 24,
     "median": 0.1,
@@ -1304,6 +1485,7 @@
     "vertical": 0.2
   },
   "word/54_table_row_splitting": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.1,
@@ -1312,6 +1494,7 @@
     "vertical": 0.2
   },
   "word/55_table_row_splitting_mixed_cells": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 24,
     "median": 0.1,
@@ -1320,7 +1503,8 @@
     "vertical": 0.3
   },
   "word/56_table_autofit_vs_fixed": {
-    "horizontal": 1.1,
+    "divided": 0,
+    "horizontal": 0.2,
     "marks": 0,
     "median": 0.2,
     "page_moves": 0,
@@ -1328,6 +1512,7 @@
     "vertical": 0.5
   },
   "word/57_table_cross_page_spans": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 730,
     "median": 0.3,
@@ -1336,6 +1521,7 @@
     "vertical": 0.5
   },
   "word/58_nested_table_content": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 9,
     "median": 0.2,
@@ -1344,6 +1530,7 @@
     "vertical": 0.3
   },
   "word/59_nested_table_row_splitting": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 21,
     "median": 0.1,
@@ -1352,6 +1539,7 @@
     "vertical": 0.2
   },
   "word/60_table_style_effective_runs": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 154,
     "median": 0.2,
@@ -1360,6 +1548,7 @@
     "vertical": 0.5
   },
   "word/61_table_borders": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 54,
     "median": 0.4,
@@ -1368,6 +1557,7 @@
     "vertical": 1.0
   },
   "word/62_default_style": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
@@ -1376,6 +1566,7 @@
     "vertical": 0.4
   },
   "word/63_markdown_table_alignment": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1384,14 +1575,16 @@
     "vertical": 0.2
   },
   "word/64_drawings_and_charts_in_flow": {
+    "divided": 0,
     "horizontal": 0.5,
-    "marks": 4447,
+    "marks": 0,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
   },
   "word/65_display_equations": {
+    "divided": 1,
     "horizontal": 105.5,
     "marks": 1048,
     "median": 0.6,
@@ -1400,6 +1593,7 @@
     "vertical": 12.7
   },
   "word/66_inline_equations_flow": {
+    "divided": 1,
     "horizontal": 25.7,
     "marks": 293,
     "median": 0.6,
@@ -1408,6 +1602,7 @@
     "vertical": 15.1
   },
   "word/67_equation_page_breaks": {
+    "divided": 0,
     "horizontal": 57.5,
     "marks": 293,
     "median": 0.3,
@@ -1416,6 +1611,7 @@
     "vertical": 8.8
   },
   "word/68_stacked_fractions": {
+    "divided": 1,
     "horizontal": 99.1,
     "marks": 3998,
     "median": 0.9,
@@ -1424,6 +1620,7 @@
     "vertical": 4.4
   },
   "word/69_equation_columns": {
+    "divided": 0,
     "horizontal": 37.1,
     "marks": 417,
     "median": 0.4,
@@ -1432,6 +1629,7 @@
     "vertical": 8.3
   },
   "word/70_drawings_in_text": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 1726,
     "median": 0.1,
@@ -1440,6 +1638,7 @@
     "vertical": 0.4
   },
   "word/71_drawings_under_a_style": {
+    "divided": 0,
     "horizontal": 0.1,
     "marks": 80,
     "median": 0.2,
@@ -1448,6 +1647,7 @@
     "vertical": 0.4
   },
   "word/72_drawings_in_columns": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1456,6 +1656,7 @@
     "vertical": 0.2
   },
   "word/73_continuous_sections": {
+    "divided": 0,
     "horizontal": 0.2,
     "marks": 0,
     "median": 0.1,
@@ -1464,6 +1665,7 @@
     "vertical": 0.2
   },
   "word/74_table_style_precedence": {
+    "divided": 0,
     "horizontal": 0.3,
     "marks": 0,
     "median": 0.2,
@@ -1472,6 +1674,7 @@
     "vertical": 0.5
   },
   "word/75_turned_objects": {
+    "divided": 0,
     "horizontal": 0.3,
     "marks": 0,
     "median": 0.1,
@@ -1480,14 +1683,16 @@
     "vertical": 0.8
   },
   "word/76_image_content": {
+    "divided": 0,
     "horizontal": 0.1,
-    "marks": 1372,
+    "marks": 176,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
   },
   "word/77_shape_outlines": {
+    "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
     "median": 0.2,

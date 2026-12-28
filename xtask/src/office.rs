@@ -324,6 +324,7 @@ fn record(subject: &Subject) -> Result<(), String> {
 struct Allowance {
     page_moves: usize,
     unmatched: usize,
+    divided: usize,
     vertical: f64,
     median: f64,
     horizontal: f64,
@@ -332,7 +333,7 @@ struct Allowance {
 
 impl Allowance {
     /// The measurements that an allowance bounds, in the order of `values`.
-    fn fields(comparison: &Comparison) -> [Field; 6] {
+    fn fields(comparison: &Comparison) -> [Field; 7] {
         let field = |name, scale, measured| Field {
             name,
             scale,
@@ -341,6 +342,7 @@ impl Allowance {
         [
             field("page_moves", Scale::COUNT, comparison.page_moves as f64),
             field("unmatched", Scale::COUNT, comparison.unmatched as f64),
+            field("divided", Scale::COUNT, comparison.divided as f64),
             field("vertical", OFFSET, comparison.maximum_vertical),
             field("median", OFFSET, comparison.median_vertical),
             field("horizontal", OFFSET, comparison.maximum_horizontal),
@@ -348,10 +350,11 @@ impl Allowance {
         ]
     }
 
-    fn values(&self) -> [f64; 6] {
+    fn values(&self) -> [f64; 7] {
         [
             self.page_moves as f64,
             self.unmatched as f64,
+            self.divided as f64,
             self.vertical,
             self.median,
             self.horizontal,
@@ -363,10 +366,11 @@ impl Allowance {
         Self {
             page_moves: values[0] as usize,
             unmatched: values[1] as usize,
-            vertical: values[2],
-            median: values[3],
-            horizontal: values[4],
-            marks: values[5] as usize,
+            divided: values[2] as usize,
+            vertical: values[3],
+            median: values[4],
+            horizontal: values[5],
+            marks: values[6] as usize,
         }
     }
 
@@ -379,6 +383,7 @@ impl Allowance {
             failures.push(match field.name {
                 "page_moves" => format!("{} lines on another page", comparison.page_moves),
                 "unmatched" => format!("{} unmatched lines", comparison.unmatched),
+                "divided" => format!("{} lines divided differently", comparison.divided),
                 "marks" => format!(
                     "marks differ at {} points, above {}",
                     comparison.marks, allowed as usize
@@ -421,6 +426,7 @@ fn read_allowances() -> Result<BTreeMap<String, Allowance>, String> {
                 Allowance {
                     page_moves: number("page_moves") as usize,
                     unmatched: number("unmatched") as usize,
+                    divided: number("divided") as usize,
                     vertical: number("vertical"),
                     median: number("median"),
                     horizontal: number("horizontal"),
@@ -440,6 +446,7 @@ fn write_allowances(allowances: &BTreeMap<String, Allowance>) -> Result<(), Stri
                 json!({
                     "page_moves": allowance.page_moves,
                     "unmatched": allowance.unmatched,
+                    "divided": allowance.divided,
                     "vertical": allowance.vertical,
                     "median": allowance.median,
                     "horizontal": allowance.horizontal,
@@ -564,7 +571,7 @@ pub(crate) fn run(mut arguments: Arguments) -> Outcome {
     let mut ledger = Ledger::default();
     let mut failed = false;
     println!(
-        "subject | pages | moved | unmatched | vertical | median | horizontal | marks | first difference"
+        "subject | pages | moved | unmatched | divided | vertical | median | horizontal | marks | first difference"
     );
     let comparisons = in_parallel(&subjects, |subject| {
         compare(subject, marks_directory.as_deref())
@@ -575,12 +582,13 @@ pub(crate) fn run(mut arguments: Arguments) -> Outcome {
             continue;
         };
         println!(
-            "{} | {}/{} | {} | {} | {:.2} | {:.2} | {:.2} | {} | {}",
+            "{} | {}/{} | {} | {} | {} | {:.2} | {:.2} | {:.2} | {} | {}",
             subject.key,
             comparison.office_pages,
             comparison.native_pages,
             comparison.page_moves,
             comparison.unmatched,
+            comparison.divided,
             comparison.maximum_vertical,
             comparison.median_vertical,
             comparison.maximum_horizontal,
@@ -598,7 +606,7 @@ pub(crate) fn run(mut arguments: Arguments) -> Outcome {
                 &subject.key,
                 identifier,
                 &Allowance::fields(&comparison),
-                stored.as_ref().map(<[f64; 6]>::as_slice),
+                stored.as_ref().map(<[f64; 7]>::as_slice),
                 raised.contains(identifier),
             ) {
                 allowances.insert(subject.key.clone(), Allowance::from_values(&values));
@@ -691,6 +699,7 @@ mod tests {
         let allowance = Allowance {
             page_moves: 1,
             unmatched: 2,
+            divided: 0,
             vertical: 0.3,
             median: 0.1,
             horizontal: 0.5,
@@ -739,6 +748,7 @@ mod tests {
         let allowance = Allowance {
             page_moves: 0,
             unmatched: 0,
+            divided: 0,
             vertical: 0.3,
             median: 0.1,
             horizontal: 0.5,

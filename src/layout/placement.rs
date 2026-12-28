@@ -17,6 +17,8 @@ pub(super) struct LineFrame<'a> {
     pub alignment: Alignment,
     pub line_break: LineBreak,
     pub kerning: bool,
+    /// Whether the spaces of a justified line may be narrower than they are.
+    pub narrowed: bool,
     pub tab_stops: Option<&'a [TabStop]>,
     pub tab_origin: f64,
 }
@@ -35,12 +37,17 @@ pub(super) fn place(
         alignment,
         line_break,
         kerning,
+        narrowed,
         tab_stops,
         ..
     } = frame;
     let text = wrapping::join(runs);
     let mut gaps = Vec::new();
-    if alignment == Alignment::Justify && line_break == LineBreak::Soft {
+    // The last line keeps its spaces unless it is wider than its frame.
+    let fitted = alignment == Alignment::Justify
+        && (line_break == LineBreak::Soft
+            || narrowed && wrapping::measure(runs, measurer, kerning)? > width);
+    if fitted {
         let start = text.len() - text.trim_start_matches(' ').len();
         let end = text.trim_end_matches(' ').len();
         for (offset, character) in text.char_indices() {
@@ -95,7 +102,8 @@ pub(super) fn place(
     let extra = if gaps.is_empty() {
         0.0
     } else {
-        (width - natural).max(0.0) / gaps.len() as f64
+        let least = if narrowed { f64::NEG_INFINITY } else { 0.0 };
+        (width - natural).max(least) / gaps.len() as f64
     };
     let offset = match alignment {
         Alignment::Center => ((width - natural) / 2.0).max(0.0),

@@ -276,7 +276,7 @@ impl Writer<'_, '_> {
         )?;
         let geometry = framed
             .as_ref()
-            .map_or_else(|| RECTANGLE.into(), |framed| framed.geometry());
+            .map_or_else(|| RECTANGLE.into(), |framed| framed.geometry(edges));
         let effects = drawings::pictures::effects(&picture.attributes);
         let (relationship, _, identifier) = self.state.resources.image(asset);
         let name = named(picture, "Picture", identifier)?;
