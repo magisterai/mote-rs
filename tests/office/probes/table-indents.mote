@@ -1,0 +1,82 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+#style "Thick" (type = "table", table = { borders = { all = { style = "single", width = pt(3), color = "#336699" } }, cell = { margin = { horizontal = pt(10) } } })
+
+#style "Bare" (type = "table", table = { borders = { all = { style = "none" } }, cell = { margin = { horizontal = pt(0) } } })
+
+TABLE INDENTS: a table begins as far from the text as its indent says, to either side.
+
+Without an indent.
+
+#table(width = pt(200))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+To the right.
+
+#table(width = pt(200), indent = pt(40))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+To the left.
+
+#table(width = pt(200), indent = pt(-40))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+Thick borders and wide margins.
+
+#table(style = "Thick", width = pt(200), indent = pt(-40))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+#table(style = "Thick", width = pt(200))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+Bare.
+
+#table(style = "Bare", width = pt(200), indent = pt(-40))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+Centred and right with an indent.
+
+#table(width = pt(200), indent = pt(-40), alignment = "center")[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+#table(width = pt(200), indent = pt(-40), alignment = "right")[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+As wide as the page.
+
+#table(width = pt(612), indent = pt(-72))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+Without a width.
+
+#table(indent = pt(-40))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+- An item
+
+#table(width = pt(200), indent = pt(20))[
+  #row[#cell[Left cell] #cell[Right cell]]
+  #row[#cell[Left cell] #cell[Right cell]]
+]
+
+After.

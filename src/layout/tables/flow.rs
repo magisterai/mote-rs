@@ -446,7 +446,7 @@ fn place_row<'plan>(
     page: &mut TextPage,
     collector: &mut borders::Collector,
     page_index: usize,
-) -> Result<Vec<&'plan Drawing>, LayoutError> {
+) -> Result<Vec<PlacedDrawing<'plan>>, LayoutError> {
     let [left, top] = placement.origin;
     let mut drawings = Vec::new();
     for cell in &table.rows[row].cells {
@@ -519,8 +519,12 @@ fn cell_bounds(table: &TablePlan, cell: &CellPlan, left: f64, top: f64, height: 
         height,
     ]
 }
-/// Places a cell. A drawing lies at its own place on the page and not within
-/// the cell, so a cell of a table in the body places its drawings once its clip
+/// A drawing with a place, and the corner of the page or the cell from which that is
+/// measured.
+type PlacedDrawing<'plan> = (&'plan Drawing, [f64; 2]);
+
+/// Places a cell. A drawing with a place is measured from the left edge of the cell
+/// and the top of its text, and the cell does not cut it off, so a cell of a table in the body places its drawings once its clip
 /// is lifted, and a cell of a nested table returns them to the enclosing cell.
 fn place_cell<'plan>(
     cell: &'plan CellPlan,
@@ -528,8 +532,8 @@ fn place_cell<'plan>(
     window: pagination::Window,
     outer_clip: Option<[f64; 4]>,
     page: &mut TextPage,
-) -> Result<Vec<&'plan Drawing>, LayoutError> {
-    let mut drawings: Vec<&Drawing> = Vec::new();
+) -> Result<Vec<PlacedDrawing<'plan>>, LayoutError> {
+    let mut drawings: Vec<PlacedDrawing> = Vec::new();
     let [left, top, width, height] = bounds;
     if let Some(color) = super::super::style_values::color(&cell.attributes, "fill") {
         page.operations
@@ -642,7 +646,7 @@ fn place_cell<'plan>(
                 Some(flow) => {
                     drawing.place_in_flow(flow, page, object_left, object_width, block_top)
                 }
-                None => drawings.push(drawing),
+                None => drawings.push((drawing, [left, top + cell.margins[0]])),
             },
             Block::Chart(chart) => chart.place(page, object_left, block_top),
             Block::Break(_) => {}
@@ -651,8 +655,8 @@ fn place_cell<'plan>(
     }
     page.operations.push(PageOperation::PopClip);
     if outer_clip.is_none() {
-        for drawing in drawings.drain(..) {
-            drawing.place(page);
+        for (drawing, origin) in drawings.drain(..) {
+            drawing.place(page, origin);
         }
     }
     Ok(drawings)

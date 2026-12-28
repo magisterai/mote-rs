@@ -1,0 +1,218 @@
+{
+  "package_sha256": "0c163b44f0b4fa807692f21ed2e4a73cb021f19b9a6f76a407b58e3798444721",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "LINES BETW EEN PARAGRAPHS: a line that stands between neighbours of one style, and",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "neither above the first nor below the last.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Plain 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 137.04,
+          "text": "Plain 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 152.4,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 168.48,
+          "text": "Plain 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 183.6,
+          "text": "After Plain.",
+          "x": 72.0
+        },
+        {
+          "baseline": 206.88,
+          "text": "Spaced 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 233.04,
+          "text": "Spaced 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 248.16,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 274.32,
+          "text": "Spaced 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 299.52,
+          "text": "After Spaced.",
+          "x": 72.0
+        },
+        {
+          "baseline": 322.8,
+          "text": "Distant 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 360.96,
+          "text": "Distant 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 376.32,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 414.24,
+          "text": "Distant 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 439.68,
+          "text": "After Distant.",
+          "x": 72.0
+        },
+        {
+          "baseline": 467.76,
+          "text": "Boxed 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 498.0,
+          "text": "Boxed 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 513.12,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 543.36,
+          "text": "Boxed 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 571.44,
+          "text": "After Boxed.",
+          "x": 72.0
+        },
+        {
+          "baseline": 594.72,
+          "text": "W ide 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 623.04,
+          "text": "W ide 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 638.16,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 666.24,
+          "text": "W ide 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 681.36,
+          "text": "After W ide.",
+          "x": 72.0
+        },
+        {
+          "baseline": 704.64,
+          "text": "Under 1",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 83.52,
+          "text": "Under 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 98.64,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 121.2,
+          "text": "Under 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 143.04,
+          "text": "After Under.",
+          "x": 72.0
+        },
+        {
+          "baseline": 166.32,
+          "text": "Filled 1",
+          "x": 72.0
+        },
+        {
+          "baseline": 192.72,
+          "text": "Filled 2 that runs on so far that a second line follows it, which shows that the line stands",
+          "x": 72.0
+        },
+        {
+          "baseline": 207.6,
+          "text": "between paragraphs and not between lines.",
+          "x": 72.0
+        },
+        {
+          "baseline": 234.0,
+          "text": "Filled 3",
+          "x": 72.0
+        },
+        {
+          "baseline": 255.12,
+          "text": "After Filled.",
+          "x": 72.0
+        },
+        {
+          "baseline": 278.16,
+          "text": "One alone.",
+          "x": 72.0
+        },
+        {
+          "baseline": 293.52,
+          "text": "One with another indent.",
+          "x": 92.0
+        },
+        {
+          "baseline": 308.64,
+          "text": "End.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

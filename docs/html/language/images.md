@@ -35,6 +35,17 @@ even where it exceeds the column, of which native output warns, and widens the c
 of a table that is not fixed. An image that cannot be read leaves its `alt` text or
 its source in brackets. Placement metadata does not create floating layout.
 
+`position = { x = pt(300), y = pt(80) }` gives an image a place of its own, under the
+rules for the [place](drawings.md) of a shape: the corner of its frame is measured from
+the origin of the page, the image takes no room in the text, and it lies in front of the
+text, or behind it if `wrap` is `"behind"`. A position holds `x` and `y` alone, of which
+an omitted one is zero; `width` and `height` stand beside it. An image without `x` and
+`y` is set in the text.
+
+```mote
+#image("logo.png", position = { x = pt(400), y = pt(40) }, width = pt(90))
+```
+
 `placement` also accepts lengths `x`, `y`, and `margin` fields; `type` (inline,
 anchor, floating), `float` (none, top, bottom), `wrap` (inline, square, tight,
 through, top_bottom, behind, in_front), `anchor` (page, margin, paragraph,

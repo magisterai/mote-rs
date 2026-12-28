@@ -98,6 +98,17 @@ pub(super) fn twips(value: &Value) -> Result<i64, Error> {
     })
 }
 
+/// A length that may point to the left.
+pub(super) fn signed_twips(value: &Value) -> Result<i64, Error> {
+    match value {
+        Value::Length { value, unit } if *value < 0.0 => Ok(-twips(&Value::Length {
+            value: -value,
+            unit: *unit,
+        })?),
+        _ => twips(value),
+    }
+}
+
 pub(super) fn boolean(value: &Value) -> Result<bool, Error> {
     match value {
         Value::Boolean(boolean) => Ok(*boolean),

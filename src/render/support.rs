@@ -110,9 +110,6 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
                 let path = format!("{path}.{field}");
                 unknown(properties, allowed, &path, &mut warnings);
                 nested(properties, &path, false, false, &mut warnings);
-                if field == "paragraph" && properties.contains_key("fill") {
-                    warnings.insert(format!("{path}.fill does not paint a native paragraph band; apply fill directly to the block"));
-                }
             }
         }
     }
@@ -365,9 +362,15 @@ fn content(
                     allowed.extend(["id", "start", "restart"]);
                 }
             }
-            ElementKind::Table => {
-                allowed.extend(["style", "width", "layout", "alignment", "cell", "borders"])
-            }
+            ElementKind::Table => allowed.extend([
+                "style",
+                "width",
+                "layout",
+                "alignment",
+                "indent",
+                "cell",
+                "borders",
+            ]),
             ElementKind::Row => {
                 allowed.extend(["repeat_header", "cant_split", "height", "height_rule"])
             }
@@ -402,6 +405,8 @@ fn content(
                 "border",
                 "link",
                 "placement",
+                "position",
+                "wrap",
             ]),
             ElementKind::Link => allowed.extend(["url", "title", "tooltip"]),
             ElementKind::Break => allowed.push("type"),
@@ -622,7 +627,7 @@ fn nested(
         ));
     }
     if let Some(Value::Object(border)) = properties.get("border") {
-        let sides = ["all", "top", "right", "bottom", "left"];
+        let sides = ["all", "top", "right", "bottom", "left", "between"];
         unknown(border, &sides, &format!("{path}.border"), warnings);
         for side in sides {
             let style = match border.get(side) {

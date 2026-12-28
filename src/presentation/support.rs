@@ -361,6 +361,8 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
         ]),
         ElementKind::Image => {
             allowed.extend([
+                "position",
+                "wrap",
                 "src",
                 "name",
                 "description",

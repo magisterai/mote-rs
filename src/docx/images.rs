@@ -32,6 +32,14 @@ pub(super) fn write(
             );
         }
     };
+    if let Some(place) = crate::drawings::picture_place(attributes) {
+        let (bookmarks, identifiers) = super::references::start_pending(resources)?;
+        let picture = write_drawing(element, resources, Some(place))?.unwrap_or_default();
+        let ends = super::references::end_pending(&identifiers);
+        return Ok(super::shapes::collapsed_paragraph(&format!(
+            "{bookmarks}{picture}{ends}"
+        )));
+    }
     super::paragraph_properties::fit_drawing(&mut paragraph);
     let paragraph_properties = super::paragraph_properties::write(&paragraph)?;
     let mut output = String::from("<w:p>");
@@ -49,6 +57,14 @@ pub(super) fn write(
 pub(super) fn write_run(
     element: &Element,
     resources: &mut Resources,
+) -> Result<Option<String>, Error> {
+    write_drawing(element, resources, None)
+}
+/// Writes a picture in its line, or at a place of its page.
+fn write_drawing(
+    element: &Element,
+    resources: &mut Resources,
+    place: Option<[f64; 2]>,
 ) -> Result<Option<String>, Error> {
     let attributes = &element.attributes;
     let placement = media::object(attributes, "placement");
@@ -108,7 +124,12 @@ pub(super) fn write_run(
     // The room is that of the frame, however large the picture about it is.
     let border = border_width(attributes, length_in_drawing_units)? as f64 / 12700.0;
     let effect_extent = if rotation == 0.0 && border == 0.0 {
-        String::new()
+        // An anchored drawing states its room in any case.
+        if place.is_some() {
+            crate::drawings::effect_extent([width, height], 0.0, [0.0; 4])
+        } else {
+            String::new()
+        }
     } else {
         let size = [width, height].map(|length| length as f64 / 12700.0);
         // Word cuts off a border for which no room is stated.
@@ -118,8 +139,23 @@ pub(super) fn write_run(
         let room = [edge(0, -1.0), edge(1, -1.0), edge(0, 1.0), edge(1, 1.0)];
         crate::drawings::effect_extent([width, height], rotation, room)
     };
+    let (opening, wrapping, closing) = match place {
+        Some(place) => {
+            // The picture about the frame has its centre in common with it.
+            let corner = [0, 1].map(|axis| {
+                let size = [width, height][axis] as f64;
+                (place[axis] * 12700.0 + (frame[axis] - size) / 2.0).round() as i64
+            });
+            (
+                super::shapes::anchor(corner, crate::drawings::lies_behind(element)),
+                "<wp:wrapNone/>",
+                "</wp:anchor>",
+            )
+        }
+        None => ("<wp:inline>".into(), "", "</wp:inline>"),
+    };
     let mut output = String::new();
-    output.push_str(&format!("<w:r><w:drawing><wp:inline><wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
+    output.push_str(&format!("<w:r><w:drawing>{opening}<wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}{wrapping}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
     output.push_str(&match &framed {
         Some(framed) => framed.source_rectangle(cropped(attributes)),
         None => crop_xml(attributes),
@@ -133,7 +169,7 @@ pub(super) fn write_run(
             output.push_str(&format!(" {field}=\"1\""));
         }
     }
-    output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{}{}</pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>",
+    output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{}{}</pic:spPr></pic:pic></a:graphicData></a:graphic>{closing}</w:drawing></w:r>",
         framed.map_or_else(|| r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(), |framed| framed.geometry(cropped(attributes))),
         border_xml(attributes, length_in_drawing_units)?));
     Ok(Some(output))

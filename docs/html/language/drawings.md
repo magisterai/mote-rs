@@ -23,7 +23,8 @@ container. Elsewhere the place decides how the object stands:
   origin of the page on which it falls, and it takes no room in the text. It lies
   in front of the text of its page, wherever the source states it, or behind that
   text if `wrap` is `"behind"`; `"in_front"` is the default. A line is always
-  fixed, since its ends state its place;
+  fixed, since its ends state its place. Within a cell of a table it is measured as in
+  Word: from the left edge of the cell and from the top of its text;
 - an object without a place is **set in the text**: it stands between the blocks
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.

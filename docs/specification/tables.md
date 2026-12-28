@@ -20,7 +20,10 @@ This produces a block `table` with two `row` children, each containing two
 `cell` children. Rows and cells have the `table_part` category in JSON. Each cell
 contains one paragraph. Only the first row has `repeat_header = true`.
 
-`width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
+`width` and `cell_spacing` on a table are nonnegative lengths. `indent` is the distance
+of the table from the left edge of the text, and a negative one lets the table begin to
+the left of it, as in `#table(indent = pt(-40))`. A centred table or one on the right
+disregards its indent.
 `layout` accepts auto, autofit or fixed. In document layout a column of a table that
 is not fixed is never narrower than its longest word and the margins of the cell.
 The other columns then give what the `width` of the table does not allow for, each in

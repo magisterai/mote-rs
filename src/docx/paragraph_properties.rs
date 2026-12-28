@@ -303,12 +303,20 @@ fn borders(value: &Value) -> Result<String, Error> {
     let properties = values::object(value)?;
     check_attributes(
         properties,
-        &["top", "left", "bottom", "right", "all", "width", "color"],
+        &[
+            "top", "left", "bottom", "right", "between", "all", "width", "color",
+        ],
         "border",
     );
     let mut result = String::new();
-    for side in ["top", "left", "bottom", "right"] {
-        let Some(value) = values::first(properties, &[side, "all"]) else {
+    for side in ["top", "left", "bottom", "right", "between"] {
+        // The line between paragraphs is no side of theirs.
+        let names: &[_] = if side == "between" {
+            &["between"]
+        } else {
+            &[side, "all"]
+        };
+        let Some(value) = values::first(properties, names) else {
             continue;
         };
         let empty = Properties::new();

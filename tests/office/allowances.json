@@ -764,6 +764,15 @@
     "unmatched": 0,
     "vertical": 0.3
   },
+  "probes/missing-signs": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 2.8,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 4.9
+  },
   "probes/mixed-line-height": {
     "divided": 0,
     "horizontal": 0.0,
@@ -827,6 +836,15 @@
     "unmatched": 0,
     "vertical": 0.6
   },
+  "probes/paragraph-between": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 468,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/paragraph-border-styles": {
     "divided": 0,
     "horizontal": 0.0,
@@ -867,6 +885,15 @@
     "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/picture-places": {
+    "divided": 0,
+    "horizontal": 0.1,
+    "marks": 41,
     "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
@@ -1035,6 +1062,15 @@
     "vertical": 1.0
   },
   "probes/powerpoint-list-markers": {
+    "divided": 0,
+    "horizontal": 0.0,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.2
+  },
+  "probes/powerpoint-missing-signs": {
     "divided": 0,
     "horizontal": 0.0,
     "marks": 0,
@@ -1336,6 +1372,15 @@
     "horizontal": 0.1,
     "marks": 0,
     "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/table-indents": {
+    "divided": 0,
+    "horizontal": 0.4,
+    "marks": 22,
+    "median": 0.1,
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3

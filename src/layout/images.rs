@@ -111,6 +111,16 @@ impl ImageBlock {
     pub fn height(&self) -> f64 {
         self.room()[1]
     }
+    /// Places the picture with the corner of its frame, before that is turned, at
+    /// a point of the page.
+    pub fn place_frame(&self, left: f64, top: f64) -> Result<Vec<PageOperation>, LayoutError> {
+        let [width, height] = self.room();
+        let corner = [
+            left - (width - self.width) / 2.0,
+            top - (height - self.height) / 2.0,
+        ];
+        self.place(corner[0], width, corner[1])
+    }
     pub fn place(
         &self,
         left: f64,

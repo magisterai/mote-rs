@@ -46,6 +46,18 @@ pub(crate) fn flows(element: &Element) -> bool {
             .is_none_or(|position| !position.contains_key("x") && !position.contains_key("y"))
 }
 
+/// The place on its page that a picture states, in points.
+pub(crate) fn picture_place(attributes: &Properties) -> Option<[f64; 2]> {
+    let position = object(attributes, "position")?;
+    let coordinate = |name| {
+        position
+            .get(name)
+            .and_then(|value| length_in_drawing_units(Some(value)))
+            .map(|units| units as f64 / 12700.0)
+    };
+    Some([coordinate("x")?, coordinate("y")?])
+}
+
 /// Returns the width of the border of a picture in drawing units.
 pub(crate) fn border_width(attributes: &Properties) -> i64 {
     object(attributes, "border")

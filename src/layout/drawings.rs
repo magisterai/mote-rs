@@ -97,13 +97,37 @@ impl Drawing {
             }),
         })
     }
-    /// Paints a fixed drawing at the place on the page that its source states.
-    pub fn place(&self, page: &mut TextPage) {
-        page.place_anchors(&self.anchors, self.origin);
+    /// A picture with a place of its own on its page.
+    pub fn picture(
+        mut image: super::images::ImageBlock,
+        element: &Element,
+        origin: [f64; 2],
+    ) -> Result<Self, LayoutError> {
+        image.alignment.clear();
+        let [left, top] = origin;
+        Ok(Self {
+            content: TextPage {
+                operations: image.place_frame(left, top)?,
+                ..TextPage::default()
+            },
+            cut_off_text: Vec::new(),
+            anchors: std::mem::take(&mut image.anchors),
+            origin,
+            lies_behind: crate::drawings::lies_behind(element),
+            flow: None,
+        })
+    }
+    /// Paints a fixed drawing at the place that its source states, measured from a
+    /// corner of the page.
+    pub fn place(&self, page: &mut TextPage, corner: [f64; 2]) {
+        let origin = [0, 1].map(|axis| self.origin[axis] + corner[axis]);
+        page.place_anchors(&self.anchors, origin);
+        let mut content = TextPage::default();
+        content.append_content_at(self.content.clone(), corner);
         if self.lies_behind {
-            page.behind.push(self.content.clone());
+            page.behind.push(content);
         } else {
-            page.in_front.push(self.content.clone());
+            page.in_front.push(content);
         }
     }
     /// Paints a drawing of the text with the corner of its frame at the top of

@@ -118,10 +118,25 @@ pub(super) fn write(
             r#"<w:p><w:pPr>{paragraph}</w:pPr>{bookmarks}{column_break}<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">{described}{graphic}</wp:inline></w:drawing></w:r>{bookmark_ends}</w:p>"#
         ));
     }
-    let behind = u8::from(drawings::lies_behind(element));
-    Ok(format!(
-        r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr>{bookmarks}<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{horizontal}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>{described}<wp:wrapNone/>{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}</w:p>"#
-    ))
+    let anchor = anchor([horizontal, vertical], drawings::lies_behind(element));
+    Ok(collapsed_paragraph(&format!(
+        "{bookmarks}<w:r><w:drawing>{anchor}{described}<wp:wrapNone/>{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}"
+    )))
+}
+
+/// Opens the anchor of a drawing at a place of its page, in drawing units.
+pub(super) fn anchor([horizontal, vertical]: [i64; 2], behind: bool) -> String {
+    let behind = u8::from(behind);
+    format!(
+        r#"<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{horizontal}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>"#
+    )
+}
+
+/// A paragraph of a negligible height, which holds the anchor of a drawing.
+pub(super) fn collapsed_paragraph(content: &str) -> String {
+    format!(
+        r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr>{content}</w:p>"#
+    )
 }
 
 /// Writes the properties, the text and the body properties of a shape whose

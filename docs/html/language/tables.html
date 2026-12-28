@@ -59,7 +59,10 @@ content, including ordinary text, which becomes a paragraph.</p>
 <p>This produces a block <code>table</code> with two <code>row</code> children, each containing two
 <code>cell</code> children. Rows and cells have the <code>table_part</code> category in JSON. Each cell
 contains one paragraph. Only the first row has <code>repeat_header = true</code>.</p>
-<p><code>width</code>, <code>indent</code>, and <code>cell_spacing</code> on a table are nonnegative lengths.
+<p><code>width</code> and <code>cell_spacing</code> on a table are nonnegative lengths. <code>indent</code> is the distance
+of the table from the left edge of the text, and a negative one lets the table begin to
+the left of it, as in <code>#table(indent = pt(-40))</code>. A centred table or one on the right
+disregards its indent.
 <code>layout</code> accepts auto, autofit or fixed. In document layout a column of a table that
 is not fixed is never narrower than its longest word and the margins of the cell.
 The other columns then give what the <code>width</code> of the table does not allow for, each in
@@ -179,7 +182,10 @@ This produces a block `table` with two `row` children, each containing two
 `cell` children. Rows and cells have the `table_part` category in JSON. Each cell
 contains one paragraph. Only the first row has `repeat_header = true`.
 
-`width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
+`width` and `cell_spacing` on a table are nonnegative lengths. `indent` is the distance
+of the table from the left edge of the text, and a negative one lets the table begin to
+the left of it, as in `#table(indent = pt(-40))`. A centred table or one on the right
+disregards its indent.
 `layout` accepts auto, autofit or fixed. In document layout a column of a table that
 is not fixed is never narrower than its longest word and the margins of the cell.
 The other columns then give what the `width` of the table does not allow for, each in

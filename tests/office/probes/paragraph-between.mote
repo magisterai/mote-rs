@@ -1,0 +1,79 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+#style "Plain" extends "Normal" (paragraph = { border = { between = { style = "single", width = pt(1), color = "#cc3333" } }, spacing = { before = pt(0), after = pt(0) } })
+
+#style "Spaced" extends "Normal" (paragraph = { border = { between = { style = "single", width = pt(1), color = "#cc3333" } }, spacing = { before = pt(4), after = pt(10) } })
+
+#style "Distant" extends "Normal" (paragraph = { border = { between = { style = "single", width = pt(1), color = "#cc3333", space = pt(6) } }, spacing = { before = pt(4), after = pt(10) } })
+
+#style "Boxed" extends "Normal" (paragraph = { border = { all = { style = "single", width = pt(1), space = pt(4) }, between = { style = "single", width = pt(1), color = "#cc3333", space = pt(3) } }, spacing = { before = pt(0), after = pt(8) } })
+
+#style "Wide" extends "Normal" (paragraph = { border = { between = { style = "double", width = pt(3), color = "#336699", space = pt(2) } }, spacing = { before = pt(0), after = pt(0) } })
+
+#style "Under" extends "Normal" (paragraph = { border = { bottom = { style = "single", width = pt(1) }, between = { style = "single", width = pt(1), color = "#cc3333" } }, spacing = { before = pt(0), after = pt(6) } })
+
+#style "Filled" extends "Normal" (paragraph = { fill = "#eef3f8", border = { between = { style = "single", width = pt(1), color = "#cc3333", space = pt(2) } }, spacing = { before = pt(0), after = pt(6) } })
+
+LINES BETWEEN PARAGRAPHS: a line that stands between neighbours of one style, and neither above the first nor below the last.
+
+#paragraph "Plain"[Plain 1]
+
+#paragraph "Plain"[Plain 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Plain"[Plain 3]
+
+After Plain.
+
+#paragraph "Spaced"[Spaced 1]
+
+#paragraph "Spaced"[Spaced 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Spaced"[Spaced 3]
+
+After Spaced.
+
+#paragraph "Distant"[Distant 1]
+
+#paragraph "Distant"[Distant 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Distant"[Distant 3]
+
+After Distant.
+
+#paragraph "Boxed"[Boxed 1]
+
+#paragraph "Boxed"[Boxed 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Boxed"[Boxed 3]
+
+After Boxed.
+
+#paragraph "Wide"[Wide 1]
+
+#paragraph "Wide"[Wide 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Wide"[Wide 3]
+
+After Wide.
+
+#paragraph "Under"[Under 1]
+
+#paragraph "Under"[Under 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Under"[Under 3]
+
+After Under.
+
+#paragraph "Filled"[Filled 1]
+
+#paragraph "Filled"[Filled 2 that runs on so far that a second line follows it, which shows that the line stands between paragraphs and not between lines.]
+
+#paragraph "Filled"[Filled 3]
+
+After Filled.
+
+#paragraph "Plain"[One alone.]
+
+#paragraph "Plain"(indent = { left = pt(20) })[One with another indent.]
+
+End.

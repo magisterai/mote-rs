@@ -21,6 +21,8 @@ pub(super) struct TablePlan {
     /// or that of its longest words.
     pub least_width: f64,
     pub alignment: String,
+    /// The distance of a table on the left from the text, which may be negative.
+    indent: f64,
 }
 pub(super) struct RowPlan {
     pub cells: Vec<CellPlan>,
@@ -128,12 +130,14 @@ impl TablePlan {
             "center" => (available - self.width()) / 2.0,
             "right" => available - self.width(),
             _ => {
-                self.rows
-                    .iter()
-                    .filter_map(|row| row.cells.first())
-                    .map(|cell| cell.borders[3].width)
-                    .fold(0.0, f64::max)
-                    / 2.0
+                self.indent
+                    + self
+                        .rows
+                        .iter()
+                        .filter_map(|row| row.cells.first())
+                        .map(|cell| cell.borders[3].width)
+                        .fold(0.0, f64::max)
+                        / 2.0
             }
         }
     }
@@ -216,6 +220,9 @@ pub(super) fn prepare(
         alignment: tables::styles::table_property(table, &style, "alignment")
             .map(crate::model::Value::to_text)
             .unwrap_or_default(),
+        indent: tables::styles::table_property(table, &style, "indent")
+            .and_then(|indent| crate::drawings::length_in_drawing_units(Some(indent)))
+            .map_or(0.0, |units| units as f64 / 12700.0),
     };
     if grid.column_count == 0 {
         return Ok(plan);

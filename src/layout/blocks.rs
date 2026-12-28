@@ -158,10 +158,19 @@ pub(super) fn prepare_content(
                         if !explicit_spacing(&element.attributes, "after") {
                             image.after = plain.spacing_after;
                         }
-                        if !in_cell && image.width > width + FIT_TOLERANCE {
+                        let is_placed =
+                            crate::drawings::picture_place(&element.attributes).is_some();
+                        if !in_cell && !is_placed && image.width > width + FIT_TOLERANCE {
                             builder.measurer.warn(super::overflow::picture(element));
                         }
-                        builder.blocks.push(Block::Image(Box::new(image)));
+                        builder.blocks.push(
+                            match crate::drawings::picture_place(&element.attributes) {
+                                Some(place) => Block::Drawing(Box::new(
+                                    super::drawings::Drawing::picture(image, element, place)?,
+                                )),
+                                None => Block::Image(Box::new(image)),
+                            },
+                        );
                     }
                     Err(_) => builder.paragraph(&super::images::fallback(element))?,
                 }
@@ -286,7 +295,15 @@ pub(super) fn join_identical_borders(blocks: &mut [Block]) {
             line.translate(0.0, -top);
             line.height -= top;
         }
-        second.text.borders.top = None;
+        // The line between two paragraphs stands above the lower one.
+        let between = second.text.borders.between.clone();
+        second.text.borders.space_above = between.as_ref().map_or(0.0, |line| line.space);
+        second.text.borders.top = between;
+        let top = second.text.borders.top_outset();
+        if let Some(line) = second.text.lines.first_mut() {
+            line.translate(0.0, top);
+            line.height += top;
+        }
         second.joined_above = true;
     }
 }

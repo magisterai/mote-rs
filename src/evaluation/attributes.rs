@@ -424,9 +424,9 @@ fn validate_named_argument(
                 "width" | "height" => Some(ArgumentType::Length),
                 "rotation" | "opacity" => Some(ArgumentType::NumberOrString),
                 "flip_horizontal" | "flip_vertical" => Some(ArgumentType::Boolean),
-                "placement" | "spacing" | "crop" | "content" | "border" | "effects" => {
-                    Some(ArgumentType::Object)
-                }
+                "wrap" => Some(ArgumentType::String),
+                "position" | "placement" | "spacing" | "crop" | "content" | "border"
+                | "effects" => Some(ArgumentType::Object),
                 _ => None,
             },
             Link => match name {

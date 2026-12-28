@@ -185,7 +185,7 @@ pub(super) fn place_blocks(
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
-                drawing.place(&mut pages[cursor.page_number - 1]);
+                drawing.place(&mut pages[cursor.page_number - 1], [0.0; 2]);
                 warnings.extend(
                     drawing
                         .cut_off_text

@@ -787,6 +787,10 @@
       "example": "presentation-layouts/5",
       "model": "presentation-layouts-5",
       "lua": true
+    },
+    {
+      "example": "images/1",
+      "model": "images-1"
     }
   ],
   "models": {
@@ -14150,6 +14154,74 @@
             "body": false,
             "layout": "summary"
           },
+          "section_properties": {}
+        }
+      ]
+    },
+    "images-1": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "position": {
+              "x": {
+                "text": "400pt",
+                "unit": "pt",
+                "value": 400.0
+              },
+              "y": {
+                "text": "40pt",
+                "unit": "pt",
+                "value": 40.0
+              }
+            },
+            "src": "logo.png",
+            "width": {
+              "text": "90pt",
+              "unit": "pt",
+              "value": 90.0
+            }
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "position": {
+                  "x": {
+                    "text": "400pt",
+                    "unit": "pt",
+                    "value": 400.0
+                  },
+                  "y": {
+                    "text": "40pt",
+                    "unit": "pt",
+                    "value": 40.0
+                  }
+                },
+                "src": "logo.png",
+                "width": {
+                  "text": "90pt",
+                  "unit": "pt",
+                  "value": 90.0
+                }
+              },
+              "category": "block",
+              "kind": "image"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
           "section_properties": {}
         }
       ]

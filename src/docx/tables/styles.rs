@@ -178,7 +178,7 @@ fn table_properties(attributes: &Properties) -> Result<String, Error> {
         if let Some(value) = attributes.get(name) {
             output.push_str(&format!(
                 "<w:{word} w:w=\"{}\" w:type=\"dxa\"/>",
-                values::twips(value)?
+                values::signed_twips(value)?
             ));
         }
     }

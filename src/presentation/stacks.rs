@@ -333,7 +333,9 @@ pub(super) fn page(
     let mut run = None;
     for node in content.into_iter().filter(Content::is_meaningful) {
         let flows = matches!(&node, Content::Element(element) if crate::drawings::flows(element));
-        if is_object(&node) && !flows {
+        if let Some(picture) = placed_picture(&node, measures) {
+            parts.push(Part::Placed(picture));
+        } else if is_object(&node) && !flows {
             parts.push(Part::Placed(node));
         } else if flows || stands_alone(&node) || is_divider(&node) {
             parts.push(Part::Piece(vec![node]));
@@ -421,6 +423,19 @@ pub(super) fn page(
         warnings.push("the content of a page exceeds its margins; begin another page with +++, or make it shorter".into());
     }
     Ok(output)
+}
+
+/// A picture that states its place, in a box that has it.
+fn placed_picture(node: &Content, measures: &Measures<'_, '_>) -> Option<Content> {
+    let Content::Element(picture) = node else {
+        return None;
+    };
+    let place = (picture.kind == ElementKind::Image)
+        .then(|| crate::drawings::picture_place(&picture.attributes))??;
+    let [left, top] = place.map(units);
+    let [width, height] = picture_frame(&picture.attributes, measures.picture_size(picture));
+    let node = std::slice::from_ref(node);
+    Some(Content::Element(boxed(node, [left, top, width, height])))
 }
 
 /// Parts a heading from the text below it as far as one piece from another, unless

@@ -194,30 +194,29 @@ fn a_cell_that_ends_with_a_nested_table_is_closed_by_a_collapsed_paragraph() {
     assert_eq!(closed_after_table, 2);
 }
 #[test]
-fn a_shape_in_a_table_cell_is_drawn_at_its_own_place_on_the_page() {
-    let shape = "#shape(position = { x = inch(3), y = inch(4), width = inch(1), height = inch(0.5) }, fill = \"#2563eb\")[Shape]";
-    let paths = |source: &str| {
+fn a_shape_in_a_table_cell_is_measured_from_the_edge_of_the_cell_and_the_top_of_its_text() {
+    let shape = "#shape(position = { x = pt(150), y = pt(100), width = pt(40), height = pt(20) }, fill = \"#2563eb\")[]";
+    let corner = |source: &str| {
         let resolver = FileAssetResolver::unconfined(fixtures()).unwrap();
         let document = mote::compile(source).unwrap();
         let planned = mote::render::plan(&document, &resolver, None).unwrap();
         assert_eq!(planned.warnings, Vec::<String>::new());
-        planned.output.pages[0]
-            .operations
-            .iter()
-            .filter(|operation| matches!(operation, mote::layout::PageOperation::Path(_)))
-            .map(|operation| format!("{operation:?}"))
-            .collect::<Vec<_>>()
+        let mut operations = planned.output.pages[0].operations.iter();
+        operations
+            .find_map(|operation| match operation {
+                mote::layout::PageOperation::Path(path) => Some(path.points[0]),
+                _ => None,
+            })
+            .unwrap()
     };
-    let in_body = paths(&format!("{shape}\n"));
-    assert!(!in_body.is_empty());
-    let in_cell = paths(&format!(
-        "#table[\n#row[\n#cell[\n{shape}\n]\n#cell[Beside]\n]\n]\n"
-    ));
-    assert_eq!(in_cell, in_body);
-    let in_nested_cell = paths(&format!(
-        "#table[\n#row[\n#cell[\n#table[\n#row[\n#cell[\n{shape}\n]\n]\n]\n]\n]\n]\n"
-    ));
-    assert_eq!(in_nested_cell, in_body);
+    assert_eq!(corner(&format!("{shape}\n")), [150.0, 100.0]);
+    let cell = |content: &str| {
+        format!("#table(width = pt(300))[\n#row[\n#cell[Beside]\n#cell[\n{content}\n]\n]\n]\n")
+    };
+    // As Word places it, whose anchor names the page but counts from the cell.
+    assert_eq!(corner(&cell(shape)), [372.25, 176.5]);
+    let nested = format!("#table[\n#row[\n#cell[\n{shape}\n]\n]\n]");
+    assert_eq!(corner(&cell(&nested)), [378.5, 181.0]);
 }
 
 /// The widths of the grid of the first table of a Word file, in twips.

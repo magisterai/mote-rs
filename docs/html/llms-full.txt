@@ -6170,7 +6170,7 @@ normalized to a typed color. Heading hierarchy uses its existing `level` attribu
 
 ## 5. Paragraph borders and tab stops
 
-A paragraph `border` object accepts `top`, `right`, `bottom`, `left`, and `all`.
+A paragraph `border` object accepts `top`, `right`, `bottom`, `left`, `all`, and `between`.
 Each side is a border-style string or a property object with these fields:
 
 | Field | Meaning |
@@ -6181,6 +6181,11 @@ Each side is a border-style string or a property object with these fields:
 | `space` | The distance of the border from the text: a length, or a bare number of points, from 0 to 31 points, kept as a whole number of points. Another value is invalid on a paragraph or a heading. |
 | `color` | Hexadecimal string or typed color. |
 
+`between` is the line between joined paragraphs, which the rules below define. It stands
+right above the lower paragraph, below the space between the two, with its own `space` on
+both of its sides, and begins a page together with that paragraph. `all` does not
+supply it.
+
 `all` supplies sides that are not authored individually. `single` requests a
 single stroke; `none` or `nil` as strings requests no visible border.
 The **box** of a paragraph extends from its first line or its later lines,
@@ -6188,7 +6193,7 @@ whichever begin further left, to its right indent: a first-line indent leaves
 the box unchanged, and a hanging indent widens it. The side borders lie outside
 the box, the top and bottom borders span it, and the shading covers it on every
 line. Consecutive paragraphs whose borders are identical on every side, and
-whose boxes are equal, are joined: no border is drawn between them, and
+whose boxes are equal, are joined: no border but `between` is drawn between them, and
 the side borders and the shading of the upper paragraph cross the space between
 them. The shading of a paragraph without borders crosses the space between it
 and a following shaded paragraph without borders whose box is equal. The same
@@ -6907,6 +6912,13 @@ A style cannot be based directly on itself:
 The [style](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/style.md) and [font](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/font.md) checklists
 separate these language contracts from later output work.
 
+## Signs that a font lacks
+
+Native output takes a sign that the font of its text lacks, such as `✓`, from another
+font as Office does: from Cambria Math, Arial or Segoe UI Symbol, if one of them is
+available. Coloured signs are drawn in the colour of the text. A sign that none of them
+has is replaced by `?`, of which a warning tells.
+
 
 <!-- language/document-configuration.md -->
 
@@ -7249,6 +7261,17 @@ even where it exceeds the column, of which native output warns, and widens the c
 of a table that is not fixed. An image that cannot be read leaves its `alt` text or
 its source in brackets. Placement metadata does not create floating layout.
 
+`position = { x = pt(300), y = pt(80) }` gives an image a place of its own, under the
+rules for the [place](drawings.md) of a shape: the corner of its frame is measured from
+the origin of the page, the image takes no room in the text, and it lies in front of the
+text, or behind it if `wrap` is `"behind"`. A position holds `x` and `y` alone, of which
+an omitted one is zero; `width` and `height` stand beside it. An image without `x` and
+`y` is set in the text.
+
+```mote
+#image("logo.png", position = { x = pt(400), y = pt(40) }, width = pt(90))
+```
+
 `placement` also accepts lengths `x`, `y`, and `margin` fields; `type` (inline,
 anchor, floating), `float` (none, top, bottom), `wrap` (inline, square, tight,
 through, top_bottom, behind, in_front), `anchor` (page, margin, paragraph,
@@ -7354,7 +7377,10 @@ This produces a block `table` with two `row` children, each containing two
 `cell` children. Rows and cells have the `table_part` category in JSON. Each cell
 contains one paragraph. Only the first row has `repeat_header = true`.
 
-`width`, `indent`, and `cell_spacing` on a table are nonnegative lengths.
+`width` and `cell_spacing` on a table are nonnegative lengths. `indent` is the distance
+of the table from the left edge of the text, and a negative one lets the table begin to
+the left of it, as in `#table(indent = pt(-40))`. A centred table or one on the right
+disregards its indent.
 `layout` accepts auto, autofit or fixed. In document layout a column of a table that
 is not fixed is never narrower than its longest word and the margins of the cell.
 The other columns then give what the `width` of the table does not allow for, each in
@@ -8366,7 +8392,8 @@ container. Elsewhere the place decides how the object stands:
   origin of the page on which it falls, and it takes no room in the text. It lies
   in front of the text of its page, wherever the source states it, or behind that
   text if `wrap` is `"behind"`; `"in_front"` is the default. A line is always
-  fixed, since its ends state its place;
+  fixed, since its ends state its place. Within a cell of a table it is measured as in
+  Word: from the left edge of the cell and from the top of its text;
 - an object without a place is **set in the text**: it stands between the blocks
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.

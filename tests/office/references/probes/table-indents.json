@@ -1,0 +1,283 @@
+{
+  "package_sha256": "32ddfdb0e6785493c5c6c597787acdb186ea08838b2d4a9d8c14c83470b06679",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "TABLE INDENTS: a table begins as far from the text as its indent says, to either side.",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.84,
+          "text": "W ithout an indent.",
+          "x": 72.0
+        },
+        {
+          "baseline": 133.44,
+          "text": "Left cell",
+          "x": 78.24
+        },
+        {
+          "baseline": 133.44,
+          "text": "Right cell",
+          "x": 178.32
+        },
+        {
+          "baseline": 157.2,
+          "text": "Left cell",
+          "x": 78.24
+        },
+        {
+          "baseline": 157.2,
+          "text": "Right cell",
+          "x": 178.32
+        },
+        {
+          "baseline": 176.88,
+          "text": "To the right.",
+          "x": 72.0
+        },
+        {
+          "baseline": 204.48,
+          "text": "Left cell",
+          "x": 118.32
+        },
+        {
+          "baseline": 204.48,
+          "text": "Right cell",
+          "x": 218.16
+        },
+        {
+          "baseline": 228.24,
+          "text": "Left cell",
+          "x": 118.32
+        },
+        {
+          "baseline": 228.24,
+          "text": "Right cell",
+          "x": 218.16
+        },
+        {
+          "baseline": 247.92,
+          "text": "To the left.",
+          "x": 72.0
+        },
+        {
+          "baseline": 275.52,
+          "text": "Left cell",
+          "x": 38.16
+        },
+        {
+          "baseline": 275.52,
+          "text": "Right cell",
+          "x": 138.24
+        },
+        {
+          "baseline": 299.28,
+          "text": "Left cell",
+          "x": 38.16
+        },
+        {
+          "baseline": 299.28,
+          "text": "Right cell",
+          "x": 138.24
+        },
+        {
+          "baseline": 318.96,
+          "text": "Thick borders and wide margins.",
+          "x": 72.0
+        },
+        {
+          "baseline": 349.2,
+          "text": "Left cell",
+          "x": 43.44
+        },
+        {
+          "baseline": 349.2,
+          "text": "Right cell",
+          "x": 143.52
+        },
+        {
+          "baseline": 375.36,
+          "text": "Left cell",
+          "x": 43.44
+        },
+        {
+          "baseline": 375.36,
+          "text": "Right cell",
+          "x": 143.52
+        },
+        {
+          "baseline": 427.68,
+          "text": "Left cell",
+          "x": 83.52
+        },
+        {
+          "baseline": 427.68,
+          "text": "Right cell",
+          "x": 183.6
+        },
+        {
+          "baseline": 453.84,
+          "text": "Left cell",
+          "x": 83.52
+        },
+        {
+          "baseline": 453.84,
+          "text": "Right cell",
+          "x": 183.6
+        },
+        {
+          "baseline": 476.16,
+          "text": "Bare.",
+          "x": 72.0
+        },
+        {
+          "baseline": 503.28,
+          "text": "Left cell",
+          "x": 31.92
+        },
+        {
+          "baseline": 503.28,
+          "text": "Right cell",
+          "x": 132.0
+        },
+        {
+          "baseline": 526.56,
+          "text": "Left cell",
+          "x": 31.92
+        },
+        {
+          "baseline": 526.56,
+          "text": "Right cell",
+          "x": 132.0
+        },
+        {
+          "baseline": 545.76,
+          "text": "Centred and right with an indent.",
+          "x": 72.0
+        },
+        {
+          "baseline": 573.36,
+          "text": "Left cell",
+          "x": 211.92
+        },
+        {
+          "baseline": 573.36,
+          "text": "Right cell",
+          "x": 312.0
+        },
+        {
+          "baseline": 597.12,
+          "text": "Left cell",
+          "x": 211.92
+        },
+        {
+          "baseline": 597.12,
+          "text": "Right cell",
+          "x": 312.0
+        },
+        {
+          "baseline": 644.4,
+          "text": "Left cell",
+          "x": 345.84
+        },
+        {
+          "baseline": 644.4,
+          "text": "Right cell",
+          "x": 445.68
+        },
+        {
+          "baseline": 668.16,
+          "text": "Left cell",
+          "x": 345.84
+        },
+        {
+          "baseline": 668.16,
+          "text": "Right cell",
+          "x": 445.68
+        },
+        {
+          "baseline": 687.84,
+          "text": "As wide as the page.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "Left cell",
+          "x": 6.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Right cell",
+          "x": 312.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "Left cell",
+          "x": 6.24
+        },
+        {
+          "baseline": 110.64,
+          "text": "Right cell",
+          "x": 312.24
+        },
+        {
+          "baseline": 130.32,
+          "text": "W ithout a width.",
+          "x": 72.0
+        },
+        {
+          "baseline": 158.16,
+          "text": "Left cell Right cell",
+          "x": 38.16
+        },
+        {
+          "baseline": 181.92,
+          "text": "Left cell Right cell",
+          "x": 38.16
+        },
+        {
+          "baseline": 201.6,
+          "text": "• An item",
+          "x": 108.0
+        },
+        {
+          "baseline": 223.2,
+          "text": "Left cell",
+          "x": 98.16
+        },
+        {
+          "baseline": 223.2,
+          "text": "Right cell",
+          "x": 198.24
+        },
+        {
+          "baseline": 246.96,
+          "text": "Left cell",
+          "x": 98.16
+        },
+        {
+          "baseline": 246.96,
+          "text": "Right cell",
+          "x": 198.24
+        },
+        {
+          "baseline": 266.64,
+          "text": "After.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

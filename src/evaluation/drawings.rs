@@ -162,6 +162,21 @@ pub(super) fn group_position(value: Value, span: Span) -> Result<Value, Diagnost
     place(&mut fields, span)?;
     Ok(Value::Object(fields))
 }
+/// Normalizes the place of a picture, which states its size beside it.
+pub(super) fn picture_position(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let mut fields = require_object(value, span, "position")?;
+    if let Some(name) = fields
+        .keys()
+        .find(|name| !matches!(name.as_str(), "x" | "y"))
+    {
+        return Err(Diagnostic::new(
+            span,
+            format!("image.position takes x and y alone; state {name} beside it"),
+        ));
+    }
+    corner(&mut fields, span)?;
+    Ok(Value::Object(fields))
+}
 fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, name)?;
     if let Some(shape) = fields.remove("shape") {

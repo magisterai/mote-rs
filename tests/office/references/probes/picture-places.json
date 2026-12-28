@@ -1,0 +1,103 @@
+{
+  "package_sha256": "353a789c866c68789d81e73505e9a3d5eff4577ddf808ddded3a63fccb0d8ca3",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "PICTURE PLACES: a picture that states x and y stands at that place of its page and takes no",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "room in the text.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "Text of the body that runs on so far that it fills the width of its lines and shows that a picture with",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "a place of its own takes no room between them and moves nothing.",
+          "x": 72.0
+        },
+        {
+          "baseline": 160.32,
+          "text": "Directly after the first picture. Text of the body that runs on so far that it fills the width of its lines",
+          "x": 72.0
+        },
+        {
+          "baseline": 175.44,
+          "text": "and shows that a picture with a place of its own takes no room between them and moves",
+          "x": 72.0
+        },
+        {
+          "baseline": 190.8,
+          "text": "nothing.",
+          "x": 72.0
+        },
+        {
+          "baseline": 214.8,
+          "text": "Text of the body that runs on so far that it fills the width of its lines and shows that a picture with",
+          "x": 72.0
+        },
+        {
+          "baseline": 230.16,
+          "text": "a place of its own takes no room between them and moves nothing. Text of the body that runs",
+          "x": 72.0
+        },
+        {
+          "baseline": 245.28,
+          "text": "on so far that it fills the width of its lines and shows that a picture with a place of its own takes",
+          "x": 72.0
+        },
+        {
+          "baseline": 260.4,
+          "text": "no room between them and moves nothing.",
+          "x": 72.0
+        },
+        {
+          "baseline": 289.68,
+          "text": "• An item before a picture.",
+          "x": 108.0
+        },
+        {
+          "baseline": 307.92,
+          "text": "• An item after it.",
+          "x": 108.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.12,
+          "text": "In a cell.",
+          "x": 78.24
+        },
+        {
+          "baseline": 87.12,
+          "text": "Beside",
+          "x": 228.24
+        },
+        {
+          "baseline": 103.2,
+          "text": "Below it in the cell.",
+          "x": 78.24
+        },
+        {
+          "baseline": 122.88,
+          "text": "After the table.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

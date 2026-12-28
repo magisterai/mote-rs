@@ -1,0 +1,46 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" }, margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) })
+
+PICTURE PLACES: a picture that states x and y stands at that place of its page and takes no room in the text.
+
+Text of the body that runs on so far that it fills the width of its lines and shows that a picture with a place of its own takes no room between them and moves nothing. 
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(400), y = pt(60) }, width = pt(60))
+
+Directly after the first picture. Text of the body that runs on so far that it fills the width of its lines and shows that a picture with a place of its own takes no room between them and moves nothing. 
+
+#image("../../cases/assets/evidence_stack.png", position = { x = pt(90), y = pt(120) }, width = pt(120), wrap = "behind")
+
+Text of the body that runs on so far that it fills the width of its lines and shows that a picture with a place of its own takes no room between them and moves nothing. Text of the body that runs on so far that it fills the width of its lines and shows that a picture with a place of its own takes no room between them and moves nothing. 
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(300), y = pt(300) }, width = pt(80), height = pt(60), border = { width = pt(4), color = "#cc3333" })
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(420), y = pt(300) }, width = pt(80), height = pt(40), rotation = 30)
+
+#image("../../cases/assets/evidence_stack.png", position = { x = pt(100), y = pt(300) }, width = pt(120), height = pt(80), content = { scale = 160, x = 10 })
+
+#image("../../cases/assets/evidence_stack.png", position = { x = pt(100), y = pt(420) }, width = pt(120), height = pt(80), crop = { left = 20, top = 30 })
+
+#image("../../cases/assets/evidence_stack.png", position = { x = pt(260), y = pt(420) })
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(-20), y = pt(700) }, width = pt(80))
+
+- An item before a picture.
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(500), y = pt(700) }, width = pt(40))
+
+- An item after it.
+
++++
+
+#table(width = pt(300))[
+  #row[
+    #cell[In a cell.
+
+#image("../../cases/assets/mote-logo.png", position = { x = pt(400), y = pt(80) }, width = pt(40))
+
+Below it in the cell.]
+    #cell[Beside]
+  ]
+]
+
+After the table.

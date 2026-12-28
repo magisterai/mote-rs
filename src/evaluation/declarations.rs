@@ -199,7 +199,9 @@ pub(super) fn normalize_table_group(
         .into_iter()
         .map(|(name, value)| {
             let value = match (group, name.as_str()) {
-                (TableGroup::Table, "width" | "indent" | "cell_spacing") => {
+                // A table may begin to the left of the text.
+                (TableGroup::Table, "indent") => signed_measure(value, span, &name)?,
+                (TableGroup::Table, "width" | "cell_spacing") => {
                     normalize_measure(value, span, &name)?
                 }
                 (TableGroup::Table, "layout") => {
