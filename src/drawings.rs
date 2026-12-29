@@ -60,6 +60,12 @@ pub(crate) fn picture_place(attributes: &Properties) -> Option<[f64; 2]> {
     Some([coordinate("x")?, coordinate("y")?])
 }
 
+/// Returns the points through which a normalized line leads from its start to its end, within its
+/// container. A line that is straight has two.
+pub fn line_course(attributes: &Properties) -> Vec<[f64; 2]> {
+    connectors::Connector::of(attributes).points()
+}
+
 /// Returns the width of the border of a picture in drawing units.
 pub(crate) fn border_width(attributes: &Properties) -> i64 {
     object(attributes, "border")

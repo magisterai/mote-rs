@@ -195,3 +195,30 @@ fn a_route_is_one_of_three() {
     .unwrap_err();
     assert!(error.message.contains("route"), "{}", error.message);
 }
+
+#[test]
+fn the_course_of_a_line_is_told_as_it_is_painted() {
+    let line = "#line(from = { x = pt(100), y = pt(100) }, to = { x = pt(300), y = pt(200) }, route = \"elbow\")";
+    let document = deck(line);
+    let elements = document.sections[0].content.iter();
+    let attributes = elements
+        .filter_map(|node| match node {
+            mote::model::Content::Element(element) => Some(&element.attributes),
+            mote::model::Content::Text(_) => None,
+        })
+        .next()
+        .unwrap();
+    let course = mote::layout::line_course(attributes);
+    let rounded = |point: &[f64; 2]| point.map(|length| (length * 10.0).round() / 10.0);
+    let course: Vec<_> = course.iter().map(rounded).collect();
+    assert_eq!(vec![course.clone()], courses(line));
+    assert_eq!(
+        course,
+        [
+            [100.0, 100.0],
+            [200.0, 100.0],
+            [200.0, 200.0],
+            [300.0, 200.0]
+        ]
+    );
+}

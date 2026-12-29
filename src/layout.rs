@@ -64,6 +64,7 @@ pub use painting::{
 mod placement;
 mod wrapping;
 
+pub use crate::drawings::line_course;
 pub use crate::math::typesetting::{Formula, FormulaGlyph, FormulaRule};
 use crate::{
     measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle, Spacing},
