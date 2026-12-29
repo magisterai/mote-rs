@@ -82,6 +82,9 @@ pub(crate) fn prepare(
     for paragraph in &mut paragraphs {
         paragraph.style.word_exact_baseline = true;
         flow_styles.apply_word_line_metrics(&mut paragraph.style.text);
+        if let Some(marker) = &mut paragraph.marker {
+            flow_styles.apply_word_line_metrics(&mut marker.style);
+        }
         paragraph.style.line_height = paragraph.style.line_spacing.height(&paragraph.style.text);
         for run in &mut paragraph.runs {
             flow_styles.apply_word_line_metrics(&mut run.style);

@@ -365,6 +365,7 @@ fn validate_named_argument(
                 _ => None,
             },
             List | OrderedList => match name {
+                "opening" | "ending" if kind == OrderedList => Some(ArgumentType::String),
                 "id" | "start" | "level" => Some(ArgumentType::NumberOrString),
                 "style" | "marker" | "format" => Some(ArgumentType::String),
                 "restart" | "tight" => Some(ArgumentType::Boolean),

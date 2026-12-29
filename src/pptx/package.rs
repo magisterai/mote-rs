@@ -215,6 +215,7 @@ pub(super) fn write(
                     "PPTX currently requires positioned slide objects".into(),
                 ));
             };
+            super::numbering::warn(element, &mut deck.warnings);
             // Every writer of an object takes the next shape identifier first.
             if !(element.kind == ElementKind::Box && element.children.is_empty()) {
                 timeline.record(next_shape, element);

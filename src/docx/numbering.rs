@@ -1,5 +1,11 @@
-use super::{Error, check_attributes, list_layout::ListLayout, values, xml};
-use crate::model::{Content, Element, ElementKind, Value};
+use super::{
+    Error, check_attributes, list_layout::ListLayout, run_properties::RunFormatting,
+    styles::Styles, values, xml,
+};
+use crate::{
+    model::{Content, Element, ElementKind, Value},
+    numbering::NumberSigns,
+};
 use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -60,10 +66,16 @@ impl ListBullet {
 }
 
 #[derive(PartialEq, Eq)]
+enum ListMarker {
+    Bullet(ListBullet),
+    Number(NumberSigns),
+}
+
+#[derive(PartialEq, Eq)]
 enum DefinitionKind {
     List {
         layout: ListLayout,
-        bullet: ListBullet,
+        marker: ListMarker,
     },
     Heading {
         separator: String,
@@ -111,9 +123,14 @@ impl Numbering {
         } else {
             NumberFormat::Bullet
         };
+        let marker = if format == NumberFormat::Bullet {
+            ListMarker::Bullet(bullet)
+        } else {
+            ListMarker::Number(NumberSigns::of(list))
+        };
         let definition = self.definition_identifier(NumberingDefinition {
             format,
-            kind: DefinitionKind::List { layout, bullet },
+            kind: DefinitionKind::List { layout, marker },
         });
         let identity = list
             .attributes
@@ -262,18 +279,19 @@ impl Numbering {
                 let format = definition.format.word_name();
                 let mut font = String::new();
                 let (label, properties) = match &definition.kind {
-                    DefinitionKind::List { layout, bullet } => {
+                    DefinitionKind::List { layout, marker } => {
                         let left = layout.left_at_level(level)?;
-                        let label = if definition.format == NumberFormat::Bullet {
-                            let (name, sign) = bullet.at_level(level);
-                            if let Some(name) = name {
-                                font = format!(
-                                    "<w:rPr><w:rFonts w:ascii=\"{name}\" w:hAnsi=\"{name}\" w:eastAsia=\"{name}\" w:cs=\"{name}\"/></w:rPr>"
-                                );
+                        let label = match marker {
+                            ListMarker::Bullet(bullet) => {
+                                let (name, sign) = bullet.at_level(level);
+                                if let Some(name) = name {
+                                    font = format!(
+                                        "<w:rPr><w:rFonts w:ascii=\"{name}\" w:hAnsi=\"{name}\" w:eastAsia=\"{name}\" w:cs=\"{name}\"/></w:rPr>"
+                                    );
+                                }
+                                sign
                             }
-                            sign
-                        } else {
-                            format!("%{}.", level + 1)
+                            ListMarker::Number(signs) => signs.about(&format!("%{}", level + 1)),
                         };
                         let properties = format!(
                             "{}<w:ind w:left=\"{left}\" w:hanging=\"{}\"/>",
@@ -318,33 +336,7 @@ fn ordered_start(list: &Element) -> Result<i64, Error> {
     if let Some(value) = list.attributes.get("start") {
         return positive_integer(value, "numbering start");
     }
-    let first_item = list.children.iter().find_map(|child| match child {
-        Content::Element(element) if element.kind == ElementKind::ListItem => Some(element),
-        _ => None,
-    });
-    let marker = first_item
-        .and_then(|item| item.attributes.get("marker"))
-        .map(Value::to_text)
-        .unwrap_or_default();
-    let mut marker = marker.trim();
-    for suffix in [" [ ]", " [x]", " [X]", "\t[ ]", "\t[x]", "\t[X]"] {
-        if let Some(prefix) = marker.strip_suffix(suffix) {
-            marker = prefix.trim_end();
-            break;
-        }
-    }
-    let Some(digits) = marker.strip_suffix('.') else {
-        return Ok(1);
-    };
-    if digits.is_empty() || !digits.bytes().all(|character| character.is_ascii_digit()) {
-        return Ok(1);
-    }
-    let Ok(start) = digits.parse::<i64>() else {
-        return Ok(1);
-    };
-    if start <= 0 {
-        return Ok(1);
-    }
+    let start = crate::numbering::start(list);
     positive_integer(&Value::Number(start as f64), "source list start")
 }
 
@@ -358,11 +350,33 @@ fn positive_integer(value: &Value, context: &str) -> Result<i64, Error> {
     Ok(number as i64)
 }
 
+/// The format of the paragraph mark of an item, in which Word draws its bullet or its number.
+pub(super) fn item_mark(
+    content: &[Content],
+    text: &RunFormatting,
+    styles: &Styles<'_>,
+) -> Result<RunFormatting, Error> {
+    let all = crate::numbering::formats_of_all(content)
+        .into_iter()
+        .try_fold(text.clone(), |formatting, element| {
+            formatting.for_element(element, styles)
+        })?;
+    let mut mark = text.clone();
+    mark.character_style = all.character_style;
+    for name in ["font", "size", "color", "bold", "italic"] {
+        match all.properties.get(name) {
+            Some(value) => mark.properties.insert(name.into(), value.clone()),
+            None => mark.properties.remove(name),
+        };
+    }
+    Ok(mark)
+}
+
 /// Word draws the marker of an item in the format of the paragraph mark.
 pub(super) fn marker_format(
-    formatting: &super::run_properties::RunFormatting,
-    styles: &super::styles::Styles<'_>,
-) -> Result<String, super::Error> {
+    formatting: &RunFormatting,
+    styles: &Styles<'_>,
+) -> Result<String, Error> {
     let format = formatting.write(styles)?;
     Ok(if format.is_empty() {
         format

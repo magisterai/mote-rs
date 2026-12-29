@@ -108,6 +108,7 @@ pub(crate) fn within_frame(
     for (index, paragraph) in paragraphs.iter().enumerate() {
         let mut style = paragraph.style.clone();
         let mut runs = paragraph.runs.clone();
+        let mut marker = paragraph.marker.clone();
         if matches!(frame, TextFrame::TableCell) {
             style.indent_left = 0.0;
             style.indent_right = 0.0;
@@ -133,7 +134,10 @@ pub(crate) fn within_frame(
         // they are.
         if shrinking != Shrinking::NONE {
             let sizes = runs.iter_mut().map(|run| &mut run.style.measurement);
-            for measurement in sizes.chain([&mut style.text.measurement]) {
+            let of_marker = marker
+                .iter_mut()
+                .map(|marker| &mut marker.style.measurement);
+            for measurement in sizes.chain(of_marker).chain([&mut style.text.measurement]) {
                 measurement.size_points = shrinking.size(measurement.size_points);
             }
             style.line_spacing = shrinking.line_spacing(style.line_spacing);
@@ -146,7 +150,8 @@ pub(crate) fn within_frame(
         output.push(DrawingParagraph {
             style,
             runs,
-            ..paragraph.clone()
+            marker,
+            task: paragraph.task,
         });
     }
     output
@@ -425,7 +430,10 @@ fn add_native_marker(
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<(), LayoutError> {
     let slide = paragraph.style.whole_point_baseline && !paragraph.style.word_exact_baseline;
-    let mut style = paragraph.style.text.clone();
+    let mut style = match &paragraph.marker {
+        Some(marker) if !slide => marker.style.clone(),
+        _ => paragraph.style.text.clone(),
+    };
     if slide
         && paragraph.task.is_none()
         && let Some(first) = paragraph.runs.iter().find(|run| !run.text.is_empty())

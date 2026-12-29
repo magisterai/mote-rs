@@ -787,7 +787,9 @@ fn append_evaluated_content(
 
 fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Bindings) -> Vec<Content> {
     let mut result = Vec::new();
+    // A list goes on with items of its kind whose numbers end alike.
     let mut current_list: Option<Element> = None;
+    let mut current_kind = None;
     for mut node in content {
         // Explicit containers have already validated their item-only bodies.
         match &mut node {
@@ -801,29 +803,24 @@ fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Binding
         }
         let list_kind = match &node {
             Content::Element(element) if element.kind == ElementKind::ListItem => {
-                let ordered = element
-                    .attributes
-                    .get("marker")
-                    .map(Value::to_text)
-                    .is_some_and(|marker| {
-                        marker.as_bytes().first().is_some_and(u8::is_ascii_digit)
-                    });
-                Some(if ordered {
+                let marker = crate::properties::text(&element.attributes, "marker");
+                let sign = crate::numbering::markdown_number(&marker).map(|(_, sign)| sign);
+                let kind = if marker.starts_with(|first: char| first.is_ascii_digit()) {
                     ElementKind::OrderedList
                 } else {
                     ElementKind::List
-                })
+                };
+                Some((kind, sign == Some(')')))
             }
             _ => None,
         };
-        if current_list
-            .as_ref()
-            .is_some_and(|list| Some(list.kind) != list_kind)
+        if current_kind != list_kind
             && let Some(list) = current_list.take()
         {
             result.push(Content::Element(list));
         }
-        if let Some(kind) = list_kind {
+        current_kind = list_kind;
+        if let Some((kind, _)) = list_kind {
             current_list
                 .get_or_insert_with(|| Element {
                     source_name: None,

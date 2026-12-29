@@ -363,7 +363,7 @@ fn content(
             ElementKind::List | ElementKind::OrderedList => {
                 allowed.extend(["format", "tight", "level", "indent", "spacing", "marker"]);
                 if element.kind == ElementKind::OrderedList {
-                    allowed.extend(["id", "start", "restart"]);
+                    allowed.extend(["id", "start", "restart", "opening", "ending"]);
                 }
             }
             ElementKind::Table => allowed.extend([

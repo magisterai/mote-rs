@@ -1,0 +1,137 @@
+{
+  "package_sha256": "f2a5d043541ee13ec47e6e462dd90c156b45713bf3471ee62aaea5ca41788381",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "The signs about the numbers of a list.",
+          "x": 72.0
+        },
+        {
+          "baseline": 104.88,
+          "text": "1. A full stop",
+          "x": 108.0
+        },
+        {
+          "baseline": 121.44,
+          "text": "2. Another",
+          "x": 108.0
+        },
+        {
+          "baseline": 138.0,
+          "text": "1) A parenthesis in Markdown",
+          "x": 108.0
+        },
+        {
+          "baseline": 154.56,
+          "text": "2) Another",
+          "x": 108.0
+        },
+        {
+          "baseline": 171.12,
+          "text": "1) A nested one",
+          "x": 126.0
+        },
+        {
+          "baseline": 187.68,
+          "text": "2) Another",
+          "x": 126.0
+        },
+        {
+          "baseline": 204.24,
+          "text": "3) The third",
+          "x": 108.0
+        },
+        {
+          "baseline": 220.8,
+          "text": "4) A list that begins with seven",
+          "x": 108.0
+        },
+        {
+          "baseline": 237.12,
+          "text": "5) Another",
+          "x": 108.0
+        },
+        {
+          "baseline": 253.68,
+          "text": "1) Decimal and a parenthesis",
+          "x": 108.0
+        },
+        {
+          "baseline": 270.24,
+          "text": "2) Another",
+          "x": 108.0
+        },
+        {
+          "baseline": 286.8,
+          "text": "(a) Letters between parentheses",
+          "x": 108.0
+        },
+        {
+          "baseline": 303.36,
+          "text": "(b) Another",
+          "x": 108.0
+        },
+        {
+          "baseline": 319.92,
+          "text": "(i) Roman numbers between parentheses",
+          "x": 126.0
+        },
+        {
+          "baseline": 336.48,
+          "text": "(ii) Another",
+          "x": 126.0
+        },
+        {
+          "baseline": 353.04,
+          "text": "(iii) A third, whose number is wider",
+          "x": 126.0
+        },
+        {
+          "baseline": 369.6,
+          "text": "1 A number without a sign",
+          "x": 90.0
+        },
+        {
+          "baseline": 386.16,
+          "text": "2 Another",
+          "x": 90.0
+        },
+        {
+          "baseline": 402.72,
+          "text": "[VIII]",
+          "x": 90.0
+        },
+        {
+          "baseline": 402.72,
+          "text": "Brackets, with a number wider than its room",
+          "x": 144.0
+        },
+        {
+          "baseline": 419.28,
+          "text": "[IX] Another",
+          "x": 90.0
+        },
+        {
+          "baseline": 435.84,
+          "text": "Step 1: W ords before the number",
+          "x": 84.0
+        },
+        {
+          "baseline": 452.4,
+          "text": "Step 2: Another, whose text is so long that it goes on over the end of the line, so that the",
+          "x": 84.0
+        },
+        {
+          "baseline": 466.8,
+          "text": "second line shows its indent",
+          "x": 126.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

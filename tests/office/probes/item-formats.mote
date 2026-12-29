@@ -1,0 +1,57 @@
+#document(default_font = "Arial", default_size = pt(11), page = { size = "letter" })
+
+A bullet and a number have the format that holds all the text of their item.
+
+- **Bold**
+- *Italic*
+- #span(size = pt(8), color = "#808080")[Small and grey]
+- #span(size = pt(18), color = "#C00000")[Large and red]
+- #span(size = pt(18))[Large] and then plain
+- **Bold** and then plain
+- #span(size = pt(8))[Small] and then plain
+- #span(font = "Times New Roman")[Another font]
+- #underline[Underlined]
+- #highlight(fill = "#FFFF00")[Highlighted]
+- #span(size = pt(8))[A small item of two lines, whose text is so long that it goes on over the end of the line, where the second line shows the height of the first, and so the place of the next item as well]
+- A plain item
+
+1. **Bold**
+2. *Italic*
+3. #span(size = pt(8), color = "#808080")[Small and grey]
+4. #span(size = pt(18), color = "#C00000")[Large and red]
+5. #span(size = pt(18))[Large] and then plain
+6. #strike[Struck]
+7. #span(font = "Times New Roman")[*Another font, inclined*]
+8. #underline[Underlined]
+9. [A link](https://example.com)
+10. A plain item
+
+#ordered_list[
+  #item[#paragraph[#span(size = pt(8), color = "#0070C0")[A small paragraph]] #paragraph[And another one]]
+  #item[#span(size = pt(14))[A larger item]
+    #list[#item[A plain one below it] #item[#strong[A bold one]]]
+  ]
+]
+
+#table[
+  #row[
+    #cell[
+      - #span(size = pt(8), color = "#808080")[Small in a cell]
+      - Plain in a cell
+    ]
+    #cell[
+      1. **Bold in a cell**
+      2. Plain in a cell
+    ]
+  ]
+]
+
+#shape(position = { x = pt(0), y = pt(440), width = pt(300), height = pt(130) }, border = { color = "#808080", width = pt(1) })[
+- **Bold in a shape**
+- #span(size = pt(8), color = "#C00000")[Small and red]
+- #span(size = pt(8))[Small] and then plain
+
+1. #span(size = pt(16))[Large]
+2. Plain
+3. #span(size = pt(8))[Small] and then plain
+]

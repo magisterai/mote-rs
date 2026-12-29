@@ -36,7 +36,7 @@ const PARAGRAPH: &[&str] = &[
     "tabs",
     "list",
 ];
-const LIST: &[&str] = &["marker", "start", "format", "checked"];
+const LIST: &[&str] = &["marker", "start", "format", "opening", "ending", "checked"];
 fn unknown(properties: &Properties, allowed: &[&str], path: &str, warnings: &mut BTreeSet<String>) {
     for name in properties
         .keys()

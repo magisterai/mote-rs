@@ -644,3 +644,35 @@ fn text_that_is_not_bold_says_so_where_the_style_of_powerpoint_is() {
         [0, 0]
     );
 }
+
+#[test]
+fn numbers_of_slides_are_of_a_kind_that_powerpoint_has() {
+    let written = |list: &str| {
+        let source = format!(
+            "#document(body = false)\n#box(position = {{ width = pt(300), height = pt(200) }})[\n{list}\n]"
+        );
+        let package = mote::pptx::emit_with_warnings(&mote::compile(&source).unwrap()).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(package.bytes)).unwrap();
+        let mut slide = String::new();
+        let mut part = archive.by_name("ppt/slides/slide1.xml").unwrap();
+        part.read_to_string(&mut slide).unwrap();
+        (slide, package.warnings)
+    };
+    for (list, kind) in [
+        ("1. One", "arabicPeriod"),
+        ("3) One", "arabicParenR\" startAt=\"3"),
+        ("#ordered_list(ending = \"\")[#item[One]]", "arabicPlain"),
+        (
+            "#ordered_list(format = \"lower_alpha\", opening = \"(\", ending = \")\")[#item[One]]",
+            "alphaLcParenBoth",
+        ),
+    ] {
+        let (slide, warnings) = written(list);
+        let number = format!("<a:buAutoNum type=\"{kind}\"/>");
+        assert!(slide.contains(&number), "{list}: {slide}");
+        assert!(warnings.is_empty(), "{warnings:?}");
+    }
+    let (slide, warnings) = written("#ordered_list(opening = \"[\", ending = \"]\")[#item[One]]");
+    assert!(slide.contains("<a:buAutoNum type=\"arabicPeriod\"/>"));
+    assert!(warnings.iter().any(|warning| warning.contains("[1]")));
+}

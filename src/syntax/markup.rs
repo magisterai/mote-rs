@@ -480,7 +480,9 @@ impl Parser<'_> {
         }
         let after_digits = line.trim_start_matches(|character: char| character.is_ascii_digit());
         if after_digits.len() != line.len()
-            && (after_digits.starts_with(". ") || after_digits.starts_with(".\t"))
+            && [". ", ".\t", ") ", ")\t"]
+                .iter()
+                .any(|sign| after_digits.starts_with(sign))
         {
             return Ok(None);
         }
@@ -566,7 +568,7 @@ impl Parser<'_> {
                 {
                     self.advance_character();
                 }
-                if self.peek_character() != Some('.') {
+                if !matches!(self.peek_character(), Some('.' | ')')) {
                     self.position = start;
                     return Ok(None);
                 }

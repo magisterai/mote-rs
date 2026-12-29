@@ -1,4 +1,7 @@
-use super::{Error, numbering, paragraph_properties, runs, styles::Styles, xml};
+use super::{
+    Error, numbering, paragraph_properties, run_properties::RunFormatting, runs, styles::Styles,
+    xml,
+};
 use crate::model::{Content, Properties};
 
 pub(super) fn write(
@@ -54,11 +57,19 @@ fn write_content(
     let is_empty = children
         .iter()
         .all(|child| matches!(child, Content::Text(text) if text.is_empty()));
+    let mark = match numbering_reference {
+        Some(_) => Some(numbering::item_mark(
+            children,
+            &resources.active_text,
+            styles,
+        )?),
+        None => is_empty.then(|| resources.active_text.clone()),
+    };
     let mut paragraph = opening(
         &attributes,
         styles,
         numbering_reference,
-        is_empty,
+        mark.as_ref(),
         resources,
     )?;
     if let Some(levels) = first {
@@ -96,7 +107,7 @@ pub(super) fn opening(
     attributes: &Properties,
     styles: &Styles<'_>,
     numbering_reference: Option<(usize, u8)>,
-    is_empty: bool,
+    mark: Option<&RunFormatting>,
     resources: &mut super::resources::Resources,
 ) -> Result<String, Error> {
     let mut attributes = attributes.clone();
@@ -119,8 +130,8 @@ pub(super) fn opening(
     if let Some((identifier, level)) = numbering_reference {
         properties.push(numbering::paragraph_reference(identifier, level));
     }
-    if numbering_reference.is_some() || is_empty {
-        properties.push(numbering::marker_format(&resources.active_text, styles)?);
+    if let Some(mark) = mark {
+        properties.push(numbering::marker_format(mark, styles)?);
     }
     styles.replace_tabs(&mut attributes, style.as_deref().unwrap_or("Normal"));
     paragraph_properties::collect(&attributes, &mut properties)?;

@@ -1,5 +1,5 @@
 //! The numbers and the bullets of lists.
-use crate::model::{Properties, Value};
+use crate::model::{Content, Element, ElementKind, Properties, Value};
 
 /// The bullets of the levels of a list in a document, which repeat, as in Word.
 const BY_LEVEL: [&str; 3] = ["•", "o", "▪"];
@@ -19,9 +19,88 @@ pub(crate) fn bullet(item: &Properties, list: &Properties) -> Option<String> {
 }
 
 fn is_markdown(marker: &str) -> bool {
-    let is_number =
-        |digits: &str| !digits.is_empty() && digits.bytes().all(|digit| digit.is_ascii_digit());
-    matches!(marker, "" | "-" | "+" | "*") || marker.strip_suffix('.').is_some_and(is_number)
+    matches!(marker, "" | "-" | "+" | "*") || markdown_number(marker).is_some()
+}
+
+/// The number of a Markdown marker, and the sign that ends it.
+pub(crate) fn markdown_number(marker: &str) -> Option<(u64, char)> {
+    let marker = without_task(marker);
+    let sign = marker.chars().last().filter(|sign| ".)".contains(*sign))?;
+    let digits = &marker[..marker.len() - sign.len_utf8()];
+    let is_number = digits.bytes().all(|digit| digit.is_ascii_digit());
+    Some((digits.parse().ok().filter(|_| is_number)?, sign))
+}
+
+/// What the Markdown marker of the first item of a list states.
+fn first_number(list: &Element) -> Option<(u64, char)> {
+    let first = list.children.iter().find_map(|child| match child {
+        Content::Element(item) if item.kind == ElementKind::ListItem => Some(item),
+        _ => None,
+    })?;
+    markdown_number(&crate::properties::text(&first.attributes, "marker"))
+}
+
+/// The number with which a list begins.
+pub(crate) fn start(list: &Element) -> u64 {
+    crate::properties::number(&list.attributes, "start")
+        .map(|start| start as u64)
+        .or_else(|| first_number(list).map(|(number, _)| number))
+        .filter(|start| *start > 0)
+        .unwrap_or(1)
+}
+
+/// The elements that each give a format to the whole text of an item, from the outermost.
+/// Its bullet or its number has that format in Office, but for lines and grounds.
+pub(crate) fn formats_of_all(mut children: &[Content]) -> Vec<&Element> {
+    let mut formats = Vec::new();
+    loop {
+        let mut contents = children.iter().filter(|child| match child {
+            Content::Text(text) => !text.trim().is_empty(),
+            Content::Element(element) => match element.kind {
+                ElementKind::List | ElementKind::OrderedList | ElementKind::Label => false,
+                ElementKind::Bookmark => !element.children.is_empty(),
+                _ => true,
+            },
+        });
+        let (Some(Content::Element(only)), None) = (contents.next(), contents.next()) else {
+            return formats;
+        };
+        match only.kind {
+            ElementKind::Span | ElementKind::Strong | ElementKind::Emphasis => formats.push(only),
+            ElementKind::Paragraph
+            | ElementKind::Underline
+            | ElementKind::Strike
+            | ElementKind::Highlight
+            | ElementKind::SmallCaps => {}
+            _ => return formats,
+        }
+        children = &only.children;
+    }
+}
+
+/// The signs about the numbers of a list.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) struct NumberSigns {
+    pub opening: String,
+    pub ending: String,
+}
+
+impl NumberSigns {
+    /// The signs that a list states, or else that of its first Markdown item, or a full stop.
+    pub fn of(list: &Element) -> Self {
+        let of_markdown = || first_number(list).map_or('.', |(_, sign)| sign).into();
+        Self {
+            opening: crate::properties::text(&list.attributes, "opening"),
+            ending: list
+                .attributes
+                .get("ending")
+                .map_or_else(of_markdown, Value::to_text),
+        }
+    }
+
+    pub fn about(&self, number: &str) -> String {
+        format!("{}{number}{}", self.opening, self.ending)
+    }
 }
 
 /// The marker of a Markdown item without the box of its task.

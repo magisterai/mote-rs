@@ -5,7 +5,8 @@ use super::{
 };
 use crate::{
     measurement::{FontVariant, TextMeasurer},
-    model::{Content, Element, ElementKind, Properties, Value},
+    model::{Element, Properties, Value},
+    numbering::NumberSigns,
 };
 use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
 
@@ -68,6 +69,7 @@ type CounterInstance = Rc<RefCell<BTreeMap<usize, u64>>>;
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct ListKey {
     format: String,
+    signs: NumberSigns,
     identity: String,
     geometry: [i64; 4],
 }
@@ -106,6 +108,7 @@ impl ListCursor {
         let format = text_or(&list.attributes, "format", "decimal");
         let key = ListKey {
             format,
+            signs: NumberSigns::of(list),
             identity: if identity.is_empty() {
                 format!("level:{level}")
             } else {
@@ -119,21 +122,10 @@ impl ListCursor {
             ]
             .map(|value| (value * 20.0).round() as i64),
         };
-        let source_start = list
-            .children
-            .iter()
-            .find_map(|child| match child {
-                Content::Element(item) if item.kind == ElementKind::ListItem => Some(
-                    source_marker_start(&values::text(&item.attributes, "marker")),
-                ),
-                _ => None,
-            })
-            .flatten()
-            .unwrap_or(1);
         Self {
             key,
             level,
-            start: integer(&list.attributes, "start", source_start),
+            start: crate::numbering::start(list),
             restart,
             instance: None,
         }
@@ -163,28 +155,11 @@ impl ListCursor {
                 .ok_or(LayoutError::InvalidGeometry("list counter overflow"))?,
         );
         instance.retain(|candidate, _| *candidate <= level);
-        Ok(crate::numbering::format_counter(number, &self.key.format)
-            .map_err(super::LayoutError::InvalidGeometry)?
-            + ".")
+        let number = crate::numbering::format_counter(number, &self.key.format)
+            .map_err(LayoutError::InvalidGeometry)?;
+        Ok(self.key.signs.about(&number))
     }
 }
-fn source_marker_start(marker: &str) -> Option<u64> {
-    let mut marker = marker.trim();
-    for suffix in ["[ ]", "[x]", "[X]"] {
-        if let Some(prefix) = marker.strip_suffix(suffix)
-            && prefix.ends_with([' ', '\t'])
-        {
-            marker = prefix.trim();
-            break;
-        }
-    }
-    let digits = marker.strip_suffix('.')?;
-    if digits.is_empty() || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
-        return None;
-    }
-    digits.parse::<u64>().ok().filter(|number| *number > 0)
-}
-
 /// Sets a bullet as Office does. Where the font of Office is missing, another one that has
 /// the sign is taken, at the line height of the former.
 pub(super) fn set_bullet(

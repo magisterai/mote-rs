@@ -191,13 +191,7 @@ fn properties(paragraph: &DrawingParagraph) -> Result<String, Error> {
         if paragraph.task.is_some() {
             children.push_str("<a:buNone/>");
         } else if marker.ordered {
-            let format = match marker.format.as_str() {
-                "lower_alpha" => "alphaLcPeriod",
-                "upper_alpha" => "alphaUcPeriod",
-                "lower_roman" => "romanLcPeriod",
-                "upper_roman" => "romanUcPeriod",
-                _ => "arabicPeriod",
-            };
+            let format = super::numbering::automatic(&marker.format, &marker.signs);
             let start = if marker.number > 1 {
                 format!(" startAt=\"{}\"", marker.number)
             } else {

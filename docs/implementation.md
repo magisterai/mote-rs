@@ -246,7 +246,7 @@ Lists support explicit `list`, `ordered_list`, and `item` calls, a positive
 bodies and `blockquote` bodies normalize ordinary text into paragraphs. List
 bodies accept only items and separating whitespace. Markdown items retain their
 markers and direct content, including indented continuations and nested lists.
-Adjacent items are grouped by kind during block-content normalization. Source
+Adjacent items are grouped by kind and by the sign after their number during block-content normalization. Source
 indentation determines Markdown parentage and is not a physical length.
 Direct Markdown items in an explicit list body are limited to flat items; nested
 content uses an explicit item body or a nested list container.
@@ -464,7 +464,7 @@ sequence identity determine reuse. List/item indentation, tight spacing, explici
 after-spacing, nested lists and empty items are supported. Item left indentation
 is absolute. Item paragraphs flatten into one paragraph and nested lists follow
 its text; independent paragraph formatting remains deferred.
-Ordered lists preserve all five numeric formats, explicit starts and starts from
+Ordered lists preserve all five numeric formats, the signs about a number, explicit starts and starts from
 source markers. Named instances continue by default; unnamed instances restart
 by default. Explicit restart replaces subsequent continuation, while a later start
 on a continued sequence is ignored. No new dependency is needed for list output.

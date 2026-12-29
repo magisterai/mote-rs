@@ -347,6 +347,24 @@ impl<'document> LayoutStyleResolver<'document> {
         self.apply_run(&mut style, &element.attributes);
         style
     }
+    /// The style of the bullet or the number before a text.
+    pub(crate) fn list_marker(
+        &self,
+        content: &[crate::model::Content],
+        text: &TextStyle,
+    ) -> TextStyle {
+        let all = crate::numbering::formats_of_all(content)
+            .into_iter()
+            .fold(text.clone(), |style, element| self.inline(element, &style));
+        TextStyle {
+            measurement: all.measurement,
+            color: all.color,
+            implicit_size: all.implicit_size,
+            word_line_height: all.word_line_height,
+            word_line_descent: all.word_line_descent,
+            ..text.clone()
+        }
+    }
     fn find_declaration(&self, name: &str) -> Option<&StyleDeclaration> {
         self.document
             .find_style(name)

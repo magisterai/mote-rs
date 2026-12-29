@@ -224,25 +224,33 @@
     },
     {
       "example": "lists/11",
-      "model": "empty-item"
+      "model": "number-signs"
     },
     {
       "example": "lists/12",
+      "model": "item-looks"
+    },
+    {
+      "example": "lists/13",
+      "model": "empty-item"
+    },
+    {
+      "example": "lists/14",
       "invalid": "A list body accepts only items and separating whitespace.",
       "diagnostic": "list bodies accept only items"
     },
     {
-      "example": "lists/13",
+      "example": "lists/15",
       "invalid": "A nested list must belong to an item.",
       "diagnostic": "list bodies accept only items"
     },
     {
-      "example": "lists/14",
+      "example": "lists/16",
       "invalid": "An explicit list starting number must be positive.",
       "diagnostic": "list start must be a positive integer"
     },
     {
-      "example": "lists/15",
+      "example": "lists/17",
       "invalid": "A list block cannot be placed inside a paragraph body.",
       "diagnostic": "inline content cannot contain a block element"
     },
@@ -14321,6 +14329,228 @@
                         }
                       ],
                       "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "list_item"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "number-signs": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "ending": ")",
+            "format": "lower_alpha",
+            "opening": "("
+          },
+          "category": "block",
+          "children": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Read the report."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Check the totals."
+                    }
+                  ],
+                  "kind": "paragraph"
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "ordered_list"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "ending": ")",
+                "format": "lower_alpha",
+                "opening": "("
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Read the report."
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "list_item"
+                },
+                {
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "block",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Check the totals."
+                        }
+                      ],
+                      "kind": "paragraph"
+                    }
+                  ],
+                  "kind": "list_item"
+                }
+              ],
+              "kind": "ordered_list"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "item-looks": {
+      "columns": {},
+      "content": [
+        {
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Read the report."
+                    }
+                  ],
+                  "kind": "strong"
+                }
+              ],
+              "kind": "list_item"
+            },
+            {
+              "attributes": {
+                "marker": "-"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "Check"
+                    }
+                  ],
+                  "kind": "strong"
+                },
+                {
+                  "kind": "text",
+                  "text": " the totals."
+                }
+              ],
+              "kind": "list_item"
+            }
+          ],
+          "kind": "list"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "marker": "-"
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "inline",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Read the report."
+                        }
+                      ],
+                      "kind": "strong"
+                    }
+                  ],
+                  "kind": "list_item"
+                },
+                {
+                  "attributes": {
+                    "marker": "-"
+                  },
+                  "category": "block",
+                  "children": [
+                    {
+                      "category": "inline",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "text": "Check"
+                        }
+                      ],
+                      "kind": "strong"
+                    },
+                    {
+                      "kind": "text",
+                      "text": " the totals."
                     }
                   ],
                   "kind": "list_item"

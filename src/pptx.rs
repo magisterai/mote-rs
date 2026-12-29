@@ -4,6 +4,7 @@ mod charts;
 mod fonts;
 mod groups;
 mod notes;
+mod numbering;
 mod package;
 mod pictures;
 mod shapes;

@@ -1,0 +1,42 @@
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = pt(20), y = pt(20), width = pt(440), height = pt(480) }, text = { font = "Arial", size = pt(18) })[
+1. A full stop
+2. Another
+
+1) A parenthesis in Markdown
+2) Another
+
+7) A list that begins with seven
+8) Another
+
+#ordered_list(ending = "")[
+  #item[A number without a sign]
+  #item[Another]
+]
+
+#ordered_list(opening = "(", ending = ")")[
+  #item[Decimal between parentheses]
+  #item[Another]
+]
+]
+
+#box(position = { x = pt(480), y = pt(20), width = pt(440), height = pt(480) }, text = { font = "Aptos", size = pt(16) })[
+#ordered_list(format = "lower_alpha", ending = ")")[
+  #item[Letters]
+  #item[Another]
+]
+#ordered_list(format = "upper_alpha", opening = "(", ending = ")")[
+  #item[Capital letters]
+  #item[Another]
+]
+#ordered_list(format = "lower_roman", opening = "(", ending = ")")[
+  #item[Roman numbers]
+  #item[Another]
+  #item[A third]
+]
+#ordered_list(format = "upper_roman", ending = ")")[
+  #item[Capital Roman numbers]
+  #item[Another]
+]
+]

@@ -1,0 +1,107 @@
+{
+  "package_sha256": "21c6899fb384ce3ce3157243b86ab293d76721ee70d78990ce7cabd6bc29cd34",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 35.04,
+          "text": "a) Letters",
+          "x": 506.0
+        },
+        {
+          "baseline": 36.96,
+          "text": "1.A full stop",
+          "x": 20.0
+        },
+        {
+          "baseline": 54.0,
+          "text": "b) Another",
+          "x": 506.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "2.Another",
+          "x": 20.0
+        },
+        {
+          "baseline": 72.96,
+          "text": "(A)Capital letters",
+          "x": 480.0
+        },
+        {
+          "baseline": 79.92,
+          "text": "1)A parenthesis in Markdown",
+          "x": 20.0
+        },
+        {
+          "baseline": 91.92,
+          "text": "(B)Another",
+          "x": 480.0
+        },
+        {
+          "baseline": 102.0,
+          "text": "2)Another",
+          "x": 20.0
+        },
+        {
+          "baseline": 112.08,
+          "text": "(i) Roman numbers",
+          "x": 506.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "3)A list that begins with seven",
+          "x": 20.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "(ii)Another",
+          "x": 480.0
+        },
+        {
+          "baseline": 144.96,
+          "text": "4)Another",
+          "x": 20.0
+        },
+        {
+          "baseline": 150.0,
+          "text": "(iii)A third",
+          "x": 480.0
+        },
+        {
+          "baseline": 166.08,
+          "text": "1 A number without a sign",
+          "x": 20.0
+        },
+        {
+          "baseline": 168.96,
+          "text": "I) Capital Roman numbers",
+          "x": 506.0
+        },
+        {
+          "baseline": 187.92,
+          "text": "2 Another",
+          "x": 20.0
+        },
+        {
+          "baseline": 187.92,
+          "text": "II) Another",
+          "x": 506.0
+        },
+        {
+          "baseline": 210.0,
+          "text": "(1)Decimal between parentheses",
+          "x": 20.0
+        },
+        {
+          "baseline": 230.88,
+          "text": "(2)Another",
+          "x": 20.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

@@ -8,6 +8,7 @@ use crate::{
     },
     measurement::FontVariant,
     model::{Content, Element, ElementKind, Properties, Value},
+    numbering::NumberSigns,
     presentation::{font_name, text::TextDefaults},
     xml::OrderedChildren,
 };
@@ -43,9 +44,22 @@ pub(super) struct WrittenText {
     pub drop: f64,
 }
 
-/// The lists that the paragraphs of an object continue, by their level, each with
-/// its bullet.
-type Lists = std::collections::BTreeMap<usize, (String, usize)>;
+/// The lists that the paragraphs of an object continue, by their level.
+type Lists = std::collections::BTreeMap<usize, OpenList>;
+
+struct OpenList {
+    look: Look,
+    /// The number of the item that would go on with it.
+    next: u64,
+    numbering: usize,
+}
+
+/// What the items of one list have in common.
+#[derive(PartialEq)]
+enum Look {
+    Bullet(String),
+    Number(String, NumberSigns),
+}
 
 impl Writer<'_, '_> {
     pub(super) fn text(
@@ -185,11 +199,18 @@ impl Writer<'_, '_> {
     ) -> Result<usize, Error> {
         let level = marker.level.min(8);
         lists.retain(|other, _| *other <= level);
-        if let Some((bullet, numbering)) = lists.get(&level)
-            && marker.number != 1
-            && (marker.ordered || *bullet == marker.text)
+        let look = if marker.ordered {
+            Look::Number(marker.format.clone(), marker.signs.clone())
+        } else {
+            Look::Bullet(marker.text.clone())
+        };
+        let next = marker.number + 1;
+        if let Some(list) = lists.get_mut(&level)
+            && list.look == look
+            && list.next == marker.number
         {
-            return Ok(*numbering);
+            list.next = next;
+            return Ok(list.numbering);
         }
         let list = Element {
             kind: if marker.ordered {
@@ -200,6 +221,11 @@ impl Writer<'_, '_> {
             attributes: Properties::from([
                 ("format".into(), Value::String(marker.format.clone())),
                 ("start".into(), Value::Number(marker.number.max(1) as f64)),
+                (
+                    "opening".into(),
+                    Value::String(marker.signs.opening.clone()),
+                ),
+                ("ending".into(), Value::String(marker.signs.ending.clone())),
             ]),
             ..crate::presentation::pages::blank(Vec::new())
         };
@@ -220,7 +246,14 @@ impl Writer<'_, '_> {
             .state
             .numbering
             .for_list(&list, bullet, layout, level as u8)?;
-        lists.insert(level, (marker.text.clone(), numbering));
+        lists.insert(
+            level,
+            OpenList {
+                look,
+                next,
+                numbering,
+            },
+        );
         Ok(numbering)
     }
 

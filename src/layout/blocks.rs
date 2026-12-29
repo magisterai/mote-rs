@@ -560,6 +560,7 @@ impl BlockBuilder<'_, '_, '_> {
                     crate::numbering::bullet(&item.attributes, &list.attributes)
                         .unwrap_or_else(|| crate::numbering::bullet_of_level(item_level).into())
                 };
+                let marker_look = self.styles.list_marker(&element.children, &style.text);
                 let text = if task {
                     None
                 } else {
@@ -568,6 +569,7 @@ impl BlockBuilder<'_, '_, '_> {
                     marker_style.indent_left = 0.0;
                     marker_style.indent_right = 0.0;
                     marker_style.first_line = 0.0;
+                    marker_style.text = marker_look.clone();
                     if !ordered {
                         marker_text = super::lists::set_bullet(
                             &mut marker_style.text,
@@ -600,18 +602,20 @@ impl BlockBuilder<'_, '_, '_> {
                     style.first_line = item_start(&style.tab_stops, marker_end, style.indent_left)
                         - style.indent_left;
                 }
-                let font_size = if style.text.measurement.size_points > 0.0 {
-                    style.text.measurement.size_points
+                let font_size = if marker_look.measurement.size_points > 0.0 {
+                    marker_look.measurement.size_points
                 } else {
                     11.0
                 };
-                let color = style.text.color.clone();
+                let color = marker_look.color.clone();
                 if unit_index == 0
                     && let Some(line) = &text
                     && let Some(marker) = line.fragments.first()
-                    && marker.style.word_line_height > style.text.word_line_height
+                    && runs
+                        .iter()
+                        .any(|run| run.style.word_ascent() < marker.style.word_ascent())
                 {
-                    // The bullet shares in the height of the first line in Word.
+                    // A bullet or a number shares in the height of the first line in Word.
                     let mut room = TextRun::new(" ", marker.style.clone());
                     room.fixed_advance = Some(0.0);
                     room.preserve_space = true;

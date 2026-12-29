@@ -289,3 +289,53 @@ fn a_numbered_heading_keeps_the_indent_of_its_style() {
     assert!(!parts["word/numbering.xml"].contains("<w:ind "));
     assert!(!parts["word/document.xml"].contains("<w:ind "));
 }
+
+#[test]
+fn numbers_have_the_signs_of_their_list() {
+    for (source, label) in [
+        ("1. One", "%1."),
+        ("1) One", "%1)"),
+        ("#ordered_list(ending = \")\")[#item[One]]", "%1)"),
+        ("#ordered_list(ending = \"\")[#item[One]]", "%1"),
+        (
+            "#ordered_list(opening = \"(\", ending = \")\")[#item[One]]",
+            "(%1)",
+        ),
+        ("#ordered_list(ending = \".\")[\n1) One\n]", "%1."),
+    ] {
+        let numbering = &support::package(source)["word/numbering.xml"];
+        let label = format!("<w:lvlText w:val=\"{label}\"/>");
+        assert!(numbering.contains(&label), "{source}: {numbering}");
+    }
+}
+
+#[test]
+fn a_mark_has_the_format_of_the_whole_text_of_its_item() {
+    let marks = |source: &str| -> Vec<Vec<String>> {
+        let document = &support::package(source)["word/document.xml"];
+        let document = roxmltree::Document::parse(document).unwrap();
+        let named = |node: roxmltree::Node<'_, '_>, name| node.has_tag_name((WORD_NAMESPACE, name));
+        document
+            .descendants()
+            .filter(|node| named(*node, "pPr"))
+            .filter(|node| node.children().any(|child| named(child, "numPr")))
+            .map(|node| {
+                let mark = node.children().find(|child| named(*child, "rPr"));
+                mark.into_iter()
+                    .flat_map(|mark| mark.children())
+                    .map(|child| child.tag_name().name().to_owned())
+                    .collect()
+            })
+            .collect()
+    };
+    let source = concat!(
+        "- **All**\n- **Part** only\n",
+        "- #underline[#span(color = \"#ff0000\")[Red]]\n- [**Link**](https://example.com)\n",
+    );
+    assert_eq!(
+        marks(source),
+        [vec!["b", "bCs"], vec![], vec!["color"], vec![]]
+    );
+    let source = "#list[#item[#paragraph[*First*] #paragraph[Second]]]";
+    assert_eq!(marks(source), [Vec::<String>::new()]);
+}

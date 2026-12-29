@@ -5,6 +5,7 @@ use crate::{
     },
     measurement::FontVariant,
     model::{Content, Element, ElementKind, Properties, Unit, Value},
+    numbering::NumberSigns,
     properties::{self, object, text},
 };
 
@@ -21,7 +22,10 @@ pub(crate) struct DrawingListMarker {
     pub ordered: bool,
     pub number: u64,
     pub format: String,
+    pub signs: NumberSigns,
     pub text: String,
+    /// Its look in Word. PowerPoint gives it that of the first word.
+    pub style: TextStyle,
 }
 pub(crate) fn paragraph_defaults(attributes: &Properties) -> Properties {
     let mut result = object(attributes, "paragraph").cloned().unwrap_or_default();
@@ -164,6 +168,7 @@ fn paragraph(
         style.text = styles.inline(span, &style.text);
         style.line_height = style.line_spacing.height(&style.text);
     }
+    // The smallest text bears on the lines of a slide. Word measures each line by what it holds.
     let smallest = runs
         .iter()
         .filter(|run| !run.text.is_empty() && run.style.measurement.size_points > 0.0)
@@ -175,6 +180,7 @@ fn paragraph(
                 .total_cmp(&second.style.measurement.size_points)
         });
     if let Some(run) = smallest
+        && !styles.shape_of_document
         && run.style.measurement.size_points < style.text.measurement.size_points
     {
         style.text = run.style.clone();
@@ -407,9 +413,9 @@ fn resolve_list(
     styles: &LayoutStyleResolver<'_>,
 ) -> Vec<DrawingParagraph> {
     let ordered = element.kind == ElementKind::OrderedList;
-    let start = properties::number(&element.attributes, "start").unwrap_or(1.0) as u64;
     let format = text(&element.attributes, "format");
-    let mut number = start;
+    let signs = NumberSigns::of(element);
+    let mut number = crate::numbering::start(element);
     let mut output = Vec::new();
     for child in &element.children {
         let Content::Element(item) = child else {
@@ -481,10 +487,9 @@ fn resolve_list(
             paragraph.style.spacing_after = ListGeometry::default().after;
         }
         let marker = if ordered {
-            format!(
-                "{}.",
-                crate::numbering::format_counter(number, &format)
-                    .unwrap_or_else(|_| number.to_string())
+            signs.about(
+                &crate::numbering::format_counter(number, &format)
+                    .unwrap_or_else(|_| number.to_string()),
             )
         } else {
             let level = if styles.shape_of_document { level } else { 0 };
@@ -496,7 +501,9 @@ fn resolve_list(
             ordered,
             number,
             format: format.clone(),
+            signs: signs.clone(),
             text: marker,
+            style: styles.list_marker(&children, &paragraph.style.text),
         });
         if item.attributes.contains_key("checked") {
             paragraph.task = Some(properties::boolean(&item.attributes, "checked"));

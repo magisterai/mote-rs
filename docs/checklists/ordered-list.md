@@ -21,6 +21,8 @@ style resolution and output remain separate.
 - [x] `restart`: restart or continue the sequence, with defined omission rules.
 - [x] `format`: `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, or
   `upper_roman`; retain `bullet` without changing the ordered container kind.
+- [x] `opening` and `ending`: text before and after each number; an omitted ending
+  is that of the first Markdown item, or a full stop.
 - [x] `level`: positive base nesting level.
 - [x] `tight`: request zero after-spacing.
 - [x] `indent.left`, `indent.hanging`, and `indent.level`: lengths for list
@@ -40,7 +42,7 @@ The formatting chapter defines sequence intent and layout values. A list-level
 `start` differs from a source item marker; the current model retains
 Markdown markers without synthesizing `start`.
 
-Arbitrary ordered marker templates, custom marker font/alignment controls, and
+Custom marker font/alignment controls and
 additional numbering formats are outside this scope. Presentation container
 text/list defaults belong to the [box checklist](box.md).
 Continuation support must be stated separately for each output and layout mode.

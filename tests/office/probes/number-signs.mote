@@ -1,0 +1,46 @@
+#document(default_font = "Arial", default_size = pt(11), page = { size = "letter" })
+
+The signs about the numbers of a list.
+
+1. A full stop
+2. Another
+
+1) A parenthesis in Markdown
+2) Another
+   1) A nested one
+   2) Another
+3) The third
+
+7) A list that begins with seven
+8) Another
+
+#ordered_list(ending = ")")[
+  #item[Decimal and a parenthesis]
+  #item[Another]
+]
+
+#ordered_list(format = "lower_alpha", opening = "(", ending = ")")[
+  #item[Letters between parentheses]
+  #item[Another
+    #ordered_list(format = "lower_roman", opening = "(", ending = ")")[
+      #item[Roman numbers between parentheses]
+      #item[Another]
+      #item[A third, whose number is wider]
+    ]
+  ]
+]
+
+#ordered_list(ending = "")[
+  #item[A number without a sign]
+  #item[Another]
+]
+
+#ordered_list(format = "upper_roman", opening = "[", ending = "]", start = 8)[
+  #item[Brackets, with a number wider than its room]
+  #item[Another]
+]
+
+#ordered_list(opening = "Step ", ending = ":", indent = { left = pt(54), hanging = pt(42) })[
+  #item[Words before the number]
+  #item[Another, whose text is so long that it goes on over the end of the line, so that the second line shows its indent]
+]

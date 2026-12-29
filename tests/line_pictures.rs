@@ -48,4 +48,6 @@ fn a_list_has_the_bullet_that_it_or_its_item_states() {
     let source = "#list(marker = \"–\")[\n#item[One]\n#item(marker = \"»\")[Two]\n#item(marker = \"-\")[Three]\n]";
     assert_eq!(markers(source), ["–", "»", "–"]);
     assert_eq!(markers("- One\n- Two\n"), ["•", "•"]);
+    // Another sign after the number begins another list.
+    assert_eq!(markers("1. One\n2) Two\n3) Three\n"), ["1.", "2)", "3)"]);
 }

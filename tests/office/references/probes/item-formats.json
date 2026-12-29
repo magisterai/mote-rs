@@ -1,0 +1,207 @@
+{
+  "package_sha256": "999521e4e97eb322a4f14e62652402b135d6790d4c9dc55c0c3e42c54fac0848",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "A bullet and a number have the format that holds all the text of their item.",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.6,
+          "text": "• Bold",
+          "x": 108.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "• Italic",
+          "x": 108.0
+        },
+        {
+          "baseline": 137.28,
+          "text": "• Small and grey",
+          "x": 108.0
+        },
+        {
+          "baseline": 160.56,
+          "text": "• Large and red",
+          "x": 108.0
+        },
+        {
+          "baseline": 186.24,
+          "text": "• Large and then plain",
+          "x": 108.0
+        },
+        {
+          "baseline": 206.16,
+          "text": "• Bold and then plain",
+          "x": 108.0
+        },
+        {
+          "baseline": 223.44,
+          "text": "• Small and then plain",
+          "x": 108.0
+        },
+        {
+          "baseline": 240.72,
+          "text": "• Another font",
+          "x": 108.0
+        },
+        {
+          "baseline": 258.0,
+          "text": "• Underlined",
+          "x": 108.0
+        },
+        {
+          "baseline": 275.28,
+          "text": "• Highlighted",
+          "x": 108.0
+        },
+        {
+          "baseline": 289.68,
+          "text": "• A small item of two lines, whose text is so long that it goes on over the end of the line, where the second line shows the",
+          "x": 108.0
+        },
+        {
+          "baseline": 300.0,
+          "text": "height of the first, and so the place of the next item as well",
+          "x": 108.0
+        },
+        {
+          "baseline": 316.32,
+          "text": "• A plain item",
+          "x": 108.0
+        },
+        {
+          "baseline": 332.88,
+          "text": "1. Bold",
+          "x": 108.0
+        },
+        {
+          "baseline": 349.44,
+          "text": "2. Italic",
+          "x": 108.0
+        },
+        {
+          "baseline": 363.12,
+          "text": "3. Small and grey",
+          "x": 108.0
+        },
+        {
+          "baseline": 385.2,
+          "text": "4. Large and red",
+          "x": 108.0
+        },
+        {
+          "baseline": 411.12,
+          "text": "5. Large and then plain",
+          "x": 108.0
+        },
+        {
+          "baseline": 430.08,
+          "text": "6. Struck",
+          "x": 108.0
+        },
+        {
+          "baseline": 446.64,
+          "text": "7. Another font, inclined",
+          "x": 108.0
+        },
+        {
+          "baseline": 451.44,
+          "text": "• Bold in a shape",
+          "x": 36.48
+        },
+        {
+          "baseline": 463.2,
+          "text": "8. Underlined",
+          "x": 108.0
+        },
+        {
+          "baseline": 465.84,
+          "text": "• Small and red",
+          "x": 36.48
+        },
+        {
+          "baseline": 479.76,
+          "text": "9. A link",
+          "x": 108.0
+        },
+        {
+          "baseline": 481.92,
+          "text": "• Small and then plain",
+          "x": 36.48
+        },
+        {
+          "baseline": 496.32,
+          "text": "10. A plain item",
+          "x": 108.0
+        },
+        {
+          "baseline": 503.28,
+          "text": "1. Large",
+          "x": 36.48
+        },
+        {
+          "baseline": 512.88,
+          "text": "1. A small paragraph",
+          "x": 108.0
+        },
+        {
+          "baseline": 521.76,
+          "text": "2. Plain",
+          "x": 36.48
+        },
+        {
+          "baseline": 538.32,
+          "text": "3. Small and then plain",
+          "x": 36.48
+        },
+        {
+          "baseline": 540.72,
+          "text": "And another one",
+          "x": 108.0
+        },
+        {
+          "baseline": 560.16,
+          "text": "2. A larger item",
+          "x": 108.0
+        },
+        {
+          "baseline": 577.92,
+          "text": "o A plain one below it",
+          "x": 108.0
+        },
+        {
+          "baseline": 594.48,
+          "text": "o A bold one",
+          "x": 108.0
+        },
+        {
+          "baseline": 613.2,
+          "text": "• Small in a cell",
+          "x": 114.24
+        },
+        {
+          "baseline": 615.36,
+          "text": "1. Bold in a cell",
+          "x": 227.04
+        },
+        {
+          "baseline": 629.28,
+          "text": "• Plain in a cell",
+          "x": 114.24
+        },
+        {
+          "baseline": 631.92,
+          "text": "2. Plain in a cell",
+          "x": 227.04
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -88,7 +88,7 @@ the bracketed bodies determine the structure.
 ## 4. Markdown list items
 
 At the beginning of a line, `-` or `+` followed by a space or tab starts an
-unordered item. A sequence of ASCII digits followed by `.` and a space or tab
+unordered item. A sequence of ASCII digits followed by `.` or `)` and a space or tab
 starts an ordered item. The marker is syntax and is not part of the item's text.
 This chapter uses hyphens for unordered Markdown items.
 
@@ -103,7 +103,7 @@ text in paragraphs. Both forms describe the same item text and hierarchy.
 Explicit paragraph directives inside a Markdown item remain paragraph blocks.
 
 An item's source marker is retained in its `marker` attribute. For an ordered
-item, the digits and dot are retained exactly. Markdown does not synthesize a
+item, the digits and their sign are retained exactly. Markdown does not synthesize a
 list-level `start` attribute from the first marker:
 
 ```mote
@@ -114,8 +114,8 @@ list-level `start` attribute from the first marker:
 The model records one ordered list with item markers `"3."` and `"4."`.
 Use the explicit `start` attribute when expressing a list-level starting number.
 
-Consecutive items at document level are grouped by unordered or ordered kind.
-Changing kind starts another list. Blank lines alone do not end the group;
+Consecutive items at document level are grouped by unordered or ordered kind, and
+ordered ones by the sign after their number. Changing either starts another list. Blank lines alone do not end the group;
 intervening document text or another block does.
 
 ### Continuation and indentation
@@ -199,6 +199,39 @@ state no bullet.
   #item(marker = "✓")[Check the totals.]
 ]
 ```
+
+### Numbers
+
+`format` on an `ordered_list` states the kind of number: `decimal`, `lower_alpha`,
+`upper_alpha`, `lower_roman` or `upper_roman`. `opening` and `ending` state the text
+before and after it. The numbers of a list that states no `ending` end as that of its
+first Markdown item does, with `.` or `)`, and otherwise with a full stop. An empty
+`ending` leaves the number alone.
+
+```mote
+#ordered_list(format = "lower_alpha", opening = "(", ending = ")")[
+  #item[Read the report.]
+  #item[Check the totals.]
+]
+```
+
+These items have the numbers (a) and (b). Word and PDF show any text there. PowerPoint
+has only `1.`, `1)` and `(1)`, each with letters and Roman numbers as well, and `1` alone;
+it shows any other list with a full stop, of which a warning tells.
+
+### The look of bullets and numbers
+
+A bullet or a number has the font, the size, the color, the weight and the slant that
+hold the whole text of its item. Where only a part of the text has them, a document
+leaves the bullet as the text of the list is, as in Word; on a page without a body it
+looks like the first word, as in PowerPoint. A bullet keeps the font of its sign.
+
+```mote
+- **Read the report.**
+- **Check** the totals.
+```
+
+The first bullet is bold, and in a document the second is not.
 
 ## 6. Empty and invalid uses
 

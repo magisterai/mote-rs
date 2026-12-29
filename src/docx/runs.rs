@@ -276,9 +276,9 @@ pub(super) fn flatten_block_content(children: &[Content]) -> Result<Vec<Content>
                     result.extend(flatten_block_content(&element.children)?);
                     continue;
                 }
-                ElementKind::List | ElementKind::OrderedList => {
-                    &["id", "start", "restart", "format", "level"]
-                }
+                ElementKind::List | ElementKind::OrderedList => &[
+                    "id", "start", "restart", "format", "opening", "ending", "level",
+                ],
                 ElementKind::ListItem => &["marker", "level"],
                 _ => {
                     return Err(Error::Unsupported(format!(
