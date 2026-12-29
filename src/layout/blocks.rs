@@ -5,7 +5,9 @@ use super::{
     numbering::HeadingNumbers,
     paragraphs::plan_resolved_paragraph,
     placement::item_start,
-    resolve_inline, style_values as values,
+    resolve_inline,
+    spacing::collapsed_spacing,
+    style_values as values,
     tolerances::FIT_TOLERANCE,
 };
 use crate::{
@@ -180,9 +182,15 @@ pub(super) fn join_identical_borders(blocks: &mut [Block]) {
             line.translate(0.0, -top);
             line.height -= top;
         }
-        // The line between two paragraphs stands above the lower one.
+        // The line between two paragraphs follows the space after the upper one, and
+        // any further space before the lower one lies below the line.
         let between = second.text.borders.between.clone();
-        second.text.borders.space_above = between.as_ref().map_or(0.0, |line| line.space);
+        if let Some(line) = &between {
+            let after = first.text.style.spacing_after;
+            let gap = collapsed_spacing(after, second.text.style.spacing_before);
+            second.text.borders.space_below_between = gap - after;
+            second.text.style.spacing_before = gap + line.space;
+        }
         second.text.borders.top = between;
         let top = second.text.borders.top_outset();
         if let Some(line) = second.text.lines.first_mut() {

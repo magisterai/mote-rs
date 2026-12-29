@@ -544,3 +544,44 @@ fn shading_crosses_the_space_between_unbordered_paragraphs_alone() {
         ",border={top={style='single',width=pt(1),color='#2563eb'}}"
     ));
 }
+
+/// Word gave the contents of an annual report these figures: the line follows the
+/// two points after the upper entry, and the other four of the six before the lower
+/// one lie below it. At the top of a page the line keeps its distance from the text
+/// below it, which begins there without the space above the line.
+#[test]
+fn a_line_between_paragraphs_follows_the_space_after_the_upper_one() {
+    let entry = "#paragraph \"Entry\"[Entry]\n\n";
+    let source = format!(
+        "#document(page={{size='letter'}},margin={{top=pt(72),bottom=pt(72)}})\n#style \"Entry\" extends \"Normal\" (paragraph={{spacing={{before=pt(6),after=pt(2)}},border={{between={{style='single',width=pt(0.5),space=pt(1)}}}}}})\n\n{}",
+        entry.repeat(60)
+    );
+    let document = mote::compile(&source).unwrap();
+    let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
+    let planned = render::plan(&document, &resolver, None).unwrap();
+    assert!(planned.output.pages.len() > 1);
+    let marks = |page: usize| -> (Vec<f64>, Vec<f64>) {
+        let page = &planned.output.pages[page];
+        let lines = page
+            .operations
+            .iter()
+            .filter_map(|operation| match operation {
+                PageOperation::Rule(rule) => Some(rule.start[1]),
+                _ => None,
+            });
+        let baselines = page.lines.iter().map(|line| line.line.baseline);
+        (lines.collect(), baselines.collect())
+    };
+    let (lines, baselines) = marks(0);
+    // The first entry has no line above it, and keeps the space before it.
+    let ascent = baselines[0] - 78.0;
+    for (line, baseline) in lines.iter().zip(&baselines[1..]) {
+        assert!((baseline - ascent - line - 5.25).abs() < 0.001);
+    }
+    let (lines, baselines) = marks(1);
+    assert!(
+        (baselines[0] - ascent - 72.5 - 1.0).abs() < 0.001,
+        "{baselines:?}"
+    );
+    assert!((lines[0] - (73.5 - 5.25)).abs() < 0.001, "{lines:?}");
+}

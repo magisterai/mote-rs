@@ -28,9 +28,9 @@ pub struct ParagraphBorders {
     pub left: Option<BorderSide>,
     /// The line between the paragraph and a neighbour with the same borders.
     pub between: Option<BorderSide>,
-    /// The space above the top border, which a line between paragraphs has on both
-    /// of its sides.
-    pub space_above: f64,
+    /// The part of the space before the paragraph that lies below the line between it
+    /// and the one above.
+    pub space_below_between: f64,
 }
 
 /// Effective native paragraph properties. Pagination requests remain unplaced.
@@ -804,7 +804,7 @@ fn tab_stops(value: &Value) -> Vec<TabStop> {
 impl ParagraphBorders {
     /// Word adds a top or bottom border and its spacing to the paragraph's height.
     pub fn top_outset(&self) -> f64 {
-        self.space_above + self.top.as_ref().map_or(0.0, BorderSide::outset)
+        self.top.as_ref().map_or(0.0, BorderSide::outset)
     }
     pub fn bottom_outset(&self) -> f64 {
         self.bottom.as_ref().map_or(0.0, BorderSide::outset)

@@ -600,7 +600,7 @@ fn paint_borders(
                 ([x, side_top + inset(1, line)], [x, bottom - inset(3, line)])
             } else {
                 let y = if index == 1 {
-                    top + borders.space_above + across
+                    top - borders.space_below_between + across
                 } else {
                     bottom - across
                 };

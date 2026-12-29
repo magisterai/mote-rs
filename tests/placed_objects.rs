@@ -146,6 +146,7 @@ After.
         // The space between the paragraphs, that above the line, and half its width.
         let foot = upper.top + upper.line.height;
         assert!((rule - foot - 14.0).abs() < 1e-6, "{rule} {foot}");
-        assert!((lower.top - foot - 10.0).abs() < 1e-6);
+        // The lower paragraph begins with the line, below the space above it.
+        assert!((lower.top - foot - 13.0).abs() < 1e-6);
     }
 }
