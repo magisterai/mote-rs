@@ -1,5 +1,5 @@
 {
-  "package_sha256": "d283b74d833a98886beb1fc6e3d346dc16f3a288b2b86bd7bc452c08fda7fa40",
+  "package_sha256": "56daacee283b6f2fc378a1564dd96ddcc9c73e8dd8a96c3775d460fb9a7b4ceb",
   "pages": [
     {
       "height": 792.0,
@@ -15,67 +15,67 @@
           "x": 90.0
         },
         {
-          "baseline": 149.76,
+          "baseline": 150.24,
           "text": "• Text before",
           "x": 108.0
         },
         {
-          "baseline": 238.32,
+          "baseline": 238.8,
           "text": "•",
           "x": 90.0
         },
         {
-          "baseline": 250.8,
+          "baseline": 251.28,
           "text": "Text after",
           "x": 108.0
         },
         {
-          "baseline": 268.08,
+          "baseline": 269.04,
           "text": "• A longer text before the picture, which leaves little room on its line for anything that is",
           "x": 108.0
         },
         {
-          "baseline": 283.2,
+          "baseline": 283.92,
           "text": "wide",
           "x": 108.0
         },
         {
-          "baseline": 330.48,
+          "baseline": 331.2,
           "text": "and text after it",
           "x": 108.0
         },
         {
-          "baseline": 350.16,
+          "baseline": 351.12,
           "text": "•",
           "x": 90.0
         },
         {
-          "baseline": 364.8,
+          "baseline": 366.0,
           "text": "• Plain",
           "x": 108.0
         },
         {
-          "baseline": 382.08,
+          "baseline": 383.04,
           "text": "Between.",
           "x": 72.0
         },
         {
-          "baseline": 454.56,
+          "baseline": 455.76,
           "text": "1.",
           "x": 90.0
         },
         {
-          "baseline": 469.2,
+          "baseline": 470.4,
           "text": "2. Plain",
           "x": 108.0
         },
         {
-          "baseline": 490.32,
+          "baseline": 491.52,
           "text": "Quoted",
           "x": 108.0
         },
         {
-          "baseline": 533.52,
+          "baseline": 534.72,
           "text": "After.",
           "x": 72.0
         }

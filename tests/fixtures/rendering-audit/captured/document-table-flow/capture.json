@@ -40,8 +40,8 @@
       "sha256": "619a02251e43ecbe91b8f4119afb3055b5919e44610eab90822c0eb32fcc3d91"
     },
     "word/numbering.xml": {
-      "path": "captured/parts/307fad62c2c15c732780271064ba1a803652108e69e973a2fa544bec49562abf.xml",
-      "sha256": "307fad62c2c15c732780271064ba1a803652108e69e973a2fa544bec49562abf"
+      "path": "captured/parts/d6430c20dffabcf865b6f22337faf379da211b52ce26dfd13ab8a87b62e512ba.xml",
+      "sha256": "d6430c20dffabcf865b6f22337faf379da211b52ce26dfd13ab8a87b62e512ba"
     },
     "word/settings.xml": {
       "path": "captured/parts/d115eed38f7522643504e86bd5c9f8b23483cd78f5f64f368fea7fdf63fe589b.xml",
@@ -62,7 +62,7 @@
     },
     {
       "path": "reference-2.png",
-      "sha256": "b44d88f6f3902d9dbd5f072e3d7f61b863733ad09b024ad35010952bf542bf8b",
+      "sha256": "b46729db692afd5d4135f2b2dc27796bca57aa6d1177bbc65c9a14a0a80c2d56",
       "maximum": 42,
       "mean": 1.723,
       "outliers": 0

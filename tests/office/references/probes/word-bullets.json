@@ -1,0 +1,283 @@
+{
+  "package_sha256": "d110e4917cd17beccf031136a2587c30c45556ba47a05b0df51fefaa77926384",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "The bullets that W ord offers.",
+          "x": 72.0
+        },
+        {
+          "baseline": 103.92,
+          "text": "Arial",
+          "x": 72.0
+        },
+        {
+          "baseline": 117.84,
+          "text": "• Item with a round",
+          "x": 108.0
+        },
+        {
+          "baseline": 131.04,
+          "text": "o Item with a hollow round",
+          "x": 90.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "§ Item with a small square",
+          "x": 108.0
+        },
+        {
+          "baseline": 157.44,
+          "text": "v Item with a four diamonds",
+          "x": 90.0
+        },
+        {
+          "baseline": 170.64,
+          "text": "Ø Item with an arrowhead",
+          "x": 90.0
+        },
+        {
+          "baseline": 183.84,
+          "text": "ü Item with a tick",
+          "x": 90.0
+        },
+        {
+          "baseline": 197.04,
+          "text": "q Item with a hollow square",
+          "x": 90.0
+        },
+        {
+          "baseline": 212.4,
+          "text": "Aptos",
+          "x": 72.0
+        },
+        {
+          "baseline": 230.16,
+          "text": "• Item with a round",
+          "x": 108.0
+        },
+        {
+          "baseline": 246.72,
+          "text": "o Item with a hollow round",
+          "x": 90.0
+        },
+        {
+          "baseline": 263.52,
+          "text": "§ Item with a small square",
+          "x": 108.0
+        },
+        {
+          "baseline": 280.56,
+          "text": "v Item with a four diamonds",
+          "x": 90.0
+        },
+        {
+          "baseline": 297.36,
+          "text": "Ø Item with an arrowhead",
+          "x": 90.0
+        },
+        {
+          "baseline": 314.16,
+          "text": "ü Item with a tick",
+          "x": 90.0
+        },
+        {
+          "baseline": 330.96,
+          "text": "q Item with a hollow square",
+          "x": 90.0
+        },
+        {
+          "baseline": 347.76,
+          "text": "Times New Roman",
+          "x": 72.0
+        },
+        {
+          "baseline": 364.56,
+          "text": "• Item with a round",
+          "x": 108.0
+        },
+        {
+          "baseline": 380.4,
+          "text": "o Item with a hollow round",
+          "x": 90.0
+        },
+        {
+          "baseline": 396.24,
+          "text": "§ Item with a small square",
+          "x": 108.0
+        },
+        {
+          "baseline": 412.08,
+          "text": "v Item with a four diamonds",
+          "x": 90.0
+        },
+        {
+          "baseline": 428.16,
+          "text": "Ø Item with an arrowhead",
+          "x": 90.0
+        },
+        {
+          "baseline": 444.0,
+          "text": "ü Item with a tick",
+          "x": 90.0
+        },
+        {
+          "baseline": 459.84,
+          "text": "q Item with a hollow square",
+          "x": 90.0
+        },
+        {
+          "baseline": 474.96,
+          "text": "Calibri",
+          "x": 72.0
+        },
+        {
+          "baseline": 491.04,
+          "text": "• Item with a round",
+          "x": 108.0
+        },
+        {
+          "baseline": 506.4,
+          "text": "o Item with a hollow round",
+          "x": 90.0
+        },
+        {
+          "baseline": 521.76,
+          "text": "§ Item with a small square",
+          "x": 108.0
+        },
+        {
+          "baseline": 537.36,
+          "text": "v Item with a four diamonds",
+          "x": 90.0
+        },
+        {
+          "baseline": 552.72,
+          "text": "Ø Item with an arrowhead",
+          "x": 90.0
+        },
+        {
+          "baseline": 568.08,
+          "text": "ü Item with a tick",
+          "x": 90.0
+        },
+        {
+          "baseline": 583.68,
+          "text": "q Item with a hollow square",
+          "x": 90.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.32,
+          "text": "The bullets of the levels.",
+          "x": 72.0
+        },
+        {
+          "baseline": 105.6,
+          "text": "• Level one",
+          "x": 108.0
+        },
+        {
+          "baseline": 122.16,
+          "text": "o Level two",
+          "x": 108.0
+        },
+        {
+          "baseline": 138.72,
+          "text": "§ Level three",
+          "x": 144.0
+        },
+        {
+          "baseline": 156.0,
+          "text": "• Level four",
+          "x": 162.0
+        },
+        {
+          "baseline": 172.56,
+          "text": "o Level five",
+          "x": 162.0
+        },
+        {
+          "baseline": 189.84,
+          "text": "• Level one again",
+          "x": 108.0
+        },
+        {
+          "baseline": 206.4,
+          "text": "1. A number",
+          "x": 108.0
+        },
+        {
+          "baseline": 222.96,
+          "text": "o A bullet below a number",
+          "x": 108.0
+        },
+        {
+          "baseline": 239.52,
+          "text": "§ And one below that",
+          "x": 144.0
+        },
+        {
+          "baseline": 256.8,
+          "text": "• Bold item",
+          "x": 108.0
+        },
+        {
+          "baseline": 274.08,
+          "text": "• Item of two lines, whose text goes on over the end of the line, so that the second line",
+          "x": 108.0
+        },
+        {
+          "baseline": 288.48,
+          "text": "shows how high the one with the bullet is",
+          "x": 108.0
+        },
+        {
+          "baseline": 305.76,
+          "text": "• An item before two empty ones",
+          "x": 108.0
+        },
+        {
+          "baseline": 323.04,
+          "text": "•",
+          "x": 90.0
+        },
+        {
+          "baseline": 340.56,
+          "text": "•",
+          "x": 90.0
+        },
+        {
+          "baseline": 357.84,
+          "text": "• An item after them",
+          "x": 108.0
+        },
+        {
+          "baseline": 374.64,
+          "text": "𝑥+ 𝑦",
+          "x": 293.18
+        },
+        {
+          "baseline": 398.4,
+          "text": "• 𝑎+ 𝑏",
+          "x": 108.0
+        },
+        {
+          "baseline": 415.44,
+          "text": "• An item after an equation",
+          "x": 108.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

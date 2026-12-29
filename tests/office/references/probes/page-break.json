@@ -1,5 +1,5 @@
 {
-  "package_sha256": "29f1a01c9c7fb82108b55bf7ac87b8646658db61167b18e099f6cf4b6b5717e9",
+  "package_sha256": "8fe29e8c1ba629b6ae162a4ed88bfc10a10cdecdfc9735ea5904420460fba513",
   "pages": [
     {
       "height": 792.0,
@@ -102,12 +102,12 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 82.56,
+          "baseline": 83.04,
           "text": "• List item eight after a break",
           "x": 108.0
         },
         {
-          "baseline": 99.84,
+          "baseline": 100.56,
           "text": "• Second item",
           "x": 108.0
         }

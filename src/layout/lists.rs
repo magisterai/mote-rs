@@ -3,7 +3,10 @@ use super::{
     numbering::{integer, text_or},
     style_values as values,
 };
-use crate::model::{Content, Element, ElementKind, Properties, Value};
+use crate::{
+    measurement::{FontVariant, TextMeasurer},
+    model::{Content, Element, ElementKind, Properties, Value},
+};
 use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
 
 #[derive(Clone, Copy)]
@@ -182,17 +185,46 @@ fn source_marker_start(marker: &str) -> Option<u64> {
     digits.parse::<u64>().ok().filter(|number| *number > 0)
 }
 
-/// Gives a bullet the font that has it, where the font of the text may not.
-pub(super) fn set_bullet_font(style: &mut super::TextStyle, bullet: &str) {
-    let Some(font) = crate::numbering::bullet_font(bullet) else {
-        return;
+/// Sets a bullet as Office does. Where the font of Office is missing, another one that has
+/// the sign is taken, at the line height of the former.
+pub(super) fn set_bullet(
+    style: &mut super::TextStyle,
+    bullet: &str,
+    is_slide: bool,
+    measurer: &mut TextMeasurer<'_>,
+) -> String {
+    let (Some(font), sign) = crate::numbering::office_bullet(bullet, is_slide) else {
+        return bullet.into();
     };
+    let own = style.measurement.clone();
     style.measurement.font = font.into();
     if font != "Arial" {
-        style.measurement.variant = crate::measurement::FontVariant::Regular;
+        style.measurement.variant = FontVariant::Regular;
     }
-    if let Some((height, descent)) = super::styles::builtin_word_line_metrics(font) {
-        style.word_line_height = Some(height);
-        style.word_line_descent = Some(descent);
+    raise_line(style, font);
+    let has_sign = measurer
+        .measure(&style.measurement, &sign, false)
+        .is_ok_and(|measured| {
+            measured.font.bytes.is_some() && measured.measurement.missing_codepoints.is_empty()
+        });
+    if has_sign || sign == bullet {
+        return sign;
     }
+    match crate::numbering::bullet_font(bullet) {
+        Some(font) => style.measurement.font = font.into(),
+        None => style.measurement = own,
+    }
+    bullet.into()
+}
+
+/// A bullet of Word that rises above the text raises the line. One that reaches below the
+/// text does not lower it.
+fn raise_line(style: &mut super::TextStyle, font: &str) {
+    let Some((height, descent)) = super::styles::builtin_word_line_metrics(font) else {
+        return;
+    };
+    let own = style.word_line_height.zip(style.word_line_descent);
+    let (own_height, own_descent) = own.unwrap_or((0.0, descent));
+    style.word_line_height = Some(own_height.max(height - descent + own_descent));
+    style.word_line_descent = Some(own_descent);
 }

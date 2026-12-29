@@ -1,5 +1,5 @@
 {
-  "package_sha256": "ec975359059ec78594e4fddad11d7d5afc3fa24e73ffdc4f2a31542e84e67fe3",
+  "package_sha256": "293cd21815878ab089cff1bb7956102a3d9b02f654d3d756fdd5b1a61643232b",
   "pages": [
     {
       "height": 792.0,
@@ -140,34 +140,34 @@
           "x": 72.0
         },
         {
-          "baseline": 618.96,
+          "baseline": 619.44,
           "text": "• Parser behavior",
           "x": 108.0
         },
         {
-          "baseline": 636.24,
-          "text": "• Markdown headings",
-          "x": 126.0
+          "baseline": 636.72,
+          "text": "o Markdown headings",
+          "x": 108.0
         },
         {
-          "baseline": 653.52,
-          "text": "• Markdown tables",
-          "x": 126.0
+          "baseline": 653.76,
+          "text": "o Markdown tables",
+          "x": 108.0
         },
         {
-          "baseline": 670.56,
-          "text": "• Inline formatting",
-          "x": 126.0
+          "baseline": 671.04,
+          "text": "o Inline formatting",
+          "x": 108.0
         },
         {
-          "baseline": 687.84,
+          "baseline": 688.56,
           "text": "• Emitter behavior",
           "x": 108.0
         },
         {
-          "baseline": 704.88,
-          "text": "• Page flow",
-          "x": 126.0
+          "baseline": 705.84,
+          "text": "o Page flow",
+          "x": 108.0
         }
       ],
       "width": 612.0
@@ -177,151 +177,151 @@
       "lines": [
         {
           "baseline": 82.56,
-          "text": "• Table measurement",
-          "x": 126.0
+          "text": "o Table measurement",
+          "x": 108.0
         },
         {
           "baseline": 99.84,
-          "text": "• Divider rendering",
-          "x": 126.0
+          "text": "o Divider rendering",
+          "x": 108.0
         },
         {
-          "baseline": 116.88,
+          "baseline": 117.36,
           "text": "• Review behavior",
           "x": 108.0
         },
         {
-          "baseline": 134.16,
-          "text": "• Compare PDF pages",
-          "x": 126.0
+          "baseline": 134.4,
+          "text": "o Compare PDF pages",
+          "x": 108.0
         },
         {
-          "baseline": 151.2,
-          "text": "• Compare W ord-rendered pages",
-          "x": 126.0
+          "baseline": 151.68,
+          "text": "o Compare W ord-rendered pages",
+          "x": 108.0
         },
         {
-          "baseline": 177.6,
+          "baseline": 178.08,
           "text": "Small Budget Table",
           "x": 72.0
         },
         {
-          "baseline": 203.76,
+          "baseline": 204.24,
           "text": "Item",
           "x": 78.24
         },
         {
-          "baseline": 203.76,
+          "baseline": 204.24,
           "text": "Owner Amount",
           "x": 133.62
         },
         {
-          "baseline": 227.52,
+          "baseline": 228.0,
           "text": "Retainer Sales $2,500.00",
           "x": 78.24
         },
         {
-          "baseline": 251.28,
+          "baseline": 251.52,
           "text": "Hosting Ops",
           "x": 78.24
         },
         {
-          "baseline": 251.28,
+          "baseline": 251.52,
           "text": "$75.00",
           "x": 197.23
         },
         {
-          "baseline": 274.8,
+          "baseline": 275.28,
           "text": "Review Product $450.00",
           "x": 78.24
         },
         {
-          "baseline": 305.76,
+          "baseline": 306.24,
           "text": "Detail",
           "x": 72.0
         },
         {
-          "baseline": 327.36,
+          "baseline": 327.84,
           "text": "Progressive authoring means a user can start with a plain markdown memo, add a default font",
           "x": 72.0
         },
         {
-          "baseline": 342.48,
+          "baseline": 342.96,
           "text": "later, then add a default font, header, footer, section, or table style only when the document",
           "x": 72.0
         },
         {
-          "baseline": 357.84,
+          "baseline": 358.08,
           "text": "needs it. The backend should preserve that path. A PDF output is visual and final, but it should",
           "x": 72.0
         },
         {
-          "baseline": 372.96,
+          "baseline": 373.44,
           "text": "still reflect the same neutral document model used by the editable W ord backend.",
           "x": 72.0
         },
         {
-          "baseline": 396.24,
+          "baseline": 396.48,
           "text": "The paragraph spacing should be comfortable but not airy. Headings should be visibly stronger",
           "x": 72.0
         },
         {
-          "baseline": 411.36,
+          "baseline": 411.6,
           "text": "than body text. A horizontal rule should span the available text area and separate sections",
           "x": 72.0
         },
         {
-          "baseline": 426.48,
+          "baseline": 426.96,
           "text": "without looking like a row of typed characters.",
           "x": 72.0
         },
         {
-          "baseline": 449.76,
+          "baseline": 450.0,
           "text": "Progressive authoring means a user can start with a plain markdown memo, add a default font",
           "x": 72.0
         },
         {
-          "baseline": 464.88,
+          "baseline": 465.36,
           "text": "later, then add a header, footer, section, or table style only when the document needs it. The",
           "x": 72.0
         },
         {
-          "baseline": 480.0,
+          "baseline": 480.48,
           "text": "backend should preserve that path. A PDF output is visual and final, but it should still reflect the",
           "x": 72.0
         },
         {
-          "baseline": 495.36,
+          "baseline": 495.6,
           "text": "same neutral document model used by the editable W ord backend.",
           "x": 72.0
         },
         {
-          "baseline": 518.4,
+          "baseline": 518.88,
           "text": "The paragraph spacing should be comfortable but not airy. Headings should be visibly stronger",
           "x": 72.0
         },
         {
-          "baseline": 533.76,
+          "baseline": 534.0,
           "text": "than body text. A horizontal rule should span the available text area and separate sections",
           "x": 72.0
         },
         {
-          "baseline": 548.88,
+          "baseline": 549.12,
           "text": "without looking like a row of typed characters.",
           "x": 72.0
         },
         {
-          "baseline": 575.04,
+          "baseline": 575.52,
           "text": "Closing Notes",
           "x": 72.0
         },
         {
-          "baseline": 596.88,
+          "baseline": 597.12,
           "text": "The final section should land on a later page in both outputs. The exact line endings may differ,",
           "x": 72.0
         },
         {
-          "baseline": 612.0,
+          "baseline": 612.48,
           "text": "but tables, rules, headings, list indentation, and body text density should be comparable.",
           "x": 72.0
         }

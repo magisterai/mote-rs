@@ -1,5 +1,5 @@
 {
-  "package_sha256": "47945c69808b1b127b5cdf6dad8e75cefbaf36f2fecb5a2842f96478f802ecfe",
+  "package_sha256": "474f2b2699375d9cc0c6bced157b8572a32db936d6fe77730ef58200c32702fb",
   "pages": [
     {
       "height": 792.0,
@@ -20,72 +20,72 @@
           "x": 78.24
         },
         {
-          "baseline": 151.44,
+          "baseline": 151.92,
           "text": "• Outer item",
           "x": 114.24
         },
         {
-          "baseline": 167.28,
-          "text": "• Inner item with enough words in it to need a second line, which shows whether both",
-          "x": 132.24
+          "baseline": 167.76,
+          "text": "o Inner item with enough words in it to need a second line, which shows whether both",
+          "x": 114.24
         },
         {
-          "baseline": 181.2,
+          "baseline": 181.44,
           "text": "outputs measure the same letters in the same style.",
           "x": 132.24
         },
         {
-          "baseline": 197.04,
-          "text": "• Innermost item",
+          "baseline": 197.28,
+          "text": "§ Innermost item",
           "x": 150.24
         },
         {
-          "baseline": 212.64,
+          "baseline": 213.6,
           "text": "• Outer item",
           "x": 114.24
         },
         {
-          "baseline": 228.48,
+          "baseline": 229.2,
           "text": "a. Ordered item",
           "x": 114.24
         },
         {
-          "baseline": 244.32,
+          "baseline": 245.04,
           "text": "i. Ordered inner item",
           "x": 132.24
         },
         {
-          "baseline": 270.72,
+          "baseline": 271.44,
           "text": "Mark 2: a style with a space before its paragraphs.",
           "x": 72.0
         },
         {
-          "baseline": 298.08,
+          "baseline": 299.04,
           "text": "• Outer item",
           "x": 114.24
         },
         {
-          "baseline": 313.68,
-          "text": "• Inner item",
-          "x": 132.24
+          "baseline": 314.88,
+          "text": "o Inner item",
+          "x": 114.24
         },
         {
-          "baseline": 329.52,
+          "baseline": 331.2,
           "text": "• Outer item",
           "x": 114.24
         },
         {
-          "baseline": 345.36,
+          "baseline": 347.28,
           "text": "• Close item",
           "x": 114.24
         },
         {
-          "baseline": 359.28,
+          "baseline": 361.44,
           "text": "• Item of a paragraph",
           "x": 114.24
         },
         {
-          "baseline": 383.52,
+          "baseline": 385.68,
           "text": "End.",
           "x": 72.0
         }

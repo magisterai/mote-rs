@@ -1,5 +1,5 @@
 {
-  "package_sha256": "e30322b6561a345bef7cb742d7cb236d77825cee7aea8df096df10e48a7cf6cf",
+  "package_sha256": "3ee469340a10b3e6b1e92aefde1cf792fb441682a06991d8a453266807d8736d",
   "pages": [
     {
       "height": 792.0,
@@ -20,167 +20,167 @@
           "x": 72.0
         },
         {
-          "baseline": 144.24,
+          "baseline": 144.72,
           "text": "• Item runs on over the end of the line, so that the start of its second line shows the indent",
           "x": 108.0
         },
         {
-          "baseline": 159.36,
+          "baseline": 159.6,
           "text": "of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 176.4,
+          "baseline": 176.88,
           "text": "A stop at 20 pt:",
           "x": 72.0
         },
         {
-          "baseline": 199.68,
+          "baseline": 200.64,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 214.8,
+          "baseline": 215.76,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 232.08,
+          "baseline": 232.8,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 247.2,
+          "baseline": 247.92,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 264.48,
+          "baseline": 265.2,
           "text": "A stop at 31.2 pt:",
           "x": 72.0
         },
         {
-          "baseline": 287.52,
+          "baseline": 288.96,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the indent",
           "x": 103.2
         },
         {
-          "baseline": 302.88,
+          "baseline": 304.08,
           "text": "of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 319.92,
+          "baseline": 321.12,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 103.2
         },
         {
-          "baseline": 335.28,
+          "baseline": 336.24,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 352.32,
+          "baseline": 353.52,
           "text": "A stop at 8 pt:",
           "x": 72.0
         },
         {
-          "baseline": 375.6,
+          "baseline": 377.28,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 390.72,
+          "baseline": 392.4,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 408.0,
+          "baseline": 409.44,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 423.12,
+          "baseline": 424.56,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 440.4,
+          "baseline": 441.84,
           "text": "A stop at 50 pt:",
           "x": 72.0
         },
         {
-          "baseline": 463.44,
+          "baseline": 465.6,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 478.8,
+          "baseline": 480.72,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 495.84,
+          "baseline": 497.76,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 108.0
         },
         {
-          "baseline": 511.2,
+          "baseline": 512.88,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 528.24,
+          "baseline": 530.16,
           "text": "A stop at 20, 28 and 31 pt:",
           "x": 72.0
         },
         {
-          "baseline": 551.52,
+          "baseline": 553.92,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the indent",
           "x": 100.0
         },
         {
-          "baseline": 566.64,
+          "baseline": 569.04,
           "text": "of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 583.92,
+          "baseline": 586.08,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 100.0
         },
         {
-          "baseline": 599.04,
+          "baseline": 601.44,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 616.32,
+          "baseline": 618.48,
           "text": "A stop at 30 pt, aligned right:",
           "x": 72.0
         },
         {
-          "baseline": 639.36,
+          "baseline": 642.24,
           "text": "• Bullet runs on over the end of the line, so that the start of its second line shows the indent",
           "x": 102.0
         },
         {
-          "baseline": 654.48,
+          "baseline": 657.36,
           "text": "of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 671.76,
+          "baseline": 674.4,
           "text": "1. Number runs on over the end of the line, so that the start of its second line shows the",
           "x": 102.0
         },
         {
-          "baseline": 686.88,
+          "baseline": 689.76,
           "text": "indent of the item beside that of the first one.",
           "x": 108.0
         },
         {
-          "baseline": 704.16,
+          "baseline": 706.8,
           "text": "A marker wider than its room:",
           "x": 72.0
         }
@@ -216,57 +216,57 @@
           "x": 72.0
         },
         {
-          "baseline": 170.4,
+          "baseline": 170.88,
           "text": "• Short",
           "x": 102.0
         },
         {
-          "baseline": 187.68,
+          "baseline": 188.16,
           "text": "An indent of 54 pt with a room of 36 pt:",
           "x": 72.0
         },
         {
-          "baseline": 210.96,
+          "baseline": 211.68,
           "text": "•",
           "x": 90.0
         },
         {
-          "baseline": 210.96,
+          "baseline": 211.68,
           "text": "Short",
           "x": 126.0
         },
         {
-          "baseline": 228.0,
+          "baseline": 229.2,
           "text": "•",
           "x": 90.0
         },
         {
-          "baseline": 228.0,
+          "baseline": 229.2,
           "text": "Short, with a stop at 20 pt",
           "x": 126.0
         },
         {
-          "baseline": 245.28,
+          "baseline": 246.96,
           "text": "• Short, with a stop at 31.2 pt",
           "x": 103.2
         },
         {
-          "baseline": 262.56,
+          "baseline": 264.0,
           "text": "No room for the marker:",
           "x": 72.0
         },
         {
-          "baseline": 285.6,
+          "baseline": 287.76,
           "text": "•",
           "x": 108.0
         },
         {
-          "baseline": 285.6,
+          "baseline": 287.76,
           "text": "A bullet at the indent",
           "x": 144.0
         },
         {
-          "baseline": 302.88,
+          "baseline": 304.8,
           "text": "1. A number at the indent",
           "x": 144.0
         }

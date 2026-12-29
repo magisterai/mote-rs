@@ -95,16 +95,16 @@
       "sha256": "3da65f1fd85e056c14872f77f4e857816ee77b746226de090cdba918d4ef1b8c"
     },
     "ppt/slides/slide3.xml": {
-      "path": "captured/parts/cb9b85ee3527abe94cd120fa3ba945354f0275bf248da776c40ea04c3f11e777.xml",
-      "sha256": "cb9b85ee3527abe94cd120fa3ba945354f0275bf248da776c40ea04c3f11e777"
+      "path": "captured/parts/6b010cd38a81236acb92247537fb92f14ff43d487d797aa2e75ebeef289b31fc.xml",
+      "sha256": "6b010cd38a81236acb92247537fb92f14ff43d487d797aa2e75ebeef289b31fc"
     },
     "ppt/slides/slide4.xml": {
       "path": "captured/parts/2eb729ca4c97ca54727bac975cd53360601a1b277714e05f25cd64e6e84ae4b4.xml",
       "sha256": "2eb729ca4c97ca54727bac975cd53360601a1b277714e05f25cd64e6e84ae4b4"
     },
     "ppt/slides/slide5.xml": {
-      "path": "captured/parts/3067a0f1909d865c164740ef165603698578fdeb74feaca5fda3145f1ee35a02.xml",
-      "sha256": "3067a0f1909d865c164740ef165603698578fdeb74feaca5fda3145f1ee35a02"
+      "path": "captured/parts/a28bc5e0a66aa5a5fb452a5a88f804e9442f0dd3d6c1a555f7a6aac6186171a7.xml",
+      "sha256": "a28bc5e0a66aa5a5fb452a5a88f804e9442f0dd3d6c1a555f7a6aac6186171a7"
     },
     "ppt/slides/slide6.xml": {
       "path": "captured/parts/cb64f482e7dd4b1b8f9aa3cbee9259829b3c1ad561231395a41bf30ff326b1d3.xml",
@@ -183,13 +183,13 @@
       }
     }
   },
-  "geometry_sha256": "bb56f0ca80f5a202b23c01374194859f575e6b21a8bd89484a4c39535e3318e1",
+  "geometry_sha256": "73e1e3879ae4138d4e550ac5166c2d0c95f48bc4d61ba7a9166fdd5c10b51e12",
   "native_png_files": {
     "reference-1.png": "a3147d4e5aa48dca3ad79859997cc1f2e53ef518d3c4222ba943fca344eebca3",
     "reference-2.png": "327e4abb85f6930fe775e65e05dc6ab586070fc3c355e2a4b9fa8b67e5702898",
-    "reference-3.png": "a6fce1d7d0fa37d3dfff28ee1b37d88a7bee8b38ff923c4c749075d5c0e2bf62",
+    "reference-3.png": "e62024b43f17df683602b8f91023fac03573fb824d1c030adfe5900ebb7a76d2",
     "reference-4.png": "be2aec0b327ab408951c969a7c61416345a6ba2820c94d668b8fe9424441ce44",
-    "reference-5.png": "ac4c3a8b3fb6b8031ab96a3d3060889e266495aff990b129311d563b2d9edacd",
+    "reference-5.png": "458e9d34fbec8d5d766b0c8e7e17ccf20d3841c7d3b8561d8304d925147c3a5e",
     "reference-6.png": "20af2ca394280774ae3270b6a90a752c490750e60b9400efabad8cedeb8eaf4c",
     "reference-7.png": "baa78322e930461377ac43db96326a4d09fdb43a33f37a23ea7856d10e465a7c",
     "reference-8.png": "6614dcce386be43cc2172e9624a759b29aae2872f73e24b043efe13182c5ffef"

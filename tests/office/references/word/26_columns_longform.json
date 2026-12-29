@@ -1,5 +1,5 @@
 {
-  "package_sha256": "9b210b3134dfe355b33098ae0ce9884e36d968f8eec7d2ee4ad3a091c7b746cf",
+  "package_sha256": "a75d6484feadf186c06d27ba1c48bb38472147f64d2f23e96f71ca55f699e0df",
   "pages": [
     {
       "height": 792.0,
@@ -182,8 +182,8 @@
         },
         {
           "baseline": 307.68,
-          "text": "• Nested list items keep their",
-          "x": 114.0
+          "text": "o Nested list items keep their",
+          "x": 96.0
         },
         {
           "baseline": 321.84,
@@ -192,8 +192,8 @@
         },
         {
           "baseline": 337.68,
-          "text": "• Inline code, strong text, and",
-          "x": 114.0
+          "text": "o Inline code, strong text, and",
+          "x": 96.0
         },
         {
           "baseline": 351.84,

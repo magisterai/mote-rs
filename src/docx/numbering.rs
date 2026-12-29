@@ -43,10 +43,32 @@ struct NumberingDefinition {
     kind: DefinitionKind,
 }
 
+/// The bullet of the items of a list, which is the one of their level where none is stated.
+#[derive(PartialEq, Eq)]
+pub(super) struct ListBullet {
+    pub stated: Option<String>,
+    /// Whether the list stands on a page without a body, where it is as on a slide.
+    pub is_slide: bool,
+}
+
+impl ListBullet {
+    fn at_level(&self, level: u8) -> (Option<&'static str>, String) {
+        let of_level = crate::numbering::bullet_of_level(usize::from(level));
+        let bullet = self.stated.as_deref().unwrap_or(of_level);
+        crate::numbering::office_bullet(bullet, self.is_slide)
+    }
+}
+
 #[derive(PartialEq, Eq)]
 enum DefinitionKind {
-    List { layout: ListLayout, bullet: String },
-    Heading { separator: String, ending: String },
+    List {
+        layout: ListLayout,
+        bullet: ListBullet,
+    },
+    Heading {
+        separator: String,
+        ending: String,
+    },
 }
 
 enum SequenceMode {
@@ -73,7 +95,7 @@ impl Numbering {
     pub fn for_list(
         &mut self,
         list: &Element,
-        bullet: &str,
+        bullet: ListBullet,
         layout: ListLayout,
         level: u8,
     ) -> Result<usize, Error> {
@@ -91,14 +113,7 @@ impl Numbering {
         };
         let definition = self.definition_identifier(NumberingDefinition {
             format,
-            kind: DefinitionKind::List {
-                layout,
-                bullet: match format {
-                    NumberFormat::Bullet if bullet.is_empty() => "•".into(),
-                    NumberFormat::Bullet => bullet.into(),
-                    _ => String::new(),
-                },
-            },
+            kind: DefinitionKind::List { layout, bullet },
         });
         let identity = list
             .attributes
@@ -250,12 +265,13 @@ impl Numbering {
                     DefinitionKind::List { layout, bullet } => {
                         let left = layout.left_at_level(level)?;
                         let label = if definition.format == NumberFormat::Bullet {
-                            if let Some(name) = crate::numbering::bullet_font(bullet) {
+                            let (name, sign) = bullet.at_level(level);
+                            if let Some(name) = name {
                                 font = format!(
                                     "<w:rPr><w:rFonts w:ascii=\"{name}\" w:hAnsi=\"{name}\" w:eastAsia=\"{name}\" w:cs=\"{name}\"/></w:rPr>"
                                 );
                             }
-                            bullet.clone()
+                            sign
                         } else {
                             format!("%{}.", level + 1)
                         };

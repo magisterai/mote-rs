@@ -101,8 +101,10 @@ pub fn plan_text(
         }
         // Word measures a line by the text that it holds, and by the style of the
         // paragraph only if it holds none.
+        let is_marker = |run: &TextRun| options.word_exact_baseline && run.style.list_marker;
+        let mut content = wrapped.runs.iter().filter(|run| !is_marker(run));
         let holds_base =
-            !options.word_exact_baseline || wrapped.runs.iter().all(|run| run.formula.is_some());
+            !options.word_exact_baseline || content.clone().all(|run| run.formula.is_some());
         let (mut ascent, mut descent) = if holds_base {
             (base_style.word_ascent(), base_style.word_descent())
         } else {
@@ -110,9 +112,14 @@ pub fn plan_text(
             (0.0, 0.0)
         };
         // A space beside words has no part in the height of a line in Word.
-        let holds_words = options.word_exact_baseline && !wrapped.runs.iter().all(is_space);
+        let holds_words = options.word_exact_baseline && !content.all(is_space);
+        // The marker of an item in Word raises its line, by which nothing else changes.
+        let markers = wrapped.runs.iter().filter(|run| is_marker(run));
+        let marker_ascent = markers
+            .map(|run| run.style.word_ascent())
+            .fold(0.0, f64::max);
         for run in &wrapped.runs {
-            if run.picture.is_some() || holds_words && is_space(run) {
+            if run.picture.is_some() || holds_words && is_space(run) || is_marker(run) {
                 continue;
             }
             ordinary_size = ordinary_size.max(run.style.full_size());
@@ -156,6 +163,9 @@ pub fn plan_text(
             }
         } else if options.word_exact_baseline {
             ascent = ascent.max(picture_height.unwrap_or(0.0));
+            if matches!(options.spacing, LineSpacing::AtLeast(_)) {
+                ascent = ascent.max(marker_ascent);
+            }
             height = match options.spacing {
                 LineSpacing::Multiple(multiple) => height.max((ascent + descent) * multiple),
                 LineSpacing::AtLeast(least) => height.max(least).max(ascent + descent),
@@ -165,6 +175,10 @@ pub fn plan_text(
         if height <= 0.0 {
             height = base_style.measurement.size_points * 1.18 * 1.15 * 1.02;
         }
+        let raise = match options.spacing {
+            LineSpacing::Multiple(_) => (marker_ascent - ascent).max(0.0),
+            _ => 0.0,
+        };
         let trailing_space = match options.spacing {
             LineSpacing::Multiple(_) if picture_height.is_some() => height - ascent - descent,
             LineSpacing::Multiple(multiple) if options.word_exact_baseline && multiple > 1.0 => {
@@ -172,6 +186,8 @@ pub fn plan_text(
             }
             _ => 0.0,
         };
+        ascent += raise;
+        height += raise;
         // Word sets an automatic line's baseline below the line gap and
         // ascender of its tallest font. A multiple above one adds its space
         // beneath the descender, a multiple below one shrinks the line about

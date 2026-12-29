@@ -1,5 +1,5 @@
 {
-  "package_sha256": "0daf992a4ee7da5e47013321da378452d28ed3f2922715c67abf16e1b118644f",
+  "package_sha256": "db773575686d67b86fdcad5d4b547a632713923c1df9f3b7efbd05e3b8056667",
   "pages": [
     {
       "height": 360.0,
@@ -68,17 +68,17 @@
           "x": 60.0
         },
         {
-          "baseline": 73.68,
+          "baseline": 74.16,
           "text": "• One item",
           "x": 96.0
         },
         {
-          "baseline": 90.96,
+          "baseline": 91.92,
           "text": "• Another item",
           "x": 96.0
         },
         {
-          "baseline": 108.24,
+          "baseline": 108.96,
           "text": "The body below a heading and a list.",
           "x": 60.0
         },

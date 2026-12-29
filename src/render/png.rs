@@ -422,7 +422,9 @@ pub(super) fn paint_glyphs(
         let mut outline = Outline {
             path: PathBuilder::new(),
             scale: outline_scale,
-            origin: origin + placement.offset,
+            origin: origin
+                + placement.offset
+                + glyphs::outline_shift(&face, placement.glyph) * outline_scale,
             baseline,
         };
         face.outline_glyph(placement.glyph, &mut outline);

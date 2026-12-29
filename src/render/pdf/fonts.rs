@@ -304,7 +304,7 @@ fn embed_font(
     let mut mapped = BTreeSet::new();
     for (character, code) in &codes {
         if mapped.insert(*code) {
-            mapping.pair(*code, *character);
+            mapping.pair(*code, crate::numbering::plain_sign(*character));
         }
     }
     for (glyph, code) in &glyph_codes {

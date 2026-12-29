@@ -1,5 +1,5 @@
 {
-  "package_sha256": "c28ed569960b1a7c093de06740f9417286f1cf5b13bd39aea01667daf2f9e4ca",
+  "package_sha256": "f0c1a1b53d6e1ab6afb5e60510114fdd88c495ff0833679d099957c3675aa38a",
   "pages": [
     {
       "height": 792.0,
@@ -146,8 +146,8 @@
         },
         {
           "baseline": 574.56,
-          "text": "• CHILD 08A START — Confirm that every source identifier remains readable after wrapping",
-          "x": 126.0
+          "text": "o CHILD 08A START — Confirm that every source identifier remains readable after wrapping",
+          "x": 108.0
         },
         {
           "baseline": 587.52,
@@ -161,8 +161,8 @@
         },
         {
           "baseline": 615.6,
-          "text": "• CHILD 08B START — Record unresolved questions in ordinary language so a later reader",
-          "x": 126.0
+          "text": "o CHILD 08B START — Record unresolved questions in ordinary language so a later reader",
+          "x": 108.0
         },
         {
           "baseline": 628.56,
@@ -186,8 +186,8 @@
         },
         {
           "baseline": 684.24,
-          "text": "• CHILD 09A START — Preserve the first-line hanging indent when this sentence wraps",
-          "x": 126.0
+          "text": "o CHILD 09A START — Preserve the first-line hanging indent when this sentence wraps",
+          "x": 108.0
         },
         {
           "baseline": 697.2,
@@ -196,8 +196,8 @@
         },
         {
           "baseline": 712.32,
-          "text": "• CHILD 09B START — Keep this sibling marker aligned with CHILD 09A even though the",
-          "x": 126.0
+          "text": "o CHILD 09B START — Keep this sibling marker aligned with CHILD 09A even though the",
+          "x": 108.0
         },
         {
           "baseline": 725.28,
@@ -272,8 +272,8 @@
         },
         {
           "baseline": 227.04,
-          "text": "• CHILD 11A START — W rapped lines should begin at a stable text position that is deeper",
-          "x": 126.0
+          "text": "o CHILD 11A START — W rapped lines should begin at a stable text position that is deeper",
+          "x": 108.0
         },
         {
           "baseline": 240.0,
@@ -282,8 +282,8 @@
         },
         {
           "baseline": 255.12,
-          "text": "• CHILD 11B START — The final line of this child remains part of the same item even when it",
-          "x": 126.0
+          "text": "o CHILD 11B START — The final line of this child remains part of the same item even when it",
+          "x": 108.0
         },
         {
           "baseline": 267.84,

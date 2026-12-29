@@ -1,5 +1,5 @@
 {
-  "package_sha256": "dae6e7cd77f24fd57852332c64f3e623e077c8e751b1de1869edb2bcdc8fa039",
+  "package_sha256": "1711b8b1268d8abe51f7b3f9fe0b803ad80c16670eeb512fd594b7eeb6eef020",
   "pages": [
     {
       "height": 540.0,
@@ -11,8 +11,8 @@
         },
         {
           "baseline": 37.92,
-          "text": "✓ One tick in a longer item, whose text goes on",
-          "x": 498.0
+          "text": "ü One tick in a longer item, whose text goes on",
+          "x": 480.0
         },
         {
           "baseline": 54.0,
@@ -56,8 +56,8 @@
         },
         {
           "baseline": 133.92,
-          "text": "✓ Two",
-          "x": 498.0
+          "text": "ü Two",
+          "x": 480.0
         },
         {
           "baseline": 150.0,
@@ -66,8 +66,8 @@
         },
         {
           "baseline": 157.92,
-          "text": "✓ Three",
-          "x": 498.0
+          "text": "ü Three",
+          "x": 480.0
         },
         {
           "baseline": 168.96,
@@ -81,8 +81,8 @@
         },
         {
           "baseline": 187.92,
-          "text": "✓ Item with a tick",
-          "x": 38.0
+          "text": "ü Item with a tick",
+          "x": 20.0
         },
         {
           "baseline": 205.92,
@@ -106,13 +106,13 @@
         },
         {
           "baseline": 246.0,
-          "text": "➢ Item with an arrowhead",
-          "x": 38.0
+          "text": "Ø Item with an arrowhead",
+          "x": 20.0
         },
         {
           "baseline": 264.96,
-          "text": "❖ Item with a diamond",
-          "x": 38.0
+          "text": "v Item with a diamond",
+          "x": 20.0
         },
         {
           "baseline": 283.92,

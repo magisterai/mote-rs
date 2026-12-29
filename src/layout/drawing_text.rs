@@ -454,10 +454,10 @@ fn add_native_marker(
         let mut run = TextRun::new(marker.text.clone(), style.clone());
         run.style.list_marker = true;
         if !marker.ordered {
-            super::lists::set_bullet_font(&mut run.style, &marker.text);
+            run.text = super::lists::set_bullet(&mut run.style, &marker.text, slide, measurer);
         }
         let advance = measurer
-            .measure(&run.style.measurement, &marker.text, spacing)?
+            .measure(&run.style.measurement, &run.text, spacing)?
             .measurement
             .layout_width;
         let hanging = if first_line < 0.0 {

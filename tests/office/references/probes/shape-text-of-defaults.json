@@ -1,5 +1,5 @@
 {
-  "package_sha256": "09abeeb920d7e4c8bc34565044f1b5cb5daf9653ce8156a9bf027e2fdebc979a",
+  "package_sha256": "7067ae16e8648874c6d20280bf5b0323f35dce38223e9fcc34164a1cd731aa32",
   "pages": [
     {
       "height": 792.0,
@@ -25,12 +25,12 @@
           "x": 108.48
         },
         {
-          "baseline": 173.04,
+          "baseline": 173.76,
           "text": "• An item with nothing stated",
           "x": 108.48
         },
         {
-          "baseline": 188.16,
+          "baseline": 189.6,
           "text": "• Another one",
           "x": 108.48
         },

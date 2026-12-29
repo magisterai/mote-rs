@@ -4,184 +4,238 @@
     <w:lvl w:ilvl="0">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="720" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="1">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="1080" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="2">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="1440" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="3">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="1800" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="4">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="2160" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="5">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="2520" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="6">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="2880" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="7">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="3240" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="8">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="40"/>
         <w:ind w:left="3600" w:hanging="360"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
   </w:abstractNum>
   <w:abstractNum w:abstractNumId="2">
     <w:lvl w:ilvl="0">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="600" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="1">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="900" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="2">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="1200" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="3">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="1500" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="4">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="1800" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="5">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="2100" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="6">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="2400" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="7">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val="o"/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="2700" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+      </w:rPr>
     </w:lvl>
     <w:lvl w:ilvl="8">
       <w:start w:val="1"/>
       <w:numFmt w:val="bullet"/>
-      <w:lvlText w:val="•"/>
+      <w:lvlText w:val=""/>
       <w:lvlJc w:val="left"/>
       <w:pPr>
         <w:spacing w:after="60"/>
         <w:ind w:left="3000" w:hanging="240"/>
       </w:pPr>
+      <w:rPr>
+        <w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+      </w:rPr>
     </w:lvl>
   </w:abstractNum>
   <w:num w:numId="1">

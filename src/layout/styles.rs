@@ -859,8 +859,11 @@ pub(super) fn builtin_word_line_metrics(family: &str) -> Option<(f64, f64)> {
             Some((2320.0 / 2048.0, 615.0 / 2048.0))
         }
         "helvetica" => Some((1.2, 0.23)),
-        // As measured in Word beside text of 11 points, a little less than the file states.
-        "segoe ui symbol" => Some((1.291, 0.23)),
+        "symbol" => Some((2509.0 / 2048.0, 450.0 / 2048.0)),
+        "wingdings" => Some((2273.0 / 2048.0, 432.0 / 2048.0)),
+        // Of these signs Word counts the height above the line, as the file states it, and
+        // not the depth below, which is that of Arial here.
+        "segoe ui symbol" => Some((1.291, 0.212)),
         "times" => Some((2355.0 / 2048.0, 443.0 / 2048.0)),
         "ms gothic" => Some((1.2964, 0.284)),
         "aptos" => Some((2500.0 / 2048.0, 577.0 / 2048.0)),

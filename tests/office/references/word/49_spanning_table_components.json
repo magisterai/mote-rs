@@ -1,5 +1,5 @@
 {
-  "package_sha256": "0822d2d79b7e15814d5600f505efd3e7ffcfd52a78e0b61d80cd9620936e68a3",
+  "package_sha256": "f8da08b1cd459579a788ef2250899dd54360d36e9a821600db5276a095eced63",
   "pages": [
     {
       "height": 792.0,
@@ -566,22 +566,22 @@
           "x": 58.08
         },
         {
-          "baseline": 433.68,
+          "baseline": 433.92,
           "text": "• The following list should not inherit table alignment.",
           "x": 94.08
         },
         {
-          "baseline": 450.0,
+          "baseline": 450.72,
           "text": "• It should keep ordinary bullet indentation.",
           "x": 94.08
         },
         {
-          "baseline": 466.56,
+          "baseline": 467.52,
           "text": "• It should remain readable after the table has crossed a page boundary.",
           "x": 94.08
         },
         {
-          "baseline": 530.64,
+          "baseline": 531.6,
           "text": "Figure 1. Media after a long table should still resolve and number correctly.",
           "x": 131.29
         },

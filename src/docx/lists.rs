@@ -2,7 +2,8 @@ use super::{
     Error, check_attributes, controls,
     document::DocumentState,
     list_layout::{self, ListLayout},
-    numbering, runs,
+    numbering::{self, ListBullet},
+    runs,
     styles::Styles,
     values,
 };
@@ -47,7 +48,7 @@ pub(super) fn write(
         );
         let item_level = list_layout::nesting_level(&item.attributes, level)?;
         let bullet = if ordered {
-            String::new()
+            None
         } else {
             crate::numbering::bullet(&item.attributes, &list.attributes)
         };
@@ -69,7 +70,12 @@ pub(super) fn write(
                 Some(match identifiers.get(&bullet) {
                     Some(identifier) => *identifier,
                     None => {
-                        let identifier = state.numbering.for_list(list, &bullet, layout, level)?;
+                        let identifier = state.numbering.for_list(
+                            list,
+                            document_bullet(&bullet),
+                            layout,
+                            level,
+                        )?;
                         identifiers.insert(bullet.clone(), identifier);
                         identifier
                     }
@@ -100,7 +106,10 @@ pub(super) fn write(
             let identifier = match identifiers.get(&bullet) {
                 Some(identifier) => *identifier,
                 None => {
-                    let identifier = state.numbering.for_list(list, &bullet, layout, level)?;
+                    let identifier =
+                        state
+                            .numbering
+                            .for_list(list, document_bullet(&bullet), layout, level)?;
                     identifiers.insert(bullet.clone(), identifier);
                     identifier
                 }
@@ -294,4 +303,11 @@ fn write_structured_item(
     }
     write_units(&mut pending, &mut output, state)?;
     Ok(output)
+}
+
+fn document_bullet(stated: &Option<String>) -> ListBullet {
+    ListBullet {
+        stated: stated.clone(),
+        is_slide: false,
+    }
 }

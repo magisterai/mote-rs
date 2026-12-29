@@ -5866,7 +5866,34 @@ ordered list.
 
 These become two items in one unordered list. Within an explicit `list` or
 `ordered_list`, the enclosing directive supplies the container kind.
-Marker values record authoring intent; marker layout remains a later concern.
+
+### Bullets
+
+`marker` on a `list`, or on an `item` of it, states the bullet. Any text can be one.
+These are the bullets that Word and PowerPoint offer, which look in every output as
+they do there:
+
+| `marker` | Bullet |
+| --- | --- |
+| `"•"` | disc |
+| `"o"` | circle |
+| `"▪"` | square |
+| `"❖"` | four diamonds |
+| `"➢"` | arrowhead |
+| `"✓"` | tick |
+| `"❑"` | box |
+
+A list of a document that states none has the bullet of its level, as in Word: a disc,
+a circle and a square, and these again from the fourth level. On a page without a body
+it has a disc at every level, as in PowerPoint. The signs `-`, `+` and `*` of Markdown
+state no bullet.
+
+```mote
+#list(marker = "➢")[
+  #item[Read the report.]
+  #item(marker = "✓")[Check the totals.]
+]
+```
 
 ## 6. Empty and invalid uses
 

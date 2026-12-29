@@ -9,6 +9,16 @@ pub struct GlyphPlacement {
     pub advance: f64,
 }
 
+/// How far to the right of its coordinates a glyph is drawn, in the units of the font. A
+/// TrueType outline begins at the side bearing, wherever its points lie.
+pub fn outline_shift(face: &Face<'_>, glyph: GlyphId) -> f64 {
+    let bounds = face.tables().glyf.and_then(|glyphs| glyphs.bbox(glyph));
+    let bearing = face.glyph_hor_side_bearing(glyph);
+    bounds.zip(bearing).map_or(0.0, |(bounds, bearing)| {
+        f64::from(bearing) - f64::from(bounds.x_min)
+    })
+}
+
 /// Painters set the letters at the distances that the layout measured.
 /// The supplied size is in points for PDF and device pixels for raster output, of
 /// which `scale` make a point.

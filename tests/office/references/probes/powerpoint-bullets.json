@@ -1,0 +1,177 @@
+{
+  "package_sha256": "8ab78fbc594a8a78a4ef70addefbc553aa2b83c91aa151c00a46632809c80963",
+  "pages": [
+    {
+      "height": 540.0,
+      "lines": [
+        {
+          "baseline": 36.96,
+          "text": "• Item with a round",
+          "x": 38.0
+        },
+        {
+          "baseline": 38.88,
+          "text": "• Item with a round",
+          "x": 348.0
+        },
+        {
+          "baseline": 42.0,
+          "text": "•Item with a round",
+          "x": 640.0
+        },
+        {
+          "baseline": 58.08,
+          "text": "o Item with a hollow round",
+          "x": 20.0
+        },
+        {
+          "baseline": 62.88,
+          "text": "o Item with a hollow round",
+          "x": 330.0
+        },
+        {
+          "baseline": 71.04,
+          "text": "oItem with a hollow round",
+          "x": 640.0
+        },
+        {
+          "baseline": 79.92,
+          "text": "§ Item with a small square",
+          "x": 38.0
+        },
+        {
+          "baseline": 86.88,
+          "text": "§ Item with a small square",
+          "x": 348.0
+        },
+        {
+          "baseline": 101.04,
+          "text": "v Item with a four diamonds",
+          "x": 20.0
+        },
+        {
+          "baseline": 100.08,
+          "text": "§Item with a small square",
+          "x": 640.0
+        },
+        {
+          "baseline": 110.88,
+          "text": "v Item with a four diamonds",
+          "x": 330.0
+        },
+        {
+          "baseline": 122.88,
+          "text": "Ø Item with an arrowhead",
+          "x": 20.0
+        },
+        {
+          "baseline": 128.88,
+          "text": "vItem with a four diamonds",
+          "x": 640.0
+        },
+        {
+          "baseline": 134.88,
+          "text": "Ø Item with an arrowhead",
+          "x": 330.0
+        },
+        {
+          "baseline": 144.96,
+          "text": "ü Item with a tick",
+          "x": 20.0
+        },
+        {
+          "baseline": 156.96,
+          "text": "ØItem with an arrowhead",
+          "x": 640.0
+        },
+        {
+          "baseline": 158.88,
+          "text": "ü Item with a tick",
+          "x": 330.0
+        },
+        {
+          "baseline": 166.08,
+          "text": "q Item with a hollow square",
+          "x": 20.0
+        },
+        {
+          "baseline": 182.88,
+          "text": "q Item with a hollow square",
+          "x": 330.0
+        },
+        {
+          "baseline": 186.0,
+          "text": "üItem with a tick",
+          "x": 640.0
+        },
+        {
+          "baseline": 187.92,
+          "text": "ü Item with a heavy tick",
+          "x": 20.0
+        },
+        {
+          "baseline": 206.88,
+          "text": "ü Item with a heavy tick",
+          "x": 330.0
+        },
+        {
+          "baseline": 209.04,
+          "text": "• Level one",
+          "x": 38.0
+        },
+        {
+          "baseline": 215.04,
+          "text": "qItem with a hollow square",
+          "x": 640.0
+        },
+        {
+          "baseline": 230.88,
+          "text": "• Level two",
+          "x": 65.0
+        },
+        {
+          "baseline": 230.88,
+          "text": "• Level one",
+          "x": 348.0
+        },
+        {
+          "baseline": 244.08,
+          "text": "üItem with a heavy tick",
+          "x": 640.0
+        },
+        {
+          "baseline": 252.96,
+          "text": "• Level three",
+          "x": 92.0
+        },
+        {
+          "baseline": 254.88,
+          "text": "• Level two",
+          "x": 375.0
+        },
+        {
+          "baseline": 272.88,
+          "text": "•Level one",
+          "x": 640.0
+        },
+        {
+          "baseline": 278.88,
+          "text": "• Level three",
+          "x": 402.0
+        },
+        {
+          "baseline": 300.96,
+          "text": "•Level two",
+          "x": 667.0
+        },
+        {
+          "baseline": 330.0,
+          "text": "•Level three",
+          "x": 694.0
+        }
+      ],
+      "width": 960.0
+    }
+  ],
+  "renderer": "Microsoft PowerPoint 16.109.2"
+}

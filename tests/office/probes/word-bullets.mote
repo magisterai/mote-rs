@@ -1,0 +1,87 @@
+#document(default_font = "Arial", default_size = pt(11), page = { size = "letter" })
+
+The bullets that Word offers.
+
+#style "Arial 10" (font = "Arial", size = pt(10), paragraph = { spacing = { after = pt(0) } })
+
+#paragraph(style = "Arial 10")[Arial]
+
+#list(spacing = { after = pt(0) })[
+#item(marker = "•")[#paragraph(style = "Arial 10")[Item with a round]]
+#item(marker = "o")[#paragraph(style = "Arial 10")[Item with a hollow round]]
+#item(marker = "▪")[#paragraph(style = "Arial 10")[Item with a small square]]
+#item(marker = "❖")[#paragraph(style = "Arial 10")[Item with a four diamonds]]
+#item(marker = "➢")[#paragraph(style = "Arial 10")[Item with an arrowhead]]
+#item(marker = "✓")[#paragraph(style = "Arial 10")[Item with a tick]]
+#item(marker = "❑")[#paragraph(style = "Arial 10")[Item with a hollow square]]
+]
+
+#style "Aptos 12" (font = "Aptos", size = pt(12), paragraph = { spacing = { after = pt(0) } })
+
+#paragraph(style = "Aptos 12")[Aptos]
+
+#list(spacing = { after = pt(0) })[
+#item(marker = "•")[#paragraph(style = "Aptos 12")[Item with a round]]
+#item(marker = "o")[#paragraph(style = "Aptos 12")[Item with a hollow round]]
+#item(marker = "▪")[#paragraph(style = "Aptos 12")[Item with a small square]]
+#item(marker = "❖")[#paragraph(style = "Aptos 12")[Item with a four diamonds]]
+#item(marker = "➢")[#paragraph(style = "Aptos 12")[Item with an arrowhead]]
+#item(marker = "✓")[#paragraph(style = "Aptos 12")[Item with a tick]]
+#item(marker = "❑")[#paragraph(style = "Aptos 12")[Item with a hollow square]]
+]
+
+#style "Times New Roman 12" (font = "Times New Roman", size = pt(12), paragraph = { spacing = { after = pt(0) } })
+
+#paragraph(style = "Times New Roman 12")[Times New Roman]
+
+#list(spacing = { after = pt(0) })[
+#item(marker = "•")[#paragraph(style = "Times New Roman 12")[Item with a round]]
+#item(marker = "o")[#paragraph(style = "Times New Roman 12")[Item with a hollow round]]
+#item(marker = "▪")[#paragraph(style = "Times New Roman 12")[Item with a small square]]
+#item(marker = "❖")[#paragraph(style = "Times New Roman 12")[Item with a four diamonds]]
+#item(marker = "➢")[#paragraph(style = "Times New Roman 12")[Item with an arrowhead]]
+#item(marker = "✓")[#paragraph(style = "Times New Roman 12")[Item with a tick]]
+#item(marker = "❑")[#paragraph(style = "Times New Roman 12")[Item with a hollow square]]
+]
+
+#style "Calibri 11" (font = "Calibri", size = pt(11), paragraph = { spacing = { after = pt(0) } })
+
+#paragraph(style = "Calibri 11")[Calibri]
+
+#list(spacing = { after = pt(0) })[
+#item(marker = "•")[#paragraph(style = "Calibri 11")[Item with a round]]
+#item(marker = "o")[#paragraph(style = "Calibri 11")[Item with a hollow round]]
+#item(marker = "▪")[#paragraph(style = "Calibri 11")[Item with a small square]]
+#item(marker = "❖")[#paragraph(style = "Calibri 11")[Item with a four diamonds]]
+#item(marker = "➢")[#paragraph(style = "Calibri 11")[Item with an arrowhead]]
+#item(marker = "✓")[#paragraph(style = "Calibri 11")[Item with a tick]]
+#item(marker = "❑")[#paragraph(style = "Calibri 11")[Item with a hollow square]]
+]
+
+#break()
+
+The bullets of the levels.
+
+- Level one
+  - Level two
+    - Level three
+      - Level four
+        - Level five
+- Level one again
+
+1. A number
+   - A bullet below a number
+     - And one below that
+
+- **Bold item**
+- Item of two lines, whose text goes on over the end of the line, so that the second line shows how high the one with the bullet is
+
+- An item before two empty ones
+#item(marker = "-")[]
+#item(marker = "-")[]
+- An item after them
+
+$x + y$
+
+- $a + b$
+- An item after an equation

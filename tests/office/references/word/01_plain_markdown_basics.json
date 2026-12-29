@@ -1,5 +1,5 @@
 {
-  "package_sha256": "06c11ed7c5c25ddb2931532e914786e219cf2b59a24ea428e172a46a50b4ed33",
+  "package_sha256": "5bdba0d045731b145a6afc5ecda51f87afdd2c0ebf70e9cd0e63b4967dd69c6a",
   "pages": [
     {
       "height": 792.0,
@@ -25,57 +25,57 @@
           "x": 72.0
         },
         {
-          "baseline": 181.44,
+          "baseline": 181.92,
           "text": "• First item",
           "x": 108.0
         },
         {
-          "baseline": 198.72,
-          "text": "• Nested item",
-          "x": 126.0
+          "baseline": 198.96,
+          "text": "o Nested item",
+          "x": 108.0
         },
         {
-          "baseline": 215.76,
-          "text": "• Another nested item",
-          "x": 126.0
+          "baseline": 216.24,
+          "text": "o Another nested item",
+          "x": 108.0
         },
         {
-          "baseline": 233.04,
+          "baseline": 233.76,
           "text": "• Second item",
           "x": 108.0
         },
         {
-          "baseline": 254.64,
+          "baseline": 255.36,
           "text": "Item",
           "x": 78.24
         },
         {
-          "baseline": 254.64,
+          "baseline": 255.36,
           "text": "Owner Amount",
           "x": 131.77
         },
         {
-          "baseline": 278.4,
+          "baseline": 279.12,
           "text": "Retainer Sales $2,500.00",
           "x": 78.24
         },
         {
-          "baseline": 302.16,
+          "baseline": 302.88,
           "text": "Hosting Ops",
           "x": 78.24
         },
         {
-          "baseline": 302.16,
+          "baseline": 302.88,
           "text": "$75.00",
           "x": 193.39
         },
         {
-          "baseline": 319.68,
+          "baseline": 320.4,
           "text": "local subtotal = 2500",
           "x": 72.0
         },
         {
-          "baseline": 332.64,
+          "baseline": 333.36,
           "text": "local total = subtotal + 75",
           "x": 72.0
         }

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "da626c3002a8382c3de84785073376182097e5850cc9e8bc3af8245ed1e9ac3a",
+  "package_sha256": "18a8c0f269294218df706f9f0bf7f1c510d806328540c8633519e69344a6776c",
   "pages": [
     {
       "height": 792.0,
@@ -56,17 +56,17 @@
           "x": 54.0
         },
         {
-          "baseline": 89.52,
+          "baseline": 90.24,
           "text": "• Parser supports progressive markdown.",
           "x": 90.0
         },
         {
-          "baseline": 106.8,
+          "baseline": 108.24,
           "text": "• Directives layer on top.",
           "x": 90.0
         },
         {
-          "baseline": 124.32,
+          "baseline": 126.48,
           "text": "• Emitter warnings remain target-specific.",
           "x": 90.0
         },

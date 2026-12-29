@@ -1,5 +1,5 @@
 {
-  "package_sha256": "353a789c866c68789d81e73505e9a3d5eff4577ddf808ddded3a63fccb0d8ca3",
+  "package_sha256": "2351e98260c2692bcfbb9d96ed9a5b9bca3c9880c3ca21b5b7cf54fbd8e73db6",
   "pages": [
     {
       "height": 792.0,
@@ -60,12 +60,12 @@
           "x": 72.0
         },
         {
-          "baseline": 289.68,
+          "baseline": 290.16,
           "text": "• An item before a picture.",
           "x": 108.0
         },
         {
-          "baseline": 307.92,
+          "baseline": 308.64,
           "text": "• An item after it.",
           "x": 108.0
         }

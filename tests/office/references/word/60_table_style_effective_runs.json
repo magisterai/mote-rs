@@ -1,5 +1,5 @@
 {
-  "package_sha256": "d5b3245707f268e7c44c761948b077094fbedcaa106cbab52a7b4c2af5452a62",
+  "package_sha256": "c325d49c724c54e5ff88a77ac44334dd0b3bf449d74231c92c229842d6396cf9",
   "pages": [
     {
       "height": 792.0,
@@ -30,7 +30,7 @@
           "x": 233.76
         },
         {
-          "baseline": 130.32,
+          "baseline": 130.8,
           "text": "• HEADER BULLET",
           "x": 424.56
         },
@@ -45,77 +45,77 @@
           "x": 78.96
         },
         {
-          "baseline": 145.2,
+          "baseline": 145.44,
           "text": "PAGE FIELD 1",
           "x": 388.56
         },
         {
-          "baseline": 154.56,
+          "baseline": 154.8,
           "text": "!",
           "x": 461.65
         },
         {
-          "baseline": 154.56,
+          "baseline": 154.8,
           "text": "!",
           "x": 484.11
         },
         {
-          "baseline": 158.16,
+          "baseline": 158.4,
           "text": "INLINE MATH 𝑥 + 𝑦",
           "x": 388.56
         },
         {
-          "baseline": 185.52,
+          "baseline": 186.0,
           "text": "BODY BLACK REGULAR",
           "x": 78.96
         },
         {
-          "baseline": 185.52,
+          "baseline": 186.0,
           "text": "BODY LINK",
           "x": 233.76
         },
         {
-          "baseline": 185.52,
+          "baseline": 186.48,
           "text": "• BODY BULLET",
           "x": 424.56
         },
         {
-          "baseline": 196.56,
+          "baseline": 197.04,
           "text": "bodycode42",
           "x": 233.76
         },
         {
-          "baseline": 198.48,
+          "baseline": 198.96,
           "text": "BODY RED BOLD",
           "x": 78.96
         },
         {
-          "baseline": 200.64,
+          "baseline": 201.36,
           "text": "PAGE FIELD 1",
           "x": 388.56
         },
         {
-          "baseline": 210.0,
+          "baseline": 210.72,
           "text": "!",
           "x": 460.55
         },
         {
-          "baseline": 210.0,
+          "baseline": 210.72,
           "text": "!",
           "x": 483.01
         },
         {
-          "baseline": 213.6,
+          "baseline": 214.32,
           "text": "INLINE MATH 𝑥 + 𝑦",
           "x": 388.56
         },
         {
-          "baseline": 234.0,
+          "baseline": 234.72,
           "text": "REVIEW : default header runs are white and bold; explicit yellow, hyperlink, code, field, list-marker, and",
           "x": 72.0
         },
         {
-          "baseline": 246.96,
+          "baseline": 247.68,
           "text": "math formatting follow W ord's effective-style precedence; the body row remains independent.",
           "x": 72.0
         }

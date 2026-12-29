@@ -1,5 +1,5 @@
 {
-  "package_sha256": "03ad6cf1a45c30fb9a7e47b07cf62dca485cd38f7e9c9dafa32b631b55c05cc4",
+  "package_sha256": "f6601299daa86a298ae631b6bd0f25ddffb479aae2061e2d7d0319a920ed8398",
   "pages": [
     {
       "height": 792.0,
@@ -26,8 +26,8 @@
         },
         {
           "baseline": 165.84,
-          "text": "• Nested unordered item between parent paragraphs.",
-          "x": 132.24
+          "text": "o Nested unordered item between parent paragraphs.",
+          "x": 114.24
         },
         {
           "baseline": 183.12,

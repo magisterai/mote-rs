@@ -1,5 +1,5 @@
 {
-  "package_sha256": "f158e4dbf528dec696cc0e464eb9d2189a3ef008906c314d29f2abd4cca44671",
+  "package_sha256": "74e1edaf908c14f256f5434307c32e9e2e5692fdd5ddf1a4275ba5e265469843",
   "pages": [
     {
       "height": 792.0,
@@ -110,79 +110,79 @@
           "x": 72.0
         },
         {
-          "baseline": 473.28,
+          "baseline": 473.76,
           "text": "• Name conflicts",
           "x": 108.0
         },
         {
-          "baseline": 490.32,
-          "text": "• marriage records imported twice",
-          "x": 126.0
+          "baseline": 490.8,
+          "text": "o marriage records imported twice",
+          "x": 108.0
         },
         {
-          "baseline": 507.6,
-          "text": "• transliteration drift across school and court systems",
-          "x": 126.0
+          "baseline": 507.84,
+          "text": "o transliteration drift across school and court systems",
+          "x": 108.0
         },
         {
-          "baseline": 524.64,
-          "text": "• dead relatives revived by pension reconciliation",
-          "x": 126.0
+          "baseline": 525.12,
+          "text": "o dead relatives revived by pension reconciliation",
+          "x": 108.0
         },
         {
-          "baseline": 541.92,
+          "baseline": 542.88,
           "text": "• Mobility failures",
           "x": 108.0
         },
         {
-          "baseline": 559.2,
-          "text": "• paratransit eligibility expired during hospital stays",
-          "x": 126.0
+          "baseline": 559.92,
+          "text": "o paratransit eligibility expired during hospital stays",
+          "x": 108.0
         },
         {
-          "baseline": 576.24,
-          "text": "• route agents optimizing away human rest stops",
-          "x": 126.0
+          "baseline": 576.96,
+          "text": "o route agents optimizing away human rest stops",
+          "x": 108.0
         },
         {
-          "baseline": 593.52,
-          "text": "• wheelchair dimensions rounded to the nearest \"standard\"",
-          "x": 126.0
+          "baseline": 594.24,
+          "text": "o wheelchair dimensions rounded to the nearest \"standard\"",
+          "x": 108.0
         },
         {
-          "baseline": 610.56,
+          "baseline": 612.0,
           "text": "• Household contradictions",
           "x": 108.0
         },
         {
-          "baseline": 627.84,
-          "text": "• children assigned to schools near the wrong parent",
-          "x": 126.0
+          "baseline": 629.04,
+          "text": "o children assigned to schools near the wrong parent",
+          "x": 108.0
         },
         {
-          "baseline": 645.12,
-          "text": "• elder care calendars merged with work calendars",
-          "x": 126.0
+          "baseline": 646.08,
+          "text": "o elder care calendars merged with work calendars",
+          "x": 108.0
         },
         {
-          "baseline": 662.16,
-          "text": "• rent support paused because a couch appeared in two inventories",
-          "x": 126.0
+          "baseline": 663.36,
+          "text": "o rent support paused because a couch appeared in two inventories",
+          "x": 108.0
         },
         {
-          "baseline": 679.44,
+          "baseline": 681.12,
           "text": "• Machine courtesy loops",
           "x": 108.0
         },
         {
-          "baseline": 696.72,
-          "text": "• apologies that reset the case",
-          "x": 126.0
+          "baseline": 698.16,
+          "text": "o apologies that reset the case",
+          "x": 108.0
         },
         {
-          "baseline": 713.76,
-          "text": "• escalation promises that opened duplicate tickets",
-          "x": 126.0
+          "baseline": 715.44,
+          "text": "o escalation promises that opened duplicate tickets",
+          "x": 108.0
         }
       ],
       "width": 612.0
@@ -192,8 +192,8 @@
       "lines": [
         {
           "baseline": 82.56,
-          "text": "• chat transcripts that sounded kind but contained no decision",
-          "x": 126.0
+          "text": "o chat transcripts that sounded kind but contained no decision",
+          "x": 108.0
         },
         {
           "baseline": 103.92,
@@ -452,37 +452,37 @@
           "x": 72.0
         },
         {
-          "baseline": 390.48,
+          "baseline": 390.96,
           "text": "• Archive the wall notes.",
           "x": 108.0
         },
         {
-          "baseline": 407.52,
+          "baseline": 408.48,
           "text": "• Label the paper forms by year, not by system name, because system names change.",
           "x": 108.0
         },
         {
-          "baseline": 424.8,
+          "baseline": 426.0,
           "text": "• Give the kettle to the badge counter.",
           "x": 108.0
         },
         {
-          "baseline": 441.84,
+          "baseline": 443.52,
           "text": "• Keep the front sign. Someone will need it again.",
           "x": 108.0
         },
         {
-          "baseline": 459.12,
+          "baseline": 460.56,
           "text": "The sign is now in the Museum of Administrative Life. It reads: Please take a number. W e can",
           "x": 72.0
         },
         {
-          "baseline": 474.24,
+          "baseline": 475.92,
           "text": "help.",
           "x": 72.0
         },
         {
-          "baseline": 497.52,
+          "baseline": 498.96,
           "text": "That sentence is why the desk still matters. It made help a promise instead of an interface.",
           "x": 72.0
         }

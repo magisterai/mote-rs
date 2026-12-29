@@ -1,5 +1,5 @@
 //! The text of an object, written from the paragraphs that a slide resolves.
-use super::{Error, Writer, xml};
+use super::{super::numbering::ListBullet, Error, Writer, xml};
 use crate::{
     drawings::paragraphs::{DrawingListMarker, DrawingParagraph},
     layout::{
@@ -212,10 +212,14 @@ impl Writer<'_, '_> {
             spacing_after: 0,
             drops_spacing_before: false,
         };
+        let bullet = ListBullet {
+            stated: Some(marker.text.clone()),
+            is_slide: true,
+        };
         let numbering = self
             .state
             .numbering
-            .for_list(&list, &marker.text, layout, level as u8)?;
+            .for_list(&list, bullet, layout, level as u8)?;
         lists.insert(level, (marker.text.clone(), numbering));
         Ok(numbering)
     }

@@ -34,7 +34,11 @@ impl<'font> OpenTypeFont<'font> {
                 ));
             }
         }
-        if face.glyph_index('?').is_none() {
+        // A font of signs has its own at the same place of a private range.
+        if ['?', '\u{f03f}']
+            .iter()
+            .all(|sign| face.glyph_index(*sign).is_none())
+        {
             return Err(MeasurementError::MissingReplacementGlyph);
         }
         let kerning = Kerning::new(&face);

@@ -511,6 +511,38 @@ fn shape_text_has_the_styles_of_the_document_where_the_shape_states_nothing() {
     }
 }
 
+#[test]
+fn bullets_are_written_as_word_has_them() {
+    let level = |numbering: &str, level: usize| {
+        let start = numbering
+            .find(&format!("<w:lvl w:ilvl=\"{level}\">"))
+            .unwrap();
+        numbering[start..]
+            .split("</w:lvl>")
+            .next()
+            .unwrap()
+            .to_owned()
+    };
+    let numbering = &support::package("- One\n  - Two\n    - Three")["word/numbering.xml"];
+    for (index, sign, font) in [
+        (0, "\u{f0b7}", "Symbol"),
+        (1, "o", "Courier New"),
+        (2, "\u{f0a7}", "Wingdings"),
+        (3, "\u{f0b7}", "Symbol"),
+    ] {
+        let level = level(numbering, index);
+        assert!(
+            level.contains(&format!("<w:lvlText w:val=\"{sign}\"/>")),
+            "{level}"
+        );
+        assert!(level.contains(&format!("w:ascii=\"{font}\"")), "{level}");
+    }
+    let stated = &support::package("#list(marker = \"➢\")[#item[One]]")["word/numbering.xml"];
+    for index in [0, 1] {
+        assert!(level(stated, index).contains("<w:lvlText w:val=\"\u{f0d8}\"/>"));
+    }
+}
+
 const WORD_NAMESPACE: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
 fn child_names(parent: roxmltree::Node<'_, '_>) -> Vec<String> {

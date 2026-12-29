@@ -6325,11 +6325,11 @@
               "x": 77
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 97.85,
+                  "baseline": 98.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6341,23 +6341,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 89.952,
+                  "top": 90.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 72
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 87.17999999999999,
               "width": 3.058,
               "x": 72
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 113.02999999999999,
+                  "baseline": 113.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6369,14 +6369,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 105.13199999999998,
+                  "top": 105.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 102.35999999999999,
+              "top": 102.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -6391,7 +6391,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -6399,20 +6399,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -6455,16 +6455,16 @@
               }
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6476,14 +6476,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 54
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 86.96,
+                "height": 15.6274443359375,
+                "top": 87.12535986328125,
                 "width": 3.85,
                 "x": 54
               },
@@ -6492,17 +6492,17 @@
                 54,
                 87.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6514,55 +6514,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 72
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 87.17999999999999,
                 "width": 3.058,
                 "x": 72
               }
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 113.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 105.13199999999998,
+                    "text": "o",
+                    "top": 106.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.13999999999999,
-                "width": 3.85,
+                "top": 102.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                102.35999999999999,
+                102.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -6570,11 +6570,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 113.02999999999999,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6586,14 +6586,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 105.13199999999998,
+                    "top": 105.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.35999999999999,
+                "top": 102.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -6636,11 +6636,11 @@
               "x": 77
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 99.85,
+                  "baseline": 100.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6652,23 +6652,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 91.952,
+                  "top": 92.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 72
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 89.17999999999999,
               "width": 3.058,
               "x": 72
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 117.02999999999999,
+                  "baseline": 117.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6680,14 +6680,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 109.13199999999998,
+                  "top": 109.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 106.35999999999999,
+              "top": 106.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -6702,7 +6702,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -6710,20 +6710,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -6766,16 +6766,16 @@
               }
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6787,14 +6787,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 54
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 88.96,
+                "height": 15.6274443359375,
+                "top": 89.12535986328125,
                 "width": 3.85,
                 "x": 54
               },
@@ -6803,17 +6803,17 @@
                 54,
                 89.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6825,55 +6825,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 72
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 89.17999999999999,
                 "width": 3.058,
                 "x": 72
               }
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 117.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 109.13199999999998,
+                    "text": "o",
+                    "top": 110.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.13999999999999,
-                "width": 3.85,
+                "top": 106.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                106.35999999999999,
+                106.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -6881,11 +6881,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 117.02999999999999,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -6897,14 +6897,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 109.13199999999998,
+                    "top": 109.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.35999999999999,
+                "top": 106.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -6947,11 +6947,11 @@
               "x": 77
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 97.85,
+                  "baseline": 98.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6963,23 +6963,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 89.952,
+                  "top": 90.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 108
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 87.17999999999999,
               "width": 3.058,
               "x": 108
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 113.02999999999999,
+                  "baseline": 113.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -6991,14 +6991,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 105.13199999999998,
+                  "top": 105.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 102.35999999999999,
+              "top": 102.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -7013,7 +7013,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -7021,20 +7021,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -7077,16 +7077,16 @@
               }
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7098,14 +7098,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 90
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 86.96,
+                "height": 15.6274443359375,
+                "top": 87.12535986328125,
                 "width": 3.85,
                 "x": 90
               },
@@ -7114,17 +7114,17 @@
                 90,
                 87.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7136,55 +7136,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 108
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 87.17999999999999,
                 "width": 3.058,
                 "x": 108
               }
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 113.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 105.13199999999998,
+                    "text": "o",
+                    "top": 106.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.13999999999999,
-                "width": 3.85,
+                "top": 102.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                102.35999999999999,
+                102.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -7192,11 +7192,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 113.02999999999999,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7208,14 +7208,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 105.13199999999998,
+                    "top": 105.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.35999999999999,
+                "top": 102.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -7258,11 +7258,11 @@
               "x": 77
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 99.85,
+                  "baseline": 100.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7274,23 +7274,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 91.952,
+                  "top": 92.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 108
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 89.17999999999999,
               "width": 3.058,
               "x": 108
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 117.02999999999999,
+                  "baseline": 117.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7302,14 +7302,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 109.13199999999998,
+                  "top": 109.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 106.35999999999999,
+              "top": 106.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -7324,7 +7324,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -7332,20 +7332,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -7388,16 +7388,16 @@
               }
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7409,14 +7409,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 90
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 88.96,
+                "height": 15.6274443359375,
+                "top": 89.12535986328125,
                 "width": 3.85,
                 "x": 90
               },
@@ -7425,17 +7425,17 @@
                 90,
                 89.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7447,55 +7447,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 108
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 89.17999999999999,
                 "width": 3.058,
                 "x": 108
               }
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 117.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 109.13199999999998,
+                    "text": "o",
+                    "top": 110.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.13999999999999,
-                "width": 3.85,
+                "top": 106.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                106.35999999999999,
+                106.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -7503,11 +7503,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 117.02999999999999,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7519,14 +7519,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 109.13199999999998,
+                    "top": 109.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.35999999999999,
+                "top": 106.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -7569,11 +7569,11 @@
               "x": 77
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 97.85,
+                  "baseline": 98.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7585,23 +7585,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 89.952,
+                  "top": 90.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 107.8
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 87.17999999999999,
               "width": 3.058,
               "x": 107.8
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 113.02999999999999,
+                  "baseline": 113.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7613,14 +7613,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 105.13199999999998,
+                  "top": 105.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 102.35999999999999,
+              "top": 102.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -7635,7 +7635,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -7643,20 +7643,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -7699,16 +7699,16 @@
               }
             },
             {
-              "baseline": 97.85,
+              "baseline": 98.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7720,14 +7720,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 89.8
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 86.96,
+                "height": 15.6274443359375,
+                "top": 87.12535986328125,
                 "width": 3.85,
                 "x": 89.8
               },
@@ -7736,17 +7736,17 @@
                 89.8,
                 87.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 97.85,
+                "baseline": 98.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 97.85,
+                    "baseline": 98.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7758,55 +7758,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 89.952,
+                    "top": 90.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 107.8
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 87.17999999999999,
                 "width": 3.058,
                 "x": 107.8
               }
             },
             {
-              "baseline": 113.02999999999999,
+              "baseline": 113.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 113.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 105.13199999999998,
+                    "text": "o",
+                    "top": 106.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.13999999999999,
-                "width": 3.85,
+                "top": 102.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                102.35999999999999,
+                102.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -7814,11 +7814,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 113.02999999999999,
+                "baseline": 113.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 113.02999999999999,
+                    "baseline": 113.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -7830,14 +7830,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 105.13199999999998,
+                    "top": 105.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 102.35999999999999,
+                "top": 102.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -7880,11 +7880,11 @@
               "x": 77
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "fragments": [
                 {
                   "advance": 3.058,
-                  "baseline": 99.85,
+                  "baseline": 100.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7896,23 +7896,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 91.952,
+                  "top": 92.34108203125,
                   "variant": "regular",
                   "width": 3.058,
                   "x": 107.8
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 89.17999999999999,
               "width": 3.058,
               "x": 107.8
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "fragments": [
                 {
                   "advance": 7.337,
-                  "baseline": 117.02999999999999,
+                  "baseline": 117.41908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -7924,14 +7924,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "B",
-                  "top": 109.13199999999998,
+                  "top": 109.52108203124999,
                   "variant": "regular",
                   "width": 7.337,
                   "x": 126
                 }
               ],
               "height": 15.179999999999998,
-              "top": 106.35999999999999,
+              "top": 106.74908203125,
               "width": 7.337,
               "x": 126
             }
@@ -7946,7 +7946,7 @@
                 "baseline": 82.67,
                 "fragments": [
                   {
-                    "advance": 3.85,
+                    "advance": 6.6,
                     "baseline": 82.67,
                     "color": {
                       "r": 0,
@@ -7954,20 +7954,20 @@
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 74.77199999999999,
+                    "text": "o",
+                    "top": 75.751,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 59
                   }
                 ],
                 "height": 15.179999999999998,
                 "top": 71.78,
-                "width": 3.85,
+                "width": 6.6,
                 "x": 59
               },
               "marker_kind": "bullet",
@@ -8010,16 +8010,16 @@
               }
             },
             {
-              "baseline": 99.85,
+              "baseline": 100.23908203124999,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -8031,14 +8031,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 89.8
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 88.96,
+                "height": 15.6274443359375,
+                "top": 89.12535986328125,
                 "width": 3.85,
                 "x": 89.8
               },
@@ -8047,17 +8047,17 @@
                 89.8,
                 89.17999999999999,
                 18,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 99.85,
+                "baseline": 100.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.058,
-                    "baseline": 99.85,
+                    "baseline": 100.23908203124999,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -8069,55 +8069,55 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 91.952,
+                    "top": 92.34108203125,
                     "variant": "regular",
                     "width": 3.058,
                     "x": 107.8
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 89.17999999999999,
                 "width": 3.058,
                 "x": 107.8
               }
             },
             {
-              "baseline": 117.02999999999999,
+              "baseline": 117.41908203125,
               "checked": false,
               "font_size": 11,
               "kind": "marker",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
-                    "advance": 3.85,
-                    "baseline": 117.02999999999999,
+                    "advance": 6.6,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
                       "b": 0,
                       "a": 255
                     },
-                    "font": "Helvetica",
+                    "font": "Courier",
                     "font_size": 11,
-                    "height": 10.175,
+                    "height": 8.645999999999999,
                     "missing_codepoints": [],
-                    "text": "•",
-                    "top": 109.13199999999998,
+                    "text": "o",
+                    "top": 110.50008203125,
                     "variant": "regular",
-                    "width": 3.85,
+                    "width": 6.6,
                     "x": 108
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.13999999999999,
-                "width": 3.85,
+                "top": 106.52908203125,
+                "width": 6.6,
                 "x": 108
               },
               "marker_kind": "bullet",
               "slot": [
                 108,
-                106.35999999999999,
+                106.74908203125,
                 18,
                 15.179999999999998
               ]
@@ -8125,11 +8125,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 117.02999999999999,
+                "baseline": 117.41908203125,
                 "fragments": [
                   {
                     "advance": 7.337,
-                    "baseline": 117.02999999999999,
+                    "baseline": 117.41908203125,
                     "color": {
                       "r": 0,
                       "g": 0,
@@ -8141,14 +8141,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "B",
-                    "top": 109.13199999999998,
+                    "top": 109.52108203124999,
                     "variant": "regular",
                     "width": 7.337,
                     "x": 126
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 106.35999999999999,
+                "top": 106.74908203125,
                 "width": 7.337,
                 "x": 126
               }
@@ -8750,11 +8750,11 @@
               "x": 44.0
             },
             {
-              "baseline": 134.61239999999998,
+              "baseline": 134.67685312499998,
               "fragments": [
                 {
                   "advance": 32.112,
-                  "baseline": 134.61239999999998,
+                  "baseline": 134.67685312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8766,14 +8766,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Bullet ",
-                  "top": 122.6124,
+                  "top": 122.676853125,
                   "variant": "regular",
                   "width": 32.112,
                   "x": 54.0
                 },
                 {
                   "advance": 24.564,
-                  "baseline": 134.61239999999998,
+                  "baseline": 134.67685312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8785,14 +8785,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "with ",
-                  "top": 122.6124,
+                  "top": 122.676853125,
                   "variant": "regular",
                   "width": 24.564,
                   "x": 86.112
                 },
                 {
                   "advance": 57.455999999999996,
-                  "baseline": 134.61239999999998,
+                  "baseline": 134.67685312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8804,14 +8804,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "underlined ",
-                  "top": 122.6124,
+                  "top": 122.676853125,
                   "variant": "regular",
                   "width": 57.455999999999996,
                   "x": 110.676
                 },
                 {
                   "advance": 19.416,
-                  "baseline": 134.61239999999998,
+                  "baseline": 134.67685312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8823,14 +8823,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "text",
-                  "top": 122.6124,
+                  "top": 122.676853125,
                   "variant": "regular",
                   "width": 19.416,
                   "x": 168.132
                 },
                 {
                   "advance": 2.988,
-                  "baseline": 134.61239999999998,
+                  "baseline": 134.67685312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8842,23 +8842,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": ".",
-                  "top": 122.6124,
+                  "top": 122.676853125,
                   "variant": "regular",
                   "width": 2.988,
                   "x": 187.548
                 }
               ],
-              "height": 18.298799999999996,
+              "height": 18.363253124999996,
               "top": 122.6124,
               "width": 136.536,
               "x": 54.0
             },
             {
-              "baseline": 155.05999999999997,
+              "baseline": 155.12445312499997,
               "fragments": [
                 {
                   "advance": 58.04399999999999,
-                  "baseline": 155.05999999999997,
+                  "baseline": 155.12445312499997,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8870,14 +8870,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Completed ",
-                  "top": 143.05999999999997,
+                  "top": 143.12445312499997,
                   "variant": "regular",
                   "width": 58.04399999999999,
                   "x": 54.4
                 },
                 {
                   "advance": 24.06,
-                  "baseline": 155.05999999999997,
+                  "baseline": 155.12445312499997,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8889,23 +8889,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "task.",
-                  "top": 143.05999999999997,
+                  "top": 143.12445312499997,
                   "variant": "regular",
                   "width": 24.06,
                   "x": 112.44399999999999
                 }
               ],
               "height": 18.46992,
-              "top": 142.91119999999998,
+              "top": 142.97565312499998,
               "width": 96.50399999999999,
               "x": 40.0
             },
             {
-              "baseline": 175.52991999999998,
+              "baseline": 175.59437312499998,
               "fragments": [
                 {
                   "advance": 43.932,
-                  "baseline": 175.52991999999998,
+                  "baseline": 175.59437312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8917,14 +8917,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Pending ",
-                  "top": 163.52991999999998,
+                  "top": 163.59437312499998,
                   "variant": "regular",
                   "width": 43.932,
                   "x": 54.4
                 },
                 {
                   "advance": 24.06,
-                  "baseline": 175.52991999999998,
+                  "baseline": 175.59437312499998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8936,23 +8936,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "task.",
-                  "top": 163.52991999999998,
+                  "top": 163.59437312499998,
                   "variant": "regular",
                   "width": 24.06,
                   "x": 98.332
                 }
               ],
               "height": 18.46992,
-              "top": 163.38111999999998,
+              "top": 163.44557312499998,
               "width": 82.392,
               "x": 40.0
             },
             {
-              "baseline": 195.85103999999998,
+              "baseline": 195.97994624999998,
               "fragments": [
                 {
                   "advance": 8.928,
-                  "baseline": 195.85103999999998,
+                  "baseline": 195.97994624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8964,14 +8964,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "A ",
-                  "top": 183.85103999999998,
+                  "top": 183.97994624999998,
                   "variant": "regular",
                   "width": 8.928,
                   "x": 54.0
                 },
                 {
                   "advance": 36.612,
-                  "baseline": 195.85103999999998,
+                  "baseline": 195.97994624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -8983,14 +8983,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "nested ",
-                  "top": 183.85103999999998,
+                  "top": 183.97994624999998,
                   "variant": "regular",
                   "width": 36.612,
                   "x": 62.928
                 },
                 {
                   "advance": 50.507999999999996,
-                  "baseline": 195.85103999999998,
+                  "baseline": 195.97994624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9002,14 +9002,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "sequence ",
-                  "top": 183.85103999999998,
+                  "top": 183.97994624999998,
                   "variant": "regular",
                   "width": 50.507999999999996,
                   "x": 99.54
                 },
                 {
                   "advance": 39.276,
-                  "baseline": 195.85103999999998,
+                  "baseline": 195.97994624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9021,23 +9021,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "follows.",
-                  "top": 183.85103999999998,
+                  "top": 183.97994624999998,
                   "variant": "regular",
                   "width": 39.276,
                   "x": 150.048
                 }
               ],
-              "height": 18.298799999999996,
-              "top": 183.85103999999998,
+              "height": 18.363253124999996,
+              "top": 183.91549312499998,
               "width": 135.324,
               "x": 54.0
             },
             {
-              "baseline": 216.14983999999998,
+              "baseline": 216.27874624999998,
               "fragments": [
                 {
                   "advance": 24.528,
-                  "baseline": 216.14983999999998,
+                  "baseline": 216.27874624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9049,14 +9049,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "First ",
-                  "top": 204.14983999999998,
+                  "top": 204.27874624999998,
                   "variant": "regular",
                   "width": 24.528,
                   "x": 78.0
                 },
                 {
                   "advance": 30.228,
-                  "baseline": 216.14983999999998,
+                  "baseline": 216.27874624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9068,23 +9068,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "letter.",
-                  "top": 204.14983999999998,
+                  "top": 204.27874624999998,
                   "variant": "regular",
                   "width": 30.228,
                   "x": 102.52799999999999
                 }
               ],
               "height": 18.298799999999996,
-              "top": 204.14983999999998,
+              "top": 204.27874624999998,
               "width": 54.756,
               "x": 78.0
             },
             {
-              "baseline": 236.44863999999998,
+              "baseline": 236.57754624999998,
               "fragments": [
                 {
                   "advance": 50.508,
-                  "baseline": 236.44863999999998,
+                  "baseline": 236.57754624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9096,14 +9096,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Repeated ",
-                  "top": 224.44863999999998,
+                  "top": 224.57754624999998,
                   "variant": "regular",
                   "width": 50.508,
                   "x": 78.0
                 },
                 {
                   "advance": 30.228,
-                  "baseline": 236.44863999999998,
+                  "baseline": 236.57754624999998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9115,23 +9115,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "letter.",
-                  "top": 224.44863999999998,
+                  "top": 224.57754624999998,
                   "variant": "regular",
                   "width": 30.228,
                   "x": 128.508
                 }
               ],
               "height": 18.298799999999996,
-              "top": 224.44863999999998,
+              "top": 224.57754624999998,
               "width": 80.736,
               "x": 78.0
             },
             {
-              "baseline": 256.74744,
+              "baseline": 256.87634625,
               "fragments": [
                 {
                   "advance": 56.004,
-                  "baseline": 256.74744,
+                  "baseline": 256.87634625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9143,14 +9143,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Numbered ",
-                  "top": 244.74743999999998,
+                  "top": 244.87634624999998,
                   "variant": "regular",
                   "width": 56.004,
                   "x": 60.0
                 },
                 {
                   "advance": 24.683999999999997,
-                  "baseline": 256.74744,
+                  "baseline": 256.87634625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9162,23 +9162,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "step.",
-                  "top": 244.74743999999998,
+                  "top": 244.87634624999998,
                   "variant": "regular",
                   "width": 24.683999999999997,
                   "x": 116.00399999999999
                 }
               ],
               "height": 18.298799999999996,
-              "top": 244.74743999999998,
+              "top": 244.87634624999998,
               "width": 80.68799999999999,
               "x": 60.0
             },
             {
-              "baseline": 277.19503999999995,
+              "baseline": 277.32394624999995,
               "fragments": [
                 {
                   "advance": 8.928,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9190,14 +9190,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "A ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 8.928,
                   "x": 56.4
                 },
                 {
                   "advance": 23.471999999999998,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9209,14 +9209,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "task ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 23.471999999999998,
                   "x": 65.328
                 },
                 {
                   "advance": 26.543999999999997,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9228,14 +9228,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "does ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 26.543999999999997,
                   "x": 88.8
                 },
                 {
                   "advance": 19.524,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9247,14 +9247,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "not ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 19.524,
                   "x": 115.344
                 },
                 {
                   "advance": 48.395999999999994,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9266,14 +9266,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "consume ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 48.395999999999994,
                   "x": 134.868
                 },
                 {
                   "advance": 8.448,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9285,14 +9285,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "a ",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 8.448,
                   "x": 183.26399999999998
                 },
                 {
                   "advance": 42.78,
-                  "baseline": 277.19503999999995,
+                  "baseline": 277.32394624999995,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9304,23 +9304,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "number.",
-                  "top": 265.19503999999995,
+                  "top": 265.32394624999995,
                   "variant": "regular",
                   "width": 42.78,
                   "x": 191.712
                 }
               ],
               "height": 18.46992,
-              "top": 265.04623999999995,
+              "top": 265.17514624999995,
               "width": 192.492,
               "x": 42.0
             },
             {
-              "baseline": 297.51615999999996,
+              "baseline": 297.64506624999996,
               "fragments": [
                 {
                   "advance": 42.696,
-                  "baseline": 297.51615999999996,
+                  "baseline": 297.64506624999996,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9332,14 +9332,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "Another ",
-                  "top": 285.51615999999996,
+                  "top": 285.64506624999996,
                   "variant": "regular",
                   "width": 42.696,
                   "x": 60.0
                 },
                 {
                   "advance": 24.683999999999997,
-                  "baseline": 297.51615999999996,
+                  "baseline": 297.64506624999996,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9351,23 +9351,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "step.",
-                  "top": 285.51615999999996,
+                  "top": 285.64506624999996,
                   "variant": "regular",
                   "width": 24.683999999999997,
                   "x": 102.696
                 }
               ],
               "height": 18.298799999999996,
-              "top": 285.51615999999996,
+              "top": 285.64506624999996,
               "width": 67.38,
               "x": 60.0
             },
             {
-              "baseline": 320.48495999999994,
+              "baseline": 320.61386624999994,
               "fragments": [
                 {
                   "advance": 10.395,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9379,14 +9379,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "A ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 10.395,
                   "x": 60.0
                 },
                 {
                   "advance": 30.58,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9398,14 +9398,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "quote ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 30.58,
                   "x": 70.395
                 },
                 {
                   "advance": 22.616,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9417,14 +9417,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "with ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 22.616,
                   "x": 100.975
                 },
                 {
                   "advance": 50.743,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9436,14 +9436,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "emphasis",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "bold_italic",
                   "width": 50.743,
                   "x": 123.591
                 },
                 {
                   "advance": 3.058,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9455,14 +9455,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 3.058,
                   "x": 174.334
                 },
                 {
                   "advance": 21.406,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9474,14 +9474,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "and ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 21.406,
                   "x": 177.392
                 },
                 {
                   "advance": 42.79,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9493,14 +9493,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "ordinary ",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 42.79,
                   "x": 198.798
                 },
                 {
                   "advance": 20.79,
-                  "baseline": 320.48495999999994,
+                  "baseline": 320.61386624999994,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -9512,14 +9512,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "text.",
-                  "top": 312.5869599999999,
+                  "top": 312.7158662499999,
                   "variant": "italic",
                   "width": 20.79,
                   "x": 241.588
                 }
               ],
               "height": 15.679999999999998,
-              "top": 309.8149599999999,
+              "top": 309.9438662499999,
               "width": 202.378,
               "x": 60.0
             }
@@ -10168,16 +10168,16 @@
               }
             },
             {
-              "baseline": 134.61239999999998,
+              "baseline": 134.67685312499998,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 134.61239999999998,
+                "baseline": 134.67685312499998,
                 "fragments": [
                   {
                     "advance": 3.648,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10189,14 +10189,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 122.61239999999998,
+                    "top": 122.67685312499998,
                     "variant": "regular",
                     "width": 3.648,
                     "x": 40.0
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 121.86299999999999,
+                "height": 18.372921093749998,
+                "top": 121.89039257812499,
                 "width": 3.648,
                 "x": 40.0
               },
@@ -10205,17 +10205,17 @@
                 40.0,
                 122.6124,
                 14.0,
-                18.298799999999996
+                18.363253124999996
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 134.61239999999998,
+                "baseline": 134.67685312499998,
                 "fragments": [
                   {
                     "advance": 32.112,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10227,14 +10227,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Bullet ",
-                    "top": 122.6124,
+                    "top": 122.676853125,
                     "variant": "regular",
                     "width": 32.112,
                     "x": 54.0
                   },
                   {
                     "advance": 24.564,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10246,14 +10246,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "with ",
-                    "top": 122.6124,
+                    "top": 122.676853125,
                     "variant": "regular",
                     "width": 24.564,
                     "x": 86.112
                   },
                   {
                     "advance": 57.455999999999996,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10265,14 +10265,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "underlined ",
-                    "top": 122.6124,
+                    "top": 122.676853125,
                     "variant": "regular",
                     "width": 57.455999999999996,
                     "x": 110.676
                   },
                   {
                     "advance": 19.416,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10284,14 +10284,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "text",
-                    "top": 122.6124,
+                    "top": 122.676853125,
                     "variant": "regular",
                     "width": 19.416,
                     "x": 168.132
                   },
                   {
                     "advance": 2.988,
-                    "baseline": 134.61239999999998,
+                    "baseline": 134.67685312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10303,13 +10303,13 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": ".",
-                    "top": 122.6124,
+                    "top": 122.676853125,
                     "variant": "regular",
                     "width": 2.988,
                     "x": 187.548
                   }
                 ],
-                "height": 18.298799999999996,
+                "height": 18.363253124999996,
                 "top": 122.6124,
                 "width": 136.536,
                 "x": 54.0
@@ -10322,10 +10322,10 @@
               "kind": "decoration",
               "start": 110.676,
               "width": 0.72,
-              "y": 135.6924
+              "y": 135.756853125
             },
             {
-              "baseline": 155.05999999999997,
+              "baseline": 155.12445312499997,
               "checked": true,
               "font_size": 12.0,
               "kind": "marker",
@@ -10333,7 +10333,7 @@
               "marker_kind": "task",
               "slot": [
                 40.0,
-                142.91119999999998,
+                142.97565312499998,
                 12.0,
                 18.46992
               ]
@@ -10341,11 +10341,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 155.05999999999997,
+                "baseline": 155.12445312499997,
                 "fragments": [
                   {
                     "advance": 58.04399999999999,
-                    "baseline": 155.05999999999997,
+                    "baseline": 155.12445312499997,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10357,14 +10357,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Completed ",
-                    "top": 143.05999999999997,
+                    "top": 143.12445312499997,
                     "variant": "regular",
                     "width": 58.04399999999999,
                     "x": 54.4
                   },
                   {
                     "advance": 24.06,
-                    "baseline": 155.05999999999997,
+                    "baseline": 155.12445312499997,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10376,20 +10376,20 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "task.",
-                    "top": 143.05999999999997,
+                    "top": 143.12445312499997,
                     "variant": "regular",
                     "width": 24.06,
                     "x": 112.44399999999999
                   }
                 ],
                 "height": 18.46992,
-                "top": 142.91119999999998,
+                "top": 142.97565312499998,
                 "width": 96.50399999999999,
                 "x": 40.0
               }
             },
             {
-              "baseline": 175.52991999999998,
+              "baseline": 175.59437312499998,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
@@ -10397,7 +10397,7 @@
               "marker_kind": "task",
               "slot": [
                 40.0,
-                163.38111999999998,
+                163.44557312499998,
                 12.0,
                 18.46992
               ]
@@ -10405,11 +10405,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 175.52991999999998,
+                "baseline": 175.59437312499998,
                 "fragments": [
                   {
                     "advance": 43.932,
-                    "baseline": 175.52991999999998,
+                    "baseline": 175.59437312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10421,14 +10421,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Pending ",
-                    "top": 163.52991999999998,
+                    "top": 163.59437312499998,
                     "variant": "regular",
                     "width": 43.932,
                     "x": 54.4
                   },
                   {
                     "advance": 24.06,
-                    "baseline": 175.52991999999998,
+                    "baseline": 175.59437312499998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10440,29 +10440,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "task.",
-                    "top": 163.52991999999998,
+                    "top": 163.59437312499998,
                     "variant": "regular",
                     "width": 24.06,
                     "x": 98.332
                   }
                 ],
                 "height": 18.46992,
-                "top": 163.38111999999998,
+                "top": 163.44557312499998,
                 "width": 82.392,
                 "x": 40.0
               }
             },
             {
-              "baseline": 195.85103999999998,
+              "baseline": 195.97994624999998,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 195.85103999999998,
+                "baseline": 195.97994624999998,
                 "fragments": [
                   {
                     "advance": 3.648,
-                    "baseline": 195.85103999999998,
+                    "baseline": 195.97994624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10474,33 +10474,33 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 183.85103999999998,
+                    "top": 183.97994624999998,
                     "variant": "regular",
                     "width": 3.648,
                     "x": 40.0
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 183.10164,
+                "height": 18.372921093749998,
+                "top": 183.193485703125,
                 "width": 3.648,
                 "x": 40.0
               },
               "marker_kind": "bullet",
               "slot": [
                 40.0,
-                183.85103999999998,
+                183.91549312499998,
                 14.0,
-                18.298799999999996
+                18.363253124999996
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 195.85103999999998,
+                "baseline": 195.97994624999998,
                 "fragments": [
                   {
                     "advance": 8.928,
-                    "baseline": 195.85103999999998,
+                    "baseline": 195.97994624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10512,14 +10512,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "A ",
-                    "top": 183.85103999999998,
+                    "top": 183.97994624999998,
                     "variant": "regular",
                     "width": 8.928,
                     "x": 54.0
                   },
                   {
                     "advance": 36.612,
-                    "baseline": 195.85103999999998,
+                    "baseline": 195.97994624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10531,14 +10531,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "nested ",
-                    "top": 183.85103999999998,
+                    "top": 183.97994624999998,
                     "variant": "regular",
                     "width": 36.612,
                     "x": 62.928
                   },
                   {
                     "advance": 50.507999999999996,
-                    "baseline": 195.85103999999998,
+                    "baseline": 195.97994624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10550,14 +10550,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "sequence ",
-                    "top": 183.85103999999998,
+                    "top": 183.97994624999998,
                     "variant": "regular",
                     "width": 50.507999999999996,
                     "x": 99.54
                   },
                   {
                     "advance": 39.276,
-                    "baseline": 195.85103999999998,
+                    "baseline": 195.97994624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10569,29 +10569,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "follows.",
-                    "top": 183.85103999999998,
+                    "top": 183.97994624999998,
                     "variant": "regular",
                     "width": 39.276,
                     "x": 150.048
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 183.85103999999998,
+                "height": 18.363253124999996,
+                "top": 183.91549312499998,
                 "width": 135.324,
                 "x": 54.0
               }
             },
             {
-              "baseline": 216.14983999999998,
+              "baseline": 216.27874624999998,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 216.14983999999998,
+                "baseline": 216.27874624999998,
                 "fragments": [
                   {
                     "advance": 8.088000000000001,
-                    "baseline": 216.14983999999998,
+                    "baseline": 216.27874624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10603,21 +10603,21 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "z.",
-                    "top": 204.14983999999998,
+                    "top": 204.27874624999998,
                     "variant": "regular",
                     "width": 8.088000000000001,
                     "x": 60.0
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 203.40044,
+                "top": 203.52934625,
                 "width": 8.088000000000001,
                 "x": 60.0
               },
               "marker_kind": "ordered",
               "slot": [
                 60.0,
-                204.14983999999998,
+                204.27874624999998,
                 18.0,
                 18.298799999999996
               ]
@@ -10625,11 +10625,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 216.14983999999998,
+                "baseline": 216.27874624999998,
                 "fragments": [
                   {
                     "advance": 24.528,
-                    "baseline": 216.14983999999998,
+                    "baseline": 216.27874624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10641,14 +10641,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "First ",
-                    "top": 204.14983999999998,
+                    "top": 204.27874624999998,
                     "variant": "regular",
                     "width": 24.528,
                     "x": 78.0
                   },
                   {
                     "advance": 30.228,
-                    "baseline": 216.14983999999998,
+                    "baseline": 216.27874624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10660,29 +10660,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "letter.",
-                    "top": 204.14983999999998,
+                    "top": 204.27874624999998,
                     "variant": "regular",
                     "width": 30.228,
                     "x": 102.52799999999999
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 204.14983999999998,
+                "top": 204.27874624999998,
                 "width": 54.756,
                 "x": 78.0
               }
             },
             {
-              "baseline": 236.44863999999998,
+              "baseline": 236.57754624999998,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 236.44863999999998,
+                "baseline": 236.57754624999998,
                 "fragments": [
                   {
                     "advance": 15.084,
-                    "baseline": 236.44863999999998,
+                    "baseline": 236.57754624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10694,21 +10694,21 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "aa.",
-                    "top": 224.44863999999998,
+                    "top": 224.57754624999998,
                     "variant": "regular",
                     "width": 15.084,
                     "x": 60.0
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 223.69924,
+                "top": 223.82814625,
                 "width": 15.084,
                 "x": 60.0
               },
               "marker_kind": "ordered",
               "slot": [
                 60.0,
-                224.44863999999998,
+                224.57754624999998,
                 18.0,
                 18.298799999999996
               ]
@@ -10716,11 +10716,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 236.44863999999998,
+                "baseline": 236.57754624999998,
                 "fragments": [
                   {
                     "advance": 50.508,
-                    "baseline": 236.44863999999998,
+                    "baseline": 236.57754624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10732,14 +10732,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Repeated ",
-                    "top": 224.44863999999998,
+                    "top": 224.57754624999998,
                     "variant": "regular",
                     "width": 50.508,
                     "x": 78.0
                   },
                   {
                     "advance": 30.228,
-                    "baseline": 236.44863999999998,
+                    "baseline": 236.57754624999998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10751,29 +10751,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "letter.",
-                    "top": 224.44863999999998,
+                    "top": 224.57754624999998,
                     "variant": "regular",
                     "width": 30.228,
                     "x": 128.508
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 224.44863999999998,
+                "top": 224.57754624999998,
                 "width": 80.736,
                 "x": 78.0
               }
             },
             {
-              "baseline": 256.74744,
+              "baseline": 256.87634625,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 256.74744,
+                "baseline": 256.87634625,
                 "fragments": [
                   {
                     "advance": 8.952,
-                    "baseline": 256.74744,
+                    "baseline": 256.87634625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10785,21 +10785,21 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "8.",
-                    "top": 244.74743999999998,
+                    "top": 244.87634624999998,
                     "variant": "regular",
                     "width": 8.952,
                     "x": 42.0
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 243.99804,
+                "top": 244.12694625,
                 "width": 8.952,
                 "x": 42.0
               },
               "marker_kind": "ordered",
               "slot": [
                 42.0,
-                244.74743999999998,
+                244.87634624999998,
                 18.0,
                 18.298799999999996
               ]
@@ -10807,11 +10807,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 256.74744,
+                "baseline": 256.87634625,
                 "fragments": [
                   {
                     "advance": 56.004,
-                    "baseline": 256.74744,
+                    "baseline": 256.87634625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10823,14 +10823,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Numbered ",
-                    "top": 244.74743999999998,
+                    "top": 244.87634624999998,
                     "variant": "regular",
                     "width": 56.004,
                     "x": 60.0
                   },
                   {
                     "advance": 24.683999999999997,
-                    "baseline": 256.74744,
+                    "baseline": 256.87634625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10842,20 +10842,20 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "step.",
-                    "top": 244.74743999999998,
+                    "top": 244.87634624999998,
                     "variant": "regular",
                     "width": 24.683999999999997,
                     "x": 116.00399999999999
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 244.74743999999998,
+                "top": 244.87634624999998,
                 "width": 80.68799999999999,
                 "x": 60.0
               }
             },
             {
-              "baseline": 277.19503999999995,
+              "baseline": 277.32394624999995,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
@@ -10863,7 +10863,7 @@
               "marker_kind": "task",
               "slot": [
                 42.0,
-                265.04623999999995,
+                265.17514624999995,
                 12.0,
                 18.46992
               ]
@@ -10871,11 +10871,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 277.19503999999995,
+                "baseline": 277.32394624999995,
                 "fragments": [
                   {
                     "advance": 8.928,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10887,14 +10887,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "A ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 8.928,
                     "x": 56.4
                   },
                   {
                     "advance": 23.471999999999998,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10906,14 +10906,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "task ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 23.471999999999998,
                     "x": 65.328
                   },
                   {
                     "advance": 26.543999999999997,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10925,14 +10925,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "does ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 26.543999999999997,
                     "x": 88.8
                   },
                   {
                     "advance": 19.524,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10944,14 +10944,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "not ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 19.524,
                     "x": 115.344
                   },
                   {
                     "advance": 48.395999999999994,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10963,14 +10963,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "consume ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 48.395999999999994,
                     "x": 134.868
                   },
                   {
                     "advance": 8.448,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -10982,14 +10982,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "a ",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 8.448,
                     "x": 183.26399999999998
                   },
                   {
                     "advance": 42.78,
-                    "baseline": 277.19503999999995,
+                    "baseline": 277.32394624999995,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11001,29 +11001,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "number.",
-                    "top": 265.19503999999995,
+                    "top": 265.32394624999995,
                     "variant": "regular",
                     "width": 42.78,
                     "x": 191.712
                   }
                 ],
                 "height": 18.46992,
-                "top": 265.04623999999995,
+                "top": 265.17514624999995,
                 "width": 192.492,
                 "x": 42.0
               }
             },
             {
-              "baseline": 297.51615999999996,
+              "baseline": 297.64506624999996,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 297.51615999999996,
+                "baseline": 297.64506624999996,
                 "fragments": [
                   {
                     "advance": 8.952,
-                    "baseline": 297.51615999999996,
+                    "baseline": 297.64506624999996,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11035,21 +11035,21 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "9.",
-                    "top": 285.51615999999996,
+                    "top": 285.64506624999996,
                     "variant": "regular",
                     "width": 8.952,
                     "x": 42.0
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 284.7667599999999,
+                "top": 284.8956662499999,
                 "width": 8.952,
                 "x": 42.0
               },
               "marker_kind": "ordered",
               "slot": [
                 42.0,
-                285.51615999999996,
+                285.64506624999996,
                 18.0,
                 18.298799999999996
               ]
@@ -11057,11 +11057,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 297.51615999999996,
+                "baseline": 297.64506624999996,
                 "fragments": [
                   {
                     "advance": 42.696,
-                    "baseline": 297.51615999999996,
+                    "baseline": 297.64506624999996,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11073,14 +11073,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "Another ",
-                    "top": 285.51615999999996,
+                    "top": 285.64506624999996,
                     "variant": "regular",
                     "width": 42.696,
                     "x": 60.0
                   },
                   {
                     "advance": 24.683999999999997,
-                    "baseline": 297.51615999999996,
+                    "baseline": 297.64506624999996,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11092,14 +11092,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "step.",
-                    "top": 285.51615999999996,
+                    "top": 285.64506624999996,
                     "variant": "regular",
                     "width": 24.683999999999997,
                     "x": 102.696
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 285.51615999999996,
+                "top": 285.64506624999996,
                 "width": 67.38,
                 "x": 60.0
               }
@@ -11107,7 +11107,7 @@
             {
               "bounds": [
                 58.5,
-                309.8149599999999,
+                309.9438662499999,
                 339.0,
                 15.679999999999998
               ],
@@ -11118,23 +11118,23 @@
               "color": "557722",
               "end": [
                 397.5,
-                325.24495999999994
+                325.37386624999994
               ],
               "kind": "rule",
               "start": [
                 58.5,
-                325.24495999999994
+                325.37386624999994
               ],
               "width": 0.5
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 320.48495999999994,
+                "baseline": 320.61386624999994,
                 "fragments": [
                   {
                     "advance": 10.395,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11146,14 +11146,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "A ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 10.395,
                     "x": 60.0
                   },
                   {
                     "advance": 30.58,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11165,14 +11165,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "quote ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 30.58,
                     "x": 70.395
                   },
                   {
                     "advance": 22.616,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11184,14 +11184,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "with ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 22.616,
                     "x": 100.975
                   },
                   {
                     "advance": 50.743,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11203,14 +11203,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "emphasis",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "bold_italic",
                     "width": 50.743,
                     "x": 123.591
                   },
                   {
                     "advance": 3.058,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11222,14 +11222,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 3.058,
                     "x": 174.334
                   },
                   {
                     "advance": 21.406,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11241,14 +11241,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "and ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 21.406,
                     "x": 177.392
                   },
                   {
                     "advance": 42.79,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11260,14 +11260,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "ordinary ",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 42.79,
                     "x": 198.798
                   },
                   {
                     "advance": 20.79,
-                    "baseline": 320.48495999999994,
+                    "baseline": 320.61386624999994,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -11279,14 +11279,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "text.",
-                    "top": 312.5869599999999,
+                    "top": 312.7158662499999,
                     "variant": "italic",
                     "width": 20.79,
                     "x": 241.588
                   }
                 ],
                 "height": 15.679999999999998,
-                "top": 309.8149599999999,
+                "top": 309.9438662499999,
                 "width": 202.378,
                 "x": 60.0
               }
@@ -11711,11 +11711,11 @@
               "x": 60.0
             },
             {
-              "baseline": 162.058,
+              "baseline": 162.122453125,
               "fragments": [
                 {
                   "advance": 2.4,
-                  "baseline": 162.058,
+                  "baseline": 162.122453125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11727,23 +11727,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": " ",
-                  "top": 150.058,
+                  "top": 150.122453125,
                   "variant": "regular",
                   "width": 2.4,
                   "x": 60.0
                 }
               ],
-              "height": 18.298799999999996,
+              "height": 18.363253124999996,
               "top": 150.058,
               "width": 2.4,
               "x": 60.0
             },
             {
-              "baseline": 182.3568,
+              "baseline": 182.48570625,
               "fragments": [
                 {
                   "advance": 26.604,
-                  "baseline": 182.3568,
+                  "baseline": 182.48570625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11755,14 +11755,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "After ",
-                  "top": 170.3568,
+                  "top": 170.48570625,
                   "variant": "regular",
                   "width": 26.604,
                   "x": 60.0
                 },
                 {
                   "advance": 18.936,
-                  "baseline": 182.3568,
+                  "baseline": 182.48570625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11774,14 +11774,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "the ",
-                  "top": 170.3568,
+                  "top": 170.48570625,
                   "variant": "regular",
                   "width": 18.936,
                   "x": 86.604
                 },
                 {
                   "advance": 34.620000000000005,
-                  "baseline": 182.3568,
+                  "baseline": 182.48570625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11793,14 +11793,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "empty ",
-                  "top": 170.3568,
+                  "top": 170.48570625,
                   "variant": "regular",
                   "width": 34.620000000000005,
                   "x": 105.53999999999999
                 },
                 {
                   "advance": 25.896,
-                  "baseline": 182.3568,
+                  "baseline": 182.48570625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11812,23 +11812,23 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "item.",
-                  "top": 170.3568,
+                  "top": 170.48570625,
                   "variant": "regular",
                   "width": 25.896,
                   "x": 140.16
                 }
               ],
-              "height": 18.298799999999996,
-              "top": 170.3568,
+              "height": 18.363253124999996,
+              "top": 170.421253125,
               "width": 106.056,
               "x": 60.0
             },
             {
-              "baseline": 202.6556,
+              "baseline": 202.78450625,
               "fragments": [
                 {
                   "advance": 8.928,
-                  "baseline": 202.6556,
+                  "baseline": 202.78450625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11840,14 +11840,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "A ",
-                  "top": 190.6556,
+                  "top": 190.78450625,
                   "variant": "regular",
                   "width": 8.928,
                   "x": 24.0
                 },
                 {
                   "advance": 24.527999999999995,
-                  "baseline": 202.6556,
+                  "baseline": 202.78450625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11859,14 +11859,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "final ",
-                  "top": 190.6556,
+                  "top": 190.78450625,
                   "variant": "regular",
                   "width": 24.527999999999995,
                   "x": 32.928
                 },
                 {
                   "advance": 39.276,
-                  "baseline": 202.6556,
+                  "baseline": 202.78450625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11878,14 +11878,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "shaded ",
-                  "top": 190.6556,
+                  "top": 190.78450625,
                   "variant": "regular",
                   "width": 39.276,
                   "x": 57.455999999999996
                 },
                 {
                   "advance": 21.516,
-                  "baseline": 202.6556,
+                  "baseline": 202.78450625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -11897,14 +11897,14 @@
                   "height": 15.911999999999999,
                   "missing_codepoints": [],
                   "text": "line.",
-                  "top": 190.6556,
+                  "top": 190.78450625,
                   "variant": "regular",
                   "width": 21.516,
                   "x": 96.732
                 }
               ],
               "height": 18.298799999999996,
-              "top": 190.6556,
+              "top": 190.78450625,
               "width": 94.24799999999999,
               "x": 24.0
             }
@@ -12508,16 +12508,16 @@
               }
             },
             {
-              "baseline": 162.058,
+              "baseline": 162.122453125,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 162.058,
+                "baseline": 162.122453125,
                 "fragments": [
                   {
                     "advance": 3.648,
-                    "baseline": 162.058,
+                    "baseline": 162.122453125,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12529,14 +12529,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 150.058,
+                    "top": 150.122453125,
                     "variant": "regular",
                     "width": 3.648,
                     "x": 42.0
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 149.3086,
+                "height": 18.372921093749998,
+                "top": 149.335992578125,
                 "width": 3.648,
                 "x": 42.0
               },
@@ -12545,17 +12545,17 @@
                 42.0,
                 150.058,
                 18.0,
-                18.298799999999996
+                18.363253124999996
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 162.058,
+                "baseline": 162.122453125,
                 "fragments": [
                   {
                     "advance": 2.4,
-                    "baseline": 162.058,
+                    "baseline": 162.122453125,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12567,29 +12567,29 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": " ",
-                    "top": 150.058,
+                    "top": 150.122453125,
                     "variant": "regular",
                     "width": 2.4,
                     "x": 60.0
                   }
                 ],
-                "height": 18.298799999999996,
+                "height": 18.363253124999996,
                 "top": 150.058,
                 "width": 2.4,
                 "x": 60.0
               }
             },
             {
-              "baseline": 182.3568,
+              "baseline": 182.48570625,
               "checked": false,
               "font_size": 12.0,
               "kind": "marker",
               "line": {
-                "baseline": 182.3568,
+                "baseline": 182.48570625,
                 "fragments": [
                   {
                     "advance": 3.648,
-                    "baseline": 182.3568,
+                    "baseline": 182.48570625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12601,33 +12601,33 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 170.3568,
+                    "top": 170.48570625,
                     "variant": "regular",
                     "width": 3.648,
                     "x": 42.0
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 169.6074,
+                "height": 18.372921093749998,
+                "top": 169.699245703125,
                 "width": 3.648,
                 "x": 42.0
               },
               "marker_kind": "bullet",
               "slot": [
                 42.0,
-                170.3568,
+                170.421253125,
                 18.0,
-                18.298799999999996
+                18.363253124999996
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 182.3568,
+                "baseline": 182.48570625,
                 "fragments": [
                   {
                     "advance": 26.604,
-                    "baseline": 182.3568,
+                    "baseline": 182.48570625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12639,14 +12639,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "After ",
-                    "top": 170.3568,
+                    "top": 170.48570625,
                     "variant": "regular",
                     "width": 26.604,
                     "x": 60.0
                   },
                   {
                     "advance": 18.936,
-                    "baseline": 182.3568,
+                    "baseline": 182.48570625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12658,14 +12658,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "the ",
-                    "top": 170.3568,
+                    "top": 170.48570625,
                     "variant": "regular",
                     "width": 18.936,
                     "x": 86.604
                   },
                   {
                     "advance": 34.620000000000005,
-                    "baseline": 182.3568,
+                    "baseline": 182.48570625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12677,14 +12677,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "empty ",
-                    "top": 170.3568,
+                    "top": 170.48570625,
                     "variant": "regular",
                     "width": 34.620000000000005,
                     "x": 105.53999999999999
                   },
                   {
                     "advance": 25.896,
-                    "baseline": 182.3568,
+                    "baseline": 182.48570625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12696,14 +12696,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "item.",
-                    "top": 170.3568,
+                    "top": 170.48570625,
                     "variant": "regular",
                     "width": 25.896,
                     "x": 140.16
                   }
                 ],
-                "height": 18.298799999999996,
-                "top": 170.3568,
+                "height": 18.363253124999996,
+                "top": 170.421253125,
                 "width": 106.056,
                 "x": 60.0
               }
@@ -12711,7 +12711,7 @@
             {
               "bounds": [
                 22.5,
-                190.6556,
+                190.78450625,
                 375.0,
                 18.298799999999996
               ],
@@ -12721,11 +12721,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 202.6556,
+                "baseline": 202.78450625,
                 "fragments": [
                   {
                     "advance": 8.928,
-                    "baseline": 202.6556,
+                    "baseline": 202.78450625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12737,14 +12737,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "A ",
-                    "top": 190.6556,
+                    "top": 190.78450625,
                     "variant": "regular",
                     "width": 8.928,
                     "x": 24.0
                   },
                   {
                     "advance": 24.527999999999995,
-                    "baseline": 202.6556,
+                    "baseline": 202.78450625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12756,14 +12756,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "final ",
-                    "top": 190.6556,
+                    "top": 190.78450625,
                     "variant": "regular",
                     "width": 24.527999999999995,
                     "x": 32.928
                   },
                   {
                     "advance": 39.276,
-                    "baseline": 202.6556,
+                    "baseline": 202.78450625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12775,14 +12775,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "shaded ",
-                    "top": 190.6556,
+                    "top": 190.78450625,
                     "variant": "regular",
                     "width": 39.276,
                     "x": 57.455999999999996
                   },
                   {
                     "advance": 21.516,
-                    "baseline": 202.6556,
+                    "baseline": 202.78450625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -12794,14 +12794,14 @@
                     "height": 15.911999999999999,
                     "missing_codepoints": [],
                     "text": "line.",
-                    "top": 190.6556,
+                    "top": 190.78450625,
                     "variant": "regular",
                     "width": 21.516,
                     "x": 96.732
                   }
                 ],
                 "height": 18.298799999999996,
-                "top": 190.6556,
+                "top": 190.78450625,
                 "width": 94.24799999999999,
                 "x": 24.0
               }
@@ -14722,11 +14722,11 @@
         {
           "lines": [
             {
-              "baseline": 84.67,
+              "baseline": 85.05908203125,
               "fragments": [
                 {
                   "advance": 58.685,
-                  "baseline": 84.67,
+                  "baseline": 85.05908203125,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -14738,23 +14738,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "FirstSecond",
-                  "top": 76.77199999999999,
+                  "top": 77.16108203125,
                   "variant": "regular",
                   "width": 58.685,
                   "x": 102.0
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 74,
               "width": 58.685,
               "x": 102.0
             },
             {
-              "baseline": 104.85,
+              "baseline": 105.6281640625,
               "fragments": [
                 {
                   "advance": 22.616,
-                  "baseline": 104.85,
+                  "baseline": 105.6281640625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -14766,14 +14766,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "Next",
-                  "top": 96.952,
+                  "top": 97.73016406250001,
                   "variant": "regular",
                   "width": 22.616,
                   "x": 102
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 94.17999999999999,
+              "height": 15.56908203125,
+              "top": 94.56908203125,
               "width": 22.616,
               "x": 102
             }
@@ -14784,22 +14784,22 @@
                 100.5,
                 74.0,
                 441.0,
-                15.179999999999998
+                15.56908203125
               ],
               "color": "AABBCC",
               "kind": "rectangle"
             },
             {
-              "baseline": 84.67,
+              "baseline": 85.05908203125,
               "checked": false,
               "font_size": 11.0,
               "kind": "marker",
               "line": {
-                "baseline": 84.67,
+                "baseline": 85.05908203125,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 84.67,
+                    "baseline": 85.05908203125,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -14811,14 +14811,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 76.77199999999999,
+                    "top": 77.16108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 98.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 73.78,
+                "height": 15.6274443359375,
+                "top": 73.94535986328125,
                 "width": 3.85,
                 "x": 98.0
               },
@@ -14827,17 +14827,17 @@
                 98.0,
                 74.0,
                 4.0,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 84.67,
+                "baseline": 85.05908203125,
                 "fragments": [
                   {
                     "advance": 58.685,
-                    "baseline": 84.67,
+                    "baseline": 85.05908203125,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -14849,29 +14849,29 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "FirstSecond",
-                    "top": 76.77199999999999,
+                    "top": 77.16108203125,
                     "variant": "regular",
                     "width": 58.685,
                     "x": 102.0
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 74.0,
                 "width": 58.685,
                 "x": 102.0
               }
             },
             {
-              "baseline": 104.85,
+              "baseline": 105.6281640625,
               "checked": false,
               "font_size": 11.0,
               "kind": "marker",
               "line": {
-                "baseline": 104.85,
+                "baseline": 105.6281640625,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 104.85,
+                    "baseline": 105.6281640625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -14883,33 +14883,33 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 96.952,
+                    "top": 97.73016406250001,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 84.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 93.96,
+                "height": 15.6274443359375,
+                "top": 94.51444189453126,
                 "width": 3.85,
                 "x": 84.0
               },
               "marker_kind": "bullet",
               "slot": [
                 84.0,
-                94.17999999999999,
+                94.56908203125,
                 18.0,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 104.85,
+                "baseline": 105.6281640625,
                 "fragments": [
                   {
                     "advance": 22.616,
-                    "baseline": 104.85,
+                    "baseline": 105.6281640625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -14921,14 +14921,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "Next",
-                    "top": 96.952,
+                    "top": 97.73016406250001,
                     "variant": "regular",
                     "width": 22.616,
                     "x": 102.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 94.17999999999999,
+                "height": 15.56908203125,
+                "top": 94.56908203125,
                 "width": 22.616,
                 "x": 102.0
               }
@@ -14971,11 +14971,11 @@
               "x": 72
             },
             {
-              "baseline": 105.85,
+              "baseline": 106.23908203124999,
               "fragments": [
                 {
                   "advance": 21.384,
-                  "baseline": 105.85,
+                  "baseline": 106.23908203124999,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -14987,23 +14987,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "First",
-                  "top": 97.952,
+                  "top": 98.34108203125,
                   "variant": "regular",
                   "width": 21.384,
                   "x": 108
                 }
               ],
-              "height": 15.179999999999998,
+              "height": 15.56908203125,
               "top": 95.17999999999999,
               "width": 21.384,
               "x": 108
             },
             {
-              "baseline": 123.02999999999999,
+              "baseline": 123.8081640625,
               "fragments": [
                 {
                   "advance": 37.301,
-                  "baseline": 123.02999999999999,
+                  "baseline": 123.8081640625,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -15015,23 +15015,23 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "Second",
-                  "top": 115.13199999999998,
+                  "top": 115.9101640625,
                   "variant": "regular",
                   "width": 37.301,
                   "x": 108
                 }
               ],
-              "height": 15.179999999999998,
-              "top": 112.35999999999999,
+              "height": 15.56908203125,
+              "top": 112.74908203125,
               "width": 37.301,
               "x": 108
             },
             {
-              "baseline": 140.20999999999995,
+              "baseline": 140.98816406249998,
               "fragments": [
                 {
                   "advance": 23.232,
-                  "baseline": 140.20999999999995,
+                  "baseline": 140.98816406249998,
                   "color": {
                     "r": 0,
                     "g": 0,
@@ -15043,14 +15043,14 @@
                   "height": 10.175,
                   "missing_codepoints": [],
                   "text": "After",
-                  "top": 132.31199999999995,
+                  "top": 133.09016406249998,
                   "variant": "regular",
                   "width": 23.232,
                   "x": 72
                 }
               ],
               "height": 15.179999999999998,
-              "top": 129.53999999999996,
+              "top": 130.3181640625,
               "width": 23.232,
               "x": 72
             }
@@ -15102,22 +15102,22 @@
                 106.5,
                 95.17999999999999,
                 435.0,
-                15.179999999999998
+                15.56908203125
               ],
               "color": "DDEEFF",
               "kind": "rectangle"
             },
             {
-              "baseline": 105.85,
+              "baseline": 106.23908203124999,
               "checked": false,
               "font_size": 11.0,
               "kind": "marker",
               "line": {
-                "baseline": 105.85,
+                "baseline": 106.23908203124999,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 105.85,
+                    "baseline": 106.23908203124999,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -15129,14 +15129,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 97.952,
+                    "top": 98.34108203125,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 90.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 94.96,
+                "height": 15.6274443359375,
+                "top": 95.12535986328125,
                 "width": 3.85,
                 "x": 90.0
               },
@@ -15145,17 +15145,17 @@
                 90.0,
                 95.17999999999999,
                 18.0,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 105.85,
+                "baseline": 106.23908203124999,
                 "fragments": [
                   {
                     "advance": 21.384,
-                    "baseline": 105.85,
+                    "baseline": 106.23908203124999,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -15167,13 +15167,13 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "First",
-                    "top": 97.952,
+                    "top": 98.34108203125,
                     "variant": "regular",
                     "width": 21.384,
                     "x": 108.0
                   }
                 ],
-                "height": 15.179999999999998,
+                "height": 15.56908203125,
                 "top": 95.17999999999999,
                 "width": 21.384,
                 "x": 108.0
@@ -15182,7 +15182,7 @@
             {
               "bounds": [
                 106.5,
-                110.35999999999999,
+                110.74908203125,
                 435.0,
                 1.9999999999999947
               ],
@@ -15192,24 +15192,24 @@
             {
               "bounds": [
                 106.5,
-                112.35999999999999,
+                112.74908203125,
                 435.0,
-                15.179999999999998
+                15.56908203125
               ],
               "color": "FF0000",
               "kind": "rectangle"
             },
             {
-              "baseline": 123.02999999999999,
+              "baseline": 123.8081640625,
               "checked": false,
               "font_size": 11.0,
               "kind": "marker",
               "line": {
-                "baseline": 123.02999999999999,
+                "baseline": 123.8081640625,
                 "fragments": [
                   {
                     "advance": 3.85,
-                    "baseline": 123.02999999999999,
+                    "baseline": 123.8081640625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -15221,33 +15221,33 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "•",
-                    "top": 115.13199999999998,
+                    "top": 115.9101640625,
                     "variant": "regular",
                     "width": 3.85,
                     "x": 90.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 112.13999999999999,
+                "height": 15.6274443359375,
+                "top": 112.69444189453125,
                 "width": 3.85,
                 "x": 90.0
               },
               "marker_kind": "bullet",
               "slot": [
                 90.0,
-                112.35999999999999,
+                112.74908203125,
                 18.0,
-                15.179999999999998
+                15.56908203125
               ]
             },
             {
               "kind": "text",
               "line": {
-                "baseline": 123.02999999999999,
+                "baseline": 123.8081640625,
                 "fragments": [
                   {
                     "advance": 37.301,
-                    "baseline": 123.02999999999999,
+                    "baseline": 123.8081640625,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -15259,14 +15259,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "Second",
-                    "top": 115.13199999999998,
+                    "top": 115.9101640625,
                     "variant": "regular",
                     "width": 37.301,
                     "x": 108.0
                   }
                 ],
-                "height": 15.179999999999998,
-                "top": 112.35999999999999,
+                "height": 15.56908203125,
+                "top": 112.74908203125,
                 "width": 37.301,
                 "x": 108.0
               }
@@ -15274,7 +15274,7 @@
             {
               "bounds": [
                 70.5,
-                129.53999999999996,
+                130.3181640625,
                 471.0,
                 15.179999999999998
               ],
@@ -15284,11 +15284,11 @@
             {
               "kind": "text",
               "line": {
-                "baseline": 140.20999999999995,
+                "baseline": 140.98816406249998,
                 "fragments": [
                   {
                     "advance": 23.232,
-                    "baseline": 140.20999999999995,
+                    "baseline": 140.98816406249998,
                     "color": {
                       "a": 255,
                       "b": 0,
@@ -15300,14 +15300,14 @@
                     "height": 10.175,
                     "missing_codepoints": [],
                     "text": "After",
-                    "top": 132.31199999999995,
+                    "top": 133.09016406249998,
                     "variant": "regular",
                     "width": 23.232,
                     "x": 72.0
                   }
                 ],
                 "height": 15.179999999999998,
-                "top": 129.53999999999996,
+                "top": 130.3181640625,
                 "width": 23.232,
                 "x": 72.0
               }

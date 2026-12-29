@@ -1,5 +1,5 @@
 {
-  "package_sha256": "7ed759f2a2149a35db45d49fc966b65a31391a542f366f95b0ce74acc159c561",
+  "package_sha256": "caf7628230503f179269d25a9f86e0de51e0dbddb6ae31a2c3438270b59c7fa1",
   "pages": [
     {
       "height": 792.0,
@@ -86,17 +86,17 @@
           "x": 60.0
         },
         {
-          "baseline": 133.68,
+          "baseline": 134.16,
           "text": "• Page numbers should advance.",
           "x": 96.0
         },
         {
-          "baseline": 150.96,
+          "baseline": 151.68,
           "text": "• The footer should remain stable.",
           "x": 96.0
         },
         {
-          "baseline": 168.24,
+          "baseline": 169.44,
           "text": "• Ordinary markdown should still render normally.",
           "x": 96.0
         },

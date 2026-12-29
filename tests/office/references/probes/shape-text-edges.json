@@ -1,5 +1,5 @@
 {
-  "package_sha256": "3cebbd66b4dd9162c61da1ee227ab5bb5ba175032fafe5a62b3714b59a03a45f",
+  "package_sha256": "e0ad054a64a45c8f64ff50f9f6112901b441a8a320fb1f8823ec2b6020d0e0f9",
   "pages": [
     {
       "height": 792.0,
@@ -65,7 +65,7 @@
           "x": 72.48
         },
         {
-          "baseline": 593.52,
+          "baseline": 592.8,
           "text": "A heading first",
           "x": 312.48
         },

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "22b340fad7d6f4b25186289c0b4a940ce68fc2dc258c276af0360d6690c40c3b",
+  "package_sha256": "0086eafff849cb5d81367cb894fd7d8080617388acd10d4601fadda8545163e1",
   "pages": [
     {
       "height": 792.0,
@@ -100,7 +100,7 @@
           "x": 72.0
         },
         {
-          "baseline": 360.96,
+          "baseline": 361.44,
           "text": "• One Delta kilo romeo echo lima.",
           "x": 360.0
         },
@@ -110,7 +110,7 @@
           "x": 72.0
         },
         {
-          "baseline": 378.24,
+          "baseline": 378.96,
           "text": "• Two Echo lima sierra foxtrot mike.",
           "x": 360.0
         },

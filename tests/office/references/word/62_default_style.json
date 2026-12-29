@@ -1,5 +1,5 @@
 {
-  "package_sha256": "b1611d5ef21a38c5d1f7c40e8986a0b291c775d4b4ebbdb19d4fc2831be2e527",
+  "package_sha256": "ac6904f92515e180ee5672c5a994cd6dee56cfc48d8c57f38730c241a96bf7ee",
   "pages": [
     {
       "height": 792.0,
@@ -205,32 +205,32 @@
           "x": 72.0
         },
         {
-          "baseline": 588.48,
+          "baseline": 589.2,
           "text": "• Finish the remaining engineering work before adding new scope.",
           "x": 108.0
         },
         {
-          "baseline": 606.0,
+          "baseline": 607.44,
           "text": "• Review quality checks with the delivery team.",
           "x": 108.0
         },
         {
-          "baseline": 623.52,
+          "baseline": 625.68,
           "text": "• Keep status reporting short enough to scan before each meeting.",
           "x": 108.0
         },
         {
-          "baseline": 653.76,
+          "baseline": 656.16,
           "text": "Authoring notes",
           "x": 72.0
         },
         {
-          "baseline": 676.56,
+          "baseline": 678.72,
           "text": "Use #import(\"defaults/document.mote\") before the content, with a path relative to your file.",
           "x": 72.0
         },
         {
-          "baseline": 691.92,
+          "baseline": 694.08,
           "text": "Markdown headings, lists, and tables inherit the preset.",
           "x": 72.0
         }

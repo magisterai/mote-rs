@@ -487,7 +487,9 @@ fn resolve_list(
                     .unwrap_or_else(|_| number.to_string())
             )
         } else {
+            let level = if styles.shape_of_document { level } else { 0 };
             crate::numbering::bullet(&item.attributes, &element.attributes)
+                .unwrap_or_else(|| crate::numbering::bullet_of_level(level).into())
         };
         paragraph.marker = Some(DrawingListMarker {
             level,

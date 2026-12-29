@@ -1,5 +1,5 @@
 {
-  "package_sha256": "94db5fa95296c90d2b74c8f3457f9fb04598b37680351fbc7e29d4b67d1c072b",
+  "package_sha256": "fec411163206c33acea74e10a20898787a23d7e806181803a2ec7ac0a8a077ca",
   "pages": [
     {
       "height": 792.0,
@@ -10,67 +10,67 @@
           "x": 72.0
         },
         {
-          "baseline": 110.4,
+          "baseline": 111.12,
           "text": "• The first item is long enough to take a second line, so that the space between two lines",
           "x": 108.0
         },
         {
-          "baseline": 123.12,
+          "baseline": 123.84,
           "text": "of one item can be measured as well as that between items.",
           "x": 108.0
         },
         {
-          "baseline": 138.96,
+          "baseline": 140.4,
           "text": "• The second item",
           "x": 108.0
         },
         {
-          "baseline": 154.56,
-          "text": "• An item within it",
-          "x": 126.0
+          "baseline": 156.0,
+          "text": "o An item within it",
+          "x": 108.0
         },
         {
-          "baseline": 178.8,
+          "baseline": 180.24,
           "text": "• An item with lines of 20 points",
           "x": 108.0
         },
         {
-          "baseline": 199.2,
+          "baseline": 201.36,
           "text": "• An item with a spacing of its own",
           "x": 108.0
         },
         {
-          "baseline": 235.92,
+          "baseline": 238.08,
           "text": "• A paragraph within an item",
           "x": 108.0
         },
         {
-          "baseline": 276.24,
+          "baseline": 278.4,
           "text": "Another paragraph within it",
           "x": 108.0
         },
         {
-          "baseline": 290.4,
+          "baseline": 292.56,
           "text": "1. A numbered item",
           "x": 108.0
         },
         {
-          "baseline": 312.72,
+          "baseline": 314.88,
           "text": "2. Another one",
           "x": 108.0
         },
         {
-          "baseline": 339.36,
+          "baseline": 342.17,
           "text": "• An item in a cell Text in a cell",
           "x": 114.24
         },
         {
-          "baseline": 354.96,
+          "baseline": 358.8,
           "text": "• Another one",
           "x": 114.24
         },
         {
-          "baseline": 375.12,
+          "baseline": 378.96,
           "text": "The text goes on.",
           "x": 72.0
         }

@@ -404,7 +404,7 @@ fn paint_line(
         {
             actual_text.push(' ');
         }
-        actual_text.push_str(&fragment.text);
+        actual_text.extend(fragment.text.chars().map(crate::numbering::plain_sign));
         previous = Some(fragment);
     }
     actual_text.push_str(actual_text_suffix);

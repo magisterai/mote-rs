@@ -1,0 +1,49 @@
+#document(body = false, page = { size = "16:9" })
+
+#box(position = { x = pt(20), y = pt(20), width = pt(300), height = pt(480) }, text = { font = "Aptos", size = pt(18) })[
+#list[
+#item(marker = "•")[Item with a round]
+#item(marker = "o")[Item with a hollow round]
+#item(marker = "▪")[Item with a small square]
+#item(marker = "❖")[Item with a four diamonds]
+#item(marker = "➢")[Item with an arrowhead]
+#item(marker = "✓")[Item with a tick]
+#item(marker = "❑")[Item with a hollow square]
+#item(marker = "✔")[Item with a heavy tick]
+]
+- Level one
+  - Level two
+    - **Level three**
+]
+
+#box(position = { x = pt(330), y = pt(20), width = pt(300), height = pt(480) }, text = { font = "Arial", size = pt(20) })[
+#list[
+#item(marker = "•")[Item with a round]
+#item(marker = "o")[Item with a hollow round]
+#item(marker = "▪")[Item with a small square]
+#item(marker = "❖")[Item with a four diamonds]
+#item(marker = "➢")[Item with an arrowhead]
+#item(marker = "✓")[Item with a tick]
+#item(marker = "❑")[Item with a hollow square]
+#item(marker = "✔")[Item with a heavy tick]
+]
+- Level one
+  - Level two
+    - **Level three**
+]
+
+#box(position = { x = pt(640), y = pt(20), width = pt(300), height = pt(480) }, text = { font = "Calibri", size = pt(24) })[
+#list[
+#item(marker = "•")[Item with a round]
+#item(marker = "o")[Item with a hollow round]
+#item(marker = "▪")[Item with a small square]
+#item(marker = "❖")[Item with a four diamonds]
+#item(marker = "➢")[Item with an arrowhead]
+#item(marker = "✓")[Item with a tick]
+#item(marker = "❑")[Item with a hollow square]
+#item(marker = "✔")[Item with a heavy tick]
+]
+- Level one
+  - Level two
+    - **Level three**
+]

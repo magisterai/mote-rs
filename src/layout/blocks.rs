@@ -552,12 +552,13 @@ impl BlockBuilder<'_, '_, '_> {
                 } else {
                     ListMarkerKind::Bullet
                 };
-                let marker_text = if task || unit_index > 0 {
+                let mut marker_text = if task || unit_index > 0 {
                     String::new()
                 } else if ordered {
                     cursor.next(&mut self.numbers.lists, item_level)?
                 } else {
                     crate::numbering::bullet(&item.attributes, &list.attributes)
+                        .unwrap_or_else(|| crate::numbering::bullet_of_level(item_level).into())
                 };
                 let text = if task {
                     None
@@ -568,7 +569,12 @@ impl BlockBuilder<'_, '_, '_> {
                     marker_style.indent_right = 0.0;
                     marker_style.first_line = 0.0;
                     if !ordered {
-                        super::lists::set_bullet_font(&mut marker_style.text, &marker_text);
+                        marker_text = super::lists::set_bullet(
+                            &mut marker_style.text,
+                            &marker_text,
+                            false,
+                            self.measurer,
+                        );
                     }
                     let measured = self
                         .measurer
@@ -609,6 +615,7 @@ impl BlockBuilder<'_, '_, '_> {
                     let mut room = TextRun::new(" ", marker.style.clone());
                     room.fixed_advance = Some(0.0);
                     room.preserve_space = true;
+                    room.style.list_marker = true;
                     runs.insert(0, room);
                 }
                 let paragraph = plan_resolved_paragraph(
