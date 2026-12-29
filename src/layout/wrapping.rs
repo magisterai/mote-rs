@@ -1,6 +1,5 @@
 use super::{Alignment, LayoutError, LineBreak, LineOptions, TextRun};
 use crate::measurement::{MeasurementStyle, Spacing, TextMeasurer};
-use std::collections::BTreeSet;
 use unicode_segmentation::UnicodeSegmentation;
 
 pub(super) struct WrappedLine {
@@ -234,25 +233,38 @@ fn trim(mut output: Vec<TextRun>) -> Vec<TextRun> {
     output
 }
 
-pub(super) fn break_offsets(text: &str, word: bool) -> BTreeSet<usize> {
-    let graphemes: BTreeSet<_> = text
-        .grapheme_indices(true)
-        .map(|(offset, cluster)| offset + cluster.len())
-        .collect();
-    let mut offsets: BTreeSet<_> = unicode_linebreak::linebreaks(text)
-        .map(|(offset, _)| offset)
-        .filter(|offset| graphemes.contains(offset))
-        .collect();
-    numeric_context_breaks(text, &graphemes, &mut offsets);
+/// Marks at the offsets of a text, one for each of its bytes and one for its end.
+type Marks = Vec<bool>;
+
+fn marked(marks: Marks) -> impl Iterator<Item = usize> {
+    let offsets = marks.into_iter().enumerate();
+    offsets.filter_map(|(offset, is_marked)| is_marked.then_some(offset))
+}
+
+/// The offsets at which a line may end.
+pub(super) fn break_offsets(text: &str, word: bool) -> Vec<usize> {
+    marked(breaks(text, word)).collect()
+}
+
+fn breaks(text: &str, word: bool) -> Marks {
+    let mut clusters = vec![false; text.len() + 1];
+    for (offset, cluster) in text.grapheme_indices(true) {
+        clusters[offset + cluster.len()] = true;
+    }
+    let mut offsets = vec![false; text.len() + 1];
+    for (offset, _) in unicode_linebreak::linebreaks(text) {
+        offsets[offset] = clusters[offset];
+    }
+    numeric_context_breaks(text, &clusters, &mut offsets);
     if word {
-        word_punctuation_breaks(text, &graphemes, &mut offsets);
+        word_punctuation_breaks(text, &clusters, &mut offsets);
     }
     offsets
 }
 
 /// Word and PowerPoint break a line after a hyphen or a dash, even before a digit, and neither
 /// before a dash nor after any other ASCII punctuation mark.
-fn word_punctuation_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut BTreeSet<usize>) {
+fn word_punctuation_breaks(text: &str, clusters: &Marks, offsets: &mut Marks) {
     let dash = |character| matches!(character, '-' | '\u{2013}' | '\u{2014}');
     let mut previous: Option<char> = None;
     for (offset, character) in text.char_indices() {
@@ -261,11 +273,9 @@ fn word_punctuation_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mu
             && !character.is_whitespace()
         {
             if dash(previous) && !dash(character) {
-                if graphemes.contains(&offset) {
-                    offsets.insert(offset);
-                }
+                offsets[offset] |= clusters[offset];
             } else if previous.is_ascii_punctuation() || dash(character) {
-                offsets.remove(&offset);
+                offsets[offset] = false;
             }
         }
         previous = Some(character);
@@ -275,7 +285,7 @@ fn word_punctuation_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mu
 /// Brackets bind to numeric prefixes/suffixes only in numeric expressions. The
 /// pair-table breaker conservatively suppresses those boundaries even outside
 /// numeric context; restore the contextual opportunities.
-fn numeric_context_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut BTreeSet<usize>) {
+fn numeric_context_breaks(text: &str, clusters: &Marks, offsets: &mut Marks) {
     use unicode_linebreak::{BreakClass, break_property};
     let mut previous = None;
     let mut numeric_sequence = false;
@@ -294,9 +304,9 @@ fn numeric_context_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut
                 Some(BreakClass::Symbol | BreakClass::InfixSeparator)
             )
             && !numeric_sequence
-            && graphemes.contains(&offset)
+            && clusters[offset]
         {
-            offsets.insert(offset);
+            offsets[offset] = true;
         }
         if matches!(class, BreakClass::Prefix | BreakClass::Postfix)
             && matches!(
@@ -304,9 +314,9 @@ fn numeric_context_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut
                 Some(BreakClass::ClosePunctuation | BreakClass::CloseParenthesis)
             )
             && !closed_number
-            && graphemes.contains(&offset)
+            && clusters[offset]
         {
-            offsets.insert(offset);
+            offsets[offset] = true;
         }
         if class == BreakClass::OpenPunctuation
             && matches!(previous, Some(BreakClass::Prefix | BreakClass::Postfix))
@@ -314,9 +324,9 @@ fn numeric_context_breaks(text: &str, graphemes: &BTreeSet<usize>, offsets: &mut
                 .chars()
                 .next()
                 .is_some_and(|next| break_property(next as u32) == BreakClass::Numeric)
-            && graphemes.contains(&offset)
+            && clusters[offset]
         {
-            offsets.insert(offset);
+            offsets[offset] = true;
         }
         closed_number = numeric_sequence
             && matches!(
@@ -346,19 +356,18 @@ pub(super) fn groups(runs: &[TextRun], word: bool) -> Vec<Vec<TextRun>> {
         }
     }
     let text = join(&normalized);
-    let mut offsets = break_offsets(&text, word);
+    let mut offsets = breaks(&text, word);
     for (offset, character) in text.char_indices() {
         if matches!(character, '\n' | '\t') && offset > 0 {
-            offsets.insert(offset);
+            offsets[offset] = true;
         }
         if matches!(character, ' ' | '\n' | '\t') {
-            offsets.insert(offset + character.len_utf8());
+            offsets[offset + character.len_utf8()] = true;
         }
     }
-    offsets.insert(text.len());
+    offsets[text.len()] = true;
     let mut start = 0;
-    offsets
-        .into_iter()
+    marked(offsets)
         .filter_map(|end| {
             if end <= start {
                 return None;
