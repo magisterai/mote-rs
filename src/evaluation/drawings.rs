@@ -33,6 +33,9 @@ pub(super) fn normalize(
         "cap" if kind == ElementKind::Line => {
             normalize_enum(value, span, name, &["flat", "round", "square"])
         }
+        "route" if kind == ElementKind::Line => {
+            normalize_enum(value, span, name, &["straight", "elbow", "curved"])
+        }
         _ if kind == ElementKind::Line => Ok(value),
         "kind" => preset_kind(value, span),
         "fill" => normalize_fill(value, span, name),
@@ -524,6 +527,7 @@ fn join(
             continue;
         }
         let location = element.source_location.clone();
+        let is_routed = crate::drawings::connectors::is_routed(&element.attributes);
         for end in ["from", "to"] {
             let Some(Value::Object(endpoint)) = element.attributes.get_mut(end) else {
                 continue;
@@ -561,7 +565,7 @@ fn join(
                     )));
                 }
             };
-            let (site, point) = crate::drawings::sites::locate(shape, endpoint)
+            let (site, point, facing) = crate::drawings::sites::locate(shape, endpoint)
                 .map_err(|message| failure(format!("line.{end}: {message}")))?;
             for (coordinate, value) in ["x", "y"].into_iter().zip(point) {
                 endpoint.insert(
@@ -573,6 +577,9 @@ fn join(
                 );
             }
             endpoint.insert("site".into(), Value::Number(site as f64));
+            if is_routed {
+                endpoint.insert("facing".into(), Value::Number(facing));
+            }
         }
     }
     Ok(())

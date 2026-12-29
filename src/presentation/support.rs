@@ -326,16 +326,16 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
         }
         ElementKind::Line => {
             allowed.extend([
-                "animate", "name", "from", "to", "border", "opacity", "cap", "arrow", "wrap",
+                "animate", "name", "from", "to", "route", "border", "opacity", "cap", "arrow",
+                "wrap",
             ]);
             for name in ["from", "to"] {
                 if let Some(fields) = object(attributes, name) {
-                    unknown(
-                        fields,
-                        &["x", "y", "shape", "side", "site"],
-                        &format!("{path}.{name}"),
-                        warnings,
-                    );
+                    let mut known = vec!["x", "y", "shape", "side", "site"];
+                    if fields.contains_key("shape") {
+                        known.push("facing");
+                    }
+                    unknown(fields, &known, &format!("{path}.{name}"), warnings);
                 }
             }
         }

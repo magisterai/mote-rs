@@ -1,4 +1,5 @@
 //! Drawing text defaults shared by editable and native output.
+pub(crate) mod connectors;
 pub(crate) mod content;
 pub(crate) mod curves;
 pub(crate) mod drawingml;

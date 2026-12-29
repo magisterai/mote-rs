@@ -284,7 +284,7 @@ fn validate_named_argument(
                 "name" | "opacity" => Some(ArgumentType::NumberOrString),
                 "from" | "to" | "border" => Some(ArgumentType::Object),
                 "arrow" => Some(ArgumentType::StringOrObject),
-                "cap" | "wrap" => Some(ArgumentType::String),
+                "route" | "cap" | "wrap" => Some(ArgumentType::String),
                 _ => None,
             },
             Footnote | Endnote => match name {

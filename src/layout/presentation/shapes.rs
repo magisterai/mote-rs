@@ -1,5 +1,5 @@
 use crate::{
-    drawings::curves,
+    drawings::{connectors::Connector, curves},
     layout::{
         LayoutError, PageOperation, PaintedPath, PathPaint, TextPage,
         drawing_text::{self, FittedText},
@@ -62,13 +62,11 @@ pub(super) fn place(
     Ok(cut_off)
 }
 pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation> {
-    let endpoint = |name| {
-        let fields = object(attributes, name);
-        ["x", "y"].map(|field| geometry::points(fields.and_then(|fields| fields.get(field)), 0.0))
+    let course = Connector::of(attributes).points();
+    let [start, .., end] = course[..] else {
+        return Vec::new();
     };
-    let start = endpoint("from");
-    let end = endpoint("to");
-    if start == end {
+    if start == end && course.len() == 2 {
         return Vec::new();
     }
     let mut border = object(attributes, "border").cloned().unwrap_or_default();
@@ -84,7 +82,7 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
     // The distances short of the start and of the end at which the line stops.
     let mut insets = [0.0; 2];
     if let Some(arrow) = object(attributes, "arrow") {
-        for (index, prefix, tip, other) in [(1, "end", end, start), (0, "start", start, end)] {
+        for (index, prefix, tip) in [(1, "end", end), (0, "start", start)] {
             let sizes = [format!("{prefix}_size"), "size".into()];
             let lengths = [format!("{prefix}_length"), "length".into()];
             let head = Head {
@@ -94,20 +92,21 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
                 unit: stroke.width.max(Head::THINNEST_LINE),
             };
             insets[index] = head.inset(stroke.paint.alpha == u8::MAX);
-            markers.extend(head.path(tip, other, stroke.paint.clone()));
+            // The head lies along the way from the point at which the line enters it.
+            let mut entry = [0.0; 2];
+            entry[index] = head.length.extent() * head.unit;
+            let entry = match shortened(&course, entry)[..] {
+                [first, .., last] if course.len() > 2 => [first, last][index],
+                _ => [end, start][index],
+            };
+            markers.extend(head.path(tip, entry, stroke.paint.clone()));
         }
     }
-    let length = (end[0] - start[0]).hypot(end[1] - start[1]);
-    let along = |distance: f64| {
-        [
-            start[0] + (end[0] - start[0]) * distance / length,
-            start[1] + (end[1] - start[1]) * distance / length,
-        ]
-    };
     let mut output = Vec::new();
-    if insets[0] + insets[1] < length {
+    let points = shortened(&course, insets);
+    if points.len() > 1 {
         output.push(PageOperation::Path(PaintedPath {
-            points: vec![along(insets[0]), along(length - insets[1])],
+            points,
             further: Vec::new(),
             closed: false,
             fill: None,
@@ -116,6 +115,35 @@ pub(in crate::layout) fn connector(attributes: &Properties) -> Vec<PageOperation
     }
     output.extend(markers.into_iter().map(PageOperation::Path));
     output
+}
+/// Returns the part of a line that remains between the stated distances from its
+/// start and from its end, or nothing where they meet.
+fn shortened(course: &[[f64; 2]], insets: [f64; 2]) -> Vec<[f64; 2]> {
+    let lengths: Vec<f64> = course
+        .windows(2)
+        .map(|ends| (ends[1][0] - ends[0][0]).hypot(ends[1][1] - ends[0][1]))
+        .collect();
+    let length: f64 = lengths.iter().sum();
+    let (first, last) = (insets[0], length - insets[1]);
+    if first >= last {
+        return Vec::new();
+    }
+    let mut points = Vec::new();
+    let mut before = 0.0;
+    for (ends, piece) in course.windows(2).zip(lengths) {
+        let after = before + piece;
+        let along = |distance: f64| {
+            [0, 1].map(|axis| ends[0][axis] + (ends[1][axis] - ends[0][axis]) * distance / piece)
+        };
+        if after > first && before < last {
+            if points.is_empty() {
+                points.push(along(first - before));
+            }
+            points.push(along((last - before).min(piece)));
+        }
+        before = after;
+    }
+    points
 }
 /// The size of an arrowhead in one direction, of which Office knows three.
 #[derive(Clone, Copy)]

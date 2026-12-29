@@ -35,8 +35,14 @@ pub(super) fn geometry(attributes: &Properties, size: [i64; 2]) -> String {
 }
 /// Writes the preset of a shape, whose size is in drawing units.
 fn preset(attributes: &Properties, size: [i64; 2]) -> String {
-    let preset = super::presets::preset(&text(attributes, "kind"));
-    let guides: String = super::presets::adjustments(attributes, size)
+    preset_geometry(
+        super::presets::preset(&text(attributes, "kind")),
+        &super::presets::adjustments(attributes, size),
+    )
+}
+/// Writes a preset by its name in DrawingML.
+pub(super) fn preset_geometry(preset: &str, adjustments: &[(&str, i64)]) -> String {
+    let guides: String = adjustments
         .iter()
         .map(|(name, value)| format!("<a:gd name=\"{name}\" fmla=\"val {value}\"/>"))
         .collect();
@@ -47,32 +53,10 @@ fn preset(attributes: &Properties, size: [i64; 2]) -> String {
     };
     format!("<a:prstGeom prst=\"{preset}\">{adjustments}</a:prstGeom>")
 }
-/// Writes the shape properties of a straight line between the `from` and `to`
-/// points of a connector: its frame, turned over where the line runs leftward
-/// or upward, the line geometry and the stroke.
+/// Writes the shape properties of a line between its `from` and `to` points: its
+/// frame, turned over where the line runs leftward or upward, the geometry and the
+/// stroke.
 pub(crate) fn connector(attributes: &Properties) -> Result<String, String> {
-    let endpoint = |name| {
-        let fields = object(attributes, name);
-        ["x", "y"].map(|field| {
-            crate::presentation::units(fields.and_then(|fields| fields.get(field))).unwrap_or(0)
-        })
-    };
-    let start = endpoint("from");
-    let end = endpoint("to");
-    let flip = if end[0] < start[0] {
-        " flipH=\"1\""
-    } else {
-        ""
-    };
-    let vertical_flip = if end[1] < start[1] {
-        " flipV=\"1\""
-    } else {
-        ""
-    };
-    let horizontal = start[0].min(end[0]);
-    let vertical = start[1].min(end[1]);
-    let width = (end[0] - start[0]).abs();
-    let height = (end[1] - start[1]).abs();
     let mut border = object(attributes, "border").cloned().unwrap_or_default();
     if let Some(opacity) = attributes.get("opacity") {
         border
@@ -86,9 +70,7 @@ pub(crate) fn connector(attributes: &Properties) -> Result<String, String> {
         cap
     };
     let line = line(&border, &cap, object(attributes, "arrow"))?;
-    Ok(format!(
-        "<a:xfrm{flip}{vertical_flip}><a:off x=\"{horizontal}\" y=\"{vertical}\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm><a:prstGeom prst=\"line\"><a:avLst/></a:prstGeom>{line}"
-    ))
+    Ok(super::connectors::Connector::of(attributes).markup() + &line)
 }
 /// How a text shrinks to its frame, with the values that Office takes until the text is edited.
 pub(crate) fn autofit(shrinking: Shrinking) -> String {

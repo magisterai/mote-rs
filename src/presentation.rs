@@ -295,7 +295,8 @@ fn is_heading(node: &crate::model::Content) -> bool {
 }
 
 /// Returns the left, top, right and bottom, in drawing units, of the smallest
-/// rectangle about the frame of an object or about the objects of a group.
+/// rectangle about the frame of an object, about the course of a line or about the
+/// objects of a group.
 pub(crate) fn extent(element: &Element) -> Option<[i64; 4]> {
     match element.kind {
         ElementKind::Group => element
@@ -314,18 +315,7 @@ pub(crate) fn extent(element: &Element) -> Option<[i64; 4]> {
                 ]
             }),
         ElementKind::Line => {
-            let endpoint = |name| {
-                let fields = object(&element.attributes, name);
-                ["x", "y"]
-                    .map(|field| units(fields.and_then(|fields| fields.get(field))).unwrap_or(0))
-            };
-            let (start, end) = (endpoint("from"), endpoint("to"));
-            Some([
-                start[0].min(end[0]),
-                start[1].min(end[1]),
-                start[0].max(end[0]),
-                start[1].max(end[1]),
-            ])
+            Some(crate::drawings::connectors::Connector::of(&element.attributes).reach())
         }
         _ => box_bounds(&element.attributes)
             .ok()

@@ -50,7 +50,7 @@ pub(super) fn write(
             ),
         )
     } else if element.kind == ElementKind::Line {
-        let [left, top, right, bottom] = crate::presentation::extent(element).unwrap_or_default();
+        let [left, top, right, bottom] = drawings::connectors::Connector::of(attributes).frame();
         let own = crate::presentation::stacks::moved(element.clone(), [-left, -top]);
         (
             [left, top],

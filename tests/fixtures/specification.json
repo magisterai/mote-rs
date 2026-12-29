@@ -570,6 +570,10 @@
     },
     {
       "example": "drawings/8",
+      "model": "drawings-route"
+    },
+    {
+      "example": "drawings/9",
       "model": "drawings-gradients"
     },
     {
@@ -14617,6 +14621,229 @@
               },
               "category": "block",
               "kind": "image"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "drawings-route": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "name": "draft",
+            "position": {
+              "height": {
+                "text": "0.8in",
+                "unit": "in",
+                "value": 0.8
+              },
+              "width": {
+                "text": "1.8in",
+                "unit": "in",
+                "value": 1.8
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            }
+          },
+          "category": "block",
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "name": "print",
+            "position": {
+              "height": {
+                "text": "0.8in",
+                "unit": "in",
+                "value": 0.8
+              },
+              "width": {
+                "text": "1.8in",
+                "unit": "in",
+                "value": 1.8
+              },
+              "x": {
+                "text": "4in",
+                "unit": "in",
+                "value": 4.0
+              },
+              "y": {
+                "text": "3in",
+                "unit": "in",
+                "value": 3.0
+              }
+            }
+          },
+          "category": "block",
+          "kind": "shape"
+        },
+        {
+          "attributes": {
+            "arrow": {
+              "end": "triangle"
+            },
+            "from": {
+              "facing": 0.0,
+              "shape": "draft",
+              "side": "right",
+              "site": 3.0,
+              "x": {
+                "text": "201.6pt",
+                "unit": "pt",
+                "value": 201.6
+              },
+              "y": {
+                "text": "100.8pt",
+                "unit": "pt",
+                "value": 100.8
+              }
+            },
+            "route": "elbow",
+            "to": {
+              "facing": 270.0,
+              "shape": "print",
+              "side": "top",
+              "site": 0.0,
+              "x": {
+                "text": "352.8pt",
+                "unit": "pt",
+                "value": 352.8
+              },
+              "y": {
+                "text": "216pt",
+                "unit": "pt",
+                "value": 216.0
+              }
+            }
+          },
+          "category": "block",
+          "kind": "line"
+        }
+      ],
+      "document": {
+        "body": false
+      },
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "name": "draft",
+                "position": {
+                  "height": {
+                    "text": "0.8in",
+                    "unit": "in",
+                    "value": 0.8
+                  },
+                  "width": {
+                    "text": "1.8in",
+                    "unit": "in",
+                    "value": 1.8
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "name": "print",
+                "position": {
+                  "height": {
+                    "text": "0.8in",
+                    "unit": "in",
+                    "value": 0.8
+                  },
+                  "width": {
+                    "text": "1.8in",
+                    "unit": "in",
+                    "value": 1.8
+                  },
+                  "x": {
+                    "text": "4in",
+                    "unit": "in",
+                    "value": 4.0
+                  },
+                  "y": {
+                    "text": "3in",
+                    "unit": "in",
+                    "value": 3.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            },
+            {
+              "attributes": {
+                "arrow": {
+                  "end": "triangle"
+                },
+                "from": {
+                  "facing": 0.0,
+                  "shape": "draft",
+                  "side": "right",
+                  "site": 3.0,
+                  "x": {
+                    "text": "201.6pt",
+                    "unit": "pt",
+                    "value": 201.6
+                  },
+                  "y": {
+                    "text": "100.8pt",
+                    "unit": "pt",
+                    "value": 100.8
+                  }
+                },
+                "route": "elbow",
+                "to": {
+                  "facing": 270.0,
+                  "shape": "print",
+                  "side": "top",
+                  "site": 0.0,
+                  "x": {
+                    "text": "352.8pt",
+                    "unit": "pt",
+                    "value": 352.8
+                  },
+                  "y": {
+                    "text": "216pt",
+                    "unit": "pt",
+                    "value": 216.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "line"
             }
           ],
           "footer_properties": {},

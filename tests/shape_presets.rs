@@ -68,7 +68,7 @@ fn the_library_holds_the_definitions_of_the_standard_unchanged() {
         assert_eq!(geometry(definition), geometry(original), "{name}");
         count += 1;
     }
-    assert!(count >= 48);
+    assert!(count >= 56);
 }
 
 fn deck(objects: &str) -> mote::model::Document {

@@ -14,6 +14,13 @@ inventory, including properties without an authoring mapping.
 - [x] Required `from` and `to` point objects, each with required `x` and `y` lengths,
   or a `shape` that names a shape of the same slide or group with a `side` (top,
   bottom, left or right) or a `site` number; see [connection sites](#connection-sites).
+- [x] `route`: straight, elbow or curved. DOCX and PPTX write the connector presets
+  `bentConnector2` to `bentConnector5` and `curvedConnector2` to `curvedConnector5` with
+  their adjustments, from whose definitions native output draws the line. The course
+  between all pairs of directions, and the slant of an arrowhead on a curve, agree with
+  the exports of Word and PowerPoint ([tests](../../tests/line_routes.rs)).
+- [ ] The places at which a routed line turns have no argument, and a route does not go
+  round the shapes in its way.
 - [x] `border`: width, color, style (single/solid/dashed/dotted/none), opacity. A dashed
   line is four widths on and three off, as the [border of a shape](shape.md) is.
 - [x] `cap`: flat, round or square.

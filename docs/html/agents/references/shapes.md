@@ -3,7 +3,7 @@
 > Rectangles, ellipses and other geometry with fills, borders and text, lines and arrows, and groups.
 
 A **shape** is positioned geometry with optional text, available on every page, and
-written `#shape(...)[text]`. A **line**, written `#line(...)`, is a straight
+written `#shape(...)[text]`. A **line**, written `#line(...)`, is a
 connector with optional arrowheads. A **group**, written `#group[...]`, gathers shapes, lines and groups into
 one drawing.
 
@@ -201,6 +201,11 @@ The `arrow` argument is the marker at the end, one of `triangle`, `stealth`,
 `diamond`, `oval` and `none`, or a table `{ start = "oval", end = "triangle" }`
 giving both ends. The `cap` argument is `flat`, `round` or `square`. A line that
 stands alone is fixed on its page, and a line of a group moves with the group.
+
+The `route` argument is `straight`, `elbow`, which turns at right angles, or
+`curved`. A routed line leaves a shape on the side that its end names, as in
+`#line(from = { shape = "a", side = "right" }, to = { shape = "b", side = "top" },
+route = "elbow", arrow = "triangle")`. It does not go round other shapes.
 
 An end of a line may name a shape of the same page or group instead of a point.
 On a page the shape must state `x` and `y`.

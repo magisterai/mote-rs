@@ -366,7 +366,11 @@ impl Writer<'_, '_> {
 /// Returns the bounds of an object on its container, and the object measured from
 /// the corner of its own frame. That of a group is the one about its objects.
 fn framed(element: &Element) -> ([i64; 4], Element) {
-    let [left, top, right, bottom] = extent(element).unwrap_or_default();
+    let [left, top, right, bottom] = if element.kind == ElementKind::Line {
+        drawings::connectors::Connector::of(&element.attributes).frame()
+    } else {
+        extent(element).unwrap_or_default()
+    };
     let size = [right - left, bottom - top];
     if element.kind != ElementKind::Group {
         let own = moved(element.clone(), [-left, -top]);

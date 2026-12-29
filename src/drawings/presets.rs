@@ -153,8 +153,8 @@ pub(crate) fn preset(kind: &str) -> &'static str {
         .map_or("rect", |(_, preset)| preset)
 }
 
-/// Returns the definition of the preset of a shape kind.
-fn definition(kind: &str) -> roxmltree::Node<'static, 'static> {
+/// Returns the definition of a preset.
+fn definition(preset: &str) -> roxmltree::Node<'static, 'static> {
     static DEFINITIONS: OnceLock<roxmltree::Document<'static>> = OnceLock::new();
     DEFINITIONS
         .get_or_init(|| {
@@ -163,8 +163,8 @@ fn definition(kind: &str) -> roxmltree::Node<'static, 'static> {
         })
         .root_element()
         .children()
-        .find(|node| node.has_tag_name(preset(kind)))
-        .expect("every kind has a definition")
+        .find(|node| node.has_tag_name(preset))
+        .expect("every preset that is written has a definition")
 }
 
 /// Returns the elements of the list `name` of a definition.
@@ -237,7 +237,7 @@ pub(crate) fn adjustments(attributes: &Properties, size: [i64; 2]) -> Vec<(&'sta
     if stated.is_empty() {
         return Vec::new();
     }
-    list(definition(&kind), "avLst")
+    list(definition(preset(&kind)), "avLst")
         .filter_map(|guide| {
             let name = guide.attribute("name")?;
             let default = guide
@@ -262,7 +262,17 @@ pub(crate) fn geometry(
     height: f64,
     adjustments: &[(&'static str, i64)],
 ) -> Geometry {
-    let definition = definition(kind);
+    of_preset(preset(kind), width, height, adjustments)
+}
+
+/// Returns the geometry of a preset by its name in DrawingML.
+pub(super) fn of_preset(
+    preset: &str,
+    width: f64,
+    height: f64,
+    adjustments: &[(&'static str, i64)],
+) -> Geometry {
+    let definition = definition(preset);
     let list = |name| list(definition, name);
     let shorter = width.min(height);
     let mut values: HashMap<String, f64> = [

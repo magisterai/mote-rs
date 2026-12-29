@@ -248,6 +248,28 @@ end with both `shape` and `x` or `y`, and a site that does not exist are errors.
       to = {shape = "validate", side = "left"}, arrow = "triangle")
 ```
 
+`route` states the course of a line: `straight`, the default, `elbow`, which turns at
+right angles, or `curved`, which bends where an elbow would turn. A routed line leaves
+a shape in the direction in which its connection site faces, or in the nearest of right,
+down, left and up, and reaches the other shape likewise. It turns halfway between its
+ends where both face each other, and otherwise leads a quarter of an inch past what it
+goes round. An end at a point faces the other end where that lies ahead of the shape
+there, and else takes the direction of the shape. A line between two points begins along
+the longer of the two distances between them. A route considers its ends alone, so that
+it may cross the shapes about them.
+
+```mote
+#document(body = false)
+
+#shape(name = "draft", position = {x = inch(1), y = inch(1), width = inch(1.8), height = inch(0.8)})
+#shape(name = "print", position = {x = inch(4), y = inch(3), width = inch(1.8), height = inch(0.8)})
+#line(from = {shape = "draft", side = "right"},
+      to = {shape = "print", side = "top"}, route = "elbow", arrow = "triangle")
+```
+
+Normalization records the degrees in which the site of a routed line faces as `facing`
+beside its number.
+
 `arrow` may be a string selecting the end marker, or an object containing
 `start` and `end`. Marker kinds are `none`, `triangle`, `stealth`, `diamond`, and
 `oval`; `arrow` is an alias for `triangle`. Object fields `from` and `to` are

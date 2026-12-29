@@ -8,7 +8,8 @@ use crate::{
 };
 
 /// Returns the number of a connection site of the shape with the attributes
-/// `shape`, and its place, turned and flipped with the shape. The endpoint
+/// `shape`, its place, and the degrees clockwise from the right in which it faces,
+/// turned and flipped with the shape. The endpoint
 /// `endpoint` names the site by its number `site`, or by the side `side` of
 /// the frame. A side takes the site nearest its middle among those that face
 /// within an eighth of a turn of its direction, or among all the sites where
@@ -16,7 +17,7 @@ use crate::{
 pub(crate) fn locate(
     shape: &Properties,
     endpoint: &Properties,
-) -> Result<(usize, [f64; 2]), String> {
+) -> Result<(usize, [f64; 2], f64), String> {
     let bounds = rectangle(shape);
     let sites = within_frame(shape).sites;
     let index = match crate::properties::number(endpoint, "site") {
@@ -58,5 +59,13 @@ pub(crate) fn locate(
         bounds[0] + sites[index].point[0],
         bounds[1] + sites[index].point[1],
     ];
-    Ok((index, transform(vec![point], bounds, shape)[0]))
+    let (down, across) = sites[index].facing.to_radians().sin_cos();
+    let placed = transform(
+        vec![point, [point[0] + across, point[1] + down]],
+        bounds,
+        shape,
+    );
+    let way = [placed[1][0] - placed[0][0], placed[1][1] - placed[0][1]];
+    let facing = way[1].atan2(way[0]).to_degrees().rem_euclid(360.0);
+    Ok((index, placed[0], (facing * 1000.0).round() / 1000.0))
 }

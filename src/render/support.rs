@@ -320,7 +320,7 @@ fn content(
             }
             ElementKind::Line => {
                 allowed.extend([
-                    "from", "to", "border", "arrow", "cap", "opacity", "name", "wrap",
+                    "from", "to", "route", "border", "arrow", "cap", "opacity", "name", "wrap",
                 ]);
             }
             ElementKind::Group => {

@@ -3920,7 +3920,7 @@ Office; a stated `minimum = 0` forces zero.
 > Rectangles, ellipses and other geometry with fills, borders and text, lines and arrows, and groups.
 
 A **shape** is positioned geometry with optional text, available on every page, and
-written `#shape(...)[text]`. A **line**, written `#line(...)`, is a straight
+written `#shape(...)[text]`. A **line**, written `#line(...)`, is a
 connector with optional arrowheads. A **group**, written `#group[...]`, gathers shapes, lines and groups into
 one drawing.
 
@@ -4118,6 +4118,11 @@ The `arrow` argument is the marker at the end, one of `triangle`, `stealth`,
 `diamond`, `oval` and `none`, or a table `{ start = "oval", end = "triangle" }`
 giving both ends. The `cap` argument is `flat`, `round` or `square`. A line that
 stands alone is fixed on its page, and a line of a group moves with the group.
+
+The `route` argument is `straight`, `elbow`, which turns at right angles, or
+`curved`. A routed line leaves a shape on the side that its end names, as in
+`#line(from = { shape = "a", side = "right" }, to = { shape = "b", side = "top" },
+route = "elbow", arrow = "triangle")`. It does not go round other shapes.
 
 An end of a line may name a shape of the same page or group instead of a point.
 On a page the shape must state `x` and `y`.
@@ -8722,6 +8727,28 @@ end with both `shape` and `x` or `y`, and a site that does not exist are errors.
 #line(from = {shape = "receive", side = "right"},
       to = {shape = "validate", side = "left"}, arrow = "triangle")
 ```
+
+`route` states the course of a line: `straight`, the default, `elbow`, which turns at
+right angles, or `curved`, which bends where an elbow would turn. A routed line leaves
+a shape in the direction in which its connection site faces, or in the nearest of right,
+down, left and up, and reaches the other shape likewise. It turns halfway between its
+ends where both face each other, and otherwise leads a quarter of an inch past what it
+goes round. An end at a point faces the other end where that lies ahead of the shape
+there, and else takes the direction of the shape. A line between two points begins along
+the longer of the two distances between them. A route considers its ends alone, so that
+it may cross the shapes about them.
+
+```mote
+#document(body = false)
+
+#shape(name = "draft", position = {x = inch(1), y = inch(1), width = inch(1.8), height = inch(0.8)})
+#shape(name = "print", position = {x = inch(4), y = inch(3), width = inch(1.8), height = inch(0.8)})
+#line(from = {shape = "draft", side = "right"},
+      to = {shape = "print", side = "top"}, route = "elbow", arrow = "triangle")
+```
+
+Normalization records the degrees in which the site of a routed line faces as `facing`
+beside its number.
 
 `arrow` may be a string selecting the end marker, or an object containing
 `start` and `end`. Marker kinds are `none`, `triangle`, `stealth`, `diamond`, and
