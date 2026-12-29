@@ -42,6 +42,12 @@ impl LayoutMemory {
         }
     }
 
+    /// Begins the next layout with the pages that another one of the same source has found.
+    pub fn follow(&mut self, other: &Self) {
+        self.contents.clone_from(&other.contents);
+        self.found.clone_from(&other.found);
+    }
+
     /// Forgets what the last two layouts have not asked for.
     pub(crate) fn end_layout(&mut self) {
         self.blocks.age();

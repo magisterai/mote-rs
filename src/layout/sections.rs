@@ -95,7 +95,7 @@ struct PassResult {
     layered: Vec<bool>,
 }
 /// What a pass finds out about the pages, and the next is told.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(super) struct Found {
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
