@@ -58,8 +58,11 @@ pub(crate) enum Unplaced {
     Omitted,
 }
 
+fn is_contents(element: &Element) -> bool {
+    element.kind == ElementKind::Contents
+}
+
 pub(crate) fn is_stated(document: &Document) -> bool {
-    let is_contents = |element: &Element| element.kind == ElementKind::Contents;
     let within = |content: &[Content]| {
         content
             .iter()
@@ -263,7 +266,7 @@ impl Filling<'_> {
     fn fill(&self, content: &mut Vec<Content>, place: Place, warnings: &mut Vec<String>) {
         for node in std::mem::take(content) {
             match node {
-                Content::Element(contents) if contents.kind == ElementKind::Contents => {
+                Content::Element(contents) if is_contents(&contents) => {
                     let mut entries = self.entries(&contents, place);
                     if place.on_slide && boolean(&contents.attributes, KEEP_TOGETHER) {
                         warnings.push("contents.keep_together has no effect on a slide".into());
@@ -278,7 +281,7 @@ impl Filling<'_> {
                     }
                     content.append(&mut entries);
                 }
-                Content::Element(mut element) => {
+                Content::Element(mut element) if element.holds(&is_contents) => {
                     let width = self.inner_width(&element).unwrap_or(place.width);
                     let within = Place { width, ..place };
                     self.fill(&mut element.children, within, warnings);
