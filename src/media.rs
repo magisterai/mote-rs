@@ -1,5 +1,6 @@
 //! Immutable image assets shared by editable packages and native painters.
 mod decoding;
+mod pixels;
 pub(crate) mod sampling;
 mod transforms;
 use crate::{
@@ -15,12 +16,13 @@ use std::{
     sync::{Arc, Mutex, MutexGuard, PoisonError},
 };
 
+pub use pixels::Pixels;
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct RasterImage {
     pub width: u32,
     pub height: u32,
-    /// Straight (unassociated) RGBA, eight bits per channel.
-    pub pixels: Arc<[u8]>,
+    pub pixels: Pixels,
 }
 #[derive(Debug, Clone)]
 pub(crate) struct ImageAsset {
@@ -48,8 +50,17 @@ pub(crate) struct ImageMemory(Arc<Mutex<Pictures>>);
 struct Pictures {
     decoded: Kept<Arc<ImageAsset>>,
     prepared: Kept<Arc<PreparedImage>>,
+    /// Whether a picture is decoded only where its pixels are asked for. One that is damaged then
+    /// shows nothing, where it would otherwise be told of and replaced.
+    is_patient: bool,
 }
 impl ImageMemory {
+    pub fn patient() -> Self {
+        Self(Arc::new(Mutex::new(Pictures {
+            is_patient: true,
+            ..Pictures::default()
+        })))
+    }
     fn pictures(&self) -> MutexGuard<'_, Pictures> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
@@ -66,9 +77,10 @@ impl ImageMemory {
         if let Some(asset) = self.pictures().decoded.get(key) {
             return Ok(asset);
         }
+        let is_patient = self.pictures().is_patient;
         let asset = Arc::new(ImageAsset {
             identity: key,
-            ..decoding::decode(bytes, source)?
+            ..decoding::decode(bytes, source, is_patient)?
         });
         self.pictures().decoded.insert(key, asset.clone());
         Ok(asset)

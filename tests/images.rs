@@ -415,7 +415,7 @@ fn image_painters_reject_corrupt_pixel_buffers_in_a_modified_plan() {
         let raster = &mut Arc::make_mut(&mut image.image).raster;
         raster.width = width;
         raster.height = height;
-        raster.pixels = Arc::from([0_u8]);
+        raster.pixels = vec![0_u8].into();
         assert!(render::paint_pdf(&plan).is_err());
         assert!(render::paint_png(&plan, &PngOptions::default()).is_err());
     }

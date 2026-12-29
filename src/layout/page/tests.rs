@@ -85,7 +85,7 @@ fn prepared_content() -> TextPage {
                 raster: RasterImage {
                     width: 1,
                     height: 1,
-                    pixels: Arc::from([200, 30, 100, 255]),
+                    pixels: Vec::from([200, 30, 100, 255]).into(),
                 },
                 raster_width: 1,
                 raster_height: 1,

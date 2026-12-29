@@ -32,6 +32,15 @@ pub(super) struct KeptBlocks {
 }
 
 impl LayoutMemory {
+    /// A memory for a program that paints the pages itself, and asks for few of the pictures. They
+    /// are decoded where their pixels are needed.
+    pub fn for_a_canvas() -> Self {
+        Self {
+            images: ImageMemory::patient(),
+            ..Self::default()
+        }
+    }
+
     /// A memory for another layout of the same document, which shares its pictures and leaves what
     /// there is to warn of to the first.
     pub fn beside(&self) -> Self {

@@ -1,4 +1,4 @@
-use super::{ImageAsset, RasterImage};
+use super::{ImageAsset, Pixels, RasterImage};
 use std::{io::Cursor, sync::Arc};
 const MAXIMUM_PIXELS: u64 = 64_000_000;
 fn dimensions(width: u32, height: u32) -> Result<usize, String> {
@@ -7,12 +7,24 @@ fn dimensions(width: u32, height: u32) -> Result<usize, String> {
     }
     Ok(width as usize * height as usize * 4)
 }
-pub(super) fn decode(bytes: Vec<u8>, source: &str) -> Result<ImageAsset, String> {
+/// Decodes a picture, or reads no more than its size if that is enough for now.
+pub(super) fn decode(bytes: Vec<u8>, source: &str, is_patient: bool) -> Result<ImageAsset, String> {
+    let bytes: Arc<[u8]> = bytes.into();
     let mut jpeg_components = None;
     let (raster, extension, content_type) = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
-        (decode_png(&bytes)?, ".png", "image/png")
+        let raster = if is_patient {
+            later(png_size(&bytes)?, bytes.clone(), decode_png)
+        } else {
+            decode_png(&bytes)?
+        };
+        (raster, ".png", "image/png")
     } else if bytes.starts_with(b"\xff\xd8") {
-        let (raster, components) = decode_jpeg(&bytes)?;
+        let (size, components) = jpeg_size(&bytes)?;
+        let raster = if is_patient {
+            later(size, bytes.clone(), decode_jpeg)
+        } else {
+            decode_jpeg(&bytes)?
+        };
         jpeg_components = Some(components);
         (
             raster,
@@ -38,7 +50,7 @@ pub(super) fn decode(bytes: Vec<u8>, source: &str) -> Result<ImageAsset, String>
     };
     Ok(ImageAsset {
         identity: 0,
-        original: bytes.into(),
+        original: bytes,
         extension,
         content_type,
         raster,
@@ -47,12 +59,34 @@ pub(super) fn decode(bytes: Vec<u8>, source: &str) -> Result<ImageAsset, String>
         jpeg_components,
     })
 }
-fn decode_png(bytes: &[u8]) -> Result<RasterImage, String> {
+/// A picture of a known size whose pixels are decoded once they are asked for.
+fn later(
+    [width, height]: [u32; 2],
+    bytes: Arc<[u8]>,
+    decode: fn(&[u8]) -> Result<RasterImage, String>,
+) -> RasterImage {
+    let nothing = move || vec![0; width as usize * height as usize * 4];
+    let pixels = move || decode(&bytes).map_or_else(|_| nothing(), |raster| raster.pixels.to_vec());
+    RasterImage {
+        width,
+        height,
+        pixels: Pixels::later(pixels),
+    }
+}
+fn png_reader(bytes: &[u8]) -> Result<png::Reader<Cursor<&[u8]>>, String> {
     let mut decoder = png::Decoder::new(Cursor::new(bytes));
     decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
-    let mut reader = decoder
+    decoder
         .read_info()
-        .map_err(|error| format!("PNG image header: {error}"))?;
+        .map_err(|error| format!("PNG image header: {error}"))
+}
+fn png_size(bytes: &[u8]) -> Result<[u32; 2], String> {
+    let reader = png_reader(bytes)?;
+    let (width, height) = (reader.info().width, reader.info().height);
+    dimensions(width, height).map(|_| [width, height])
+}
+fn decode_png(bytes: &[u8]) -> Result<RasterImage, String> {
+    let mut reader = png_reader(bytes)?;
     let capacity = dimensions(reader.info().width, reader.info().height)?;
     let mut buffer = vec![
         0;
@@ -86,14 +120,23 @@ fn decode_png(bytes: &[u8]) -> Result<RasterImage, String> {
         pixels: pixels.into(),
     })
 }
-fn decode_jpeg(bytes: &[u8]) -> Result<(RasterImage, u8), String> {
+type JpegDecoder<'bytes> = zune_jpeg::JpegDecoder<Cursor<&'bytes [u8]>>;
+fn jpeg_decoder(bytes: &[u8]) -> Result<(JpegDecoder<'_>, [u32; 2], u8), String> {
     let mut decoder = zune_jpeg::JpegDecoder::new(Cursor::new(bytes));
     decoder
         .decode_headers()
         .map_err(|error| format!("JPEG image header: {error}"))?;
     let info = decoder.info().ok_or("JPEG has no dimensions")?;
-    let width = u32::from(info.width);
-    let height = u32::from(info.height);
+    let size = [info.width, info.height].map(u32::from);
+    Ok((decoder, size, info.components))
+}
+/// The width and the height of a JPEG image, and the number of its components.
+fn jpeg_size(bytes: &[u8]) -> Result<([u32; 2], u8), String> {
+    let (_, [width, height], components) = jpeg_decoder(bytes)?;
+    dimensions(width, height).map(|_| ([width, height], components))
+}
+fn decode_jpeg(bytes: &[u8]) -> Result<RasterImage, String> {
+    let (mut decoder, [width, height], _) = jpeg_decoder(bytes)?;
     let capacity = dimensions(width, height)?;
     let buffer = decoder
         .decode()
@@ -110,14 +153,11 @@ fn decode_jpeg(bytes: &[u8]) -> Result<(RasterImage, u8), String> {
             _ => return Err("JPEG decoder returned an unsupported color space".into()),
         }
     }
-    Ok((
-        RasterImage {
-            width,
-            height,
-            pixels: pixels.into(),
-        },
-        info.components,
-    ))
+    Ok(RasterImage {
+        width,
+        height,
+        pixels: pixels.into(),
+    })
 }
 fn decode_gif(bytes: &[u8]) -> Result<RasterImage, String> {
     let mut options = gif::DecodeOptions::new();
@@ -134,7 +174,7 @@ fn decode_gif(bytes: &[u8]) -> Result<RasterImage, String> {
     Ok(RasterImage {
         width: u32::from(frame.width),
         height: u32::from(frame.height),
-        pixels: Arc::from(frame.buffer.as_ref()),
+        pixels: frame.buffer.to_vec().into(),
     })
 }
 
@@ -163,12 +203,28 @@ mod tests {
             };
             encoder.write_frame(&frame).unwrap();
         }
-        let asset = decode(bytes, "frame.gif").unwrap();
+        let asset = decode(bytes, "frame.gif", false).unwrap();
         assert_eq!((asset.natural_width, asset.natural_height), (10, 8));
         assert_eq!((asset.raster.width, asset.raster.height), (2, 3));
         assert_eq!(
             asset.raster.pixels.as_chunks::<4>().0,
             &[[255, 0, 0, 255]; 6]
         );
+    }
+    #[test]
+    fn a_picture_that_waits_has_its_size_at_once_and_its_pixels_when_they_are_asked_for() {
+        for name in ["pattern.png", "pattern.jpeg", "gray.jpeg"] {
+            let bytes = std::fs::read(format!("tests/fixtures/images/assets/{name}")).unwrap();
+            let whole = decode(bytes.clone(), "a.png", false).unwrap();
+            let patient = decode(bytes.clone(), "a.png", true).unwrap();
+            assert_eq!(whole.raster, patient.raster);
+        }
+        // The header of a damaged picture is whole, and its pixels are not.
+        let bytes = std::fs::read("tests/fixtures/images/assets/pattern.png").unwrap();
+        let damaged = bytes[..bytes.len() / 2].to_vec();
+        assert!(decode(damaged.clone(), "a.png", false).is_err());
+        let patient = decode(damaged, "a.png", true).unwrap();
+        assert!(patient.raster.pixels.iter().all(|sample| *sample == 0));
+        assert!(decode(b"\x89PNG\r\n\x1a\n".to_vec(), "a.png", true).is_err());
     }
 }
