@@ -4,7 +4,7 @@
 use mote::{layout::PageOperation, render, source::FileAssetResolver};
 use std::path::Path;
 
-const KINDS: [&str; 49] = [
+const KINDS: [&str; 50] = [
     "rectangle",
     "round_rect",
     "ellipse",
@@ -54,6 +54,7 @@ const KINDS: [&str; 49] = [
     "star5",
     "heart",
     "lightning_bolt",
+    "teardrop",
 ];
 
 fn deck(objects: &str) -> String {
