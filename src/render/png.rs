@@ -625,37 +625,8 @@ fn paint_rule(
             clip,
         );
     }
-    if rule.start[1] == rule.end[1] || rule.start[0] == rule.end[0] {
-        crisp_axis_aligned(
-            pixels,
-            rule.start.map(|value| value * scale),
-            rule.end.map(|value| value * scale),
-            rule.width * scale,
-            color(&rule.color)?,
-            clip,
-        );
-    } else {
-        let mut path = PathBuilder::new();
-        path.move_to(
-            (rule.start[0] * scale) as f32,
-            (rule.start[1] * scale) as f32,
-        );
-        path.line_to((rule.end[0] * scale) as f32, (rule.end[1] * scale) as f32);
-        if let Some(path) = path.finish() {
-            pixels.stroke_path(
-                &path,
-                &paint(&rule.color, 255, true)?,
-                &tiny_skia::Stroke {
-                    width: (rule.width * scale).max(1.0) as f32,
-                    line_cap: tiny_skia::LineCap::Round,
-                    ..Default::default()
-                },
-                Transform::identity(),
-                clip,
-            );
-        }
-    }
-    Ok(())
+    // The ends are flat, as the PDF painter leaves them, so that thick borders meet in a corner.
+    strokes::paint(pixels, rule, &[], false, scale, clip)
 }
 fn paint_marker(
     pixels: &mut Pixmap,

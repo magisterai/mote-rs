@@ -585,3 +585,32 @@ fn a_line_between_paragraphs_follows_the_space_after_the_upper_one() {
     );
     assert!((lines[0] - (73.5 - 5.25)).abs() < 0.001, "{lines:?}");
 }
+
+/// Word and the PDF painter give the lines of a border flat ends, which meet in the corners.
+#[test]
+fn a_thick_border_has_square_corners_in_a_picture() {
+    let source = "#paragraph(fill='#c9e0f2',border={all={style='single',width=pt(6),color='#c9e0f2',space=pt(5)}})[Boxed.]\n";
+    let document = mote::compile(source).unwrap();
+    let resolver = FileAssetResolver::new("tests/fixtures/images/assets").unwrap();
+    let pages = render::emit_png(&document, &resolver, None, &Default::default())
+        .unwrap()
+        .output;
+    let mut reader = png::Decoder::new(std::io::Cursor::new(&pages[0].bytes))
+        .read_info()
+        .unwrap();
+    let mut pixels = vec![0; reader.output_buffer_size().unwrap()];
+    let row = reader.next_frame(&mut pixels).unwrap().line_size;
+    let is_filled = |pixel: &&[u8]| **pixel == [0xC9, 0xE0, 0xF2, 0xFF];
+    let rows = pixels.chunks(row);
+    let counts: Vec<_> = rows
+        .map(|row| row.chunks(4).filter(is_filled).count())
+        .filter(|count| *count > 0)
+        .collect();
+    // The rows with text hold fewer, and those at the top and the bottom no less than others.
+    let most = counts.iter().max().unwrap();
+    assert_eq!(
+        [counts.first(), counts.last()],
+        [Some(most); 2],
+        "{counts:?}"
+    );
+}
