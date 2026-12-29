@@ -1,0 +1,86 @@
+#document(
+  default_font = "Arial",
+  default_size = pt(11),
+  page = { size = "letter" },
+  margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) }
+)
+
+#style "Normal" (size = pt(11), paragraph = { spacing = { before = pt(6), after = pt(14) } })
+
+The space around the first and the last paragraph of a shape.
+
+#shape(
+  name = "One top",
+  position = { x = pt(72), y = pt(120), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "top" }
+)[One paragraph top]
+
+#shape(
+  name = "Two top",
+  position = { x = pt(312), y = pt(120), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "top" }
+)[
+First paragraph top
+
+Last paragraph top
+]
+
+#shape(
+  name = "One middle",
+  position = { x = pt(72), y = pt(250), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "middle" }
+)[One paragraph middle]
+
+#shape(
+  name = "Two middle",
+  position = { x = pt(312), y = pt(250), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "middle" }
+)[
+First paragraph middle
+
+Last paragraph middle
+]
+
+#shape(
+  name = "One bottom",
+  position = { x = pt(72), y = pt(380), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "bottom" }
+)[One paragraph bottom]
+
+#shape(
+  name = "Two bottom",
+  position = { x = pt(312), y = pt(380), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "bottom" }
+)[
+First paragraph bottom
+
+Last paragraph bottom
+]
+
+#shape(
+  name = "Stated",
+  position = { x = pt(72), y = pt(510), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { spacing_before = pt(20), spacing_after = pt(4) }
+)[
+Space stated by the shape
+
+Another paragraph
+]
+
+#shape(
+  name = "Heading and item",
+  position = { x = pt(312), y = pt(510), width = pt(220), height = pt(110) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { vertical_alignment = "bottom" }
+)[
+# A heading first
+
+- An item last
+]

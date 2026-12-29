@@ -194,6 +194,28 @@ fn styled(element: &Element, style: &str) -> Element {
     named.or_insert(Value::String(style.into()));
     element
 }
+/// The style of a text that names none. A slide has no common one.
+fn common_style(styles: &LayoutStyleResolver<'_>) -> &'static str {
+    if styles.shape_of_document {
+        "Normal"
+    } else {
+        ""
+    }
+}
+/// The style that a paragraph of a document has where it names none.
+pub(crate) fn implicit_style(element: &Element) -> Option<String> {
+    Some(match element.kind {
+        ElementKind::Paragraph => "Normal".into(),
+        ElementKind::Heading => {
+            let level = properties::number(&element.attributes, "level").unwrap_or(1.0);
+            format!("Heading{}", level.clamp(1.0, 6.0) as usize)
+        }
+        ElementKind::Blockquote => "BlockQuote".into(),
+        ElementKind::Term => "DefinitionTerm".into(),
+        ElementKind::Definition => "Definition".into(),
+        _ => return None,
+    })
+}
 /// Resolves the paragraphs of a text frame. The run formatting of the frame
 /// is applied to each plain paragraph as direct formatting, so that it
 /// overrides the `Normal` style and not the reverse.
@@ -206,6 +228,7 @@ pub(crate) fn resolve(
     styles: &LayoutStyleResolver<'_>,
 ) -> Vec<DrawingParagraph> {
     let mut output = Vec::new();
+    let common = common_style(styles);
     let plain = |attributes: &Properties| {
         let mut result = frame_run.clone();
         result.extend(attributes.clone());
@@ -224,7 +247,7 @@ pub(crate) fn resolve(
                         &[Content::Text(part.into())],
                         base,
                         defaults,
-                        "",
+                        common,
                         styles,
                     ));
                 }
@@ -233,6 +256,19 @@ pub(crate) fn resolve(
             Content::Element(element) => element,
         };
         let attributes = inherited(defaults, &element.attributes);
+        if styles.shape_of_document
+            && let Some(style) = implicit_style(element)
+        {
+            let base = styles.paragraph(&styled(element, &style)).text;
+            output.push(paragraph(
+                &element.children,
+                &base,
+                &attributes,
+                &style,
+                styles,
+            ));
+            continue;
+        }
         match element.kind {
             ElementKind::Paragraph => output.push(paragraph(
                 &element.children,
@@ -281,7 +317,9 @@ pub(crate) fn resolve(
             ElementKind::Raw => {
                 let mut result = if styles.shape_of_document {
                     let mut style = styles.paragraph(&styled(element, "Code"));
-                    style.text.color = base.color.clone();
+                    if defaults.contains_key("color") {
+                        style.text.color = base.color.clone();
+                    }
                     DrawingParagraph {
                         runs: resolve_runs(&element.children, &style.text, styles),
                         style,
@@ -335,7 +373,7 @@ pub(crate) fn resolve(
                     std::slice::from_ref(child),
                     base,
                     &attributes,
-                    "",
+                    common,
                     styles,
                 ));
             }
@@ -343,7 +381,7 @@ pub(crate) fn resolve(
                 &[Content::Text("_".repeat(24))],
                 base,
                 defaults,
-                "",
+                common,
                 styles,
             )),
             ElementKind::List | ElementKind::OrderedList => {
@@ -353,7 +391,7 @@ pub(crate) fn resolve(
                 std::slice::from_ref(child),
                 base,
                 defaults,
-                "",
+                common,
                 styles,
             )),
             _ => {}
@@ -428,7 +466,13 @@ fn resolve_list(
             })
             .cloned()
             .collect();
-        let mut paragraph = paragraph(&children, base, &attributes, "", styles);
+        // An item of a document has the style of its text.
+        let implicit = if styles.shape_of_document {
+            "Normal"
+        } else {
+            ""
+        };
+        let mut paragraph = paragraph(&children, base, &attributes, implicit, styles);
         if styles.shape_of_document
             && !element.attributes.contains_key("spacing")
             && !item.attributes.contains_key("spacing")

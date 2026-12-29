@@ -1,5 +1,5 @@
 {
-  "package_sha256": "1ed48449ff40f484b643c0982ff42ddabf02851bd70d5899c7c48b8370e3a80f",
+  "package_sha256": "36223d5024b030842a0fe34ee6ff63876487ca3e8e12e61710a59b58ed3f132b",
   "pages": [
     {
       "height": 792.0,
@@ -20,9 +20,9 @@
           "x": 72.0
         },
         {
-          "baseline": 157.92,
+          "baseline": 158.4,
           "text": "A shape in the text",
-          "x": 136.82
+          "x": 134.52
         },
         {
           "baseline": 201.84,
@@ -30,7 +30,7 @@
           "x": 72.0
         },
         {
-          "baseline": 258.72,
+          "baseline": 258.96,
           "text": "A bar of a group",
           "x": 252.0
         },
@@ -40,7 +40,7 @@
           "x": 72.0
         },
         {
-          "baseline": 326.88,
+          "baseline": 327.12,
           "text": "A stated frame",
           "x": 180.0
         },
@@ -55,12 +55,12 @@
           "x": 72.0
         },
         {
-          "baseline": 657.36,
+          "baseline": 657.6,
           "text": "A fixed shape",
           "x": 72.0
         },
         {
-          "baseline": 657.36,
+          "baseline": 657.6,
           "text": "A fixed group",
           "x": 432.0
         }

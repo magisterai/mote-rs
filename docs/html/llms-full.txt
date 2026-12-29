@@ -8565,8 +8565,12 @@ finds. `text.paragraph`
 uses the paragraph-style property family. Text and `text.list` also accept the
 established `spacing`, `spacing_before`, `spacing_after`, `line_spacing`, and
 `indent` fields.
+In a document the text of a shape has the font, the size and the color that the same
+text has outside it, from `Normal`, `Heading1` and the other styles or from the
+defaults of the document, unless the shape states its own. On a page without a body
+it has 18 points where nothing is stated.
 The text of a shape is set at single line spacing, with no space before or after
-a paragraph, unless these fields or a paragraph style state otherwise.
+a paragraph, unless these fields or a declared paragraph style state otherwise.
 
 ```mote
 #shape(position = {width = inch(2), height = inch(1)},

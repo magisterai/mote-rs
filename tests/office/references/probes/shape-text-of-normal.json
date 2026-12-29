@@ -1,0 +1,113 @@
+{
+  "package_sha256": "773ecc75ed40eb82ef1da5a54c9e3962d3917b6c424bbb5b195c9ef8096b61c4",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 84.24,
+          "text": "Text of the document in its Normal style.",
+          "x": 72.0
+        },
+        {
+          "baseline": 132.48,
+          "text": "A paragraph with nothing stated and a",
+          "x": 72.48
+        },
+        {
+          "baseline": 132.72,
+          "text": "Plain words in a shape",
+          "x": 312.48
+        },
+        {
+          "baseline": 147.6,
+          "text": "bold word.",
+          "x": 72.48
+        },
+        {
+          "baseline": 168.72,
+          "text": "• An item with nothing stated",
+          "x": 108.48
+        },
+        {
+          "baseline": 187.92,
+          "text": "• Another one",
+          "x": 108.48
+        },
+        {
+          "baseline": 207.12,
+          "text": "1. A numbered item",
+          "x": 108.48
+        },
+        {
+          "baseline": 312.72,
+          "text": "A paragraph with a font and a colour.",
+          "x": 312.48
+        },
+        {
+          "baseline": 315.6,
+          "text": "A paragraph with a size.",
+          "x": 72.48
+        },
+        {
+          "baseline": 333.6,
+          "text": "• An item with them",
+          "x": 348.48
+        },
+        {
+          "baseline": 340.08,
+          "text": "• An item with that size",
+          "x": 108.48
+        },
+        {
+          "baseline": 492.24,
+          "text": "Text on a fill",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 87.6,
+          "text": "First heading",
+          "x": 72.48
+        },
+        {
+          "baseline": 105.12,
+          "text": "Second heading",
+          "x": 72.48
+        },
+        {
+          "baseline": 120.48,
+          "text": "Plain text.",
+          "x": 72.48
+        },
+        {
+          "baseline": 137.52,
+          "text": "A note.",
+          "x": 72.48
+        },
+        {
+          "baseline": 150.0,
+          "text": "A quotation.",
+          "x": 108.48
+        },
+        {
+          "baseline": 164.88,
+          "text": "• An item",
+          "x": 108.48
+        },
+        {
+          "baseline": 184.08,
+          "text": "• A nested item",
+          "x": 126.48
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

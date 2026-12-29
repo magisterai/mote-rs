@@ -2,7 +2,8 @@
 use super::{Error, document::DocumentState, paragraphs, run_properties, styles::Styles, xml};
 use crate::{
     drawings,
-    model::{Content, Element, ElementKind, Properties},
+    formatting::StyleResolver,
+    model::{Content, Document, Element, ElementKind, Properties, Unit, Value},
     properties::{self, object, text},
 };
 
@@ -272,29 +273,23 @@ fn text_box(
         return Ok(String::new());
     }
     let text = drawings::text_properties(&element.attributes);
-    // Native layout sets the text of a shape at single spacing unless a style
-    // states a line spacing, whereas Word would otherwise apply the line
-    // spacing of the document defaults.
-    let normal = crate::formatting::StyleResolver::new(styles.document)
-        .resolve_style("Normal")
-        .paragraph;
-    let single = !normal.contains_key("line_spacing")
-        && !object(&normal, "spacing").is_some_and(|spacing| {
-            spacing.contains_key("line") || spacing.contains_key("line_spacing")
-        });
+    let look = Look::of(&text, styles.document);
     let mut paragraph = drawings::paragraph_properties(&text);
-    if single && !paragraph.contains_key("style") {
-        super::paragraph_properties::fit_drawing(&mut paragraph);
-    }
     let previous = state.resources.active_text.clone();
     state.resources.active_text.properties.extend(
         text.into_iter()
             .filter(|(name, _)| run_properties::ATTRIBUTES.contains(&name.as_str())),
     );
+    if look.is_black {
+        let color = Value::Color(BLACK.into());
+        let properties = &mut state.resources.active_text.properties;
+        properties.insert("color".into(), color);
+    }
     let inline = children
         .iter()
         .all(|child| !matches!(child,Content::Element(element) if element.is_block()));
     let content = if inline {
+        look.space(&mut paragraph, "Normal");
         paragraphs::write(
             &paragraph,
             &children,
@@ -317,12 +312,7 @@ fn text_box(
                         .entry(name.clone())
                         .or_insert_with(|| value.clone());
                 }
-                if single
-                    && !element.attributes.contains_key("style")
-                    && element.kind != ElementKind::Heading
-                {
-                    super::paragraph_properties::fit_drawing(&mut element.attributes);
-                }
+                look.block(element);
             }
         }
         super::sections::write_story_blocks(&children, styles, state)
@@ -332,6 +322,74 @@ fn text_box(
         "<wps:txbx><w:txbxContent>{}</w:txbxContent></wps:txbx>",
         content?
     ))
+}
+
+const BLACK: &str = "#000000";
+
+/// What the text of a shape needs beside the styles of the document to look in Word as laid out.
+struct Look<'document> {
+    document: &'document Document,
+    styles: StyleResolver<'document>,
+    states_color: bool,
+    /// Whether its plain text has no color. Word draws such text white on a dark fill.
+    is_black: bool,
+}
+
+impl<'document> Look<'document> {
+    fn of(text: &Properties, document: &'document Document) -> Self {
+        let styles = StyleResolver::new(document);
+        let states_color = text.contains_key("color");
+        let is_black = !states_color && !styles.resolve_style("Normal").run.contains_key("color");
+        Self {
+            document,
+            styles,
+            states_color,
+            is_black,
+        }
+    }
+
+    fn block(&self, element: &mut Element) {
+        let implicit = drawings::paragraphs::implicit_style(element).unwrap_or_default();
+        self.space(&mut element.attributes, &implicit);
+        let explicit = text(&element.attributes, "style");
+        let name = [&explicit, &implicit][usize::from(explicit.is_empty())];
+        let color = self.styles.resolve_style(name).run.remove("color");
+        let is_plain = name == "Normal" || self.document.find_style(name).is_none();
+        if self.states_color || is_plain || color.is_some() != self.is_black {
+            return;
+        }
+        let color = color.unwrap_or_else(|| Value::Color(BLACK.into()));
+        element.children = vec![Content::Element(Element {
+            source_name: None,
+            source_location: None,
+            kind: ElementKind::Span,
+            attributes: Properties::from([("color".into(), color)]),
+            children: std::mem::take(&mut element.children),
+        })];
+    }
+
+    /// Sets a paragraph at single spacing with no space around it, as far as neither the
+    /// paragraph nor its declared style states another, whatever the defaults of the document are.
+    fn space(&self, paragraph: &mut Properties, implicit: &str) {
+        let explicit = text(paragraph, "style");
+        let name = [&*explicit, implicit][usize::from(explicit.is_empty())];
+        let style = self.styles.resolve_style(name).paragraph;
+        let states = |properties: &Properties, short: &str, long: &str| {
+            properties.contains_key(long)
+                || object(properties, "spacing").is_some_and(|spacing| {
+                    [short, long].iter().any(|name| spacing.contains_key(*name))
+                })
+        };
+        for (short, long) in [("before", "spacing_before"), ("after", "spacing_after")] {
+            if !states(paragraph, short, long) && !states(&style, short, long) {
+                let (value, unit) = (0.0, Unit::Point);
+                paragraph.insert(long.into(), Value::Length { value, unit });
+            }
+        }
+        if !states(&style, "line", "line_spacing") {
+            super::paragraph_properties::fit_drawing(paragraph);
+        }
+    }
 }
 
 fn body_properties(attributes: &Properties) -> Result<String, Error> {

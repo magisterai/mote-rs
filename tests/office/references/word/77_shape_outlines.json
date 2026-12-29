@@ -1,5 +1,5 @@
 {
-  "package_sha256": "49f65428926a0fe088ff7ca99139f5107be6d3c6bb9e68c9a502ed03edda6c3b",
+  "package_sha256": "d7147bf768cc427c64e5a301a915f11c32427ee6e560fbbdb556490c4cba792e",
   "pages": [
     {
       "height": 792.0,
@@ -15,7 +15,7 @@
           "x": 72.0
         },
         {
-          "baseline": 151.44,
+          "baseline": 152.16,
           "text": "A slanted panel",
           "x": 72.0
         },

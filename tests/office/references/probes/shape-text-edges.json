@@ -1,0 +1,82 @@
+{
+  "package_sha256": "3cebbd66b4dd9162c61da1ee227ab5bb5ba175032fafe5a62b3714b59a03a45f",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.32,
+          "text": "The space around the first and the last paragraph of a shape.",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.8,
+          "text": "One paragraph top",
+          "x": 72.48
+        },
+        {
+          "baseline": 136.8,
+          "text": "First paragraph top",
+          "x": 312.48
+        },
+        {
+          "baseline": 163.44,
+          "text": "Last paragraph top",
+          "x": 312.48
+        },
+        {
+          "baseline": 291.6,
+          "text": "First paragraph middle",
+          "x": 312.48
+        },
+        {
+          "baseline": 305.04,
+          "text": "One paragraph middle",
+          "x": 72.48
+        },
+        {
+          "baseline": 318.24,
+          "text": "Last paragraph middle",
+          "x": 312.48
+        },
+        {
+          "baseline": 446.64,
+          "text": "First paragraph bottom",
+          "x": 312.48
+        },
+        {
+          "baseline": 473.28,
+          "text": "One paragraph bottom",
+          "x": 72.48
+        },
+        {
+          "baseline": 473.28,
+          "text": "Last paragraph bottom",
+          "x": 312.48
+        },
+        {
+          "baseline": 540.72,
+          "text": "Space stated by the shape",
+          "x": 72.48
+        },
+        {
+          "baseline": 573.6,
+          "text": "Another paragraph",
+          "x": 72.48
+        },
+        {
+          "baseline": 593.52,
+          "text": "A heading first",
+          "x": 312.48
+        },
+        {
+          "baseline": 613.2,
+          "text": "• An item last",
+          "x": 348.48
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

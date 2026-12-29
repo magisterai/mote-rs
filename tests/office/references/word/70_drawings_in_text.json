@@ -1,5 +1,5 @@
 {
-  "package_sha256": "3e895921f4684ad1a1f1660911bdea5a9b07ac7961fb757469f1c6411cc98677",
+  "package_sha256": "1f398d21cb17a0bbdc90518ba036f516eb680f7552829cd73257573b5b4dc1c6",
   "pages": [
     {
       "height": 792.0,
@@ -26,7 +26,7 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 81.36,
+          "baseline": 81.6,
           "text": "Shape one moves to the next page",
           "x": 72.0
         },
@@ -47,7 +47,7 @@
           "x": 72.0
         },
         {
-          "baseline": 581.28,
+          "baseline": 581.52,
           "text": "Shape two stays on the page",
           "x": 72.0
         },
@@ -68,7 +68,7 @@
           "x": 72.0
         },
         {
-          "baseline": 120.48,
+          "baseline": 120.72,
           "text": "Shape three between spacings",
           "x": 72.0
         },
@@ -78,17 +78,17 @@
           "x": 72.0
         },
         {
-          "baseline": 233.76,
+          "baseline": 234.0,
           "text": "Shape four A",
           "x": 72.0
         },
         {
-          "baseline": 281.76,
+          "baseline": 282.0,
           "text": "Shape four B",
           "x": 72.0
         },
         {
-          "baseline": 328.8,
+          "baseline": 329.04,
           "text": "Group four C",
           "x": 198.0
         },
@@ -120,7 +120,7 @@
           "x": 72.0
         },
         {
-          "baseline": 106.08,
+          "baseline": 106.32,
           "text": "Shape five below its heading",
           "x": 72.0
         },
@@ -147,7 +147,7 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 80.4,
+          "baseline": 80.64,
           "text": "Group seven moves",
           "x": 324.0
         },
@@ -163,7 +163,7 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 81.36,
+          "baseline": 81.6,
           "text": "Shape eight at the head of a page",
           "x": 72.0
         },
@@ -173,7 +173,7 @@
           "x": 72.0
         },
         {
-          "baseline": 162.48,
+          "baseline": 162.72,
           "text": "Shape eight before a break",
           "x": 72.0
         }
@@ -221,7 +221,7 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 81.36,
+          "baseline": 81.6,
           "text": "Shape ten beside a footnote",
           "x": 72.0
         },
@@ -252,7 +252,7 @@
           "x": 278.16
         },
         {
-          "baseline": 123.36,
+          "baseline": 123.6,
           "text": "Shape in a cell",
           "x": 78.24
         },
@@ -262,7 +262,7 @@
           "x": 78.24
         },
         {
-          "baseline": 194.88,
+          "baseline": 195.12,
           "text": "Group in a cell",
           "x": 118.32
         },
@@ -282,7 +282,7 @@
           "x": 108.0
         },
         {
-          "baseline": 301.92,
+          "baseline": 302.16,
           "text": "Shape after a quotation",
           "x": 72.0
         },
@@ -297,7 +297,7 @@
           "x": 108.0
         },
         {
-          "baseline": 374.16,
+          "baseline": 374.4,
           "text": "Shape after a list",
           "x": 72.0
         },
@@ -318,8 +318,8 @@
           "x": 72.0
         },
         {
-          "baseline": 108.0,
-          "text": "Wide shape in an automatic column",
+          "baseline": 108.24,
+          "text": "W ide shape in an automatic column",
           "x": 78.24
         },
         {
@@ -345,27 +345,27 @@
         {
           "baseline": 196.32,
           "text": "R",
-          "x": 87.81
+          "x": 87.69
         },
         {
-          "baseline": 199.08,
+          "baseline": 199.56,
           "text": "o",
-          "x": 92.59
+          "x": 93.3
         },
         {
-          "baseline": 202.32,
+          "baseline": 202.74,
           "text": "ta",
-          "x": 96.95
+          "x": 97.66
         },
         {
-          "baseline": 206.16,
+          "baseline": 206.52,
           "text": "te",
-          "x": 103.6
+          "x": 104.31
         },
         {
-          "baseline": 209.27,
+          "baseline": 209.64,
           "text": "d",
-          "x": 110.24
+          "x": 110.76
         },
         {
           "baseline": 314.16,
@@ -373,7 +373,7 @@
           "x": 72.0
         },
         {
-          "baseline": 339.36,
+          "baseline": 339.6,
           "text": "Thick border",
           "x": 76.08
         },
@@ -383,7 +383,7 @@
           "x": 72.0
         },
         {
-          "baseline": 406.56,
+          "baseline": 406.8,
           "text": "Shadow",
           "x": 72.0
         },
@@ -393,8 +393,8 @@
           "x": 72.0
         },
         {
-          "baseline": 477.6,
-          "text": "Wider than the text area",
+          "baseline": 477.84,
+          "text": "W ider than the text area",
           "x": 72.0
         },
         {
@@ -409,7 +409,7 @@
       "height": 792.0,
       "lines": [
         {
-          "baseline": 80.4,
+          "baseline": 80.64,
           "text": "Taller than a page",
           "x": 72.0
         }

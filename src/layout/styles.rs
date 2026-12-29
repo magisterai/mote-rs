@@ -127,7 +127,7 @@ impl<'document> LayoutStyleResolver<'document> {
     }
     pub fn default_text(&self) -> TextStyle {
         let mut style = TextStyle::default();
-        if self.word_document {
+        if self.word_document || self.shape_of_document {
             // Word draws text without a colour in its automatic black.
             style.color = "000000".into();
         }
@@ -281,10 +281,18 @@ impl<'document> LayoutStyleResolver<'document> {
             ..Default::default()
         };
         let explicit = values::text(properties, "style");
-        if !explicit.is_empty() {
+        let is_declared = |name: &str| self.find_declaration(name).is_some();
+        if !explicit.is_empty() && (is_declared(&explicit) || !self.shape_of_document) {
             self.apply_named_paragraph(&mut style, &explicit);
-        } else if self.find_declaration(implicit).is_some() {
+        } else if is_declared(implicit) && explicit.is_empty() {
             self.apply_named_paragraph(&mut style, implicit);
+        } else if self.shape_of_document {
+            // Of a style that is supplied, the shape takes all but the space around the lines.
+            let name = [&*explicit, implicit][usize::from(explicit.is_empty())];
+            self.apply_named_paragraph(&mut style, name);
+            (style.spacing_before, style.spacing_after) = (0.0, 0.0);
+            style.line_spacing = LineSpacing::Multiple(1.0);
+            (style.line_multiplier, style.line_height) = (1.0, 0.0);
         }
         self.apply_run(&mut style.text, properties);
         self.apply_paragraph(&mut style, properties);

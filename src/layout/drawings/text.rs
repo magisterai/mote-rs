@@ -5,9 +5,9 @@ use crate::{
     layout::{LayoutError, LayoutStyleResolver, TextStyle, drawing_text::FittedText},
     measurement::TextMeasurer,
     model::{Content, Document, Element, ElementKind, Properties},
-    properties::text,
 };
-/// What the text of a shape in a document has where it states nothing.
+/// The text of a shape in a document, which has the styles of the document where the shape states
+/// nothing.
 pub(crate) struct ShapeText<'document> {
     styles: LayoutStyleResolver<'document>,
     attributes: Properties,
@@ -18,11 +18,7 @@ impl<'document> ShapeText<'document> {
     pub fn of(element: &Element, document: &'document Document) -> Self {
         let styles = LayoutStyleResolver::for_shape_of_document(document);
         let attributes = crate::drawings::text_attributes(&element.attributes);
-        let mut base = TextStyle::default();
-        base.measurement.font = "Aptos".into();
-        base.measurement.size_points = 18.0;
-        base.color = "000000".into();
-        base = styles.inline(
+        let base = styles.inline(
             &Element {
                 source_name: None,
                 source_location: None,
@@ -30,7 +26,7 @@ impl<'document> ShapeText<'document> {
                 attributes: attributes.clone(),
                 children: Vec::new(),
             },
-            &base,
+            &styles.plain_paragraph().text,
         );
         // Word writes the shape's text formatting on every run of the text box, so it
         // overrides the paragraph style rather than being overridden by it.
@@ -64,15 +60,12 @@ impl<'document> ShapeText<'document> {
     }
 
     pub fn paragraphs(&self, content: &[Content]) -> Vec<DrawingParagraph> {
-        let states_font = ["font", "style"]
-            .iter()
-            .any(|name| !text(&self.attributes, name).is_empty());
         paragraphs::resolve(
             content,
             &self.base,
             &self.defaults,
             &Properties::new(),
-            (!states_font).then_some("Aptos"),
+            None,
             &self.styles,
         )
     }

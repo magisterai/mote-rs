@@ -484,9 +484,31 @@ fn task_controls_inherit_drawing_text_without_changing_following_lists() {
     let document = &package["word/document.xml"];
     let symbol_properties = "<w:rFonts w:ascii=\"MS Gothic\" w:hAnsi=\"MS Gothic\"/><w:color w:val=\"112233\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/>";
     assert_eq!(document.matches(symbol_properties).count(), 2);
-    let spacer = "<w:rPr><w:rFonts w:ascii=\"Aptos\" w:hAnsi=\"Aptos\"/><w:color w:val=\"112233\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr><w:t xml:space=\"preserve\"> </w:t>";
+    let spacer = "<w:rPr><w:color w:val=\"112233\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr><w:t xml:space=\"preserve\"> </w:t>";
     assert_eq!(document.matches(spacer).count(), 2);
     assert!(document.contains("<w:rPr><w:rFonts w:ascii=\"MS Gothic\" w:hAnsi=\"MS Gothic\"/></w:rPr><w:t xml:space=\"preserve\">☒</w:t>"));
+}
+
+#[test]
+fn shape_text_has_the_styles_of_the_document_where_the_shape_states_nothing() {
+    let shape = "#shape(position={width=inch(2),height=inch(1)})[\n# Title\nPlain\n]";
+    let heading = "#style \"Heading1\" (color = \"#1D4ED8\")\n";
+    let normal = "#style \"Normal\" (size = pt(13), color = \"#7C2D12\")\n";
+    let written = |source: String| support::package(&source)["word/document.xml"].clone();
+    // Automatic text would turn white on a dark fill, and the color of a style stays.
+    let document = written(format!("{heading}{shape}"));
+    let colored = |color: &str, text: &str| {
+        format!(
+            "<w:r><w:rPr><w:color w:val=\"{color}\"/></w:rPr><w:t xml:space=\"preserve\">{text}</w:t></w:r>"
+        )
+    };
+    assert!(document.contains(&colored("1D4ED8", "Title")), "{document}");
+    assert!(document.contains(&colored("000000", "Plain")), "{document}");
+    let document = written(format!("{heading}{normal}{shape}"));
+    for text in ["Title", "Plain"] {
+        let run = format!("<w:r><w:t xml:space=\"preserve\">{text}</w:t></w:r>");
+        assert!(document.contains(&run), "{document}");
+    }
 }
 
 const WORD_NAMESPACE: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";

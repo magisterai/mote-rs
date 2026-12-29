@@ -1,0 +1,78 @@
+#document(
+  default_font = "Arial",
+  default_size = pt(10),
+  page = { size = "letter" },
+  margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) }
+)
+
+#style "Normal" (font = "Times New Roman", size = pt(13), color = "#7C2D12", paragraph = { spacing = { after = pt(6) } })
+#style "Heading2" (font = "Arial", size = pt(15), color = "#1D4ED8")
+#style "Note" (size = pt(9), italic = true)
+
+Text of the document in its Normal style.
+
+#shape(
+  name = "Nothing stated",
+  position = { x = pt(72), y = pt(120), width = pt(220), height = pt(160) },
+  border = { color = "#2563EB", width = pt(1) }
+)[
+A paragraph with nothing stated and a #strong[bold] word.
+
+- An item with nothing stated
+- Another one
+
+1. A numbered item
+]
+
+#shape(
+  name = "Plain words",
+  position = { x = pt(312), y = pt(120), width = pt(220), height = pt(160) },
+  border = { color = "#2563EB", width = pt(1) }
+)[Plain words in a shape]
+
+#shape(
+  name = "Size stated",
+  position = { x = pt(72), y = pt(300), width = pt(220), height = pt(160) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { size = pt(16) }
+)[
+A paragraph with a size.
+
+- An item with that size
+]
+
+#shape(
+  name = "Font and colour stated",
+  position = { x = pt(312), y = pt(300), width = pt(220), height = pt(160) },
+  border = { color = "#2563EB", width = pt(1) },
+  text = { font = "Arial", color = "#166534" }
+)[
+A paragraph with a font and a colour.
+
+- An item with them
+]
+
+#shape(
+  name = "Filled",
+  position = { x = pt(72), y = pt(480), width = pt(460), height = pt(40) },
+  fill = "#FDE68A"
+)[Text on a fill]
+
+#break()
+
+#shape(
+  name = "Blocks",
+  position = { x = pt(72), y = pt(72), width = pt(460), height = pt(400) },
+  border = { color = "#2563EB", width = pt(1) }
+)[
+# First heading
+## Second heading
+Plain text.
+
+#paragraph(style = "Note")[A note.]
+
+> A quotation.
+
+- An item
+  - A nested item
+]

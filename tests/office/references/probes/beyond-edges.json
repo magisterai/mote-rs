@@ -1,17 +1,12 @@
 {
-  "package_sha256": "c07d609cea07eae5a303df8b957a061bf4ab8d5fc2ecda82b2437f4b235bfeb4",
+  "package_sha256": "513a3999ed1635a9b1bfb40efe5886ebe4be85f298eda3ec9af9da6b5b7df249",
   "pages": [
     {
       "height": 288.0,
       "lines": [
         {
-          "baseline": -12.96,
-          "text": "Beyond the corner of the",
-          "x": -60.0
-        },
-        {
-          "baseline": 9.12,
-          "text": "page",
+          "baseline": -19.44,
+          "text": "Beyond the corner of the page",
           "x": -60.0
         },
         {

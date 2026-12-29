@@ -1,5 +1,5 @@
 {
-  "package_sha256": "79cd0d62aee4c60a2ed45f06782fe2b8c22a5dfb1cf61e493ef8e2c82b7c6e80",
+  "package_sha256": "bf21a628dbf9c21956f6abc51499e19fd1aa58692ff74ee4db2cc7f4e36ce225",
   "pages": [
     {
       "height": 792.0,
@@ -86,22 +86,22 @@
           "x": 72.0
         },
         {
-          "baseline": 442.56,
+          "baseline": 443.28,
           "text": "Shape code text.",
           "x": 72.0
         },
         {
-          "baseline": 498.96,
+          "baseline": 499.44,
           "text": "Before code.",
           "x": 72.0
         },
         {
-          "baseline": 512.88,
+          "baseline": 512.4,
           "text": "let block = 1;",
           "x": 72.0
         },
         {
-          "baseline": 525.84,
+          "baseline": 525.36,
           "text": "let other = 2;",
           "x": 72.0
         },

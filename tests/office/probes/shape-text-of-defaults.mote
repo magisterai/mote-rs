@@ -1,0 +1,28 @@
+#document(
+  default_font = "Times New Roman",
+  default_size = pt(10),
+  page = { size = "letter" },
+  margin = { top = pt(72), right = pt(72), bottom = pt(72), left = pt(72) }
+)
+
+Text of the document, which declares no style.
+
+#shape(
+  name = "Nothing stated",
+  position = { x = pt(72), y = pt(120), width = pt(460), height = pt(220) },
+  border = { color = "#2563EB", width = pt(1) }
+)[
+# First heading
+A paragraph with nothing stated.
+
+> A quotation.
+
+- An item with nothing stated
+- Another one
+]
+
+#shape(
+  name = "Dark fill",
+  position = { x = pt(72), y = pt(360), width = pt(460), height = pt(60) },
+  fill = "#111827"
+)[Text on a dark fill]

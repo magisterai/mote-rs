@@ -117,8 +117,13 @@ pub(crate) fn within_frame(
             }
         }
         // PowerPoint ignores the space before the first paragraph of a text
-        // box or cell, and after the last paragraph of a cell.
-        if index == 0 {
+        // box or cell, and after the last paragraph of a cell. Word keeps it, and
+        // leaves the greater of the two spaces between paragraphs.
+        if style.word_exact_baseline {
+            let above = index.checked_sub(1).map(|index| &paragraphs[index].style);
+            let taken = above.map_or(0.0, |style| style.spacing_after);
+            style.spacing_before = (style.spacing_before - taken).max(0.0);
+        } else if index == 0 {
             style.spacing_before = 0.0;
         }
         if !alignment.is_empty() {

@@ -1,5 +1,5 @@
 {
-  "package_sha256": "f3c656f285b4f7af394754ee805646e0376e05add8afc0be4961ee11f9513c34",
+  "package_sha256": "e72cbbc1adf9db43a7e9ef808f84a07aea119290a02f58bedc93d9a79b8958d3",
   "pages": [
     {
       "height": 792.0,
@@ -10,27 +10,27 @@
           "x": 72.48
         },
         {
-          "baseline": 98.64,
+          "baseline": 97.68,
           "text": "• Parent of the list",
           "x": 108.48
         },
         {
-          "baseline": 117.6,
+          "baseline": 115.44,
           "text": "• Nested bullet",
           "x": 126.48
         },
         {
-          "baseline": 136.32,
+          "baseline": 133.2,
           "text": "• Second",
           "x": 108.48
         },
         {
-          "baseline": 155.28,
+          "baseline": 151.2,
           "text": "1. First number",
           "x": 108.48
         },
         {
-          "baseline": 173.76,
+          "baseline": 168.96,
           "text": "2. Second number",
           "x": 108.48
         },

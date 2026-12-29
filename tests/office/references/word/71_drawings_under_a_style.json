@@ -1,5 +1,5 @@
 {
-  "package_sha256": "26087b09f0d540dbd482896ebd3ee965c377b71ad43fb47f0b7717979ce95ae9",
+  "package_sha256": "51e484eab8cbf38e060f542ff83d67f08771df782ee701445618ab068568c02b",
   "pages": [
     {
       "height": 792.0,
@@ -20,7 +20,7 @@
           "x": 72.0
         },
         {
-          "baseline": 162.96,
+          "baseline": 168.96,
           "text": "Shape one under a Normal style",
           "x": 72.0
         },
@@ -30,12 +30,12 @@
           "x": 72.0
         },
         {
-          "baseline": 263.04,
+          "baseline": 269.04,
           "text": "Shape two A",
           "x": 72.0
         },
         {
-          "baseline": 314.88,
+          "baseline": 320.88,
           "text": "Shape two B",
           "x": 72.0
         },
@@ -45,7 +45,7 @@
           "x": 72.0
         },
         {
-          "baseline": 395.04,
+          "baseline": 401.04,
           "text": "Group three",
           "x": 198.0
         },
@@ -60,7 +60,7 @@
           "x": 72.0
         },
         {
-          "baseline": 536.88,
+          "baseline": 542.88,
           "text": "Shape five",
           "x": 72.0
         },
@@ -81,7 +81,7 @@
           "x": 72.0
         },
         {
-          "baseline": 112.08,
+          "baseline": 118.08,
           "text": "Shape seven under a heading",
           "x": 72.0
         },
@@ -106,7 +106,7 @@
           "x": 108.0
         },
         {
-          "baseline": 281.04,
+          "baseline": 287.04,
           "text": "Shape nine after a list",
           "x": 72.0
         },
@@ -131,7 +131,7 @@
           "x": 78.24
         },
         {
-          "baseline": 448.56,
+          "baseline": 454.56,
           "text": "Shape eleven after a table",
           "x": 72.0
         },
