@@ -94,13 +94,14 @@ pub fn plan_with_memory(
     }
     // The numbers in the contents are those of the pages that the layout with the
     // contents has made. Another number seldom moves a line.
-    let mut pages = contents::Pages::new();
+    let mut pages = std::mem::take(&mut memory.contents);
     for _ in 0..CONTENTS_PASSES {
         let filled = contents::resolve(document, &pages, contents::Unplaced::Awaited);
         let mut rendered = plan_filled(&filled.document, resolver, source_name, fonts, memory)?;
         let found = contents::pages(&rendered.output);
         rendered.warnings.extend(filled.warnings);
         if found == pages {
+            memory.contents = pages;
             return Ok(rendered);
         }
         pages = found;

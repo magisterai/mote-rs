@@ -94,8 +94,9 @@ struct PassResult {
     /// Whether each page has drawings behind or in front of its text.
     layered: Vec<bool>,
 }
+/// What a pass finds out about the pages, and the next is told.
 #[derive(Default)]
-struct PassInputs {
+pub(super) struct Found {
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
     total: usize,
@@ -153,10 +154,8 @@ pub(super) fn plan(
             remove_paragraph_run_attributes(content);
         }
     }
-    let mut inputs = PassInputs {
-        total: 1,
-        ..Default::default()
-    };
+    let mut inputs = std::mem::take(&mut measurer.memory.found);
+    inputs.total = inputs.total.max(1);
     for pass in 0..6 {
         let mut result = plan_pass(document, &sections, planned, measurer, images, &inputs)?;
         let stabilized = inputs.fields == result.fields
@@ -179,6 +178,7 @@ pub(super) fn plan(
             };
             super::stories::place(&mut result.plan, &sections, &mut stories, &result.layered)?;
             super::references::finalize(&mut result.plan);
+            measurer.memory.found = inputs;
             return Ok(result.plan);
         }
         inputs.total = result.plan.pages.len().max(1);
@@ -328,7 +328,7 @@ fn plan_pass(
     planned: &DocumentTextPlan,
     measurer: &mut TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
-    inputs: &PassInputs,
+    inputs: &Found,
 ) -> Result<PassResult, LayoutError> {
     let mut styles = LayoutStyleResolver::new(document);
     styles.reference_pages = inputs.reference_pages.clone();

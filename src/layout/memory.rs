@@ -1,8 +1,8 @@
 //! What one layout leaves to the next one of the same document as it is edited: the blocks whose
 //! content and surroundings are as they were, and what was measured and decoded for them.
-use super::{blocks::Block, styles::LayoutStyleResolver, tables::Intrinsic};
+use super::{blocks::Block, sections::Found, styles::LayoutStyleResolver, tables::Intrinsic};
 use crate::{
-    fingerprint,
+    contents, fingerprint,
     kept::Kept,
     measurement::KnownFonts,
     media::{ImageCatalog, ImageMemory},
@@ -15,6 +15,9 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 pub struct LayoutMemory {
     pub(crate) images: ImageMemory,
     pub(crate) fonts: KnownFonts,
+    /// The pages that the last layout found, with which the next begins. They seldom change.
+    pub(crate) contents: contents::Pages,
+    pub(super) found: Found,
     blocks: Kept<KeptBlocks>,
     intrinsics: Kept<Intrinsic>,
 }
