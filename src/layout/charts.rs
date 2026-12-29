@@ -154,6 +154,8 @@ fn plan_chart(
             | "percent_stacked_column"
             | "percent_stacked_bar"
             | "line"
+            | "stacked_line"
+            | "percent_stacked_line"
             | "area"
             | "stacked_area"
             | "percent_stacked_area"
@@ -192,7 +194,7 @@ fn plan_chart(
         planner.area(layout.plot, &area.fill, &area.border);
     }
     match chart.kind.as_str() {
-        "line" => planner.line_chart(chart, &layout)?,
+        _ if chart.is_line() => planner.line_chart(chart, &layout)?,
         "pie" | "doughnut" => planner.pie_chart(chart, &layout)?,
         "area" | "stacked_area" | "percent_stacked_area" => planner.area_chart(chart, &layout)?,
         _ => planner.bars(chart, &layout)?,
@@ -337,6 +339,25 @@ fn percentage(chart: &Chart, index: usize, value: f64) -> f64 {
         .map(|series| series_value(series, index).abs() / largest)
         .sum();
     (value / largest) / scaled_total * 100.0
+}
+
+/// The level of a point of a line, to which the lines beneath it add their values
+/// where the lines are stacked, whatever the signs.
+fn line_level(chart: &Chart, series: usize, index: usize) -> f64 {
+    let value = |series: &Series| {
+        let value = series_value(series, index);
+        if chart.kind.contains("percent_stacked") {
+            percentage(chart, index, value)
+        } else {
+            value
+        }
+    };
+    let first = if chart.kind.contains("stacked") {
+        0
+    } else {
+        series
+    };
+    chart.series[first..=series].iter().map(value).sum()
 }
 
 fn round_coordinate(points: f64) -> f64 {

@@ -124,6 +124,12 @@ impl Scale {
         if !minimum.is_finite() || !maximum.is_finite() {
             return Self::automatic(minimum, maximum, 0.0);
         }
+        if percent && chart.is_line() {
+            // Lines take the range of their shares, in steps that follow the height.
+            let step = step_at_least((maximum - minimum) / parts(chart, length, horizontal));
+            let outward = |bound: f64| (bound.abs() / step - 1e-9).ceil() * step * bound.signum();
+            return Self::automatic(outward(minimum), outward(maximum).max(step), step);
+        }
         if percent {
             let minimum = if minimum < 0.0 { -100.0 } else { 0.0 };
             let maximum = if maximum > 0.0 || minimum == 0.0 {
@@ -189,7 +195,13 @@ fn plotted_range(chart: &Chart, stacked: bool) -> (f64, f64) {
         lowest = lowest.min(value);
         highest = highest.max(value);
     };
-    if stacked {
+    if stacked && chart.is_line() {
+        for (index, series) in chart.series.iter().enumerate() {
+            for category in 0..series.values.len() {
+                include(super::line_level(chart, index, category));
+            }
+        }
+    } else if stacked {
         for index in 0..chart.categories.len() {
             let mut negative = 0.0;
             let mut positive = 0.0;

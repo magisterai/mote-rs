@@ -21,7 +21,12 @@ impl ChartPlanner<'_, '_> {
                             layout.plot.category_center(count, index),
                             layout.plot.top
                                 + layout.plot.height
-                                    * (1.0 - scale.ratio(super::series_value(series, index))),
+                                    * (1.0
+                                        - scale.ratio(super::line_level(
+                                            chart,
+                                            series_index,
+                                            index,
+                                        ))),
                         ]
                     })
                     .collect();
@@ -39,8 +44,8 @@ impl ChartPlanner<'_, '_> {
                     self.path(part, false, None, Some((color, 2.0)));
                 }
                 for (index, point) in points.iter().enumerate() {
-                    let value = super::series_value(series, index);
-                    if !scale.shows(value, value) {
+                    let level = super::line_level(chart, series_index, index);
+                    if !scale.shows(level, level) {
                         continue;
                     }
                     self.ellipse([point[0], point[1]], [5.0, 5.0], 24, color);

@@ -134,15 +134,16 @@ fn kind_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<Stri
             }
         }
     }
-    if kind == "line" && labels.enabled && !labels.position.is_empty() {
+    if super::is_line(kind) && labels.enabled && !labels.position.is_empty() {
         warnings.insert(format!(
             "{path}.data_labels.position uses automatic placement around native line markers"
         ));
     }
     if matches!(
         kind,
-        "line" | "area" | "stacked_area" | "percent_stacked_area" | "pie" | "doughnut"
-    ) {
+        "area" | "stacked_area" | "percent_stacked_area" | "pie" | "doughnut"
+    ) || super::is_line(kind)
+    {
         for name in ["gap_width", "overlap"] {
             if attributes.contains_key(name) {
                 warnings.insert(format!(

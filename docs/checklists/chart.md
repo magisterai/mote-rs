@@ -12,7 +12,7 @@ and [value-domain](attributes/values.md) inventories.
 
 - [x] Named arguments only; required `data` property table; no body or positional
   arguments. Shared `properties` overrides and retained unknown metadata.
-- [x] `kind`: column, bar, line, pie, doughnut, stacked_column, stacked_bar,
+- [x] `kind`: column, bar, line, stacked_line, percent_stacked_line, pie, doughnut, stacked_column, stacked_bar,
   percent_stacked_column, percent_stacked_bar, area, stacked_area,
   percent_stacked_area. Omitted kind stays absent in the model and resolves to column.
 - [x] `title`: string or number normalized to text, or an object with `text`,
@@ -115,8 +115,9 @@ and [value-domain](attributes/values.md) inventories.
 Data and axis tables, apart from the normalized range of the value axis, remain
 unchanged in the evaluated model and resolve through
 one shared chart model during output. DOCX contains editable chart XML, cached
-values and an embedded workbook, with complete package capture tests across all
-twelve kinds. Doughnut label positions are omitted from editable XML so Office
+values and an embedded workbook, with complete package capture tests across the
+column, bar, line, area, pie and doughnut kinds and the stacked forms of the first two and
+of areas. Doughnut label positions are omitted from editable XML so Office
 can choose their placement. Editable pie/doughnut charts use the first series; the
 workbook retains every series. Workbook columns retain every supplied value and category; absent entries do not
 create numeric cells. Caches and workbook column ranges retain the same lengths.
@@ -162,7 +163,10 @@ ordinary paragraph spacing. Flattened running stories omit the chart.
 record geometry, pixel comparisons and retained layout limitations.
 Positioned presentation placement, shared theme defaults, editable workbooks
 and native painting have [captured coverage](../../tests/fixtures/presentation-charts/README.md).
-Native percentage stacks normalize by the sum of absolute category values and
+The levels of stacked lines, the range and the steps of their shares and the order of a
+side legend agree with the exports of Word and PowerPoint
+([tests](../../tests/chart_kinds.rs)); data labels stand above the points in native
+output and to the right of them in Office. Native percentage stacks normalize by the sum of absolute category values and
 retain each sign. All-zero categories paint no area. Chart labels fit their
 allocated frames; bar labels paint above all series marks. Top/bottom legends
 wrap into rows and side legends reserve measured label heights. A left legend
@@ -177,7 +181,7 @@ chart families and Microsoft chart styling extensions. No new authoring names ar
 assigned to those properties here.
 
 Positioned slide chart output requires box geometry, editable chart parts and
-embedded workbooks, all twelve existing chart kinds, and the authored title,
+embedded workbooks, all chart kinds, and the authored title,
 axes, legends, labels, fills, borders, gridlines, palette, gap and overlap fields.
 Deck palette and text defaults must also reach native chart layout. Presentation
 captures cover these fields separately from the existing document captures.

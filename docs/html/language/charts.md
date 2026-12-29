@@ -28,9 +28,12 @@ and the named values array. Data contents are not normalized during evaluation:
 strings remain strings, array lengths remain unchanged, and extra data fields are
 retained. Model acceptance alone does not validate that data can be plotted.
 
-The kinds are `column`, `bar`, `line`, `pie`, `doughnut`, `stacked_column`,
+The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
+`doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
 `stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+The lines of `stacked_line` add the values of the series before them, negative values
+included, and those of `percent_stacked_line` add their shares of the category.
 An omitted kind remains absent in the evaluated model and selects `column` when
 resolved for output. Data interpretation is separate from argument normalization.
 
@@ -207,7 +210,8 @@ property table. Input positions are `right`, `left`, `top`, and `bottom`; they
 normalize to `r`, `l`, `t`, and `b`. The shortened forms are model values and are
 not accepted as legend input positions. Without a legend attribute, pie and
 doughnut charts show a legend, and other charts show one when more than one series
-exists. Line and area kinds place it at the top; others use the bottom. A legend
+exists. Line and area kinds place it at the top; others use the bottom. A legend beside
+stacked lines names the last series first, as Office does. A legend
 table defaults to enabled and normalizes `enabled` as a
 boolean and `position` by the same position rules.
 

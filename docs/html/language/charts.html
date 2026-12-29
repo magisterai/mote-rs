@@ -64,9 +64,12 @@ constructors defined in earlier chapters.</p>
 and the named values array. Data contents are not normalized during evaluation:
 strings remain strings, array lengths remain unchanged, and extra data fields are
 retained. Model acceptance alone does not validate that data can be plotted.</p>
-<p>The kinds are <code>column</code>, <code>bar</code>, <code>line</code>, <code>pie</code>, <code>doughnut</code>, <code>stacked_column</code>,
+<p>The kinds are <code>column</code>, <code>bar</code>, <code>line</code>, <code>stacked_line</code>, <code>percent_stacked_line</code>, <code>pie</code>,
+<code>doughnut</code>, <code>stacked_column</code>,
 <code>stacked_bar</code>, <code>percent_stacked_column</code>, <code>percent_stacked_bar</code>, <code>area</code>,
 <code>stacked_area</code>, and <code>percent_stacked_area</code>. Kind names are case-sensitive.
+The lines of <code>stacked_line</code> add the values of the series before them, negative values
+included, and those of <code>percent_stacked_line</code> add their shares of the category.
 An omitted kind remains absent in the evaluated model and selects <code>column</code> when
 resolved for output. Data interpretation is separate from argument normalization.</p>
 <h2 id="resolving-data">Resolving data<a class="anchor" href="#resolving-data" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -214,7 +217,8 @@ property table. Input positions are <code>right</code>, <code>left</code>, <code
 normalize to <code>r</code>, <code>l</code>, <code>t</code>, and <code>b</code>. The shortened forms are model values and are
 not accepted as legend input positions. Without a legend attribute, pie and
 doughnut charts show a legend, and other charts show one when more than one series
-exists. Line and area kinds place it at the top; others use the bottom. A legend
+exists. Line and area kinds place it at the top; others use the bottom. A legend beside
+stacked lines names the last series first, as Office does. A legend
 table defaults to enabled and normalizes <code>enabled</code> as a
 boolean and <code>position</code> by the same position rules.</p>
 <p><code>data_labels</code> accepts a boolean or property table. Its table normalizes <code>enabled</code>,
@@ -294,9 +298,12 @@ and the named values array. Data contents are not normalized during evaluation:
 strings remain strings, array lengths remain unchanged, and extra data fields are
 retained. Model acceptance alone does not validate that data can be plotted.
 
-The kinds are `column`, `bar`, `line`, `pie`, `doughnut`, `stacked_column`,
+The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
+`doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
 `stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+The lines of `stacked_line` add the values of the series before them, negative values
+included, and those of `percent_stacked_line` add their shares of the category.
 An omitted kind remains absent in the evaluated model and selects `column` when
 resolved for output. Data interpretation is separate from argument normalization.
 
@@ -473,7 +480,8 @@ property table. Input positions are `right`, `left`, `top`, and `bottom`; they
 normalize to `r`, `l`, `t`, and `b`. The shortened forms are model values and are
 not accepted as legend input positions. Without a legend attribute, pie and
 doughnut charts show a legend, and other charts show one when more than one series
-exists. Line and area kinds place it at the top; others use the bottom. A legend
+exists. Line and area kinds place it at the top; others use the bottom. A legend beside
+stacked lines names the last series first, as Office does. A legend
 table defaults to enabled and normalizes `enabled` as a
 boolean and `position` by the same position rules.
 

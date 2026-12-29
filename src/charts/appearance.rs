@@ -7,10 +7,9 @@ pub(crate) struct Legend {
 }
 impl Legend {
     pub fn from_value(value: Option<&Value>, kind: &str, count: usize) -> Self {
-        let position = if matches!(
-            kind,
-            "line" | "area" | "stacked_area" | "percent_stacked_area"
-        ) {
+        let position = if matches!(kind, "area" | "stacked_area" | "percent_stacked_area")
+            || super::is_line(kind)
+        {
             "t"
         } else {
             "b"

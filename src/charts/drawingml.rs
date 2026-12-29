@@ -60,6 +60,8 @@ pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
 fn write_cartesian(chart: &Chart, options: &Options) -> Result<String, Error> {
     let (tag, series_kind, grouping) = match chart.kind.as_str() {
         "line" => ("lineChart", series::Kind::Line, "standard"),
+        "stacked_line" => ("lineChart", series::Kind::Line, "stacked"),
+        "percent_stacked_line" => ("lineChart", series::Kind::Line, "percentStacked"),
         "area" => ("areaChart", series::Kind::Area, "standard"),
         "stacked_area" => ("areaChart", series::Kind::Area, "stacked"),
         "percent_stacked_area" => ("areaChart", series::Kind::Area, "percentStacked"),

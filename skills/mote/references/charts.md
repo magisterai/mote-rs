@@ -34,8 +34,8 @@ sequence of values, one for each category.
 
 The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie` and
 `doughnut`, or one of the stacked forms `stacked_column`, `stacked_bar`,
-`stacked_area`, `percent_stacked_column`, `percent_stacked_bar` and
-`percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
+`stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
+`percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
 only the first series.
 
 ## Size

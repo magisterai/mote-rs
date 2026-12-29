@@ -15,6 +15,10 @@ use crate::{
 use appearance::{Border, DataLabels, Gridlines, Legend, ShapeProperties};
 use std::{error::Error as StandardError, fmt};
 
+fn is_line(kind: &str) -> bool {
+    matches!(kind, "line" | "stacked_line" | "percent_stacked_line")
+}
+
 #[derive(Debug)]
 pub(crate) enum Error {
     InvalidValue(String),
@@ -103,6 +107,10 @@ pub(crate) struct Chart {
     pub height: i64,
 }
 impl Chart {
+    /// Whether the values are points that lines join.
+    pub fn is_line(&self) -> bool {
+        is_line(&self.kind)
+    }
     pub fn from_element(element: &Element) -> Result<Self, Error> {
         let attributes = &element.attributes;
         let (categories, series) = data::resolve(object(attributes, "data"))?;

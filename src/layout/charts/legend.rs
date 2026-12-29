@@ -24,7 +24,7 @@ pub(super) fn position(chart: &Chart) -> &'static str {
 }
 pub(super) fn key_width(chart: &Chart) -> f64 {
     // Office keeps the length of a line key under small labels.
-    if chart.kind == "line" {
+    if chart.is_line() {
         21.2 * chart.label_scale().max(1.0)
     } else {
         5.6 * chart.label_scale()
@@ -32,12 +32,16 @@ pub(super) fn key_width(chart: &Chart) -> f64 {
 }
 /// The distance from a key's left edge to its label, as Word and PowerPoint draw it.
 fn label_offset(chart: &Chart) -> f64 {
-    let gap = if chart.kind == "line" { 1.0 } else { 2.3 };
+    let gap = if chart.is_line() { 1.0 } else { 2.3 };
     key_width(chart) + gap * chart.label_scale()
 }
 const ENTRY_GAP: f64 = 6.0;
 fn color_index(chart: &Chart, index: usize) -> usize {
-    if chart.kind == "bar" {
+    // A side legend names stacked lines from the uppermost down.
+    let is_reversed = chart.is_line()
+        && chart.kind.contains("stacked")
+        && matches!(position(chart), "left" | "right");
+    if chart.kind == "bar" || is_reversed {
         chart.series.len() - 1 - index
     } else {
         index
@@ -85,7 +89,7 @@ impl ChartMeasurement<'_, '_> {
             // Trailing text padding does not participate in centering.
             let mut left = bounds.left
                 + (bounds.width - (total_width - 2.0 * labels.len() as f64)) / 2.0
-                + if matches!(chart.kind.as_str(), "line" | "pie" | "doughnut") {
+                + if chart.is_line() || super::circular(chart) {
                     0.0
                 } else {
                     chart.small_label_shift(17.5)
@@ -178,7 +182,7 @@ impl ChartPlanner<'_, '_> {
     fn legend_key(&mut self, chart: &Chart, left: f64, top: f64, color: &str) {
         let label_scale = chart.label_scale();
         let middle = top + 8.0 * label_scale;
-        if chart.kind == "line" {
+        if chart.is_line() {
             self.rule(
                 [left, middle],
                 [left + key_width(chart), middle],

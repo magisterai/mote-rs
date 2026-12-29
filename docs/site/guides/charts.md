@@ -62,8 +62,9 @@ the chart reads it directly:
 ## Kinds
 
 The `kind` is `column`, `bar`, `line`, `area`, `pie` or `doughnut`, or a stacked
-form: `stacked_column`, `stacked_bar`, `stacked_area`, `percent_stacked_column`,
-`percent_stacked_bar` and `percent_stacked_area`. A pie or doughnut chart plots
+form: `stacked_column`, `stacked_bar`, `stacked_line`, `stacked_area`,
+`percent_stacked_column`, `percent_stacked_bar`, `percent_stacked_line` and
+`percent_stacked_area`. A pie or doughnut chart plots
 its first series.
 
 ## Appearance

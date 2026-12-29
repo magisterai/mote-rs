@@ -9,6 +9,8 @@ const KINDS: &[&str] = &[
     "column",
     "bar",
     "line",
+    "stacked_line",
+    "percent_stacked_line",
     "pie",
     "doughnut",
     "stacked_column",
