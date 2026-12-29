@@ -40,11 +40,22 @@ pub(crate) fn write(chart: &Chart) -> Result<Vec<u8>, Error> {
     Ok(archive.finish()?.into_inner())
 }
 fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
-    let columns = chart.series.len() + 1;
+    let columns = if chart.is_scatter() {
+        chart.series.len() * 2
+    } else {
+        chart.series.len() + 1
+    };
     let rows = chart
         .series
         .iter()
-        .map(|series| series.values.len())
+        .map(|series| {
+            let places = if chart.is_scatter() {
+                series.places.len()
+            } else {
+                0
+            };
+            series.values.len().max(places)
+        })
         .chain([chart.categories.len()])
         .max()
         .unwrap_or_default()
@@ -56,7 +67,7 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
     for (index, series) in chart.series.iter().enumerate() {
         output.push_str(&format!(
             r#"<c r="{}1" t="s"><v>{}</v></c>"#,
-            column_name(index + 2),
+            column_name(value_column(chart, index)),
             strings.indexes[series.name.as_str()]
         ));
     }
@@ -71,18 +82,36 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
             ));
         }
         for (series_index, series) in chart.series.iter().enumerate() {
+            if let Some(place) = series.places.get(index).filter(|_| chart.is_scatter()) {
+                output.push_str(&format!(
+                    r#"<c r="{}{row}" s="1"><v>{place}</v></c>"#,
+                    column_name(place_column(series_index))
+                ));
+            }
             let Some(value) = series.values.get(index) else {
                 continue;
             };
             output.push_str(&format!(
                 r#"<c r="{}{row}" s="1"><v>{value}</v></c>"#,
-                column_name(series_index + 2)
+                column_name(value_column(chart, series_index))
             ));
         }
         output.push_str("</row>");
     }
     output.push_str(r#"</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>"#);
     output
+}
+/// The column of the values of a series. The categories take the first column, or the
+/// places of each series the one before its values.
+pub(super) fn value_column(chart: &Chart, series: usize) -> usize {
+    if chart.is_scatter() {
+        series * 2 + 2
+    } else {
+        series + 2
+    }
+}
+pub(super) fn place_column(series: usize) -> usize {
+    series * 2 + 1
 }
 struct SharedStrings<'chart> {
     values: Vec<&'chart str>,

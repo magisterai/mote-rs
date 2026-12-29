@@ -31,7 +31,7 @@ retained. Model acceptance alone does not validate that data can be plotted.
 The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
 `doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
-`stacked_area`, `percent_stacked_area`, and `radar`. Kind names are case-sensitive.
+`stacked_area`, `percent_stacked_area`, `radar`, and `scatter`. Kind names are case-sensitive.
 The lines of `stacked_line` add the values of the series before them, negative values
 included, and those of `percent_stacked_line` add their shares of the category.
 A `radar` chart places the categories about a centre, clockwise from the top, and
@@ -45,6 +45,21 @@ stand outside. Its axes have no titles.
   categories = {"Speed", "Strength", "Balance", "Skill"},
   series = {{name = "2025", values = {3, 5, 4, 2}}, {name = "2026", values = {4, 4, 5, 3}}}
 })
+```
+
+A `scatter` chart draws points that have a place along each of two value axes. A series
+has the array `x` beside its `values`, one place for each value; without it the points
+stand at 1, 2 and so on. Points for which one of the two is missing are not drawn.
+The chart has no categories: `axis.category` names or hides its horizontal axis, whose
+range is always automatic. Its gridlines run from both axes, and where an automatic range
+leaves out zero it extends a twentieth of the span beyond the data on both sides. A data
+label stands to the right of its point unless its position is another of `left`, `top`,
+`bottom` and `center`.
+
+```mote
+#chart(kind = "scatter", data = {series = {
+  {name = "Sample", x = {152, 160, 171, 183}, values = {52, 61, 70, 83}}
+}}, axis = {category = {title = "Height"}, value = {title = "Weight"}})
 ```
 
 An omitted kind remains absent in the evaluated model and selects `column` when

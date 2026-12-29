@@ -586,18 +586,22 @@
     },
     {
       "example": "charts/3",
-      "model": "chart-title-object"
+      "model": "charts-scatter"
     },
     {
       "example": "charts/4",
-      "model": "charts-hidden-axis"
+      "model": "chart-title-object"
     },
     {
       "example": "charts/5",
-      "model": "charts-2"
+      "model": "charts-hidden-axis"
     },
     {
       "example": "charts/6",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/7",
       "model": "charts-3"
     },
     {
@@ -15015,6 +15019,94 @@
                   ]
                 },
                 "kind": "radar"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "charts-scatter": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "axis": {
+              "category": {
+                "title": "Height"
+              },
+              "value": {
+                "title": "Weight"
+              }
+            },
+            "data": {
+              "series": [
+                {
+                  "name": "Sample",
+                  "values": [
+                    52.0,
+                    61.0,
+                    70.0,
+                    83.0
+                  ],
+                  "x": [
+                    152.0,
+                    160.0,
+                    171.0,
+                    183.0
+                  ]
+                }
+              ]
+            },
+            "kind": "scatter"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "axis": {
+                  "category": {
+                    "title": "Height"
+                  },
+                  "value": {
+                    "title": "Weight"
+                  }
+                },
+                "data": {
+                  "series": [
+                    {
+                      "name": "Sample",
+                      "values": [
+                        52.0,
+                        61.0,
+                        70.0,
+                        83.0
+                      ],
+                      "x": [
+                        152.0,
+                        160.0,
+                        171.0,
+                        183.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "scatter"
               },
               "category": "block",
               "kind": "chart"

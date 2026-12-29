@@ -122,8 +122,14 @@ pub(super) fn data_labels(chart: &Chart) -> Result<String, Error> {
         return Ok(String::new());
     }
     let mut output = format!("<c:dLbls>{}", label_text(chart, "")?);
-    // Office repairs these charts with an explicit label position.
-    if !labels.position.is_empty() && !matches!(kind, "doughnut" | "radar") {
+    // Office repairs these charts with an explicit label position, or with one that
+    // belongs to a bar.
+    let fits = match kind {
+        "doughnut" | "radar" => false,
+        "scatter" => matches!(labels.position.as_str(), "ctr" | "l" | "r" | "t" | "b"),
+        _ => true,
+    };
+    if !labels.position.is_empty() && fits {
         output.push_str(&format!(
             r#"<c:dLblPos val="{}"/>"#,
             escape(&labels.position)?
@@ -147,12 +153,26 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
     let value = options.value_axis();
     let labels = label_text(chart, &options.axis_label_color)?;
     let category_line = rule_line(RULE_WIDTH, RULE_COLOR)?;
-    let mut output = format!(
-        r#"<c:catAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="{}"/><c:axPos val="b"/>{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{}"/><c:spPr><a:noFill/>{category_line}</c:spPr>{labels}<c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>"#,
-        u8::from(!chart.category_visible),
-        axis_title(&chart.category_title, &chart.category_title_style, options)?,
-        chart.category_label_position()
-    );
+    let title = axis_title(&chart.category_title, &chart.category_title_style, options)?;
+    let hidden = u8::from(!chart.category_visible);
+    let position = chart.category_label_position();
+    let mut output = if chart.is_scatter() {
+        format!(
+            r#"<c:valAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="{hidden}"/><c:axPos val="b"/>{}{title}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:spPr><a:noFill/>{category_line}</c:spPr>{labels}<c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:crossBetween val="midCat"/></c:valAx>"#,
+            gridlines(&chart.gridlines)?
+        )
+    } else {
+        format!(
+            r#"<c:catAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="{hidden}"/><c:axPos val="b"/>{title}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{position}"/><c:spPr><a:noFill/>{category_line}</c:spPr>{labels}<c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>"#
+        )
+    };
+    // A value axis stands between two values of a scatter chart, and not between two
+    // categories, and its labels keep to the edge of the plot.
+    let (crossing, value_position) = if chart.is_scatter() {
+        ("midCat", "low")
+    } else {
+        ("between", "nextTo")
+    };
     // The schema places the maximum before the minimum.
     let range: String = [("max", chart.value_maximum), ("min", chart.value_minimum)]
         .into_iter()
@@ -162,7 +182,7 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
         .value_step
         .map(|step| format!(r#"<c:majorUnit val="{step}"/>"#))
         .unwrap_or_default();
-    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="between"/>{major_unit}</c:valAx>"#, u8::from(!chart.value_visible), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
+    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{value_position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="{crossing}"/>{major_unit}</c:valAx>"#, u8::from(!chart.value_visible), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
     Ok(output)
 }
 fn gridlines(gridlines: &Gridlines) -> Result<String, Error> {

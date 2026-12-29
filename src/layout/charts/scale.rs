@@ -78,6 +78,17 @@ impl Scale {
         }
         automatic.with_stated_range(chart, parts(chart, length, horizontal))
     }
+    /// The scale of the horizontal axis of a scatter chart, whose steps are no finer
+    /// than the least one.
+    pub fn of_places(chart: &Chart, width: f64, least_step: f64) -> Self {
+        let places = chart.series.iter().flat_map(|series| &series.places);
+        let (bottom, top) = scattered_ends(range_of(places));
+        // The exports admit 33 to 35 points for a label of 9 points, and 58 to 65 for one
+        // of 14, before the ends are moved outward.
+        let room = (34.6 + 5.4 * (chart.label_size - 9.0)).max(3.8 * chart.label_size);
+        let parts = (width / room).clamp(1.0, 10.0);
+        padded_scale(bottom, top, parts.min((top - bottom) / least_step))
+    }
     /// A stated bound replaces the automatic one, and the step follows from the
     /// resulting range by the automatic rule. An unstated bound keeps its
     /// automatic value, moved outward to a whole number of steps; if the stated
@@ -152,6 +163,8 @@ impl Scale {
                 if lowest < 0.0 { lowest } else { bottom },
                 if highest > 0.0 { highest } else { top },
             )
+        } else if chart.is_scatter() {
+            scattered_ends((lowest, highest))
         } else {
             padded_ends(lowest, highest)
         };
@@ -234,6 +247,29 @@ fn plotted_range(chart: &Chart, stacked: bool) -> (f64, f64) {
         (0.0, 0.0)
     } else {
         (lowest, highest)
+    }
+}
+fn range_of<'value>(values: impl Iterator<Item = &'value f64>) -> (f64, f64) {
+    let (lowest, highest) = values.fold((f64::INFINITY, f64::NEG_INFINITY), |range, value| {
+        (range.0.min(*value), range.1.max(*value))
+    });
+    if lowest > highest {
+        (0.0, 0.0)
+    } else {
+        (lowest, highest)
+    }
+}
+/// The ends of an axis of a scatter chart, which has a twentieth of the range on both
+/// sides where it leaves out zero, since nothing stands on the axis.
+fn scattered_ends((lowest, highest): (f64, f64)) -> (f64, f64) {
+    let (bottom, top) = padded_ends(lowest, highest);
+    let margin = (highest - lowest) / 20.0;
+    if lowest > 0.0 && bottom > 0.0 {
+        (lowest - margin, top)
+    } else if highest < 0.0 && top < 0.0 {
+        (bottom, highest + margin)
+    } else {
+        (bottom, top)
     }
 }
 /// The ends of the axis before they are moved outward to the step. Office

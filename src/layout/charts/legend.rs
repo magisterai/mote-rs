@@ -196,6 +196,9 @@ impl ChartPlanner<'_, '_> {
                 16,
                 color,
             );
+        } else if chart.is_scatter() {
+            let middle = [left + key_width(chart) / 2.0, middle];
+            self.ellipse(middle, [5.0, 5.0], 16, color);
         } else {
             self.fill(
                 Rectangle::new(

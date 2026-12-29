@@ -118,6 +118,21 @@ pub(crate) fn warnings(
             }
         }
     }
+    if crate::properties::text(attributes, "kind") == "scatter" {
+        let labels =
+            crate::charts::appearance::DataLabels::from_value(attributes.get("data_labels"));
+        if !matches!(labels.position.as_str(), "" | "ctr" | "l" | "r" | "t" | "b") {
+            warnings.insert(format!(
+                "{path}.data_labels.position of a scatter chart is center, left, right, top or bottom; the labels stand to the right"
+            ));
+        }
+        let data = crate::properties::object(attributes, "data");
+        if data.is_some_and(|data| data.contains_key("categories") || data.contains_key("labels")) {
+            warnings.insert(format!(
+                "{path}.data.categories have no effect on scatter charts"
+            ));
+        }
+    }
     if native {
         kind_limits(attributes, path, warnings);
     }
@@ -152,7 +167,7 @@ fn kind_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<Stri
     }
     if matches!(
         kind,
-        "area" | "stacked_area" | "percent_stacked_area" | "pie" | "doughnut"
+        "area" | "stacked_area" | "percent_stacked_area" | "pie" | "doughnut" | "scatter"
     ) || super::is_line(kind)
     {
         for name in ["gap_width", "overlap"] {

@@ -247,3 +247,57 @@ fn an_editable_radar_chart_has_no_axis_titles_and_no_label_position() {
         "{warnings:?}"
     );
 }
+
+const POINTS: &str = "data = { series = { { name = \"One\", x = { 10, 20, 50 }, values = { 1, 4, 2 } }, { name = \"Two\", x = { 30, 40 }, values = { 3 } } } }";
+
+#[test]
+fn a_scatter_chart_places_its_points_along_both_axes() {
+    let drawn = drawn(&format!("kind = \"scatter\", legend = false, {POINTS}"));
+    let points: Vec<_> = drawn
+        .paths
+        .iter()
+        .map(|path| {
+            let count = path.points.len() as f64;
+            [0, 1].map(|axis| path.points.iter().map(|point| point[axis]).sum::<f64>() / count)
+        })
+        .collect();
+    // The second place of the other series has no value.
+    let [first, second, third, other] = points[..] else {
+        panic!("{points:?}")
+    };
+    assert!(((third[0] - first[0]) / (second[0] - first[0]) - 4.0).abs() < 0.01);
+    assert!(((first[1] - second[1]) / (first[1] - third[1]) - 3.0).abs() < 0.01);
+    assert!((other[0] - (first[0] + (second[0] - first[0]) * 2.0)).abs() < 0.01);
+    assert!(drawn.texts.contains(&"60".into()), "{:?}", drawn.texts);
+    assert_eq!(drawn.warnings.len(), 1, "{:?}", drawn.warnings);
+    assert!(drawn.warnings[0].contains("x has 2 entries for 1 values"));
+}
+
+#[test]
+fn a_scatter_chart_leaves_out_zero_by_a_twentieth() {
+    let texts = drawn(
+        "kind = \"scatter\", data = { series = { { x = { 1998, 2020 }, values = { 30, 33 } } } }",
+    )
+    .texts;
+    for label in ["1995", "2025", "29.5", "33.5"] {
+        assert!(texts.contains(&label.to_owned()), "{texts:?}");
+    }
+}
+
+#[test]
+fn the_workbook_of_a_scatter_chart_holds_the_places_before_the_values() {
+    let markup = markup(&format!(
+        "kind = \"scatter\", data_labels = {{ position = \"inside_end\" }}, {POINTS}"
+    ));
+    for (tag, range) in [
+        ("xVal", "$A$2:$A$4"),
+        ("yVal", "$B$2:$B$4"),
+        ("xVal", "$C$2:$C$3"),
+        ("yVal", "$D$2"),
+    ] {
+        let reference = format!("<c:{tag}><c:numRef><c:f>Sheet1!{range}</c:f>");
+        assert!(markup.contains(&reference), "{reference}");
+    }
+    assert_eq!(markup.matches("<c:valAx>").count(), 2);
+    assert!(!markup.contains("<c:catAx>") && !markup.contains("dLblPos"));
+}

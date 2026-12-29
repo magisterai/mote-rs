@@ -21,6 +21,7 @@ const KINDS: &[&str] = &[
     "stacked_area",
     "percent_stacked_area",
     "radar",
+    "scatter",
 ];
 const LEGEND_POSITIONS: &[(&str, &str)] =
     &[("right", "r"), ("left", "l"), ("top", "t"), ("bottom", "b")];

@@ -12,6 +12,7 @@ mod pie;
 mod radar;
 mod radial_labels;
 mod scale;
+mod scatter;
 mod text;
 use super::{
     HighlightRectangle, LayoutError, LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage,
@@ -163,6 +164,7 @@ fn plan_chart(
             | "pie"
             | "doughnut"
             | "radar"
+            | "scatter"
     ) {
         return Err(LayoutError::Unsupported(format!(
             "native {} charts are not yet supported",
@@ -196,6 +198,7 @@ fn plan_chart(
         planner.area(layout.plot, &area.fill, &area.border);
     }
     match chart.kind.as_str() {
+        "scatter" => planner.scatter_chart(chart, &layout)?,
         "radar" => planner.radar_chart(chart, &layout)?,
         _ if chart.is_line() => planner.line_chart(chart, &layout)?,
         "pie" | "doughnut" => planner.pie_chart(chart, &layout)?,

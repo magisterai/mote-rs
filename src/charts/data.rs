@@ -24,6 +24,7 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
                     resolve_series(
                         text_or(fields.get("name"), &format!("Series {}", index + 1)),
                         values,
+                        array(fields.get("x")),
                     )
                 })
             })
@@ -32,6 +33,7 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
         vec![resolve_series(
             text_or(data.get("name"), "Series 1"),
             values,
+            array(data.get("x")),
         )?]
     } else {
         Vec::new()
@@ -67,11 +69,14 @@ pub(crate) fn warnings(data: &Properties, path: &str) -> Vec<String> {
             for (index, entry) in series.iter().enumerate() {
                 let path = format!("{path}.data.series entry {}", index + 1);
                 match entry {
-                    Value::Object(fields) => values_warnings(
-                        &format!("{path} values"),
-                        fields.get("values"),
-                        &mut warnings,
-                    ),
+                    Value::Object(fields) => {
+                        values_warnings(
+                            &format!("{path} values"),
+                            fields.get("values"),
+                            &mut warnings,
+                        );
+                        places_warnings(&format!("{path} x"), fields, &mut warnings);
+                    }
                     _ => warnings.push(format!(
                         "{path} is not a table with a values array and gives the chart no series"
                     )),
@@ -94,6 +99,36 @@ pub(crate) fn warnings(data: &Properties, path: &str) -> Vec<String> {
 
 fn stated<'value>(fields: &'value Properties, name: &str) -> Option<&'value Value> {
     fields.get(name).filter(|value| **value != Value::Nil)
+}
+
+/// The points of a scatter chart have a place and a value each.
+fn places_warnings(path: &str, series: &Properties, warnings: &mut Vec<String>) {
+    let Some(places) = stated(series, "x") else {
+        return;
+    };
+    let Value::Array(places) = places else {
+        warnings.push(format!(
+            "{path} is not an array; the points stand at 1, 2 and so on"
+        ));
+        return;
+    };
+    for (index, _) in places
+        .iter()
+        .enumerate()
+        .filter(|(_, place)| number(place).is_none())
+    {
+        warnings.push(format!(
+            "{path} entry {} is not a number and is charted as zero",
+            index + 1
+        ));
+    }
+    let count = array(series.get("values")).map_or(0, <[Value]>::len);
+    if places.len() != count {
+        warnings.push(format!(
+            "{path} has {} entries for {count} values; the others are not charted",
+            places.len()
+        ));
+    }
 }
 
 fn values_warnings(path: &str, values: Option<&Value>, warnings: &mut Vec<String>) {
@@ -126,23 +161,39 @@ fn array(value: Option<&Value>) -> Option<&[Value]> {
         _ => None,
     }
 }
-fn resolve_series(name: String, values: &[Value]) -> Result<Series, Error> {
-    let values = values
-        .iter()
-        .enumerate()
-        .map(|(index, value)| {
-            let number = number(value).unwrap_or_default();
-            if number.is_finite() {
-                Ok(number)
-            } else {
-                Err(Error::InvalidValue(format!(
-                    "chart series {name:?} value {} must be finite",
-                    index + 1
-                )))
-            }
-        })
-        .collect::<Result<_, _>>()?;
-    Ok(Series { name, values })
+/// Points whose places are not stated stand at 1, 2 and so on.
+fn resolve_series(
+    name: String,
+    values: &[Value],
+    places: Option<&[Value]>,
+) -> Result<Series, Error> {
+    let finite = |values: &[Value], member: &str| {
+        values
+            .iter()
+            .enumerate()
+            .map(|(index, value)| {
+                let number = number(value).unwrap_or_default();
+                if number.is_finite() {
+                    Ok(number)
+                } else {
+                    Err(Error::InvalidValue(format!(
+                        "chart series {name:?} {member} {} must be finite",
+                        index + 1
+                    )))
+                }
+            })
+            .collect::<Result<Vec<_>, _>>()
+    };
+    let values = finite(values, "value")?;
+    let places = match places {
+        Some(places) => finite(places, "x")?,
+        None => (1..=values.len()).map(|index| index as f64).collect(),
+    };
+    Ok(Series {
+        name,
+        values,
+        places,
+    })
 }
 
 /// Check every chart before output, including charts in stories that may be flattened.

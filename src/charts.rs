@@ -59,6 +59,8 @@ impl From<zip::result::ZipError> for Error {
 pub(crate) struct Series {
     pub name: String,
     pub values: Vec<f64>,
+    /// The places along the horizontal axis of a scatter chart.
+    pub places: Vec<f64>,
 }
 #[derive(Default)]
 pub(crate) struct TitleStyle {
@@ -113,14 +115,20 @@ pub(crate) struct Chart {
     pub height: i64,
 }
 impl Chart {
+    pub fn is_scatter(&self) -> bool {
+        self.kind == "scatter"
+    }
     /// Whether the values are points that lines join.
     pub fn is_line(&self) -> bool {
         is_line(&self.kind)
     }
     pub fn from_element(element: &Element) -> Result<Self, Error> {
         let attributes = &element.attributes;
-        let (categories, series) = data::resolve(object(attributes, "data"))?;
         let kind = text_or(attributes.get("kind"), "column");
+        let (mut categories, series) = data::resolve(object(attributes, "data"))?;
+        if kind == "scatter" {
+            categories.clear();
+        }
         let axis = object(attributes, "axis");
         let axis_table = |name| axis.and_then(|axis| object(axis, name));
         let axis_visible = |name| {

@@ -14,7 +14,7 @@ and [value-domain](attributes/values.md) inventories.
   arguments. Shared `properties` overrides and retained unknown metadata.
 - [x] `kind`: column, bar, line, stacked_line, percent_stacked_line, pie, doughnut, stacked_column, stacked_bar,
   percent_stacked_column, percent_stacked_bar, area, stacked_area,
-  percent_stacked_area, radar. Omitted kind stays absent in the model and resolves to column.
+  percent_stacked_area, radar, scatter. Omitted kind stays absent in the model and resolves to column.
 - [x] `title`: string or number normalized to text, or an object with `text`,
   `size`, `bold`, `italic`, `color` and `font`; an untitled chart deletes the
   automatic title and reserves no native title space.
@@ -184,8 +184,17 @@ radius beyond their points, as in Office. The filled style and the style without
 have no kind, and a value below a stated minimum is drawn at the centre, which is not
 compared with Office.
 
+- [x] `data.series` entry `x`: the places of the points of a scatter chart, written as
+  `xVal` and in a column of the workbook before the values.
+- [ ] The range and the step of the horizontal axis of a scatter chart, and lines that join
+  its points, have no argument.
+
+A scatter chart is written with points alone. The ranges and steps of both its axes, its
+plot, its legend and its data labels lie within a point and a half of the exports of
+PowerPoint for labels of 9 points ([tests](../../tests/chart_kinds.rs)).
+
 Unsupported standard families remain in the linked inventories: 3D and combination
-charts, scatter/bubble/stock/surface charts, chart drawings, arbitrary formulas
+charts, bubble/stock/surface charts, chart drawings, arbitrary formulas
 and external data, trendlines, error bars, secondary/date axes, per-point overrides,
 manual layouts, legend-entry overrides, rich label formatting, modern extended
 chart families and Microsoft chart styling extensions. No new authoring names are

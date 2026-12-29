@@ -42,6 +42,8 @@ pub(super) struct ChartLayout {
     pub category_label_width: f64,
     pub legend_entries: Vec<super::legend::LegendEntry>,
     pub category_labels: super::category_labels::CategoryLabels,
+    /// The scale of the horizontal axis of a scatter chart.
+    pub places: Option<Scale>,
 }
 impl ChartMeasurement<'_, '_> {
     pub(super) fn measure_layout(
@@ -67,7 +69,7 @@ impl ChartMeasurement<'_, '_> {
                 .text_width(&axis_label(scale.minimum, unit, percent), chart.label_size)?
                 .max(self.text_width(&axis_label(scale.maximum, unit, percent), chart.label_size)?);
             // The ticks of a stated range or step may have more digits than its ends.
-            if chart.value_minimum.is_some() || chart.value_step.is_some() {
+            if chart.value_minimum.is_some() || chart.value_step.is_some() || chart.is_scatter() {
                 let intervals = ((scale.maximum - scale.minimum) / scale.step).floor() as usize;
                 for index in 1..=intervals.min(100) {
                     let tick = scale.minimum + index as f64 * scale.step;
@@ -80,6 +82,7 @@ impl ChartMeasurement<'_, '_> {
         };
         let mut layout = resolve(bounds, chart, category_width, legend_width, value_extra);
         self.arrange_categories(chart, &mut layout)?;
+        self.arrange_places(chart, &mut layout)?;
         self.arrange_legend(chart, &mut layout)?;
         Ok(layout)
     }
@@ -274,6 +277,7 @@ fn resolve(
         category_label_width: category_width,
         legend_entries: Vec::new(),
         category_labels: Default::default(),
+        places: None,
     }
 }
 
@@ -292,7 +296,7 @@ const TITLE_GAP: f64 = 8.8;
 const UNTITLED_TOP: f64 = 12.0;
 /// The space between a plot and the edge of the chart where no axis stands, for
 /// labels of any size, as in exports of PowerPoint.
-const HIDDEN_AXIS: f64 = 11.0;
+pub(super) const HIDDEN_AXIS: f64 = 11.0;
 
 fn title_height(chart: &Chart) -> f64 {
     if chart.title.trim().is_empty() {

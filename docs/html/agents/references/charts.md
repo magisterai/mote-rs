@@ -35,11 +35,12 @@ sequence of values, one for each category.
 ## Kinds
 
 The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
-`doughnut` and `radar`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+`doughnut`, `radar` and `scatter`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
 only the first series. A `radar` chart sets three or more categories about a centre
-and joins the values of each series.
+and joins the values of each series. A `scatter` chart takes no categories; each series
+has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }`.
 
 ## Size
 
@@ -130,7 +131,7 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Scatter, bubble, stock, combination and 3D charts are not available, nor
+- Bubble, stock, combination and 3D charts are not available, nor
   are secondary axes, trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
