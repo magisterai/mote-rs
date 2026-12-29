@@ -3,7 +3,7 @@ use super::super::{
     border_lines::{self, BorderLine},
 };
 use super::*;
-use crate::model::{Document, Value};
+use crate::model::Value;
 use std::collections::BTreeMap;
 #[derive(Clone, Default, PartialEq)]
 pub(super) struct Candidate {
@@ -57,15 +57,13 @@ fn candidate(value: &Value, priority: u8, fallback: &str) -> Candidate {
     }
 }
 pub(super) fn resolve(
-    document: &Document,
     table: &Element,
+    style: &Properties,
     attributes: &Properties,
     position: [usize; 6],
 ) -> [Candidate; 4] {
     let [row, column, row_span, column_span, row_count, column_count] = position;
-    let style =
-        tables::styles::resolved(document, &property_values::text(&table.attributes, "style"));
-    let style_borders = property_values::object(&style, "borders");
+    let style_borders = property_values::object(style, "borders");
     let direct = property_values::object(&table.attributes, "borders");
     let mut borders = style_borders.cloned().unwrap_or_default();
     if let Some(direct) = direct {
@@ -73,7 +71,7 @@ pub(super) fn resolve(
     }
     let use_defaults = direct.is_none_or(Properties::is_empty)
         && style_borders.is_none_or(Properties::is_empty)
-        && property_values::object(&style, "cell")
+        && property_values::object(style, "cell")
             .is_none_or(|cell| property_values::object(cell, "borders").is_none());
     let cell = property_values::object(attributes, "borders");
     let outside = [

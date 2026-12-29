@@ -37,9 +37,8 @@ fn flatten(properties: &Properties) -> Properties {
     }
     output
 }
-pub(super) fn defaults(document: &Document, table: &Element) -> Properties {
-    let mut base =
-        table_styles::resolved(document, &property_values::text(&table.attributes, "style"));
+pub(super) fn defaults(table: &Element, style: &Properties) -> Properties {
+    let mut base = style.clone();
     // The width and the alignment that a table style states are those of the
     // table, and not of its cells, and its opacity is that of its text.
     base.remove("opacity");
@@ -62,6 +61,7 @@ pub(super) fn defaults(document: &Document, table: &Element) -> Properties {
 pub(super) fn attributes(
     document: &Document,
     table: &Element,
+    style: &Properties,
     cell: &Element,
     defaults: &Properties,
     row: usize,
@@ -71,7 +71,7 @@ pub(super) fn attributes(
     let mut margin = property_values::object(defaults, "margin")
         .map(tables::margins)
         .unwrap_or_default();
-    for region in table_styles::regions(document, table, cell, row, count)
+    for region in table_styles::regions(document, style, cell, row, count)
         .iter()
         .skip(1)
     {
@@ -391,13 +391,17 @@ pub(super) fn object_inset(
 pub(super) fn inherit_image_alignment(
     nodes: &mut [Content],
     document: &Document,
-    table: &Element,
+    style: &Properties,
     row: usize,
     count: usize,
 ) {
+    let is_image = |node: &Content| matches!(node, Content::Element(element) if element.kind == ElementKind::Image);
+    if !nodes.iter().any(is_image) {
+        return;
+    }
     let regions = table_styles::regions(
         document,
-        table,
+        style,
         &Element {
             source_name: None,
             source_location: None,

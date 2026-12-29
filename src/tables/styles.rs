@@ -65,23 +65,24 @@ pub(crate) fn band(style: &Properties, first: &str, index: usize) -> Option<usiz
 pub(crate) fn region(properties: &Properties, name: &str) -> bool {
     property_values::object(properties, name).is_some_and(|region| !region.is_empty())
 }
+/// The properties that the style of a table and that of a cell give a cell by its place, from the
+/// weakest.
 pub(crate) fn regions(
     document: &Document,
-    table: &Element,
+    style: &Properties,
     cell: &Element,
     row: usize,
     row_count: usize,
 ) -> Vec<Properties> {
-    let base = resolved(document, &property_values::text(&table.attributes, "style"));
-    let mut regions = vec![base.clone()];
-    if let Some(banding) = property_values::object(&base, "banding") {
-        let name = band(&base, "first_row", row).map(|band| ["odd", "even"][band]);
+    let mut regions = vec![style.clone()];
+    if let Some(banding) = property_values::object(style, "banding") {
+        let name = band(style, "first_row", row).map(|band| ["odd", "even"][band]);
         if let Some(band) = name.and_then(|name| property_values::object(banding, name)) {
             regions.push(band.clone());
         }
     }
     let cell_style = resolved(document, &property_values::text(&cell.attributes, "style"));
-    for properties in [&base, &cell_style] {
+    for properties in [style, &cell_style] {
         for (name, applies) in [("first_row", row == 0), ("last_row", row + 1 == row_count)] {
             if applies && let Some(region) = property_values::object(properties, name) {
                 regions.push(region.clone());
@@ -92,13 +93,13 @@ pub(crate) fn regions(
 }
 pub(crate) fn text(
     document: &Document,
-    table: &Element,
+    style: &Properties,
     cell: &Element,
     row: usize,
     row_count: usize,
 ) -> Properties {
     let mut text = Properties::new();
-    for region in regions(document, table, cell, row, row_count) {
+    for region in regions(document, style, cell, row, row_count) {
         if let Some(properties) = property_values::object(&region, "text") {
             text.extend(properties.clone());
         }

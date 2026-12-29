@@ -177,7 +177,8 @@ pub(super) fn write(
                 .map(|cell| {
                     let (element, row) = (&cell.element, cell.origin_row);
                     let rows = grid.rows.len();
-                    let text = tables::styles::text(styles.document, table, element, row, rows);
+                    let text =
+                        tables::styles::text(styles.document, &table_style, element, row, rows);
                     self::styles::text_formatting(text, styles)
                 })
                 .transpose()?

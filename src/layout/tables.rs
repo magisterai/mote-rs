@@ -210,11 +210,11 @@ pub(super) fn prepare(
     numbers: &mut super::blocks::BlockNumbers,
 ) -> Result<TablePlan, LayoutError> {
     let grid = tables::grid(table).map_err(LayoutError::Unsupported)?;
-    let defaults = cells::defaults(styles.document, table);
     let style = tables::styles::resolved(
         styles.document,
         &property_values::text(&table.attributes, "style"),
     );
+    let defaults = cells::defaults(table, &style);
     let source_rows = tables::rows(table);
     let mut plan = TablePlan {
         anchors: Vec::new(),
@@ -274,14 +274,15 @@ pub(super) fn prepare(
             let attributes = cells::attributes(
                 styles.document,
                 table,
+                &style,
                 &cell.element,
                 &defaults,
                 row_index,
                 grid.rows.len(),
             );
             let borders = borders::resolve(
-                styles.document,
                 table,
+                &style,
                 &attributes,
                 [
                     row_index,
@@ -301,7 +302,7 @@ pub(super) fn prepare(
             cells::inherit_image_alignment(
                 &mut content,
                 styles.document,
-                table,
+                &style,
                 row_index,
                 grid.rows.len(),
             );
