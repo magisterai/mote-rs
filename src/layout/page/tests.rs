@@ -96,6 +96,7 @@ fn prepared_content() -> TextPage {
             bounds: [70.0, 70.0, 30.0, 30.0],
             rotation: 0.0,
             clip: [75.0, 75.0, 20.0, 20.0],
+            contours: Vec::new(),
             link: None,
         })),
         PageOperation::ListMarker(Box::new(ListMarker {

@@ -410,6 +410,8 @@ fn content(
                 "border",
                 "link",
                 "placement",
+                "kind",
+                "outline",
                 "position",
                 "wrap",
             ]),

@@ -253,7 +253,7 @@ impl Signature {
         let stated = ["kind", "outline"].map(|name| arguments.named.contains_key(name));
         let mut attributes = attributes::normalize_arguments(self.kind, arguments, defaults)?;
         // A shape has one form, and that which it states replaces a default.
-        if self.kind == ElementKind::Shape
+        if matches!(self.kind, ElementKind::Shape | ElementKind::Image)
             && attributes.contains_key("kind")
             && attributes.contains_key("outline")
         {
@@ -263,10 +263,24 @@ impl Signature {
                 _ => {
                     return Err(Diagnostic::new(
                         span,
-                        "shape takes a kind or an outline, not both",
+                        if self.kind == ElementKind::Shape {
+                            "shape takes a kind or an outline, not both"
+                        } else {
+                            "image takes a kind or an outline, not both"
+                        },
                     ));
                 }
             };
+        }
+        if self.kind == ElementKind::Image
+            && crate::drawings::pictures::is_cut(&attributes)
+            && crate::drawings::content::ContentPlacement::resolve(&attributes)
+                .is_some_and(|content| content.rotation != 0.0)
+        {
+            return Err(Diagnostic::new(
+                span,
+                "image with a kind or an outline cannot turn its content",
+            ));
         }
         if self.kind == ElementKind::Math {
             crate::math::normalize(&mut attributes)

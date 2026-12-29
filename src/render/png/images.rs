@@ -2,7 +2,7 @@ use crate::{
     layout::PositionedImage,
     media::{RasterImage, sampling},
 };
-use tiny_skia::Pixmap;
+use tiny_skia::{FillRule, PathBuilder, Pixmap, Transform};
 
 pub(super) fn paint(
     pixels: &mut Pixmap,
@@ -10,6 +10,9 @@ pub(super) fn paint(
     scale: f64,
     clip: Option<&tiny_skia::Mask>,
 ) {
+    if !image.contours.is_empty() {
+        return paint_cut(pixels, image, scale, clip);
+    }
     if image.rotation != 0.0 {
         return paint_turned(pixels, image, scale, clip);
     }
@@ -58,6 +61,47 @@ pub(super) fn paint(
             blend(&mut pixels.data_mut()[offset..offset + 4], sampled);
         }
     }
+}
+
+/// The picture is painted by itself and laid upon the page through its outline,
+/// so that the edge of that is as smooth as the edge of a shape.
+fn paint_cut(
+    pixels: &mut Pixmap,
+    image: &PositionedImage,
+    scale: f64,
+    clip: Option<&tiny_skia::Mask>,
+) {
+    let (width, height) = (pixels.width(), pixels.height());
+    let (Some(mut layer), Some(mut mask)) = (
+        Pixmap::new(width, height),
+        tiny_skia::Mask::new(width, height),
+    ) else {
+        return;
+    };
+    let mut outline = PathBuilder::new();
+    for contour in &image.contours {
+        for (index, point) in contour.iter().enumerate() {
+            let [x, y] = point.map(|value| (value * scale) as f32);
+            if index == 0 {
+                outline.move_to(x, y);
+            } else {
+                outline.line_to(x, y);
+            }
+        }
+        outline.close();
+    }
+    let Some(outline) = outline.finish() else {
+        return;
+    };
+    mask.fill_path(&outline, FillRule::EvenOdd, true, Transform::identity());
+    let whole = PositionedImage {
+        contours: Vec::new(),
+        ..image.clone()
+    };
+    paint(&mut layer, &whole, scale, clip);
+    let paint = tiny_skia::PixmapPaint::default();
+    let place = Transform::identity();
+    pixels.draw_pixmap(0, 0, layer.as_ref(), &paint, place, Some(&mask));
 }
 
 /// Each pixel of the page is traced back to the image, which is turned within

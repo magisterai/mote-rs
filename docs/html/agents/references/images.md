@@ -30,6 +30,11 @@ a network address is not fetched.
   frame; and `rotation` in degrees, as in
   `content = { scale = 120, x = 5, rotation = 20 }`. The `rotation` of the image
   turns the frame as well.
+- The `outline` argument cuts the image to an area of its frame, in the notation
+  that a [shape](shapes.md#outlines) uses, and `kind` cuts it to a kind of shape:
+  `outline = "M 0 0 L 1 0 L 0.75 1 L 0 1 Z"` slants the right edge, and
+  `kind = "ellipse"` gives an oval. The image is cut and not deformed, and its
+  border follows the outline. An image takes one of the two.
 - The `opacity` argument fades the image: a fraction such as `0.4`, or a
   percentage such as `40` or `"40%"`. The faded image is drawn in DOCX, PPTX,
   PDF and PNG alike.

@@ -44,6 +44,7 @@ impl Shade {
             bounds,
             rotation: 0.0,
             clip: bounds,
+            contours: Vec::new(),
             link: None,
         }
     }

@@ -85,17 +85,21 @@ pub(crate) fn stroke(attributes: &Properties) -> Option<PathStroke> {
 /// Returns the geometry of a shape within its frame: the outline that it
 /// states, or else that of its preset.
 pub(crate) fn within_frame(attributes: &Properties) -> presets::Geometry {
-    let bounds = rectangle(attributes);
+    let [_, _, width, height] = rectangle(attributes);
+    of_size(attributes, [width, height])
+}
+/// Returns the same within a frame of the stated size.
+pub(crate) fn of_size(attributes: &Properties, [width, height]: [f64; 2]) -> presets::Geometry {
     if let Some(outline) = Outline::of(attributes) {
-        return outline.geometry(bounds[2], bounds[3]);
+        return outline.geometry(width, height);
     }
     presets::geometry(
         &text(attributes, "kind"),
-        bounds[2],
-        bounds[3],
+        width,
+        height,
         &presets::adjustments(
             attributes,
-            [bounds[2], bounds[3]].map(|length| (length * 12700.0).round() as i64),
+            [width, height].map(|length| (length * 12700.0).round() as i64),
         ),
     )
 }

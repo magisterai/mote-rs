@@ -803,6 +803,10 @@
     {
       "example": "images/1",
       "model": "images-1"
+    },
+    {
+      "example": "images/2",
+      "model": "images-2"
     }
   ],
   "models": {
@@ -14557,6 +14561,62 @@
                 }
               ],
               "kind": "list"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "images-2": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "height": {
+              "text": "2.5in",
+              "unit": "in",
+              "value": 2.5
+            },
+            "outline": "M 0 0 L 1 0 L 0.75 1 L 0 1 Z",
+            "src": "photo.png",
+            "width": {
+              "text": "4in",
+              "unit": "in",
+              "value": 4.0
+            }
+          },
+          "category": "block",
+          "kind": "image"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "height": {
+                  "text": "2.5in",
+                  "unit": "in",
+                  "value": 2.5
+                },
+                "outline": "M 0 0 L 1 0 L 0.75 1 L 0 1 Z",
+                "src": "photo.png",
+                "width": {
+                  "text": "4in",
+                  "unit": "in",
+                  "value": 4.0
+                }
+              },
+              "category": "block",
+              "kind": "image"
             }
           ],
           "footer_properties": {},

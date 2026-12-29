@@ -15,10 +15,7 @@ pub(crate) fn shape(attributes: &Properties, bounds: [i64; 4]) -> Result<String,
         }
     }
     let [horizontal, vertical, width, height] = bounds;
-    let geometry = match super::outline::Outline::of(attributes) {
-        Some(outline) => outline.drawingml([width, height]),
-        None => preset(attributes, [width, height]),
-    };
+    let geometry = geometry(attributes, [width, height]);
     let fill = super::gradient::fill(attributes)?.unwrap_or_else(|| "<a:noFill/>".into());
     let border = object(attributes, "border")
         .map(|border| line(border, "", None))
@@ -28,6 +25,13 @@ pub(crate) fn shape(attributes: &Properties, bounds: [i64; 4]) -> Result<String,
     Ok(format!(
         "<a:xfrm{transform}><a:off x=\"{horizontal}\" y=\"{vertical}\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{geometry}{fill}{border}{shadow}"
     ))
+}
+/// Writes the outline that a shape states, or else its preset.
+pub(super) fn geometry(attributes: &Properties, size: [i64; 2]) -> String {
+    match super::outline::Outline::of(attributes) {
+        Some(outline) => outline.drawingml(size),
+        None => preset(attributes, size),
+    }
 }
 /// Writes the preset of a shape, whose size is in drawing units.
 fn preset(attributes: &Properties, size: [i64; 2]) -> String {

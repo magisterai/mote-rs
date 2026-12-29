@@ -18,6 +18,8 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         "flip_horizontal" | "flip_vertical" => normalize_boolean(value, span, name),
         "opacity" => Ok(percent_text(value)),
         "position" => super::drawings::picture_position(value, span),
+        "kind" => super::drawings::preset_kind(value, span),
+        "outline" => super::drawings::outline(value, span, "image"),
         "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
         "placement" => placement(value, span),
         "content" => content(value, span),

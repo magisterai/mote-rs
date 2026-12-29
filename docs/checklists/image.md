@@ -17,6 +17,14 @@
 - [x] `content`: `scale`, `width`, `height`, `x` and `y` percentages and
   `rotation` degrees, which place the raster within the frame. DOCX and PPTX hold
   a turned content as a turned picture whose custom outline traces the frame.
+- [x] `outline`: the path notation of a [shape](shape.md); `kind`: the kinds of a
+  shape. Either cuts the picture to an area of its frame, and an image that states both,
+  or that turns its content as well, is refused. Office fits the source to the box about
+  the outline, for which DOCX and PPTX state the part of the source that lies in that
+  box; the picture and its border then lie in Word's and PowerPoint's exports where
+  native output has them ([tests](../../tests/cut_pictures.rs)).
+- [ ] The adjusting arguments of a shape, such as `corner_radius`, on a picture. The
+  areas of a kind that has several, such as a cube, are not compared with Office.
 - [x] `rotation`: degrees, about the centre of the frame; in a document the turned
   picture takes the room of the upright rectangle about it; `flip_horizontal`, `flip_vertical`: booleans.
 - [x] `border`: width, color, opacity, style (single, solid, dashed, dotted, none).

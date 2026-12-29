@@ -3,6 +3,7 @@ pub(crate) mod content;
 pub(crate) mod curves;
 pub(crate) mod drawingml;
 pub(crate) mod gradient;
+pub(crate) mod offset;
 pub(crate) mod outline;
 pub(crate) mod paragraphs;
 pub(crate) mod pictures;

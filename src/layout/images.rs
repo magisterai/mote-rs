@@ -14,6 +14,9 @@ pub struct PositionedImage {
     /// its bounds. The clip is not turned with it.
     pub rotation: f64,
     pub clip: [f64; 4],
+    /// The contours of the area within the clip that is shown, by the even-odd
+    /// rule. An image that is not cut has none.
+    pub contours: Vec<Vec<[f64; 2]>>,
     pub link: Option<String>,
 }
 #[derive(Clone)]
@@ -34,6 +37,8 @@ pub(super) struct ImageBlock {
     /// Whether the picture is turned over from side to side, and from top to
     /// bottom.
     flips: [bool; 2],
+    /// The attributes that state to what the picture is cut.
+    cut: Option<Properties>,
     link: Option<String>,
 }
 impl ImageBlock {
@@ -99,6 +104,7 @@ impl ImageBlock {
             alignment: media::image_alignment(attributes),
             border,
             flips: flips(attributes),
+            cut: crate::drawings::pictures::is_cut(attributes).then(|| attributes.clone()),
             link,
         })
     }
@@ -111,6 +117,22 @@ impl ImageBlock {
     }
     pub fn height(&self) -> f64 {
         self.room()[1]
+    }
+    /// The contours to which the picture is cut within a frame, turned over with it.
+    pub fn contours(&self, [left, top, width, height]: [f64; 4]) -> Vec<Vec<[f64; 2]>> {
+        let Some(attributes) = &self.cut else {
+            return Vec::new();
+        };
+        let place = |[x, y]: [f64; 2]| {
+            [
+                left + if self.flips[0] { width - x } else { x },
+                top + if self.flips[1] { height - y } else { y },
+            ]
+        };
+        crate::drawings::pictures::contours(attributes, [width, height])
+            .into_iter()
+            .map(|contour| contour.into_iter().map(place).collect())
+            .collect()
     }
     /// Places the picture with the corner of its frame, before that is turned, at
     /// a point of the page.
@@ -143,6 +165,7 @@ impl ImageBlock {
             self.width,
             self.height,
         ];
+        let contours = self.contours(bounds);
         let mut operations = vec![PageOperation::Image(Box::new(PositionedImage {
             image: self.image.clone(),
             bounds: self.content.map_or(bounds, |content| {
@@ -150,10 +173,11 @@ impl ImageBlock {
             }),
             rotation: self.content.map_or(0.0, |content| content.rotation),
             clip: bounds,
+            contours: contours.clone(),
             link: self.link.clone(),
         }))];
         if let Some(stroke) = &self.border {
-            operations.push(border(bounds, stroke.clone(), self.flips));
+            operations.extend(border(bounds, &contours, stroke, self.flips));
         }
         if self.rotation != 0.0 {
             operations.insert(
@@ -171,10 +195,34 @@ impl ImageBlock {
 pub(super) fn flips(attributes: &Properties) -> [bool; 2] {
     ["flip_horizontal", "flip_vertical"].map(|name| media::boolean(attributes, name))
 }
-/// Returns the border of a picture with the stated bounds. The dashes begin at
+/// Returns the border of a picture with the stated bounds, or of the contours to
+/// which it is cut.
+pub(super) fn border(
+    bounds: [f64; 4],
+    contours: &[Vec<[f64; 2]>],
+    stroke: &PathStroke,
+    flips: [bool; 2],
+) -> Vec<PageOperation> {
+    if contours.is_empty() {
+        return vec![frame_border(bounds, stroke.clone(), flips)];
+    }
+    contours
+        .iter()
+        .map(|contour| {
+            PageOperation::Path(PaintedPath {
+                points: crate::drawings::offset::outward(contour, contours, stroke.width / 2.0),
+                further: Vec::new(),
+                closed: true,
+                fill: None,
+                stroke: Some(stroke.clone()),
+            })
+        })
+        .collect()
+}
+/// Returns the border about a frame. The dashes begin at
 /// the upper left corner of the picture and run clockwise, and are turned over
 /// with it.
-pub(super) fn border(bounds: [f64; 4], stroke: PathStroke, flips: [bool; 2]) -> PageOperation {
+fn frame_border(bounds: [f64; 4], stroke: PathStroke, flips: [bool; 2]) -> PageOperation {
     let bounds = about(bounds, stroke.width / 2.0);
     if stroke.dash.is_empty() || flips == [false; 2] {
         return PageOperation::PaintedRectangle {

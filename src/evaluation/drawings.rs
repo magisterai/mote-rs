@@ -27,29 +27,13 @@ pub(super) fn normalize(
         }
         "tail" if kind == ElementKind::Shape => attributes::normalize_length_map(value, span, name),
         "angles" if kind == ElementKind::Shape => angles(value, span),
-        "outline" if kind == ElementKind::Shape => match Outline::parse(&value.to_text()) {
-            Ok(_) => Ok(value),
-            Err(reason) => Err(Diagnostic::new(span, format!("shape.outline: {reason}"))),
-        },
+        "outline" if kind == ElementKind::Shape => outline(value, span, "shape"),
         "arrow" if kind == ElementKind::Line => arrows(value, span),
         "cap" if kind == ElementKind::Line => {
             normalize_enum(value, span, name, &["flat", "round", "square"])
         }
         _ if kind == ElementKind::Line => Ok(value),
-        "kind" => aliases(
-            value,
-            span,
-            name,
-            &[
-                ("rect", "rectangle"),
-                ("rounded", "round_rect"),
-                ("oval", "ellipse"),
-            ],
-            &crate::drawings::presets::KINDS
-                .iter()
-                .map(|(kind, _)| *kind)
-                .collect::<Vec<_>>(),
-        ),
+        "kind" => preset_kind(value, span),
         "fill" => normalize_fill(value, span, name),
         "color" => normalize_color(value, span, name),
         "rotation" => Ok(Value::String(
@@ -64,6 +48,32 @@ pub(super) fn normalize(
         "highlight" => Ok(value),
         _ => attributes::normalize_attribute(ElementKind::Span, name, value, span),
     }
+}
+/// The outline of a shape, or that to which a picture is cut.
+pub(super) fn outline(value: Value, span: Span, directive: &str) -> Result<Value, Diagnostic> {
+    match Outline::parse(&value.to_text()) {
+        Ok(_) => Ok(value),
+        Err(reason) => Err(Diagnostic::new(
+            span,
+            format!("{directive}.outline: {reason}"),
+        )),
+    }
+}
+pub(super) fn preset_kind(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    aliases(
+        value,
+        span,
+        "kind",
+        &[
+            ("rect", "rectangle"),
+            ("rounded", "round_rect"),
+            ("oval", "ellipse"),
+        ],
+        &crate::drawings::presets::KINDS
+            .iter()
+            .map(|(kind, _)| *kind)
+            .collect::<Vec<_>>(),
+    )
 }
 fn aliases(
     value: Value,

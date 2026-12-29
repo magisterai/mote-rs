@@ -85,7 +85,22 @@ pub(super) fn paint(image: &PositionedImage, content: &mut Content, name: &str, 
             -rounded(clip_height),
         )
         .clip_nonzero()
-        .end_path()
+        .end_path();
+    for contour in &image.contours {
+        for (index, [x, y]) in contour.iter().enumerate() {
+            let (x, y) = (rounded(*x), rounded(page_height - y));
+            if index == 0 {
+                content.move_to(x, y);
+            } else {
+                content.line_to(x, y);
+            }
+        }
+        content.close_path();
+    }
+    if !image.contours.is_empty() {
+        content.clip_even_odd().end_path();
+    }
+    content
         .transform(if image.rotation == 0.0 {
             [
                 rounded(width),

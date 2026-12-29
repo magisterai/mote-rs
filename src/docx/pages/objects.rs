@@ -249,14 +249,20 @@ impl Writer<'_, '_> {
         let bounds = [left, top, own_width, own_height];
         let (left, top) = if is_alone { (0, 0) } else { (left, top) };
         let edges = [crop.left, crop.top, crop.right, crop.bottom];
-        let source = match &framed {
-            Some(framed) => framed.source_rectangle(edges),
-            None if edges.iter().any(|edge| *edge != 0.0) => {
+        let cut = drawings::pictures::Cut::resolve(
+            &picture.attributes,
+            [own_width, own_height],
+            framed.as_ref().map_or(edges, |framed| framed.edges(edges)),
+        );
+        let source = match (&cut, &framed) {
+            (Some(cut), _) => cut.source_rectangle.clone(),
+            (None, Some(framed)) => framed.source_rectangle(edges),
+            (None, None) if edges.iter().any(|edge| *edge != 0.0) => {
                 let [left, top, right, bottom] =
                     edges.map(|edge| (edge * 100_000.0).round() as i64);
                 format!(r#"<a:srcRect l="{left}" t="{top}" r="{right}" b="{bottom}"/>"#)
             }
-            None => String::new(),
+            (None, None) => String::new(),
         };
         let mut turned = String::new();
         if rotation != 0.0 {
@@ -274,9 +280,11 @@ impl Writer<'_, '_> {
             bordered(frame, picture),
             crate::docx::images::length_in_drawing_units,
         )?;
-        let geometry = framed
-            .as_ref()
-            .map_or_else(|| RECTANGLE.into(), |framed| framed.geometry(edges));
+        let geometry = match (cut, &framed) {
+            (Some(cut), _) => cut.geometry,
+            (None, Some(framed)) => framed.geometry(edges),
+            (None, None) => RECTANGLE.into(),
+        };
         let effects = drawings::pictures::effects(&picture.attributes);
         let (relationship, _, identifier) = self.state.resources.image(asset);
         let name = named(picture, "Picture", identifier)?;

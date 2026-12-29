@@ -80,6 +80,7 @@ pub(super) fn place(
             ],
         });
     }
+    let contours = block.contours(placement.object);
     operations.push(PageOperation::PushClip(bounds));
     for mut operation in block.place(placement.paint[0], placement.paint[2], placement.paint[1])? {
         if matches!(context, ImageContainer::Box)
@@ -89,6 +90,8 @@ pub(super) fn place(
                 continue;
             };
             image.clip = clip;
+            // The outline is that of the frame, whatever part of the source that shows.
+            image.contours = contours.clone();
             if let Some(content) = &content {
                 let [_, _, width, height] = image.bounds;
                 image.bounds = content.bounds(placement.object, [width, height]);
@@ -113,7 +116,9 @@ pub(super) fn place(
     }) = super::rectangle(placement.object, &border)
     {
         let flips = crate::layout::images::flips(&image.attributes);
-        operations.push(crate::layout::images::border(bounds, stroke, flips));
+        operations.extend(crate::layout::images::border(
+            bounds, &contours, &stroke, flips,
+        ));
     }
     if rotation != 0.0 {
         operations.push(PageOperation::PopRotation);

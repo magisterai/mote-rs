@@ -82,6 +82,23 @@ fifth larger than the frame, stands 0.15 inch to the right, and is turned by 20 
 The `border` lies about the frame, and the `rotation` of the image itself turns the frame
 together with its content.
 
+`outline` cuts the image to an area of its frame. The value is an
+[outline](drawings.md) in the notation of a shape, whose coordinates are shares of the
+width and the height of the frame, and the even-odd rule decides what lies within it.
+`kind` cuts the image to a kind of shape instead, under the names that a shape has; the
+kind `rectangle` leaves the frame. An image that states both is refused.
+
+```mote
+#image("photo.png", width = inch(4), height = inch(2.5),
+  outline = "M 0 0 L 1 0 L 0.75 1 L 0 1 Z")
+```
+
+The right edge of the image slants. The content has the size and the place that it has
+in the frame of an image without an outline, so that the outline hides a part of it and
+does not deform it. An image that is flipped or turned takes its outline with it, and its
+`border` follows the outline and lies wholly beyond it. An image with an outline or a
+kind cannot turn its content by `content.rotation`, which is an error.
+
 `crop` has left, top, right and bottom percentages. Cropping fills the original
 frame; it does not change the frame's aspect ratio. What remains of a cropped image is
 its content. `rotation` is a number or a

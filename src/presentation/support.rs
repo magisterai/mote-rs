@@ -385,6 +385,8 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 "effects",
                 "opacity",
                 "border",
+                "kind",
+                "outline",
             ]);
             for name in ["width", "height"] {
                 if attributes.contains_key(name) {

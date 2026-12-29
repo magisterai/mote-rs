@@ -104,6 +104,15 @@ impl ContentPlacement {
 }
 
 impl FramedPicture {
+    /// The parts of the source beyond the edges of the picture, of which the stated
+    /// parts are cropped beforehand.
+    pub fn edges(&self, cropped: [f64; 4]) -> [f64; 4] {
+        std::array::from_fn(|edge| {
+            let axis = edge % 2;
+            cropped[edge] + self.edges[edge] * (1.0 - cropped[axis] - cropped[axis + 2])
+        })
+    }
+
     /// Writes the part of the source that the picture shows, of which the stated
     /// parts are cropped beforehand: left, top, right and bottom.
     pub fn source_rectangle(&self, cropped: [f64; 4]) -> String {

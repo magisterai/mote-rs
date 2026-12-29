@@ -1,7 +1,7 @@
 //! Editable pictures and their package media relationships.
 use super::{Error, escape, package::Relationship};
 use crate::{
-    drawings::content::ContentPlacement,
+    drawings::{content::ContentPlacement, pictures::Cut},
     media::ImageCatalog,
     model::Element,
     presentation::{
@@ -162,15 +162,20 @@ impl<'a> Pictures<'a> {
             }
         }
         let cropped = [crop.left, crop.top, crop.right, crop.bottom];
-        let crop = match &framed {
-            Some(framed) => framed.source_rectangle(cropped),
-            None => crop_xml(crop.compose(placement.crop)),
-        };
-        let geometry = framed.map_or_else(
-            || r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(),
-            |framed| framed.geometry(cropped),
-        );
         let [left, top, width, height] = frame.map(|value| value.round() as i64);
+        let whole = crop.compose(placement.crop);
+        let edges = framed.as_ref().map_or(
+            [whole.left, whole.top, whole.right, whole.bottom],
+            |framed| framed.edges(cropped),
+        );
+        let (geometry, crop) = match (Cut::resolve(attributes, [width, height], edges), &framed) {
+            (Some(cut), _) => (cut.geometry, cut.source_rectangle),
+            (None, Some(framed)) => (framed.geometry(cropped), framed.source_rectangle(cropped)),
+            (None, None) => (
+                r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(),
+                crop_xml(whole),
+            ),
+        };
         let mut transform = String::from("<a:xfrm");
         let turned = content
             .map(|content| content.rotation)

@@ -1,6 +1,6 @@
 use super::{Error, paragraphs, resources::Resources, styles::Styles, values, xml};
 use crate::{
-    drawings::content::ContentPlacement,
+    drawings::{content::ContentPlacement, pictures::Cut},
     media,
     model::{Content, Element, Properties, Unit, Value},
 };
@@ -154,12 +154,24 @@ fn write_drawing(
         }
         None => ("<wp:inline>".into(), "", "</wp:inline>"),
     };
+    let edges = framed.as_ref().map_or(cropped(attributes), |framed| {
+        framed.edges(cropped(attributes))
+    });
+    let (geometry, source_rectangle) =
+        match (Cut::resolve(attributes, [width, height], edges), &framed) {
+            (Some(cut), _) => (cut.geometry, cut.source_rectangle),
+            (None, Some(framed)) => (
+                framed.geometry(cropped(attributes)),
+                framed.source_rectangle(cropped(attributes)),
+            ),
+            (None, None) => (
+                r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(),
+                crop_xml(attributes),
+            ),
+        };
     let mut output = String::new();
     output.push_str(&format!("<w:r><w:drawing>{opening}<wp:extent cx=\"{width}\" cy=\"{height}\"/>{effect_extent}{wrapping}<wp:docPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</wp:docPr><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic><pic:nvPicPr><pic:cNvPr id=\"{drawing_identifier}\" name=\"{name}\" descr=\"{description}\">{hyperlink}</pic:cNvPr><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"{relationship}\">{}</a:blip>",crate::drawings::pictures::effects(attributes)));
-    output.push_str(&match &framed {
-        Some(framed) => framed.source_rectangle(cropped(attributes)),
-        None => crop_xml(attributes),
-    });
+    output.push_str(&source_rectangle);
     output.push_str("<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm");
     if rotation != 0.0 || attributes.contains_key("rotation") {
         output.push_str(&format!(" rot=\"{}\"", (rotation * 60000.0).round() as i64));
@@ -170,7 +182,7 @@ fn write_drawing(
         }
     }
     output.push_str(&format!("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{width}\" cy=\"{height}\"/></a:xfrm>{}{}</pic:spPr></pic:pic></a:graphicData></a:graphic>{closing}</w:drawing></w:r>",
-        framed.map_or_else(|| r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#.into(), |framed| framed.geometry(cropped(attributes))),
+        geometry,
         border_xml(attributes, length_in_drawing_units)?));
     Ok(Some(output))
 }
