@@ -72,11 +72,12 @@ a warning, as does a <code>values</code> or <code>categories</code> member that 
 <li>The data may be a binding, such as a JSON resource loaded with <code>json(...)</code>.</li>
 </ul>
 <h2 id="kinds">Kinds<a class="anchor" href="#kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p>The <code>kind</code> argument is one of <code>column</code>, <code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code> and
-<code>doughnut</code>, or one of the stacked forms <code>stacked_column</code>, <code>stacked_bar</code>,
+<p>The <code>kind</code> argument is one of <code>column</code>, <code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code>,
+<code>doughnut</code> and <code>radar</code>, or one of the stacked forms <code>stacked_column</code>, <code>stacked_bar</code>,
 <code>stacked_line</code>, <code>stacked_area</code>, <code>percent_stacked_column</code>, <code>percent_stacked_bar</code>,
 <code>percent_stacked_line</code> and <code>percent_stacked_area</code>. The default is <code>column</code>. A pie or doughnut chart plots
-only the first series.</p>
+only the first series. A <code>radar</code> chart sets three or more categories about a centre
+and joins the values of each series.</p>
 <h2 id="size">Size<a class="anchor" href="#size" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The default size is 6 by 3.5 inches. A chart wider than the text column of a
 document is reduced to fit, with its proportions kept. The <code>width</code> and <code>height</code>
@@ -159,7 +160,7 @@ warning. A shorter label, a wider chart or a smaller <code>text.size</code> avoi
 </ul>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>Scatter, bubble, radar, stock, combination and 3D charts are not available, nor
+<li>Scatter, bubble, stock, combination and 3D charts are not available, nor
 are secondary axes, trendlines, error bars or colors for individual points.</li>
 <li>An area chart shows no data labels in PDF and PNG output.</li>
 <li>In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
@@ -214,11 +215,12 @@ sequence of values, one for each category.
 
 ## Kinds
 
-The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie` and
-`doughnut`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
+`doughnut` and `radar`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
-only the first series.
+only the first series. A `radar` chart sets three or more categories about a centre
+and joins the values of each series.
 
 ## Size
 
@@ -309,7 +311,7 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Scatter, bubble, radar, stock, combination and 3D charts are not available, nor
+- Scatter, bubble, stock, combination and 3D charts are not available, nor
   are secondary axes, trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in

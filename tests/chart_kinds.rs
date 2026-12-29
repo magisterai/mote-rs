@@ -182,3 +182,68 @@ fn a_hidden_axis_leaves_its_room_to_the_plot() {
             .unwrap_err();
     assert_eq!(error.message, "axis.value.visible must be a boolean");
 }
+
+const CORNERS: &str = "data = { categories = { \"A\", \"B\", \"C\", \"D\" }, series = { { name = \"One\", values = { 1, 2, 3, 4 } }, { name = \"Two\", values = { 2, 2 } } } }";
+
+#[test]
+fn a_radar_chart_measures_its_values_from_the_centre() {
+    let drawn = drawn(&format!("kind = \"radar\", legend = false, {CORNERS}"));
+    let lines = drawn.lines();
+    let [.., outermost, first, second] = &lines[..] else {
+        panic!("{lines:?}")
+    };
+    let center = [(outermost[1][0] + outermost[3][0]) / 2.0, outermost[1][1]];
+    let distance = |point: [f64; 2]| (point[0] - center[0]).hypot(point[1] - center[1]);
+    let radius = distance(outermost[0]);
+    for (point, value) in first.iter().zip([1.0, 2.0, 3.0, 4.0]) {
+        assert!(
+            (distance(*point) - radius * value / 4.0).abs() <= 1.5,
+            "{first:?}"
+        );
+    }
+    assert!(first[0][1] < center[1] && first[1][0] > center[0]);
+    // A series of all categories returns to its beginning, and a shorter one does not.
+    let closed: Vec<_> = drawn
+        .paths
+        .iter()
+        .filter(|path| path.fill.is_none())
+        .collect();
+    assert!(closed[closed.len() - 2].closed && !closed[closed.len() - 1].closed);
+    assert_eq!(second.len(), 2);
+    assert_eq!(drawn.warnings, Vec::<String>::new());
+}
+
+#[test]
+fn a_radar_chart_breaks_the_labels_beside_it() {
+    let chart = |category: &str| {
+        drawn(&format!(
+            "kind = \"radar\", data = {{ categories = {{ \"A\", \"{category}\", \"C\" }}, values = {{ 1, 2, 3 }} }}"
+        ))
+    };
+    assert!(chart("Short").texts.contains(&"Short".into()));
+    let texts = chart("Communication with all of the customers").texts;
+    assert!(
+        texts
+            .iter()
+            .any(|text| text.trim() == "Communication with all"),
+        "{texts:?}"
+    );
+}
+
+#[test]
+fn an_editable_radar_chart_has_no_axis_titles_and_no_label_position() {
+    let arguments = format!(
+        "kind = \"radar\", axis = {{ value = {{ title = \"Tonnes\" }} }}, data_labels = {{ position = \"top\" }}, {CORNERS}"
+    );
+    let markup = markup(&arguments);
+    assert!(markup.contains("<c:radarChart><c:radarStyle val=\"marker\"/>"));
+    assert!(!markup.contains("Tonnes") && !markup.contains("dLblPos"));
+    assert!(!markup.contains("<c:smooth"));
+    let warnings = drawn(&arguments).warnings;
+    assert!(
+        warnings
+            .iter()
+            .any(|warning| warning.contains("axis.value.title has no effect on radar")),
+        "{warnings:?}"
+    );
+}

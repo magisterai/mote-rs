@@ -62,6 +62,7 @@ impl ChartMeasurement<'_, '_> {
             || !chart.category_visible
             || super::horizontal(chart)
             || super::circular(chart)
+            || super::radar(chart)
         {
             return Ok(());
         }

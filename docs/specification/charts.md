@@ -31,9 +31,22 @@ retained. Model acceptance alone does not validate that data can be plotted.
 The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
 `doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
-`stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+`stacked_area`, `percent_stacked_area`, and `radar`. Kind names are case-sensitive.
 The lines of `stacked_line` add the values of the series before them, negative values
 included, and those of `percent_stacked_line` add their shares of the category.
+A `radar` chart places the categories about a centre, clockwise from the top, and
+measures the values from there. Its gridlines join the categories, the line of a series
+returns to its first value unless the series is shorter than the categories, and the
+labels of the categories, of which each has at most a quarter of the width of the plot,
+stand outside. Its axes have no titles.
+
+```mote
+#chart(kind = "radar", data = {
+  categories = {"Speed", "Strength", "Balance", "Skill"},
+  series = {{name = "2025", values = {3, 5, 4, 2}}, {name = "2026", values = {4, 4, 5, 3}}}
+})
+```
+
 An omitted kind remains absent in the evaluated model and selects `column` when
 resolved for output. Data interpretation is separate from argument normalization.
 

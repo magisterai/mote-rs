@@ -582,18 +582,22 @@
     },
     {
       "example": "charts/2",
-      "model": "chart-title-object"
+      "model": "charts-radar"
     },
     {
       "example": "charts/3",
-      "model": "charts-hidden-axis"
+      "model": "chart-title-object"
     },
     {
       "example": "charts/4",
-      "model": "charts-2"
+      "model": "charts-hidden-axis"
     },
     {
       "example": "charts/5",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/6",
       "model": "charts-3"
     },
     {
@@ -14921,6 +14925,96 @@
                 },
                 "data_labels": true,
                 "gridlines": false
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "charts-radar": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Speed",
+                "Strength",
+                "Balance",
+                "Skill"
+              ],
+              "series": [
+                {
+                  "name": "2025",
+                  "values": [
+                    3.0,
+                    5.0,
+                    4.0,
+                    2.0
+                  ]
+                },
+                {
+                  "name": "2026",
+                  "values": [
+                    4.0,
+                    4.0,
+                    5.0,
+                    3.0
+                  ]
+                }
+              ]
+            },
+            "kind": "radar"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Speed",
+                    "Strength",
+                    "Balance",
+                    "Skill"
+                  ],
+                  "series": [
+                    {
+                      "name": "2025",
+                      "values": [
+                        3.0,
+                        5.0,
+                        4.0,
+                        2.0
+                      ]
+                    },
+                    {
+                      "name": "2026",
+                      "values": [
+                        4.0,
+                        4.0,
+                        5.0,
+                        3.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "radar"
               },
               "category": "block",
               "kind": "chart"

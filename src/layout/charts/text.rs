@@ -42,6 +42,9 @@ impl<'measurement, 'assets> ChartMeasurement<'measurement, 'assets> {
             .layout_width
             .max(measured.measurement.paint_width))
     }
+    pub(super) fn line_height(&mut self, size: f64) -> Result<f64, LayoutError> {
+        Ok(text_height(&self.text_plan("0", size, "left", f64::MAX)?))
+    }
     pub(super) fn text_plan(
         &mut self,
         text: &str,

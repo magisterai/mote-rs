@@ -17,6 +17,52 @@ fn rotated_title_drop(size: f64) -> f64 {
     (0.075 * (crate::charts::MEASURED_TITLE_SIZE - size)).max(0.0)
 }
 
+/// The width and the colour of a gridline.
+pub(super) fn grid_line(chart: &Chart) -> (f64, String) {
+    let width = if chart.gridlines.width > 0 {
+        chart.gridlines.width
+    } else {
+        RULE_WIDTH
+    };
+    let color = super::valid_color(&chart.gridlines.color).unwrap_or(RULE_COLOR);
+    (width as f64 / 12700.0, color.into())
+}
+
+/// The values of the minor gridlines that a chart has.
+pub(super) fn minor_ticks(chart: &Chart, scale: Scale) -> Vec<f64> {
+    let mut ticks = Vec::new();
+    if chart.gridlines.minor {
+        let step = scale.step / 5.0;
+        let mut value = scale.minimum + step;
+        for _ in 0..1000 {
+            if value >= scale.maximum - scale.step / 10.0 {
+                break;
+            }
+            let multiple = value / scale.step;
+            if (multiple - multiple.round()).abs() >= 0.0001 {
+                ticks.push(value);
+            }
+            value += step;
+        }
+    }
+    ticks
+}
+
+/// The labelled values, of which the last may fall short of a stated maximum.
+pub(super) fn ticks(scale: Scale) -> Vec<f64> {
+    (0..1000)
+        .map(|index| scale.minimum + index as f64 * scale.step)
+        .take_while(|value| *value <= scale.maximum + scale.step / 1000.0)
+        .map(|value| {
+            if value.abs() < scale.step / 1000000.0 {
+                0.0
+            } else {
+                value
+            }
+        })
+        .collect()
+}
+
 impl ChartPlanner<'_, '_> {
     pub(super) fn axes(
         &mut self,
@@ -27,12 +73,7 @@ impl ChartPlanner<'_, '_> {
     ) -> Result<Vec<PageOperation>, LayoutError> {
         let plot = layout.plot;
         let label_scale = chart.label_scale();
-        let grid_color = super::valid_color(&chart.gridlines.color).unwrap_or(RULE_COLOR);
-        let grid_width = if chart.gridlines.width > 0 {
-            chart.gridlines.width as f64 / 12700.0
-        } else {
-            RULE_WIDTH as f64 / 12700.0
-        };
+        let (grid_width, grid_color) = grid_line(chart);
         let gridline = |planner: &mut Self, value: f64| {
             let ratio = scale.ratio(value);
             let (start, end) = if horizontal {
@@ -42,36 +83,14 @@ impl ChartPlanner<'_, '_> {
                 let top = plot.top + plot.height * (1.0 - ratio);
                 ([plot.left, top], [plot.left + plot.width, top])
             };
-            planner.rule(start, end, grid_width, grid_color, RuleRole::ChartGridline);
+            planner.rule(start, end, grid_width, &grid_color, RuleRole::ChartGridline);
         };
-        if chart.gridlines.minor {
-            let step = scale.step / 5.0;
-            let mut value = scale.minimum + step;
-            for _ in 0..1000 {
-                if value >= scale.maximum - scale.step / 10.0 {
-                    break;
-                }
-                let multiple = value / scale.step;
-                if (multiple - multiple.round()).abs() >= 0.0001 {
-                    gridline(self, value);
-                }
-                value += step;
-            }
+        for value in minor_ticks(chart, scale) {
+            gridline(self, value);
         }
         let percent = chart.kind.contains("percent_stacked");
         let label_unit = scale.label_unit();
-        // The last tick of a stated range may fall short of the maximum.
-        let values: Vec<_> = (0..1000)
-            .map(|index| scale.minimum + index as f64 * scale.step)
-            .take_while(|value| *value <= scale.maximum + scale.step / 1000.0)
-            .map(|value| {
-                if value.abs() < scale.step / 1000000.0 {
-                    0.0
-                } else {
-                    value
-                }
-            })
-            .collect();
+        let values = ticks(scale);
         // Office labels every major tick of a vertical value axis, having chosen
         // the step from the plot height; only wide horizontal labels may collide.
         let visible = if horizontal {

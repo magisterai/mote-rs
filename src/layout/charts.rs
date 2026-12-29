@@ -9,6 +9,7 @@ mod legend;
 mod line_labels;
 mod paths;
 mod pie;
+mod radar;
 mod radial_labels;
 mod scale;
 mod text;
@@ -161,6 +162,7 @@ fn plan_chart(
             | "percent_stacked_area"
             | "pie"
             | "doughnut"
+            | "radar"
     ) {
         return Err(LayoutError::Unsupported(format!(
             "native {} charts are not yet supported",
@@ -194,6 +196,7 @@ fn plan_chart(
         planner.area(layout.plot, &area.fill, &area.border);
     }
     match chart.kind.as_str() {
+        "radar" => planner.radar_chart(chart, &layout)?,
         _ if chart.is_line() => planner.line_chart(chart, &layout)?,
         "pie" | "doughnut" => planner.pie_chart(chart, &layout)?,
         "area" | "stacked_area" | "percent_stacked_area" => planner.area_chart(chart, &layout)?,
@@ -300,6 +303,9 @@ fn valid_color(color: &str) -> Option<&str> {
 }
 fn circular(chart: &Chart) -> bool {
     matches!(chart.kind.as_str(), "pie" | "doughnut")
+}
+fn radar(chart: &Chart) -> bool {
+    chart.kind == "radar"
 }
 fn horizontal(chart: &Chart) -> bool {
     matches!(

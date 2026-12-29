@@ -5,6 +5,7 @@ use crate::xml::escape;
 pub(super) enum Kind {
     Bar,
     Line,
+    Radar,
     Area,
     Pie,
 }
@@ -22,13 +23,13 @@ pub(super) fn write(
     );
     match kind {
         Kind::Bar | Kind::Area => output.push_str(&format!(r#"<c:spPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>"#)),
-        Kind::Line => output.push_str(&format!(r#"<c:spPr><a:ln w="25400"><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:ln></c:spPr>"#)),
+        Kind::Line | Kind::Radar => output.push_str(&format!(r#"<c:spPr><a:ln w="25400"><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:ln></c:spPr>"#)),
         Kind::Pie => {},
     }
     if kind == Kind::Bar {
         output.push_str(r#"<c:invertIfNegative val="0"/>"#);
     }
-    if kind == Kind::Line {
+    if matches!(kind, Kind::Line | Kind::Radar) {
         output.push_str(&format!(r#"<c:marker><c:symbol val="circle"/><c:size val="5"/><c:spPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:ln><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:ln></c:spPr></c:marker>"#));
     }
     if kind == Kind::Pie {

@@ -30,6 +30,7 @@ pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
     );
     match chart.kind.as_str() {
         "pie" | "doughnut" => output.push_str(&write_pie(chart)?),
+        "radar" => output.push_str(&write_radar(chart, options)?),
         _ => output.push_str(&write_cartesian(chart, options)?),
     }
     if let Some(properties) = &chart.plot_area {
@@ -113,6 +114,21 @@ fn write_cartesian(chart: &Chart, options: &Options) -> Result<String, Error> {
     let value_axis = options.value_axis();
     output.push_str(&format!(
         r#"<c:axId val="{category_axis}"/><c:axId val="{value_axis}"/></c:{tag}>"#
+    ));
+    output.push_str(&formatting::axes(chart, options)?);
+    Ok(output)
+}
+fn write_radar(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let mut output =
+        String::from(r#"<c:radarChart><c:radarStyle val="marker"/><c:varyColors val="0"/>"#);
+    for (index, series) in chart.series.iter().enumerate() {
+        output.push_str(&series::write(index, series, chart, series::Kind::Radar)?);
+    }
+    output.push_str(&data_labels(chart)?);
+    output.push_str(&format!(
+        r#"<c:axId val="{}"/><c:axId val="{}"/></c:radarChart>"#,
+        options.category_axis(),
+        options.value_axis()
     ));
     output.push_str(&formatting::axes(chart, options)?);
     Ok(output)

@@ -57,7 +57,7 @@ impl ChartMeasurement<'_, '_> {
         for label in super::legend::labels(chart) {
             legend_width = legend_width.max(self.text_width(label, chart.label_size)?);
         }
-        let value_extra = if super::circular(chart) || !chart.value_visible {
+        let value_extra = if super::circular(chart) || super::radar(chart) || !chart.value_visible {
             0.0
         } else {
             let scale = Scale::for_chart(chart, 0.0, 0.0, false).validate()?;
@@ -187,6 +187,9 @@ fn resolve(
     if !super::circular(chart) {
         let (across_visible, down_visible) = if super::horizontal(chart) {
             (chart.category_visible, chart.value_visible)
+        } else if super::radar(chart) {
+            // A radar chart sets its labels within the plot.
+            (false, false)
         } else {
             (chart.value_visible, chart.category_visible)
         };

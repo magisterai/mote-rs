@@ -145,7 +145,16 @@ impl Scale {
             };
             return Self::automatic(minimum, maximum, step);
         }
-        let (bottom, top) = padded_ends(lowest, highest);
+        let (bottom, top) = if super::radar(chart) {
+            // The data reach the outermost ring, since nothing is padded.
+            let (bottom, top) = padded_ends(lowest, highest);
+            (
+                if lowest < 0.0 { lowest } else { bottom },
+                if highest > 0.0 { highest } else { top },
+            )
+        } else {
+            padded_ends(lowest, highest)
+        };
         padded_scale(bottom, top, parts(chart, length, horizontal))
     }
     pub fn validate(self) -> Result<Self, super::LayoutError> {
@@ -271,6 +280,9 @@ fn padded_scale(bottom: f64, top: f64, parts: f64) -> Scale {
 fn parts(chart: &Chart, length: f64, horizontal: bool) -> f64 {
     let parts = if length <= 0.0 {
         10.0
+    } else if super::radar(chart) {
+        // As many as lines of labels with two points between them fit the radius.
+        length / (chart.label_size + 2.0)
     } else if horizontal {
         length / (4.0 * chart.label_size)
     } else {

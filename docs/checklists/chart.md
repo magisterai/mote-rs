@@ -14,7 +14,7 @@ and [value-domain](attributes/values.md) inventories.
   arguments. Shared `properties` overrides and retained unknown metadata.
 - [x] `kind`: column, bar, line, stacked_line, percent_stacked_line, pie, doughnut, stacked_column, stacked_bar,
   percent_stacked_column, percent_stacked_bar, area, stacked_area,
-  percent_stacked_area. Omitted kind stays absent in the model and resolves to column.
+  percent_stacked_area, radar. Omitted kind stays absent in the model and resolves to column.
 - [x] `title`: string or number normalized to text, or an object with `text`,
   `size`, `bold`, `italic`, `color` and `font`; an untitled chart deletes the
   automatic title and reserves no native title space.
@@ -176,8 +176,16 @@ wrap into rows and side legends reserve measured label heights. A left legend
 has separate space beside the value-axis title. These behaviors have
 [combined captures](../../tests/fixtures/rendering-audit/README.md).
 
+A radar chart is written with the style `marker`. Its radius, its scale, whose ends are
+not padded, its labels and the lines into which they break lie within a point of the
+exports of PowerPoint for charts of 150 to 250 points height and labels of 9 to 14
+points ([tests](../../tests/chart_kinds.rs)). Its data labels stand a fifth of the
+radius beyond their points, as in Office. The filled style and the style without markers
+have no kind, and a value below a stated minimum is drawn at the centre, which is not
+compared with Office.
+
 Unsupported standard families remain in the linked inventories: 3D and combination
-charts, scatter/bubble/radar/stock/surface charts, chart drawings, arbitrary formulas
+charts, scatter/bubble/stock/surface charts, chart drawings, arbitrary formulas
 and external data, trendlines, error bars, secondary/date axes, per-point overrides,
 manual layouts, legend-entry overrides, rich label formatting, modern extended
 chart families and Microsoft chart styling extensions. No new authoring names are

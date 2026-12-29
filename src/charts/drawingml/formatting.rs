@@ -122,8 +122,8 @@ pub(super) fn data_labels(chart: &Chart) -> Result<String, Error> {
         return Ok(String::new());
     }
     let mut output = format!("<c:dLbls>{}", label_text(chart, "")?);
-    // Office repairs doughnut charts with an explicit label position.
-    if !labels.position.is_empty() && kind != "doughnut" {
+    // Office repairs these charts with an explicit label position.
+    if !labels.position.is_empty() && !matches!(kind, "doughnut" | "radar") {
         output.push_str(&format!(
             r#"<c:dLblPos val="{}"/>"#,
             escape(&labels.position)?

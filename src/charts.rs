@@ -16,7 +16,10 @@ use appearance::{Border, DataLabels, Gridlines, Legend, ShapeProperties};
 use std::{error::Error as StandardError, fmt};
 
 fn is_line(kind: &str) -> bool {
-    matches!(kind, "line" | "stacked_line" | "percent_stacked_line")
+    matches!(
+        kind,
+        "line" | "stacked_line" | "percent_stacked_line" | "radar"
+    )
 }
 
 #[derive(Debug)]
@@ -127,7 +130,7 @@ impl Chart {
         };
         let axis_title = |name| {
             axis_table(name)
-                .filter(|_| axis_visible(name))
+                .filter(|_| axis_visible(name) && kind != "radar")
                 .map(|axis| {
                     let title = match axis.get("title") {
                         Some(Value::Object(fields)) => text(fields.get("text")),

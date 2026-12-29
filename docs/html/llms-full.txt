@@ -1713,7 +1713,7 @@ the chart reads it directly:
 
 ## Kinds
 
-The `kind` is `column`, `bar`, `line`, `area`, `pie` or `doughnut`, or a stacked
+The `kind` is `column`, `bar`, `line`, `area`, `pie`, `doughnut` or `radar`, or a stacked
 form: `stacked_column`, `stacked_bar`, `stacked_line`, `stacked_area`,
 `percent_stacked_column`, `percent_stacked_bar`, `percent_stacked_line` and
 `percent_stacked_area`. A pie or doughnut chart plots
@@ -3813,11 +3813,12 @@ sequence of values, one for each category.
 
 ## Kinds
 
-The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie` and
-`doughnut`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
+`doughnut` and `radar`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
-only the first series.
+only the first series. A `radar` chart sets three or more categories about a centre
+and joins the values of each series.
 
 ## Size
 
@@ -3908,7 +3909,7 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Scatter, bubble, radar, stock, combination and 3D charts are not available, nor
+- Scatter, bubble, stock, combination and 3D charts are not available, nor
   are secondary axes, trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
@@ -8832,9 +8833,22 @@ retained. Model acceptance alone does not validate that data can be plotted.
 The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
 `doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
-`stacked_area`, and `percent_stacked_area`. Kind names are case-sensitive.
+`stacked_area`, `percent_stacked_area`, and `radar`. Kind names are case-sensitive.
 The lines of `stacked_line` add the values of the series before them, negative values
 included, and those of `percent_stacked_line` add their shares of the category.
+A `radar` chart places the categories about a centre, clockwise from the top, and
+measures the values from there. Its gridlines join the categories, the line of a series
+returns to its first value unless the series is shorter than the categories, and the
+labels of the categories, of which each has at most a quarter of the width of the plot,
+stand outside. Its axes have no titles.
+
+```mote
+#chart(kind = "radar", data = {
+  categories = {"Speed", "Strength", "Balance", "Skill"},
+  series = {{name = "2025", values = {3, 5, 4, 2}}, {name = "2026", values = {4, 4, 5, 3}}}
+})
+```
+
 An omitted kind remains absent in the evaluated model and selects `column` when
 resolved for output. Data interpretation is separate from argument normalization.
 

@@ -107,6 +107,17 @@ pub(crate) fn warnings(
             }
         }
     }
+    if crate::properties::text(attributes, "kind") == "radar" {
+        for name in ["category", "value"] {
+            let axis = crate::properties::object(attributes, "axis")
+                .and_then(|axis| crate::properties::object(axis, name));
+            if axis.is_some_and(|axis| axis.contains_key("title") || axis.contains_key("name")) {
+                warnings.insert(format!(
+                    "{path}.axis.{name}.title has no effect on radar charts"
+                ));
+            }
+        }
+    }
     if native {
         kind_limits(attributes, path, warnings);
     }
