@@ -123,7 +123,8 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
 #shape(kind = "circular_arrow", position = { x = pt(10), y = pt(200), width = pt(60), height = pt(60) }, angles = { start = 90, end = 300 })
 #shape(kind = "donut", position = { x = pt(320), y = pt(10), width = pt(60), height = pt(40) }, thickness = pt(10))
 #shape(kind = "frame", position = { x = pt(320), y = pt(100), width = pt(60), height = pt(40) }, thickness = pt(100))
-#shape(kind = "cube", position = { x = pt(320), y = pt(200), width = pt(60), height = pt(60) })"##,
+#shape(kind = "cube", position = { x = pt(320), y = pt(200), width = pt(60), height = pt(60) })
+#shape(kind = "circular_arrow", position = { x = pt(100), y = pt(200), width = pt(80), height = pt(60) }, thickness = pt(6), head = { width = pt(15), angle = "6deg" })"##,
     );
     let guide = |name: &str, value: i64| format!("<a:gd name=\"{name}\" fmla=\"val {value}\"/>");
     assert_eq!(
@@ -160,6 +161,15 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
             // A thickness is at most half the shorter side.
             format!("prst=\"frame\"><a:avLst>{}</a:avLst>", guide("adj1", 50000)),
             "prst=\"cube\"><a:avLst/>".to_owned(),
+            // The preset holds half the width of the head.
+            format!(
+                "prst=\"circularArrow\"><a:avLst>{}{}{}{}{}</a:avLst>",
+                guide("adj1", 10000),
+                guide("adj2", 360000),
+                guide("adj3", 20457681),
+                guide("adj4", 10800000),
+                guide("adj5", 12500)
+            ),
         ]
     );
     assert_eq!(planned(&document).warnings, Vec::<String>::new());
@@ -171,6 +181,21 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
             .iter()
             .any(|point| (point[0] - 150.0).abs() < 1e-6 && (point[1] - 250.0).abs() < 1e-6)
     );
+}
+
+#[test]
+fn the_head_of_an_arrow_has_a_width_and_an_angle() {
+    let refusal = |head: &str| {
+        let source = format!(
+            "#shape(kind = \"circular_arrow\", position = {{ width = pt(60), height = pt(60) }}, head = {head})"
+        );
+        mote::compile(&source).unwrap_err().message
+    };
+    assert_eq!(
+        refusal("{ angle = \"wide\" }"),
+        "head.angle must be a number of degrees"
+    );
+    assert_eq!(refusal("{ angle = -1 }"), "head.angle must not be negative");
 }
 
 #[test]
@@ -212,7 +237,7 @@ fn an_adjusting_argument_warns_on_a_kind_that_it_does_not_adjust() {
             "page[0].content[0].shape.angles.middle is retained without a presentation output effect",
             "page[0].content[0].shape.corner_radius has an effect only on a round_rect shape",
             "page[0].content[0].shape.tail has an effect only on a rect_callout, round_rect_callout or ellipse_callout shape",
-            "page[0].content[0].shape.thickness has an effect only on a block_arc, donut or frame shape",
+            "page[0].content[0].shape.thickness has an effect only on a block_arc, circular_arrow, donut or frame shape",
         ]
     );
     let error = mote::compile("#shape(kind = \"pie\", position = { width = pt(60), height = pt(60) }, angles = { start = \"north\" })").unwrap_err();

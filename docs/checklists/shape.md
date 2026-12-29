@@ -46,8 +46,11 @@ property has no implied Mote argument or output support.
   sector of a pie, the curve of an arc, the band of a block_arc, and the run of a circular_arrow to
   its head; a warning on another kind.
 - [x] `thickness`: nonnegative length, at most half the shorter side; the ring
-  of a donut, the band of a frame and the arc of a block_arc; a warning on
-  another kind.
+  of a donut, the band of a frame and the arc of a block_arc or a circular_arrow; a
+  warning on another kind.
+- [x] `head`: `width`, a length, and `angle`, degrees; the head of a circular_arrow; a
+  warning on another kind. PowerPoint's export of thin and thick arrows agrees with
+  native output.
 - [x] `outline`: the path notation of SVG with the commands M, L, H, V, Q, C and Z
   in capitals, whose coordinates are shares of the frame. DOCX and PPTX write a
   `custGeom` with one path, the whole frame as its text rectangle, and a

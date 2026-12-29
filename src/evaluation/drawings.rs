@@ -27,6 +27,7 @@ pub(super) fn normalize(
         }
         "tail" if kind == ElementKind::Shape => attributes::normalize_length_map(value, span, name),
         "angles" if kind == ElementKind::Shape => angles(value, span),
+        "head" if kind == ElementKind::Shape => head(value, span),
         "outline" if kind == ElementKind::Shape => outline(value, span, "shape"),
         "arrow" if kind == ElementKind::Line => arrows(value, span),
         "cap" if kind == ElementKind::Line => {
@@ -247,21 +248,38 @@ fn point(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
     corner(&mut fields, span)?;
     Ok(Value::Object(fields))
 }
+fn degrees(value: &Value, span: Span, name: &str) -> Result<f64, Diagnostic> {
+    let text = value.to_text();
+    let number = text.trim().trim_end_matches("deg").trim().parse::<f64>();
+    number
+        .ok()
+        .filter(|degrees| degrees.is_finite())
+        .ok_or_else(|| Diagnostic::new(span, format!("{name} must be a number of degrees")))
+}
+/// The head of an arrow that runs about a centre: its width across the arc, and
+/// the angle from the end of the arc to its point.
+fn head(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let mut fields = require_object(value, span, "head")?;
+    if let Some(width) = fields.remove("width") {
+        fields.insert(
+            "width".into(),
+            normalize_measure(width, span, "head.width")?,
+        );
+    }
+    if let Some(angle) = fields.remove("angle") {
+        let angle = degrees(&angle, span, "head.angle")?;
+        if angle < 0.0 {
+            return Err(Diagnostic::new(span, "head.angle must not be negative"));
+        }
+        fields.insert("angle".into(), Value::Number(angle));
+    }
+    Ok(Value::Object(fields))
+}
 fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, "angles")?;
     for name in ["start", "end", "from", "to"] {
         if let Some(value) = fields.remove(name) {
-            let degrees = value
-                .to_text()
-                .trim()
-                .trim_end_matches("deg")
-                .trim()
-                .parse::<f64>()
-                .ok()
-                .filter(|degrees| degrees.is_finite())
-                .ok_or_else(|| {
-                    Diagnostic::new(span, format!("angles.{name} must be a number of degrees"))
-                })?;
+            let degrees = degrees(&value, span, &format!("angles.{name}"))?;
             fields.insert(name.into(), Value::Number(degrees));
         }
     }

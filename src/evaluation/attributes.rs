@@ -265,9 +265,8 @@ fn validate_named_argument(
                 "kind" | "outline" | "alignment" | "vertical_alignment" | "wrap" => {
                     Some(ArgumentType::String)
                 }
-                "position" | "border" | "margin" | "text" | "shadow" | "tail" | "angles" => {
-                    Some(ArgumentType::Object)
-                }
+                "position" | "border" | "margin" | "text" | "shadow" | "tail" | "angles"
+                | "head" => Some(ArgumentType::Object),
                 "fill" => Some(ArgumentType::ColorOrObject),
                 "corner_radius" | "thickness" => Some(ArgumentType::Length),
                 "flip_horizontal" | "flip_vertical" => Some(ArgumentType::Boolean),

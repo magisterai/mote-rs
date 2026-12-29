@@ -60,7 +60,7 @@ one drawing.
 - Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`
   and `lightning_bolt`.
 
-Three arguments adjust particular kinds, and warn on any other kind.
+Four arguments adjust particular kinds, and warn on any other kind.
 
 - The `tail` argument, `{ x, y }`, is the point at which the tail of a callout
   ends, measured as the `x` and `y` of the position are.
@@ -69,7 +69,10 @@ Three arguments adjust particular kinds, and warn on any other kind.
   curve, a `block_arc` the band so bounded, and a `circular_arrow` runs from `start` to its head at
   `end`. In a source with Lua, write `{ from, to }`, because Lua reserves `end`.
 - The `thickness` argument is a length: the width of the ring of a `donut`, of
-  the band of a `frame`, or of the arc of a `block_arc`.
+  the band of a `frame`, or of the arc of a `block_arc` or a `circular_arrow`.
+- The `head` argument, `{ width, angle }`, is the head of a `circular_arrow`: its
+  width across the arc, and the degrees from the `end` to its point, as in
+  `thickness = pt(6), head = { width = pt(14), angle = 6 }`.
 
 ```mote
 #document(body = false, page = { size = "16:9" })

@@ -74,16 +74,21 @@ const ADJUSTMENTS: &[(&str, &str, &[&str])] = &[
     ("block_arc", "angles", &["adj1", "adj2"]),
     ("block_arc", "thickness", &["adj3"]),
     ("circular_arrow", "angles", &["adj4", "adj3"]),
+    ("circular_arrow", "thickness", &["adj1"]),
+    ("circular_arrow", "head", &["adj5", "adj2"]),
     ("donut", "thickness", &["adj"]),
     ("frame", "thickness", &["adj1"]),
 ];
 
 /// The arguments of a shape that adjust its preset.
-pub(crate) const ADJUSTING: [&str; 4] = ["corner_radius", "tail", "angles", "thickness"];
+pub(crate) const ADJUSTING: [&str; 5] = ["corner_radius", "tail", "angles", "thickness", "head"];
 
 /// The fields of the adjusting arguments that are tables.
-pub(crate) const ADJUSTING_FIELDS: [(&str, &[&str]); 2] =
-    [("tail", &["x", "y"]), ("angles", &["start", "end"])];
+pub(crate) const ADJUSTING_FIELDS: [(&str, &[&str]); 3] = [
+    ("tail", &["x", "y"]),
+    ("angles", &["start", "end"]),
+    ("head", &["width", "angle"]),
+];
 
 /// Returns a warning for each adjusting argument that a shape states and that
 /// has no effect on its kind.
@@ -181,6 +186,12 @@ pub(crate) fn adjustments(attributes: &Properties, size: [i64; 2]) -> Vec<(&'sta
     let kind = text(attributes, "kind");
     let length = super::length_in_drawing_units;
     let position = object(attributes, "position");
+    let share = |length: i64| {
+        let shorter = size[0].min(size[1]).max(1);
+        (length as f64 * 100000.0 / shorter as f64)
+            .round()
+            .clamp(0.0, 50000.0) as i64
+    };
     let mut stated: Vec<(&str, i64)> = Vec::new();
     for (_, argument, guides) in ADJUSTMENTS.iter().filter(|(owner, ..)| *owner == kind) {
         let fields = object(attributes, argument);
@@ -201,17 +212,19 @@ pub(crate) fn adjustments(attributes: &Properties, size: [i64; 2]) -> Vec<(&'sta
                 let degrees = number(fields?, name)?.rem_euclid(360.0);
                 Some(((degrees * 60000.0).round() as i64).min(21599999))
             }),
+            // The preset holds half the width of a head, as a share of the shorter
+            // side, and the angle from the end of the arc to the point.
+            "head" => [
+                fields
+                    .and_then(|fields| length(fields.get("width")))
+                    .map(|width| share(width) / 2),
+                fields
+                    .and_then(|fields| number(fields, "angle"))
+                    .map(|degrees| (degrees * 60000.0).round() as i64),
+            ],
             // A corner radius or a thickness is a share of the shorter side,
             // in hundred thousandths and at most a half.
-            _ => [
-                length(attributes.get(*argument)).map(|length| {
-                    let shorter = size[0].min(size[1]).max(1);
-                    (length as f64 * 100000.0 / shorter as f64)
-                        .round()
-                        .clamp(0.0, 50000.0) as i64
-                }),
-                None,
-            ],
+            _ => [length(attributes.get(*argument)).map(share), None],
         };
         stated.extend(
             guides

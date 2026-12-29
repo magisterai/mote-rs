@@ -59,7 +59,7 @@ or number and becomes text.
 | Braces | `left_brace`, `right_brace` |
 | Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
 
-Four arguments adjust the preset of a kind. On a shape of another kind each is
+Five arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.
 
 `corner_radius` is a nonnegative length: the radius of each corner of a
@@ -92,7 +92,13 @@ wins over its alias.
 
 `thickness` is a nonnegative length, at most half the shorter side of the
 shape: the width of the ring of a `donut`, of the band of a `frame`, or of the
-arc of a `block_arc`.
+arc of a `block_arc` or a `circular_arrow`.
+
+`head` is a table that describes the head of a `circular_arrow`: `width`, the length of
+the head across the arc, at most half the shorter side of the shape, and `angle`, the
+number of degrees from the `end` of the arc to the point of the head, which may be text
+with a `deg` suffix. A field that is omitted keeps the default of the preset, whose head
+is a quarter of the shorter side wide. An arc is at most as thick as its head is wide.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(1), width = inch(2), height = inch(1)},
