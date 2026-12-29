@@ -175,6 +175,7 @@ fn plan_filled(
         source_name,
     )?;
     let mut warnings = match &parts {
+        _ if measurer.memory.is_silent => Default::default(),
         Some(parts) => support::warnings(&pages::text_of(document, parts)),
         None => support::warnings(document),
     };

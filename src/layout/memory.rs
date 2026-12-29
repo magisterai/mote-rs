@@ -18,6 +18,8 @@ pub struct LayoutMemory {
     /// The pages that the last layout found, with which the next begins. They seldom change.
     pub(crate) contents: contents::Pages,
     pub(super) found: Found,
+    /// Whether nobody reads what a layout warns of, which then is not gathered.
+    pub(crate) is_silent: bool,
     blocks: Kept<KeptBlocks>,
     intrinsics: Kept<Intrinsic>,
 }
@@ -30,10 +32,12 @@ pub(super) struct KeptBlocks {
 }
 
 impl LayoutMemory {
-    /// A memory for another layout of the same document, which shares its pictures.
+    /// A memory for another layout of the same document, which shares its pictures and leaves what
+    /// there is to warn of to the first.
     pub fn beside(&self) -> Self {
         Self {
             images: self.images.clone(),
+            is_silent: true,
             ..Self::default()
         }
     }
