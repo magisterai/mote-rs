@@ -79,6 +79,9 @@ a warning, as does a <code>values</code> or <code>categories</code> member that 
 only the first series. A <code>radar</code> chart sets three or more categories about a centre
 and joins the values of each series. A <code>scatter</code> chart takes no categories; each series
 has its places beside its values: <code>{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }</code>.</p>
+<p>A series of a column, line or area chart may state <code>kind = "line"</code>, to run as a line
+over the columns, and <code>axis = "secondary"</code>, to have a value axis of its own at the right:
+<code>{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }</code>.</p>
 <h2 id="size">Size<a class="anchor" href="#size" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The default size is 6 by 3.5 inches. A chart wider than the text column of a
 document is reduced to fit, with its proportions kept. The <code>width</code> and <code>height</code>
@@ -161,8 +164,8 @@ warning. A shorter label, a wider chart or a smaller <code>text.size</code> avoi
 </ul>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>Bubble, stock, combination and 3D charts are not available, nor
-are secondary axes, trendlines, error bars or colors for individual points.</li>
+<li>Bubble, stock and 3D charts are not available, nor
+are trendlines, error bars or colors for individual points.</li>
 <li>An area chart shows no data labels in PDF and PNG output.</li>
 <li>In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
 a header or footer is omitted, each with a warning.</li>
@@ -223,6 +226,10 @@ The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
 only the first series. A `radar` chart sets three or more categories about a centre
 and joins the values of each series. A `scatter` chart takes no categories; each series
 has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }`.
+
+A series of a column, line or area chart may state `kind = "line"`, to run as a line
+over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
+`{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
 
 ## Size
 
@@ -313,8 +320,8 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Bubble, stock, combination and 3D charts are not available, nor
-  are secondary axes, trendlines, error bars or colors for individual points.
+- Bubble, stock and 3D charts are not available, nor
+  are trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
   a header or footer is omitted, each with a warning.

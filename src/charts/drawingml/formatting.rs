@@ -173,6 +173,12 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
     } else {
         ("between", "nextTo")
     };
+    // Office measures every series by the axis that remains where another is deleted.
+    let is_measured_twice = chart.series.iter().any(|series| series.is_secondary);
+    let (is_deleted, value_position) = match (chart.value_visible, is_measured_twice) {
+        (false, true) => (false, "none"),
+        (is_visible, _) => (!is_visible, value_position),
+    };
     // The schema places the maximum before the minimum.
     let range: String = [("max", chart.value_maximum), ("min", chart.value_minimum)]
         .into_iter()
@@ -182,8 +188,17 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
         .value_step
         .map(|step| format!(r#"<c:majorUnit val="{step}"/>"#))
         .unwrap_or_default();
-    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{value_position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="{crossing}"/>{major_unit}</c:valAx>"#, u8::from(!chart.value_visible), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
+    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{value_position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="{crossing}"/>{major_unit}</c:valAx>"#, u8::from(is_deleted), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
     Ok(output)
+}
+/// The second value axis at the right, and the categories that belong to it, which are
+/// not shown again.
+pub(super) fn secondary_axes(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let [category, value] = options.axes(true);
+    let labels = label_text(chart, &options.axis_label_color)?;
+    Ok(format!(
+        r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="r"/><c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx><c:catAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>"#
+    ))
 }
 fn gridlines(gridlines: &Gridlines) -> Result<String, Error> {
     let width = if gridlines.width > 0 {

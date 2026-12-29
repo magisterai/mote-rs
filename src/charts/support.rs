@@ -39,6 +39,7 @@ pub(crate) fn warnings(
     ];
     if let Some(data) = crate::properties::object(attributes, "data") {
         warnings.extend(crate::charts::data_warnings(data, path));
+        warnings.extend(crate::charts::mixture_warnings(attributes, path));
     }
     if flattened {
         warnings.insert(format!(

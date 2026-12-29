@@ -40,6 +40,10 @@ only the first series. A `radar` chart sets three or more categories about a cen
 and joins the values of each series. A `scatter` chart takes no categories; each series
 has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }`.
 
+A series of a column, line or area chart may state `kind = "line"`, to run as a line
+over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
+`{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
+
 ## Size
 
 The default size is 6 by 3.5 inches. A chart wider than the text column of a
@@ -129,8 +133,8 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Bubble, stock, combination and 3D charts are not available, nor
-  are secondary axes, trendlines, error bars or colors for individual points.
+- Bubble, stock and 3D charts are not available, nor
+  are trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
   a header or footer is omitted, each with a warning.

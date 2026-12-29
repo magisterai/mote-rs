@@ -1,5 +1,9 @@
 //! Line and area marks use the same axes, category centers and signed scales.
-use super::{Chart, ChartPlanner, LayoutError, geometry::ChartLayout, scale::Scale};
+use super::{
+    Chart, ChartPlanner, LayoutError,
+    geometry::{ChartLayout, Rectangle},
+    scale::Scale,
+};
 
 impl ChartPlanner<'_, '_> {
     pub(super) fn line_chart(
@@ -10,6 +14,16 @@ impl ChartPlanner<'_, '_> {
         let scale =
             Scale::for_chart(chart, layout.plot.width, layout.plot.height, false).validate()?;
         let foreground = self.axes(chart, layout, scale, false)?;
+        self.line_marks(chart, layout.plot, scale)?;
+        self.page.operations.extend(foreground);
+        Ok(())
+    }
+    pub(super) fn line_marks(
+        &mut self,
+        chart: &Chart,
+        plot: Rectangle,
+        scale: Scale,
+    ) -> Result<(), LayoutError> {
         let count = chart.categories.len();
         let mut series_points = Vec::new();
         let mut labels = Vec::new();
@@ -18,9 +32,9 @@ impl ChartPlanner<'_, '_> {
                 let points: Vec<_> = (0..count.min(series.values.len()))
                     .map(|index| {
                         [
-                            layout.plot.category_center(count, index),
-                            layout.plot.top
-                                + layout.plot.height
+                            plot.category_center(count, index),
+                            plot.top
+                                + plot.height
                                     * (1.0
                                         - scale.ratio(super::line_level(
                                             chart,
@@ -32,11 +46,7 @@ impl ChartPlanner<'_, '_> {
                     .collect();
                 let color = chart.color(series_index);
                 let visible_parts = if scale.clips {
-                    super::clipping::clip_line(
-                        &points,
-                        layout.plot.top,
-                        layout.plot.top + layout.plot.height,
-                    )
+                    super::clipping::clip_line(&points, plot.top, plot.top + plot.height)
                 } else {
                     vec![points.clone()]
                 };
@@ -59,9 +69,7 @@ impl ChartPlanner<'_, '_> {
                 series_points.push(points);
             }
         }
-        self.place_line_labels(&labels, &series_points, layout.plot, chart.label_size)?;
-        self.page.operations.extend(foreground);
-        Ok(())
+        self.place_line_labels(&labels, &series_points, plot, chart.label_size)
     }
     pub(super) fn area_chart(
         &mut self,
@@ -71,6 +79,11 @@ impl ChartPlanner<'_, '_> {
         let scale =
             Scale::for_chart(chart, layout.plot.width, layout.plot.height, false).validate()?;
         let foreground = self.axes(chart, layout, scale, false)?;
+        self.area_marks(chart, layout.plot, scale);
+        self.page.operations.extend(foreground);
+        Ok(())
+    }
+    pub(super) fn area_marks(&mut self, chart: &Chart, plot: Rectangle, scale: Scale) {
         let count = chart.categories.len();
         if count > 1 {
             let stacked = chart.kind.contains("stacked");
@@ -98,28 +111,22 @@ impl ChartPlanner<'_, '_> {
                             positive[index] += value;
                         }
                     }
-                    let left = layout.plot.category_center(count, index);
+                    let left = plot.category_center(count, index);
                     upper.push([
                         left,
-                        layout.plot.top + layout.plot.height * (1.0 - scale.ratio(base + value)),
+                        plot.top + plot.height * (1.0 - scale.ratio(base + value)),
                     ]);
                     lower.push([
                         left,
-                        layout.plot.top + layout.plot.height * (1.0 - scale.base_ratio(base)),
+                        plot.top + plot.height * (1.0 - scale.base_ratio(base)),
                     ]);
                 }
                 upper.extend(lower.into_iter().rev());
                 if scale.clips {
-                    upper = super::clipping::clip_outline(
-                        upper,
-                        layout.plot.top,
-                        layout.plot.top + layout.plot.height,
-                    );
+                    upper = super::clipping::clip_outline(upper, plot.top, plot.top + plot.height);
                 }
                 self.path(upper, true, Some(chart.color(series_index)), None);
             }
         }
-        self.page.operations.extend(foreground);
-        Ok(())
     }
 }

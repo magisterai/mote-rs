@@ -7,6 +7,7 @@ mod curves;
 mod geometry;
 mod legend;
 mod line_labels;
+mod mixed;
 mod paths;
 mod pie;
 mod radar;
@@ -198,6 +199,7 @@ fn plan_chart(
         planner.area(layout.plot, &area.fill, &area.border);
     }
     match chart.kind.as_str() {
+        _ if chart.is_mixed() => planner.mixed_chart(chart, &layout)?,
         "scatter" => planner.scatter_chart(chart, &layout)?,
         "radar" => planner.radar_chart(chart, &layout)?,
         _ if chart.is_line() => planner.line_chart(chart, &layout)?,

@@ -1,6 +1,7 @@
 use super::{boolean, color, drawing_units, text, text_or};
 use crate::model::{Properties, Value};
 
+#[derive(Clone)]
 pub(crate) struct Legend {
     pub enabled: bool,
     pub position: String,
@@ -44,7 +45,7 @@ impl Legend {
         }
     }
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Border {
     pub enabled: bool,
     pub color: String,
@@ -74,6 +75,7 @@ impl Border {
         }
     }
 }
+#[derive(Clone)]
 pub(crate) struct ShapeProperties {
     pub fill: String,
     pub border: Border,
@@ -90,6 +92,7 @@ impl ShapeProperties {
         }
     }
 }
+#[derive(Clone)]
 pub(crate) struct Gridlines {
     pub major: bool,
     pub minor: bool,
@@ -120,7 +123,7 @@ impl Gridlines {
         gridlines
     }
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct DataLabels {
     pub enabled: bool,
     pub position: String,

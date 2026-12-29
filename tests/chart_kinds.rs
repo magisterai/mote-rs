@@ -301,3 +301,90 @@ fn the_workbook_of_a_scatter_chart_holds_the_places_before_the_values() {
     assert_eq!(markup.matches("<c:valAx>").count(), 2);
     assert!(!markup.contains("<c:catAx>") && !markup.contains("dLblPos"));
 }
+
+/// A chart of columns with two further series, of which the last has the members stated.
+fn mixed(kind: &str, members: &str) -> String {
+    format!(
+        "kind = \"{kind}\", data = {{ categories = {{ \"A\", \"B\" }}, series = {{ {{ name = \"One\", values = {{ 30, 60 }} }}, {{ name = \"Two\", values = {{ 20, 40 }} }}, {{ name = \"Three\", values = {{ 1, 2 }}, {members} }} }} }}"
+    )
+}
+
+#[test]
+fn a_series_may_be_a_line_on_an_axis_of_its_own() {
+    let both = drawn(&mixed("column", "kind = \"line\", axis = \"secondary\""));
+    let shared = drawn(&mixed("column", "kind = \"line\""));
+    // The second axis ends at 2.5 and the first one at 70.
+    assert!(
+        both.texts.contains(&"2.5".into()) && both.texts.contains(&"70".into()),
+        "{:?}",
+        both.texts
+    );
+    assert!(!shared.texts.contains(&"2.5".into()));
+    let rise = |drawn: &Drawn| {
+        let lines = drawn.lines();
+        assert_eq!(lines.len(), 1);
+        lines[0][0][1] - lines[0][1][1]
+    };
+    assert!(rise(&both) > 20.0 * rise(&shared).max(1.0));
+    assert_eq!(both.warnings, Vec::<String>::new());
+}
+
+#[test]
+fn a_mixed_chart_holds_each_kind_with_its_axes_and_the_number_of_its_series() {
+    let markup = markup(&mixed(
+        "stacked_column",
+        "kind = \"line\", axis = \"secondary\"",
+    ));
+    let (bars, lines) = markup.split_once("</c:barChart>").unwrap();
+    assert_eq!(bars.matches("<c:ser>").count(), 2);
+    assert!(lines.starts_with("<c:lineChart><c:grouping val=\"standard\"/>"));
+    assert!(lines.contains("<c:idx val=\"2\"/><c:order val=\"2\"/>"));
+    assert!(lines.contains("Sheet1!$D$2:$D$3"));
+    assert_eq!(markup.matches("<c:valAx>").count(), 2);
+    assert_eq!(markup.matches("<c:crosses val=\"max\"/>").count(), 1);
+}
+
+#[test]
+fn a_hidden_first_axis_keeps_its_scale_beside_the_second() {
+    let hidden = "axis = { value = { visible = false } }";
+    let markup = markup(&format!(
+        "{}, {hidden}",
+        mixed("column", "axis = \"secondary\"")
+    ));
+    // The categories of the second axis are those deleted.
+    assert_eq!(markup.matches("<c:delete val=\"1\"/>").count(), 1);
+    assert!(markup.contains("<c:tickLblPos val=\"none\"/>"));
+}
+
+#[test]
+fn a_line_is_not_measured_by_shares() {
+    let document = chart(&mixed("percent_stacked_column", "kind = \"line\""));
+    let error = mote::docx::emit(&document).unwrap_err();
+    assert!(
+        error.to_string().contains("requires axis = \"secondary\""),
+        "{error}"
+    );
+    let document = chart(&mixed(
+        "percent_stacked_column",
+        "kind = \"line\", axis = \"secondary\"",
+    ));
+    assert!(mote::docx::emit(&document).is_ok());
+}
+
+#[test]
+fn a_kind_or_an_axis_without_effect_is_reported() {
+    let warnings = drawn(&mixed("bar", "axis = \"secondary\"")).warnings;
+    assert!(
+        warnings
+            .iter()
+            .any(|warning| warning.contains("entry 3 axis has no effect on bar charts")),
+        "{warnings:?}"
+    );
+    let warnings = drawn(&mixed("column", "kind = \"area\"")).warnings;
+    assert!(
+        warnings
+            .iter()
+            .any(|warning| warning.contains("entry 3 kind has no effect unless it is \"line\"")),
+        "{warnings:?}"
+    );
+}

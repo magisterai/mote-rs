@@ -62,29 +62,42 @@ impl ChartMeasurement<'_, '_> {
         let value_extra = if super::circular(chart) || super::radar(chart) || !chart.value_visible {
             0.0
         } else {
-            let scale = Scale::for_chart(chart, 0.0, 0.0, false).validate()?;
-            let percent = chart.kind.contains("percent_stacked");
-            let unit = scale.label_unit();
-            let mut width = self
-                .text_width(&axis_label(scale.minimum, unit, percent), chart.label_size)?
-                .max(self.text_width(&axis_label(scale.maximum, unit, percent), chart.label_size)?);
-            // The ticks of a stated range or step may have more digits than its ends.
-            if chart.value_minimum.is_some() || chart.value_step.is_some() || chart.is_scatter() {
-                let intervals = ((scale.maximum - scale.minimum) / scale.step).floor() as usize;
-                for index in 1..=intervals.min(100) {
-                    let tick = scale.minimum + index as f64 * scale.step;
-                    width = width
-                        .max(self.text_width(&axis_label(tick, unit, percent), chart.label_size)?);
-                }
-            }
-            // Office keeps less space for labels of one digit than for two.
-            width - self.text_width("80", chart.label_size)?
+            self.value_label_extra(&chart.of_axis(false), false)?
         };
         let mut layout = resolve(bounds, chart, category_width, legend_width, value_extra);
+        let secondary = chart.of_axis(true);
+        if !secondary.series.is_empty() {
+            let reserve = value_reserve(chart, self.value_label_extra(&secondary, true)?);
+            layout.plot.width = (layout.plot.width - reserve + RIGHT_MARGIN).max(1.0);
+        }
         self.arrange_categories(chart, &mut layout)?;
         self.arrange_places(chart, &mut layout)?;
         self.arrange_legend(chart, &mut layout)?;
         Ok(layout)
+    }
+    /// The width of the labels of a value axis beyond that of two digits.
+    fn value_label_extra(&mut self, chart: &Chart, is_secondary: bool) -> Result<f64, LayoutError> {
+        let scale = Scale::for_chart(chart, 0.0, 0.0, false).validate()?;
+        let percent = chart.kind.contains("percent_stacked");
+        let unit = scale.label_unit();
+        let mut width = self
+            .text_width(&axis_label(scale.minimum, unit, percent), chart.label_size)?
+            .max(self.text_width(&axis_label(scale.maximum, unit, percent), chart.label_size)?);
+        // The ticks of a stated range or step may have more digits than its ends.
+        if chart.value_minimum.is_some()
+            || chart.value_step.is_some()
+            || chart.is_scatter()
+            || is_secondary
+        {
+            let intervals = ((scale.maximum - scale.minimum) / scale.step).floor() as usize;
+            for index in 1..=intervals.min(100) {
+                let tick = scale.minimum + index as f64 * scale.step;
+                width =
+                    width.max(self.text_width(&axis_label(tick, unit, percent), chart.label_size)?);
+            }
+        }
+        // Office keeps less space for labels of one digit than for two.
+        Ok(width - self.text_width("80", chart.label_size)?)
     }
 }
 fn resolve(
@@ -162,9 +175,7 @@ fn resolve(
         (0.0, 0.0, 10.0)
     } else {
         (
-            26.5 * label_scale
-                + chart.small_label_shift(5.5)
-                + value_extra
+            value_reserve(chart, value_extra)
                 + if chart.value_title.is_empty() {
                     0.0
                 } else {
@@ -174,7 +185,7 @@ fn resolve(
                         chart.value_title_style.axis_title_size(),
                     )
                 },
-            11.0,
+            RIGHT_MARGIN,
             25.5 * label_scale
                 + if chart.category_title.is_empty() {
                     0.0
@@ -291,6 +302,11 @@ const BOTTOM_TITLE_RESERVE: f64 = 1.21;
 /// The points by which the middle of a chart title rises for each point of size
 /// below 18.
 const CHART_TITLE_MIDDLE: f64 = 0.665;
+/// The space between the edge of the chart and a plot whose value labels stand between.
+fn value_reserve(chart: &Chart, extra: f64) -> f64 {
+    26.5 * chart.label_scale() + chart.small_label_shift(5.5) + extra
+}
+const RIGHT_MARGIN: f64 = 11.0;
 const TITLE_TOP: f64 = 5.1;
 const TITLE_GAP: f64 = 8.8;
 const UNTITLED_TOP: f64 = 12.0;

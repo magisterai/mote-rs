@@ -590,18 +590,22 @@
     },
     {
       "example": "charts/4",
-      "model": "chart-title-object"
+      "model": "charts-mixed"
     },
     {
       "example": "charts/5",
-      "model": "charts-hidden-axis"
+      "model": "chart-title-object"
     },
     {
       "example": "charts/6",
-      "model": "charts-2"
+      "model": "charts-hidden-axis"
     },
     {
       "example": "charts/7",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/8",
       "model": "charts-3"
     },
     {
@@ -15107,6 +15111,88 @@
                   ]
                 },
                 "kind": "scatter"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "charts-mixed": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "North",
+                "South"
+              ],
+              "series": [
+                {
+                  "name": "Sales",
+                  "values": [
+                    30.0,
+                    52.0
+                  ]
+                },
+                {
+                  "axis": "secondary",
+                  "kind": "line",
+                  "name": "Share",
+                  "values": [
+                    12.5,
+                    14.0
+                  ]
+                }
+              ]
+            },
+            "kind": "column"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "North",
+                    "South"
+                  ],
+                  "series": [
+                    {
+                      "name": "Sales",
+                      "values": [
+                        30.0,
+                        52.0
+                      ]
+                    },
+                    {
+                      "axis": "secondary",
+                      "kind": "line",
+                      "name": "Share",
+                      "values": [
+                        12.5,
+                        14.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "column"
               },
               "category": "block",
               "kind": "chart"

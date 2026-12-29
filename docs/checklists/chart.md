@@ -184,6 +184,14 @@ radius beyond their points, as in Office. The filled style and the style without
 have no kind, and a value below a stated minimum is drawn at the centre, which is not
 compared with Office.
 
+- [x] `data.series` entries `kind`: line, and `axis`: secondary, in column, line and area
+  charts and their stacked forms; a warning elsewhere. Editable output writes one chart
+  for each kind and axis. A hidden first axis beside a second one is written with no
+  labels instead of `delete`, since Office measures all series by the axis that remains.
+  The plot, both scales and the legend lie within a point of the exports of PowerPoint and
+  Word for labels of 9 points, except that the step of the second axis may differ where
+  its height lies near a limit ([tests](../../tests/chart_kinds.rs)).
+- [ ] The title, the range and the visibility of the second axis have no argument.
 - [x] `data.series` entry `x`: the places of the points of a scatter chart, written as
   `xVal` and in a column of the workbook before the values.
 - [ ] The range and the step of the horizontal axis of a scatter chart, and lines that join
@@ -193,9 +201,9 @@ A scatter chart is written with points alone. The ranges and steps of both its a
 plot, its legend and its data labels lie within a point and a half of the exports of
 PowerPoint for labels of 9 points ([tests](../../tests/chart_kinds.rs)).
 
-Unsupported standard families remain in the linked inventories: 3D and combination
-charts, bubble/stock/surface charts, chart drawings, arbitrary formulas
-and external data, trendlines, error bars, secondary/date axes, per-point overrides,
+Unsupported standard families remain in the linked inventories: 3D charts, other
+combinations of charts, bubble/stock/surface charts, chart drawings, arbitrary formulas
+and external data, trendlines, error bars, date axes, per-point overrides,
 manual layouts, legend-entry overrides, rich label formatting, modern extended
 chart families and Microsoft chart styling extensions. No new authoring names are
 assigned to those properties here.

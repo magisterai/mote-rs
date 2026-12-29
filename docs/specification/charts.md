@@ -62,6 +62,21 @@ label stands to the right of its point unless its position is another of `left`,
 }}, axis = {category = {title = "Height"}, value = {title = "Weight"}})
 ```
 
+A series of a column, line or area chart, stacked or not, may state `kind = "line"`,
+which draws it as a line over the others, and `axis = "secondary"`, which measures it by
+a second value axis at the right of the plot. The lines do not take part in the stacking
+of the others. The range of the second axis is automatic, and the arguments of
+`axis.value` belong to the first; where every series is on the second axis, the chart
+has that axis alone at its usual place. The first axis of a percentage-stacked chart
+measures shares, so that a line there without the second axis is an error of output.
+
+```mote
+#chart(kind = "column", data = {categories = {"North", "South"}, series = {
+  {name = "Sales", values = {30, 52}},
+  {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
+}})
+```
+
 An omitted kind remains absent in the evaluated model and selects `column` when
 resolved for output. Data interpretation is separate from argument normalization.
 

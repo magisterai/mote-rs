@@ -211,6 +211,13 @@ fn measured_length(chart: &Chart, length: f64) -> f64 {
 /// chart-axis-floor probe shows for series stacked on a first series far from
 /// zero.
 fn plotted_range(chart: &Chart, stacked: bool) -> (f64, f64) {
+    if chart.is_mixed() {
+        let ranges = chart.kinds().into_iter();
+        return ranges
+            .map(|part| plotted_range(&part, part.kind.contains("stacked")))
+            .reduce(|first, second| (first.0.min(second.0), first.1.max(second.1)))
+            .unwrap_or_default();
+    }
     let mut lowest = f64::INFINITY;
     let mut highest = f64::NEG_INFINITY;
     let mut include = |value: f64| {

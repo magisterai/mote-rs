@@ -4,6 +4,8 @@ mod data;
 pub(crate) use data::validate_document;
 pub(crate) use data::warnings as data_warnings;
 pub(crate) mod drawingml;
+mod mixed;
+pub(crate) use mixed::warnings as mixture_warnings;
 pub(crate) mod support;
 pub(crate) mod workbook;
 
@@ -56,13 +58,19 @@ impl From<zip::result::ZipError> for Error {
     }
 }
 
+#[derive(Clone, Default)]
 pub(crate) struct Series {
+    /// The place of the series among those of the chart.
+    pub index: usize,
     pub name: String,
     pub values: Vec<f64>,
     /// The places along the horizontal axis of a scatter chart.
     pub places: Vec<f64>,
+    /// Whether the series is a line in a chart of another kind.
+    pub is_line: bool,
+    pub is_secondary: bool,
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct TitleStyle {
     pub size: Option<f64>,
     pub bold: Option<bool>,
@@ -85,6 +93,7 @@ impl TitleStyle {
         }
     }
 }
+#[derive(Clone)]
 pub(crate) struct Chart {
     pub kind: String,
     pub title: String,
@@ -164,7 +173,7 @@ impl Chart {
                     _ => None,
                 })
         };
-        Ok(Self {
+        let mut chart = Self {
             category_visible: axis_visible("category"),
             value_visible: axis_visible("value"),
             value_minimum: value_bound("minimum"),
@@ -200,7 +209,9 @@ impl Chart {
             kind,
             categories,
             series,
-        })
+        };
+        chart.settle_mixture()?;
+        Ok(chart)
     }
     pub fn color(&self, index: usize) -> &str {
         const PALETTE: [&str; 6] = ["2563EB", "059669", "D97706", "DC2626", "7C3AED", "0891B2"];

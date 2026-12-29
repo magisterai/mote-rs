@@ -22,9 +22,13 @@ pub(super) fn position(chart: &Chart) -> &'static str {
         _ => "right",
     }
 }
+/// The entries of a chart keep one distance, which a line needs where it has one.
+fn has_line_keys(chart: &Chart) -> bool {
+    chart.is_line() || chart.series.iter().any(|series| series.is_line)
+}
 pub(super) fn key_width(chart: &Chart) -> f64 {
     // Office keeps the length of a line key under small labels.
-    if chart.is_line() {
+    if has_line_keys(chart) {
         21.2 * chart.label_scale().max(1.0)
     } else {
         5.6 * chart.label_scale()
@@ -32,7 +36,7 @@ pub(super) fn key_width(chart: &Chart) -> f64 {
 }
 /// The distance from a key's left edge to its label, as Word and PowerPoint draw it.
 fn label_offset(chart: &Chart) -> f64 {
-    let gap = if chart.is_line() { 1.0 } else { 2.3 };
+    let gap = if has_line_keys(chart) { 1.0 } else { 2.3 };
     key_width(chart) + gap * chart.label_scale()
 }
 const ENTRY_GAP: f64 = 6.0;
@@ -179,10 +183,14 @@ impl ChartMeasurement<'_, '_> {
 }
 
 impl ChartPlanner<'_, '_> {
-    fn legend_key(&mut self, chart: &Chart, left: f64, top: f64, color: &str) {
+    fn legend_key(&mut self, chart: &Chart, series: usize, left: f64, top: f64, color: &str) {
         let label_scale = chart.label_scale();
         let middle = top + 8.0 * label_scale;
-        if chart.is_line() {
+        let is_line = chart
+            .series
+            .get(series)
+            .is_some_and(|series| series.is_line);
+        if chart.is_line() || is_line {
             self.rule(
                 [left, middle],
                 [left + key_width(chart), middle],
@@ -204,7 +212,7 @@ impl ChartPlanner<'_, '_> {
                 Rectangle::new(
                     left,
                     top + 5.2 * label_scale,
-                    5.6 * label_scale,
+                    key_width(chart),
                     5.6 * label_scale,
                 ),
                 color,
@@ -227,6 +235,7 @@ impl ChartPlanner<'_, '_> {
         for entry in &layout.legend_entries {
             self.legend_key(
                 chart,
+                color_index(chart, entry.index),
                 entry.key[0],
                 entry.key[1],
                 chart.color(color_index(chart, entry.index)),

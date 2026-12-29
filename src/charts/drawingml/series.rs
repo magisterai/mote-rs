@@ -17,9 +17,10 @@ pub(super) fn write(
     kind: Kind,
 ) -> Result<String, Error> {
     let color = escape(chart.color(index))?;
+    let number = series.index;
     let mut output = format!(
-        r#"<c:ser><c:idx val="{index}"/><c:order val="{index}"/><c:tx><c:strRef><c:f>{}</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>{}</c:v></c:pt></c:strCache></c:strRef></c:tx>"#,
-        workbook::cell_reference(workbook::value_column(chart, index), 1),
+        r#"<c:ser><c:idx val="{number}"/><c:order val="{number}"/><c:tx><c:strRef><c:f>{}</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>{}</c:v></c:pt></c:strCache></c:strRef></c:tx>"#,
+        workbook::cell_reference(workbook::value_column(chart, number), 1),
         escape(&series.name)?
     );
     match kind {
@@ -40,9 +41,9 @@ pub(super) fn write(
             output.push_str(&format!(r#"<c:dPt><c:idx val="{index}"/><c:spPr><a:solidFill><a:srgbClr val="{}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:dPt>"#, escape(chart.color(index))?));
         }
     }
-    let column = workbook::value_column(chart, index);
+    let column = workbook::value_column(chart, number);
     if kind == Kind::Scatter {
-        let places = numbers(workbook::place_column(index), &series.places);
+        let places = numbers(workbook::place_column(number), &series.places);
         let values = numbers(column, &series.values);
         output.push_str(&format!(
             r#"<c:xVal>{places}</c:xVal><c:yVal>{values}</c:yVal><c:smooth val="0"/></c:ser>"#

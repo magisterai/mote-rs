@@ -1,4 +1,4 @@
-use super::{Error, Series, text_or};
+use super::{Error, Series, text, text_or};
 use crate::model::{Properties, Value};
 
 pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Series>), Error> {
@@ -12,7 +12,7 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
                 .map(|values| values.iter().map(Value::to_text).collect::<Vec<_>>())
         })
         .unwrap_or_default();
-    let series = if let Some(series) = array(data.get("series")) {
+    let mut series = if let Some(series) = array(data.get("series")) {
         series
             .iter()
             .enumerate()
@@ -21,11 +21,12 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
                     return None;
                 };
                 array(fields.get("values")).map(|values| {
-                    resolve_series(
-                        text_or(fields.get("name"), &format!("Series {}", index + 1)),
-                        values,
-                        array(fields.get("x")),
-                    )
+                    let name = text_or(fields.get("name"), &format!("Series {}", index + 1));
+                    Ok::<_, Error>(Series {
+                        is_line: text(fields.get("kind")) == "line",
+                        is_secondary: text(fields.get("axis")) == "secondary",
+                        ..resolve_series(name, values, array(fields.get("x")))?
+                    })
                 })
             })
             .collect::<Result<Vec<_>, _>>()?
@@ -38,6 +39,9 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
     } else {
         Vec::new()
     };
+    for (index, series) in series.iter_mut().enumerate() {
+        series.index = index;
+    }
     if categories.is_empty() {
         let count = series
             .iter()
@@ -193,6 +197,7 @@ fn resolve_series(
         name,
         values,
         places,
+        ..Series::default()
     })
 }
 

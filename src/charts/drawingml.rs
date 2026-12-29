@@ -22,6 +22,10 @@ impl Options {
     fn value_axis(&self) -> usize {
         self.category_axis() + 1
     }
+    fn axes(&self, is_secondary: bool) -> [usize; 2] {
+        let first = self.category_axis() + 2 * usize::from(is_secondary);
+        [first, first + 1]
+    }
 }
 pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
     let mut output = format!(
@@ -60,6 +64,24 @@ pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
     Ok(output)
 }
 fn write_cartesian(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let mut output = String::new();
+    for is_secondary in [false, true] {
+        let axes = options.axes(is_secondary);
+        for part in chart.of_axis(is_secondary).kinds() {
+            output.push_str(&write_marks(&part, axes)?);
+        }
+        // An empty chart has its marks as well.
+        if chart.series.is_empty() && !is_secondary {
+            output.push_str(&write_marks(chart, axes)?);
+        }
+    }
+    output.push_str(&formatting::axes(chart, options)?);
+    if chart.series.iter().any(|series| series.is_secondary) {
+        output.push_str(&formatting::secondary_axes(chart, options)?);
+    }
+    Ok(output)
+}
+fn write_marks(chart: &Chart, [category_axis, value_axis]: [usize; 2]) -> Result<String, Error> {
     let (tag, series_kind, grouping) = match chart.kind.as_str() {
         "line" => ("lineChart", series::Kind::Line, "standard"),
         "stacked_line" => ("lineChart", series::Kind::Line, "stacked"),
@@ -111,12 +133,9 @@ fn write_cartesian(chart: &Chart, options: &Options) -> Result<String, Error> {
     if series_kind == series::Kind::Line {
         output.push_str(r#"<c:smooth val="0"/>"#);
     }
-    let category_axis = options.category_axis();
-    let value_axis = options.value_axis();
     output.push_str(&format!(
         r#"<c:axId val="{category_axis}"/><c:axId val="{value_axis}"/></c:{tag}>"#
     ));
-    output.push_str(&formatting::axes(chart, options)?);
     Ok(output)
 }
 fn write_scatter(chart: &Chart, options: &Options) -> Result<String, Error> {
@@ -158,8 +177,7 @@ fn write_pie(chart: &Chart) -> Result<String, Error> {
     };
     let fallback = super::Series {
         name: "Series 1".into(),
-        values: Vec::new(),
-        places: Vec::new(),
+        ..Default::default()
     };
     let series = chart.series.first().unwrap_or(&fallback);
     let mut output = format!(

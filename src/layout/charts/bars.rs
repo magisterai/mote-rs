@@ -15,7 +15,7 @@ impl ChartPlanner<'_, '_> {
         self.page.operations.extend(foreground);
         Ok(())
     }
-    fn bar_marks(
+    pub(super) fn bar_marks(
         &mut self,
         chart: &Chart,
         plot: Rectangle,
