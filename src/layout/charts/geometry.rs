@@ -57,7 +57,7 @@ impl ChartMeasurement<'_, '_> {
         for label in super::legend::labels(chart) {
             legend_width = legend_width.max(self.text_width(label, chart.label_size)?);
         }
-        let value_extra = if super::circular(chart) {
+        let value_extra = if super::circular(chart) || !chart.value_visible {
             0.0
         } else {
             let scale = Scale::for_chart(chart, 0.0, 0.0, false).validate()?;
@@ -125,7 +125,7 @@ fn resolve(
             _ => {}
         }
     }
-    let (mut left, mut right, piece_reserve) = if super::horizontal(chart) {
+    let (mut left, mut right, mut piece_reserve) = if super::horizontal(chart) {
         let category_inset = if chart.legend.enabled && matches!(position, "left" | "right") {
             11.0 * label_scale
         } else {
@@ -184,6 +184,26 @@ fn resolve(
                 },
         )
     };
+    if !super::circular(chart) {
+        let (across_visible, down_visible) = if super::horizontal(chart) {
+            (chart.category_visible, chart.value_visible)
+        } else {
+            (chart.value_visible, chart.category_visible)
+        };
+        if !across_visible {
+            // The first label of a horizontal value axis reaches beyond the plot.
+            let reach = if super::horizontal(chart) && down_visible {
+                2.0
+            } else {
+                0.0
+            };
+            left = HIDDEN_AXIS + reach;
+        }
+        if !down_visible {
+            piece_reserve = HIDDEN_AXIS - chart.small_label_shift(6.0);
+            right = HIDDEN_AXIS;
+        }
+    }
     // A side legend is centred beneath the space of the chart title, if any.
     let side_legend_top = if title_height > 0.0 {
         title_distance(31.0, 0.94, chart.title_size())
@@ -267,6 +287,9 @@ const CHART_TITLE_MIDDLE: f64 = 0.665;
 const TITLE_TOP: f64 = 5.1;
 const TITLE_GAP: f64 = 8.8;
 const UNTITLED_TOP: f64 = 12.0;
+/// The space between a plot and the edge of the chart where no axis stands, for
+/// labels of any size, as in exports of PowerPoint.
+const HIDDEN_AXIS: f64 = 11.0;
 
 fn title_height(chart: &Chart) -> f64 {
     if chart.title.trim().is_empty() {

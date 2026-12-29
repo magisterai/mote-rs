@@ -101,7 +101,7 @@ by 3.5 inches.
 
 `colors` accepts an array of colors or a property table of colors. Every member
 is normalized, including additional property-table keys. `axis` accepts a property
-table and retains its contents unchanged, apart from the range of the value axis
+table and retains its contents unchanged, apart from `visible` and the range of the value axis
 defined below. `style` accepts a string and is retained;
 its presence does not establish a formatting effect. Arrays choose colors in
 order. Property tables use consecutive `series1`, `series2`, and so on, stopping
@@ -112,6 +112,16 @@ apply to points in the first series. Axis tables use `category.title` and
 accepts a string or a title object with the members and rules of the chart
 `title`, as in `axis = {value = {title = {text = "Tonnes", size = pt(12), bold =
 true}}}`; an omitted `size` is 10 points.
+
+`axis.category.visible` and `axis.value.visible` accept a boolean, by default true. An
+axis that is not visible has no labels, no line and no title, and leaves its room to the
+plot. Its gridlines remain, and so does a stated range. Pie and doughnut charts have no
+axis to hide.
+
+```mote
+#chart(data = {categories = {"North", "South"}, series = {{name = "2026", values = {26, 27}}}},
+       axis = {value = {visible = false}}, gridlines = false, data_labels = true)
+```
 
 The value axis has an automatic range, chosen from the data. The automatic
 range starts at zero and extends beyond the value farthest from zero. If the
@@ -252,7 +262,7 @@ lines.
 As with other content directives, named arguments are type-checked before
 `properties` overrides are merged. The resulting designated formatting fields
 are then normalized. `data` must be supplied as a named argument even when a
-`properties` table also contains it. Data contents, and axis contents other than the range of
+`properties` table also contains it. Data contents, and axis contents other than `visible` and the range of
 the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.
 
 With Lua enabled, `document.chart` constructs the same element from a property

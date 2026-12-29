@@ -117,7 +117,7 @@ impl ChartPlanner<'_, '_> {
                     "right",
                 )
             };
-            if visible[index] {
+            if visible[index] && chart.value_visible {
                 self.axis_label(
                     super::text::LabelKind::ValueAxis,
                     bounds,
@@ -134,13 +134,15 @@ impl ChartPlanner<'_, '_> {
             let zero = plot.top + plot.height * (1.0 - scale.ratio(scale.crossing()));
             [[plot.left, zero], [plot.left + plot.width, zero]]
         };
-        self.rule(
-            category_axis[0],
-            category_axis[1],
-            RULE_WIDTH as f64 / 12700.0,
-            RULE_COLOR,
-            RuleRole::ChartAxis,
-        );
+        if chart.category_visible {
+            self.rule(
+                category_axis[0],
+                category_axis[1],
+                RULE_WIDTH as f64 / 12700.0,
+                RULE_COLOR,
+                RuleRole::ChartAxis,
+            );
+        }
         let count = chart.categories.len();
         let category_top = plot.top
             + if chart.category_label_position() == "low" {
@@ -148,7 +150,7 @@ impl ChartPlanner<'_, '_> {
             } else {
                 plot.height * (1.0 - scale.ratio(scale.crossing()))
             };
-        if horizontal {
+        if chart.category_visible && horizontal {
             let slot = plot.height / count.max(1) as f64;
             for (index, category) in chart.categories.iter().enumerate() {
                 let bounds = Rectangle::new(
@@ -168,7 +170,7 @@ impl ChartPlanner<'_, '_> {
                     "right",
                 )?;
             }
-        } else {
+        } else if chart.category_visible {
             self.category_labels(chart, layout, category_top)?;
         }
         // The frames and offsets of the axis titles were measured for titles of

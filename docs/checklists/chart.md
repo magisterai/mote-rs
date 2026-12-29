@@ -37,6 +37,9 @@ and [value-domain](attributes/values.md) inventories.
   of the chart title, honoured by editable and native output; see the
   [package test](../../tests/charts.rs) and the
   [native test](../../tests/chart_axis_labels.rs).
+- [x] `axis.category.visible` and `axis.value.visible`: booleans, written as the `delete`
+  of the axis. The plot takes the room of a hidden axis as in the exports of Word and
+  PowerPoint ([tests](../../tests/chart_kinds.rs)).
 - [x] Default text sizes of chart style 201, which Office gives a new chart: a
   chart title of 14 pt, an axis title of 10 pt and labels of 9 pt. Editable
   output states each size, since Word and PowerPoint draw a title run of no
@@ -112,7 +115,7 @@ and [value-domain](attributes/values.md) inventories.
 - [x] `style`: retained name; retained metadata alone has no formatting effect.
 - [x] Lua `document.chart` uses the shared constructor and typed JSON values.
 
-Data and axis tables, apart from the normalized range of the value axis, remain
+Data and axis tables, apart from `visible` and the normalized range of the value axis, remain
 unchanged in the evaluated model and resolve through
 one shared chart model during output. DOCX contains editable chart XML, cached
 values and an embedded workbook, with complete package capture tests across the

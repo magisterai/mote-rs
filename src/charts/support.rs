@@ -85,9 +85,9 @@ pub(crate) fn warnings(
                 unknown(
                     properties,
                     if name == "value" {
-                        &["title", "name", "minimum", "maximum", "step"]
+                        &["title", "name", "visible", "minimum", "maximum", "step"]
                     } else {
-                        &["title", "name"]
+                        &["title", "name", "visible"]
                     },
                     &format!("{path}.axis.{name}"),
                     warnings,

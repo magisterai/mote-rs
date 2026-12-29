@@ -111,6 +111,8 @@ more than one series, shows a legend.</li>
 <li>The <code>data_labels</code> argument is <code>true</code> for values, or a table selecting <code>value</code>,
 <code>category</code>, <code>series</code> and <code>percent</code>, with a <code>position</code> of <code>center</code>, <code>inside_end</code>,
 <code>inside_base</code>, <code>outside_end</code>, <code>best_fit</code>, <code>left</code>, <code>right</code>, <code>top</code> or <code>bottom</code>.</li>
+<li>An <code>axis</code> table may hide an axis: <code>axis = { value = { visible = false } }</code> or
+<code>category</code> leaves out its labels, line and title, and gives their room to the plot.</li>
 <li>The <code>gap_width</code> argument is the space between groups of bars, and <code>overlap</code> the
 overlap of bars within a group, each as a percentage of a bar's width.</li>
 <li>A chart without a <code>title</code> has no title area.</li>
@@ -256,6 +258,8 @@ arguments require units.
 - The `data_labels` argument is `true` for values, or a table selecting `value`,
   `category`, `series` and `percent`, with a `position` of `center`, `inside_end`,
   `inside_base`, `outside_end`, `best_fit`, `left`, `right`, `top` or `bottom`.
+- An `axis` table may hide an axis: `axis = { value = { visible = false } }` or
+  `category` leaves out its labels, line and title, and gives their room to the plot.
 - The `gap_width` argument is the space between groups of bars, and `overlap` the
   overlap of bars within a group, each as a percentage of a bar's width.
 - A chart without a `title` has no title area.

@@ -267,6 +267,12 @@ fn axis(value: Value, span: Span) -> Result<Value, Diagnostic> {
     };
     for name in ["category", "value"] {
         if let Some(Value::Object(axis)) = fields.get_mut(name)
+            && let Some(visible) = axis.remove("visible")
+        {
+            let visible = normalize_boolean(visible, span, &format!("axis.{name}.visible"))?;
+            axis.insert("visible".into(), visible);
+        }
+        if let Some(Value::Object(axis)) = fields.get_mut(name)
             && matches!(axis.get("title"), Some(Value::Object(_)))
             && let Some(Value::Object(title)) = axis.remove("title")
         {

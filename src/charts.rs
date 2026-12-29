@@ -91,6 +91,9 @@ pub(crate) struct Chart {
     pub value_title: String,
     pub category_title_style: TitleStyle,
     pub value_title_style: TitleStyle,
+    /// A hidden axis has neither labels nor a line nor a title.
+    pub category_visible: bool,
+    pub value_visible: bool,
     pub value_minimum: Option<f64>,
     pub value_maximum: Option<f64>,
     pub value_step: Option<f64>,
@@ -117,8 +120,14 @@ impl Chart {
         let kind = text_or(attributes.get("kind"), "column");
         let axis = object(attributes, "axis");
         let axis_table = |name| axis.and_then(|axis| object(axis, name));
+        let axis_visible = |name| {
+            axis_table(name)
+                .and_then(|axis| axis.get("visible"))
+                .is_none_or(|value| boolean(Some(value)))
+        };
         let axis_title = |name| {
             axis_table(name)
+                .filter(|_| axis_visible(name))
                 .map(|axis| {
                     let title = match axis.get("title") {
                         Some(Value::Object(fields)) => text(fields.get("text")),
@@ -145,6 +154,8 @@ impl Chart {
                 })
         };
         Ok(Self {
+            category_visible: axis_visible("category"),
+            value_visible: axis_visible("value"),
             value_minimum: value_bound("minimum"),
             value_maximum: value_bound("maximum"),
             value_step: value_bound("step").filter(|step| *step > 0.0),

@@ -586,10 +586,14 @@
     },
     {
       "example": "charts/3",
-      "model": "charts-2"
+      "model": "charts-hidden-axis"
     },
     {
       "example": "charts/4",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/5",
       "model": "charts-3"
     },
     {
@@ -14844,6 +14848,82 @@
               },
               "category": "block",
               "kind": "line"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "charts-hidden-axis": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "axis": {
+              "value": {
+                "visible": false
+              }
+            },
+            "data": {
+              "categories": [
+                "North",
+                "South"
+              ],
+              "series": [
+                {
+                  "name": "2026",
+                  "values": [
+                    26.0,
+                    27.0
+                  ]
+                }
+              ]
+            },
+            "data_labels": true,
+            "gridlines": false
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "axis": {
+                  "value": {
+                    "visible": false
+                  }
+                },
+                "data": {
+                  "categories": [
+                    "North",
+                    "South"
+                  ],
+                  "series": [
+                    {
+                      "name": "2026",
+                      "values": [
+                        26.0,
+                        27.0
+                      ]
+                    }
+                  ]
+                },
+                "data_labels": true,
+                "gridlines": false
+              },
+              "category": "block",
+              "kind": "chart"
             }
           ],
           "footer_properties": {},

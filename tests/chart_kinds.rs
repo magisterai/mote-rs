@@ -136,3 +136,49 @@ fn an_editable_line_chart_states_how_it_is_stacked() {
         );
     }
 }
+
+#[test]
+fn a_hidden_axis_leaves_its_room_to_the_plot() {
+    let data =
+        "data = { categories = { \"North\", \"South\" }, series = { { values = { 3, 4 } } } }";
+    let gridlines = |axis: &str| {
+        let resolver = FileAssetResolver::new(".").unwrap();
+        let document = chart(&format!("kind = \"column\", {data}, axis = {{ {axis} }}"));
+        let page = render::plan(&document, &resolver, None)
+            .unwrap()
+            .output
+            .pages
+            .remove(0);
+        let rules = page
+            .operations
+            .iter()
+            .filter_map(|operation| match operation {
+                PageOperation::Rule(rule) => Some([rule.start, rule.end]),
+                _ => None,
+            });
+        let [mut left, mut bottom] = [f64::INFINITY, 0.0_f64];
+        for [start, _] in rules {
+            left = left.min(start[0]);
+            bottom = bottom.max(start[1]);
+        }
+        [left, bottom]
+    };
+    let texts =
+        |axis: &str| drawn(&format!("kind = \"column\", {data}, axis = {{ {axis} }}")).texts;
+    let title = "value = { title = \"Tonnes\", visible = false }";
+    let [left, bottom] = gridlines("category = { visible = true }");
+    assert!(gridlines(title)[0] < left);
+    assert_eq!(gridlines(title)[1], bottom);
+    assert_eq!(texts(title), ["North", "South"]);
+    let category = "category = { visible = \"false\" }";
+    assert_eq!(gridlines(category)[0], left);
+    assert!(gridlines(category)[1] > bottom);
+    assert!(!texts(category).contains(&"North".to_owned()));
+    let markup = markup(&format!("{data}, axis = {{ {title} }}"));
+    assert_eq!(markup.matches("<c:delete val=\"1\"/>").count(), 1);
+    assert!(!markup.contains("Tonnes"));
+    let error =
+        mote::compile("#chart(data = { values = { 1 } }, axis = { value = { visible = 3 } })")
+            .unwrap_err();
+    assert_eq!(error.message, "axis.value.visible must be a boolean");
+}

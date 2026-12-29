@@ -58,7 +58,11 @@ impl ChartMeasurement<'_, '_> {
         layout: &mut ChartLayout,
     ) -> Result<(), LayoutError> {
         let count = chart.categories.len();
-        if count == 0 || super::horizontal(chart) || super::circular(chart) {
+        if count == 0
+            || !chart.category_visible
+            || super::horizontal(chart)
+            || super::circular(chart)
+        {
             return Ok(());
         }
         let (size, scale) = (chart.label_size, chart.label_scale());

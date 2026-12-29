@@ -76,6 +76,8 @@ arguments require units.
 - The `data_labels` argument is `true` for values, or a table selecting `value`,
   `category`, `series` and `percent`, with a `position` of `center`, `inside_end`,
   `inside_base`, `outside_end`, `best_fit`, `left`, `right`, `top` or `bottom`.
+- An `axis` table may hide an axis: `axis = { value = { visible = false } }` or
+  `category` leaves out its labels, line and title, and gives their room to the plot.
 - The `gap_width` argument is the space between groups of bars, and `overlap` the
   overlap of bars within a group, each as a percentage of a bar's width.
 - A chart without a `title` has no title area.
