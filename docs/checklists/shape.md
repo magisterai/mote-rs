@@ -34,7 +34,7 @@ property has no implied Mote argument or output support.
 - [x] `kind`, callouts and rectangle variants: rect_callout, round_rect_callout,
   ellipse_callout, snip_rect, round_top_rect, folded_corner, frame.
 - [x] `kind`, arcs, braces and symbols: arc, pie, donut, block_arc, left_brace,
-  right_brace, star4, star5, heart, lightning_bolt. The text of a pie is set in
+  right_brace, star4, star5, heart, lightning_bolt, teardrop. The text of a pie is set in
   the rectangle `il`, `it`, `ir`, `ib`, as Office sets it; the standard
   exchanges two of the edges.
 - [x] `corner_radius`: nonnegative length; the corner of a round_rect, at most
@@ -49,8 +49,9 @@ property has no implied Mote argument or output support.
   of a donut, the band of a frame and the arc of a block_arc or a circular_arrow; a
   warning on another kind.
 - [x] `head`: `width`, a length, and `angle`, degrees; the head of a circular_arrow; a
-  warning on another kind. PowerPoint's export of thin and thick arrows agrees with
-  native output.
+  warning on another kind. PowerPoint's export of thin and thick arrows, and of a
+  teardrop, agrees with native output.
+- [ ] How far the point of a teardrop reaches, which the guide `adj` of the preset holds.
 - [x] `outline`: the path notation of SVG with the commands M, L, H, V, Q, C and Z
   in capitals, whose coordinates are shares of the frame. DOCX and PPTX write a
   `custGeom` with one path, the whole frame as its text rectangle, and a

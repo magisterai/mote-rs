@@ -57,7 +57,7 @@ or number and becomes text.
 | Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
 | Arcs and rings | `arc`, `pie`, `donut`, `block_arc` |
 | Braces | `left_brace`, `right_brace` |
-| Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
+| Symbols | `star4`, `star5`, `heart`, `lightning_bolt`, `teardrop` |
 
 Five arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.

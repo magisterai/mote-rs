@@ -2012,6 +2012,77 @@
 </path>
 </pathLst>
 </star4>
+<teardrop>
+<avLst>
+<gd name="adj" fmla="val 100000"/>
+</avLst>
+<gdLst>
+<gd name="a" fmla="pin 0 adj 200000"/>
+<gd name="r2" fmla="sqrt 2"/>
+<gd name="tw" fmla="*/ wd2 r2 1"/>
+<gd name="th" fmla="*/ hd2 r2 1"/>
+<gd name="sw" fmla="*/ tw a 100000"/>
+<gd name="sh" fmla="*/ th a 100000"/>
+<gd name="dx1" fmla="cos sw 2700000"/>
+<gd name="dy1" fmla="sin sh 2700000"/>
+<gd name="x1" fmla="+- hc dx1 0"/>
+<gd name="y1" fmla="+- vc 0 dy1"/>
+<gd name="x2" fmla="+/ hc x1 2"/>
+<gd name="y2" fmla="+/ vc y1 2"/>
+<gd name="idx" fmla="cos wd2 2700000"/>
+<gd name="idy" fmla="sin hd2 2700000"/>
+<gd name="il" fmla="+- hc 0 idx"/>
+<gd name="ir" fmla="+- hc idx 0"/>
+<gd name="it" fmla="+- vc 0 idy"/>
+<gd name="ib" fmla="+- vc idy 0"/>
+</gdLst>
+<cxnLst>
+<cxn ang="0">
+<pos x="r" y="vc"/>
+</cxn>
+<cxn ang="cd4">
+<pos x="ir" y="ib"/>
+</cxn>
+<cxn ang="cd4">
+<pos x="hc" y="b"/>
+</cxn>
+<cxn ang="cd4">
+<pos x="il" y="ib"/>
+</cxn>
+<cxn ang="cd2">
+<pos x="l" y="vc"/>
+</cxn>
+<cxn ang="3cd4">
+<pos x="il" y="it"/>
+</cxn>
+<cxn ang="3cd4">
+<pos x="hc" y="t"/>
+</cxn>
+<cxn ang="3cd4">
+<pos x="x1" y="y1"/>
+</cxn>
+</cxnLst>
+<rect l="il" t="it" r="ir" b="ib"/>
+<pathLst>
+<path>
+<moveTo>
+<pt x="l" y="vc"/>
+</moveTo>
+<arcTo wR="wd2" hR="hd2" stAng="cd2" swAng="cd4"/>
+<quadBezTo>
+<pt x="x2" y="t"/>
+<pt x="x1" y="y1"/>
+</quadBezTo>
+<quadBezTo>
+<pt x="r" y="y2"/>
+<pt x="r" y="vc"/>
+</quadBezTo>
+<arcTo wR="wd2" hR="hd2" stAng="0" swAng="cd4"/>
+<arcTo wR="wd2" hR="hd2" stAng="cd4" swAng="cd4"/>
+<close/>
+</path>
+</pathLst>
+</teardrop>
 <star5>
 <avLst>
 <gd name="adj" fmla="val 19098"/>

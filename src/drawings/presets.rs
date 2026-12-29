@@ -60,6 +60,7 @@ pub(crate) const KINDS: &[(&str, &str)] = &[
     ("star5", "star5"),
     ("heart", "heart"),
     ("lightning_bolt", "lightningBolt"),
+    ("teardrop", "teardrop"),
 ];
 
 /// The arguments that adjust a preset: the kind, the argument, and the guides
@@ -339,6 +340,11 @@ pub(crate) fn geometry(
                         radians(value(command, "stAng")),
                         radians(value(command, "swAng")),
                     ),
+                    "quadBezTo" => {
+                        if let (Some(control), Some(end)) = (targets.next(), targets.next()) {
+                            quadratic(&mut contour.points, [control, end]);
+                        }
+                    }
                     "cubicBezTo" => {
                         if let (Some(first), Some(second), Some(end)) =
                             (targets.next(), targets.next(), targets.next())
@@ -462,6 +468,18 @@ fn arc(points: &mut Vec<[f64; 2]>, radii: [f64; 2], start: f64, sweep: f64) {
             center[1] + radii[1] * parameter.sin(),
         ]);
     }
+}
+
+/// Appends a quadratic Bézier curve that begins at the last point, as the cubic
+/// one that is equal to it.
+pub(super) fn quadratic(points: &mut Vec<[f64; 2]>, [control, end]: [[f64; 2]; 2]) {
+    let Some(&start) = points.last() else {
+        return;
+    };
+    let toward = |point: [f64; 2]| {
+        [0, 1].map(|axis| point[axis] + (control[axis] - point[axis]) * 2.0 / 3.0)
+    };
+    cubic(points, [toward(start), toward(end), end]);
 }
 
 /// Appends a cubic Bézier curve that begins at the last point.

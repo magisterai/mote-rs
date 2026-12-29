@@ -68,7 +68,7 @@ fn the_library_holds_the_definitions_of_the_standard_unchanged() {
         assert_eq!(geometry(definition), geometry(original), "{name}");
         count += 1;
     }
-    assert!(count >= 47);
+    assert!(count >= 48);
 }
 
 fn deck(objects: &str) -> mote::model::Document {
@@ -181,6 +181,22 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
             .iter()
             .any(|point| (point[0] - 150.0).abs() < 1e-6 && (point[1] - 250.0).abs() < 1e-6)
     );
+}
+
+#[test]
+fn a_teardrop_runs_to_the_corner_of_its_frame() {
+    let paths = paths(&deck(
+        "#shape(kind = \"teardrop\", fill = \"#336699\", position = { x = pt(100), y = pt(50), width = pt(80), height = pt(60) })",
+    ));
+    let near = |x: f64, y: f64| {
+        let points = paths[0].points.iter();
+        points
+            .map(|point| (point[0] - x).hypot(point[1] - y))
+            .fold(f64::INFINITY, f64::min)
+    };
+    assert!(near(180.0, 50.0) < 0.001);
+    assert!(near(100.0, 80.0) < 0.001);
+    assert!(near(100.0, 50.0) > 10.0);
 }
 
 #[test]

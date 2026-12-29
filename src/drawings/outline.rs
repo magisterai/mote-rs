@@ -217,14 +217,8 @@ impl Contour {
         for segment in &self.segments {
             match segment {
                 Segment::Line(end) => points.push(scaled(*end, size)),
-                Segment::Quadratic([control, end]) => {
-                    let start = points[points.len() - 1];
-                    let [control, end] = [*control, *end].map(|point| scaled(point, size));
-                    // The cubic curve that is equal to the quadratic one.
-                    let toward = |point: [f64; 2]| {
-                        [0, 1].map(|axis| point[axis] + (control[axis] - point[axis]) * 2.0 / 3.0)
-                    };
-                    presets::cubic(&mut points, [toward(start), toward(end), end]);
+                Segment::Quadratic(controls) => {
+                    presets::quadratic(&mut points, controls.map(|point| scaled(point, size)));
                 }
                 Segment::Cubic(controls) => {
                     presets::cubic(&mut points, controls.map(|point| scaled(point, size)));

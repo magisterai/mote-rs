@@ -55,8 +55,8 @@ one drawing.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
 - Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
-- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`
-  and `lightning_bolt`.
+- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
+  `lightning_bolt` and `teardrop`.
 
 Four arguments adjust particular kinds, and warn on any other kind.
 

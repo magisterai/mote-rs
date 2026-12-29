@@ -3974,8 +3974,8 @@ one drawing.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
 - Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
-- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`
-  and `lightning_bolt`.
+- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
+  `lightning_bolt` and `teardrop`.
 
 Four arguments adjust particular kinds, and warn on any other kind.
 
@@ -8532,7 +8532,7 @@ or number and becomes text.
 | Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
 | Arcs and rings | `arc`, `pie`, `donut`, `block_arc` |
 | Braces | `left_brace`, `right_brace` |
-| Symbols | `star4`, `star5`, `heart`, `lightning_bolt` |
+| Symbols | `star4`, `star5`, `heart`, `lightning_bolt`, `teardrop` |
 
 Five arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.
