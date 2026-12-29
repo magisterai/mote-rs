@@ -34,36 +34,155 @@ pub(super) fn widths<'runs>(
     let mut widths: Vec<f64> = Vec::new();
     let mut previous: Option<&TextRun> = None;
     for run in runs {
-        if let Some(previous) = previous
-            && let Some(width) = widths.last_mut()
-            && run.style.spacing.kerned
-            && previous.style.spacing.kerned
-            && previous.style.full_size() == run.style.full_size()
-            && previous.fixed_advance.is_none()
-            && run.fixed_advance.is_none()
-            && previous.style.measurement.font == run.style.measurement.font
-            && previous.style.measurement.variant == run.style.measurement.variant
-            && let Some(left) = previous.text.chars().next_back()
-            && let Some(right) = run.text.chars().next()
-        {
-            let one_format = previous.style == run.style && previous.link == run.link;
-            let stated = MeasurementStyle {
-                size_points: run.style.full_size(),
-                ..run.style.measurement.clone()
-            };
-            *width += measurer.pair(&stated, [left, right], one_format)?;
+        if let (Some(previous), Some(width)) = (previous, widths.last_mut()) {
+            *width += pair([previous, run], [&previous.text, &run.text], measurer)?;
         }
-        widths.push(if let Some(advance) = run.fixed_advance {
-            advance
-        } else {
-            measurer
-                .measure(&run.style.measurement, &run.text, spacing(run, kerning))?
-                .measurement
-                .layout_width
-        });
+        widths.push(advance(run, &run.text, measurer, kerning)?);
         previous = Some(run);
     }
     Ok(widths)
+}
+
+/// The advance of a text in the format of a run.
+fn advance(
+    run: &TextRun,
+    text: &str,
+    measurer: &mut TextMeasurer<'_>,
+    kerning: bool,
+) -> Result<f64, LayoutError> {
+    match run.fixed_advance {
+        Some(advance) => Ok(advance),
+        None => {
+            let spacing = spacing(run, kerning);
+            Ok(measurer.advance(&run.style.measurement, text, spacing)?)
+        }
+    }
+}
+
+/// The distance by which the texts of two runs beside each other are kerned.
+fn pair(
+    [previous, run]: [&TextRun; 2],
+    [before, after]: [&str; 2],
+    measurer: &mut TextMeasurer<'_>,
+) -> Result<f64, LayoutError> {
+    if run.style.spacing.kerned
+        && previous.style.spacing.kerned
+        && previous.style.full_size() == run.style.full_size()
+        && previous.fixed_advance.is_none()
+        && run.fixed_advance.is_none()
+        && previous.style.measurement.font == run.style.measurement.font
+        && previous.style.measurement.variant == run.style.measurement.variant
+        && let Some(left) = before.chars().next_back()
+        && let Some(right) = after.chars().next()
+    {
+        let one_format = previous.style == run.style && previous.link == run.link;
+        let stated = MeasurementStyle {
+            size_points: run.style.full_size(),
+            ..run.style.measurement.clone()
+        };
+        return Ok(measurer.pair(&stated, [left, right], one_format)?);
+    }
+    Ok(0.0)
+}
+
+/// The blanks that a line loses at its ends.
+const BLANKS: [char; 3] = [' ', '\t', '\r'];
+
+/// The runs of a line as far as it is filled, with the advances of all before each. A word that
+/// follows is thus measured alone, however long the line.
+#[derive(Default)]
+struct FilledLine {
+    runs: Vec<TextRun>,
+    /// The first run that is not blank, and the offset of its text beyond the blanks.
+    start: Option<(usize, usize)>,
+    /// For each run from the first on, the advance of the line before it.
+    before: Vec<f64>,
+}
+
+impl FilledLine {
+    /// Adds a run, the last of which `follows`.
+    fn push(
+        &mut self,
+        run: TextRun,
+        measurer: &mut TextMeasurer<'_>,
+        kerning: bool,
+    ) -> Result<(), LayoutError> {
+        let index = self.runs.len();
+        match self.start {
+            None => {
+                let offset = if run.preserve_space || run.synthetic_tab {
+                    0
+                } else {
+                    run.text.len() - run.text.trim_start_matches(BLANKS).len()
+                };
+                if run.preserve_space || run.synthetic_tab || offset < run.text.len() {
+                    self.start = Some((index, offset));
+                    self.before.push(std::iter::empty::<f64>().sum());
+                }
+            }
+            Some(_) => {
+                let previous = &self.runs[index - 1];
+                let text = self.text(index - 1);
+                let width = advance(previous, text, measurer, kerning)?
+                    + pair([previous, &run], [text, &run.text], measurer)?;
+                self.before
+                    .push(self.before.last().copied().unwrap_or_default() + width);
+            }
+        }
+        self.runs.push(run);
+        Ok(())
+    }
+
+    /// The text of a run from the first on, without the blanks that begin the line.
+    fn text(&self, index: usize) -> &str {
+        let text = self.runs[index].text.as_str();
+        match self.start {
+            Some((first, offset)) if first == index => &text[offset..],
+            _ => text,
+        }
+    }
+
+    fn truncate(&mut self, length: usize) {
+        self.runs.truncate(length);
+        self.start = self.start.filter(|(first, _)| *first < length);
+        let first = self.start.map_or(length, |(first, _)| first);
+        self.before.truncate(length - first);
+    }
+
+    /// The width without the blanks at both ends.
+    fn width(&self, measurer: &mut TextMeasurer<'_>, kerning: bool) -> Result<f64, LayoutError> {
+        let Some((first, _)) = self.start else {
+            return Ok(0.0);
+        };
+        for index in (first..self.runs.len()).rev() {
+            let run = &self.runs[index];
+            let text = match run.preserve_space {
+                true => self.text(index),
+                false => self.text(index).trim_end_matches(BLANKS),
+            };
+            if run.preserve_space || !text.is_empty() {
+                let width = advance(run, text, measurer, kerning)?;
+                return Ok(self.before[index - first] + width);
+            }
+        }
+        Ok(0.0)
+    }
+
+    fn is_blank(&self) -> bool {
+        is_blank(&self.runs)
+    }
+
+    fn take(&mut self) -> Vec<TextRun> {
+        self.start = None;
+        self.before.clear();
+        std::mem::take(&mut self.runs)
+    }
+}
+
+/// Whether nothing is left of some runs without the blanks at both ends.
+fn is_blank(runs: &[TextRun]) -> bool {
+    runs.iter()
+        .all(|run| !run.preserve_space && run.text.trim_matches(BLANKS).is_empty())
 }
 
 pub(super) fn join(runs: &[TextRun]) -> String {
@@ -90,14 +209,13 @@ pub(super) fn slice(runs: &[TextRun], start: usize, end: usize) -> Vec<TextRun> 
     output
 }
 
-fn trim(runs: &[TextRun]) -> Vec<TextRun> {
-    let mut output = runs.to_vec();
+fn trim(mut output: Vec<TextRun>) -> Vec<TextRun> {
     while let Some(run) = output.first_mut() {
         // A tab at the start of a line leads to a stop, as Office has it.
         if run.preserve_space || run.synthetic_tab {
             break;
         }
-        run.text = run.text.trim_start_matches([' ', '\t', '\r']).into();
+        run.text = run.text.trim_start_matches(BLANKS).into();
         if !run.text.is_empty() {
             break;
         }
@@ -107,7 +225,7 @@ fn trim(runs: &[TextRun]) -> Vec<TextRun> {
         if run.preserve_space {
             break;
         }
-        run.text = run.text.trim_end_matches([' ', '\t', '\r']).into();
+        run.text = run.text.trim_end_matches(BLANKS).into();
         if !run.text.is_empty() {
             break;
         }
@@ -258,7 +376,7 @@ pub(super) fn wrap(
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<Vec<WrappedLine>, LayoutError> {
     let mut lines = Vec::new();
-    let mut current = Vec::new();
+    let mut current = FilledLine::default();
     let mut follows_break = false;
     let mut groups: std::collections::VecDeque<_> = groups(
         runs,
@@ -275,7 +393,7 @@ pub(super) fn wrap(
         follows_break = false;
         if text == "\t" {
             // One that merely indents the source is no more than a space there.
-            if !group[0].synthetic_tab && !group[0].preserve_space && trim(&current).is_empty() {
+            if !group[0].synthetic_tab && !group[0].preserve_space && current.is_blank() {
                 continue;
             }
             let mut tab = group[0].with_text("    ");
@@ -285,17 +403,19 @@ pub(super) fn wrap(
             } else {
                 0.0
             };
-            let column =
-                options.tab_origin + indent + measure(&current, measurer, options.layout_kerning)?;
+            let column = options.tab_origin
+                + indent
+                + measure(&current.runs, measurer, options.layout_kerning)?;
             let count = aligned_groups(&groups);
             match alignment(&groups, count, column, options, measurer)? {
                 Some(true) => {
-                    current.push(tab);
-                    current.extend(groups.drain(..count).flatten());
+                    for run in std::iter::once(tab).chain(groups.drain(..count).flatten()) {
+                        current.push(run, measurer, options.layout_kerning)?;
+                    }
                     continue;
                 }
                 // Word takes the tab to the next line with the only word after it.
-                Some(false) if count == 1 && !trim(&current).is_empty() => {
+                Some(false) if count == 1 && !current.is_blank() => {
                     flush(&mut current, &mut lines, LineBreak::Soft, false);
                 }
                 _ => {}
@@ -303,7 +423,9 @@ pub(super) fn wrap(
             group = vec![tab];
         }
         if options.no_wrap {
-            current.extend(group);
+            for run in group {
+                current.push(run, measurer, options.layout_kerning)?;
+            }
             continue;
         }
         while !group.is_empty() {
@@ -317,14 +439,23 @@ pub(super) fn wrap(
             let text = join(&group);
             let whitespace = text.trim().is_empty();
             let preserved = group.iter().any(|run| run.preserve_space);
-            let candidate: Vec<_> = current.iter().chain(&group).cloned().collect();
+            let length = current.runs.len();
+            let is_begun = !current.is_blank();
+            for run in &group {
+                current.push(run.clone(), measurer, options.layout_kerning)?;
+            }
             if (!whitespace || preserved)
-                && measure(&trim(&candidate), measurer, options.layout_kerning)? > width
-                && !trim(&current).is_empty()
-                && !narrows(&trim(&current), &trim(&candidate), width, options, measurer)?
+                && is_begun
+                && current.width(measurer, options.layout_kerning)? > width
             {
-                flush(&mut current, &mut lines, LineBreak::Soft, false);
-                continue;
+                let with = trim(current.runs.clone());
+                current.truncate(length);
+                if !narrows(&trim(current.runs.clone()), &with, width, options, measurer)? {
+                    flush(&mut current, &mut lines, LineBreak::Soft, false);
+                    continue;
+                }
+            } else {
+                current.truncate(length);
             }
             if (!whitespace || preserved)
                 && measure(&group, measurer, options.layout_kerning)? > width
@@ -340,17 +471,21 @@ pub(super) fn wrap(
                     }
                     end = next;
                 }
-                current.extend(slice(&group, 0, end));
+                for run in slice(&group, 0, end) {
+                    current.push(run, measurer, options.layout_kerning)?;
+                }
                 group = slice(&group, end, text.len());
                 if !group.is_empty() {
                     flush(&mut current, &mut lines, LineBreak::Soft, false);
                 }
                 continue;
             }
-            if current.is_empty() && whitespace && !preserved && !group[0].synthetic_tab {
+            if current.runs.is_empty() && whitespace && !preserved && !group[0].synthetic_tab {
                 break;
             }
-            current.append(&mut group);
+            for run in group.drain(..) {
+                current.push(run, measurer, options.layout_kerning)?;
+            }
         }
     }
     // A break at the end begins one more line, as it does in Word and PowerPoint.
@@ -387,7 +522,7 @@ fn alignment(
         return Ok(None);
     }
     let text: Vec<_> = groups.iter().take(count).flatten().cloned().collect();
-    let width = measure(&trim(&text), measurer, options.layout_kerning)?;
+    let width = measure(&trim(text), measurer, options.layout_kerning)?;
     Ok(Some(column + width <= stop.position + 0.01))
 }
 
@@ -427,16 +562,15 @@ fn narrows(
 }
 
 fn flush(
-    current: &mut Vec<TextRun>,
+    current: &mut FilledLine,
     lines: &mut Vec<WrappedLine>,
     line_break: LineBreak,
     force: bool,
 ) {
-    let runs = trim(current);
+    let runs = trim(current.take());
     if !runs.is_empty() || force {
         lines.push(WrappedLine { runs, line_break });
     }
-    current.clear();
 }
 
 #[cfg(test)]

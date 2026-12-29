@@ -1,7 +1,7 @@
 //! How the letters of a text follow each other.
 
 /// The rule by which the letters of a text follow each other.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Spacing {
     /// Whether the pairs of letters that the font lists are kerned.
     pub kerned: bool,

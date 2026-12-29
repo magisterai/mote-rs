@@ -8,7 +8,7 @@ use crate::{
 };
 use std::{
     cell::RefCell,
-    collections::{BTreeMap, BTreeSet},
+    collections::{BTreeMap, BTreeSet, HashMap},
     ffi::{OsStr, OsString},
     sync::Arc,
 };
@@ -71,17 +71,40 @@ pub struct TextMeasurer<'source> {
     font_resolver: Option<&'source dyn FontResolver>,
     font_data: RefCell<BTreeMap<OsString, Arc<[u8]>>>,
     selections: BTreeMap<(String, FontVariant), FontSelection>,
-    /// Holds the measurements already taken, by font, variant, size, kerning and
-    /// text. Layout measures the same words many times, and a font file is
-    /// parsed anew for each measurement that is not found here.
-    measurements: BTreeMap<MeasurementKey, TextMeasurement>,
+    /// The measurements already taken. Layout measures the same words many times, and
+    /// a font file is parsed anew for each measurement that is not found here.
+    measurements: Measurements,
     /// The distances of letters whose formatting differs.
     pairs: BTreeMap<PairKey, f64>,
     math_font: Option<Option<FontSelection>>,
     warnings: BTreeSet<String>,
 }
 
-type MeasurementKey = (String, FontVariant, u64, Spacing, String);
+/// Measurements by font, by format and by text, each of which is found without a copy.
+#[derive(Default)]
+struct Measurements {
+    fonts: HashMap<String, HashMap<Format, HashMap<String, TextMeasurement>>>,
+    count: usize,
+}
+/// The variant, the size and the spacing of a text.
+type Format = (FontVariant, u64, Spacing);
+
+impl Measurements {
+    fn get(&self, font: &str, format: Format, text: &str) -> Option<&TextMeasurement> {
+        self.fonts.get(font)?.get(&format)?.get(text)
+    }
+
+    fn insert(&mut self, font: &str, format: Format, text: &str, measurement: TextMeasurement) {
+        if self.count >= MEASUREMENT_CACHE_LIMIT {
+            *self = Self::default();
+        }
+        self.count += 1;
+        let formats = self.fonts.entry(font.to_owned()).or_default();
+        let texts = formats.entry(format).or_default();
+        texts.insert(text.to_owned(), measurement);
+    }
+}
+
 type PairKey = (String, FontVariant, u64, [char; 2]);
 
 /// Bounds the memory of the measurement cache, which is emptied when full.
@@ -98,7 +121,7 @@ impl<'source> TextMeasurer<'source> {
             source_name,
             resolver: CachingAssetResolver::new(resolver),
             selections: BTreeMap::new(),
-            measurements: BTreeMap::new(),
+            measurements: Measurements::default(),
             pairs: BTreeMap::new(),
             font_resolver: None,
             font_data: RefCell::new(BTreeMap::new()),
@@ -111,7 +134,7 @@ impl<'source> TextMeasurer<'source> {
     pub fn with_font_resolver(mut self, resolver: &'source dyn FontResolver) -> Self {
         self.font_resolver = Some(resolver);
         self.selections.clear();
-        self.measurements.clear();
+        self.measurements = Measurements::default();
         self.pairs.clear();
         self.math_font = None;
         self
@@ -164,14 +187,8 @@ impl<'source> TextMeasurer<'source> {
     ) -> Result<MeasuredText, MeasurementError> {
         let spacing = spacing.into();
         let font = self.resolve(&style.font, style.variant);
-        let key = (
-            style.font.clone(),
-            style.variant,
-            style.size_points.to_bits(),
-            spacing,
-            text.to_owned(),
-        );
-        if let Some(measurement) = self.measurements.get(&key) {
+        let format = (style.variant, style.size_points.to_bits(), spacing);
+        if let Some(measurement) = self.measurements.get(&style.font, format, text) {
             return Ok(MeasuredText {
                 font,
                 measurement: measurement.clone(),
@@ -194,11 +211,23 @@ impl<'source> TextMeasurer<'source> {
         if let Some(scripts) = FontScripts::of_office(&style.font) {
             measurement.extents.scripts = scripts;
         }
-        if self.measurements.len() >= MEASUREMENT_CACHE_LIMIT {
-            self.measurements.clear();
-        }
-        self.measurements.insert(key, measurement.clone());
+        self.measurements
+            .insert(&style.font, format, text, measurement.clone());
         Ok(MeasuredText { font, measurement })
+    }
+
+    /// Returns the width at which the layout sets a text.
+    pub(crate) fn advance(
+        &mut self,
+        style: &MeasurementStyle,
+        text: &str,
+        spacing: Spacing,
+    ) -> Result<f64, MeasurementError> {
+        let format = (style.variant, style.size_points.to_bits(), spacing);
+        if let Some(measurement) = self.measurements.get(&style.font, format, text) {
+            return Ok(measurement.layout_width);
+        }
+        Ok(self.measure(style, text, spacing)?.measurement.layout_width)
     }
 
     /// Returns the distance in points by which a font moves one letter towards

@@ -26,7 +26,7 @@ pub use spacing::Spacing;
 
 use std::{collections::BTreeSet, fmt};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum FontVariant {
     #[default]
     Regular,
