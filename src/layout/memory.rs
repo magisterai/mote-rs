@@ -8,7 +8,7 @@ use crate::{
     media::{ImageCatalog, ImageMemory},
     model::{Content, Element, ElementKind, Properties},
 };
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::hash::{Hash, Hasher};
 
 /// Belongs to one document, whose layouts all read the same files and the same fonts.
 #[derive(Default)]
@@ -79,11 +79,11 @@ pub(super) fn key(
     width: f64,
     styles: &LayoutStyleResolver<'_>,
     images: &ImageCatalog,
-    state: impl FnOnce(&mut DefaultHasher),
+    state: impl FnOnce(&mut fingerprint::State),
 ) -> Option<u64> {
     let mut counts = false;
-    let mut hasher = DefaultHasher::new();
-    let mut visit = |element: &Element, hasher: &mut DefaultHasher| match element.kind {
+    let mut hasher = fingerprint::begin();
+    let mut visit = |element: &Element, hasher: &mut fingerprint::State| match element.kind {
         ElementKind::OrderedList | ElementKind::Caption => counts = true,
         ElementKind::Heading => counts |= element.attributes.contains_key("numbering"),
         ElementKind::Reference => styles.enter_references(hasher),

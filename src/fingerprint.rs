@@ -1,14 +1,23 @@
 //! Numbers that stand for parts of a document, by which a part is known again.
 use crate::model::{Content, Document, Element, FontDeclaration, Properties, Value};
+use foldhash::quality::FixedState;
 use std::{
     collections::BTreeMap,
-    hash::{DefaultHasher, Hash, Hasher},
+    hash::{BuildHasher, Hash, Hasher},
 };
 
-pub(crate) fn of(state: impl FnOnce(&mut DefaultHasher)) -> u64 {
-    let mut hasher = DefaultHasher::new();
-    state(&mut hasher);
-    hasher.finish()
+/// What the parts are entered into. It is fast, since a whole document is entered at each layout,
+/// and guards against nobody who seeks two parts with one number.
+pub(crate) type State = <FixedState as BuildHasher>::Hasher;
+
+pub(crate) fn begin() -> State {
+    FixedState::default().build_hasher()
+}
+
+pub(crate) fn of(enter: impl FnOnce(&mut State)) -> u64 {
+    let mut state = begin();
+    enter(&mut state);
+    state.finish()
 }
 
 pub(crate) fn properties(properties: &Properties, state: &mut impl Hasher) {
