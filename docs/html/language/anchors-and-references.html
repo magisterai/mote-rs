@@ -96,6 +96,10 @@ style <code>TOC</code> with the level, <code>TOC1</code> for the first. A docume
 styles. If one has a right tab stop, the <code>leader</code> of that leads to the number, or
 nothing if it states none. Otherwise each further level is indented by 11 points and 5 points follow
 each paragraph.</p>
+<p><code>keep_together = true</code> keeps each entry of the first level on one page with the deeper
+entries below it, as if all of them but the last had <code>keep_with_next</code>. A group that is
+longer than a page is divided. It is off if omitted, as in Word, and has no effect on a
+slide.</p>
 <p><code>contents = false</code> on a heading leaves it out. A heading that is left out still
 counts among numbered headings.</p>
 <p><code>contents</code> stands among the paragraphs of a page, a section, a box or a shape, and
@@ -187,6 +191,11 @@ style `TOC` with the level, `TOC1` for the first. A document may declare these
 styles. If one has a right tab stop, the `leader` of that leads to the number, or
 nothing if it states none. Otherwise each further level is indented by 11 points and 5 points follow
 each paragraph.
+
+`keep_together = true` keeps each entry of the first level on one page with the deeper
+entries below it, as if all of them but the last had `keep_with_next`. A group that is
+longer than a page is divided. It is off if omitted, as in Word, and has no effect on a
+slide.
 
 `contents = false` on a heading leaves it out. A heading that is left out still
 counts among numbered headings.

@@ -126,6 +126,45 @@ fn a_slide_leads_to_the_slides_of_its_contents() {
     assert!(relations.contains("Target=\"slide3.xml\""));
 }
 
+/// Eight parts of six entries each, of which a page holds some and a half.
+fn parts(contents: &str) -> String {
+    let details: String = (1..=5).map(|n| format!("## Detail {n}\n\n")).collect();
+    let parts: String = (1..=8)
+        .map(|n| format!("# Part {n}\n\n{details}"))
+        .collect();
+    format!("{contents}\n\n+++\n\n{parts}")
+}
+
+#[test]
+fn a_part_of_the_contents_that_is_kept_together_begins_the_next_page() {
+    let begins_with_part = |contents: &str| {
+        let plan = plan(&parts(contents));
+        assert!(lines(&plan, 1)[0].contains('·'));
+        lines(&plan, 1)[0].starts_with("Part")
+    };
+    assert!(!begins_with_part("#contents()"));
+    assert!(begins_with_part("#contents(keep_together = true)"));
+}
+
+#[test]
+fn a_part_that_is_longer_than_a_page_is_divided() {
+    let details: String = (1..=90).map(|n| format!("## Detail {n}\n\n")).collect();
+    let source = format!("#contents(keep_together = true)\n\n+++\n\n# Part\n\n{details}");
+    let plan = plan(&source);
+    assert!(lines(&plan, 0)[0].starts_with("Part·"));
+    assert!(lines(&plan, 0).len() > 10 && lines(&plan, 1)[0].contains('·'));
+}
+
+#[test]
+fn a_slide_warns_that_it_keeps_no_part_of_the_contents_together() {
+    let source = "#document(body = false)\n#contents(keep_together = true)\n\n+++\n\n# One";
+    let document = mote::compile(source).unwrap();
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let plan = render::plan_with_fonts(&document, &resolver, None, None).unwrap();
+    let warned = |warning: &String| warning.contains("keep_together has no effect on a slide");
+    assert!(plan.warnings.iter().any(warned), "{:?}", plan.warnings);
+}
+
 #[test]
 fn the_contents_have_their_place_and_something_to_list() {
     let error = mote::compile("#list[#item[\n#contents()\n]]\n").unwrap_err();

@@ -4,6 +4,11 @@
 
 - [x] No content body or positional arguments.
 - [x] `levels`: positive integer, 3 if omitted: the deepest level of heading listed.
+- [x] `keep_together`: boolean, false if omitted: an entry of the first level stays on one
+  page with the deeper ones below it. DOCX emits `keepNext` on the entries, which Word
+  drops if it builds the table anew. The
+  [contents-kept-together](../../tests/office/probes/contents-kept-together.mote) probe
+  records it. A slide warns.
 - [x] `contents = false` on a [heading](heading.md) leaves it out.
 - [x] Entries are paragraphs in the styles `TOC1` to `TOC9`, which a document may declare.
 - [x] The number of a numbered heading, its text with its formatting, dots, and the page.

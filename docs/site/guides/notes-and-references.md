@@ -66,6 +66,8 @@ label.
 
 `#contents()` lists the headings of the document with their pages. Each entry leads
 to its heading. `levels` states how deep the list goes, three levels if omitted.
+`keep_together = true` keeps each first-level entry on one page with the entries below
+it.
 
 ```mote
 #document(page = { size = "a5" })

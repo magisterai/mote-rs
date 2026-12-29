@@ -24,6 +24,7 @@ const NUMBER_ROOM: f64 = 22.0;
 pub(crate) const LEVEL_INDENT: f64 = 11.0;
 pub(crate) const SPACE_AFTER: f64 = 5.0;
 const DEFAULT_LEVELS: f64 = 3.0;
+const KEEP_TOGETHER: &str = "keep_together";
 
 pub(crate) fn is_label(name: &str) -> bool {
     name.starts_with(LABEL)
@@ -264,6 +265,9 @@ impl Filling<'_> {
             match node {
                 Content::Element(contents) if contents.kind == ElementKind::Contents => {
                     let mut entries = self.entries(&contents, place);
+                    if place.on_slide && boolean(&contents.attributes, KEEP_TOGETHER) {
+                        warnings.push("contents.keep_together has no effect on a slide".into());
+                    }
                     if entries.is_empty() {
                         let source = contents.source_location.as_ref();
                         let source = source.map(|source| format!(" ({})", source.describe()));
@@ -308,16 +312,23 @@ impl Filling<'_> {
     fn entries(&self, contents: &Element, place: Place) -> Vec<Content> {
         let levels = number(&contents.attributes, "levels").unwrap_or(DEFAULT_LEVELS);
         let listed = |heading: &&Heading| heading.level as f64 <= levels;
-        let mut entries: Vec<_> = self
-            .headings
+        let headings: Vec<_> = self.headings.iter().filter(listed).collect();
+        let mut entries: Vec<_> = headings
             .iter()
-            .filter(listed)
             .map(|heading| self.entry(heading, contents, place))
             .collect();
-        // The marks of the field that Word has for the contents.
         if place.on_slide {
             return entries.into_iter().map(Content::from).collect();
         }
+        if boolean(&contents.attributes, KEEP_TOGETHER) {
+            // An entry stays with the next until one of the first level begins.
+            let first = headings.iter().map(|heading| heading.level).min();
+            for (entry, next) in entries.iter_mut().zip(headings.iter().skip(1)) {
+                let kept = Value::Boolean(Some(next.level) != first);
+                entry.attributes.insert("keep_with_next".into(), kept);
+            }
+        }
+        // The marks of the field that Word has for the contents.
         if let Some(first) = entries.first_mut() {
             first.attributes.insert(FIRST.into(), Value::Number(levels));
         }

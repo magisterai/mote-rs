@@ -65,6 +65,11 @@ styles. If one has a right tab stop, the `leader` of that leads to the number, o
 nothing if it states none. Otherwise each further level is indented by 11 points and 5 points follow
 each paragraph.
 
+`keep_together = true` keeps each entry of the first level on one page with the deeper
+entries below it, as if all of them but the last had `keep_with_next`. A group that is
+longer than a page is divided. It is off if omitted, as in Word, and has no effect on a
+slide.
+
 `contents = false` on a heading leaves it out. A heading that is left out still
 counts among numbered headings.
 

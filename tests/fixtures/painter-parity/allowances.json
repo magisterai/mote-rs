@@ -54,6 +54,7 @@
   "probes/column-flow": 0.001,
   "probes/column-gap": 0.001,
   "probes/contents": 0.01,
+  "probes/contents-kept-together": 0.001,
   "probes/contents-numbered": 0.0,
   "probes/contents-without-leaders": 0.0,
   "probes/core-font-widths": 0.023,

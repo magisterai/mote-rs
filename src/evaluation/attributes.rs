@@ -325,6 +325,7 @@ fn validate_named_argument(
             },
             Contents => match name {
                 "levels" => Some(ArgumentType::NumberOrString),
+                "keep_together" => Some(ArgumentType::Boolean),
                 _ => None,
             },
             Heading => match name {
@@ -524,7 +525,11 @@ pub(super) fn normalize_attribute(
             "numbering" if kind == Heading => normalize_numbering(value, span),
             _ => Ok(value),
         },
-        Contents if name == "levels" => normalize_integer(value, span, "contents levels", 1),
+        Contents => match name {
+            "levels" => normalize_integer(value, span, "contents levels", 1),
+            "keep_together" => normalize_boolean(value, span, "contents keep_together"),
+            _ => Ok(value),
+        },
         Divider => match name {
             "color" => normalize_color(value, span, name),
             "width" => normalize_measure(value, span, name),

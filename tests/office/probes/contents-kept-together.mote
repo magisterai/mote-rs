@@ -1,0 +1,69 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { width = inch(6), height = inch(7) }, margin = { top = pt(60), bottom = pt(60), left = pt(60), right = pt(60) })
+#style "TOC1" extends "Normal" (run = { bold = true }, paragraph = { spacing = { before = pt(9), after = pt(2) }, border = { bottom = { style = "single", width = pt(1), color = "#236192", space = pt(3) }, between = { style = "single", width = pt(1), color = "#cc3333", space = pt(2) } }, tabs = { { position = pt(312), alignment = "right" } } })
+#style "TOC2" extends "TOC1" (run = { bold = false })
+
+CONTENTS KEPT TOGETHER: each part begins a page with its details if they do not fit, and the lines stand between the entries as far from the text at the top of a page as within it.
+
+#contents(levels = 2, keep_together = true)
+
++++
+
+# Part 1
+
+## Detail 1.1
+
+## Detail 1.2
+
+## Detail 1.3
+
+## Detail 1.4
+
+## Detail 1.5
+
+# Part 2
+
+## Detail 2.1
+
+## Detail 2.2
+
+## Detail 2.3
+
+## Detail 2.4
+
+## Detail 2.5
+
+# Part 3
+
+## Detail 3.1
+
+## Detail 3.2
+
+## Detail 3.3
+
+## Detail 3.4
+
+## Detail 3.5
+
+# Part 4
+
+## Detail 4.1
+
+## Detail 4.2
+
+## Detail 4.3
+
+## Detail 4.4
+
+## Detail 4.5
+
+# Part 5
+
+## Detail 5.1
+
+## Detail 5.2
+
+## Detail 5.3
+
+## Detail 5.4
+
+## Detail 5.5

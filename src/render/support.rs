@@ -453,7 +453,7 @@ fn content(
                 allowed.push("style")
             }
             ElementKind::Divider => allowed.extend(["style", "color", "width", "spacing"]),
-            ElementKind::Contents => allowed.push("levels"),
+            ElementKind::Contents => allowed.extend(["levels", "keep_together"]),
             ElementKind::Tab | ElementKind::LineBreak | ElementKind::Notes => {}
         }
         unknown(attributes, &allowed, &path, warnings);
