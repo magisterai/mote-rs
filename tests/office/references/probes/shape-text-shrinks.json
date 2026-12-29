@@ -1,0 +1,82 @@
+{
+  "package_sha256": "1d11414c2870bac1096db346ff23688f727dfcdfb1f93ff7ce6b00318d2fc370",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 88.32,
+          "text": "A text of several lines that",
+          "x": 72.48
+        },
+        {
+          "baseline": 108.0,
+          "text": "shrinks to the frame of its",
+          "x": 72.48
+        },
+        {
+          "baseline": 127.68,
+          "text": "shape by itself",
+          "x": 72.48
+        },
+        {
+          "baseline": 148.56,
+          "text": "A text of several lines that shrinks by what is",
+          "x": 72.48
+        },
+        {
+          "baseline": 158.88,
+          "text": "stated, and so do the spaces between its",
+          "x": 72.48
+        },
+        {
+          "baseline": 168.96,
+          "text": "lines",
+          "x": 72.48
+        },
+        {
+          "baseline": 275.28,
+          "text": "Plain text beside large text and",
+          "x": 72.48
+        },
+        {
+          "baseline": 298.8,
+          "text": "another in one paragraph",
+          "x": 72.48
+        },
+        {
+          "baseline": 313.68,
+          "text": "• An item of a list",
+          "x": 108.48
+        },
+        {
+          "baseline": 330.24,
+          "text": "• Another item with bold words",
+          "x": 108.48
+        },
+        {
+          "baseline": 361.44,
+          "text": "A heading",
+          "x": 72.48
+        },
+        {
+          "baseline": 379.92,
+          "text": "A paragraph after it that takes",
+          "x": 72.48
+        },
+        {
+          "baseline": 398.4,
+          "text": "more than one line",
+          "x": 72.48
+        },
+        {
+          "baseline": 435.84,
+          "text": "A text that fits is not made smaller",
+          "x": 72.48
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

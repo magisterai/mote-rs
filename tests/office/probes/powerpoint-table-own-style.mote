@@ -1,0 +1,101 @@
+#document(body = false, page = { size = "16:9" })
+
+#style "T0" (type = "table", table = { cell = { alignment = "left" } })
+#style "T1" (type = "table", table = { first_row = { fill = "#003366" } })
+#style "T2" (type = "table", table = { first_row = { text = { italic = true } } })
+#style "T3" (type = "table", table = { last_row = { text = { italic = true } } })
+#style "T4" (type = "table", table = { first_column = { text = { italic = true } } })
+#style "T5" (type = "table", table = { last_column = { text = { italic = true } } })
+#style "T6" (type = "table", table = { banding = { rows = true } })
+#style "T7" (type = "table", table = { banding = { columns = true } })
+#style "T8" (type = "table", table = { first_row = { text = { italic = true } }, first_column = { text = { italic = true } }, banding = { rows = true } })
+#style "T9" (type = "table", table = { first_row = { text = { bold = false, color = "#00aa00" } }, last_row = { fill = "#884400" } })
+#style "T10" (type = "table", table = { first_row = { fill = "#003366", text = { color = "#ffffff" } }, banding = { odd = { fill = "#dddddd" } } })
+#style "T11" (type = "table", table = { last_column = { fill = "#003366" }, last_row = { text = { italic = true } } })
+
+#section[
+  #box(position = { x = pt(20), y = pt(20), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T0")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(255), y = pt(20), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T1")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(490), y = pt(20), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T2")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(725), y = pt(20), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T3")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(20), y = pt(190), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T4")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(255), y = pt(190), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T5")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(490), y = pt(190), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T6")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(725), y = pt(190), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T7")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(20), y = pt(360), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T8")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(255), y = pt(360), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T9")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(490), y = pt(360), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T10")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+  #box(position = { x = pt(725), y = pt(360), width = pt(220), height = pt(120) }, text = { font = "Arial", size = pt(14) })[
+#table(style = "T11")[
+#row[#cell[1A] #cell[1B] #cell[1C]]
+#row[#cell[2A] #cell[2B] #cell[2C]]
+#row[#cell[3A] #cell[3B] #cell[3C]]
+]
+]
+]

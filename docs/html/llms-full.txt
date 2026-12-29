@@ -6247,7 +6247,9 @@ The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 requests a fresh sequence, and `id` identifies shared sequence intent. The
 separator joins hierarchical levels, and is a period unless another is stated.
 `ending` follows the last level and is the separator if omitted, so that
-`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
+`ending = ""` numbers `3.1` in place of `3.1.`. A numbered heading has the indent of its
+style or its own, and its text begins at the next tab stop after the number, of which the
+indent is one. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote
@@ -8557,8 +8559,9 @@ a string. `alignment` accepts left, center, right, or justify;
 `resize` normalize respectively to those values. A shape whose text falls
 below its text area, because `fit` is `clip` or absent or because shrinking has
 reached its least size, gives a warning that names the shape. `scale` and
-`line_spacing_reduction` state [how much a text shrinks](presentations.md#box-appearance-and-text);
-Word draws the text of a shape in its full size. `text.paragraph`
+`line_spacing_reduction` state [how much a text shrinks](presentations.md#box-appearance-and-text).
+Word itself shrinks no text in a shape, so that DOCX states the sizes that the layout
+finds. `text.paragraph`
 uses the paragraph-style property family. Text and `text.list` also accept the
 established `spacing`, `spacing_before`, `spacing_after`, `line_spacing`, and
 `indent` fields.
@@ -9009,6 +9012,11 @@ the box equally, save that a row whose text needs more than an equal share
 takes what it needs and the others divide the remainder equally. A warning
 names the box where the rows cannot fit and the table passes the lower edge of
 its frame.
+A table on a slide that states no borders, neither itself nor its style or a cell, has the
+look that PowerPoint gives a new table: its cells have a tint of the first accent, and the
+first and last rows and columns that its style names have the accent, with bold white
+letters. What the document states takes the place of that. With
+`borders = { all = { style = "none" } }` a table has no look but its own.
 
 ```mote
 #section(body=false)[

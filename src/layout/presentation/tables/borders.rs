@@ -58,13 +58,14 @@ impl<'table> Edges<'table> {
                 else {
                     continue;
                 };
-                let format = table.formats[row_index][column]
+                let format = table.authored[row_index][column]
                     .as_ref()
                     .expect("origin format");
                 edges.insert(
                     (row_index, column),
                     ["top", "right", "bottom", "left"].map(|side| {
-                        let border = stated(table, cell, &format.cell, side);
+                        let border = stated(table, cell, &format.cell, side)
+                            .or_else(|| table.own_border(cell, side));
                         Edge {
                             specified: border.is_some(),
                             stroke: border.as_ref().and_then(stroke).or_else(|| {

@@ -28,6 +28,7 @@ mod run_properties;
 mod runs;
 mod sections;
 mod shapes;
+mod shrunk_text;
 mod styles;
 mod tables;
 mod values;
@@ -138,6 +139,7 @@ pub fn emit_with_options(
         let sections = crate::presentation::pages::sections(document);
         crate::media::ImageCatalog::load(&sections, resolver, source_name)
     })?;
+    let document = shrunk_text::stated(&document, &mut measurer)?;
     let document = &*document;
     let (mut embedded, mut font_warnings) = (EmbeddedFonts::new(), Vec::new());
     if options.embed_fonts {

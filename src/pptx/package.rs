@@ -270,9 +270,13 @@ pub(super) fn write(
             if let [Content::Element(table)] = element.children.as_slice()
                 && table.kind == ElementKind::Table
             {
-                let mut resolved =
-                    crate::presentation::tables::SlideTable::resolve(document, element, table)
-                        .map_err(Error)?;
+                let mut resolved = crate::presentation::tables::SlideTable::resolve(
+                    document,
+                    element,
+                    table,
+                    &deck.theme,
+                )
+                .map_err(Error)?;
                 if resolved.grid.column_count == 0 {
                     // The identifier is taken as for a table that is written.
                     next_shape += 1;
@@ -289,7 +293,6 @@ pub(super) fn write(
                 output.push_str(&super::tables::write(
                     document,
                     element,
-                    table,
                     &resolved,
                     &deck.theme,
                     &mut next_shape,

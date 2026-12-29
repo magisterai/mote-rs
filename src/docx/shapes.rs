@@ -351,11 +351,8 @@ fn body_properties(attributes: &Properties) -> Result<String, Error> {
     ] {
         output.push_str(&format!(" {field}=\"{}\"", length(&margin, name, 0)?));
     }
-    for name in [drawings::SCALE, drawings::LINE_SPACING_REDUCTION] {
-        if text.contains_key(name) {
-            let reason = "Word draws the text of a shape in its full size";
-            super::diagnostics::ignore("shape.text", name, reason);
-        }
+    if drawings::has_idle_scale(&text) {
+        super::diagnostics::ignore("shape.text", drawings::SCALE, "the text does not shrink");
     }
     match properties::text(&text, "fit").as_str() {
         "clip" => output.push_str("><a:noAutofit/></wps:bodyPr>"),

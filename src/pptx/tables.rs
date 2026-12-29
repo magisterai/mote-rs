@@ -1,19 +1,14 @@
 //! Editable DrawingML tables backed by shared slide table resolution.
 use super::{Error, escape, package::Relationship};
 use crate::{
-    model::{Document, Element, Properties},
-    presentation::{
-        Theme, color,
-        tables::{SlideTable, option_enabled},
-        units,
-    },
+    model::{Document, Element, Properties, Value},
+    presentation::{Theme, color, tables::SlideTable, units},
     properties::{number, object, text},
 };
 
 pub(super) fn write(
     document: &Document,
     container: &Element,
-    table: &Element,
     resolved: &SlideTable,
     theme: &Theme,
     next_shape: &mut usize,
@@ -30,7 +25,7 @@ pub(super) fn write(
     let mut output = format!(
         r#"<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="{identifier}" name="{name}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="{left}" y="{top}"/><a:ext cx="{width}" cy="{height}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl>"#
     );
-    output.push_str(&table_properties(resolved, table)?);
+    output.push_str(&table_properties(resolved)?);
     output.push_str("<a:tblGrid>");
     for width in &resolved.widths {
         output.push_str(&format!(r#"<a:gridCol w="{width}"/>"#));
@@ -60,12 +55,21 @@ pub(super) fn write(
             }
             output.push_str("><a:txBody><a:bodyPr/><a:lstStyle/>");
             if let Some(cell) = original {
-                let format = resolved.formats[row_index][column].as_ref().unwrap();
+                let format = resolved.authored[row_index][column].as_ref().unwrap();
+                // The style of the table has bold letters there, so that others are stated too.
+                let is_bold = resolved.is_bold(cell);
+                let mut attributes = format.text_attributes();
+                if is_bold {
+                    attributes
+                        .entry("bold".into())
+                        .or_insert(Value::Boolean(true));
+                }
                 output.push_str(&super::text::write(
                     document,
                     &cell.element.children,
-                    &format.text_attributes(),
+                    &attributes,
                     theme,
+                    is_bold,
                     relationships,
                 )?);
                 output.push_str("</a:txBody>");
@@ -80,30 +84,19 @@ pub(super) fn write(
     output.push_str("</a:tbl></a:graphicData></a:graphic></p:graphicFrame>");
     Ok(output)
 }
-fn table_properties(resolved: &SlideTable, table: &Element) -> Result<String, Error> {
-    let mut properties = resolved.style.clone();
-    properties.extend(table.attributes.clone());
+fn table_properties(resolved: &SlideTable) -> Result<String, Error> {
+    let regions = &resolved.regions;
     let mut output = String::from("<a:tblPr");
-    for (name, field) in [
-        ("first_row", "firstRow"),
-        ("last_row", "lastRow"),
-        ("first_column", "firstCol"),
-        ("last_column", "lastCol"),
-        ("banded_rows", "bandRow"),
-        ("banded_columns", "bandCol"),
+    for (is_apart, field) in [
+        (regions.first_row, "firstRow"),
+        (regions.last_row, "lastRow"),
+        (regions.first_column, "firstCol"),
+        (regions.last_column, "lastCol"),
+        (regions.banded_rows, "bandRow"),
+        (regions.banded_columns, "bandCol"),
     ] {
-        if option_enabled(&properties, name) {
+        if is_apart {
             output.push_str(&format!(r#" {field}="1""#));
-        }
-    }
-    if let Some(banding) = object(&properties, "banding") {
-        for (names, field) in [
-            (["rows", "odd", "even"], "bandRow"),
-            (["columns", "odd_column", "even_column"], "bandCol"),
-        ] {
-            if names.iter().any(|name| option_enabled(banding, name)) {
-                output.push_str(&format!(r#" {field}="1""#));
-            }
         }
     }
     output.push_str(&format!(

@@ -271,7 +271,8 @@ impl Numbering {
                             (1..=level + 1).map(|index| format!("%{index}")).collect();
                         (
                             format!("{}{ending}", parts.join(separator)),
-                            "<w:ind w:left=\"0\" w:hanging=\"0\"/>".into(),
+                            // The indent is that of the style of the heading.
+                            String::new(),
                         )
                     }
                 };

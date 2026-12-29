@@ -10,11 +10,14 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
+/// Writes the paragraphs of a frame. Where a style beneath has bold letters, each text states
+/// its weight.
 pub(super) fn write(
     document: &Document,
     content: &[Content],
     attributes: &Properties,
     theme: &crate::presentation::Theme,
+    states_weight: bool,
     relationships: &mut Vec<Relationship>,
 ) -> Result<String, Error> {
     let paragraphs = crate::presentation::text::resolve(
@@ -41,12 +44,18 @@ pub(super) fn write(
                 document,
                 &TextRun::new(if checked { "☒" } else { "☐" }, style),
                 None,
+                states_weight,
             )?);
             let mut style = TextStyle::default();
             style.measurement.font.clear();
             style.measurement.size_points = 0.0;
             style.color.clear();
-            output.push_str(&run_xml(document, &TextRun::new(" ", style), None)?);
+            output.push_str(&run_xml(
+                document,
+                &TextRun::new(" ", style),
+                None,
+                states_weight,
+            )?);
         }
         let mut link_ids = BTreeMap::new();
         let mut at_start = true;
@@ -60,7 +69,7 @@ pub(super) fn write(
                     },
                 )?;
                 if equation.xml.is_empty() {
-                    output.push_str(&run_xml(document, run, None)?);
+                    output.push_str(&run_xml(document, run, None, states_weight)?);
                 } else {
                     output.push_str(&equation.xml);
                 }
@@ -101,7 +110,7 @@ pub(super) fn write(
                 })
             });
             let link = relationship.map(|identifier| (identifier, theme.colors[10].as_str()));
-            output.push_str(&run_xml(document, &run, link)?);
+            output.push_str(&run_xml(document, &run, link, states_weight)?);
             at_start = run.preserve_space && run.text.ends_with('\n');
         }
         // An empty line at the end has the height that this states. Any other line would
@@ -234,6 +243,7 @@ fn run_xml(
     document: &Document,
     run: &TextRun,
     link: Option<(usize, &str)>,
+    states_weight: bool,
 ) -> Result<String, Error> {
     if run.text.is_empty() {
         return Ok(String::new());
@@ -275,13 +285,18 @@ fn run_xml(
     }
     Ok(format!(
         "{begin}{}<a:t>{}</a:t>{end}",
-        run_properties(document, run, &click)?,
+        run_properties(document, run, &click, states_weight)?,
         escape(&run.text)?
     ))
 }
 
 /// Writes the properties of the text of a run, with what a click on it does.
-fn run_properties(document: &Document, run: &TextRun, click: &str) -> Result<String, Error> {
+fn run_properties(
+    document: &Document,
+    run: &TextRun,
+    click: &str,
+    states_weight: bool,
+) -> Result<String, Error> {
     let style = &run.style;
     let mut output = String::from("<a:rPr lang=\"en-US\"");
     if matches!(
@@ -289,6 +304,8 @@ fn run_properties(document: &Document, run: &TextRun, click: &str) -> Result<Str
         FontVariant::Bold | FontVariant::BoldItalic
     ) {
         output.push_str(" b=\"1\"");
+    } else if states_weight {
+        output.push_str(" b=\"0\"");
     }
     if matches!(
         style.measurement.variant,

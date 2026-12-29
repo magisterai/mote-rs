@@ -44,6 +44,7 @@ pub(super) fn write(
             &element.children,
             &attributes,
             theme,
+            false,
             relationships,
         )?;
         output.push_str(&format!(

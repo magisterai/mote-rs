@@ -1,5 +1,6 @@
 //! Drawing-unit table geometry and formatting shared by slide outputs.
 mod formatting;
+mod own_style;
 use super::units;
 use crate::{
     model::{Content, Document, Element, ElementKind, Properties},
@@ -7,6 +8,11 @@ use crate::{
     tables::{self, GridCell, TableGrid},
 };
 pub(crate) use formatting::{CellFormat, border_for_side, option_enabled};
+pub(crate) use own_style::Regions;
+
+/// The style without borders and fills, which leaves the look of a table to the document.
+const NEUTRAL_STYLE: &str = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}";
+const OWN_STYLE: &str = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}";
 
 pub(crate) struct SlideTable {
     pub grid: TableGrid,
@@ -16,10 +22,13 @@ pub(crate) struct SlideTable {
     /// Whether each row states its own height. A row that states none takes a
     /// share of the box.
     pub stated_heights: Vec<bool>,
-    pub style: Properties,
     pub borders: Properties,
     pub style_identifier: String,
     pub neutral_style: bool,
+    pub regions: Regions,
+    /// The format that the document states for each cell.
+    pub authored: Vec<Vec<Option<CellFormat>>>,
+    /// The format with which each cell is drawn, which has what the style of PowerPoint adds.
     pub formats: Vec<Vec<Option<CellFormat>>>,
 }
 impl SlideTable {
@@ -27,6 +36,7 @@ impl SlideTable {
         document: &Document,
         container: &Element,
         table: &Element,
+        theme: &super::Theme,
     ) -> Result<Self, String> {
         let mut bounds = super::box_bounds(&container.attributes)?;
         if let Some(width) = units(table.attributes.get("width"))
@@ -97,13 +107,35 @@ impl SlideTable {
             .map(|name| text(&properties, name))
             .find(|value| !value.is_empty())
             .unwrap_or_default();
-        let neutral_style = authored && explicit.is_empty();
+        let neutral_style = authored && explicit.is_empty() || explicit == NEUTRAL_STYLE;
+        let regions = Regions::of(&properties);
+        let size = [grid.rows.len(), grid.column_count];
+        let drawn = |cell: &Option<GridCell>, format: &Option<CellFormat>| {
+            let format = format.as_ref()?;
+            Some(match cell {
+                Some(cell) if !neutral_style => {
+                    regions.format(document, theme, cell, size).beneath(format)
+                }
+                _ => format.clone(),
+            })
+        };
+        let drawn = grid
+            .rows
+            .iter()
+            .zip(&formats)
+            .map(|(row, formats)| {
+                row.iter()
+                    .zip(formats)
+                    .map(|(cell, format)| drawn(cell, format))
+            })
+            .map(Iterator::collect)
+            .collect();
         let style_identifier = if !explicit.is_empty() {
             explicit
         } else if neutral_style {
-            "{2D5ABB26-0587-4C30-8999-92F81FD0307C}".into()
+            NEUTRAL_STYLE.into()
         } else {
-            "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}".into()
+            OWN_STYLE.into()
         };
         Ok(Self {
             grid,
@@ -111,12 +143,23 @@ impl SlideTable {
             widths,
             heights,
             stated_heights,
-            style,
             borders,
             style_identifier,
             neutral_style,
-            formats,
+            regions,
+            authored: formats,
+            formats: drawn,
         })
+    }
+    /// Whether the style of PowerPoint has bold letters in a cell.
+    pub fn is_bold(&self, cell: &GridCell) -> bool {
+        let (rows, columns) = (self.grid.rows.len(), self.grid.column_count);
+        !self.neutral_style && self.regions.is_outer(cell, rows, columns)
+    }
+    /// The line that the style of PowerPoint draws at a side of a cell which states none.
+    pub fn own_border(&self, cell: &GridCell, side: &str) -> Option<Properties> {
+        let border = self.regions.border(cell, side, self.grid.rows.len());
+        border.filter(|_| !self.neutral_style)
     }
     pub fn border(
         &self,

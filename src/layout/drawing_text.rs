@@ -27,6 +27,22 @@ impl Shrinking {
         scale: 1.0,
         reduction: 0.0,
     };
+    /// The size of letters, which PowerPoint draws at whole points.
+    pub fn size(self, size: f64) -> f64 {
+        if self.scale == 1.0 {
+            size
+        } else {
+            (size * self.scale).round().max(1.0)
+        }
+    }
+    pub fn line_spacing(self, spacing: LineSpacing) -> LineSpacing {
+        match spacing {
+            LineSpacing::Multiple(multiple) => {
+                LineSpacing::Multiple((multiple - self.reduction).max(0.0))
+            }
+            spacing => spacing,
+        }
+    }
     fn by(scale: f64) -> Self {
         Self {
             scale,
@@ -108,22 +124,14 @@ pub(crate) fn within_frame(
         if !alignment.is_empty() {
             style.alignment = alignment.into();
         }
-        let Shrinking { scale, reduction } = shrinking;
-        if reduction > 0.0
-            && let LineSpacing::Multiple(multiple) = &mut style.line_spacing
-        {
-            *multiple = (*multiple - reduction).max(0.0);
-        }
-        if scale != 1.0 {
-            // PowerPoint draws letters of whole points, and leaves what is stated in points
-            // between lines and paragraphs, and the indents, as it is.
-            let shrink = |size: &mut f64| *size = (*size * scale).round().max(1.0);
-            shrink(&mut style.text.measurement.size_points);
-            for run in &mut runs {
-                shrink(&mut run.style.measurement.size_points);
-            }
-        }
+        // What is stated in points between lines and paragraphs, and the indents, stay as
+        // they are.
         if shrinking != Shrinking::NONE {
+            let sizes = runs.iter_mut().map(|run| &mut run.style.measurement);
+            for measurement in sizes.chain([&mut style.text.measurement]) {
+                measurement.size_points = shrinking.size(measurement.size_points);
+            }
+            style.line_spacing = shrinking.line_spacing(style.line_spacing);
             style.line_height = style.line_spacing.height(&style.text);
         }
         if is_slide(&style) {

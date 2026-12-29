@@ -625,3 +625,22 @@ fn a_text_may_state_how_much_it_shrinks() {
         assert!(mote::compile(&source).is_err(), "{refused}");
     }
 }
+
+#[test]
+fn text_that_is_not_bold_says_so_where_the_style_of_powerpoint_is() {
+    let table = |style: &str| {
+        let slide = first_slide(&format!(
+            "#style \"T\" (type = \"table\", table = {{ {style} }})\n\n#document(body = false)\n\n#section[\n#table(style = \"T\")[\n#row[#cell[Head]]\n#row[#cell[Text]]\n]\n]\n"
+        ));
+        [r#" b="1""#, r#" b="0""#].map(|weight| slide.matches(weight).count())
+    };
+    let borders = "borders = { all = { style = \"none\" } }";
+    assert_eq!(table(r##"first_row = { fill = "#003366" }"##), [1, 0]);
+    assert_eq!(table("first_row = { text = { bold = false } }"), [0, 1]);
+    assert_eq!(
+        table(&format!(
+            r##"{borders}, first_row = {{ fill = "#003366" }}"##
+        )),
+        [0, 0]
+    );
+}

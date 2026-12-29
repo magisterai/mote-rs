@@ -132,8 +132,8 @@ pub(crate) fn place(
     described: &str,
 ) -> Result<Vec<String>, LayoutError> {
     let mut warnings = Vec::new();
-    let table =
-        SlideTable::resolve(document, container, element).map_err(LayoutError::Unsupported)?;
+    let table = SlideTable::resolve(document, container, element, theme)
+        .map_err(LayoutError::Unsupported)?;
     if table.bounds[2] <= 0 || table.bounds[3] <= 0 {
         return Ok(warnings);
     }
@@ -164,7 +164,7 @@ pub(crate) fn place(
                 columns[(column + cell.column_span).min(columns.len() - 1)] - columns[column],
                 rows[(row_index + cell.row_span).min(rows.len() - 1)] - rows[row_index],
             ];
-            if let Some(color) = fill(&table, &format.cell, column, theme) {
+            if let Some(color) = color(format.cell.get("fill")) {
                 let alpha = crate::tables::fill_alpha(&format.cell);
                 page.operations
                     .push(PageOperation::area(bounds, color, alpha));
@@ -222,24 +222,6 @@ pub(crate) fn place(
         .extend(borders::operations(&table, origin, &columns, &rows));
     Ok(warnings)
 }
-/// The fill of a cell: the one it states, or that of the style which PowerPoint
-/// gives a table without one.
-pub(crate) fn fill(
-    table: &SlideTable,
-    cell: &Properties,
-    column: usize,
-    theme: &Theme,
-) -> Option<String> {
-    color(cell.get("fill")).or_else(|| {
-        (!table.neutral_style).then(|| {
-            if column == 0 && table.style.contains_key("first_column") {
-                "2E67E8".into()
-            } else {
-                tinted(&theme.colors[4])
-            }
-        })
-    })
-}
 fn offsets(lengths: &[i64]) -> Vec<f64> {
     let mut output = vec![0.0];
     for length in lengths {
@@ -271,27 +253,4 @@ fn content_bounds(bounds: [f64; 4], attributes: &Properties) -> [f64; 4] {
         (bounds[2] - left - right).max(1.0),
         (bounds[3] - top - bottom).max(1.0),
     ]
-}
-fn tinted(color: &str) -> String {
-    let Ok(value) = u32::from_str_radix(color.trim_start_matches('#'), 16) else {
-        return "E8EAFB".into();
-    };
-    [16, 8, 0]
-        .iter()
-        .map(|shift| {
-            let encoded = ((value >> shift) & 255) as f64 / 255.0;
-            let linear = if encoded <= 0.04045 {
-                encoded / 12.92
-            } else {
-                ((encoded + 0.055) / 1.055).powf(2.4)
-            };
-            let tinted = linear * 0.2 + 0.8;
-            let encoded = if tinted <= 0.0031308 {
-                tinted * 12.92
-            } else {
-                1.055 * tinted.powf(1.0 / 2.4) - 0.055
-            };
-            format!("{:02X}", (encoded * 255.0).round() as u8)
-        })
-        .collect()
 }

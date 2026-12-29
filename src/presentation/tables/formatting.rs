@@ -3,7 +3,7 @@ use crate::{
     properties::{boolean, object, text},
     tables::GridCell,
 };
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct CellFormat {
     pub cell: Properties,
     pub paragraph: Properties,
@@ -22,6 +22,14 @@ const CELL_FIELDS: &[&str] = &[
     "no_wrap",
 ];
 impl CellFormat {
+    /// What another format states takes the place of what this one does.
+    pub(super) fn beneath(mut self, format: &Self) -> Self {
+        self.cell.extend(format.cell.clone());
+        self.paragraph.extend(format.paragraph.clone());
+        self.text.extend(format.text.clone());
+        self
+    }
+
     pub fn text_attributes(&self) -> Properties {
         let mut attributes = self.text.clone();
         attributes.insert("paragraph".into(), Value::Object(self.paragraph.clone()));

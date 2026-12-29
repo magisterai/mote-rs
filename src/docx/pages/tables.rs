@@ -41,8 +41,8 @@ impl Writer<'_, '_> {
         container: &Element,
         table: &Element,
     ) -> Result<([i64; 4], String), Error> {
-        let resolved =
-            SlideTable::resolve(self.document, container, table).map_err(Error::InvalidValue)?;
+        let resolved = SlideTable::resolve(self.document, container, table, self.theme)
+            .map_err(Error::InvalidValue)?;
         let heights = tables::row_heights(self.document, &resolved, self.theme, self.measurer)
             .map_err(|error| Error::Unsupported(error.to_string()))?;
         let [left, top, width, _] = resolved.bounds;
@@ -191,7 +191,7 @@ impl Writer<'_, '_> {
             output.push_str(&border_xml(side, stroke)?);
         }
         output.push_str("</w:tcBorders>");
-        if let Some(fill) = tables::fill(table, attributes, column, self.theme) {
+        if let Some(fill) = crate::presentation::color(attributes.get("fill")) {
             let alpha = crate::tables::fill_alpha(attributes);
             let fill = super::super::tables::shaded(&fill, alpha);
             output.push_str(&format!(

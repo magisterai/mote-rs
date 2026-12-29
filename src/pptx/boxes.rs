@@ -74,6 +74,7 @@ pub(super) fn write(
         &element.children,
         &text_attributes,
         theme,
+        false,
         relationships,
     )?;
     // The text of a title, and the mark that ends its paragraph, would otherwise have the

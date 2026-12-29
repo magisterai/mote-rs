@@ -385,7 +385,7 @@ impl<'document> LayoutStyleResolver<'document> {
     /// Word sets a single line of a font file at the ascender, descender and
     /// line gap of its horizontal header. The core PDF fonts, which have no
     /// file, keep the default calibration.
-    pub(super) fn measure_font_line_heights(
+    pub(crate) fn measure_font_line_heights(
         &mut self,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) {

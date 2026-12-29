@@ -242,7 +242,9 @@ The formats are <code>decimal</code>, <code>lower_alpha</code>, <code>upper_alph
 requests a fresh sequence, and <code>id</code> identifies shared sequence intent. The
 separator joins hierarchical levels, and is a period unless another is stated.
 <code>ending</code> follows the last level and is the separator if omitted, so that
-<code>ending = ""</code> numbers <code>3.1</code> in place of <code>3.1.</code>. Omitted fields stay absent. Evaluation
+<code>ending = ""</code> numbers <code>3.1</code> in place of <code>3.1.</code>. A numbered heading has the indent of its
+style or its own, and its text begins at the next tab stop after the number, of which the
+indent is one. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#heading</span>(<span class="token-number">2</span>, <span class="token-property">numbering</span> = { <span class="token-property">enabled</span> = <span class="token-constant">true</span>, <span class="token-property">id</span> = <span class="token-string">&quot;chapters&quot;</span>, <span class="token-property">format</span> = <span class="token-string">&quot;decimal&quot;</span>, <span class="token-property">separator</span> = <span class="token-string">&quot;.&quot;</span>, <span class="token-property">start</span> = <span class="token-number">1</span>, <span class="token-property">restart</span> = <span class="token-constant">false</span> })[Scope]</code></pre></div>
 <h2 id="7-list-and-item-attributes">7. List and item attributes<a class="anchor" href="#7-list-and-item-attributes" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -592,7 +594,9 @@ The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 requests a fresh sequence, and `id` identifies shared sequence intent. The
 separator joins hierarchical levels, and is a period unless another is stated.
 `ending` follows the last level and is the separator if omitted, so that
-`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
+`ending = ""` numbers `3.1` in place of `3.1.`. A numbered heading has the indent of its
+style or its own, and its text begins at the next tab stop after the number, of which the
+indent is one. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote

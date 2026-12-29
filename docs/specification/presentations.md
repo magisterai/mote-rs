@@ -83,6 +83,11 @@ the box equally, save that a row whose text needs more than an equal share
 takes what it needs and the others divide the remainder equally. A warning
 names the box where the rows cannot fit and the table passes the lower edge of
 its frame.
+A table on a slide that states no borders, neither itself nor its style or a cell, has the
+look that PowerPoint gives a new table: its cells have a tint of the first accent, and the
+first and last rows and columns that its style names have the accent, with bold white
+letters. What the document states takes the place of that. With
+`borders = { all = { style = "none" } }` a table has no look but its own.
 
 ```mote
 #section(body=false)[

@@ -1,0 +1,23 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (run = { font = "Arial", size = pt(12) })
+#style "Large" (type = "character", run = { size = pt(24) })
+
+#shape(position = { width = pt(220), height = pt(60) }, border = { width = pt(1), color = "#888888" }, text = { font = "Arial", size = pt(18), fit = "shrink" })[A text of several lines that shrinks to the frame of its shape by itself]
+
+#shape(position = { width = pt(220), height = pt(110) }, border = { width = pt(1), color = "#888888" }, text = { font = "Arial", size = pt(18), fit = "shrink", scale = 62.5, line_spacing_reduction = 20 })[A text of several lines that shrinks by what is stated, and so do the spaces between its lines]
+
+#shape(position = { width = pt(220), height = pt(80) }, border = { width = pt(1), color = "#888888" }, text = { font = "Arial", size = pt(12), fit = "shrink" })[
+Plain text beside #span(size = pt(20))[large text] and #span(style = "Large")[another] in one paragraph
+
+- An item of a list
+- Another item with **bold** words
+]
+
+#shape(position = { width = pt(220), height = pt(70) }, border = { width = pt(1), color = "#888888" }, text = { font = "Arial", size = pt(16), fit = "shrink" })[
+## A heading
+
+A paragraph after it that takes more than one line
+]
+
+#shape(position = { width = pt(220), height = pt(60) }, border = { width = pt(1), color = "#888888" }, text = { font = "Arial", size = pt(12), fit = "shrink" })[A text that fits is not made smaller]

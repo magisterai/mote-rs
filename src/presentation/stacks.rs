@@ -47,7 +47,8 @@ impl Measures<'_, '_> {
     fn table_height(&mut self, table: &Element, width: i64) -> Result<i64, String> {
         let attributes = Properties::from([("position".into(), position([0, 0, width, 1]))]);
         let container = positioned(table, attributes, Vec::new());
-        let table = super::tables::SlideTable::resolve(self.document, &container, table)?;
+        let table =
+            super::tables::SlideTable::resolve(self.document, &container, table, self.theme)?;
         crate::layout::presentation::tables::row_heights(
             self.document,
             &table,

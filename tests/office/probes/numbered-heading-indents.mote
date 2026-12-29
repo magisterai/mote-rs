@@ -1,0 +1,25 @@
+#document(page = { size = "letter" })
+
+#style "Normal" (run = { font = "Arial", size = pt(11) })
+#style "Heading1" extends "Normal" (paragraph = { indent = { left = pt(21.6), hanging = pt(21.6) } }, run = { bold = true, size = pt(14) })
+#style "Heading2" extends "Normal" (paragraph = { indent = { left = pt(50), hanging = pt(30) } }, run = { bold = true, size = pt(12) })
+#style "Heading3" extends "Normal" (paragraph = { indent = { left = pt(20) } }, run = { italic = true })
+#style "Heading4" extends "Normal" (paragraph = { tabs = { { position = pt(60), alignment = "left" } } })
+#style "Heading5" extends "Normal" (paragraph = { indent = { left = pt(12), hanging = pt(12) } })
+#set heading(numbering = { enabled = true, ending = "" })
+
+# The first heading, which is long enough for a second line, begins its lines at the indent of its style
+
+## The second level hangs by thirty points and is long enough for a second line, so that the lines are measured
+
+### The third level has an indent without a hanging line and a text that goes on to a second line of the page
+
+#### The fourth level has a stop of its own
+
+##### The fifth level has a number that is wider than its indent
+
+# Another first heading
+
+#heading(level = 1, indent = { left = pt(40), hanging = pt(40) })[A heading with an indent of its own]
+
+The text goes on.

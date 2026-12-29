@@ -277,3 +277,15 @@ fn a_heading_number_ends_as_stated() {
         );
     }
 }
+
+#[test]
+fn a_numbered_heading_keeps_the_indent_of_its_style() {
+    let parts = support::package(concat!(
+        "#style \"Heading1\" (paragraph = { indent = { left = pt(21.6), hanging = pt(21.6) } })\n\n",
+        "#heading(1, numbering = { enabled = true })[Scope]"
+    ));
+    let indent = r#"<w:ind w:left="432" w:hanging="432"/>"#;
+    assert!(parts["word/styles.xml"].contains(indent));
+    assert!(!parts["word/numbering.xml"].contains("<w:ind "));
+    assert!(!parts["word/document.xml"].contains("<w:ind "));
+}

@@ -245,7 +245,9 @@ The formats are `decimal`, `lower_alpha`, `upper_alpha`, `lower_roman`, and
 requests a fresh sequence, and `id` identifies shared sequence intent. The
 separator joins hierarchical levels, and is a period unless another is stated.
 `ending` follows the last level and is the separator if omitted, so that
-`ending = ""` numbers `3.1` in place of `3.1.`. Omitted fields stay absent. Evaluation
+`ending = ""` numbers `3.1` in place of `3.1.`. A numbered heading has the indent of its
+style or its own, and its text begins at the next tab stop after the number, of which the
+indent is one. Omitted fields stay absent. Evaluation
 neither advances counters nor inserts number text into heading children.
 
 ```mote

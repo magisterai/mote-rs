@@ -402,3 +402,32 @@ fn a_group_in_the_text_takes_the_room_of_its_turned_parts() {
     );
     assert!(body.contains(r#"<wp:effectExtent l="381000" t="0" r="381000" b="0"/>"#));
 }
+
+#[test]
+fn word_is_told_the_size_at_which_the_text_of_a_shape_fits() {
+    let shape = |text: &str, body: &str| {
+        let source = format!(
+            "#shape(position = {{ width = pt(200), height = pt(100) }}, text = {{ font = \"Arial\", size = pt(18), fit = \"shrink\"{text} }})[{body}]"
+        );
+        let document = mote::compile(&source).unwrap();
+        let resolver = mote::source::FileAssetResolver::new(".").unwrap();
+        let package = mote::docx::emit_with_assets(&document, &resolver, None).unwrap();
+        let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package.bytes)).unwrap();
+        let mut part = archive.by_name("word/document.xml").unwrap();
+        let mut xml = String::new();
+        std::io::Read::read_to_string(&mut part, &mut xml).unwrap();
+        let sizes = xml.split("<w:sz w:val=\"").skip(1);
+        let sizes: Vec<_> = sizes
+            .map(|rest| rest.split('"').next().unwrap().to_owned())
+            .collect();
+        (sizes, xml.contains(r#"w:line="192" w:lineRule="auto""#))
+    };
+    assert_eq!(shape("", "Text"), (vec!["36".into()], false));
+    let stated = ", scale = 50, line_spacing_reduction = 20";
+    assert_eq!(shape(stated, "Text"), (vec!["18".into()], true));
+    let body = "Text #span(size = pt(30))[large]";
+    assert_eq!(shape(stated, body), (vec!["18".into(), "30".into()], true));
+    let long = "A text of many words that is much too long for the frame of its shape. ".repeat(4);
+    let (sizes, _) = shape("", &long);
+    assert!(sizes[0].parse::<u32>().unwrap() < 36, "{sizes:?}");
+}

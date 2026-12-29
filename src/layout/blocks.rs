@@ -402,7 +402,9 @@ impl BlockBuilder<'_, '_, '_> {
             let mut separator = TextRun::new(" ", style.text.clone());
             separator.synthetic_tab = true;
             separator.preserve_space = true;
-            separator.fixed_advance = Some(((width / 36.0).floor() + 1.0) * 36.0 - width);
+            let marker_end = style.indent_left + style.first_line + width;
+            let start = item_start(&style.tab_stops, marker_end, style.indent_left);
+            separator.fixed_advance = Some(start - marker_end);
             runs.splice(0..0, [marker, separator]);
         }
         let mut paragraph = plan_resolved_paragraph(
