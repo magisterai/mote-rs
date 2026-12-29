@@ -536,5 +536,5 @@ pub(super) fn evaluate(
     if preserve_space && matches!(signature.kind, ElementKind::Code | ElementKind::Raw) {
         super::normalize_preserved_content(&mut element.children);
     }
-    Ok(Content::Element(element))
+    Ok(Content::Element(element.into()))
 }

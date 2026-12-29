@@ -12,7 +12,9 @@ use crate::{
     model::{Element, Properties},
     properties as property_values, tables,
 };
+pub(crate) use columns::Intrinsic;
 
+#[derive(Clone)]
 pub(super) struct TablePlan {
     pub anchors: Vec<String>,
     pub rows: Vec<RowPlan>,
@@ -24,6 +26,7 @@ pub(super) struct TablePlan {
     /// The distance of a table on the left from the text, which may be negative.
     indent: f64,
 }
+#[derive(Clone)]
 pub(super) struct RowPlan {
     pub cells: Vec<CellPlan>,
     pub height: f64,
@@ -46,6 +49,7 @@ impl RowPlan {
         widths.fold(0.0, f64::max)
     }
 }
+#[derive(Clone)]
 pub(super) struct CellPlan {
     pub column: usize,
     pub column_span: usize,

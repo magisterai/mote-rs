@@ -101,9 +101,18 @@ struct PassInputs {
     total: usize,
 }
 
+fn states_run_attributes(element: &Element) -> bool {
+    matches!(element.kind, ElementKind::Paragraph | ElementKind::Heading)
+        && crate::properties::PARAGRAPH_RUN_ATTRIBUTES
+            .iter()
+            .any(|name| element.attributes.contains_key(*name))
+}
+
 fn remove_paragraph_run_attributes(content: &mut [Content]) {
     for node in content {
-        if let Content::Element(element) = node {
+        if let Content::Element(element) = node
+            && element.holds(&states_run_attributes)
+        {
             if matches!(element.kind, ElementKind::Paragraph | ElementKind::Heading) {
                 for name in crate::properties::PARAGRAPH_RUN_ATTRIBUTES {
                     element.attributes.remove(name);

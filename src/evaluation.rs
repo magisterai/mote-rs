@@ -525,20 +525,26 @@ fn evaluate_nodes(
             NodeKind::FootnoteReference(name) => {
                 notes::markdown_reference(name, node.span, context, document)?
             }
-            NodeKind::Divider => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Divider,
-                attributes: Properties::new(),
-                children: Vec::new(),
-            }),
-            NodeKind::PageBreak => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Break,
-                attributes: Properties::from([("type".into(), Value::String("page".into()))]),
-                children: Vec::new(),
-            }),
+            NodeKind::Divider => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Divider,
+                    attributes: Properties::new(),
+                    children: Vec::new(),
+                }
+                .into(),
+            ),
+            NodeKind::PageBreak => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Break,
+                    attributes: Properties::from([("type".into(), Value::String("page".into()))]),
+                    children: Vec::new(),
+                }
+                .into(),
+            ),
             NodeKind::Table(rows) => tables::evaluate_markdown(rows, context, document)?,
             NodeKind::Text(text) => Content::Text(text.clone()),
             NodeKind::LineBreak { hard } => Content::Text(
@@ -563,76 +569,97 @@ fn evaluate_nodes(
                 level,
                 marker,
                 body,
-            } => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Heading,
-                attributes: Properties::from([
-                    ("level".into(), Value::Number(*level as f64)),
-                    ("marker".into(), Value::String(marker.clone())),
-                ]),
-                children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
-            }),
-            NodeKind::Strong(body) => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Strong,
-                attributes: Properties::new(),
-                children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
-            }),
-            NodeKind::Emphasis(body) => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Emphasis,
-                attributes: Properties::new(),
-                children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
-            }),
-            NodeKind::CodeFence { text, language } => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Raw,
-                attributes: {
-                    let mut attributes =
-                        Properties::from([("preserve_space".into(), Value::Boolean(true))]);
-                    if !language.is_empty() {
-                        attributes.insert("language".into(), Value::String(language.clone()));
-                    }
-                    attributes
-                },
-                children: vec![Content::Text(normalize_line_endings(text))],
-            }),
-            NodeKind::Code(text) => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Code,
-                attributes: Properties::new(),
-                children: vec![Content::Text(text.clone())],
-            }),
+            } => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Heading,
+                    attributes: Properties::from([
+                        ("level".into(), Value::Number(*level as f64)),
+                        ("marker".into(), Value::String(marker.clone())),
+                    ]),
+                    children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
+                }
+                .into(),
+            ),
+            NodeKind::Strong(body) => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Strong,
+                    attributes: Properties::new(),
+                    children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
+                }
+                .into(),
+            ),
+            NodeKind::Emphasis(body) => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Emphasis,
+                    attributes: Properties::new(),
+                    children: evaluate_nodes(body, ContentMode::Inline, context, document)?,
+                }
+                .into(),
+            ),
+            NodeKind::CodeFence { text, language } => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Raw,
+                    attributes: {
+                        let mut attributes =
+                            Properties::from([("preserve_space".into(), Value::Boolean(true))]);
+                        if !language.is_empty() {
+                            attributes.insert("language".into(), Value::String(language.clone()));
+                        }
+                        attributes
+                    },
+                    children: vec![Content::Text(normalize_line_endings(text))],
+                }
+                .into(),
+            ),
+            NodeKind::Code(text) => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Code,
+                    attributes: Properties::new(),
+                    children: vec![Content::Text(text.clone())],
+                }
+                .into(),
+            ),
             NodeKind::ListItem {
                 marker,
                 checked,
                 body,
-            } => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::ListItem,
-                attributes: {
-                    let mut attributes =
-                        Properties::from([("marker".into(), Value::String(marker.clone()))]);
-                    if let Some(checked) = checked {
-                        attributes.insert("checked".into(), Value::Boolean(*checked));
-                    }
-                    attributes
-                },
-                children: evaluate_nodes(body, ContentMode::MarkdownItem, context, document)?,
-            }),
-            NodeKind::Blockquote(body) => Content::Element(Element {
-                source_name: None,
-                source_location: None,
-                kind: ElementKind::Blockquote,
-                attributes: Properties::new(),
-                children: evaluate_nodes(body, ContentMode::Block, context, document)?,
-            }),
+            } => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::ListItem,
+                    attributes: {
+                        let mut attributes =
+                            Properties::from([("marker".into(), Value::String(marker.clone()))]);
+                        if let Some(checked) = checked {
+                            attributes.insert("checked".into(), Value::Boolean(*checked));
+                        }
+                        attributes
+                    },
+                    children: evaluate_nodes(body, ContentMode::MarkdownItem, context, document)?,
+                }
+                .into(),
+            ),
+            NodeKind::Blockquote(body) => Content::Element(
+                Element {
+                    source_name: None,
+                    source_location: None,
+                    kind: ElementKind::Blockquote,
+                    attributes: Properties::new(),
+                    children: evaluate_nodes(body, ContentMode::Block, context, document)?,
+                }
+                .into(),
+            ),
             NodeKind::Image {
                 source,
                 title,
@@ -657,13 +684,16 @@ fn evaluate_nodes(
                 if !title.is_empty() {
                     attributes.insert("title".into(), Value::String(title.clone()));
                 }
-                Content::Element(Element {
-                    source_name: None,
-                    source_location: None,
-                    kind: ElementKind::Image,
-                    attributes,
-                    children: Vec::new(),
-                })
+                Content::Element(
+                    Element {
+                        source_name: None,
+                        source_location: None,
+                        kind: ElementKind::Image,
+                        attributes,
+                        children: Vec::new(),
+                    }
+                    .into(),
+                )
             }
             NodeKind::Call(call) if matches!(call.name.as_str(), "json" | "csv") => {
                 if !call.bodies.is_empty() {
@@ -817,7 +847,7 @@ fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Binding
         if current_kind != list_kind
             && let Some(list) = current_list.take()
         {
-            result.push(Content::Element(list));
+            result.push(Content::Element(list.into()));
         }
         current_kind = list_kind;
         if let Some((kind, _)) = list_kind {
@@ -836,7 +866,7 @@ fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Binding
         }
     }
     if let Some(list) = current_list {
-        result.push(Content::Element(list));
+        result.push(Content::Element(list.into()));
     }
     result
 }
@@ -858,13 +888,16 @@ fn flush_paragraph(
     }
     buffer.retain(|node| !matches!(node, Content::Text(text) if text.is_empty()));
     if !buffer.is_empty() {
-        result.push(Content::Element(Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Paragraph,
-            attributes: bindings.element_defaults(ElementKind::Paragraph),
-            children: std::mem::take(buffer),
-        }));
+        result.push(Content::Element(
+            Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Paragraph,
+                attributes: bindings.element_defaults(ElementKind::Paragraph),
+                children: std::mem::take(buffer),
+            }
+            .into(),
+        ));
     }
 }
 

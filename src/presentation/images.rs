@@ -132,7 +132,9 @@ pub(crate) fn elements(deck: &super::Deck) -> impl Iterator<Item = &Element> {
             match node {
                 Content::Element(element) if element.kind == ElementKind::Box => {
                     output.extend(element.children.iter().filter_map(|child| match child {
-                        Content::Element(image) if image.kind == ElementKind::Image => Some(image),
+                        Content::Element(image) if image.kind == ElementKind::Image => {
+                            Some(&**image)
+                        }
                         _ => None,
                     }));
                 }

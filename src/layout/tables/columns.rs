@@ -1,4 +1,5 @@
 use super::*;
+use crate::layout::memory;
 use crate::model::{Content, ElementKind};
 pub(super) struct Constraint {
     pub column: usize,
@@ -13,14 +14,37 @@ pub(super) struct Constraint {
     pub longest: f64,
 }
 /// The widths that the content of a cell asks for.
-#[derive(Default)]
-pub(super) struct Intrinsic {
+#[derive(Default, Clone, Copy)]
+pub(crate) struct Intrinsic {
     pub preferred: f64,
     pub minimum: f64,
     pub widest: f64,
     pub longest: f64,
 }
+/// The widths that some content asks for, or those that the last layout found for the same.
 pub(super) fn intrinsic(
+    content: &[Content],
+    attributes: &Properties,
+    available: f64,
+    styles: &LayoutStyleResolver<'_>,
+    measurer: &mut TextMeasurer<'_>,
+    images: &ImageCatalog,
+    numbers: &super::super::blocks::BlockNumbers,
+) -> Result<Intrinsic, LayoutError> {
+    let laid = memory::Laid::Cell(content, attributes);
+    let key = memory::key(laid, available, styles, images, |_| ());
+    if let Some(intrinsic) = key.and_then(|key| measurer.memory.intrinsic(key)) {
+        return Ok(intrinsic);
+    }
+    let intrinsic = measure(
+        content, attributes, available, styles, measurer, images, numbers,
+    )?;
+    if let Some(key) = key {
+        measurer.memory.keep_intrinsic(key, intrinsic);
+    }
+    Ok(intrinsic)
+}
+fn measure(
     content: &[Content],
     attributes: &Properties,
     available: f64,

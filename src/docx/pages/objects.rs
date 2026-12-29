@@ -345,7 +345,7 @@ impl Writer<'_, '_> {
         }
         if let Some(picture) = &slide.background.image {
             let mut frame = slide.background.container(width, height);
-            frame.children = vec![Content::Element(picture.clone())];
+            frame.children = vec![Content::Element(picture.clone().into())];
             let picture = self.top_object(&frame)?;
             if !picture.graphic.is_empty() {
                 output.push(picture);
@@ -367,7 +367,7 @@ fn framed(element: &Element) -> ([i64; 4], Element) {
     let mut own = element.clone();
     for child in &mut own.children {
         if let Content::Element(object) = child {
-            *object = moved(object.clone(), [-left, -top]);
+            *object = moved((**object).clone(), [-left, -top]).into();
         }
     }
     let corner = drawings::group_corner(element);

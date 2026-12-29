@@ -30,7 +30,7 @@ pub(crate) fn rows(table: &Element) -> Vec<&Element> {
         .children
         .iter()
         .filter_map(|child| match child {
-            Content::Element(element) if element.kind == ElementKind::Row => Some(element),
+            Content::Element(element) if element.kind == ElementKind::Row => Some(&**element),
             _ => None,
         })
         .collect()
@@ -79,7 +79,7 @@ pub(crate) fn grid(table: &Element) -> Result<TableGrid, String> {
                 return Err("table exceeds the supported grid limit".into());
             }
             let placed = GridCell {
-                element: cell.clone(),
+                element: cell.clone().into_inner(),
                 origin_row: row_index,
                 origin_column: column,
                 column_span,

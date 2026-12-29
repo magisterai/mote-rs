@@ -1,11 +1,12 @@
 use super::{LayoutStyleResolver, TextRun, TextStyle, style_values};
 use crate::model::{Content, ElementKind};
+use crate::shared::Shared;
 
 /// Resolve inline styles and merge adjacent equal runs before measuring them.
 /// Block descendants contribute text; their independent block geometry is not resolved here.
 pub fn resolve_inline(
     content: &[Content],
-    inherited: &TextStyle,
+    inherited: &Shared<TextStyle>,
     styles: &LayoutStyleResolver<'_>,
 ) -> Vec<TextRun> {
     let mut runs = Vec::new();
@@ -38,7 +39,7 @@ pub fn resolve_inline(
 }
 fn collect(
     content: &[Content],
-    inherited: &TextStyle,
+    inherited: &Shared<TextStyle>,
     styles: &LayoutStyleResolver<'_>,
     preserve_space: bool,
     runs: &mut Vec<TextRun>,
@@ -158,7 +159,7 @@ fn collect(
                 if element.kind == ElementKind::Math {
                     let wrapper = crate::model::Element {
                         kind: ElementKind::Span,
-                        ..element.clone()
+                        ..(**element).clone()
                     };
                     let mut style = styles.inline(&wrapper, inherited);
                     let (bold, _) = super::styles::emphasis(style.measurement.variant);
@@ -168,7 +169,7 @@ fn collect(
                         crate::properties::text(&element.attributes, "source"),
                         style,
                     );
-                    run.math = Some(Box::new(element.clone()));
+                    run.math = Some(element.clone());
                     runs.push(run);
                     continue;
                 }
@@ -189,7 +190,7 @@ fn collect(
                         format!("[{label}]")
                     };
                     let mut run = TextRun::new(placeholder, inherited.clone());
-                    run.image = Some(Box::new(element.clone()));
+                    run.image = Some(element.clone());
                     runs.push(run);
                     continue;
                 }

@@ -25,7 +25,11 @@ mod drawings;
 mod tables;
 mod xml;
 
+mod fingerprint;
+mod kept;
 mod properties;
+
+pub mod shared;
 
 mod block_content;
 mod captions;

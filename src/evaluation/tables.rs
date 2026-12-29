@@ -59,49 +59,61 @@ pub(super) fn evaluate_markdown(
         for cell in &row.cells {
             let mut content = evaluate_nodes(&cell.body, ContentMode::Inline, context, document)?;
             if row.header && !content.is_empty() {
-                content = vec![Content::Element(Element {
-                    source_name: document.source_name().map(ToOwned::to_owned),
-                    source_location: None,
-                    kind: ElementKind::Strong,
-                    attributes: document.bindings.element_defaults(ElementKind::Strong),
-                    children: content,
-                })];
+                content = vec![Content::Element(
+                    Element {
+                        source_name: document.source_name().map(ToOwned::to_owned),
+                        source_location: None,
+                        kind: ElementKind::Strong,
+                        attributes: document.bindings.element_defaults(ElementKind::Strong),
+                        children: content,
+                    }
+                    .into(),
+                )];
             }
             let attributes = if cell.alignment.is_empty() {
                 Properties::new()
             } else {
                 Properties::from([("alignment".into(), Value::String(cell.alignment.clone()))])
             };
-            cells.push(Content::Element(Element {
-                source_name: document.source_name().map(ToOwned::to_owned),
-                source_location: None,
-                kind: ElementKind::Cell,
-                attributes: document
-                    .bindings
-                    .element_attributes(ElementKind::Cell, &attributes),
-                children: content,
-            }));
+            cells.push(Content::Element(
+                Element {
+                    source_name: document.source_name().map(ToOwned::to_owned),
+                    source_location: None,
+                    kind: ElementKind::Cell,
+                    attributes: document
+                        .bindings
+                        .element_attributes(ElementKind::Cell, &attributes),
+                    children: content,
+                }
+                .into(),
+            ));
         }
         let attributes = if row.header {
             Properties::from([("repeat_header".into(), Value::Boolean(true))])
         } else {
             Properties::new()
         };
-        children.push(Content::Element(Element {
+        children.push(Content::Element(
+            Element {
+                source_name: document.source_name().map(ToOwned::to_owned),
+                source_location: None,
+                kind: ElementKind::Row,
+                attributes: document
+                    .bindings
+                    .element_attributes(ElementKind::Row, &attributes),
+                children: cells,
+            }
+            .into(),
+        ));
+    }
+    Ok(Content::Element(
+        Element {
             source_name: document.source_name().map(ToOwned::to_owned),
             source_location: None,
-            kind: ElementKind::Row,
-            attributes: document
-                .bindings
-                .element_attributes(ElementKind::Row, &attributes),
-            children: cells,
-        }));
-    }
-    Ok(Content::Element(Element {
-        source_name: document.source_name().map(ToOwned::to_owned),
-        source_location: None,
-        kind: ElementKind::Table,
-        attributes: document.bindings.element_defaults(ElementKind::Table),
-        children,
-    }))
+            kind: ElementKind::Table,
+            attributes: document.bindings.element_defaults(ElementKind::Table),
+            children,
+        }
+        .into(),
+    ))
 }

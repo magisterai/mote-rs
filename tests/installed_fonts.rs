@@ -98,8 +98,8 @@ fn unavailable_variants_and_conflicting_assets_keep_explicit_substitution_reason
         measurer
             .resolve("second", FontVariant::Regular)
             .substitution
-            .unwrap()
-            .contains("conflicting bytes")
+            .as_ref()
+            .is_some_and(|reason| reason.contains("conflicting bytes"))
     );
     assert_eq!(
         measurer.resolve("first", FontVariant::Bold).source,

@@ -86,7 +86,7 @@ pub(super) fn elements(
             Content::Element(element)
                 if element.kind == ElementKind::Box && pieces(&element.children).len() > 1 =>
             {
-                stack(&element, measures, warnings).map(Content::Element)
+                stack(&element, measures, warnings).map(Content::from)
             }
             node => Ok(node),
         })
@@ -267,10 +267,13 @@ fn stack(
         let mut attributes = frame;
         attributes.insert("kind".into(), Value::String("rect".into()));
         attributes.insert("position".into(), position([left, top, width, height]));
-        children.push(Content::Element(Element {
-            kind: ElementKind::Shape,
-            ..positioned(element, attributes, Vec::new())
-        }));
+        children.push(Content::Element(
+            Element {
+                kind: ElementKind::Shape,
+                ..positioned(element, attributes, Vec::new())
+            }
+            .into(),
+        ));
     }
     let mut offset = top;
     for (piece, height) in pieces.into_iter().zip(heights) {
@@ -297,7 +300,9 @@ fn stack(
         };
         if height > 0 {
             attributes.insert("position".into(), position([left, offset, width, height]));
-            children.push(Content::Element(positioned(element, attributes, piece)));
+            children.push(Content::Element(
+                positioned(element, attributes, piece).into(),
+            ));
         }
         offset += height + PIECE_GAP;
     }
@@ -370,7 +375,7 @@ pub(super) fn page(
             [Content::Element(drawing)] if crate::drawings::flows(drawing) => {
                 let room = crate::drawings::room(drawing).map(units);
                 let offset = [left - room[0], top - room[1]];
-                (moved(drawing.clone(), offset), room[3] - room[1])
+                (moved((**drawing).clone(), offset), room[3] - room[1])
             }
             [Content::Element(object)] if stands_alone(&piece[0]) => {
                 let [object_width, object_height] = match object.kind {
@@ -410,7 +415,7 @@ pub(super) fn page(
                     text_box = boxed(&piece[1..], area);
                     let rest = fit_height(&mut text_box, [left, top, width], measures)?;
                     let below = lines.get(measures.baselines(&title)?.len());
-                    output.push(Content::Element(title));
+                    output.push(Content::Element(title.into()));
                     let own = measures.baselines(&text_box)?;
                     let offset = below.zip(own.first()).map_or(0.0, |(line, own)| line - own);
                     let bounds = position([left, top + units(offset), width, rest]);
@@ -420,7 +425,7 @@ pub(super) fn page(
                 (text_box, taken)
             }
         };
-        output.push(Content::Element(object));
+        output.push(Content::Element(object.into()));
         top += taken + PIECE_GAP;
     }
     if top - PIECE_GAP > bottom {
@@ -439,7 +444,9 @@ fn placed_picture(node: &Content, measures: &Measures<'_, '_>) -> Option<Content
     let [left, top] = place.map(units);
     let [width, height] = picture_frame(&picture.attributes, measures.picture_size(picture));
     let node = std::slice::from_ref(node);
-    Some(Content::Element(boxed(node, [left, top, width, height])))
+    Some(Content::Element(
+        boxed(node, [left, top, width, height]).into(),
+    ))
 }
 
 /// Parts a heading from the text below it as far as one piece from another, unless

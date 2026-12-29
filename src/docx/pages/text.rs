@@ -10,6 +10,7 @@ use crate::{
     model::{Content, Element, ElementKind, Properties, Value},
     numbering::NumberSigns,
     presentation::{font_name, text::TextDefaults},
+    shared::Shared,
     xml::OrderedChildren,
 };
 
@@ -412,7 +413,7 @@ fn twips(points: f64) -> i64 {
 
 /// The style of the largest text of a paragraph, which sets the height of its
 /// lines.
-fn largest(paragraph: &DrawingParagraph) -> TextStyle {
+fn largest(paragraph: &DrawingParagraph) -> Shared<TextStyle> {
     paragraph
         .runs
         .iter()

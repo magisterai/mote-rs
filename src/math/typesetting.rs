@@ -7,7 +7,7 @@ use super::{
     nodes::{Node, TextKind},
     parser::Parser,
 };
-use crate::measurement::FontSelection;
+use crate::{measurement::FontSelection, shared::Shared};
 use std::collections::BTreeSet;
 use ttf_parser::{Face, GlyphId, math};
 
@@ -19,9 +19,9 @@ pub struct Formula {
     pub ascent: f64,
     pub descent: f64,
     pub display: bool,
-    pub font: FontSelection,
+    pub font: Shared<FontSelection>,
     /// The paragraph's font, in which Word sets normal text such as `\text`.
-    pub text_font: Option<FontSelection>,
+    pub text_font: Option<Shared<FontSelection>>,
     pub glyphs: Vec<FormulaGlyph>,
     pub rules: Vec<FormulaRule>,
 }
@@ -61,8 +61,8 @@ pub(crate) fn typeset(
     display: bool,
     word: bool,
     size: f64,
-    font: &FontSelection,
-    text_font: Option<&FontSelection>,
+    font: &Shared<FontSelection>,
+    text_font: Option<&Shared<FontSelection>>,
 ) -> Option<(Formula, Vec<String>)> {
     let bytes = font.bytes.as_ref()?;
     let face = Face::parse(bytes, 0).ok()?;

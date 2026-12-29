@@ -9,7 +9,7 @@ pub use png::{PngOptions, RasterPage, paint_png};
 
 use crate::{
     contents,
-    layout::{DocumentTextPlan, LayoutError, plan_document_with_images},
+    layout::{DocumentTextPlan, LayoutError, LayoutMemory, plan_document_with_images},
     measurement::{FontResolver, MeasurementError, SystemFontResolver, TextMeasurer},
     model::Document,
     presentation::pages,
@@ -73,18 +73,31 @@ pub fn plan_with_fonts(
     source_name: Option<&OsStr>,
     fonts: Option<&dyn FontResolver>,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
+    let memory = &mut LayoutMemory::default();
+    plan_with_memory(document, resolver, source_name, fonts, memory)
+}
+
+/// Plans a document that is planned time and again as it is edited. What is as it was is taken from
+/// the memory, which belongs to one document, one resolver of its files and one of its fonts.
+pub fn plan_with_memory(
+    document: &Document,
+    resolver: &dyn AssetResolver,
+    source_name: Option<&OsStr>,
+    fonts: Option<&dyn FontResolver>,
+    memory: &mut LayoutMemory,
+) -> Result<Rendered<DocumentTextPlan>, RenderError> {
     crate::charts::validate_document(document)
         .map_err(|error| RenderError::Invalid(error.to_string()))?;
     let document = &*pages::with_font(document);
     if !contents::is_stated(document) {
-        return plan_filled(document, resolver, source_name, fonts);
+        return plan_filled(document, resolver, source_name, fonts, memory);
     }
     // The numbers in the contents are those of the pages that the layout with the
     // contents has made. Another number seldom moves a line.
     let mut pages = contents::Pages::new();
     for _ in 0..CONTENTS_PASSES {
         let filled = contents::resolve(document, &pages, contents::Unplaced::Awaited);
-        let mut rendered = plan_filled(&filled.document, resolver, source_name, fonts)?;
+        let mut rendered = plan_filled(&filled.document, resolver, source_name, fonts, memory)?;
         let found = contents::pages(&rendered.output);
         rendered.warnings.extend(filled.warnings);
         if found == pages {
@@ -105,6 +118,7 @@ fn plan_filled(
     resolver: &dyn AssetResolver,
     source_name: Option<&OsStr>,
     fonts: Option<&dyn FontResolver>,
+    memory: &mut LayoutMemory,
 ) -> Result<Rendered<DocumentTextPlan>, RenderError> {
     let document = &*crate::text_effects::resolved(document, false);
     let (document, contained) = crate::containment::contained(document);
@@ -113,10 +127,12 @@ fn plan_filled(
     if let Some(fonts) = fonts {
         measurer = measurer.with_font_resolver(fonts);
     }
+    let mut measurer = measurer.with_memory(std::mem::take(memory));
     let parts = pages::parts(document);
     let whole = pages::sections(document);
     let sections = parts.as_deref().unwrap_or(&whole);
-    let mut images = crate::media::ImageCatalog::load(sections, resolver, source_name);
+    let mut images =
+        crate::media::ImageCatalog::load(sections, resolver, source_name, &measurer.memory.images);
     for section in sections.iter() {
         if section.body != Some(false) {
             images.prepare_all(&section.content);
@@ -172,6 +188,7 @@ fn plan_filled(
     );
     warnings.extend(output.warnings.iter().cloned());
     warnings.extend(measurer.take_warnings());
+    *memory = measurer.into_memory();
     for fragment in output
         .pages
         .iter()

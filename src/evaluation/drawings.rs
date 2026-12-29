@@ -4,6 +4,7 @@ use crate::{
     diagnostics::{Diagnostic, Span},
     drawings::{LINE_SPACING_REDUCTION, SCALE, outline::Outline},
     model::{Content, Element, ElementKind, Properties, Unit, Value},
+    shared::Shared,
 };
 use std::collections::BTreeMap;
 
@@ -461,7 +462,7 @@ fn join(
     names: &BTreeMap<String, usize>,
     is_page: bool,
 ) -> Result<(), Diagnostic> {
-    let shapes: BTreeMap<String, Element> = container
+    let shapes: BTreeMap<String, Shared<Element>> = container
         .children
         .iter()
         .filter_map(|node| match node {

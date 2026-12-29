@@ -11,6 +11,7 @@ use crate::{
 /// The exact line height of the style `HorizontalRule`.
 const EMPTY_LINE_HEIGHT: f64 = 1.0;
 
+#[derive(Clone)]
 pub(crate) struct Divider {
     /// The width of the line.
     pub width: f64,
@@ -79,7 +80,7 @@ impl Divider {
             clamped: width <= 0.0,
             color: style_values::color(&element.attributes, "color")
                 .or_else(|| styles.border_color(&element))
-                .unwrap_or(style.text.color),
+                .unwrap_or_else(|| style.text.color.clone()),
             before: before.unwrap_or(style.spacing_before),
             after: after.unwrap_or(style.spacing_after),
             anchors: Vec::new(),

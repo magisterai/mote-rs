@@ -236,7 +236,7 @@ fn content_to_lua(lua: &Lua, content: &[Content]) -> mlua::Result<mlua::Table> {
     for (index, node) in content.iter().enumerate() {
         let value = match node {
             Content::Text(text) => Value::String(text.clone()),
-            Content::Element(element) => Value::Element(Box::new(element.clone())),
+            Content::Element(element) => Value::Element(Box::new((**element).clone())),
         };
         table.raw_set(index + 1, to_lua(lua, &value)?)?;
     }
@@ -247,7 +247,7 @@ pub(super) fn into_content(value: Value) -> Vec<Content> {
     match value {
         Value::Nil => Vec::new(),
         Value::Content(content) => content,
-        Value::Element(element) => vec![Content::Element(*element)],
+        Value::Element(element) => vec![Content::from(*element)],
         Value::Array(values) => values.into_iter().flat_map(into_content).collect(),
         value => vec![Content::Text(value.to_text())],
     }

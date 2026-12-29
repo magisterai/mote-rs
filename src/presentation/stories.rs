@@ -49,7 +49,7 @@ pub(super) fn pieces(
                 object: Element {
                     kind: ElementKind::Box,
                     attributes: Properties::from([("fit".into(), Value::String("stretch".into()))]),
-                    ..pages::blank(vec![Content::Element(image.clone())])
+                    ..pages::blank(vec![Content::Element(image.clone().into())])
                 },
                 place: Place::Bounds(bounds),
                 is_header,

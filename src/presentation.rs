@@ -62,7 +62,7 @@ impl Slide {
             return Some(r#"type="title""#);
         }
         let last = match self.element.children.last() {
-            Some(crate::model::Content::Element(last)) => Some(last),
+            Some(crate::model::Content::Element(last)) => Some(&**last),
             _ => None,
         };
         (self.has_footer && is(last)).then_some(r#"type="ftr" sz="quarter" idx="11""#)
@@ -150,7 +150,7 @@ impl Deck {
             let [crate::model::Content::Element(slide)] = part.content.as_slice() else {
                 continue;
             };
-            let mut element = slide.clone();
+            let mut element = (**slide).clone();
             crate::layout::fields::resolve(
                 &mut element.children,
                 numbers.get(drafts.len()).copied().unwrap_or(1),
@@ -266,7 +266,7 @@ impl Deck {
             for story in std::mem::take(&mut slide.stories) {
                 slide.has_footer = story.is_footer_text();
                 let object = story.placed(slide.area, &mut measures)?;
-                content.push(crate::model::Content::Element(object));
+                content.push(crate::model::Content::Element(object.into()));
             }
             slide.element.children = stacks::elements(content, &mut measures, &mut self.warnings)?;
         }
@@ -284,7 +284,7 @@ pub(crate) fn title(slide: &Element) -> Option<&Element> {
             && (is_heading || text(&element.attributes, "name") == "title")
     };
     let elements = slide.children.iter().filter_map(|node| match node {
-        crate::model::Content::Element(element) => Some(element),
+        crate::model::Content::Element(element) => Some(&**element),
         crate::model::Content::Text(_) => None,
     });
     elements.into_iter().find(is_title)
@@ -396,21 +396,21 @@ impl Theme {
             base.measurement.font = font.into();
             base.color = color.into();
             styles
-                .drawing_paragraph(&base, &Properties::new(), name)
+                .drawing_paragraph(&base.into(), &Properties::new(), name)
                 .text
         };
         let normal = styled(&theme.body, &theme.colors[0], "Normal");
         // A heading has the font that `Normal` states, or else its own.
-        let stated = styled("", "", "Normal").measurement.font;
+        let stated = styled("", "", "Normal").measurement.font.clone();
         let font = if stated.is_empty() {
             &theme.heading
         } else {
             &stated
         };
-        theme.heading = styled(font, "", "Heading1").measurement.font;
-        theme.body = normal.measurement.font;
-        theme.colors[0] = normal.color;
-        let link = styled("", "", "Hyperlink").color;
+        theme.heading = styled(font, "", "Heading1").measurement.font.clone();
+        theme.body.clone_from(&normal.measurement.font);
+        theme.colors[0].clone_from(&normal.color);
+        let link = styled("", "", "Hyperlink").color.clone();
         if !link.is_empty() {
             theme.colors[10] = link;
         }

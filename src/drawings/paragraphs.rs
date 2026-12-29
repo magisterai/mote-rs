@@ -7,6 +7,7 @@ use crate::{
     model::{Content, Element, ElementKind, Properties, Unit, Value},
     numbering::NumberSigns,
     properties::{self, object, text},
+    shared::Shared,
 };
 
 #[derive(Clone)]
@@ -25,7 +26,7 @@ pub(crate) struct DrawingListMarker {
     pub signs: NumberSigns,
     pub text: String,
     /// Its look in Word. PowerPoint gives it that of the first word.
-    pub style: TextStyle,
+    pub style: Shared<TextStyle>,
 }
 pub(crate) fn paragraph_defaults(attributes: &Properties) -> Properties {
     let mut result = object(attributes, "paragraph").cloned().unwrap_or_default();
@@ -52,7 +53,7 @@ fn inherited(defaults: &Properties, attributes: &Properties) -> Properties {
 }
 fn resolve_runs(
     content: &[Content],
-    base: &TextStyle,
+    base: &Shared<TextStyle>,
     styles: &LayoutStyleResolver<'_>,
 ) -> Vec<TextRun> {
     let mut output = Vec::new();
@@ -70,7 +71,7 @@ fn resolve_runs(
                 let (bold, _) = crate::layout::styles::emphasis(style.measurement.variant);
                 style.measurement.variant = FontVariant::from_emphasis(bold, true);
                 let mut run = TextRun::new(text(&element.attributes, "source"), style);
-                run.math = Some(Box::new(element.clone()));
+                run.math = Some(element.clone());
                 output.push(run);
                 continue;
             }
@@ -153,7 +154,7 @@ fn resolve_runs(
 }
 fn paragraph(
     content: &[Content],
-    base: &TextStyle,
+    base: &Shared<TextStyle>,
     attributes: &Properties,
     implicit: &str,
     styles: &LayoutStyleResolver<'_>,
@@ -227,7 +228,7 @@ pub(crate) fn implicit_style(element: &Element) -> Option<String> {
 /// overrides the `Normal` style and not the reverse.
 pub(crate) fn resolve(
     content: &[Content],
-    base: &TextStyle,
+    base: &Shared<TextStyle>,
     defaults: &Properties,
     frame_run: &Properties,
     heading_font: Option<&str>,
@@ -407,7 +408,7 @@ pub(crate) fn resolve(
 }
 fn resolve_list(
     element: &Element,
-    base: &TextStyle,
+    base: &Shared<TextStyle>,
     defaults: &Properties,
     level: usize,
     styles: &LayoutStyleResolver<'_>,

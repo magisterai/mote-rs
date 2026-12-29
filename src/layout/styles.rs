@@ -6,7 +6,9 @@ use crate::{
         Document, Element, ElementKind, Properties, StyleDeclaration, StyleKind, Value,
         normalize_style_name,
     },
+    shared::Shared,
 };
+use std::hash::{Hash, Hasher};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct BorderSide {
@@ -34,7 +36,7 @@ pub struct ParagraphBorders {
 /// Effective native paragraph properties. Pagination requests remain unplaced.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ParagraphStyle {
-    pub text: TextStyle,
+    pub text: Shared<TextStyle>,
     pub alignment: String,
     pub spacing_before: f64,
     pub spacing_after: f64,
@@ -60,7 +62,7 @@ pub struct ParagraphStyle {
 impl Default for ParagraphStyle {
     fn default() -> Self {
         Self {
-            text: TextStyle::default(),
+            text: Shared::default(),
             alignment: String::new(),
             spacing_before: 0.0,
             spacing_after: 8.0,
@@ -98,6 +100,7 @@ pub struct LayoutStyleResolver<'document> {
     font_line_heights: std::collections::BTreeMap<String, (f64, f64)>,
     pub(super) anchors: crate::references::Catalog,
     pub(super) reference_pages: std::collections::BTreeMap<String, usize>,
+    fingerprint: std::cell::OnceCell<u64>,
 }
 impl<'document> LayoutStyleResolver<'document> {
     pub fn new(document: &'document Document) -> Self {
@@ -110,6 +113,7 @@ impl<'document> LayoutStyleResolver<'document> {
             font_line_heights: Default::default(),
             anchors: crate::references::Catalog::build(document),
             reference_pages: Default::default(),
+            fingerprint: Default::default(),
         }
     }
     pub(crate) fn for_drawing_text(document: &'document Document) -> Self {
@@ -196,6 +200,27 @@ impl<'document> LayoutStyleResolver<'document> {
         apply_borders(&mut borders, element.attributes.get("border"));
         borders
     }
+    /// Stands for all that a text takes from the document beside its own content.
+    pub(super) fn fingerprint(&self) -> u64 {
+        *self.fingerprint.get_or_init(|| {
+            crate::fingerprint::of(|state| {
+                crate::fingerprint::declarations(self.document, state);
+                self.word_document.hash(state);
+                self.shape_of_document.hash(state);
+                self.slide_link.hash(state);
+                for (family, (height, descent)) in &self.font_line_heights {
+                    (family, height.to_bits(), descent.to_bits()).hash(state);
+                }
+            })
+        })
+    }
+    /// Enters what a reference shows of its target.
+    pub(super) fn enter_references(&self, state: &mut impl Hasher) {
+        for (name, anchor) in &self.anchors.anchors {
+            (name, &anchor.title, &anchor.number, anchor.explicit_number).hash(state);
+        }
+        self.reference_pages.hash(state);
+    }
     fn paragraph_style_name(&self, element: &Element) -> String {
         let name = values::text(&element.attributes, "style");
         if !name.is_empty() {
@@ -231,7 +256,7 @@ impl<'document> LayoutStyleResolver<'document> {
     }
     pub fn paragraph(&self, element: &Element) -> ParagraphStyle {
         let mut style = ParagraphStyle {
-            text: self.default_text(),
+            text: self.default_text().into(),
             word_exact_baseline: self.word_document,
             whole_point_baseline: !self.word_document,
             ..Default::default()
@@ -268,7 +293,7 @@ impl<'document> LayoutStyleResolver<'document> {
     }
     pub(crate) fn drawing_paragraph(
         &self,
-        inherited: &TextStyle,
+        inherited: &Shared<TextStyle>,
         properties: &Properties,
         implicit: &str,
     ) -> ParagraphStyle {
@@ -307,7 +332,7 @@ impl<'document> LayoutStyleResolver<'document> {
         }
         style
     }
-    pub fn inline(&self, element: &Element, inherited: &TextStyle) -> TextStyle {
+    pub fn inline(&self, element: &Element, inherited: &Shared<TextStyle>) -> Shared<TextStyle> {
         let mut style = inherited.clone();
         let (mut bold, mut italic) = emphasis(style.measurement.variant);
         match element.kind {
@@ -351,19 +376,24 @@ impl<'document> LayoutStyleResolver<'document> {
     pub(crate) fn list_marker(
         &self,
         content: &[crate::model::Content],
-        text: &TextStyle,
-    ) -> TextStyle {
-        let all = crate::numbering::formats_of_all(content)
+        text: &Shared<TextStyle>,
+    ) -> Shared<TextStyle> {
+        let formats = crate::numbering::formats_of_all(content);
+        if formats.is_empty() {
+            return text.clone();
+        }
+        let all = formats
             .into_iter()
             .fold(text.clone(), |style, element| self.inline(element, &style));
         TextStyle {
-            measurement: all.measurement,
-            color: all.color,
+            measurement: all.measurement.clone(),
+            color: all.color.clone(),
             implicit_size: all.implicit_size,
             word_line_height: all.word_line_height,
             word_line_descent: all.word_line_descent,
-            ..text.clone()
+            ..(**text).clone()
         }
+        .into()
     }
     fn find_declaration(&self, name: &str) -> Option<&StyleDeclaration> {
         self.document
@@ -415,6 +445,7 @@ impl<'document> LayoutStyleResolver<'document> {
         &mut self,
         measurer: &mut crate::measurement::TextMeasurer<'_>,
     ) {
+        self.fingerprint = Default::default();
         let mut families = std::collections::BTreeSet::new();
         collect_font_names(&self.document.defaults, &mut families);
         collect_font_names(&self.document.properties, &mut families);
@@ -601,7 +632,7 @@ impl<'document> LayoutStyleResolver<'document> {
         }
     }
     /// The style of the text of a link, whose parts may state another.
-    pub(crate) fn link(&self, inherited: &TextStyle) -> TextStyle {
+    pub(crate) fn link(&self, inherited: &Shared<TextStyle>) -> Shared<TextStyle> {
         let mut style = inherited.clone();
         if let Some(color) = &self.slide_link {
             style.color.clone_from(color);

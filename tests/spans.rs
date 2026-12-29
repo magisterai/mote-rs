@@ -13,7 +13,7 @@ fn span(source: &str) -> Element {
         panic!("expected span")
     };
     assert_eq!(span.kind, ElementKind::Span);
-    span.clone()
+    (**span).clone()
 }
 
 #[test]

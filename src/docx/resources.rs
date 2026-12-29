@@ -9,7 +9,7 @@ pub(super) struct Resources {
     pub anchors: crate::references::Catalog,
     pub next_bookmark: usize,
     pub caption_sequences: std::collections::BTreeMap<String, u64>,
-    pub pending_bookmarks: Vec<crate::model::Element>,
+    pub pending_bookmarks: Vec<crate::shared::Shared<crate::model::Element>>,
     relationship_offset: usize,
     drawing_count: usize,
     pub charts: Vec<super::charts::ChartPart>,

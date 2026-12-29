@@ -119,7 +119,7 @@ pub(super) fn apply(
                 format!("layout slot {name:?} is a declaration and must not contain content"),
             ));
         }
-        let mut properties = element.attributes;
+        let mut properties = element.into_inner().attributes;
         let kind = properties
             .remove("kind")
             .map(|value| value.to_text())

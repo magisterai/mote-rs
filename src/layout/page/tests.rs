@@ -81,6 +81,7 @@ fn prepared_content() -> TextPage {
         }),
         PageOperation::Image(Box::new(PositionedImage {
             image: Arc::new(PreparedImage {
+                identity: 0,
                 raster: RasterImage {
                     width: 1,
                     height: 1,

@@ -1,5 +1,6 @@
 //! Evaluated content, independent of output format and layout.
 
+use crate::shared::Shared;
 use std::collections::BTreeMap;
 
 pub type Properties = BTreeMap<String, Value>;
@@ -282,7 +283,7 @@ impl StyleKind {
 #[derive(Debug, Clone, PartialEq)]
 pub enum Content {
     Text(String),
-    Element(Element),
+    Element(Shared<Element>),
 }
 
 #[derive(Debug, Clone)]
@@ -302,6 +303,24 @@ impl PartialEq for Element {
             && self.kind == other.kind
             && self.attributes == other.attributes
             && self.children == other.children
+    }
+}
+
+impl Element {
+    /// Whether this element is what is sought, or one within it is. What alters elements asks
+    /// first, since an element that is altered no longer shares its value.
+    pub(crate) fn holds(&self, is_sought: &impl Fn(&Self) -> bool) -> bool {
+        is_sought(self)
+            || self
+                .children
+                .iter()
+                .any(|child| matches!(child, Content::Element(element) if element.holds(is_sought)))
+    }
+}
+
+impl From<Element> for Content {
+    fn from(element: Element) -> Self {
+        Self::Element(element.into())
     }
 }
 
@@ -536,13 +555,16 @@ pub(crate) fn wrap_block_content(content: &[Content]) -> Vec<Content> {
     for node in content {
         if matches!(node, Content::Element(element) if element.is_block()) {
             if !inline.is_empty() {
-                result.push(Content::Element(Element {
-                    source_name: None,
-                    source_location: None,
-                    kind: ElementKind::Paragraph,
-                    attributes: Properties::new(),
-                    children: std::mem::take(&mut inline),
-                }));
+                result.push(Content::Element(
+                    Element {
+                        source_name: None,
+                        source_location: None,
+                        kind: ElementKind::Paragraph,
+                        attributes: Properties::new(),
+                        children: std::mem::take(&mut inline),
+                    }
+                    .into(),
+                ));
             }
             result.push(node.clone());
         } else {
@@ -550,13 +572,16 @@ pub(crate) fn wrap_block_content(content: &[Content]) -> Vec<Content> {
         }
     }
     if !inline.is_empty() {
-        result.push(Content::Element(Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Paragraph,
-            attributes: Properties::new(),
-            children: inline,
-        }));
+        result.push(Content::Element(
+            Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Paragraph,
+                attributes: Properties::new(),
+                children: inline,
+            }
+            .into(),
+        ));
     }
     result
 }

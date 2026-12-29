@@ -249,7 +249,7 @@ fn page(document: &Document, section: &Section, content: &[Content], is_first: b
     let mut page = Section {
         body: Some(false),
         columns: Default::default(),
-        content: vec![Content::Element(slide)],
+        content: vec![Content::Element(slide.into())],
         start: String::new(),
         ..section.clone()
     };

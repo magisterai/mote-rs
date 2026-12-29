@@ -116,8 +116,8 @@ pub(super) fn write(
         // An empty line at the end has the height that this states. Any other line would
         // move by it.
         let style = match paragraph.runs.last() {
-            None => Some(&paragraph.style.text),
-            Some(run) => (is_break(run) && !run.preserve_space).then_some(&run.style),
+            None => Some(&*paragraph.style.text),
+            Some(run) => (is_break(run) && !run.preserve_space).then_some(&*run.style),
         };
         output.push_str(&mark("a:endParaRPr", style));
         output.push_str("</a:p>");

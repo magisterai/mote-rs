@@ -241,11 +241,14 @@ fn points(value: f64) -> Value {
 }
 
 fn made(kind: ElementKind, children: Vec<Content>) -> Content {
-    Content::Element(Element {
-        source_name: None,
-        source_location: None,
-        kind,
-        attributes: Properties::new(),
-        children,
-    })
+    Content::Element(
+        Element {
+            source_name: None,
+            source_location: None,
+            kind,
+            attributes: Properties::new(),
+            children,
+        }
+        .into(),
+    )
 }

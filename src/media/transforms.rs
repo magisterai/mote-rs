@@ -21,6 +21,7 @@ pub(super) fn is_identity(attributes: &Properties) -> bool {
 pub(super) fn prepare(
     source: &RasterImage,
     attributes: &Properties,
+    identity: u64,
 ) -> Result<PreparedImage, String> {
     let mut raster = source.clone();
     if let Some(crop) = object(attributes, "crop") {
@@ -98,6 +99,7 @@ pub(super) fn prepare(
         raster.pixels = pixels.into();
     }
     Ok(PreparedImage {
+        identity,
         raster_width: raster.width,
         raster_height: raster.height,
         raster,

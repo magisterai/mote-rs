@@ -58,12 +58,12 @@ pub(crate) enum Unplaced {
 }
 
 pub(crate) fn is_stated(document: &Document) -> bool {
-    fn within(content: &[Content]) -> bool {
-        content.iter().any(|node| {
-            matches!(node, Content::Element(element)
-                if element.kind == ElementKind::Contents || within(&element.children))
-        })
-    }
+    let is_contents = |element: &Element| element.kind == ElementKind::Contents;
+    let within = |content: &[Content]| {
+        content
+            .iter()
+            .any(|node| matches!(node, Content::Element(element) if element.holds(&is_contents)))
+    };
     within(&document.content) || document.sections.iter().any(|part| within(&part.content))
 }
 
@@ -193,6 +193,9 @@ fn label(content: &mut [Content], numbers: &mut HeadingNumbers, headings: &mut V
         let Content::Element(element) = node else {
             continue;
         };
+        if !element.holds(&|element| element.kind == ElementKind::Heading) {
+            continue;
+        }
         if element.kind != ElementKind::Heading {
             label(&mut element.children, numbers, headings);
             continue;
@@ -226,10 +229,13 @@ fn words(content: &[Content]) -> Vec<Content> {
                 Footnote | Endnote | Comment | Label | Image => {}
                 LineBreak | Break | Tab => output.push(Content::Text(" ".into())),
                 Bookmark | Link => output.append(&mut words(&element.children)),
-                _ => output.push(Content::Element(Element {
-                    children: words(&element.children),
-                    ..element.clone()
-                })),
+                _ => output.push(Content::Element(
+                    Element {
+                        children: words(&element.children),
+                        ..(**element).clone()
+                    }
+                    .into(),
+                )),
             },
         }
     }
@@ -310,7 +316,7 @@ impl Filling<'_> {
             .collect();
         // The marks of the field that Word has for the contents.
         if place.on_slide {
-            return entries.into_iter().map(Content::Element).collect();
+            return entries.into_iter().map(Content::from).collect();
         }
         if let Some(first) = entries.first_mut() {
             first.attributes.insert(FIRST.into(), Value::Number(levels));
@@ -318,7 +324,7 @@ impl Filling<'_> {
         if let Some(last) = entries.last_mut() {
             last.attributes.insert(LAST.into(), Value::Boolean(true));
         }
-        entries.into_iter().map(Content::Element).collect()
+        entries.into_iter().map(Content::from).collect()
     }
 
     /// The text of a heading, a tab with dots and the number of its page.
@@ -380,13 +386,16 @@ impl Filling<'_> {
 }
 
 fn made(kind: ElementKind, attributes: Properties, children: Vec<Content>) -> Content {
-    Content::Element(Element {
-        source_name: None,
-        source_location: None,
-        kind,
-        attributes,
-        children,
-    })
+    Content::Element(
+        Element {
+            source_name: None,
+            source_location: None,
+            kind,
+            attributes,
+            children,
+        }
+        .into(),
+    )
 }
 
 /// Whether an element was made for an entry of the contents.

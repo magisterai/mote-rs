@@ -27,7 +27,7 @@ fn compare_models(shorthand: &str, ordinary: &str) {
 
 fn find_element<'content>(content: &'content [Content], name: &str) -> Option<&'content Element> {
     content.iter().find_map(|content| match content {
-        Content::Element(element) if element.kind.as_text() == name => Some(element),
+        Content::Element(element) if element.kind.as_text() == name => Some(&**element),
         Content::Element(element) => find_element(&element.children, name),
         _ => None,
     })

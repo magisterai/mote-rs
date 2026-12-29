@@ -76,7 +76,7 @@ fn lacks_width(table: &Element, document: &Document) -> bool {
 
 fn cells(row: &Element) -> impl Iterator<Item = &Element> {
     row.children.iter().filter_map(|node| match node {
-        Content::Element(cell) if cell.kind == ElementKind::Cell => Some(cell),
+        Content::Element(cell) if cell.kind == ElementKind::Cell => Some(&**cell),
         _ => None,
     })
 }

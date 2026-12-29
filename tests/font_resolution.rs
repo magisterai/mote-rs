@@ -46,11 +46,12 @@ fn declared_variants_load_relative_to_the_source_and_match_captured_metrics() {
             measured
                 .font
                 .asset_name
+                .as_ref()
                 .unwrap()
                 .to_string_lossy()
                 .contains("fonts/SourceSans3-")
         );
-        assert!(measured.font.bytes.unwrap().len() > 100_000);
+        assert!(measured.font.bytes.as_ref().unwrap().len() > 100_000);
         let identifier = format!("source_sans_3_{}_ttf_12_kerning_kerned", variant.as_text());
         let capture = expected["measurements"]
             .as_array()
@@ -144,6 +145,7 @@ fn failed_custom_resolution_is_authoritative_and_reports_fallback() {
         first
             .font
             .substitution
+            .as_ref()
             .unwrap()
             .contains("could not be read")
     );
@@ -201,6 +203,7 @@ fn aliases_are_exact_and_core_substitutions_remain_visible() {
         measurer
             .resolve("Arial", FontVariant::Regular)
             .substitution
+            .as_ref()
             .unwrap()
             .contains("unavailable")
     );
@@ -305,6 +308,6 @@ fn ambiguous_and_overlapping_permission_tables_use_visible_fallbacks() {
         let selected = measurer.resolve("body", FontVariant::Regular);
         assert_eq!(selected.source, FontSource::Core);
         assert!(selected.bytes.is_none());
-        assert!(selected.substitution.unwrap().contains(reason));
+        assert!(selected.substitution.as_ref().unwrap().contains(reason));
     }
 }

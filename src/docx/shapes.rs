@@ -359,13 +359,16 @@ impl<'document> Look<'document> {
             return;
         }
         let color = color.unwrap_or_else(|| Value::Color(BLACK.into()));
-        element.children = vec![Content::Element(Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Span,
-            attributes: Properties::from([("color".into(), color)]),
-            children: std::mem::take(&mut element.children),
-        })];
+        element.children = vec![Content::Element(
+            Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Span,
+                attributes: Properties::from([("color".into(), color)]),
+                children: std::mem::take(&mut element.children),
+            }
+            .into(),
+        )];
     }
 
     /// Sets a paragraph at single spacing with no space around it, as far as neither the

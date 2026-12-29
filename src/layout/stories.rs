@@ -277,7 +277,8 @@ fn in_paragraphs(content: &[Content], style_name: &str) -> Vec<Content> {
                 kind: ElementKind::Paragraph,
                 attributes: Default::default(),
                 children: vec![node.clone()],
-            },
+            }
+            .into(),
         };
         if crate::properties::text(&paragraph.attributes, "style").is_empty() {
             let style = Value::String(style_name.into());

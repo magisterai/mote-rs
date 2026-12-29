@@ -5,6 +5,7 @@ use crate::{
     layout::{LayoutError, LayoutStyleResolver, SLIDE_LINE_HEIGHT, TextStyle},
     model::{Content, Document, Element, ElementKind, Properties},
     properties::text,
+    shared::Shared,
 };
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum TextDefaults {
@@ -24,7 +25,7 @@ pub(crate) fn resolve(
     let mut styles = LayoutStyleResolver::for_drawing_text(document);
     styles.slide_link = Some(theme.colors[10].clone());
     let native = defaults == TextDefaults::Resolved;
-    let mut base = TextStyle::default();
+    let mut base = Shared::<TextStyle>::default();
     base.measurement.font = if native {
         theme.body.clone()
     } else {

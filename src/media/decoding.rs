@@ -37,6 +37,7 @@ pub(super) fn decode(bytes: Vec<u8>, source: &str) -> Result<ImageAsset, String>
         (raster.width, raster.height)
     };
     Ok(ImageAsset {
+        identity: 0,
         original: bytes.into(),
         extension,
         content_type,

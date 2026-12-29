@@ -274,13 +274,16 @@ fn write_story(
     let tag = if kind == "header" { "hdr" } else { "ftr" };
     let mut content = story.content.clone();
     if content.is_empty() {
-        content.push(Content::Element(Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Paragraph,
-            attributes: Default::default(),
-            children: Vec::new(),
-        }));
+        content.push(Content::Element(
+            Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Paragraph,
+                attributes: Default::default(),
+                children: Vec::new(),
+            }
+            .into(),
+        ));
     }
     for child in &mut content {
         if let Content::Element(element) = child

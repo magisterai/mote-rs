@@ -1,14 +1,15 @@
 use super::{
     CoreFont, FontResolver, FontRules, FontScripts, FontVariant, MeasurementError, OpenTypeFont,
-    Spacing, TextMeasurement, win_ansi,
+    Spacing, TextMeasurement, known::KnownFonts, win_ansi,
 };
 use crate::{
+    layout::LayoutMemory,
     model::{Document, Value},
+    shared::Shared,
     source::{AssetRequest, AssetResolver, CachingAssetResolver, ResolvedAsset},
 };
 use std::{
-    cell::RefCell,
-    collections::{BTreeMap, BTreeSet, HashMap},
+    collections::BTreeSet,
     ffi::{OsStr, OsString},
     sync::Arc,
 };
@@ -60,7 +61,7 @@ impl FontSelection {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct MeasuredText {
-    pub font: FontSelection,
+    pub font: Shared<FontSelection>,
     pub measurement: TextMeasurement,
 }
 
@@ -69,46 +70,10 @@ pub struct TextMeasurer<'source> {
     source_name: Option<&'source OsStr>,
     resolver: CachingAssetResolver<'source>,
     font_resolver: Option<&'source dyn FontResolver>,
-    font_data: RefCell<BTreeMap<OsString, Arc<[u8]>>>,
-    selections: BTreeMap<(String, FontVariant), FontSelection>,
-    /// The measurements already taken. Layout measures the same words many times, and
-    /// a font file is parsed anew for each measurement that is not found here.
-    measurements: Measurements,
-    /// The distances of letters whose formatting differs.
-    pairs: BTreeMap<PairKey, f64>,
-    math_font: Option<Option<FontSelection>>,
+    known: KnownFonts,
     warnings: BTreeSet<String>,
+    pub(crate) memory: LayoutMemory,
 }
-
-/// Measurements by font, by format and by text, each of which is found without a copy.
-#[derive(Default)]
-struct Measurements {
-    fonts: HashMap<String, HashMap<Format, HashMap<String, TextMeasurement>>>,
-    count: usize,
-}
-/// The variant, the size and the spacing of a text.
-type Format = (FontVariant, u64, Spacing);
-
-impl Measurements {
-    fn get(&self, font: &str, format: Format, text: &str) -> Option<&TextMeasurement> {
-        self.fonts.get(font)?.get(&format)?.get(text)
-    }
-
-    fn insert(&mut self, font: &str, format: Format, text: &str, measurement: TextMeasurement) {
-        if self.count >= MEASUREMENT_CACHE_LIMIT {
-            *self = Self::default();
-        }
-        self.count += 1;
-        let formats = self.fonts.entry(font.to_owned()).or_default();
-        let texts = formats.entry(format).or_default();
-        texts.insert(text.to_owned(), measurement);
-    }
-}
-
-type PairKey = (String, FontVariant, u64, [char; 2]);
-
-/// Bounds the memory of the measurement cache, which is emptied when full.
-const MEASUREMENT_CACHE_LIMIT: usize = 200_000;
 
 impl<'source> TextMeasurer<'source> {
     pub fn new(
@@ -120,30 +85,47 @@ impl<'source> TextMeasurer<'source> {
             document,
             source_name,
             resolver: CachingAssetResolver::new(resolver),
-            selections: BTreeMap::new(),
-            measurements: Measurements::default(),
-            pairs: BTreeMap::new(),
             font_resolver: None,
-            font_data: RefCell::new(BTreeMap::new()),
-            math_font: None,
+            known: KnownFonts::default(),
             warnings: BTreeSet::new(),
+            memory: LayoutMemory::default(),
         }
     }
 
     /// Enable exact installed-face discovery for this measurement session.
     pub fn with_font_resolver(mut self, resolver: &'source dyn FontResolver) -> Self {
         self.font_resolver = Some(resolver);
-        self.selections.clear();
-        self.measurements = Measurements::default();
-        self.pairs.clear();
-        self.math_font = None;
+        self.known = KnownFonts::default();
         self
+    }
+
+    /// Begins with what a layout of the same document has left, which read the same fonts.
+    pub(crate) fn with_memory(mut self, mut memory: LayoutMemory) -> Self {
+        let declarations = crate::fingerprint::of(|state| {
+            crate::fingerprint::fonts(&self.document.fonts, state);
+        });
+        self.known = std::mem::take(&mut memory.fonts);
+        if self.known.declarations != declarations {
+            self.known = KnownFonts {
+                declarations,
+                ..KnownFonts::default()
+            };
+        }
+        self.memory = memory;
+        self
+    }
+
+    /// What this layout leaves to the next.
+    pub(crate) fn into_memory(mut self) -> LayoutMemory {
+        self.memory.fonts = self.known;
+        self.memory.end_layout();
+        self.memory
     }
 
     /// Returns the first available font with an OpenType MATH table: Cambria
     /// Math, which Word and PowerPoint use for equations, or else STIX Two Math.
-    pub fn math_font(&mut self) -> Option<FontSelection> {
-        if self.math_font.is_none() {
+    pub fn math_font(&mut self) -> Option<Shared<FontSelection>> {
+        if self.known.math_font.is_none() {
             let found = ["Cambria Math", "STIX Two Math"]
                 .into_iter()
                 .find_map(|name| {
@@ -156,26 +138,30 @@ impl<'source> TextMeasurer<'source> {
                         .constants?;
                     Some(selection)
                 });
-            self.math_font = Some(found);
+            self.known.math_font = Some(found);
         }
-        self.math_font.clone().flatten()
+        self.known.math_font.clone().flatten()
     }
 
     pub fn warn(&mut self, warning: impl Into<String>) {
         self.warnings.insert(warning.into());
     }
 
+    pub(crate) fn warn_all(&mut self, warnings: impl IntoIterator<Item = String>) {
+        self.warnings.extend(warnings);
+    }
+
     pub fn take_warnings(&mut self) -> BTreeSet<String> {
         std::mem::take(&mut self.warnings)
     }
 
-    pub fn resolve(&mut self, name: &str, variant: FontVariant) -> FontSelection {
+    pub fn resolve(&mut self, name: &str, variant: FontVariant) -> Shared<FontSelection> {
         let key = (name.to_owned(), variant);
-        if let Some(selection) = self.selections.get(&key) {
+        if let Some(selection) = self.known.selections.get(&key) {
             return selection.clone();
         }
-        let selection = self.resolve_uncached(name, variant);
-        self.selections.insert(key, selection.clone());
+        let selection = Shared::from(self.resolve_uncached(name, variant));
+        self.known.selections.insert(key, selection.clone());
         selection
     }
 
@@ -188,7 +174,7 @@ impl<'source> TextMeasurer<'source> {
         let spacing = spacing.into();
         let font = self.resolve(&style.font, style.variant);
         let format = (style.variant, style.size_points.to_bits(), spacing);
-        if let Some(measurement) = self.measurements.get(&style.font, format, text) {
+        if let Some(measurement) = self.known.measurements.get(&style.font, format, text) {
             return Ok(MeasuredText {
                 font,
                 measurement: measurement.clone(),
@@ -211,7 +197,8 @@ impl<'source> TextMeasurer<'source> {
         if let Some(scripts) = FontScripts::of_office(&style.font) {
             measurement.extents.scripts = scripts;
         }
-        self.measurements
+        self.known
+            .measurements
             .insert(&style.font, format, text, measurement.clone());
         Ok(MeasuredText { font, measurement })
     }
@@ -224,7 +211,7 @@ impl<'source> TextMeasurer<'source> {
         spacing: Spacing,
     ) -> Result<f64, MeasurementError> {
         let format = (style.variant, style.size_points.to_bits(), spacing);
-        if let Some(measurement) = self.measurements.get(&style.font, format, text) {
+        if let Some(measurement) = self.known.measurements.get(&style.font, format, text) {
             return Ok(measurement.layout_width);
         }
         Ok(self.measure(style, text, spacing)?.measurement.layout_width)
@@ -250,7 +237,7 @@ impl<'source> TextMeasurer<'source> {
             style.size_points.to_bits(),
             letters,
         );
-        if let Some(distance) = self.pairs.get(&key) {
+        if let Some(distance) = self.known.pairs.get(&key) {
             return Ok(*distance);
         }
         let distance = match &self.resolve(&style.font, style.variant).bytes {
@@ -259,7 +246,7 @@ impl<'source> TextMeasurer<'source> {
             }
             None => 0.0,
         };
-        self.pairs.insert(key, distance);
+        self.known.pairs.insert(key, distance);
         Ok(distance)
     }
 
@@ -327,7 +314,7 @@ impl<'source> TextMeasurer<'source> {
         }
         validate_embedding(&asset.bytes)?;
         OpenTypeFont::parse(&asset.bytes).map_err(|error| error.to_string())?;
-        let mut data = self.font_data.borrow_mut();
+        let mut data = self.known.data.borrow_mut();
         let bytes = if let Some(previous) = data.get(&asset.name) {
             if previous.as_ref() != asset.bytes {
                 return Err(format!(

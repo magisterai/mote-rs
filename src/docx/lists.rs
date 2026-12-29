@@ -165,7 +165,7 @@ fn split_item_children(children: &[Content]) -> (Vec<Content>, Vec<&Element>) {
                 if matches!(element.kind, ElementKind::List | ElementKind::OrderedList) =>
             {
                 pending_whitespace.clear();
-                nested.push(element);
+                nested.push(&**element);
             }
             Content::Text(text) if text.trim().is_empty() => pending_whitespace.push(child.clone()),
             _ => {

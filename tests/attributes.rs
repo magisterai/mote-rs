@@ -24,7 +24,7 @@ fn find_nested_element<'content>(
     kind: &str,
 ) -> Option<&'content Element> {
     content.iter().find_map(|node| match node {
-        Content::Element(element) if element.kind.as_text() == kind => Some(element),
+        Content::Element(element) if element.kind.as_text() == kind => Some(&**element),
         Content::Element(element) => find_nested_element(&element.children, kind),
         _ => None,
     })
@@ -34,7 +34,7 @@ fn attributes(source: &str, kind: &str) -> JsonValue {
     let document = compile(source).unwrap_or_else(|error| panic!("{source}: {error}"));
     let element = find_element(&document.content, kind).clone();
     let document = mote::model::Document {
-        content: vec![Content::Element(element)],
+        content: vec![Content::Element(element.into())],
         ..mote::model::Document::default()
     };
     let output: JsonValue = serde_json::from_str(&to_json(&document).unwrap()).unwrap();

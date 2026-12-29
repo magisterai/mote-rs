@@ -137,7 +137,7 @@ pub fn emit_with_options(
     }
     let document = tables::measured::stated(document, &mut measurer, || {
         let sections = crate::presentation::pages::sections(document);
-        crate::media::ImageCatalog::load(&sections, resolver, source_name)
+        crate::media::ImageCatalog::load(&sections, resolver, source_name, &Default::default())
     })?;
     let document = shrunk_text::stated(&document, &mut measurer)?;
     let document = &*document;
@@ -160,7 +160,8 @@ pub fn emit_with_options(
     let whole = crate::presentation::pages::sections(document);
     let divided = crate::presentation::pages::parts(document);
     let parts = divided.as_deref().unwrap_or(&whole);
-    state.resources.images = crate::media::ImageCatalog::load(parts, resolver, source_name);
+    state.resources.images =
+        crate::media::ImageCatalog::load(parts, resolver, source_name, &Default::default());
     let backdrops = crate::presentation::pages::backdrops(document, parts);
     let stated: Vec<_> = backdrops.iter().flatten().cloned().collect();
     let mut planned = None;

@@ -175,7 +175,13 @@ impl NoteLayout {
             let Content::Element(element) = node else {
                 continue;
             };
-            if matches!(element.kind, ElementKind::Footnote | ElementKind::Endnote) {
+            let is_note = |element: &Element| {
+                matches!(element.kind, ElementKind::Footnote | ElementKind::Endnote)
+            };
+            if !element.holds(&is_note) {
+                continue;
+            }
+            if is_note(element) {
                 element.attributes.remove(NUMBER);
                 // Nested notes are terminal for selection, but their fallback still warns.
                 self.select(
@@ -398,7 +404,7 @@ fn measure(
     };
     let mut blocks = crate::notes::blocks(element, styles.document());
     if blocks.is_empty() {
-        blocks.push(Content::Element(empty_paragraph()));
+        blocks.push(Content::Element(empty_paragraph().into()));
     }
     for (index, block) in blocks.iter_mut().enumerate() {
         let Content::Element(paragraph) = block else {

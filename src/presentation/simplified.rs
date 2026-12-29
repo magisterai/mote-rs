@@ -62,7 +62,9 @@ pub(super) fn simplify(
                 }
                 output.append(&mut element.children);
             }
-            ElementKind::Caption => output.push(Content::Element(caption(element))),
+            ElementKind::Caption => {
+                output.push(Content::Element(caption(element.into_inner()).into()))
+            }
             ElementKind::Break => {
                 // A column has no meaning there, and a line is an empty one.
                 if text(&element.attributes, "type") == "line" {

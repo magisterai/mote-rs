@@ -38,6 +38,7 @@ mod inline;
 pub(crate) use document::plan_document_with_images;
 pub use images::PositionedImage;
 mod lines;
+mod memory;
 mod widows;
 pub use flow::{
     FlowAdvance, FlowArea, FlowCursor, FlowOptions, FlowStep, LinePlacement, ParagraphFlow,
@@ -64,8 +65,12 @@ mod placement;
 mod wrapping;
 
 pub use crate::math::typesetting::{Formula, FormulaGlyph, FormulaRule};
-use crate::measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle, Spacing};
+use crate::{
+    measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle, Spacing},
+    shared::Shared,
+};
 pub use lines::plan_text;
+pub use memory::LayoutMemory;
 pub use paragraphs::{LineFrame, ParagraphText, plan_paragraph_text};
 use std::fmt;
 
@@ -145,7 +150,7 @@ pub struct CurrentPageField {
 #[derive(Debug, Clone, PartialEq)]
 pub struct TextRun {
     pub text: String,
-    pub style: TextStyle,
+    pub style: Shared<TextStyle>,
     pub preserve_space: bool,
     pub synthetic_tab: bool,
     /// Invisible spacing used by generated numbering separators.
@@ -159,12 +164,12 @@ pub struct TextRun {
     pub footnote_number: Option<usize>,
     /// Retains editable mathematics; line layout typesets it when a math font
     /// is available, and otherwise measures its source text.
-    pub math: Option<Box<crate::model::Element>>,
+    pub math: Option<Shared<crate::model::Element>>,
     pub formula: Option<std::sync::Arc<Formula>>,
     /// The state of a checkbox, which the run draws in place of its text.
     pub checkbox: Option<bool>,
     /// A picture within the text, which the layout loads from its element.
-    pub image: Option<Box<crate::model::Element>>,
+    pub image: Option<Shared<crate::model::Element>>,
     pub picture: Option<std::sync::Arc<LinePicture>>,
     /// The width of each mark of a text that leads to a tab stop.
     pub leader: Option<f64>,
@@ -180,10 +185,10 @@ pub struct LinePicture {
 }
 
 impl TextRun {
-    pub fn new(text: impl Into<String>, style: TextStyle) -> Self {
+    pub fn new(text: impl Into<String>, style: impl Into<Shared<TextStyle>>) -> Self {
         Self {
             text: text.into(),
-            style,
+            style: style.into(),
             preserve_space: false,
             synthetic_tab: false,
             fixed_advance: None,
@@ -294,7 +299,7 @@ pub struct LineOptions {
     pub width: f64,
     pub first_indent: f64,
     pub alignment: Alignment,
-    pub base_style: TextStyle,
+    pub base_style: Shared<TextStyle>,
     pub base_line_height: Option<f64>,
     pub spacing: LineSpacing,
     pub layout_kerning: bool,
@@ -318,7 +323,7 @@ impl Default for LineOptions {
             width: 468.0,
             first_indent: 0.0,
             alignment: Alignment::Left,
-            base_style: TextStyle::default(),
+            base_style: Shared::default(),
             base_line_height: None,
             spacing: LineSpacing::default(),
             layout_kerning: false,
@@ -350,8 +355,8 @@ pub struct TextFragment {
     pub advance: f64,
     /// How the letters follow each other, in the painters as in the layout.
     pub spacing: Spacing,
-    pub style: TextStyle,
-    pub font: FontSelection,
+    pub style: Shared<TextStyle>,
+    pub font: Shared<FontSelection>,
     pub missing_codepoints: Vec<char>,
     pub link: Option<String>,
     pub tooltip: Option<String>,
@@ -374,11 +379,12 @@ impl TextFragment {
     /// Returns the outline stroke width that emboldens a fragment whose font
     /// file has no bold weight, as Word and PowerPoint embolden it.
     pub fn synthetic_bold(&self) -> Option<f64> {
-        let (bold, _) = styles::emphasis(self.style.measurement.variant);
+        if !styles::emphasis(self.style.measurement.variant).0 {
+            return None;
+        }
         let bytes = self.font.bytes.as_ref()?;
         let face = ttf_parser::Face::parse(bytes, 0).ok()?;
-        (bold && face.weight().to_number() < 600)
-            .then_some(self.style.measurement.size_points * 0.04)
+        (face.weight().to_number() < 600).then_some(self.style.measurement.size_points * 0.04)
     }
 
     /// Returns the vertical positions of the highest and of the lowest point of the

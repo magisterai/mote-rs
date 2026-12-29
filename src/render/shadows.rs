@@ -32,6 +32,8 @@ impl Shade {
         ];
         PositionedImage {
             image: Arc::new(PreparedImage {
+                // No picture of the document, which a painter alone sees.
+                identity: 0,
                 raster: self.picture,
                 raster_width: width,
                 raster_height: height,

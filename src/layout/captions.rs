@@ -40,7 +40,7 @@ pub(super) fn expand(content: &[Content]) -> Vec<Content> {
                     if child.kind == ElementKind::Caption {
                         caption = Some(child);
                     } else {
-                        body.push(Content::Element(child));
+                        body.push(Content::Element(child.into()));
                     }
                 } else {
                     body.push(child.clone());
@@ -51,20 +51,26 @@ pub(super) fn expand(content: &[Content]) -> Vec<Content> {
                 .is_some_and(|caption| text(&caption.attributes, "position") == "above");
             if above {
                 output.append(&mut labels);
-                output.push(Content::Element(prepare(
-                    caption.as_ref().unwrap(),
-                    &text(&element.attributes, "kind"),
-                    &element.attributes,
-                )));
+                output.push(Content::Element(
+                    prepare(
+                        caption.as_ref().unwrap(),
+                        &text(&element.attributes, "kind"),
+                        &element.attributes,
+                    )
+                    .into(),
+                ));
             }
             output.extend(expand(&body));
             if !above && let Some(caption) = caption {
                 output.append(&mut labels);
-                output.push(Content::Element(prepare(
-                    &caption,
-                    &text(&element.attributes, "kind"),
-                    &element.attributes,
-                )));
+                output.push(Content::Element(
+                    prepare(
+                        &caption,
+                        &text(&element.attributes, "kind"),
+                        &element.attributes,
+                    )
+                    .into(),
+                ));
             }
             let blocks: Vec<usize> = (start..output.len())
                 .filter(|index| crate::references::standalone_labels(&output[*index]).is_none())
@@ -97,7 +103,7 @@ pub(super) fn expand(content: &[Content]) -> Vec<Content> {
         } else {
             output.append(&mut pending);
             output.push(if element.kind == ElementKind::Caption {
-                Content::Element(prepare(element, "figure", &Properties::new()))
+                Content::Element(prepare(element, "figure", &Properties::new()).into())
             } else {
                 node.clone()
             });

@@ -1,5 +1,8 @@
 //! Shared document anchor metadata and reference text selection.
-use crate::model::{Content, Document, Element, ElementKind, Properties, Value};
+use crate::{
+    model::{Content, Document, Element, ElementKind, Properties, Value},
+    shared::Shared,
+};
 use std::collections::BTreeMap;
 #[derive(Default, Clone)]
 pub(crate) struct Anchor {
@@ -228,7 +231,7 @@ pub(crate) fn text(nodes: &[Content]) -> String {
         })
         .collect()
 }
-pub(crate) fn standalone_labels(node: &Content) -> Option<Vec<Element>> {
+pub(crate) fn standalone_labels(node: &Content) -> Option<Vec<Shared<Element>>> {
     let Content::Element(element) = node else {
         return None;
     };

@@ -1,6 +1,7 @@
 use super::{
     LayoutError, LayoutStyleResolver, ListMarker, ListMarkerKind, ParagraphText, TextRun,
     lists::{ListCursor, ListGeometry, ListNumbers},
+    memory,
     numbering::HeadingNumbers,
     paragraphs::plan_resolved_paragraph,
     placement::item_start,
@@ -10,19 +11,23 @@ use super::{
 use crate::{
     measurement::TextMeasurer,
     model::{Content, Element, ElementKind, Properties, Value},
+    shared::Shared,
 };
+use std::hash::Hash;
 
+#[derive(Clone)]
 pub(super) enum Block {
     Divider(super::dividers::Divider),
-    Chart(Box<super::charts::ChartBlock>),
-    Drawing(Box<super::drawings::Drawing>),
+    Chart(Shared<super::charts::ChartBlock>),
+    Drawing(Shared<super::drawings::Drawing>),
     Paragraph(Box<PreparedParagraph>),
     Break(String),
     Image(Box<super::images::ImageBlock>),
-    Table(Box<super::tables::TablePlan>),
+    Table(Shared<super::tables::TablePlan>),
 }
+#[derive(Clone)]
 pub(super) struct PreparedParagraph {
-    pub text: ParagraphText,
+    pub text: Shared<ParagraphText>,
     pub anchors: Vec<String>,
     pub marker: Option<PreparedMarker>,
     pub clear_fill_before: bool,
@@ -36,6 +41,7 @@ pub(super) struct PreparedParagraph {
     /// two.
     pub separate_above: bool,
 }
+#[derive(Clone)]
 pub(super) struct PreparedMarker {
     pub hanging: f64,
     pub marker: ListMarker,
@@ -102,133 +108,12 @@ pub(super) fn prepare_content(
                 "document planning requires evaluated block content".into(),
             ));
         };
-        if values::boolean(&element.attributes, super::captions::BEFORE) {
-            builder.flow_start = false;
+        // DOCX parts two adjacent tables by an empty paragraph, without which Word would join them.
+        let follows_table = matches!(builder.blocks.last(), Some(Block::Table(_)));
+        if element.kind == ElementKind::Table && !in_cell && follows_table {
+            builder.paragraph(&empty_paragraph())?;
         }
-        match element.kind {
-            ElementKind::Paragraph
-            | ElementKind::Heading
-            | ElementKind::Blockquote
-            | ElementKind::Caption
-            | ElementKind::Raw => builder.paragraph(element)?,
-            ElementKind::DefinitionList => {
-                for paragraph in crate::block_content::definition_paragraphs(element, false) {
-                    builder.paragraph(&paragraph)?;
-                }
-                builder.flow_start = false;
-            }
-            ElementKind::Divider => {
-                let mut divider = super::dividers::Divider::prepare(element, styles);
-                divider.anchors = std::mem::take(&mut builder.pending_anchors);
-                builder.blocks.push(Block::Divider(divider));
-                builder.flow_start = false;
-            }
-            ElementKind::List | ElementKind::OrderedList => {
-                builder.pending_anchors.clear();
-                builder.list(element, 0, true)?;
-                builder.flow_start = false;
-            }
-            ElementKind::Chart => {
-                // Word cuts off a chart that is wider than its cell.
-                let room = if in_cell { f64::INFINITY } else { width };
-                let mut chart =
-                    super::charts::ChartBlock::prepare(element, room, styles, builder.measurer)?;
-                chart.anchors = std::mem::take(&mut builder.pending_anchors);
-                if chart.height > 0.0 {
-                    builder.flow_start = false;
-                }
-                builder.blocks.push(Block::Chart(Box::new(chart)));
-            }
-            // A line states its place by its ends.
-            ElementKind::Shape | ElementKind::Group | ElementKind::Line => {
-                let mut drawing =
-                    super::drawings::Drawing::prepare(element, styles, builder.measurer)?;
-                drawing.anchors = std::mem::take(&mut builder.pending_anchors);
-                builder.blocks.push(Block::Drawing(Box::new(drawing)));
-                builder.flow_start = false;
-            }
-            ElementKind::Image => {
-                match super::images::ImageBlock::prepare(element, images, width) {
-                    Ok(mut image) => {
-                        image.anchors = std::mem::take(&mut builder.pending_anchors);
-                        let plain = styles.plain_paragraph();
-                        if !explicit_before(&element.attributes) {
-                            image.before = plain.spacing_before;
-                        }
-                        if !explicit_spacing(&element.attributes, "after") {
-                            image.after = plain.spacing_after;
-                        }
-                        let is_placed =
-                            crate::drawings::picture_place(&element.attributes).is_some();
-                        if !in_cell && !is_placed && image.width > width + FIT_TOLERANCE {
-                            builder.measurer.warn(super::overflow::picture(element));
-                        }
-                        builder.blocks.push(
-                            match crate::drawings::picture_place(&element.attributes) {
-                                Some(place) => Block::Drawing(Box::new(
-                                    super::drawings::Drawing::picture(image, element, place)?,
-                                )),
-                                None => Block::Image(Box::new(image)),
-                            },
-                        );
-                    }
-                    Err(_) => builder.paragraph(&super::images::fallback(element))?,
-                }
-                builder.flow_start = false;
-            }
-            ElementKind::Table => {
-                // DOCX parts two adjacent tables by an empty paragraph, without
-                // which Word would join them.
-                if !in_cell && matches!(builder.blocks.last(), Some(Block::Table(_))) {
-                    builder.paragraph(&empty_paragraph())?;
-                }
-                let mut table = super::tables::prepare(
-                    element,
-                    width,
-                    styles,
-                    builder.measurer,
-                    images,
-                    builder.numbers,
-                )?;
-                table.anchors = std::mem::take(&mut builder.pending_anchors);
-                builder.blocks.push(Block::Table(Box::new(table)));
-                builder.flow_start = false;
-            }
-            ElementKind::Break => {
-                builder.pending_anchors.clear();
-                let kind = values::text(&element.attributes, "type");
-                if kind == "line" {
-                    // DOCX writes a line break between blocks as an empty
-                    // paragraph.
-                    builder.paragraph(&empty_paragraph())?;
-                    builder.flow_start = false;
-                } else {
-                    builder.flow_start = true;
-                    builder.blocks.push(Block::Break(kind));
-                }
-            }
-            ElementKind::Math => {
-                let mut paragraph = element.clone();
-                paragraph.kind = ElementKind::Paragraph;
-                paragraph
-                    .attributes
-                    .entry("alignment".into())
-                    .or_insert(Value::String("center".into()));
-                paragraph.children = vec![Content::Element(element.clone())];
-                builder.paragraph(&paragraph)?;
-                if let Some(Block::Paragraph(paragraph)) = builder.blocks.last_mut() {
-                    paragraph.clear_fill_before = true;
-                    paragraph.clear_fill_after = true;
-                }
-                builder.flow_start = false;
-            }
-            _ => {
-                return Err(LayoutError::Unsupported(format!(
-                    "native document planning cannot place a standalone {}",
-                    element.kind.as_text()
-                )));
-            }
-        }
+        builder.remembered(element)?;
         kept_with_next.resize(
             builder.blocks.len(),
             values::boolean(&element.attributes, super::captions::KEEP_WITH_NEXT),
@@ -319,6 +204,166 @@ struct BlockBuilder<'builder, 'document, 'assets> {
     pending_anchors: Vec<String>,
 }
 impl BlockBuilder<'_, '_, '_> {
+    /// Lays out an element, or takes what the last layout has made of it if all is as it was.
+    fn remembered(&mut self, element: &Element) -> Result<(), LayoutError> {
+        let laid = memory::Laid::Element(element);
+        let key = memory::key(laid, self.width, self.styles, self.images, |state| {
+            (self.in_cell, self.flow_start, &self.pending_anchors).hash(state);
+        });
+        let Some(key) = key else {
+            return self.element(element);
+        };
+        if let Some(kept) = self.measurer.memory.blocks(key) {
+            self.blocks.extend(kept.blocks);
+            self.flow_start = kept.flow_start;
+            self.pending_anchors.clear();
+            return Ok(());
+        }
+        let start = self.blocks.len();
+        let earlier = self.measurer.take_warnings();
+        self.element(element)?;
+        let warnings = self.measurer.take_warnings();
+        // Each layout gives its warnings anew.
+        if warnings.is_empty() && self.pending_anchors.is_empty() {
+            let kept = memory::KeptBlocks {
+                blocks: self.blocks[start..].to_vec(),
+                flow_start: self.flow_start,
+            };
+            self.measurer.memory.keep_blocks(key, kept);
+        }
+        self.measurer.warn_all(earlier.into_iter().chain(warnings));
+        Ok(())
+    }
+    fn element(&mut self, element: &Element) -> Result<(), LayoutError> {
+        if values::boolean(&element.attributes, super::captions::BEFORE) {
+            self.flow_start = false;
+        }
+        match element.kind {
+            ElementKind::Paragraph
+            | ElementKind::Heading
+            | ElementKind::Blockquote
+            | ElementKind::Caption
+            | ElementKind::Raw => self.paragraph(element)?,
+            ElementKind::DefinitionList => {
+                for paragraph in crate::block_content::definition_paragraphs(element, false) {
+                    self.paragraph(&paragraph)?;
+                }
+                self.flow_start = false;
+            }
+            ElementKind::Divider => {
+                let mut divider = super::dividers::Divider::prepare(element, self.styles);
+                divider.anchors = std::mem::take(&mut self.pending_anchors);
+                self.blocks.push(Block::Divider(divider));
+                self.flow_start = false;
+            }
+            ElementKind::List | ElementKind::OrderedList => {
+                self.pending_anchors.clear();
+                self.list(element, 0, true)?;
+                self.flow_start = false;
+            }
+            ElementKind::Chart => {
+                // Word cuts off a chart that is wider than its cell.
+                let room = if self.in_cell {
+                    f64::INFINITY
+                } else {
+                    self.width
+                };
+                let mut chart =
+                    super::charts::ChartBlock::prepare(element, room, self.styles, self.measurer)?;
+                chart.anchors = std::mem::take(&mut self.pending_anchors);
+                if chart.height > 0.0 {
+                    self.flow_start = false;
+                }
+                self.blocks.push(Block::Chart(chart.into()));
+            }
+            // A line states its place by its ends.
+            ElementKind::Shape | ElementKind::Group | ElementKind::Line => {
+                let mut drawing =
+                    super::drawings::Drawing::prepare(element, self.styles, self.measurer)?;
+                drawing.anchors = std::mem::take(&mut self.pending_anchors);
+                self.blocks.push(Block::Drawing(drawing.into()));
+                self.flow_start = false;
+            }
+            ElementKind::Image => {
+                match super::images::ImageBlock::prepare(element, self.images, self.width) {
+                    Ok(mut image) => {
+                        image.anchors = std::mem::take(&mut self.pending_anchors);
+                        let plain = self.styles.plain_paragraph();
+                        if !explicit_before(&element.attributes) {
+                            image.before = plain.spacing_before;
+                        }
+                        if !explicit_spacing(&element.attributes, "after") {
+                            image.after = plain.spacing_after;
+                        }
+                        let is_placed =
+                            crate::drawings::picture_place(&element.attributes).is_some();
+                        if !self.in_cell && !is_placed && image.width > self.width + FIT_TOLERANCE {
+                            self.measurer.warn(super::overflow::picture(element));
+                        }
+                        self.blocks.push(
+                            match crate::drawings::picture_place(&element.attributes) {
+                                Some(place) => Block::Drawing(
+                                    super::drawings::Drawing::picture(image, element, place)?
+                                        .into(),
+                                ),
+                                None => Block::Image(Box::new(image)),
+                            },
+                        );
+                    }
+                    Err(_) => self.paragraph(&super::images::fallback(element))?,
+                }
+                self.flow_start = false;
+            }
+            ElementKind::Table => {
+                let mut table = super::tables::prepare(
+                    element,
+                    self.width,
+                    self.styles,
+                    self.measurer,
+                    self.images,
+                    self.numbers,
+                )?;
+                table.anchors = std::mem::take(&mut self.pending_anchors);
+                self.blocks.push(Block::Table(table.into()));
+                self.flow_start = false;
+            }
+            ElementKind::Break => {
+                self.pending_anchors.clear();
+                let kind = values::text(&element.attributes, "type");
+                if kind == "line" {
+                    // DOCX writes a line break between blocks as an empty
+                    // paragraph.
+                    self.paragraph(&empty_paragraph())?;
+                    self.flow_start = false;
+                } else {
+                    self.flow_start = true;
+                    self.blocks.push(Block::Break(kind));
+                }
+            }
+            ElementKind::Math => {
+                let mut paragraph = element.clone();
+                paragraph.kind = ElementKind::Paragraph;
+                paragraph
+                    .attributes
+                    .entry("alignment".into())
+                    .or_insert(Value::String("center".into()));
+                paragraph.children = vec![Content::Element(element.clone().into())];
+                self.paragraph(&paragraph)?;
+                if let Some(Block::Paragraph(paragraph)) = self.blocks.last_mut() {
+                    paragraph.clear_fill_before = true;
+                    paragraph.clear_fill_after = true;
+                }
+                self.flow_start = false;
+            }
+            _ => {
+                return Err(LayoutError::Unsupported(format!(
+                    "native document planning cannot place a standalone {}",
+                    element.kind.as_text()
+                )));
+            }
+        }
+        Ok(())
+    }
     fn paragraph(&mut self, original: &Element) -> Result<(), LayoutError> {
         let mut element = original.clone();
         if element.kind == ElementKind::Raw {
@@ -439,7 +484,7 @@ impl BlockBuilder<'_, '_, '_> {
                     anchors.extend(super::references::leading_names(&element.children));
                     anchors
                 },
-                text: paragraph,
+                text: paragraph.into(),
                 marker: None,
                 clear_fill_before: values::boolean(&element.attributes, super::captions::BEFORE),
                 clear_fill_after: values::boolean(&element.attributes, super::captions::AFTER),
@@ -637,7 +682,7 @@ impl BlockBuilder<'_, '_, '_> {
                             anchors.extend(super::references::leading_names(&element.children));
                             anchors
                         },
-                        text: paragraph,
+                        text: paragraph.into(),
                         marker: (unit_index == 0).then_some(PreparedMarker {
                             hanging: item_geometry.hanging,
                             marker: ListMarker {
@@ -737,7 +782,7 @@ fn list_item_units<'source>(
                 pending.clear();
                 output.push(ListItemUnit::Nested(nested));
             } else {
-                nested_lists.push(nested);
+                nested_lists.push(&**nested);
             }
         } else {
             pending.push(child.clone());

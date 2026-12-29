@@ -85,7 +85,8 @@ pub fn measure_cases(root: &Path, requests: &Value) -> Result<Value, Box<dyn Err
                     small_caps: boolean(run, "small_caps"),
                     code: boolean(run, "code"),
                     ..Default::default()
-                },
+                }
+                .into(),
             })
             .collect();
         let lines = plan_text(&runs, &options, &mut measurer)?;

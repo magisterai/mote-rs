@@ -3,13 +3,16 @@ mod decoding;
 pub(crate) mod sampling;
 mod transforms;
 use crate::{
+    fingerprint,
+    kept::Kept,
     model::{Content, Element, ElementKind, Properties, Section},
     source::{AssetRequest, AssetResolver, CachingAssetResolver},
 };
 use std::{
     collections::BTreeMap,
     ffi::{OsStr, OsString},
-    sync::Arc,
+    hash::{Hash, Hasher},
+    sync::{Arc, Mutex, MutexGuard, PoisonError},
 };
 
 #[derive(Debug, Clone, PartialEq)]
@@ -21,6 +24,8 @@ pub struct RasterImage {
 }
 #[derive(Debug, Clone)]
 pub(crate) struct ImageAsset {
+    /// Stands for its content.
+    pub identity: u64,
     pub original: Arc<[u8]>,
     pub extension: &'static str,
     pub content_type: &'static str,
@@ -31,9 +36,59 @@ pub(crate) struct ImageAsset {
 }
 #[derive(Default)]
 pub(crate) struct ImageCatalog {
-    entries: BTreeMap<(Option<OsString>, String), Result<ImageAsset, String>>,
+    entries: BTreeMap<(Option<OsString>, String), Result<Arc<ImageAsset>, String>>,
     pub warnings: Vec<String>,
     prepared: Vec<PreparedEntry>,
+    memory: ImageMemory,
+}
+/// The pictures that the layouts of one document have decoded and prepared.
+#[derive(Clone, Default)]
+pub(crate) struct ImageMemory(Arc<Mutex<Pictures>>);
+#[derive(Default)]
+struct Pictures {
+    decoded: Kept<Arc<ImageAsset>>,
+    prepared: Kept<Arc<PreparedImage>>,
+}
+impl ImageMemory {
+    fn pictures(&self) -> MutexGuard<'_, Pictures> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+    pub fn age(&self) {
+        let mut pictures = self.pictures();
+        pictures.decoded.age();
+        pictures.prepared.age();
+    }
+    fn decode(&self, bytes: Vec<u8>, source: &str) -> Result<Arc<ImageAsset>, String> {
+        let key = fingerprint::of(|state| {
+            bytes.hash(state);
+            source.to_lowercase().ends_with(".jpeg").hash(state);
+        });
+        if let Some(asset) = self.pictures().decoded.get(key) {
+            return Ok(asset);
+        }
+        let asset = Arc::new(ImageAsset {
+            identity: key,
+            ..decoding::decode(bytes, source)?
+        });
+        self.pictures().decoded.insert(key, asset.clone());
+        Ok(asset)
+    }
+    fn prepare(
+        &self,
+        asset: &ImageAsset,
+        attributes: &Properties,
+    ) -> Result<Arc<PreparedImage>, String> {
+        let key = fingerprint::of(|state| {
+            asset.identity.hash(state);
+            fingerprint::properties(&transformation_properties(attributes), state);
+        });
+        if let Some(prepared) = self.pictures().prepared.get(key) {
+            return Ok(prepared);
+        }
+        let prepared = Arc::new(prepare(asset, attributes, key)?);
+        self.pictures().prepared.insert(key, prepared.clone());
+        Ok(prepared)
+    }
 }
 struct PreparedEntry {
     source_name: Option<OsString>,
@@ -47,9 +102,13 @@ impl ImageCatalog {
         sections: &[Section],
         resolver: &dyn AssetResolver,
         source_name: Option<&OsStr>,
+        memory: &ImageMemory,
     ) -> Self {
         let resolver = CachingAssetResolver::new(resolver);
-        let mut catalog = Self::default();
+        let mut catalog = Self {
+            memory: memory.clone(),
+            ..Self::default()
+        };
         for section in sections {
             if section.body != Some(false) {
                 catalog.collect(&section.content, &resolver, source_name);
@@ -127,7 +186,7 @@ impl ImageCatalog {
                     };
                     format!("image {source:?} {reason}: {error}")
                 })
-                .and_then(|asset| decoding::decode(asset.bytes, &source));
+                .and_then(|asset| self.memory.decode(asset.bytes, &source));
             if let Err(error) = &loaded {
                 self.warnings.push(error.clone());
             }
@@ -156,8 +215,7 @@ impl ImageCatalog {
         }
         let prepared = self
             .get(element)
-            .and_then(|asset| prepare(asset, &element.attributes))
-            .map(Arc::new);
+            .and_then(|asset| self.memory.prepare(asset, &element.attributes));
         if let Err(error) = &prepared
             && self.get(element).is_ok()
         {
@@ -186,12 +244,18 @@ impl ImageCatalog {
                 text(&element.attributes, "src"),
             ))
             .ok_or_else(|| "image assets were not supplied to layout".to_owned())?
-            .as_ref()
+            .as_deref()
             .map_err(Clone::clone)
+    }
+    /// Enters the picture that an element shows.
+    pub fn enter(&self, element: &Element, state: &mut impl Hasher) {
+        self.get(element).map(|asset| asset.identity).hash(state);
     }
 }
 #[derive(Debug, Clone, PartialEq)]
 pub struct PreparedImage {
+    /// Stands for the picture and what is done to it.
+    pub identity: u64,
     pub raster: RasterImage,
     /// Geometry extent can differ from decoded pixels for a GIF subframe.
     pub raster_width: u32,
@@ -200,11 +264,12 @@ pub struct PreparedImage {
     pub original_height: u32,
     pub(crate) jpeg: Option<(Arc<[u8]>, u8)>,
 }
-pub(crate) fn prepare(
+fn prepare(
     asset: &ImageAsset,
     attributes: &Properties,
+    identity: u64,
 ) -> Result<PreparedImage, String> {
-    let mut prepared = transforms::prepare(&asset.raster, attributes)?;
+    let mut prepared = transforms::prepare(&asset.raster, attributes, identity)?;
     if transforms::is_identity(attributes) {
         prepared.original_width = asset.natural_width;
         prepared.original_height = asset.natural_height;

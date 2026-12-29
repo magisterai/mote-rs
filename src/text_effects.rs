@@ -122,7 +122,7 @@ pub(crate) fn slide_scale(size: f64) -> f64 {
 /// of its words, for which Office has no setting. Capitals throughout stay as they are.
 /// The Word output also learns the size and the color of each text with an effect.
 pub(crate) fn resolved(document: &Document, for_word: bool) -> Cow<'_, Document> {
-    let states = |properties: &Properties| {
+    let is_effective = |properties: &Properties| {
         ATTRIBUTES.iter().any(|name| properties.contains_key(*name))
             || object(properties, "run")
                 .is_some_and(|run| ATTRIBUTES.iter().any(|name| run.contains_key(*name)))
@@ -130,7 +130,7 @@ pub(crate) fn resolved(document: &Document, for_word: bool) -> Cow<'_, Document>
     let is_styled = document
         .styles
         .values()
-        .any(|style| states(&style.properties));
+        .any(|style| is_effective(&style.properties));
     if !is_styled
         && !stated(&document.content)
         && !document.sections.iter().any(|section| {
@@ -143,6 +143,7 @@ pub(crate) fn resolved(document: &Document, for_word: bool) -> Cow<'_, Document>
     let writer = Writer {
         styles: LayoutStyleResolver::new(document),
         for_word,
+        is_styled,
     };
     let base = writer.styles.default_text();
     let mut write = |content: &mut Vec<Content>| writer.write(content, &base, &mut false);
@@ -154,26 +155,30 @@ pub(crate) fn resolved(document: &Document, for_word: bool) -> Cow<'_, Document>
     Cow::Owned(output)
 }
 
-/// Whether some content states an effect. The attributes of a frame are none of its text.
+/// Whether some content states an effect.
 fn stated(content: &[Content]) -> bool {
-    content.iter().any(|node| {
-        let Content::Element(element) = node else {
-            return false;
-        };
-        let attributes = match element.kind {
-            ElementKind::Box | ElementKind::Shape => object(&element.attributes, "text"),
-            ElementKind::Span => Some(&element.attributes),
-            _ => None,
-        };
-        attributes
-            .is_some_and(|attributes| ATTRIBUTES.iter().any(|name| attributes.contains_key(*name)))
-            || stated(&element.children)
-    })
+    content
+        .iter()
+        .any(|node| matches!(node, Content::Element(element) if states(element)))
+}
+
+/// Whether an element or its content states one. The attributes of a frame are none of its text.
+fn states(element: &Element) -> bool {
+    let attributes = match element.kind {
+        ElementKind::Box | ElementKind::Shape => object(&element.attributes, "text"),
+        ElementKind::Span => Some(&element.attributes),
+        _ => None,
+    };
+    attributes
+        .is_some_and(|attributes| ATTRIBUTES.iter().any(|name| attributes.contains_key(*name)))
+        || stated(&element.children)
 }
 
 struct Writer<'document> {
     styles: LayoutStyleResolver<'document>,
     for_word: bool,
+    /// Whether some style states an effect, so that any block may have one.
+    is_styled: bool,
 }
 impl Writer<'_> {
     /// Writes the letters of some content in an inherited style. `within_word` holds
@@ -193,6 +198,9 @@ impl Writer<'_> {
                 _ => {}
             }
             let is_block = element.is_block() || element.kind.is_table_part();
+            if is_block && self.leaves_plain(element, inherited) {
+                continue;
+            }
             let style = self.style(element, inherited);
             if self.for_word && element.kind == ElementKind::Span {
                 note(element, &style);
@@ -205,11 +213,20 @@ impl Writer<'_> {
         }
     }
 
+    /// Whether no text of a block has an effect, be it stated there or inherited.
+    fn leaves_plain(&self, element: &Element, inherited: &TextStyle) -> bool {
+        !self.is_styled
+            && inherited.capitalization == Capitalization::Default
+            && inherited.alpha == 255
+            && inherited.shadow.is_none()
+            && !states(element)
+    }
+
     /// The style of the text within an element.
     fn style(&self, element: &Element, inherited: &TextStyle) -> TextStyle {
         let mut style = match element.kind {
             ElementKind::Paragraph | ElementKind::Heading => {
-                let own = self.styles.paragraph(element).text;
+                let own = (*self.styles.paragraph(element).text).clone();
                 TextStyle {
                     // The text of a frame inherits from its frame as well.
                     capitalization: match own.capitalization {
@@ -228,7 +245,7 @@ impl Writer<'_> {
                 style
             }
             _ if element.is_block() => inherited.clone(),
-            _ => self.styles.inline(element, inherited),
+            _ => (*self.styles.inline(element, &inherited.clone().into())).clone(),
         };
         // An explicit default ends what the text inherits.
         if element.kind == ElementKind::Span

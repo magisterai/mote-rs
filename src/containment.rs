@@ -168,7 +168,9 @@ fn contain(content: &mut Vec<Content>, place: Place, warnings: &mut BTreeSet<Str
         let begins_paragraph = joins
             && matches!(&node, Content::Element(element) if element.kind == ElementKind::Paragraph);
         let mut nodes = match node {
-            Content::Element(element) if replaced => replacement(element, place, warnings),
+            Content::Element(element) if replaced => {
+                replacement(element.into_inner(), place, warnings)
+            }
             Content::Element(mut element) => {
                 let within = place.within(&element);
                 contain(&mut element.children, within, warnings);
@@ -278,7 +280,7 @@ fn lines(element: &Element) -> Vec<Vec<Content>> {
             let mut code = element.clone();
             code.kind = Code;
             code.attributes.remove("language");
-            vec![vec![Content::Element(code)]]
+            vec![vec![Content::Element(code.into())]]
         }
         Paragraph | Heading => vec![element.children.clone()],
         _ => {
@@ -316,17 +318,20 @@ fn lines(element: &Element) -> Vec<Vec<Content>> {
 
 fn elements(content: &[Content]) -> impl Iterator<Item = &Element> {
     content.iter().filter_map(|node| match node {
-        Content::Element(element) => Some(element),
+        Content::Element(element) => Some(&**element),
         Content::Text(_) => None,
     })
 }
 
 fn inline(kind: ElementKind, children: Vec<Content>) -> Content {
-    Content::Element(Element {
-        source_name: None,
-        source_location: None,
-        kind,
-        attributes: Properties::new(),
-        children,
-    })
+    Content::Element(
+        Element {
+            source_name: None,
+            source_location: None,
+            kind,
+            attributes: Properties::new(),
+            children,
+        }
+        .into(),
+    )
 }

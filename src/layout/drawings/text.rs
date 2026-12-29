@@ -5,13 +5,14 @@ use crate::{
     layout::{LayoutError, LayoutStyleResolver, TextStyle, drawing_text::FittedText},
     measurement::TextMeasurer,
     model::{Content, Document, Element, ElementKind, Properties},
+    shared::Shared,
 };
 /// The text of a shape in a document, which has the styles of the document where the shape states
 /// nothing.
 pub(crate) struct ShapeText<'document> {
     styles: LayoutStyleResolver<'document>,
     attributes: Properties,
-    base: TextStyle,
+    base: Shared<TextStyle>,
     defaults: Properties,
 }
 impl<'document> ShapeText<'document> {

@@ -23,6 +23,7 @@ use crate::{
 use geometry::Rectangle;
 use text::ChartMeasurement;
 
+#[derive(Clone)]
 pub(super) struct ChartBlock {
     content: PlannedChart,
     name: String,
@@ -217,7 +218,7 @@ fn plan_chart(
         shortened_categories: planner.shortened_categories,
     })
 }
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub(crate) struct PlannedChart {
     pub page: TextPage,
     reduced_labels: std::collections::BTreeSet<text::LabelKind>,

@@ -5,6 +5,7 @@ use super::{LayoutError, PageOperation, TextPage};
 use crate::model::{Content, Element, ElementKind};
 
 /// A shape or a group of a document, painted about the corner of its frame.
+#[derive(Clone)]
 pub(super) struct Drawing {
     content: TextPage,
     /// The warnings that a frame cuts off its text, each less the page.
@@ -17,6 +18,7 @@ pub(super) struct Drawing {
     /// drawing is fixed on its page.
     pub flow: Option<Flow>,
 }
+#[derive(Clone)]
 pub(super) struct Flow {
     /// The size of the room, which holds the drawing and its parts as they are
     /// turned.
@@ -40,6 +42,7 @@ impl Flow {
             }
     }
 }
+#[derive(Clone)]
 pub(super) struct CutOffText {
     described: String,
     fit: String,

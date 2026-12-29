@@ -1,6 +1,9 @@
 //! Private, per-pass field values on cloned content. Authored models are never mutated.
 use super::{CurrentPageField, TextRun, TextStyle};
-use crate::model::{Content, Element, ElementKind, Value};
+use crate::{
+    model::{Content, Element, ElementKind, Value},
+    shared::Shared,
+};
 use std::collections::BTreeMap;
 const RESOLVED_TEXT: &str = "__layout_field_text";
 const IDENTIFIER: &str = "__layout_field_identifier";
@@ -8,7 +11,7 @@ const IDENTIFIER: &str = "__layout_field_identifier";
 pub(crate) const RESOLVED: [&str; 2] = [RESOLVED_TEXT, IDENTIFIER];
 
 /// The run of a page number, whose value was resolved before.
-pub(crate) fn run(element: &Element, style: TextStyle) -> TextRun {
+pub(crate) fn run(element: &Element, style: Shared<TextStyle>) -> TextRun {
     let text = element
         .attributes
         .get(RESOLVED_TEXT)
@@ -26,10 +29,13 @@ pub(crate) fn run(element: &Element, style: TextStyle) -> TextRun {
 
 /// Whether some content states a page number.
 pub(crate) fn holds_page_number(content: &[Content]) -> bool {
-    content.iter().any(|node| {
-        matches!(node, Content::Element(element)
-            if element.kind == ElementKind::PageNumber || holds_page_number(&element.children))
-    })
+    content
+        .iter()
+        .any(|node| matches!(node, Content::Element(element) if element.holds(&is_page_number)))
+}
+
+fn is_page_number(element: &Element) -> bool {
+    element.kind == ElementKind::PageNumber
 }
 
 pub(crate) fn resolve(
@@ -43,6 +49,9 @@ pub(crate) fn resolve(
         let Content::Element(element) = child else {
             continue;
         };
+        if !element.holds(&is_page_number) {
+            continue;
+        }
         if element.kind == ElementKind::PageNumber {
             let number = if crate::properties::text(&element.attributes, "kind") == "total" {
                 total

@@ -11,6 +11,7 @@ pub use installed::{FontResolver, SystemFontResolver};
 pub(crate) mod glyphs;
 pub use glyphs::{GlyphPlacement, outline_shift};
 mod kerning;
+mod known;
 mod opentype;
 mod resolution;
 mod rules;
@@ -18,6 +19,7 @@ mod scripts;
 mod spacing;
 
 pub use core::CoreFont;
+pub(crate) use known::KnownFonts;
 pub use opentype::OpenTypeFont;
 pub use resolution::{FontSelection, FontSource, MeasuredText, MeasurementStyle, TextMeasurer};
 pub use rules::{FontRule, FontRules};

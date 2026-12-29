@@ -145,7 +145,7 @@ fn content_with_spacing(
             children: std::mem::take(pending),
         };
         output.extend(content_with_spacing(
-            &[Content::Element(paragraph)],
+            &[Content::Element(paragraph.into())],
             attributes,
             preserve_style_spacing,
         ));
@@ -203,7 +203,7 @@ fn content_with_spacing(
             ElementKind::DefinitionList => {
                 for paragraph in crate::block_content::definition_paragraphs(&element, true) {
                     output.extend(content_with_spacing(
-                        &[Content::Element(paragraph)],
+                        &[Content::Element(paragraph.into())],
                         attributes,
                         true,
                     ));
@@ -227,13 +227,16 @@ fn content_with_spacing(
             inherited.insert("spacing_before".into(), Value::Number(0.0));
             inherited.insert("spacing_after".into(), Value::Number(0.0));
         }
-        output.push(Content::Element(Element {
-            source_name: None,
-            source_location: None,
-            kind: ElementKind::Paragraph,
-            attributes: inherited,
-            children: vec![Content::Text(String::new())],
-        }));
+        output.push(Content::Element(
+            Element {
+                source_name: None,
+                source_location: None,
+                kind: ElementKind::Paragraph,
+                attributes: inherited,
+                children: vec![Content::Text(String::new())],
+            }
+            .into(),
+        ));
     }
     output
 }
@@ -254,6 +257,7 @@ fn inherit_list_items(list: &mut Element, attributes: &Properties) {
             property_values::inherit_list_spacing(&mut item.attributes, &list.attributes);
             let item_geometry = geometry.apply(&item.attributes);
             let paragraph_defaults = tables::cell_defaults(&item.attributes, attributes, false);
+            let item = &mut **item;
             for child in &mut item.children {
                 if let Content::Element(nested) = child
                     && matches!(nested.kind, ElementKind::List | ElementKind::OrderedList)

@@ -16,6 +16,7 @@ pub struct PositionedImage {
     pub clip: [f64; 4],
     pub link: Option<String>,
 }
+#[derive(Clone)]
 pub(super) struct ImageBlock {
     pub anchors: Vec<String>,
     pub image: Arc<PreparedImage>,

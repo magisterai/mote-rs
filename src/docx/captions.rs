@@ -123,7 +123,7 @@ pub(super) fn write_figure(
                 state.resources.pending_bookmarks = std::mem::take(&mut bookmarks);
                 write_caption(&element, &kind, &figure.attributes, styles, state)?
             } else {
-                write_blocks(&[Content::Element(element)], styles, state)?
+                write_blocks(&[Content::Element(element.into())], styles, state)?
             }
         } else {
             write_blocks(std::slice::from_ref(child), styles, state)?

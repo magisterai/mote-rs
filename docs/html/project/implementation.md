@@ -544,6 +544,16 @@ that choice rather than extending the current pair policy into a shaping engine.
 invalid sizes, missing glyphs and malformed fonts. The
 [candidate measurement example](https://github.com/magisterai/mote-rs/blob/master/examples/measure_fonts.rs) emits result JSON
 for the offline comparison command without reading the expected measurements.
+A document that is laid out time and again as it is edited has a `LayoutMemory`,
+which `render::plan_with_memory` takes and leaves for the next layout. The key of
+a block is made of its content, its width, the declarations of the document, and
+what a reference or an image within it shows. A block with ordered numbers, or
+one that gives a warning, is laid out anew each time. The memory also holds the
+decoded images and the measurements of texts. The test
+[layout_memory](https://github.com/magisterai/mote-rs/blob/master/tests/layout_memory.rs) compares such layouts with fresh ones.
+`Shared` lets the copies of an element or of a text style have one value until
+one of them is altered.
+
 `TextMeasurer` connects declared variant files to the source asset resolver and
 caches exact bytes, missing variants, invalid files and fallback decisions.
 Fallback families and substitution reasons remain visible in each result.

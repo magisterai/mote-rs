@@ -51,7 +51,7 @@ impl<'measurement, 'assets> ChartMeasurement<'measurement, 'assets> {
     ) -> Result<crate::layout::ParagraphText, LayoutError> {
         let text_style = self.text_style(size);
         let style = ParagraphStyle {
-            text: text_style.clone(),
+            text: text_style.clone().into(),
             alignment: alignment.into(),
             spacing_before: 0.0,
             spacing_after: 0.0,
