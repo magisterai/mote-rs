@@ -924,7 +924,9 @@ fn collect_font_names(properties: &Properties, families: &mut std::collections::
     for (key, value) in properties {
         match value {
             Value::String(name) if key == "font" || key.ends_with("_font") || key == "latin" => {
-                families.insert(name.clone());
+                if !families.contains(name) {
+                    families.insert(name.clone());
+                }
             }
             Value::Object(nested) => collect_font_names(nested, families),
             _ => {}

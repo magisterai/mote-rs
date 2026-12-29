@@ -156,8 +156,11 @@ pub(super) fn plan(
     }
     let mut inputs = std::mem::take(&mut measurer.memory.found);
     inputs.total = inputs.total.max(1);
+    let mut styles = LayoutStyleResolver::new(document);
+    styles.measure_font_line_heights(measurer);
     for pass in 0..6 {
-        let mut result = plan_pass(document, &sections, planned, measurer, images, &inputs)?;
+        styles.reference_pages.clone_from(&inputs.reference_pages);
+        let mut result = plan_pass(&styles, &sections, planned, measurer, images, &inputs)?;
         let stabilized = inputs.fields == result.fields
             && inputs.reference_pages == result.reference_pages
             && inputs.total == result.plan.pages.len().max(1);
@@ -168,9 +171,7 @@ pub(super) fn plan(
                     .warnings
                     .push("document page fields did not stabilize after 6 layout passes".into());
             }
-            let mut styles = LayoutStyleResolver::new(document);
             styles.reference_pages = result.reference_pages;
-            styles.measure_font_line_heights(measurer);
             let mut stories = StoryLayout {
                 styles: &styles,
                 measurer,
@@ -323,25 +324,22 @@ fn is_balanced(section: &Section, geometry: PageGeometry, next: Option<&Section>
         && !has_column_break(&section.content)
 }
 fn plan_pass(
-    document: &Document,
+    styles: &LayoutStyleResolver<'_>,
     sections: &[Section],
     planned: &DocumentTextPlan,
     measurer: &mut TextMeasurer<'_>,
     images: &crate::media::ImageCatalog,
     inputs: &Found,
 ) -> Result<PassResult, LayoutError> {
-    let mut styles = LayoutStyleResolver::new(document);
-    styles.reference_pages = inputs.reference_pages.clone();
-    styles.measure_font_line_heights(measurer);
     let mut sections = sections.to_vec();
     let mut stories = StoryLayout {
-        styles: &styles,
+        styles,
         measurer,
         images,
     };
     stories.reserve_heights(&mut sections, inputs.total)?;
     let mut notes =
-        super::notes::NoteLayout::prepare(&mut sections, inputs.total, &styles, measurer, images)?;
+        super::notes::NoteLayout::prepare(&mut sections, inputs.total, styles, measurer, images)?;
     let mut reference_pages = BTreeMap::new();
     let mut numbers = BlockNumbers::default();
     let mut pages: Vec<TextPage> = Vec::new();
@@ -350,7 +348,7 @@ fn plan_pass(
     let mut warnings = notes.warnings.clone();
     let mut previous_geometry = match sections.first() {
         Some(section) => PageGeometry::from_section(section)?,
-        None => PageGeometry::from_document(document)?,
+        None => PageGeometry::from_document(styles.document)?,
     };
     let mut numbering_offset: i64 = 0;
     let mut next_field = 0;
@@ -429,7 +427,7 @@ fn plan_pass(
                 && !follows_page
                 && !ends_with_table(&sections[section_index - 1].content);
             pending_spacing = if ends_with_paragraph {
-                boundary_style(&styles).spacing_after
+                boundary_style(styles).spacing_after
             } else {
                 0.0
             };
@@ -472,7 +470,7 @@ fn plan_pass(
         let prepared = prepare_content(
             &content,
             geometry.column_width(),
-            &styles,
+            styles,
             measurer,
             images,
             &mut numbers,
@@ -484,7 +482,7 @@ fn plan_pass(
         let blocks = SectionBlocks {
             prepared: &prepared,
             geometry,
-            styles: &styles,
+            styles,
             next,
         };
         let mut placement = Placement {
@@ -542,7 +540,10 @@ fn plan_pass(
         previous_geometry = geometry;
     }
     // An empty document has no page, unless it states that no text flows through it.
-    if document.sections.is_empty() && document.content.is_empty() && document.body() {
+    if styles.document.sections.is_empty()
+        && styles.document.content.is_empty()
+        && styles.document.body()
+    {
         pages.clear();
     }
     let layered: Vec<_> = pages
