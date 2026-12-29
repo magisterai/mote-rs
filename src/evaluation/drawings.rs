@@ -402,19 +402,21 @@ fn arrows(value: Value, span: Span) -> Result<Value, Diagnostic> {
 /// beside it between two page breaks, and the name must belong to one shape
 /// alone among them, so that an editable connector may record the shape it joins.
 pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
+    // Most documents have none, and are not to be copied for the search.
+    let has_joined =
+        |node: &Content| matches!(node, Content::Element(element) if element.holds(&is_joined));
+    if !content.iter().any(has_joined) {
+        return Ok(());
+    }
     let begins = |node: &Content| {
         matches!(node, Content::Element(element)
             if element.kind == ElementKind::Break)
     };
     for beside in content.split_mut(begins) {
-        let is_joined = beside.iter().any(|node| {
-            matches!(node, Content::Element(element) if element.kind == ElementKind::Line
-            && ["from", "to"].iter().any(|end| {
-                crate::properties::object(&element.attributes, end)
-                    .is_some_and(|end| end.contains_key("shape"))
-            }))
-        });
-        if is_joined {
+        let has_joined = beside
+            .iter()
+            .any(|node| matches!(node, Content::Element(element) if is_joined(element)));
+        if has_joined {
             let mut names = BTreeMap::new();
             count_names(beside, &mut names);
             let mut page = crate::presentation::pages::blank(beside.to_vec());
@@ -435,6 +437,15 @@ pub(super) fn connect(content: &mut [Content]) -> Result<(), Diagnostic> {
         }
     }
     Ok(())
+}
+
+/// Whether an end of a line states a shape.
+fn is_joined(element: &Element) -> bool {
+    let states_shape = |end: &&str| {
+        crate::properties::object(&element.attributes, end)
+            .is_some_and(|end| end.contains_key("shape"))
+    };
+    element.kind == ElementKind::Line && ["from", "to"].iter().any(states_shape)
 }
 
 fn count_names(content: &[Content], names: &mut BTreeMap<String, usize>) {

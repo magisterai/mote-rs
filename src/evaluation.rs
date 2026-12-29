@@ -3,6 +3,7 @@
 use crate::diagnostics::{Diagnostic, Span};
 use crate::model::{Content, Document, Element, ElementKind, Properties, Value};
 use crate::syntax::{Call, Node, NodeKind, SyntaxTree};
+use std::borrow::Cow;
 
 mod attributes;
 mod bindings;
@@ -297,26 +298,30 @@ impl ContentMode {
     }
 }
 
-/// A soft break also absorbs the indentation around it and vanishes at body edges.
-fn collapse_soft_line_breaks(nodes: &[Node]) -> Vec<Node> {
+/// A soft break also absorbs the indentation around it and vanishes at body edges. The nodes are
+/// borrowed but for the texts that lose their blanks, since a body may hold most of a document.
+fn collapse_soft_line_breaks(nodes: &[Node]) -> Vec<Cow<'_, Node>> {
     let is_soft_break = |node: &Node| matches!(node.kind, NodeKind::LineBreak { hard: false });
     let is_blank = |node: &Node| matches!(&node.kind, NodeKind::Text(text) if text.trim_matches([' ', '\t']).is_empty());
-    let mut collapsed: Vec<Node> = Vec::with_capacity(nodes.len());
+    let mut collapsed: Vec<Cow<'_, Node>> = Vec::with_capacity(nodes.len());
     let mut after_soft_break = false;
     for node in nodes {
         if is_soft_break(node) {
-            if let Some(Node {
-                kind: NodeKind::Text(text),
-                ..
-            }) = collapsed.last_mut()
+            if let Some(last) = collapsed.last_mut()
+                && let NodeKind::Text(text) = &last.kind
+                && text.ends_with([' ', '\t'])
             {
-                text.truncate(text.trim_end_matches([' ', '\t']).len());
+                let text = text.trim_end_matches([' ', '\t']).into();
+                *last = Cow::Owned(Node {
+                    kind: NodeKind::Text(text),
+                    span: last.span,
+                });
             }
-            while collapsed.last().is_some_and(is_blank) {
+            while collapsed.last().is_some_and(|node| is_blank(node)) {
                 collapsed.pop();
             }
             if !collapsed.is_empty() && !after_soft_break {
-                collapsed.push(node.clone());
+                collapsed.push(Cow::Borrowed(node));
             }
             after_soft_break = true;
             continue;
@@ -326,17 +331,17 @@ fn collapse_soft_line_breaks(nodes: &[Node]) -> Vec<Node> {
             if remainder.is_empty() {
                 continue;
             }
-            collapsed.push(Node {
+            collapsed.push(Cow::Owned(Node {
                 kind: NodeKind::Text(remainder.into()),
                 span: node.span,
-            });
+            }));
             after_soft_break = false;
             continue;
         }
         after_soft_break = false;
-        collapsed.push(node.clone());
+        collapsed.push(Cow::Borrowed(node));
     }
-    if collapsed.last().is_some_and(is_soft_break) {
+    if collapsed.last().is_some_and(|node| is_soft_break(node)) {
         collapsed.pop();
     }
     collapsed
@@ -348,18 +353,16 @@ fn evaluate_nodes(
     context: EvaluationContext<'_>,
     document: &mut EvaluationState<'_>,
 ) -> Result<Vec<Content>, Diagnostic> {
-    let normalized;
     let nodes = if context.preserve_space {
-        nodes
+        nodes.iter().map(Cow::Borrowed).collect()
     } else {
-        normalized = collapse_soft_line_breaks(nodes);
-        &normalized[..]
+        collapse_soft_line_breaks(nodes)
     };
     let mut result = Vec::new();
     let mut paragraph = Vec::new();
     let mut skip_declaration_trivia = false;
     let mut captured = 0;
-    for node in nodes {
+    for node in nodes.iter().map(|node| &**node) {
         if let NodeKind::Set(call) = &node.kind {
             if mode.is_block() {
                 flush_paragraph(&mut paragraph, &mut result, &document.bindings);
@@ -815,6 +818,18 @@ fn append_evaluated_content(
     Ok(())
 }
 
+/// Whether an item stands somewhere in some content that no list holds yet.
+fn has_loose_items(content: &[Content]) -> bool {
+    content.iter().any(|node| match node {
+        Content::Element(element) => match element.kind {
+            ElementKind::ListItem => true,
+            ElementKind::List | ElementKind::OrderedList => false,
+            _ => has_loose_items(&element.children),
+        },
+        Content::Text(_) => false,
+    })
+}
+
 fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Bindings) -> Vec<Content> {
     let mut result = Vec::new();
     // A list goes on with items of its kind whose numbers end alike.
@@ -824,7 +839,8 @@ fn group_adjacent_list_items(content: Vec<Content>, bindings: &bindings::Binding
         // Explicit containers have already validated their item-only bodies.
         match &mut node {
             Content::Element(element)
-                if !matches!(element.kind, ElementKind::List | ElementKind::OrderedList) =>
+                if !matches!(element.kind, ElementKind::List | ElementKind::OrderedList)
+                    && has_loose_items(&element.children) =>
             {
                 element.children =
                     group_adjacent_list_items(std::mem::take(&mut element.children), bindings);
