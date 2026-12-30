@@ -41,22 +41,38 @@ one drawing.
 ## Kinds
 
 - Basic: `rectangle`, `round_rect`, `ellipse`, `triangle`, `right_triangle`,
-  `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`,
-  `plus` and `cloud`.
+  `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `heptagon`,
+  `octagon`, `decagon`, `dodecagon`, `plus`, `cloud`, `l_shape`, `half_frame`,
+  `diagonal_stripe`, `plaque` and `bevel`.
 - Flowchart: `terminator` (start or end), `document`, `predefined_process`,
   `manual_input`, `preparation`, `delay`, `off_page_connector` and
   `stored_data`. A process is a `rectangle`, a decision a `diamond`, data a
   `parallelogram`, and a database a `cylinder`.
+  Others are `multidocument`, `internal_storage`, `manual_operation`, `display`,
+  `punched_card`, `punched_tape`, `summing_junction`, `or`, `collate`, `sort`, `merge`,
+  `offline_storage`, `magnetic_disk`, `magnetic_drum` and `magnetic_tape`.
 - Solids: `cylinder` and `cube`.
 - Arrows: `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`,
   `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate` (a step
-  with a point) and `circular_arrow`.
-- Callouts: `rect_callout`, `round_rect_callout` and `ellipse_callout`.
+  with a point), `circular_arrow`, `up_down_arrow`, `quad_arrow`, `left_up_arrow`,
+  `left_right_up_arrow`, `bent_arrow`, `bent_up_arrow`, `u_turn_arrow`,
+  `striped_right_arrow`, and `curved_right_arrow` with its `left`, `up` and `down` forms.
+  A box with an arrow is `right_arrow_callout`, and likewise for the other directions.
+- Callouts: `rect_callout`, `round_rect_callout`, `ellipse_callout` and `cloud_callout`;
+  with a line, `border_callout1`, `accent_callout1` and `callout1`, whose number, 1 to 3,
+  is that of the parts of the line.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
-- Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
-- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
-  `lightning_bolt` and `teardrop`.
+- Arcs and rings: `arc` (a curve with a border), `pie`, `pie_wedge`, `chord`, `donut`,
+  `block_arc` and `no_symbol`.
+- Braces and brackets: `left_brace`, `right_brace`, `brace_pair`, `left_bracket`,
+  `right_bracket` and `bracket_pair`.
+- Stars and banners: `star4` to `star8`, `star10`, `star12`, `star16`, `star24`, `star32`,
+  `explosion1`, `explosion2`, `ribbon`, `ribbon_up`, `curved_ribbon`, `curved_ribbon_up`,
+  `vertical_scroll`, `horizontal_scroll`, `wave` and `double_wave`.
+- Symbols: `heart`, `lightning_bolt`, `teardrop`, `sun`, `moon`, `smiley_face`, `gear6`,
+  `gear9`, `funnel`, and `math_plus`, `math_minus`, `math_multiply`, `math_divide`,
+  `math_equal` and `math_not_equal`.
 
 Five arguments adjust particular kinds, and warn on any other kind.
 

@@ -49,15 +49,25 @@ or number and becomes text.
 
 | Family | Kinds, each with its preset where the names differ |
 | --- | --- |
-| Basic | `rectangle` (rect), `round_rect` (roundRect), `ellipse`, `triangle`, `right_triangle` (rtTriangle), `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`, `plus`, `cloud` |
-| Flowchart | `terminator`, `document`, `predefined_process`, `manual_input`, `preparation`, `delay`, `off_page_connector` and `stored_data` (flowChartOnlineStorage); the others are the presets `flowChart` with the name of the kind |
+| Basic | `rectangle` (rect), `round_rect` (roundRect), `ellipse`, `triangle`, `right_triangle` (rtTriangle), `diamond`, `parallelogram`, `trapezoid`, `non_isosceles_trapezoid`, `pentagon`, `hexagon`, `heptagon`, `octagon`, `decagon`, `dodecagon`, `plus`, `cloud`, `l_shape` (corner), `half_frame`, `diagonal_stripe` (diagStripe), `plaque`, `bevel` |
+| Flowchart | `terminator`, `document`, `multidocument`, `input_output`, `predefined_process`, `internal_storage`, `manual_input`, `manual_operation`, `preparation`, `delay`, `display`, `off_page_connector`, `punched_card`, `punched_tape`, `summing_junction`, `or`, `collate`, `sort`, `merge`, `offline_storage`, `magnetic_disk`, `magnetic_drum`, `magnetic_tape` and `stored_data` (flowChartOnlineStorage); the others are the presets `flowChart` with the name of the kind |
 | Solids | `cylinder` (can), `cube` |
-| Arrows | `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`, `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate`, `circular_arrow` |
-| Callouts | `rect_callout` (wedgeRectCallout), `round_rect_callout` (wedgeRoundRectCallout), `ellipse_callout` (wedgeEllipseCallout) |
-| Rectangle variants | `snip_rect` (snip1Rect), `round_top_rect` (round2SameRect), `folded_corner`, `frame` |
-| Arcs and rings | `arc`, `pie`, `donut`, `block_arc` |
-| Braces | `left_brace`, `right_brace` |
-| Symbols | `star4`, `star5`, `heart`, `lightning_bolt`, `teardrop` |
+| Arrows | `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`, `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate`, `circular_arrow`, `up_down_arrow`, `quad_arrow`, `left_up_arrow`, `left_right_up_arrow`, `bent_arrow`, `bent_up_arrow`, `u_turn_arrow` (uturnArrow), `striped_right_arrow`, `swoosh_arrow`, `curved_right_arrow`, `curved_left_arrow`, `curved_up_arrow`, `curved_down_arrow`, `left_circular_arrow`, `left_right_circular_arrow` |
+| Arrows with a box | `right_arrow_callout`, `left_arrow_callout`, `up_arrow_callout`, `down_arrow_callout`, `left_right_arrow_callout`, `up_down_arrow_callout`, `quad_arrow_callout` |
+| Callouts | `rect_callout` (wedgeRectCallout), `round_rect_callout` (wedgeRoundRectCallout), `ellipse_callout` (wedgeEllipseCallout), `cloud_callout` |
+| Callouts with a line of one, two or three parts | `callout1`, `callout2`, `callout3`; with a border `border_callout1` to `border_callout3`; with a bar `accent_callout1` to `accent_callout3`; with both `accent_border_callout1` to `accent_border_callout3` |
+| Rectangle variants | `snip_rect` (snip1Rect), `snip_top_rect` (snip2SameRect), `snip_diagonal_rect` (snip2DiagRect), `snip_round_rect`, `round_top_rect` (round2SameRect), `round_single_rect` (round1Rect), `round_diagonal_rect` (round2DiagRect), `folded_corner`, `frame` |
+| Arcs and rings | `arc`, `pie`, `pie_wedge`, `chord`, `donut`, `block_arc`, `no_symbol` (noSmoking) |
+| Braces and brackets | `left_brace`, `right_brace`, `brace_pair`, `left_bracket`, `right_bracket`, `bracket_pair` |
+| Stars and banners | `star4`, `star5`, `star6`, `star7`, `star8`, `star10`, `star12`, `star16`, `star24`, `star32`, `explosion1` (irregularSeal1), `explosion2` (irregularSeal2), `ribbon`, `ribbon_up` (ribbon2), `curved_ribbon` (ellipseRibbon), `curved_ribbon_up` (ellipseRibbon2), `left_right_ribbon`, `vertical_scroll`, `horizontal_scroll`, `wave`, `double_wave` |
+| Symbols | `heart`, `lightning_bolt`, `teardrop`, `sun`, `moon`, `smiley_face`, `gear6`, `gear9`, `funnel`, `math_plus`, `math_minus`, `math_multiply`, `math_divide`, `math_equal`, `math_not_equal` |
+| Buttons | `action_button_blank`, `action_button_home`, `action_button_help`, `action_button_information`, `action_button_back_previous`, `action_button_forward_next`, `action_button_beginning`, `action_button_end`, `action_button_return`, `action_button_document`, `action_button_sound`, `action_button_movie` |
+| Marks | `corner_tabs`, `square_tabs`, `plaque_tabs`, `chart_x`, `chart_star`, `chart_plus` |
+
+A process of a flowchart is a `rectangle`, or a `round_rect` where it is an alternative one,
+a decision a `diamond`, a connector an `ellipse`, and an extraction a `triangle`: the presets
+of these names have the same form. The kinds `funnel`, `chart_x`, `chart_star` and
+`chart_plus` have no connection sites, so that no line can join them.
 
 Six arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.
@@ -76,7 +86,7 @@ shape.
 ```
 
 `tail` is a table of the lengths `x` and `y`: the point at which the tail of a
-`rect_callout`, a `round_rect_callout` or an `ellipse_callout` ends, measured
+`rect_callout`, a `round_rect_callout`, an `ellipse_callout` or a `cloud_callout` ends, measured
 from the origin from which the `x` and `y` of the position of the shape are
 measured. A coordinate that is omitted keeps the default of the preset, whose
 tail ends below the left half of the frame. The tail turns and flips with the

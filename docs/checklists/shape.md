@@ -37,6 +37,13 @@ property has no implied Mote argument or output support.
   right_brace, star4, star5, heart, lightning_bolt, teardrop. The text of a pie is set in
   the rectangle `il`, `it`, `ir`, `ib`, as Office sets it; the standard
   exchanges two of the edges.
+- [x] `kind`, all other presets of ECMA-376 but the lines and connectors, which are `#line`,
+  and those whose form another kind has: flowChartProcess, flowChartAlternateProcess,
+  flowChartDecision, flowChartConnector and flowChartExtract. A name is that of the preset,
+  without `flowChart`; the [specification](../specification/drawings.md) gives those that
+  differ. PowerPoint's export of all 121 agrees with native output in form, shade and place
+  of the text ([tests](../../tests/shape_presets.rs)).
+- [ ] The guides of these presets have no argument, apart from the tail of a cloud_callout.
 - [x] `corner_radius`: nonnegative length; the corner of a round_rect, at most
   half its shorter side; a warning on another kind. DOCX and PPTX write the
   `adj` guide of the preset; native output draws the same arc.

@@ -61,6 +61,127 @@ pub(crate) const KINDS: &[(&str, &str)] = &[
     ("heart", "heart"),
     ("lightning_bolt", "lightningBolt"),
     ("teardrop", "teardrop"),
+    ("non_isosceles_trapezoid", "nonIsoscelesTrapezoid"),
+    ("heptagon", "heptagon"),
+    ("decagon", "decagon"),
+    ("dodecagon", "dodecagon"),
+    ("star6", "star6"),
+    ("star7", "star7"),
+    ("star8", "star8"),
+    ("star10", "star10"),
+    ("star12", "star12"),
+    ("star16", "star16"),
+    ("star24", "star24"),
+    ("star32", "star32"),
+    ("round_single_rect", "round1Rect"),
+    ("round_diagonal_rect", "round2DiagRect"),
+    ("snip_round_rect", "snipRoundRect"),
+    ("snip_top_rect", "snip2SameRect"),
+    ("snip_diagonal_rect", "snip2DiagRect"),
+    ("plaque", "plaque"),
+    ("pie_wedge", "pieWedge"),
+    ("no_symbol", "noSmoking"),
+    ("striped_right_arrow", "stripedRightArrow"),
+    ("bent_up_arrow", "bentUpArrow"),
+    ("up_down_arrow", "upDownArrow"),
+    ("left_up_arrow", "leftUpArrow"),
+    ("left_right_up_arrow", "leftRightUpArrow"),
+    ("quad_arrow", "quadArrow"),
+    ("left_arrow_callout", "leftArrowCallout"),
+    ("right_arrow_callout", "rightArrowCallout"),
+    ("up_arrow_callout", "upArrowCallout"),
+    ("down_arrow_callout", "downArrowCallout"),
+    ("left_right_arrow_callout", "leftRightArrowCallout"),
+    ("up_down_arrow_callout", "upDownArrowCallout"),
+    ("quad_arrow_callout", "quadArrowCallout"),
+    ("bent_arrow", "bentArrow"),
+    ("u_turn_arrow", "uturnArrow"),
+    ("left_circular_arrow", "leftCircularArrow"),
+    ("left_right_circular_arrow", "leftRightCircularArrow"),
+    ("curved_right_arrow", "curvedRightArrow"),
+    ("curved_left_arrow", "curvedLeftArrow"),
+    ("curved_up_arrow", "curvedUpArrow"),
+    ("curved_down_arrow", "curvedDownArrow"),
+    ("swoosh_arrow", "swooshArrow"),
+    ("sun", "sun"),
+    ("moon", "moon"),
+    ("smiley_face", "smileyFace"),
+    ("explosion1", "irregularSeal1"),
+    ("explosion2", "irregularSeal2"),
+    ("bevel", "bevel"),
+    ("half_frame", "halfFrame"),
+    ("l_shape", "corner"),
+    ("diagonal_stripe", "diagStripe"),
+    ("chord", "chord"),
+    ("left_bracket", "leftBracket"),
+    ("right_bracket", "rightBracket"),
+    ("bracket_pair", "bracketPair"),
+    ("brace_pair", "bracePair"),
+    ("callout1", "callout1"),
+    ("callout2", "callout2"),
+    ("callout3", "callout3"),
+    ("accent_callout1", "accentCallout1"),
+    ("accent_callout2", "accentCallout2"),
+    ("accent_callout3", "accentCallout3"),
+    ("border_callout1", "borderCallout1"),
+    ("border_callout2", "borderCallout2"),
+    ("border_callout3", "borderCallout3"),
+    ("accent_border_callout1", "accentBorderCallout1"),
+    ("accent_border_callout2", "accentBorderCallout2"),
+    ("accent_border_callout3", "accentBorderCallout3"),
+    ("cloud_callout", "cloudCallout"),
+    ("ribbon", "ribbon"),
+    ("ribbon_up", "ribbon2"),
+    ("curved_ribbon", "ellipseRibbon"),
+    ("curved_ribbon_up", "ellipseRibbon2"),
+    ("left_right_ribbon", "leftRightRibbon"),
+    ("vertical_scroll", "verticalScroll"),
+    ("horizontal_scroll", "horizontalScroll"),
+    ("wave", "wave"),
+    ("double_wave", "doubleWave"),
+    ("input_output", "flowChartInputOutput"),
+    ("internal_storage", "flowChartInternalStorage"),
+    ("multidocument", "flowChartMultidocument"),
+    ("manual_operation", "flowChartManualOperation"),
+    ("punched_card", "flowChartPunchedCard"),
+    ("punched_tape", "flowChartPunchedTape"),
+    ("summing_junction", "flowChartSummingJunction"),
+    ("or", "flowChartOr"),
+    ("collate", "flowChartCollate"),
+    ("sort", "flowChartSort"),
+    ("merge", "flowChartMerge"),
+    ("offline_storage", "flowChartOfflineStorage"),
+    ("magnetic_tape", "flowChartMagneticTape"),
+    ("magnetic_disk", "flowChartMagneticDisk"),
+    ("magnetic_drum", "flowChartMagneticDrum"),
+    ("display", "flowChartDisplay"),
+    ("action_button_blank", "actionButtonBlank"),
+    ("action_button_home", "actionButtonHome"),
+    ("action_button_help", "actionButtonHelp"),
+    ("action_button_information", "actionButtonInformation"),
+    ("action_button_forward_next", "actionButtonForwardNext"),
+    ("action_button_back_previous", "actionButtonBackPrevious"),
+    ("action_button_end", "actionButtonEnd"),
+    ("action_button_beginning", "actionButtonBeginning"),
+    ("action_button_return", "actionButtonReturn"),
+    ("action_button_document", "actionButtonDocument"),
+    ("action_button_sound", "actionButtonSound"),
+    ("action_button_movie", "actionButtonMovie"),
+    ("gear6", "gear6"),
+    ("gear9", "gear9"),
+    ("funnel", "funnel"),
+    ("math_plus", "mathPlus"),
+    ("math_minus", "mathMinus"),
+    ("math_multiply", "mathMultiply"),
+    ("math_divide", "mathDivide"),
+    ("math_equal", "mathEqual"),
+    ("math_not_equal", "mathNotEqual"),
+    ("corner_tabs", "cornerTabs"),
+    ("square_tabs", "squareTabs"),
+    ("plaque_tabs", "plaqueTabs"),
+    ("chart_x", "chartX"),
+    ("chart_star", "chartStar"),
+    ("chart_plus", "chartPlus"),
 ];
 
 /// The arguments that adjust a preset: the kind, the argument, and the guides
@@ -70,6 +191,7 @@ const ADJUSTMENTS: &[(&str, &str, &[&str])] = &[
     ("rect_callout", "tail", &["adj1", "adj2"]),
     ("round_rect_callout", "tail", &["adj1", "adj2"]),
     ("ellipse_callout", "tail", &["adj1", "adj2"]),
+    ("cloud_callout", "tail", &["adj1", "adj2"]),
     ("pie", "angles", &["adj1", "adj2"]),
     ("arc", "angles", &["adj1", "adj2"]),
     ("block_arc", "angles", &["adj1", "adj2"]),
@@ -336,7 +458,7 @@ pub(super) fn of_preset(
     let value = |node: roxmltree::Node<'_, '_>, name: &str| {
         operand(node.attribute(name).unwrap_or_default(), &values)
     };
-    let paths = list("pathLst")
+    let mut paths: Vec<Path> = list("pathLst")
         .map(|path| {
             let point = |node: roxmltree::Node<'_, '_>| [value(node, "x"), value(node, "y")];
             let mut contours: Vec<Contour> = Vec::new();
@@ -351,6 +473,18 @@ pub(super) fn of_preset(
                         closed: false,
                     });
                     continue;
+                }
+                // A line that follows a closed contour begins where that contour did.
+                let is_closing = command.has_tag_name("close");
+                if let Some(start) = contours
+                    .last()
+                    .filter(|contour| contour.closed && !is_closing)
+                    .and_then(|contour| contour.points.first().copied())
+                {
+                    contours.push(Contour {
+                        points: vec![start],
+                        closed: false,
+                    });
                 }
                 let Some(contour) = contours.last_mut() else {
                     continue;
@@ -378,6 +512,7 @@ pub(super) fn of_preset(
                     _ => contour.closed = true,
                 }
             }
+            contours.retain(|contour| contour.points.len() > 1);
             // A path may state the extent of its own coordinates, which then
             // span the frame; its arcs are circular in those coordinates.
             let scale = [("w", width), ("h", height)].map(|(name, extent)| {
@@ -402,6 +537,8 @@ pub(super) fn of_preset(
             }
         })
         .collect();
+    // Office fills a shape before it draws the lines within it, whatever their order is.
+    paths.sort_by_key(|path| path.brightness.is_none());
     let sites = list("cxnLst")
         .filter_map(|site| {
             let position = site.first_element_child()?;

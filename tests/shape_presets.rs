@@ -68,7 +68,7 @@ fn the_library_holds_the_definitions_of_the_standard_unchanged() {
         assert_eq!(geometry(definition), geometry(original), "{name}");
         count += 1;
     }
-    assert!(count >= 56);
+    assert!(count >= 177);
 }
 
 fn deck(objects: &str) -> mote::model::Document {
@@ -189,6 +189,30 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
 }
 
 #[test]
+fn a_line_that_follows_a_closed_contour_begins_where_it_did() {
+    // The bar of such a callout stands a twelfth of the width beside its box.
+    let paths = paths(&deck(
+        "#shape(kind = \"accent_callout1\", border = { color = \"#000000\" }, position = { x = pt(100), y = pt(50), width = pt(120), height = pt(60) })",
+    ));
+    let is_bar = |path: &mote::layout::PaintedPath| {
+        let [start, end] = path.points[..] else {
+            return false;
+        };
+        (start[0] - 90.0).abs() < 0.01 && start[0] == end[0] && (end[1] - start[1]).abs() == 60.0
+    };
+    assert!(paths.iter().any(is_bar), "{paths:?}");
+}
+
+#[test]
+fn a_shape_is_filled_before_the_lines_within_it_are_drawn() {
+    let paths = paths(&deck(
+        "#shape(kind = \"chart_x\", fill = \"#336699\", border = { color = \"#000000\" }, position = { x = pt(100), y = pt(50), width = pt(120), height = pt(60) })",
+    ));
+    let filled: Vec<bool> = paths.iter().map(|path| path.fill.is_some()).collect();
+    assert_eq!(filled, [true, false, false]);
+}
+
+#[test]
 fn a_teardrop_runs_to_the_corner_of_its_frame() {
     let paths = paths(&deck(
         "#shape(kind = \"teardrop\", fill = \"#336699\", position = { x = pt(100), y = pt(50), width = pt(80), height = pt(60) })",
@@ -288,7 +312,7 @@ fn an_adjusting_argument_warns_on_a_kind_that_it_does_not_adjust() {
             "page[0].content[0].shape.angles has an effect only on a pie, arc, block_arc or circular_arrow shape",
             "page[0].content[0].shape.angles.middle is retained without a presentation output effect",
             "page[0].content[0].shape.corner_radius has an effect only on a round_rect shape",
-            "page[0].content[0].shape.tail has an effect only on a rect_callout, round_rect_callout or ellipse_callout shape",
+            "page[0].content[0].shape.tail has an effect only on a rect_callout, round_rect_callout, ellipse_callout or cloud_callout shape",
             "page[0].content[0].shape.thickness has an effect only on a block_arc, circular_arrow, donut or frame shape",
         ]
     );

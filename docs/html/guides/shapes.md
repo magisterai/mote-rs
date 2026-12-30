@@ -19,9 +19,10 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 ```
 
 - `position` gives `width` and `height`, and optionally `x` and `y`.
-- `kind` is `rectangle`, the default, or one of some sixty kinds: basic
+- `kind` is `rectangle`, the default, or one of some 170 kinds: basic
   geometry such as `ellipse` and `hexagon`, flowchart symbols, arrows,
-  callouts, braces, stars and rings.
+  callouts, braces, stars, banners, rings and signs. They are the shapes that
+  Word and PowerPoint offer.
 - `fill`, `border`, `opacity`, `rotation` and `shadow` set its appearance.
 - The body holds its text, and `text.fit` is `clip`, `shrink` or `resize_shape`.
 

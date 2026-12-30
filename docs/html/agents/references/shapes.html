@@ -83,22 +83,38 @@ lists.</li>
 <h2 id="kinds">Kinds<a class="anchor" href="#kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li>Basic: <code>rectangle</code>, <code>round_rect</code>, <code>ellipse</code>, <code>triangle</code>, <code>right_triangle</code>,
-<code>diamond</code>, <code>parallelogram</code>, <code>trapezoid</code>, <code>pentagon</code>, <code>hexagon</code>, <code>octagon</code>,
-<code>plus</code> and <code>cloud</code>.</li>
+<code>diamond</code>, <code>parallelogram</code>, <code>trapezoid</code>, <code>pentagon</code>, <code>hexagon</code>, <code>heptagon</code>,
+<code>octagon</code>, <code>decagon</code>, <code>dodecagon</code>, <code>plus</code>, <code>cloud</code>, <code>l_shape</code>, <code>half_frame</code>,
+<code>diagonal_stripe</code>, <code>plaque</code> and <code>bevel</code>.</li>
 <li>Flowchart: <code>terminator</code> (start or end), <code>document</code>, <code>predefined_process</code>,
 <code>manual_input</code>, <code>preparation</code>, <code>delay</code>, <code>off_page_connector</code> and
 <code>stored_data</code>. A process is a <code>rectangle</code>, a decision a <code>diamond</code>, data a
-<code>parallelogram</code>, and a database a <code>cylinder</code>.</li>
+<code>parallelogram</code>, and a database a <code>cylinder</code>.
+Others are <code>multidocument</code>, <code>internal_storage</code>, <code>manual_operation</code>, <code>display</code>,
+<code>punched_card</code>, <code>punched_tape</code>, <code>summing_junction</code>, <code>or</code>, <code>collate</code>, <code>sort</code>, <code>merge</code>,
+<code>offline_storage</code>, <code>magnetic_disk</code>, <code>magnetic_drum</code> and <code>magnetic_tape</code>.</li>
 <li>Solids: <code>cylinder</code> and <code>cube</code>.</li>
 <li>Arrows: <code>right_arrow</code>, <code>left_arrow</code>, <code>up_arrow</code>, <code>down_arrow</code>,
 <code>left_right_arrow</code>, <code>notched_right_arrow</code>, <code>chevron</code>, <code>home_plate</code> (a step
-with a point) and <code>circular_arrow</code>.</li>
-<li>Callouts: <code>rect_callout</code>, <code>round_rect_callout</code> and <code>ellipse_callout</code>.</li>
+with a point), <code>circular_arrow</code>, <code>up_down_arrow</code>, <code>quad_arrow</code>, <code>left_up_arrow</code>,
+<code>left_right_up_arrow</code>, <code>bent_arrow</code>, <code>bent_up_arrow</code>, <code>u_turn_arrow</code>,
+<code>striped_right_arrow</code>, and <code>curved_right_arrow</code> with its <code>left</code>, <code>up</code> and <code>down</code> forms.
+A box with an arrow is <code>right_arrow_callout</code>, and likewise for the other directions.</li>
+<li>Callouts: <code>rect_callout</code>, <code>round_rect_callout</code>, <code>ellipse_callout</code> and <code>cloud_callout</code>;
+with a line, <code>border_callout1</code>, <code>accent_callout1</code> and <code>callout1</code>, whose number, 1 to 3,
+is that of the parts of the line.</li>
 <li>Rectangle variants: <code>snip_rect</code> (one corner cut), <code>round_top_rect</code> (a tab),
 <code>folded_corner</code> (a note) and <code>frame</code>.</li>
-<li>Arcs and rings: <code>arc</code> (a curve with a border), <code>pie</code>, <code>donut</code> and <code>block_arc</code>.</li>
-<li>Braces and symbols: <code>left_brace</code>, <code>right_brace</code>, <code>star4</code>, <code>star5</code>, <code>heart</code>,
-<code>lightning_bolt</code> and <code>teardrop</code>.</li>
+<li>Arcs and rings: <code>arc</code> (a curve with a border), <code>pie</code>, <code>pie_wedge</code>, <code>chord</code>, <code>donut</code>,
+<code>block_arc</code> and <code>no_symbol</code>.</li>
+<li>Braces and brackets: <code>left_brace</code>, <code>right_brace</code>, <code>brace_pair</code>, <code>left_bracket</code>,
+<code>right_bracket</code> and <code>bracket_pair</code>.</li>
+<li>Stars and banners: <code>star4</code> to <code>star8</code>, <code>star10</code>, <code>star12</code>, <code>star16</code>, <code>star24</code>, <code>star32</code>,
+<code>explosion1</code>, <code>explosion2</code>, <code>ribbon</code>, <code>ribbon_up</code>, <code>curved_ribbon</code>, <code>curved_ribbon_up</code>,
+<code>vertical_scroll</code>, <code>horizontal_scroll</code>, <code>wave</code> and <code>double_wave</code>.</li>
+<li>Symbols: <code>heart</code>, <code>lightning_bolt</code>, <code>teardrop</code>, <code>sun</code>, <code>moon</code>, <code>smiley_face</code>, <code>gear6</code>,
+<code>gear9</code>, <code>funnel</code>, and <code>math_plus</code>, <code>math_minus</code>, <code>math_multiply</code>, <code>math_divide</code>,
+<code>math_equal</code> and <code>math_not_equal</code>.</li>
 </ul>
 <p>Five arguments adjust particular kinds, and warn on any other kind.</p>
 <ul>
@@ -299,22 +315,38 @@ one drawing.
 ## Kinds
 
 - Basic: `rectangle`, `round_rect`, `ellipse`, `triangle`, `right_triangle`,
-  `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`,
-  `plus` and `cloud`.
+  `diamond`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `heptagon`,
+  `octagon`, `decagon`, `dodecagon`, `plus`, `cloud`, `l_shape`, `half_frame`,
+  `diagonal_stripe`, `plaque` and `bevel`.
 - Flowchart: `terminator` (start or end), `document`, `predefined_process`,
   `manual_input`, `preparation`, `delay`, `off_page_connector` and
   `stored_data`. A process is a `rectangle`, a decision a `diamond`, data a
   `parallelogram`, and a database a `cylinder`.
+  Others are `multidocument`, `internal_storage`, `manual_operation`, `display`,
+  `punched_card`, `punched_tape`, `summing_junction`, `or`, `collate`, `sort`, `merge`,
+  `offline_storage`, `magnetic_disk`, `magnetic_drum` and `magnetic_tape`.
 - Solids: `cylinder` and `cube`.
 - Arrows: `right_arrow`, `left_arrow`, `up_arrow`, `down_arrow`,
   `left_right_arrow`, `notched_right_arrow`, `chevron`, `home_plate` (a step
-  with a point) and `circular_arrow`.
-- Callouts: `rect_callout`, `round_rect_callout` and `ellipse_callout`.
+  with a point), `circular_arrow`, `up_down_arrow`, `quad_arrow`, `left_up_arrow`,
+  `left_right_up_arrow`, `bent_arrow`, `bent_up_arrow`, `u_turn_arrow`,
+  `striped_right_arrow`, and `curved_right_arrow` with its `left`, `up` and `down` forms.
+  A box with an arrow is `right_arrow_callout`, and likewise for the other directions.
+- Callouts: `rect_callout`, `round_rect_callout`, `ellipse_callout` and `cloud_callout`;
+  with a line, `border_callout1`, `accent_callout1` and `callout1`, whose number, 1 to 3,
+  is that of the parts of the line.
 - Rectangle variants: `snip_rect` (one corner cut), `round_top_rect` (a tab),
   `folded_corner` (a note) and `frame`.
-- Arcs and rings: `arc` (a curve with a border), `pie`, `donut` and `block_arc`.
-- Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
-  `lightning_bolt` and `teardrop`.
+- Arcs and rings: `arc` (a curve with a border), `pie`, `pie_wedge`, `chord`, `donut`,
+  `block_arc` and `no_symbol`.
+- Braces and brackets: `left_brace`, `right_brace`, `brace_pair`, `left_bracket`,
+  `right_bracket` and `bracket_pair`.
+- Stars and banners: `star4` to `star8`, `star10`, `star12`, `star16`, `star24`, `star32`,
+  `explosion1`, `explosion2`, `ribbon`, `ribbon_up`, `curved_ribbon`, `curved_ribbon_up`,
+  `vertical_scroll`, `horizontal_scroll`, `wave` and `double_wave`.
+- Symbols: `heart`, `lightning_bolt`, `teardrop`, `sun`, `moon`, `smiley_face`, `gear6`,
+  `gear9`, `funnel`, and `math_plus`, `math_minus`, `math_multiply`, `math_divide`,
+  `math_equal` and `math_not_equal`.
 
 Five arguments adjust particular kinds, and warn on any other kind.
 
