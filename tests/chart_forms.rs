@@ -193,3 +193,33 @@ fn areas_columns_and_lines_stand_in_one_chart_in_that_order() {
     assert!(place("<c:areaChart>") < place("<c:barChart>"));
     assert!(place("<c:barChart>") < place("<c:lineChart>"));
 }
+
+#[test]
+fn the_legend_of_a_mixed_chart_has_the_key_of_each_form() {
+    let keys = |kind: &str| {
+        let series = "{ name = \"One\", values = { 1, 2 } }, { name = \"Two\", kind = \"area\", values = { 2, 1 } }";
+        let drawn = drawn(&format!(
+            "kind = \"{kind}\", gridlines = false, axis = {{ category = {{ visible = false }}, value = {{ visible = false }} }}, data = {{ categories = {{ \"A\", \"B\" }}, series = {{ {series} }} }}"
+        ));
+        drawn.rules.len()
+    };
+    // The key of the line is the only rule, as that of the area is a square.
+    assert_eq!(keys("line"), 1);
+}
+
+#[test]
+fn the_sector_of_the_others_is_paler_where_the_palette_begins_anew() {
+    let pie = |count: usize| {
+        let values = vec!["1"; count].join(", ");
+        format!(
+            "kind = \"pie_of_pie\", split = 1, legend = false, data = {{ values = {{ {values} }} }}"
+        )
+    };
+    let others = |count: usize| {
+        let drawn = drawn(&pie(count));
+        drawn.paths[count - 1].fill.as_ref().unwrap().color.clone()
+    };
+    assert_eq!(others(5), "0891B2");
+    assert_eq!(others(6), "92B1F5");
+    assert!(markup(&pie(6)).contains("92B1F5"));
+}

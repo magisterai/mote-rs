@@ -194,6 +194,8 @@ pub(crate) struct Chart {
     pub width: i64,
     pub height: i64,
 }
+const PALETTE: [&str; 6] = ["2563EB", "059669", "D97706", "DC2626", "7C3AED", "0891B2"];
+
 impl Chart {
     pub fn is_scatter(&self) -> bool {
         matches!(self.kind.as_str(), "scatter" | "bubble")
@@ -315,12 +317,28 @@ impl Chart {
         Ok(chart)
     }
     pub fn color(&self, index: usize) -> &str {
-        const PALETTE: [&str; 6] = ["2563EB", "059669", "D97706", "DC2626", "7C3AED", "0891B2"];
         self.colors
             .get(index)
             .map(String::as_str)
             .filter(|color| !color.is_empty())
             .unwrap_or(PALETTE[index % PALETTE.len()])
+    }
+    /// The colour of the sector which stands for the second plot of a divided pie: that after the
+    /// last category, or a paler one where the palette begins anew, as another sector has it.
+    pub fn others_color(&self, count: usize) -> String {
+        let color = self.color(count);
+        let is_stated = self
+            .colors
+            .get(count)
+            .is_some_and(|color| !color.is_empty());
+        let channel = |start: usize| u8::from_str_radix(color.get(start..start + 2)?, 16).ok();
+        match [0, 2, 4].map(channel) {
+            [Some(red), Some(green), Some(blue)] if !is_stated && count >= PALETTE.len() => {
+                let [red, green, blue] = [red, green, blue].map(|value| value / 2 + 128);
+                format!("{red:02X}{green:02X}{blue:02X}")
+            }
+            _ => color.into(),
+        }
     }
     /// The ratio of the label size to the size for which the frames and
     /// reserves of native output were measured, by which native output scales

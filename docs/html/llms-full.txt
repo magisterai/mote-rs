@@ -8968,7 +8968,8 @@ is white where the price rose and dark where it fell.
 A `pie_of_pie` or a `bar_of_pie` takes the last parts out of a pie and shows them in a
 smaller pie or in a bar beside it. A sector named `Other` stands for them in the pie. The
 argument `split` states how many parts they are; without it they are the last third,
-rounded up.
+rounded up. The colour of that sector follows those of the parts, and is paler where the
+palette would begin anew.
 
 ```mote
 #chart(kind = "bar_of_pie", split = 2, data = {

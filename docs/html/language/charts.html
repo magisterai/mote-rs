@@ -116,7 +116,8 @@ is white where the price rose and dark where it fell.</p>
 <p>A <code>pie_of_pie</code> or a <code>bar_of_pie</code> takes the last parts out of a pie and shows them in a
 smaller pie or in a bar beside it. A sector named <code>Other</code> stands for them in the pie. The
 argument <code>split</code> states how many parts they are; without it they are the last third,
-rounded up.</p>
+rounded up. The colour of that sector follows those of the parts, and is paler where the
+palette would begin anew.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;bar_of_pie&quot;</span>, <span class="token-property">split</span> = <span class="token-number">2</span>, <span class="token-property">data</span> = {
   categories = {&quot;Rent&quot;, &quot;Wages&quot;, &quot;Food&quot;, &quot;Other&quot;}, values = {40, 35, 15, 10}
 })</code></pre></div>
@@ -451,7 +452,8 @@ is white where the price rose and dark where it fell.
 A `pie_of_pie` or a `bar_of_pie` takes the last parts out of a pie and shows them in a
 smaller pie or in a bar beside it. A sector named `Other` stands for them in the pie. The
 argument `split` states how many parts they are; without it they are the last third,
-rounded up.
+rounded up. The colour of that sector follows those of the parts, and is paler where the
+palette would begin anew.
 
 ```mote
 #chart(kind = "bar_of_pie", split = 2, data = {

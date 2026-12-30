@@ -54,8 +54,14 @@ pub(super) fn write(
     if kind == Kind::Pie {
         // The sector that stands for the second plot of a divided pie follows the others.
         let is_divided = matches!(chart.kind.as_str(), "pie_of_pie" | "bar_of_pie");
-        for index in 0..series.values.len() + usize::from(is_divided) {
-            output.push_str(&format!(r#"<c:dPt><c:idx val="{index}"/><c:spPr><a:solidFill><a:srgbClr val="{}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:dPt>"#, escape(chart.color(index))?));
+        let count = series.values.len();
+        for index in 0..count + usize::from(is_divided) {
+            let color = if index < count {
+                chart.color(index).to_owned()
+            } else {
+                chart.others_color(count)
+            };
+            output.push_str(&format!(r#"<c:dPt><c:idx val="{index}"/><c:spPr><a:solidFill><a:srgbClr val="{}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:dPt>"#, escape(&color)?));
         }
     }
     let column = workbook::value_column(chart, number);

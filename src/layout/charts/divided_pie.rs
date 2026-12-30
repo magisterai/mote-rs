@@ -52,7 +52,7 @@ impl ChartPlanner<'_, '_> {
         let others = parts.split_off(count - split);
         let apart: f64 = others.iter().map(|part| part.value).sum();
         parts.push(Part {
-            color: chart.color(count).to_owned(),
+            color: chart.others_color(count),
             value: apart,
             category: OTHERS.into(),
         });

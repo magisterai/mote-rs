@@ -196,11 +196,10 @@ impl ChartPlanner<'_, '_> {
     fn legend_key(&mut self, chart: &Chart, series: usize, left: f64, top: f64, color: &str) {
         let label_scale = chart.label_scale();
         let middle = top + 8.0 * label_scale;
-        let is_line = chart
-            .series
-            .get(series)
-            .is_some_and(|series| series.is_line());
-        if chart.is_line() || is_line {
+        // A chart of several forms has the key of each form.
+        let form = chart.series.get(series).and_then(|series| series.form);
+        let is_line = form.map_or(chart.is_line(), |form| form == crate::charts::Form::Line);
+        if is_line {
             self.rule(
                 [left, middle],
                 [left + key_width(chart), middle],
