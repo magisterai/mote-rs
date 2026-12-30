@@ -9,7 +9,7 @@ use crate::{
 
 pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, Diagnostic> {
     match name {
-        "width" | "height" => normalize_measure(value, span, name),
+        "width" | "height" | "corner_radius" => normalize_measure(value, span, name),
         "alignment" => normalize_enum(value, span, name, ALIGNMENTS),
         "spacing" => normalize_length_map(value, span, name),
         "rotation" => Ok(Value::String(

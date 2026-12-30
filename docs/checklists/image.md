@@ -23,8 +23,11 @@
   the outline, for which DOCX and PPTX state the part of the source that lies in that
   box; the picture and its border then lie in Word's and PowerPoint's exports where
   native output has them ([tests](../../tests/cut_pictures.rs)).
-- [ ] The adjusting arguments of a shape, such as `corner_radius`, on a picture. The
-  areas of a kind that has several, such as a cube, are not compared with Office.
+- [x] `corner_radius`: nonnegative length; the corners of a picture of the kind
+  `round_rect`, at most half its shorter side; a warning on another form
+  ([tests](../../tests/cut_pictures.rs)).
+- [ ] The other adjusting arguments of a shape on a picture. The areas of a kind that has
+  several, such as a cube, are not compared with Office.
 - [x] `rotation`: degrees, about the centre of the frame; in a document the turned
   picture takes the room of the upright rectangle about it; `flip_horizontal`, `flip_vertical`: booleans.
 - [x] `border`: width, color, opacity, style (single, solid, dashed, dotted, none).

@@ -99,9 +99,9 @@ pub(crate) const ADJUSTING_FIELDS: [(&str, &[&str]); 3] = [
     ("head", &["width", "angle"]),
 ];
 
-/// Returns a warning for each adjusting argument that a shape states and that
-/// has no effect on its kind.
-pub(crate) fn idle_arguments(attributes: &Properties) -> Vec<String> {
+/// Returns a warning for each adjusting argument that a shape or a picture, as `noun`
+/// names it, states and that has no effect on its kind.
+pub(crate) fn idle_arguments(attributes: &Properties, noun: &str) -> Vec<String> {
     let kind = text(attributes, "kind");
     ADJUSTING
         .into_iter()
@@ -119,7 +119,7 @@ pub(crate) fn idle_arguments(attributes: &Properties) -> Vec<String> {
                 format!("{} or {last}", rest.join(", "))
             };
             (!kinds.contains(&kind.as_str()))
-                .then(|| format!("{argument} has an effect only on a {list} shape"))
+                .then(|| format!("{argument} has an effect only on a {list} {noun}"))
         })
         .collect()
 }

@@ -422,7 +422,7 @@ fn validate_named_argument(
             Image => match name {
                 "src" | "name" | "alt" | "description" | "style" | "title" | "link"
                 | "alignment" => Some(ArgumentType::String),
-                "width" | "height" => Some(ArgumentType::Length),
+                "width" | "height" | "corner_radius" => Some(ArgumentType::Length),
                 "rotation" | "opacity" => Some(ArgumentType::NumberOrString),
                 "flip_horizontal" | "flip_vertical" => Some(ArgumentType::Boolean),
                 "kind" | "outline" | "wrap" => Some(ArgumentType::String),

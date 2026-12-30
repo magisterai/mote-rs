@@ -298,7 +298,7 @@ fn content(
                     warnings.insert(crate::drawings::idle_scale(&path));
                 }
                 warnings.extend(
-                    crate::drawings::presets::idle_arguments(attributes)
+                    crate::drawings::presets::idle_arguments(attributes, "shape")
                         .into_iter()
                         .map(|warning| format!("{path}.{warning}")),
                 );
@@ -390,31 +390,39 @@ fn content(
                 "margin",
                 "borders",
             ]),
-            ElementKind::Image => allowed.extend([
-                "src",
-                "alt",
-                "name",
-                "title",
-                "description",
-                "width",
-                "height",
-                "alignment",
-                "spacing",
-                "crop",
-                "content",
-                "rotation",
-                "flip_horizontal",
-                "flip_vertical",
-                "effects",
-                "opacity",
-                "border",
-                "link",
-                "placement",
-                "kind",
-                "outline",
-                "position",
-                "wrap",
-            ]),
+            ElementKind::Image => {
+                warnings.extend(
+                    crate::drawings::presets::idle_arguments(attributes, "image")
+                        .into_iter()
+                        .map(|warning| format!("{path}.{warning}")),
+                );
+                allowed.extend([
+                    "src",
+                    "alt",
+                    "name",
+                    "title",
+                    "description",
+                    "width",
+                    "height",
+                    "alignment",
+                    "spacing",
+                    "crop",
+                    "content",
+                    "rotation",
+                    "flip_horizontal",
+                    "flip_vertical",
+                    "effects",
+                    "opacity",
+                    "border",
+                    "link",
+                    "placement",
+                    "kind",
+                    "outline",
+                    "corner_radius",
+                    "position",
+                    "wrap",
+                ]);
+            }
             ElementKind::Link => allowed.extend(["url", "title", "tooltip"]),
             ElementKind::Break => allowed.push("type"),
             ElementKind::Figure | ElementKind::Caption => {

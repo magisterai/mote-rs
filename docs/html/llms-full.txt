@@ -3634,7 +3634,8 @@ a network address is not fetched.
   that a [shape](shapes.md#outlines) uses, and `kind` cuts it to a kind of shape:
   `outline = "M 0 0 L 1 0 L 0.75 1 L 0 1 Z"` slants the right edge, and
   `kind = "ellipse"` gives an oval. The image is cut and not deformed, and its
-  border follows the outline. An image takes one of the two.
+  border follows the outline. An image takes one of the two. The `corner_radius`
+  argument, a length, belongs to `kind = "round_rect"`.
 - The `opacity` argument fades the image: a fraction such as `0.4`, or a
   percentage such as `40` or `"40%"`. The faded image is drawn in DOCX, PPTX,
   PDF and PNG alike.
@@ -7412,6 +7413,9 @@ together with its content.
 width and the height of the frame, and the even-odd rule decides what lies within it.
 `kind` cuts the image to a kind of shape instead, under the names that a shape has; the
 kind `rectangle` leaves the frame. An image that states both is refused.
+`corner_radius` is the radius of the corners of the kind `round_rect`, as for a
+[shape](drawings.md): a nonnegative length, at most half the shorter side of the image.
+On an image of another form it has no effect, and output reports a warning.
 
 ```mote
 #image("photo.png", width = inch(4), height = inch(2.5),

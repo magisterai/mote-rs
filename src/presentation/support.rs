@@ -267,7 +267,7 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 ]);
                 allowed.extend(crate::drawings::presets::ADJUSTING);
                 warnings.extend(
-                    crate::drawings::presets::idle_arguments(attributes)
+                    crate::drawings::presets::idle_arguments(attributes, "shape")
                         .into_iter()
                         .map(|warning| format!("{path}.{warning}")),
                 );
@@ -387,7 +387,13 @@ fn inspect(element: &Element, path: &str, warnings: &mut BTreeSet<String>) {
                 "border",
                 "kind",
                 "outline",
+                "corner_radius",
             ]);
+            warnings.extend(
+                crate::drawings::presets::idle_arguments(attributes, "image")
+                    .into_iter()
+                    .map(|warning| format!("{path}.{warning}")),
+            );
             for name in ["width", "height"] {
                 if attributes.contains_key(name) {
                     allowed.push(name);

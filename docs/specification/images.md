@@ -85,6 +85,9 @@ together with its content.
 width and the height of the frame, and the even-odd rule decides what lies within it.
 `kind` cuts the image to a kind of shape instead, under the names that a shape has; the
 kind `rectangle` leaves the frame. An image that states both is refused.
+`corner_radius` is the radius of the corners of the kind `round_rect`, as for a
+[shape](drawings.md): a nonnegative length, at most half the shorter side of the image.
+On an image of another form it has no effect, and output reports a warning.
 
 ```mote
 #image("photo.png", width = inch(4), height = inch(2.5),

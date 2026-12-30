@@ -88,6 +88,11 @@ fn a_package_states_the_part_of_the_source_that_belongs_to_the_box_about_the_out
         assert!(xml.contains(r#"<a:prstGeom prst="ellipse">"#), "{xml}");
         assert!(!xml.contains("<a:srcRect"), "{xml}");
     }
+    for xml in packages("kind = \"round_rect\", corner_radius = pt(10)") {
+        let geometry =
+            r#"<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 10000"/>"#;
+        assert!(xml.contains(geometry), "{xml}");
+    }
     for xml in packages("kind = \"rectangle\"") {
         assert!(xml.contains(r#"<a:prstGeom prst="rect">"#), "{xml}");
     }
@@ -122,6 +127,23 @@ fn an_outline_is_that_of_the_frame_and_is_flipped_with_the_picture() {
             }
         }
         assert!(contours(&write("kind = \"rectangle\"")).is_empty());
+    }
+}
+
+#[test]
+fn the_corners_of_a_picture_have_the_stated_radius() {
+    for write in [document, slide] {
+        let contours = contours(&write("kind = \"round_rect\", corner_radius = pt(10)"));
+        let near = |expected: [f64; 2]| {
+            let mut points = contours[0].iter();
+            points.any(|point| (point[0] - expected[0]).hypot(point[1] - expected[1]) < 0.001)
+        };
+        assert!(near([110.0, 100.0]) && near([100.0, 110.0]), "{contours:?}");
+        let idle = write("kind = \"ellipse\", corner_radius = pt(10)");
+        let plan = render::plan(&mote::compile(&idle).unwrap(), &resolver(), None).unwrap();
+        assert_eq!(plan.warnings.len(), 1, "{:?}", plan.warnings);
+        let expected = "corner_radius has an effect only on a round_rect image";
+        assert!(plan.warnings[0].ends_with(expected), "{:?}", plan.warnings);
     }
 }
 
