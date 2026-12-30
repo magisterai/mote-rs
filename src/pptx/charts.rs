@@ -1,19 +1,10 @@
 //! Editable chart parts retain caches and an independently editable workbook.
-use super::{
-    Error, escape,
-    package::{Relationship, relationships},
-};
+use super::{Error, escape, package::Relationship};
 use crate::{
-    charts::{self, Chart},
+    charts::{self, Chart, chartex, parts::ChartParts},
     model::Element,
     presentation::Theme,
 };
-pub(super) struct ChartPart {
-    pub number: usize,
-    pub xml: String,
-    pub relationships: String,
-    pub workbook: Vec<u8>,
-}
 pub(super) fn write(
     document: &crate::model::Document,
     container: &Element,
@@ -21,13 +12,12 @@ pub(super) fn write(
     theme: &Theme,
     next_shape: &mut usize,
     relations: &mut Vec<Relationship>,
-    parts: &mut Vec<ChartPart>,
+    parts: &mut Vec<ChartParts>,
 ) -> Result<String, Error> {
     let mut chart = Chart::from_element(element).map_err(|error| Error(error.to_string()))?;
     theme.apply_chart_palette(&mut chart);
     let number = parts.len() + 1;
-    let workbook = charts::workbook::write(&chart).map_err(|error| Error(error.to_string()))?;
-    let xml = charts::drawingml::write(
+    let part = ChartParts::write(
         &chart,
         &charts::drawingml::Options {
             part_number: number,
@@ -40,23 +30,14 @@ pub(super) fn write(
         },
     )
     .map_err(|error| Error(error.to_string()))?;
-    let relationships = relationships(&[Relationship {
-        kind: "package",
-        target: format!("../embeddings/chart{number}.xlsx"),
-        external: false,
-    }])?;
-    parts.push(ChartPart {
-        number,
-        xml,
-        relationships,
-        workbook,
-    });
     relations.push(Relationship {
-        kind: "chart",
-        target: format!("../charts/chart{number}.xml"),
+        kind: part.relationship(),
+        target: format!("../charts/{}", part.chart.name),
         external: false,
     });
-    let relationship = relations.len();
+    let (uri, reference) = part.reference(&format!("rId{}", relations.len()));
+    let modern = part.modern;
+    parts.push(part);
     let identifier = *next_shape;
     *next_shape += 1;
     let name = crate::properties::text(&container.attributes, "name");
@@ -67,7 +48,15 @@ pub(super) fn write(
     })?;
     let [horizontal, vertical, width, height] =
         crate::presentation::box_bounds(&container.attributes).map_err(Error)?;
-    Ok(format!(
-        r#"<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="{identifier}" name="{name}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId{relationship}"/></a:graphicData></a:graphic></p:graphicFrame>"#
-    ))
+    let frame = format!(
+        r#"<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="{identifier}" name="{name}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></p:xfrm><a:graphic><a:graphicData uri="{uri}">{reference}</a:graphicData></a:graphic></p:graphicFrame>"#
+    );
+    let Some(kind) = modern else {
+        return Ok(frame);
+    };
+    let fallback = format!(
+        r#"<p:sp><p:nvSpPr><p:cNvPr id="{identifier}" name="{name}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="{horizontal}" y="{vertical}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="ctr"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="1200"/><a:t>{}</a:t></a:r></a:p></p:txBody></p:sp>"#,
+        chartex::FALLBACK
+    );
+    Ok(chartex::with_fallback(kind, &frame, &fallback))
 }

@@ -27,6 +27,13 @@ const KINDS: &[&str] = &[
     "stock",
     "pie_of_pie",
     "bar_of_pie",
+    "waterfall",
+    "funnel",
+    "histogram",
+    "pareto",
+    "box_whisker",
+    "treemap",
+    "sunburst",
 ];
 const LEGEND_POSITIONS: &[(&str, &str)] =
     &[("right", "r"), ("left", "l"), ("top", "t"), ("bottom", "b")];
@@ -63,7 +70,9 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         "border" => border(value, span),
         "plot_area" | "gridlines" | "data_labels" => appearance(name, value, span),
         "gap_width" | "overlap" => integer(value, span, name),
-        "split" => split(value, span),
+        "split" | "bins" => count(value, span, name),
+        "bin_width" => bin_width(value, span),
+        "totals" => totals(value, span),
         "smooth" | "markers" => normalize_boolean(value, span, name),
         "text" => text(value, span),
         _ => Ok(value),
@@ -113,11 +122,39 @@ fn integer(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
         .ok_or_else(|| Diagnostic::new(span, format!("{name} must be an integer")))
 }
 
-fn split(value: Value, span: Span) -> Result<Value, Diagnostic> {
-    match integer(value, span, "split")? {
+fn count(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
+    match integer(value, span, name)? {
         Value::Number(count) if count >= 1.0 => Ok(Value::Number(count)),
-        _ => Err(Diagnostic::new(span, "split must be a positive integer")),
+        _ => Err(Diagnostic::new(
+            span,
+            format!("{name} must be a positive integer"),
+        )),
     }
+}
+
+fn bin_width(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let width = match value {
+        Value::Number(number) => Some(number),
+        Value::String(text) => text.trim().parse().ok(),
+        _ => None,
+    };
+    width
+        .filter(|width: &f64| width.is_finite() && *width > 0.0)
+        .map(Value::Number)
+        .ok_or_else(|| Diagnostic::new(span, "bin_width must be a positive number"))
+}
+
+/// The names of categories, or a single one.
+fn totals(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let names = match value {
+        Value::Array(names) => names,
+        value => vec![value],
+    };
+    names
+        .into_iter()
+        .map(|name| normalize_identifier(name, span, "totals").map(Value::String))
+        .collect::<Result<_, _>>()
+        .map(Value::Array)
 }
 
 fn title(value: Value, span: Span) -> Result<Value, Diagnostic> {

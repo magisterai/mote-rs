@@ -622,18 +622,46 @@
     },
     {
       "example": "charts/11",
-      "model": "chart-title-object"
+      "model": "chart_waterfall"
     },
     {
       "example": "charts/12",
-      "model": "charts-hidden-axis"
+      "model": "chart_funnel"
     },
     {
       "example": "charts/13",
-      "model": "charts-2"
+      "model": "chart_histogram"
     },
     {
       "example": "charts/14",
+      "model": "chart_pareto"
+    },
+    {
+      "example": "charts/15",
+      "model": "chart_box_whisker"
+    },
+    {
+      "example": "charts/16",
+      "model": "chart_treemap"
+    },
+    {
+      "example": "charts/17",
+      "model": "chart_sunburst"
+    },
+    {
+      "example": "charts/18",
+      "model": "chart-title-object"
+    },
+    {
+      "example": "charts/19",
+      "model": "charts-hidden-axis"
+    },
+    {
+      "example": "charts/20",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/21",
       "model": "charts-3"
     },
     {
@@ -15845,6 +15873,518 @@
                 "kind": "line",
                 "markers": false,
                 "smooth": true
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_waterfall": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Start",
+                "Sales",
+                "Costs",
+                "End"
+              ],
+              "values": [
+                100.0,
+                60.0,
+                -45.0,
+                115.0
+              ]
+            },
+            "data_labels": true,
+            "kind": "waterfall",
+            "totals": [
+              "Start",
+              "End"
+            ]
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Start",
+                    "Sales",
+                    "Costs",
+                    "End"
+                  ],
+                  "values": [
+                    100.0,
+                    60.0,
+                    -45.0,
+                    115.0
+                  ]
+                },
+                "data_labels": true,
+                "kind": "waterfall",
+                "totals": [
+                  "Start",
+                  "End"
+                ]
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_funnel": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Visits",
+                "Leads",
+                "Orders"
+              ],
+              "values": [
+                500.0,
+                320.0,
+                90.0
+              ]
+            },
+            "data_labels": true,
+            "kind": "funnel"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Visits",
+                    "Leads",
+                    "Orders"
+                  ],
+                  "values": [
+                    500.0,
+                    320.0,
+                    90.0
+                  ]
+                },
+                "data_labels": true,
+                "kind": "funnel"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_histogram": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "bin_width": 5.0,
+            "data": {
+              "values": [
+                21.0,
+                22.0,
+                24.0,
+                27.0,
+                28.0,
+                28.0,
+                31.0,
+                33.0,
+                34.0,
+                38.0,
+                41.0
+              ]
+            },
+            "kind": "histogram"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "bin_width": 5.0,
+                "data": {
+                  "values": [
+                    21.0,
+                    22.0,
+                    24.0,
+                    27.0,
+                    28.0,
+                    28.0,
+                    31.0,
+                    33.0,
+                    34.0,
+                    38.0,
+                    41.0
+                  ]
+                },
+                "kind": "histogram"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_pareto": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Late",
+                "Broken",
+                "Dirty"
+              ],
+              "values": [
+                40.0,
+                95.0,
+                25.0
+              ]
+            },
+            "kind": "pareto"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Late",
+                    "Broken",
+                    "Dirty"
+                  ],
+                  "values": [
+                    40.0,
+                    95.0,
+                    25.0
+                  ]
+                },
+                "kind": "pareto"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_box_whisker": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "series": [
+                {
+                  "name": "North",
+                  "values": [
+                    12.0,
+                    15.0,
+                    17.0,
+                    18.0,
+                    20.0,
+                    22.0,
+                    24.0,
+                    29.0,
+                    61.0
+                  ]
+                },
+                {
+                  "name": "South",
+                  "values": [
+                    8.0,
+                    9.0,
+                    14.0,
+                    15.0,
+                    16.0,
+                    19.0,
+                    21.0,
+                    22.0,
+                    25.0
+                  ]
+                }
+              ]
+            },
+            "kind": "box_whisker"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "series": [
+                    {
+                      "name": "North",
+                      "values": [
+                        12.0,
+                        15.0,
+                        17.0,
+                        18.0,
+                        20.0,
+                        22.0,
+                        24.0,
+                        29.0,
+                        61.0
+                      ]
+                    },
+                    {
+                      "name": "South",
+                      "values": [
+                        8.0,
+                        9.0,
+                        14.0,
+                        15.0,
+                        16.0,
+                        19.0,
+                        21.0,
+                        22.0,
+                        25.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "box_whisker"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_treemap": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                [
+                  "Fruit",
+                  "Apple"
+                ],
+                [
+                  "Fruit",
+                  "Plum"
+                ],
+                [
+                  "Roots",
+                  "Beet"
+                ]
+              ],
+              "values": [
+                30.0,
+                20.0,
+                40.0
+              ]
+            },
+            "kind": "treemap"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    [
+                      "Fruit",
+                      "Apple"
+                    ],
+                    [
+                      "Fruit",
+                      "Plum"
+                    ],
+                    [
+                      "Roots",
+                      "Beet"
+                    ]
+                  ],
+                  "values": [
+                    30.0,
+                    20.0,
+                    40.0
+                  ]
+                },
+                "kind": "treemap"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "chart_sunburst": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                [
+                  "North",
+                  "Oslo"
+                ],
+                [
+                  "North",
+                  "Bergen"
+                ],
+                [
+                  "South",
+                  "Rome"
+                ]
+              ],
+              "values": [
+                8.0,
+                5.0,
+                9.0
+              ]
+            },
+            "kind": "sunburst",
+            "legend": {
+              "position": "r"
+            }
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    [
+                      "North",
+                      "Oslo"
+                    ],
+                    [
+                      "North",
+                      "Bergen"
+                    ],
+                    [
+                      "South",
+                      "Rome"
+                    ]
+                  ],
+                  "values": [
+                    8.0,
+                    5.0,
+                    9.0
+                  ]
+                },
+                "kind": "sunburst",
+                "legend": {
+                  "position": "r"
+                }
               },
               "category": "block",
               "kind": "chart"

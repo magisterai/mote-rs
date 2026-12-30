@@ -31,6 +31,7 @@ impl Writer<'_, '_> {
             border: 0,
             uri: SHAPE_URI,
             graphic,
+            modern: None,
         })
     }
 

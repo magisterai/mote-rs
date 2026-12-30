@@ -1,4 +1,5 @@
-use crate::model::Properties;
+use super::modern::Modern;
+use crate::model::{Properties, Value};
 use std::collections::BTreeSet;
 fn unknown(properties: &Properties, allowed: &[&str], path: &str, warnings: &mut BTreeSet<String>) {
     for name in properties
@@ -36,6 +37,9 @@ pub(crate) fn warnings(
         "gap_width",
         "overlap",
         "split",
+        "totals",
+        "bins",
+        "bin_width",
         "smooth",
         "markers",
         "name",
@@ -158,10 +162,95 @@ pub(crate) fn warnings(
             ));
         }
     }
+    modern_limits(attributes, path, warnings);
     if native {
         kind_limits(attributes, path, warnings);
     }
     ALLOWED
+}
+
+/// The arguments that the kinds of chart since Office 2016 alone take, and those that they ignore.
+fn modern_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<String>) {
+    let kind = crate::properties::text(attributes, "kind");
+    for (names, owner) in [
+        (&["totals"][..], "waterfall"),
+        (&["bins", "bin_width"][..], "histogram"),
+    ] {
+        for name in names {
+            if attributes.contains_key(*name) && kind != owner {
+                warnings.insert(format!("{path}.{name} has an effect only on a {owner}"));
+            }
+        }
+    }
+    let Some(modern) = Modern::named(&kind) else {
+        return;
+    };
+    let mut ignored = |name: &str| {
+        warnings.insert(format!("{path}.{name} has no effect on {kind} charts"));
+    };
+    if attributes.contains_key("bins") && attributes.contains_key("bin_width") {
+        ignored("bins beside bin_width");
+    }
+    let has_values = !modern.is_tree() && modern != Modern::Funnel;
+    for (name, is_known) in [
+        ("overlap", false),
+        ("gap_width", !modern.is_tree()),
+        ("gridlines", has_values),
+        ("axis", !modern.is_tree()),
+        ("data_labels", modern != Modern::BoxWhisker),
+    ] {
+        if attributes.contains_key(name) && !is_known {
+            ignored(name);
+        }
+    }
+    let member = |table: &str, name: &str| {
+        crate::properties::object(attributes, table)
+            .and_then(|table| table.get(name).cloned())
+            .filter(|value| !matches!(value, Value::Boolean(false)))
+    };
+    for name in ["position", "percent", "percentage"] {
+        if member("data_labels", name).is_some() {
+            ignored(&format!("data_labels.{name}"));
+        }
+    }
+    if has_values && member("gridlines", "minor").is_some() {
+        ignored("gridlines.minor");
+    }
+    if modern == Modern::Funnel && member("axis", "value").is_some() {
+        ignored("axis.value");
+    }
+    if matches!(modern, Modern::Funnel | Modern::BoxWhisker)
+        && let Some(Value::Object(axis)) = member("axis", "category")
+        && (axis.contains_key("title") || axis.contains_key("name"))
+    {
+        ignored("axis.category.title");
+    }
+    let data = crate::properties::object(attributes, "data");
+    let names = data.and_then(|data| data.get("categories").or(data.get("labels")));
+    if names.is_some() && matches!(modern, Modern::Histogram | Modern::BoxWhisker) {
+        ignored("data.categories");
+    }
+    let series = data.and_then(|data| data.get("series"));
+    if let Some(Value::Array(series)) = series
+        && series.len() > 1
+        && modern != Modern::BoxWhisker
+    {
+        warnings.insert(format!(
+            "{path}.data.series: a {kind} chart shows only the first of its series"
+        ));
+    }
+    if let (Some(Value::Array(totals)), Some(Value::Array(names))) =
+        (attributes.get("totals"), names)
+    {
+        for total in totals {
+            if !names.iter().any(|name| name.to_text() == total.to_text()) {
+                warnings.insert(format!(
+                    "{path}.totals names {:?}, which is not a category",
+                    total.to_text()
+                ));
+            }
+        }
+    }
 }
 
 fn kind_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<String>) {

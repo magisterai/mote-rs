@@ -36,7 +36,8 @@ sequence of values, one for each category.
 
 The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
 `doughnut`, `pie_of_pie`, `bar_of_pie`, `radar`, `filled_radar`, `scatter`, `bubble` and
-`stock`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+`stock`, one of the Office 2016 kinds `waterfall`, `funnel`, `histogram`, `pareto`,
+`box_whisker`, `treemap` and `sunburst`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
 only the first series. A `radar` chart sets three or more categories about a centre
@@ -53,6 +54,26 @@ A series of a column, line or area chart may state `kind = "line"`, `"column"` o
 The `axis.secondary` table gives that axis its `title`, `minimum`, `maximum`, `step` and
 `visible`. In a `scatter` chart, `kind = "line"` joins the points of a series, and
 `axis.category` takes a `minimum`, a `maximum` and a `step`.
+
+The kinds of Office 2016 show one series, apart from `box_whisker`:
+
+```mote
+#chart(kind = "waterfall", totals = { "Start", "End" }, data = {
+  categories = { "Start", "Sales", "Costs", "End" }, values = { 100, 60, -45, 115 }
+})
+#chart(kind = "treemap", data = {
+  categories = { { "Fruit", "Apple" }, { "Fruit", "Plum" }, { "Roots", "Beet" } },
+  values = { 30, 20, 40 }
+})
+```
+
+- `waterfall`: the values are changes; `totals` names the categories whose bars start at
+  zero and state a whole value. The colors are those of increases, decreases and totals.
+- `histogram`: values without categories; `bins = 5` or `bin_width = 10` states the ranges.
+- `pareto`: sorts the categories itself and adds the line of their running share.
+- `box_whisker`: each series becomes one box.
+- `treemap` and `sunburst`: a category is a name, or an array from the outer branch inward.
+- `funnel`: one centered bar for each category.
 
 ## Size
 

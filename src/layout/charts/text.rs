@@ -158,10 +158,25 @@ impl ChartPlanner<'_, '_> {
         size: f64,
         alignment: &str,
     ) -> Result<(), LayoutError> {
+        self.turned_axis_label(kind, bounds, text, size, alignment, 0.0)
+    }
+    /// Draws the label of an axis turned about the middle of its frame.
+    pub(super) fn turned_axis_label(
+        &mut self,
+        kind: LabelKind,
+        bounds: Rectangle,
+        text: &str,
+        size: f64,
+        alignment: &str,
+        degrees: f64,
+    ) -> Result<(), LayoutError> {
         let previous =
             std::mem::replace(&mut self.measurement.color, self.axis_label_color.clone());
-        let result = self.label(kind, bounds, text, size, alignment);
+        let result = self.text(bounds, text, size, alignment, degrees);
         self.measurement.color = previous;
+        if self.measurement.reduced {
+            self.reduced_labels.insert(kind);
+        }
         result
     }
     /// Draws a label and records its kind if the label was reduced to fit.

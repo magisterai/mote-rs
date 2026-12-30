@@ -1,10 +1,13 @@
 //! Resolved chart data and appearance shared by editable and native output.
 pub(crate) mod appearance;
+pub(crate) mod chartex;
 mod data;
 pub(crate) use data::validate_document;
 pub(crate) use data::warnings as data_warnings;
 pub(crate) mod drawingml;
 mod mixed;
+pub(crate) mod modern;
+pub(crate) mod parts;
 pub(crate) use mixed::warnings as mixture_warnings;
 pub(crate) mod support;
 pub(crate) mod workbook;
@@ -164,6 +167,13 @@ pub(crate) struct Chart {
     pub title: String,
     pub title_style: TitleStyle,
     pub categories: Vec<String>,
+    /// The names of each category from the outermost of those about it to its own.
+    pub paths: Vec<Vec<String>>,
+    /// The categories of a waterfall whose bars begin at zero.
+    pub totals: Vec<String>,
+    /// The number or the width of the ranges of a histogram.
+    pub bins: Option<usize>,
+    pub bin_width: Option<f64>,
     pub series: Vec<Series>,
     pub legend: Legend,
     pub category_title: String,
@@ -216,7 +226,9 @@ impl Chart {
     pub fn from_element(element: &Element) -> Result<Self, Error> {
         let attributes = &element.attributes;
         let kind = text_or(attributes.get("kind"), "column");
-        let (mut categories, mut series) = data::resolve(object(attributes, "data"))?;
+        let (mut paths, mut series) = data::resolve(object(attributes, "data"))?;
+        let last = |path: &Vec<String>| path.last().cloned().unwrap_or_default();
+        let mut categories: Vec<String> = paths.iter().map(last).collect();
         for (name, member) in [("smooth", 0), ("markers", 1)] {
             let Some(stated) = attributes.get(name).map(|value| boolean(Some(value))) else {
                 continue;
@@ -237,6 +249,7 @@ impl Chart {
         }
         if matches!(kind.as_str(), "scatter" | "bubble") {
             categories.clear();
+            paths.clear();
         }
         let axis = object(attributes, "axis");
         let axis_table = |name| axis.and_then(|axis| object(axis, name));
@@ -295,7 +308,7 @@ impl Chart {
             },
             plot_area: object(attributes, "plot_area").map(ShapeProperties::from_properties),
             gridlines: Gridlines::from_value(attributes.get("gridlines")),
-            data_labels: DataLabels::from_value(attributes.get("data_labels")),
+            data_labels: DataLabels::of_kind(attributes.get("data_labels"), &kind),
             label_size: object(attributes, "text")
                 .and_then(|text| drawing_units(text.get("size")))
                 .map(|units| units as f64 / 12700.0)
@@ -309,11 +322,24 @@ impl Chart {
             width: drawing_units(attributes.get("width")).unwrap_or(5486400),
             height: drawing_units(attributes.get("height")).unwrap_or(3200400),
             legend: Legend::from_value(attributes.get("legend"), &kind, series.len()),
+            totals: match attributes.get("totals") {
+                Some(Value::Array(names)) => names.iter().map(Value::to_text).collect(),
+                _ => Vec::new(),
+            },
+            bins: integer(attributes.get("bins"))
+                .and_then(|count| usize::try_from(count).ok())
+                .filter(|count| *count > 0),
+            bin_width: match attributes.get("bin_width") {
+                Some(Value::Number(width)) if *width > 0.0 => Some(*width),
+                _ => None,
+            },
             kind,
             categories,
+            paths,
             series,
         };
         chart.settle_mixture()?;
+        chart.settle_modern();
         Ok(chart)
     }
     pub fn color(&self, index: usize) -> &str {

@@ -1,14 +1,18 @@
 //! Native chart operations share text measurement and both page painters.
 mod axes;
+mod bar_names;
 mod bars;
+mod boxes;
 mod category_labels;
 mod clipping;
 mod curves;
 mod divided_pie;
+mod funnel;
 mod geometry;
 mod legend;
 mod line_labels;
 mod mixed;
+mod modern;
 mod paths;
 mod pie;
 mod radar;
@@ -18,6 +22,7 @@ mod scatter;
 mod smooth;
 mod stock;
 mod text;
+mod tree;
 use super::{
     HighlightRectangle, LayoutError, LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage,
 };
@@ -165,10 +170,12 @@ fn plan_chart(
         reduced_labels: Default::default(),
         shortened_categories: false,
     };
-    let layout = planner.measurement.measure_layout(
-        chart,
-        Rectangle::new(bounds[0], bounds[1], bounds[2], bounds[3]),
-    )?;
+    let bounds = Rectangle::new(bounds[0], bounds[1], bounds[2], bounds[3]);
+    if let Some(kind) = chart.modern() {
+        planner.modern_chart(chart, kind, bounds)?;
+        return Ok(planner.finish());
+    }
+    let layout = planner.measurement.measure_layout(chart, bounds)?;
     planner.area(
         layout.chart,
         &chart.chart_area.fill,
@@ -196,18 +203,7 @@ fn plan_chart(
         0.0,
     )?;
     planner.legend(chart, &layout)?;
-    let original_lines = std::mem::take(&mut planner.page.lines);
-    for operation in &mut planner.page.operations {
-        if let PageOperation::Text(index) = operation {
-            planner.page.lines.push(original_lines[*index].clone());
-            *index = planner.page.lines.len() - 1;
-        }
-    }
-    Ok(PlannedChart {
-        page: planner.page,
-        reduced_labels: planner.reduced_labels,
-        shortened_categories: planner.shortened_categories,
-    })
+    Ok(planner.finish())
 }
 #[derive(Default, Clone)]
 pub(crate) struct PlannedChart {
@@ -243,6 +239,22 @@ struct ChartPlanner<'planner, 'assets> {
     shortened_categories: bool,
 }
 impl ChartPlanner<'_, '_> {
+    /// The operations that were drawn, with their lines of text in the same order.
+    fn finish(mut self) -> PlannedChart {
+        let original_lines = std::mem::take(&mut self.page.lines);
+        for operation in &mut self.page.operations {
+            if let PageOperation::Text(index) = operation {
+                self.page.lines.push(original_lines[*index].clone());
+                *index = self.page.lines.len() - 1;
+            }
+        }
+        PlannedChart {
+            page: self.page,
+            reduced_labels: self.reduced_labels,
+            shortened_categories: self.shortened_categories,
+        }
+    }
+
     fn fill(&mut self, bounds: Rectangle, color: &str) {
         // Zero-valued bars retain their labels but have no painted area.
         if bounds.width == 0.0 || bounds.height == 0.0 {

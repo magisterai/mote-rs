@@ -72,13 +72,12 @@ pub(super) fn write(
             content_types = content_types.replace(marker, &format!(r#"<Override PartName="/word/{}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{kind}+xml"/>{marker}"#, story.name));
         }
     }
-    for chart in &resources.charts {
+    for part in resources.charts.iter().flat_map(|chart| chart.charts()) {
         content_types = content_types.replace(
             "</Types>",
             &format!(
-                r#"<Override PartName="/word/{}" ContentType="{}"/></Types>"#,
-                chart.name,
-                crate::charts::drawingml::CONTENT_TYPE
+                r#"<Override PartName="/word/charts/{}" ContentType="{}"/></Types>"#,
+                part.name, part.content_type
             ),
         );
     }
@@ -139,12 +138,16 @@ pub(super) fn write(
         }
     }
     for chart in &resources.charts {
-        archive.start_file(format!("word/{}", chart.name), options)?;
-        archive.write_all(chart.content.as_bytes())?;
-        let filename = chart.name.rsplit('/').next().unwrap();
-        archive.start_file(format!("word/charts/_rels/{filename}.rels"), options)?;
+        for part in chart.charts() {
+            archive.start_file(format!("word/charts/{}", part.name), options)?;
+            archive.write_all(part.content.as_bytes())?;
+        }
+        archive.start_file(
+            format!("word/charts/_rels/{}.rels", chart.chart.name),
+            options,
+        )?;
         archive.write_all(chart.relationships.as_bytes())?;
-        archive.start_file(format!("word/{}", chart.workbook_name), options)?;
+        archive.start_file(format!("word/embeddings/{}", chart.workbook_name), options)?;
         archive.write_all(&chart.workbook)?;
     }
     for (name, asset) in media {

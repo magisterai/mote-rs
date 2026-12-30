@@ -94,6 +94,7 @@ impl Writer<'_, '_> {
             border,
             uri,
             graphic,
+            modern: None,
         })
     }
 
@@ -178,12 +179,18 @@ impl Writer<'_, '_> {
                     name,
                     uri,
                     graphic,
+                    modern,
                     ..
                 } = self.chart(child, chart, bounds)?;
                 let [left, top, width, height] = bounds;
-                output.push_str(&format!(
+                let member = format!(
                     r#"<wpg:graphicFrame><wpg:cNvPr id="{identifier}" name="{name}"/><wpg:cNvFrPr/><wpg:xfrm><a:off x="{left}" y="{top}"/><a:ext cx="{width}" cy="{height}"/></wpg:xfrm><a:graphic><a:graphicData uri="{uri}">{graphic}</a:graphicData></a:graphic></wpg:graphicFrame>"#
-                ));
+                );
+                // A program that does not know the chart leaves it out of the group.
+                output.push_str(&match modern {
+                    Some(kind) => crate::charts::chartex::with_fallback(kind, &member, ""),
+                    None => member,
+                });
                 continue;
             }
             let identifier = self.state.resources.next_drawing();
@@ -317,8 +324,11 @@ impl Writer<'_, '_> {
         let font = crate::layout::charts::presentation_font(self.document, self.theme);
         let font = &crate::presentation::font_name(self.document, font);
         let color = self.theme.colors[0].clone();
-        let graphic =
-            crate::docx::charts::graphic(&resolved, font, &color, &mut self.state.resources)?;
+        let crate::docx::charts::Graphic {
+            modern,
+            uri,
+            reference,
+        } = crate::docx::charts::graphic(&resolved, font, &color, &mut self.state.resources)?;
         let identifier = self.state.resources.next_drawing();
         Ok(Anchored {
             identifier,
@@ -327,8 +337,9 @@ impl Writer<'_, '_> {
             bounds,
             declaration: String::new(),
             border: 0,
-            uri: crate::charts::drawingml::GRAPHIC_DATA_URI,
-            graphic,
+            uri,
+            graphic: reference,
+            modern,
         })
     }
 

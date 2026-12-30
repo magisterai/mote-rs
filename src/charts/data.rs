@@ -1,15 +1,22 @@
 use super::{Error, Form, Series, boolean, text, text_or};
 use crate::model::{Properties, Value};
 
-pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Series>), Error> {
+/// The path of a category: its name, or several from the outermost inward.
+fn path(value: &Value) -> Vec<String> {
+    match value {
+        Value::Array(names) => names.iter().map(Value::to_text).collect(),
+        _ => vec![value.to_text()],
+    }
+}
+
+pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<Vec<String>>, Vec<Series>), Error> {
     let Some(data) = data else {
         return Ok((Vec::new(), Vec::new()));
     };
     let mut categories = ["categories", "labels"]
         .into_iter()
         .find_map(|name| {
-            array(data.get(name))
-                .map(|values| values.iter().map(Value::to_text).collect::<Vec<_>>())
+            array(data.get(name)).map(|values| values.iter().map(path).collect::<Vec<_>>())
         })
         .unwrap_or_default();
     let mut series = if let Some(series) = array(data.get("series")) {
@@ -50,7 +57,7 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
             .map(|series| series.values.len())
             .max()
             .unwrap_or_default();
-        categories = (1..=count).map(|index| index.to_string()).collect();
+        categories = (1..=count).map(|index| vec![index.to_string()]).collect();
     }
     Ok((categories, series))
 }

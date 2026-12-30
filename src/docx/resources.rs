@@ -12,7 +12,7 @@ pub(super) struct Resources {
     pub pending_bookmarks: Vec<crate::shared::Shared<crate::model::Element>>,
     relationship_offset: usize,
     drawing_count: usize,
-    pub charts: Vec<super::charts::ChartPart>,
+    pub charts: Vec<crate::charts::parts::ChartParts>,
     pub stories: Vec<super::sections::StoryPart>,
     /// Whether a header or a footer is that of the pages with an even number.
     pub has_even_pages: bool,
@@ -120,7 +120,17 @@ impl Resources {
             } else {
                 ""
             };
-            output.push_str(&format!("<Relationship Id=\"rId{}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/{}\" Target=\"{}\"{mode}/>", index + 1 + self.relationship_offset, relationship.kind, xml::escape(&relationship.target)?));
+            let base = if relationship.kind.starts_with("http") {
+                ""
+            } else {
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+            };
+            output.push_str(&format!(
+                r#"<Relationship Id="rId{}" Type="{base}{}" Target="{}"{mode}/>"#,
+                index + 1 + self.relationship_offset,
+                relationship.kind,
+                xml::escape(&relationship.target)?
+            ));
         }
         output.push_str("</Relationships>");
         Ok(output)

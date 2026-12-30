@@ -7,7 +7,8 @@ use crate::{
     properties::{self, object, text},
 };
 
-const SHAPE_URI: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
+pub(super) const SHAPE_URI: &str =
+    "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
 const GROUP_URI: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup";
 
 /// Writes a shape or a group as one drawing in a paragraph of its own. A

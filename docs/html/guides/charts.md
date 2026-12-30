@@ -61,7 +61,8 @@ the chart reads it directly:
 ## Kinds
 
 The `kind` is `column`, `bar`, `line`, `area`, `pie`, `doughnut`, `pie_of_pie`, `bar_of_pie`,
-`radar`, `filled_radar`, `scatter`, `bubble` or `stock`, or a stacked
+`radar`, `filled_radar`, `scatter`, `bubble`, `stock`, `waterfall`, `funnel`,
+`histogram`, `pareto`, `box_whisker`, `treemap` or `sunburst`, or a stacked
 form: `stacked_column`, `stacked_bar`, `stacked_line`, `stacked_area`,
 `percent_stacked_column`, `percent_stacked_bar`, `percent_stacked_line` and
 `percent_stacked_area`. A pie or doughnut chart plots

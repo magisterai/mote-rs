@@ -249,12 +249,14 @@ fn validate_named_argument(
             Chart => match name {
                 "kind" | "style" => Some(ArgumentType::String),
                 "title" => Some(ArgumentType::NumberOrStringOrObject),
-                "gap_width" | "overlap" | "split" => Some(ArgumentType::NumberOrString),
+                "gap_width" | "overlap" | "split" | "bins" | "bin_width" => {
+                    Some(ArgumentType::NumberOrString)
+                }
                 "smooth" | "markers" => Some(ArgumentType::Boolean),
                 "data" | "axis" | "text" => Some(ArgumentType::Object),
                 "width" | "height" => Some(ArgumentType::Length),
                 "legend" => Some(ArgumentType::BooleanOrStringOrObject),
-                "colors" => Some(ArgumentType::Collection),
+                "colors" | "totals" => Some(ArgumentType::Collection),
                 "background" => Some(ArgumentType::Color),
                 "border" => Some(ArgumentType::BooleanOrColorOrObject),
                 "plot_area" | "gridlines" | "data_labels" => Some(ArgumentType::BooleanOrObject),

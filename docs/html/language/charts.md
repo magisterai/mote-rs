@@ -32,7 +32,8 @@ The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `
 `doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
 `stacked_area`, `percent_stacked_area`, `radar`, `filled_radar`, `scatter`, `bubble`, `stock`,
-`pie_of_pie`, and `bar_of_pie`. Kind names are case-sensitive.
+`pie_of_pie`, `bar_of_pie`, `waterfall`, `funnel`, `histogram`, `pareto`, `box_whisker`,
+`treemap`, and `sunburst`. Kind names are case-sensitive.
 The lines of `stacked_line` add the values of the series before them, negative values
 included, and those of `percent_stacked_line` add their shares of the category.
 A `radar` chart places the categories about a centre, clockwise from the top, and
@@ -143,6 +144,91 @@ measures shares, so that a series of another form there without the second axis 
   {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
 }}, axis = {value = {title = "Tonnes"},
             secondary = {title = "Percent", minimum = 0, maximum = 20, step = 5}})
+```
+
+### Kinds of Office 2016
+
+The kinds `waterfall`, `funnel`, `histogram`, `pareto`, `box_whisker`, `treemap` and
+`sunburst` belong to Office 2016 and later. A program that does not know them shows a
+notice in the place of the chart. Apart from `box_whisker`, each of them shows the first
+series alone. The text, the titles, the legend, the colors and the areas follow the rules
+of the other charts. Their data labels have fixed places and no percentages.
+
+A `waterfall` chart starts each bar where the one before it ends, so that the values are
+changes. The argument `totals` is an array of category names; the bar of such a category
+starts at zero and shows its whole value. The first three colors belong to increases,
+decreases and totals, and the legend names these three.
+
+```mote
+#chart(kind = "waterfall", totals = {"Start", "End"}, data_labels = true, data = {
+  categories = {"Start", "Sales", "Costs", "End"}, values = {100, 60, -45, 115}
+})
+```
+
+A `funnel` chart centers a horizontal bar for each category, from the top down. The width
+of a bar is in proportion to its value.
+
+```mote
+#chart(kind = "funnel", data_labels = true, data = {
+  categories = {"Visits", "Leads", "Orders"}, values = {500, 320, 90}
+})
+```
+
+A `histogram` counts the values of its series in ranges of one width, and takes no
+categories. Each range includes its upper end, and the first one its lower end as well.
+The argument `bins` states the number of ranges, a positive integer, or `bin_width` their
+width, a positive number, which has precedence. Without either, the width follows Scott's
+rule, 3.5 standard deviations divided by the cube root of the count, in two digits.
+
+```mote
+#chart(kind = "histogram", bin_width = 5, data = {
+  values = {21, 22, 24, 27, 28, 28, 31, 33, 34, 38, 41}
+})
+```
+
+A `pareto` chart sorts the categories from the greatest value to the least. A line in the
+second color shows the share of the total that the categories up to each one have, by a
+percentage axis at the right.
+
+```mote
+#chart(kind = "pareto", data = {
+  categories = {"Late", "Broken", "Dirty"}, values = {40, 95, 25}
+})
+```
+
+A `box_whisker` chart sums up each series in one box and takes no categories. The box
+reaches from the first quartile to the third, with a line at the median and a cross at the
+mean. The quartile at a share p of n values lies at the place p(n + 1) of the sorted
+values. The whiskers reach the farthest values within one and a half times the height of
+the box, and every value beyond them has a mark of its own.
+
+```mote
+#chart(kind = "box_whisker", data = {series = {
+  {name = "North", values = {12, 15, 17, 18, 20, 22, 24, 29, 61}},
+  {name = "South", values = {8, 9, 14, 15, 16, 19, 21, 22, 25}}
+}})
+```
+
+A `treemap` divides a rectangle and a `sunburst` a circle among the categories in
+proportion to their values, the greatest first. A category of either is a name, or an
+array of names from the outermost branch to the category itself. A branch has the sum of
+the categories within it. The colors belong to the outermost branches, which the legend
+names. A sunburst has one ring for each level. Values that are not positive are left out.
+Both kinds label their parts with their names unless `data_labels` states otherwise, and
+leave out a label that has no room.
+
+```mote
+#chart(kind = "treemap", data = {
+  categories = {{"Fruit", "Apple"}, {"Fruit", "Plum"}, {"Roots", "Beet"}},
+  values = {30, 20, 40}
+})
+```
+
+```mote
+#chart(kind = "sunburst", legend = "right", data = {
+  categories = {{"North", "Oslo"}, {"North", "Bergen"}, {"South", "Rome"}},
+  values = {8, 5, 9}
+})
 ```
 
 An omitted kind remains absent in the evaluated model and selects `column` when

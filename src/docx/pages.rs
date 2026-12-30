@@ -154,6 +154,8 @@ struct Anchored {
     border: i64,
     uri: &'static str,
     graphic: String,
+    /// Set for a chart of a newer kind, which older programs do not know.
+    modern: Option<crate::charts::modern::Modern>,
 }
 impl Anchored {
     fn anchor(&self, layer: usize, behind: bool) -> String {
@@ -164,14 +166,21 @@ impl Anchored {
             description,
             declaration,
             border,
-            uri,
-            graphic,
+            modern,
             ..
         } = self;
         let behind = u8::from(behind);
-        format!(
-            r#"<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{layer}" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{left}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{top}</wp:posOffset></wp:positionV><wp:extent cx="{width}" cy="{height}"/><wp:effectExtent l="{border}" t="{border}" r="{border}" b="{border}"/><wp:wrapNone/><wp:docPr id="{identifier}" name="{name}"{description}/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData{declaration} uri="{uri}">{graphic}</a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#
-        )
+        let drawing = |uri: &str, graphic: &str| {
+            format!(
+                r#"<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{layer}" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{left}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{top}</wp:posOffset></wp:positionV><wp:extent cx="{width}" cy="{height}"/><wp:effectExtent l="{border}" t="{border}" r="{border}" b="{border}"/><wp:wrapNone/><wp:docPr id="{identifier}" name="{name}"{description}/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData{declaration} uri="{uri}">{graphic}</a:graphicData></a:graphic></wp:anchor></w:drawing>"#
+            )
+        };
+        let mut content = drawing(self.uri, &self.graphic);
+        if let Some(kind) = modern {
+            let notice = drawing(objects::SHAPE_URI, &super::charts::notice(width, height));
+            content = crate::charts::chartex::with_fallback(*kind, &content, &notice);
+        }
+        format!("<w:r>{content}</w:r>")
     }
 }
 

@@ -133,6 +133,16 @@ pub(crate) struct DataLabels {
     pub percentage: bool,
 }
 impl DataLabels {
+    /// The labels of a chart. A tree of categories names them unless it states otherwise, as its
+    /// tiles say nothing without a name.
+    pub fn of_kind(value: Option<&Value>, kind: &str) -> Self {
+        let mut labels = Self::from_value(value);
+        let is_tree = super::modern::Modern::named(kind).is_some_and(|kind| kind.is_tree());
+        if is_tree && !matches!(value, Some(Value::Object(_) | Value::Boolean(false))) {
+            (labels.enabled, labels.category) = (true, true);
+        }
+        labels
+    }
     pub fn from_value(value: Option<&Value>) -> Self {
         match value {
             Some(Value::Boolean(enabled)) => Self {

@@ -15,7 +15,7 @@ and [value-domain](attributes/values.md) inventories.
 - [x] `kind`: column, bar, line, stacked_line, percent_stacked_line, pie, doughnut, stacked_column, stacked_bar,
   percent_stacked_column, percent_stacked_bar, area, stacked_area,
   percent_stacked_area, radar, filled_radar, scatter, bubble, stock, pie_of_pie,
-  bar_of_pie. Omitted kind stays absent in the model and resolves to column.
+  bar_of_pie, waterfall, funnel, histogram, pareto, box_whisker, treemap, sunburst. Omitted kind stays absent in the model and resolves to column.
 - [x] `title`: string or number normalized to text, or an object with `text`,
   `size`, `bold`, `italic`, `color` and `font`; an untitled chart deletes the
   automatic title and reserves no native title space.
@@ -219,8 +219,8 @@ the exports of PowerPoint for labels of 9 points ([tests](../../tests/chart_kind
 Unsupported standard families remain in the linked inventories: 3D charts, other
 combinations of charts, surface charts, chart drawings, arbitrary formulas
 and external data, trendlines, error bars, date axes, per-point overrides,
-manual layouts, legend-entry overrides, rich label formatting, modern extended
-chart families and Microsoft chart styling extensions. No new authoring names are
+manual layouts, legend-entry overrides, rich label formatting, map charts
+and Microsoft chart styling extensions. No new authoring names are
 assigned to those properties here.
 
 Positioned slide chart output requires box geometry, editable chart parts and
@@ -228,3 +228,24 @@ embedded workbooks, all chart kinds, and the authored title,
 axes, legends, labels, fills, borders, gridlines, palette, gap and overlap fields.
 Deck palette and text defaults must also reach native chart layout. Presentation
 captures cover these fields separately from the existing document captures.
+
+## Kinds of Office 2016
+
+- [x] `waterfall` with `totals`: array of category names, `funnel`, `histogram` with `bins`:
+  positive integer or `bin_width`: positive number, `pareto`, `box_whisker`, `treemap` and
+  `sunburst`; `data.categories` entries of the last two may be arrays of names from the
+  outermost branch inward.
+
+DOCX and PPTX write these kinds as extended chart parts, each with a workbook, a style part
+and a color part, within alternate content whose fallback is a text box. PowerPoint for Mac
+refuses the package without the style and color parts. The published schema of the extended
+chart parts was compared by hand; Office departs from it in the prefix of `autoUpdate` and
+in the `val` attributes of `axisId`, `binCount` and `binSize`, and the output follows Office.
+
+PDF and PNG draw these kinds from measurements of PowerPoint exports: 32 charts of all kinds
+with labels of 9 and 12 points, and 24 waterfalls with short and long category names. Word
+exports of the same 32 charts agree. The width at which category names break into lines in
+two rows is approximated. The inclusive quartile method, mean lines, open-ended ranges of a
+histogram and banner labels of a treemap have no source form. Word for Mac draws
+such a chart in a group without the offset of the group; the written place is that of the other
+charts, which Word follows.

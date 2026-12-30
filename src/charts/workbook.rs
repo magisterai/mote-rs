@@ -43,7 +43,7 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
     let columns = if chart.is_scatter() {
         chart.series.len() * columns_of_points(chart)
     } else {
-        chart.series.len() + 1
+        chart.series.len() + chart.depth()
     };
     let rows = chart
         .series
@@ -75,10 +75,11 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
     for index in 0..rows - 1 {
         let row = index + 2;
         output.push_str(&format!(r#"<row r="{row}" spans="1:{columns}">"#));
-        if let Some(category) = chart.categories.get(index) {
+        for (level, name) in chart.paths.get(index).into_iter().flatten().enumerate() {
             output.push_str(&format!(
-                r#"<c r="A{row}" s="1" t="s"><v>{}</v></c>"#,
-                strings.indexes[category.as_str()]
+                r#"<c r="{}{row}" s="1" t="s"><v>{}</v></c>"#,
+                column_name(level + 1),
+                strings.indexes[name.as_str()]
             ));
         }
         for (series_index, series) in chart.series.iter().enumerate() {
@@ -113,7 +114,7 @@ pub(super) fn value_column(chart: &Chart, series: usize) -> usize {
     if chart.is_scatter() {
         place_column(chart, series) + 1
     } else {
-        series + 2
+        series + chart.depth() + 1
     }
 }
 /// The places of the points, their values, and the sizes that bubbles have.
@@ -132,12 +133,13 @@ impl<'chart> SharedStrings<'chart> {
     fn new(chart: &'chart Chart) -> Self {
         let mut table = Self {
             values: Vec::new(),
-            count: chart.categories.len() + chart.series.len(),
+            count: chart.paths.iter().map(Vec::len).sum::<usize>() + chart.series.len(),
             indexes: BTreeMap::new(),
         };
         for value in chart
-            .categories
+            .paths
             .iter()
+            .flatten()
             .chain(chart.series.iter().map(|series| &series.name))
         {
             if !table.indexes.contains_key(value.as_str()) {

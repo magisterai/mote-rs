@@ -29,6 +29,8 @@ pub(super) fn relationships(values: &[Relationship]) -> Result<String, Error> {
         let kind = if value.kind == "core-properties" {
             "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
                 .into()
+        } else if value.kind.starts_with("http") {
+            value.kind.to_owned()
         } else {
             format!(
                 "http://schemas.openxmlformats.org/officeDocument/2006/relationships/{}",
@@ -522,17 +524,15 @@ pub(super) fn write(
         types.push_str(&format!(r#"<Override PartName="/ppt/notesSlides/notesSlide{number}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>"#));
     }
     for chart in &chart_parts {
-        types.push_str(&format!(
-            r#"<Override PartName="/ppt/charts/chart{}.xml" ContentType="{}"/>"#,
-            chart.number,
-            crate::charts::drawingml::CONTENT_TYPE
-        ));
+        for part in chart.charts() {
+            types.push_str(&format!(
+                r#"<Override PartName="/ppt/charts/{}" ContentType="{}"/>"#,
+                part.name, part.content_type
+            ));
+            parts.insert(format!("ppt/charts/{}", part.name), part.content.clone());
+        }
         parts.insert(
-            format!("ppt/charts/chart{}.xml", chart.number),
-            chart.xml.clone(),
-        );
-        parts.insert(
-            format!("ppt/charts/_rels/chart{}.xml.rels", chart.number),
+            format!("ppt/charts/_rels/{}.rels", chart.chart.name),
             chart.relationships.clone(),
         );
     }
@@ -549,7 +549,7 @@ pub(super) fn write(
     }
     let workbooks = chart_parts.into_iter().map(|chart| {
         (
-            format!("ppt/embeddings/chart{}.xlsx", chart.number),
+            format!("ppt/embeddings/{}", chart.workbook_name),
             std::sync::Arc::<[u8]>::from(chart.workbook),
         )
     });
