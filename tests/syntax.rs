@@ -117,7 +117,7 @@ fn invalid_forms_have_usable_source_locations() {
         "#heading(level = )[x]",
         "#heading(level=1 2)[x]",
         "#paragraph(x='oops)",
-        "#paragraph[**oops]",
+        "#paragraph[**oops #strong[]",
         "#paragraph(keep-with-next=true)[x]",
     ] {
         let error = parse(source).expect_err(source);

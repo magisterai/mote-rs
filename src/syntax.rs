@@ -14,7 +14,8 @@ mod scripting;
 mod styles;
 mod tables;
 
-use markup::MarkupBoundary;
+use markup::{InlineExtent, MarkupBoundary};
+use std::collections::HashSet;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SyntaxTree {
@@ -150,6 +151,9 @@ fn parse_source(source: &str, allow_lua: bool) -> Result<SyntaxTree, Diagnostic>
         position: 0,
         depth: 0,
         closing_delimiter: None,
+        inline_extent: InlineExtent::Paragraph,
+        found_unclosed_marker: false,
+        unclosed_markers: HashSet::new(),
         within_link: false,
         allow_lua,
     };
@@ -165,6 +169,9 @@ pub fn parse_expression(source: &str) -> Result<Expression, Diagnostic> {
         position: 0,
         depth: 0,
         closing_delimiter: None,
+        inline_extent: InlineExtent::Paragraph,
+        found_unclosed_marker: false,
+        unclosed_markers: HashSet::new(),
         within_link: false,
         allow_lua: false,
     };
@@ -176,11 +183,18 @@ pub fn parse_expression(source: &str) -> Result<Expression, Diagnostic> {
     Ok(expression)
 }
 
+const MAXIMUM_DEPTH: usize = 64;
+
 struct Parser<'source> {
     source: &'source str,
     position: usize,
     depth: usize,
     closing_delimiter: Option<char>,
+    inline_extent: InlineExtent,
+    /// The last failure is that of an inline marker which nothing closes.
+    found_unclosed_marker: bool,
+    /// The inline markers that nothing closes, each by its position and its length.
+    unclosed_markers: HashSet<(usize, usize)>,
     /// The markup is the text of a link, in which an address is no further link.
     within_link: bool,
     allow_lua: bool,
@@ -214,7 +228,7 @@ impl Parser<'_> {
         )
     }
     fn enter_nested_construct(&mut self) -> Result<(), Diagnostic> {
-        if self.depth >= 64 {
+        if self.depth >= MAXIMUM_DEPTH {
             return Err(self.error("nesting limit exceeded"));
         }
         self.depth += 1;

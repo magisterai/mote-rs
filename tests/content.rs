@@ -46,6 +46,35 @@ fn emphasis_and_strong_forms_preserve_nested_inline_structure() {
 }
 
 #[test]
+fn an_inline_marker_that_nothing_closes_is_text() {
+    for (markdown, directives) in [
+        ("a *b", r"a \*b"),
+        ("a **b and __c", r"a \*\*b and \_\_c"),
+        ("a ~~b", r"a \~\~b"),
+        ("**a*", r"\*#emphasis[a]"),
+        ("**_Full** report", r"#strong[\_Full] report"),
+        ("# **_Full Report**", r"# #strong[\_Full Report]"),
+        // The block about a marker bounds the search for the one that closes it.
+        ("a *b\n\nc* d", "a \\*b\n\nc\\* d"),
+        ("# A *b\n\nc* d", "# A \\*b\n\nc\\* d"),
+        ("a *b\n# C*", "a \\*b\n# C\\*"),
+        ("- *a\n- b*", "- \\*a\n- b\\*"),
+        ("- *a\n  b*", "- #emphasis[a\n  b]"),
+        ("#paragraph[*a] b*", "#paragraph[\\*a] b\\*"),
+        ("*a\nb*", "#emphasis[a\nb]"),
+    ] {
+        // An escaped character is a text of its own.
+        let joined = |source: &str| {
+            let content = content_model(source)["content"].to_string();
+            content.replace(r#""},{"kind":"text","text":""#, "")
+        };
+        assert_eq!(joined(markdown), joined(directives), "{markdown}");
+    }
+    let many = "*a _b **c __d ".repeat(3000);
+    assert!(compile(&many).is_ok());
+}
+
+#[test]
 fn code_spans_preserve_literal_content_and_trim_only_one_padding_space() {
     for (source, expected) in [
         (r"`#strong[text] \_literal\_`", r"#strong[text] \_literal\_"),

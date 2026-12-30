@@ -5549,8 +5549,10 @@ form and produces the same content, as single asterisks do:
 Read _this_ carefully.
 ```
 
-Use `\_` for a literal underscore and `\*` for a literal asterisk. An opening
-delimiter requires a closing one. A single asterisk or underscore requests emphasis,
+Use `\_` for a literal underscore and `\*` for a literal asterisk. A delimiter that
+no other closes before its block ends is literal as well: the paragraph, the
+heading, the list item, or the body in brackets. The heading `# **_Report**` is
+thus strong text that begins with an underscore. A single asterisk or underscore requests emphasis,
 and two request strong text. The examples use underscores for emphasis and double
 asterisks for strong text consistently.
 

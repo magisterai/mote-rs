@@ -1,7 +1,8 @@
 use super::{
     Diagnostic, MarkdownTableCell, MarkdownTableRow, Node, NodeKind, Parser, Span,
-    markup::MarkupBoundary,
+    markup::{InlineExtent, MarkupBoundary},
 };
+use std::collections::HashSet;
 impl Parser<'_> {
     pub(super) fn parse_markdown_table(&mut self) -> Result<Option<Node>, Diagnostic> {
         let start = self.position;
@@ -58,6 +59,9 @@ impl Parser<'_> {
                 position: cell.start,
                 depth: self.depth,
                 closing_delimiter: None,
+                inline_extent: InlineExtent::Line,
+                found_unclosed_marker: false,
+                unclosed_markers: HashSet::new(),
                 within_link: self.within_link,
                 allow_lua: self.allow_lua,
             };

@@ -1,7 +1,7 @@
 //! Markup parsing, inline delimiters, and block/container boundaries.
 
 use super::expressions::ArgumentListKind;
-use super::{Call, Diagnostic, Node, NodeKind, Parser, Span};
+use super::{Call, Diagnostic, MAXIMUM_DEPTH, Node, NodeKind, Parser, Span};
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum MarkupBoundary {
@@ -10,6 +10,14 @@ pub(super) enum MarkupBoundary {
     Body,
     BracedBody,
     Delimited(&'static str),
+    Line,
+    ListItem { marker_column: usize },
+}
+
+/// What the innermost block allows of the text between two inline markers.
+#[derive(Clone, Copy)]
+pub(super) enum InlineExtent {
+    Paragraph,
     Line,
     ListItem { marker_column: usize },
 }
@@ -26,6 +34,15 @@ impl Parser<'_> {
             MarkupBoundary::BracedBody => Some('}'),
             MarkupBoundary::Source => None,
             _ => previous_delimiter,
+        };
+        let previous_extent = self.inline_extent;
+        self.inline_extent = match boundary {
+            MarkupBoundary::Source | MarkupBoundary::Body | MarkupBoundary::BracedBody => {
+                InlineExtent::Paragraph
+            }
+            MarkupBoundary::Line | MarkupBoundary::TableCell => InlineExtent::Line,
+            MarkupBoundary::ListItem { marker_column } => InlineExtent::ListItem { marker_column },
+            MarkupBoundary::Delimited(_) => previous_extent,
         };
         let mut nodes = Vec::new();
         let content_start = self.position;
@@ -63,14 +80,15 @@ impl Parser<'_> {
                 if boundary == MarkupBoundary::Body {
                     return Err(self.error("missing closing ']' for content body"));
                 }
-                if let MarkupBoundary::Delimited(marker) = boundary {
-                    return Err(
-                        self.error(format!("missing closing '{marker}' for inline content"))
-                    );
+                if let MarkupBoundary::Delimited(_) = boundary {
+                    return Err(self.unclosed_marker());
                 }
                 break;
             };
             let start = self.position;
+            if matches!(boundary, MarkupBoundary::Delimited(_)) && self.ends_inline_content() {
+                return Err(self.unclosed_marker());
+            }
             if let MarkupBoundary::ListItem { marker_column } = boundary {
                 if Some(character) == self.closing_delimiter {
                     break;
@@ -288,43 +306,21 @@ impl Parser<'_> {
                         span: self.span(start),
                     });
                 }
-                '*' if self.starts_with("**") && !self.emphasis_encloses_strong() => {
-                    self.position += 2;
-                    let body = self.parse_markup(MarkupBoundary::Delimited("**"))?;
-                    nodes.push(Node {
-                        kind: NodeKind::Strong(body),
-                        span: self.span(start),
-                    });
-                }
-                '_' if self.starts_with("__") && !self.emphasis_encloses_strong() => {
-                    self.position += 2;
-                    let body = self.parse_markup(MarkupBoundary::Delimited("__"))?;
-                    nodes.push(Node {
-                        kind: NodeKind::Strong(body),
-                        span: self.span(start),
-                    });
-                }
-                '*' | '_' => {
-                    self.advance_character();
-                    let marker = if character == '*' { "*" } else { "_" };
-                    let body = self.parse_markup(MarkupBoundary::Delimited(marker))?;
-                    nodes.push(Node {
-                        kind: NodeKind::Emphasis(body),
-                        span: self.span(start),
-                    });
-                }
-                '~' if self.starts_with("~~") && self.has_closing_marker("~~") => {
-                    self.position += 2;
-                    let body = self.parse_markup(MarkupBoundary::Delimited("~~"))?;
-                    nodes.push(Node {
-                        kind: NodeKind::Call(Call {
-                            from_markdown: true,
-                            name: "strike".into(),
-                            arguments: Vec::new(),
-                            bodies: vec![body],
-                        }),
-                        span: self.span(start),
-                    });
+                '*' | '_' | '~' => {
+                    if let Some(node) = self.parse_marked_content(character)? {
+                        nodes.push(node);
+                    } else {
+                        // A marker that nothing closes is text.
+                        self.advance_character();
+                        if character == '~' {
+                            nodes.push(Node {
+                                kind: NodeKind::Text("~".into()),
+                                span: self.span(start),
+                            });
+                        } else {
+                            push_text(&mut nodes, character, self.span(start), self.source);
+                        }
+                    }
                 }
                 '`' => {
                     if let Some(node) = self.parse_code_span() {
@@ -334,7 +330,7 @@ impl Parser<'_> {
                         push_text(&mut nodes, character, self.span(start), self.source);
                     }
                 }
-                '<' | '~' => {
+                '<' => {
                     self.advance_character();
                     nodes.push(Node {
                         kind: NodeKind::Text(character.to_string()),
@@ -361,11 +357,6 @@ impl Parser<'_> {
                         None => push_text(&mut nodes, '\\', self.span(start), self.source),
                     }
                 }
-                ']' if matches!(boundary, MarkupBoundary::Delimited(_)) => {
-                    return Err(
-                        self.error("missing closing inline delimiter before content body ends")
-                    );
-                }
                 ']' => {
                     self.advance_character();
                     nodes.push(Node {
@@ -388,7 +379,102 @@ impl Parser<'_> {
         }
         self.depth -= 1;
         self.closing_delimiter = previous_delimiter;
+        self.inline_extent = previous_extent;
         Ok(nodes)
+    }
+
+    /// The content between the markers that begin at the position, or none if no marker closes it
+    /// before its block ends.
+    fn parse_marked_content(&mut self, character: char) -> Result<Option<Node>, Diagnostic> {
+        let is_double = self.marker_run(self.position) >= 2 && !self.emphasis_encloses_strong();
+        let marker = match (character, is_double) {
+            ('*', true) => "**",
+            ('*', false) => "*",
+            ('_', true) => "__",
+            ('_', false) => "_",
+            (_, true) => "~~",
+            _ => return Ok(None),
+        };
+        let start = self.position;
+        // Markers that nothing closes may nest without end, which no text means.
+        let is_too_deep = self.depth + 1 >= MAXIMUM_DEPTH / 2;
+        if is_too_deep || self.unclosed_markers.contains(&(start, marker.len())) {
+            return Ok(None);
+        }
+        let state = (self.depth, self.closing_delimiter, self.inline_extent);
+        self.position += marker.len();
+        let body = match self.parse_markup(MarkupBoundary::Delimited(marker)) {
+            Ok(body) => body,
+            Err(diagnostic) if !self.found_unclosed_marker => return Err(diagnostic),
+            Err(_) => {
+                self.found_unclosed_marker = false;
+                // The content is read again, and each marker within it that nothing closes is
+                // known by then, so that the time stays bounded.
+                self.unclosed_markers.insert((start, marker.len()));
+                self.position = start;
+                (self.depth, self.closing_delimiter, self.inline_extent) = state;
+                return Ok(None);
+            }
+        };
+        let kind = match marker {
+            "**" | "__" => NodeKind::Strong(body),
+            "~~" => NodeKind::Call(Call {
+                from_markdown: true,
+                name: "strike".into(),
+                arguments: Vec::new(),
+                bodies: vec![body],
+            }),
+            _ => NodeKind::Emphasis(body),
+        };
+        Ok(Some(Node {
+            kind,
+            span: self.span(start),
+        }))
+    }
+
+    fn unclosed_marker(&mut self) -> Diagnostic {
+        self.found_unclosed_marker = true;
+        self.error("missing closing marker for inline content")
+    }
+
+    /// Whether the block that holds inline content ends at the position.
+    fn ends_inline_content(&mut self) -> bool {
+        let character = self.peek_character();
+        if character.is_some() && character == self.closing_delimiter {
+            return true;
+        }
+        if !matches!(character, Some('\r' | '\n')) {
+            return false;
+        }
+        let start = self.position;
+        let ends = match self.inline_extent {
+            InlineExtent::Line => true,
+            InlineExtent::ListItem { marker_column } => {
+                self.consume_list_continuation(marker_column) != Some(false)
+            }
+            InlineExtent::Paragraph => {
+                self.consume_line_ending();
+                self.skip_horizontal_whitespace();
+                matches!(self.peek_character(), None | Some('\r' | '\n'))
+            }
+        };
+        let ends = ends || self.begins_block();
+        self.position = start;
+        ends
+    }
+
+    /// Whether a heading, a quotation, a list item, or a code fence begins at the position.
+    fn begins_block(&self) -> bool {
+        let line = &self.source[self.position..];
+        let is_marked = |rest: &str| rest.starts_with([' ', '\t']);
+        let after = |marker: char| line.trim_start_matches(marker);
+        let number = line.trim_start_matches(|character: char| character.is_ascii_digit());
+        line.starts_with('>')
+            || line.starts_with("```")
+            || line.starts_with("~~~")
+            || (line.starts_with('#') && is_marked(after('#')))
+            || line.strip_prefix(['-', '+']).is_some_and(is_marked)
+            || (number.len() < line.len() && number.strip_prefix(['.', ')']).is_some_and(is_marked))
     }
 
     /// The number of equal characters from a position on. Two asterisks within
@@ -419,21 +505,6 @@ impl Parser<'_> {
                 return self.marker_run(position) == 2;
             } else {
                 position += 1;
-            }
-        }
-        false
-    }
-
-    fn has_closing_marker(&self, marker: &str) -> bool {
-        let remaining = &self.source[self.position + marker.len()..];
-        let mut escaped = false;
-        for (offset, character) in remaining.char_indices() {
-            if escaped {
-                escaped = false;
-            } else if character == '\\' {
-                escaped = true;
-            } else if remaining[offset..].starts_with(marker) {
-                return true;
             }
         }
         false
