@@ -89,11 +89,13 @@ its first series.
   and `percent`, with a `position`.
 - `axis.value` takes `minimum`, `maximum` and `step`; without them the range
   follows Office's automatic rules.
+- `axis.secondary` takes the same for a second axis at the right, by which the
+  series with `axis = "secondary"` are measured.
 - `text.size` sets the size of the axis labels, the legend and the data labels.
 
 > [!NOTE]
-> Scatter, bubble, radar, stock, combination and three-dimensional charts are
-> not available, nor are secondary axes and trendlines.
+> Bubble, stock and three-dimensional charts are not available, nor are
+> trendlines.
 
 ## A gallery of kinds
 

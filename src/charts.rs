@@ -11,7 +11,7 @@ pub(crate) mod workbook;
 
 use crate::drawings::length_in_drawing_units as drawing_units;
 use crate::{
-    model::{Element, Value},
+    model::{Element, Properties, Value},
     properties::object,
 };
 use appearance::{Border, DataLabels, Gridlines, Legend, ShapeProperties};
@@ -66,7 +66,8 @@ pub(crate) struct Series {
     pub values: Vec<f64>,
     /// The places along the horizontal axis of a scatter chart.
     pub places: Vec<f64>,
-    /// Whether the series is a line in a chart of another kind.
+    /// Whether the series is a line in a chart of another kind, or its points are joined
+    /// in a scatter chart.
     pub is_line: bool,
     pub is_secondary: bool,
 }
@@ -93,6 +94,29 @@ impl TitleStyle {
         }
     }
 }
+/// The ends of a value axis and the distance between its labels, where they are stated.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Range {
+    pub minimum: Option<f64>,
+    pub maximum: Option<f64>,
+    pub step: Option<f64>,
+}
+impl Range {
+    fn from_axis(axis: Option<&Properties>) -> Self {
+        let number = |name| match axis?.get(name) {
+            Some(Value::Number(number)) if number.is_finite() => Some(*number),
+            _ => None,
+        };
+        Self {
+            minimum: number("minimum"),
+            maximum: number("maximum"),
+            step: number("step").filter(|step| *step > 0.0),
+        }
+    }
+    pub fn is_stated(&self) -> bool {
+        self.minimum.is_some() || self.maximum.is_some() || self.step.is_some()
+    }
+}
 #[derive(Clone)]
 pub(crate) struct Chart {
     pub kind: String,
@@ -108,9 +132,13 @@ pub(crate) struct Chart {
     /// A hidden axis has neither labels nor a line nor a title.
     pub category_visible: bool,
     pub value_visible: bool,
-    pub value_minimum: Option<f64>,
-    pub value_maximum: Option<f64>,
-    pub value_step: Option<f64>,
+    pub value_range: Range,
+    /// The range of the horizontal axis of a scatter chart.
+    pub place_range: Range,
+    pub secondary_title: String,
+    pub secondary_title_style: TitleStyle,
+    pub secondary_visible: bool,
+    pub secondary_range: Range,
     pub colors: Vec<String>,
     pub chart_area: ShapeProperties,
     pub plot_area: Option<ShapeProperties>,
@@ -166,19 +194,20 @@ impl Chart {
         // A percentage scale and a chart without axes have no free value range.
         let ranged =
             !kind.contains("percent_stacked") && !matches!(kind.as_str(), "pie" | "doughnut");
-        let value_bound = |name| {
-            axis.and_then(|axis| object(axis, "value"))
-                .and_then(|axis| match axis.get(name) {
-                    Some(Value::Number(number)) if ranged && number.is_finite() => Some(*number),
-                    _ => None,
-                })
-        };
+        let range = |name| Range::from_axis(axis_table(name));
         let mut chart = Self {
             category_visible: axis_visible("category"),
             value_visible: axis_visible("value"),
-            value_minimum: value_bound("minimum"),
-            value_maximum: value_bound("maximum"),
-            value_step: value_bound("step").filter(|step| *step > 0.0),
+            value_range: if ranged {
+                range("value")
+            } else {
+                Range::default()
+            },
+            place_range: range("category"),
+            secondary_title: axis_title("secondary"),
+            secondary_title_style: axis_title_style("secondary"),
+            secondary_visible: axis_visible("secondary"),
+            secondary_range: range("secondary"),
             title: match attributes.get("title") {
                 Some(Value::Object(fields)) => text(fields.get("text")),
                 value => text(value),

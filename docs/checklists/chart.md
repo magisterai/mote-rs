@@ -191,15 +191,23 @@ compared with Office.
   The plot, both scales and the legend lie within a point of the exports of PowerPoint and
   Word for labels of 9 points, except that the step of the second axis may differ where
   its height lies near a limit ([tests](../../tests/chart_kinds.rs)).
-- [ ] The title, the range and the visibility of the second axis have no argument.
+- [x] `axis.secondary`: `title`, `minimum`, `maximum`, `step` and `visible` of the second
+  axis; a warning where no second axis stands. The plot, the title and the labels lie within
+  a point of the exports of PowerPoint and Word for labels of 9 points, and a hidden axis is
+  written with no labels instead of `delete`. Beside a stated minimum above zero Office
+  chooses a lower automatic maximum than native output
+  ([tests](../../tests/chart_kinds.rs)).
 - [x] `data.series` entry `x`: the places of the points of a scatter chart, written as
   `xVal` and in a column of the workbook before the values.
-- [ ] The range and the step of the horizontal axis of a scatter chart, and lines that join
-  its points, have no argument.
+- [x] `axis.category` entries `minimum`, `maximum` and `step` of a scatter chart, and
+  `data.series` entry `kind`: line, which joins the points of a series; both agree with the
+  exports of PowerPoint and Word ([tests](../../tests/chart_kinds.rs)).
+- [ ] Smooth curves between the points of a scatter chart, and lines without markers, have no
+  argument.
 
-A scatter chart is written with points alone. The ranges and steps of both its axes, its
-plot, its legend and its data labels lie within a point and a half of the exports of
-PowerPoint for labels of 9 points ([tests](../../tests/chart_kinds.rs)).
+The points of a scatter chart are joined where a series asks for it. The ranges and steps
+of both its axes, its plot, its legend and its data labels lie within a point and a half of
+the exports of PowerPoint for labels of 9 points ([tests](../../tests/chart_kinds.rs)).
 
 Unsupported standard families remain in the linked inventories: 3D charts, other
 combinations of charts, bubble/stock/surface charts, chart drawings, arbitrary formulas

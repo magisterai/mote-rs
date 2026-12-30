@@ -357,6 +357,156 @@ fn a_hidden_first_axis_keeps_its_scale_beside_the_second() {
 }
 
 #[test]
+fn the_second_axis_has_a_title_and_a_range_of_its_own() {
+    let line = mixed("column", "kind = \"line\", axis = \"secondary\"");
+    let arguments = |axis: &str| format!("{line}, axis = {{ secondary = {{ {axis} }} }}");
+    let titled = arguments("title = \"Share\", minimum = 1, maximum = 3, step = 0.5");
+    let drawn_titled = drawn(&titled);
+    assert_eq!(drawn_titled.warnings, Vec::<String>::new());
+    for text in ["Share", "1.5", "3", "70"] {
+        assert!(
+            drawn_titled.texts.contains(&text.to_owned()),
+            "{:?}",
+            drawn_titled.texts
+        );
+    }
+    let axis = |markup: &str| {
+        let start = markup.rfind("<c:valAx>").unwrap();
+        markup[start..]
+            .split("</c:valAx>")
+            .next()
+            .unwrap()
+            .to_owned()
+    };
+    let titled = axis(&markup(&titled));
+    assert!(
+        titled.contains("<c:max val=\"3\"/><c:min val=\"1\"/>"),
+        "{titled}"
+    );
+    assert!(titled.contains("<c:majorUnit val=\"0.5\"/>") && titled.contains("Share"));
+    // An axis that is hidden keeps its scale, for which it is not deleted.
+    let hidden = arguments("title = \"Share\", visible = false");
+    let texts = drawn(&hidden).texts;
+    assert!(
+        !texts.contains(&"Share".into()) && !texts.contains(&"2.5".into()),
+        "{texts:?}"
+    );
+    let hidden = axis(&markup(&hidden));
+    assert!(hidden.contains("<c:delete val=\"0\"/>"), "{hidden}");
+    assert!(hidden.contains("<c:tickLblPos val=\"none\"/>") && !hidden.contains("Share"));
+    let idle = format!(
+        "{}, axis = {{ secondary = {{ title = \"Share\" }} }}",
+        mixed("column", "")
+    );
+    let warnings = drawn(&idle).warnings;
+    assert!(
+        warnings.len() == 1 && warnings[0].contains("axis.secondary has no effect"),
+        "{warnings:?}"
+    );
+}
+
+#[test]
+fn a_scatter_chart_may_state_the_range_of_its_horizontal_axis() {
+    let arguments = |axis: &str| {
+        format!(
+            "kind = \"scatter\", legend = false, axis = {{ category = {{ {axis} }} }}, {POINTS}"
+        )
+    };
+    let stated = arguments("minimum = 15, maximum = 45, step = 10");
+    let whole = drawn(&arguments("minimum = 0"));
+    let part = drawn(&stated);
+    assert!(
+        part.texts.contains(&"35".into()) && !part.texts.contains(&"50".into()),
+        "{:?}",
+        part.texts
+    );
+    // The points at 10 and at 50 lie beyond the range.
+    assert_eq!((whole.paths.len(), part.paths.len()), (4, 2));
+    let markup = markup(&stated);
+    let axis = markup.split("<c:valAx>").nth(1).unwrap();
+    assert!(
+        axis.contains("<c:max val=\"45\"/><c:min val=\"15\"/>"),
+        "{axis}"
+    );
+    assert!(axis.contains("<c:majorUnit val=\"10\"/>"), "{axis}");
+    let refusal = |axis: &str| {
+        let source = format!("#chart({})", arguments(axis));
+        mote::compile(&source).unwrap_err().message
+    };
+    assert_eq!(
+        refusal("minimum = \"low\""),
+        "axis.category.minimum must be a finite number"
+    );
+    assert_eq!(
+        refusal("minimum = 3, maximum = 2"),
+        "axis.category.minimum must be less than axis.category.maximum"
+    );
+}
+
+#[test]
+fn a_series_of_a_scatter_chart_may_join_its_points() {
+    let arguments = |axis: &str| {
+        format!(
+            "kind = \"scatter\", legend = false, {axis} data = {{ series = {{ {{ x = {{ 1, 5 }}, values = {{ 1, 3 }} }}, {{ kind = \"line\", x = {{ 0, 10 }}, values = {{ 0, 10 }} }} }} }}"
+        )
+    };
+    let whole = drawn(&arguments(""));
+    assert_eq!(whole.lines().len(), 1);
+    assert_eq!(whole.warnings, Vec::<String>::new());
+    // The line ends where it leaves the ranges, here at 2 along the one and 6 up the other.
+    let part = drawn(&arguments(
+        "axis = { category = { minimum = 2, maximum = 8 }, value = { minimum = 0, maximum = 6 } },",
+    ));
+    let resolver = FileAssetResolver::new(".").unwrap();
+    let document = chart(&arguments(
+        "axis = { category = { minimum = 2, maximum = 8 }, value = { minimum = 0, maximum = 6 } },",
+    ));
+    let plan = render::plan(&document, &resolver, None).unwrap().output;
+    let gridlines = plan.pages[0]
+        .operations
+        .iter()
+        .filter_map(|operation| match operation {
+            PageOperation::Rule(rule) => Some([rule.start, rule.end]),
+            _ => None,
+        });
+    let points: Vec<_> = gridlines.flatten().collect();
+    let extreme = |axis: usize, sign: f64| {
+        let along = points.iter().map(|point| sign * point[axis]);
+        sign * along.fold(f64::NEG_INFINITY, f64::max)
+    };
+    let (left, right) = (extreme(0, -1.0), extreme(0, 1.0));
+    let (top, bottom) = (extreme(1, -1.0), extreme(1, 1.0));
+    let [line] = &part.lines()[..] else {
+        panic!("{:?}", part.lines())
+    };
+    let expected = [
+        [left, bottom - (bottom - top) / 3.0],
+        [left + (right - left) * 2.0 / 3.0, top],
+    ];
+    assert_eq!(line.len(), 2, "{line:?}");
+    for (point, expected) in line.iter().zip(expected) {
+        assert!(
+            (point[0] - expected[0]).hypot(point[1] - expected[1]) < 1.0,
+            "{line:?} {expected:?}"
+        );
+    }
+    let markup = markup(&arguments(""));
+    let mut series = markup.split("<c:ser>").skip(1);
+    assert!(
+        series
+            .next()
+            .unwrap()
+            .contains("<c:spPr><a:ln><a:noFill/></a:ln></c:spPr>")
+    );
+    assert!(
+        series
+            .next()
+            .unwrap()
+            .contains("<c:spPr><a:ln w=\"25400\"><a:solidFill>")
+    );
+}
+
+#[test]
 fn a_line_is_not_measured_by_shares() {
     let document = chart(&mixed("percent_stacked_column", "kind = \"line\""));
     let error = mote::docx::emit(&document).unwrap_err();

@@ -59,6 +59,35 @@ impl ChartMeasurement<'_, '_> {
     }
 }
 
+/// The parts of a line that lie within the plot, where a stated range may exclude some.
+fn within(line: Vec<[f64; 2]>, plot: Rectangle, clips: [bool; 2]) -> Vec<Vec<[f64; 2]>> {
+    let mut parts = vec![line];
+    let bounds = [
+        [plot.left, plot.left + plot.width],
+        [plot.top, plot.top + plot.height],
+    ];
+    for axis in [0, 1] {
+        if !clips[axis] {
+            continue;
+        }
+        let [first, last] = bounds[axis];
+        // The levels between which a line is clipped are those of its second coordinate.
+        let turned = |part: Vec<[f64; 2]>| -> Vec<[f64; 2]> {
+            if axis == 0 {
+                part.into_iter().map(|[x, y]| [y, x]).collect()
+            } else {
+                part
+            }
+        };
+        parts = parts
+            .into_iter()
+            .flat_map(|part| super::clipping::clip_line(&turned(part), first, last))
+            .map(turned)
+            .collect();
+    }
+    parts
+}
+
 impl ChartPlanner<'_, '_> {
     pub(super) fn scatter_chart(
         &mut self,
@@ -111,14 +140,22 @@ impl ChartPlanner<'_, '_> {
         let mut labels = Vec::new();
         for (series_index, series) in chart.series.iter().enumerate() {
             let color = chart.color(series_index).to_owned();
-            for (index, (&place, &value)) in series.places.iter().zip(&series.values).enumerate() {
-                if !values.shows(value, value) {
+            let up = |value: f64| plot.top + plot.height * (1.0 - values.ratio(value));
+            let points = series.places.iter().zip(&series.values);
+            if series.is_line {
+                let points: Vec<_> = points
+                    .clone()
+                    .map(|(&place, &value)| [across(place), up(value)])
+                    .collect();
+                for part in within(points, plot, [places.clips, values.clips]) {
+                    self.path(part, false, None, Some((&color, 2.0)));
+                }
+            }
+            for (index, (&place, &value)) in points.enumerate() {
+                if !values.shows(value, value) || !places.shows(place, place) {
                     continue;
                 }
-                let point = [
-                    across(place),
-                    plot.top + plot.height * (1.0 - values.ratio(value)),
-                ];
+                let point = [across(place), up(value)];
                 self.ellipse(point, [5.0, 5.0], 24, &color);
                 if chart.data_labels.enabled {
                     labels.push((point, super::bars::label(chart, series_index, index)));

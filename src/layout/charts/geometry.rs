@@ -66,8 +66,10 @@ impl ChartMeasurement<'_, '_> {
         };
         let mut layout = resolve(bounds, chart, category_width, legend_width, value_extra);
         let secondary = chart.of_axis(true);
-        if !secondary.series.is_empty() {
-            let reserve = value_reserve(chart, self.value_label_extra(&secondary, true)?);
+        if !secondary.series.is_empty() && chart.secondary_visible {
+            let extra = self.value_label_extra(&secondary, true)?;
+            let reserve = value_reserve(chart, extra)
+                + side_title(&chart.secondary_title, &chart.secondary_title_style);
             layout.plot.width = (layout.plot.width - reserve + RIGHT_MARGIN).max(1.0);
         }
         self.arrange_categories(chart, &mut layout)?;
@@ -84,8 +86,8 @@ impl ChartMeasurement<'_, '_> {
             .text_width(&axis_label(scale.minimum, unit, percent), chart.label_size)?
             .max(self.text_width(&axis_label(scale.maximum, unit, percent), chart.label_size)?);
         // The ticks of a stated range or step may have more digits than its ends.
-        if chart.value_minimum.is_some()
-            || chart.value_step.is_some()
+        if chart.value_range.minimum.is_some()
+            || chart.value_range.step.is_some()
             || chart.is_scatter()
             || is_secondary
         {
@@ -176,15 +178,7 @@ fn resolve(
     } else {
         (
             value_reserve(chart, value_extra)
-                + if chart.value_title.is_empty() {
-                    0.0
-                } else {
-                    title_distance(
-                        29.5,
-                        AXIS_TITLE_RESERVE,
-                        chart.value_title_style.axis_title_size(),
-                    )
-                },
+                + side_title(&chart.value_title, &chart.value_title_style),
             RIGHT_MARGIN,
             25.5 * label_scale
                 + if chart.category_title.is_empty() {
@@ -292,7 +286,7 @@ fn resolve(
     }
 }
 
-use crate::charts::{MEASURED_TITLE_SIZE as TITLE_SIZE, title_distance};
+use crate::charts::{MEASURED_TITLE_SIZE as TITLE_SIZE, TitleStyle, title_distance};
 /// The points of space that a chart title and an axis title give up for each
 /// point of size below 18.
 const CHART_TITLE_RESERVE: f64 = 1.31;
@@ -302,6 +296,14 @@ const BOTTOM_TITLE_RESERVE: f64 = 1.21;
 /// The points by which the middle of a chart title rises for each point of size
 /// below 18.
 const CHART_TITLE_MIDDLE: f64 = 0.665;
+/// The space that a turned title takes between the edge of the chart and the labels.
+fn side_title(title: &str, style: &TitleStyle) -> f64 {
+    if title.is_empty() {
+        0.0
+    } else {
+        title_distance(29.5, AXIS_TITLE_RESERVE, style.axis_title_size())
+    }
+}
 /// The space between the edge of the chart and a plot whose value labels stand between.
 fn value_reserve(chart: &Chart, extra: f64) -> f64 {
     26.5 * chart.label_scale() + chart.small_label_shift(5.5) + extra

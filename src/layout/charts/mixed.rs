@@ -22,7 +22,10 @@ impl ChartPlanner<'_, '_> {
             }
             let scale = Scale::for_chart(&measured, plot.width, plot.height, false).validate()?;
             if is_secondary {
-                self.secondary_labels(&measured, plot, scale)?;
+                if chart.secondary_visible {
+                    self.secondary_labels(&measured, plot, scale)?;
+                    self.side_title(chart, layout, true)?;
+                }
             } else {
                 foreground = self.axes(&measured, layout, scale, false)?;
             }

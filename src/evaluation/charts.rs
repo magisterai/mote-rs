@@ -267,7 +267,7 @@ fn axis(value: Value, span: Span) -> Result<Value, Diagnostic> {
     let Value::Object(mut fields) = value else {
         return Ok(value);
     };
-    for name in ["category", "value"] {
+    for name in ["category", "value", "secondary"] {
         if let Some(Value::Object(axis)) = fields.get_mut(name)
             && let Some(visible) = axis.remove("visible")
         {
@@ -284,22 +284,31 @@ fn axis(value: Value, span: Span) -> Result<Value, Diagnostic> {
             );
         }
     }
-    let Some(Value::Object(mut value_axis)) = fields.remove("value") else {
-        return Ok(Value::Object(fields));
+    for name in ["category", "value", "secondary"] {
+        if let Some(Value::Object(axis)) = fields.get_mut(name) {
+            range(axis, span, &format!("axis.{name}"))?;
+        }
+    }
+    Ok(Value::Object(fields))
+}
+
+/// The ends of an axis and its step, each a number or a string that is one.
+fn range(axis: &mut Properties, span: Span, path: &str) -> Result<(), Diagnostic> {
+    let number = |value: Value| {
+        match value {
+            Value::Number(number) => Some(number),
+            Value::String(text) => text.trim().parse::<f64>().ok(),
+            _ => None,
+        }
+        .filter(|number| number.is_finite())
     };
     let mut bounds = [None, None];
     for (bound, name) in bounds.iter_mut().zip(["minimum", "maximum"]) {
-        if let Some(value) = value_axis.remove(name) {
-            let number = match value {
-                Value::Number(number) => Some(number),
-                Value::String(text) => text.trim().parse::<f64>().ok(),
-                _ => None,
-            }
-            .filter(|number| number.is_finite())
-            .ok_or_else(|| {
-                Diagnostic::new(span, format!("axis.value.{name} must be a finite number"))
+        if let Some(value) = axis.remove(name) {
+            let number = number(value).ok_or_else(|| {
+                Diagnostic::new(span, format!("{path}.{name} must be a finite number"))
             })?;
-            value_axis.insert(name.into(), Value::Number(number));
+            axis.insert(name.into(), Value::Number(number));
             *bound = Some(number);
         }
     }
@@ -308,27 +317,27 @@ fn axis(value: Value, span: Span) -> Result<Value, Diagnostic> {
     {
         return Err(Diagnostic::new(
             span,
-            "axis.value.minimum must be less than axis.value.maximum",
+            format!("{path}.minimum must be less than {path}.maximum"),
         ));
     }
-    if let Some(value) = value_axis.remove("step") {
-        let step = match value {
-            Value::Number(number) => Some(number),
-            Value::String(text) => text.trim().parse::<f64>().ok(),
-            _ => None,
-        }
-        .filter(|number| number.is_finite() && *number > 0.0)
-        .ok_or_else(|| Diagnostic::new(span, "axis.value.step must be a positive finite number"))?;
+    if let Some(value) = axis.remove("step") {
+        let step = number(value).filter(|step| *step > 0.0).ok_or_else(|| {
+            Diagnostic::new(
+                span,
+                format!("{path}.step must be a positive finite number"),
+            )
+        })?;
         if let [Some(minimum), Some(maximum)] = bounds
             && (maximum - minimum) / step > crate::charts::MAXIMUM_VALUE_INTERVALS + 1e-9
         {
             return Err(Diagnostic::new(
                 span,
-                "axis.value.step must divide the range from axis.value.minimum to axis.value.maximum into no more than 100 intervals",
+                format!(
+                    "{path}.step must divide the range from {path}.minimum to {path}.maximum into no more than 100 intervals"
+                ),
             ));
         }
-        value_axis.insert("step".into(), Value::Number(step));
+        axis.insert("step".into(), Value::Number(step));
     }
-    fields.insert("value".into(), Value::Object(value_axis));
-    Ok(Value::Object(fields))
+    Ok(())
 }

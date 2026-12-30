@@ -1,4 +1,4 @@
-use crate::charts::Chart;
+use crate::charts::{Chart, Range};
 
 #[derive(Clone, Copy)]
 pub(super) struct Scale {
@@ -69,14 +69,7 @@ impl Scale {
     pub fn for_chart(chart: &Chart, width: f64, height: f64, horizontal: bool) -> Self {
         let length = if horizontal { width } else { height };
         let automatic = Self::automatic_for_chart(chart, length, horizontal);
-        if (chart.value_minimum.is_none()
-            && chart.value_maximum.is_none()
-            && chart.value_step.is_none())
-            || automatic.validate().is_err()
-        {
-            return automatic;
-        }
-        automatic.with_stated_range(chart, parts(chart, length, horizontal))
+        automatic.with_stated_range(chart.value_range, parts(chart, length, horizontal))
     }
     /// The scale of the horizontal axis of a scatter chart, whose steps are no finer
     /// than the least one.
@@ -87,14 +80,22 @@ impl Scale {
         // of 14, before the ends are moved outward.
         let room = (34.6 + 5.4 * (chart.label_size - 9.0)).max(3.8 * chart.label_size);
         let parts = (width / room).clamp(1.0, 10.0);
-        padded_scale(bottom, top, parts.min((top - bottom) / least_step))
+        let coarse = |span: f64| parts.min(span / least_step);
+        let automatic = padded_scale(bottom, top, coarse(top - bottom));
+        let range = chart.place_range;
+        let span =
+            range.maximum.unwrap_or(automatic.maximum) - range.minimum.unwrap_or(automatic.minimum);
+        automatic.with_stated_range(range, coarse(span))
     }
     /// A stated bound replaces the automatic one, and the step follows from the
     /// resulting range by the automatic rule. An unstated bound keeps its
     /// automatic value, moved outward to a whole number of steps; if the stated
     /// bound lies beyond that value, the automatic span is kept instead.
-    fn with_stated_range(self, chart: &Chart, parts: f64) -> Self {
-        let (stated_minimum, stated_maximum) = (chart.value_minimum, chart.value_maximum);
+    fn with_stated_range(self, range: Range, parts: f64) -> Self {
+        if !range.is_stated() || self.validate().is_err() {
+            return self;
+        }
+        let (stated_minimum, stated_maximum) = (range.minimum, range.maximum);
         let span = self.maximum - self.minimum;
         let minimum = stated_minimum.unwrap_or_else(|| {
             let maximum = stated_maximum.unwrap_or(self.maximum);
@@ -109,8 +110,8 @@ impl Scale {
         } else {
             minimum + span
         });
-        let step = chart
-            .value_step
+        let step = range
+            .step
             .unwrap_or_else(|| step_at_least((maximum - minimum) / parts));
         Self {
             minimum: if stated_minimum.is_some() {
@@ -185,7 +186,7 @@ impl Scale {
         if (self.maximum - self.minimum) / self.step > crate::charts::MAXIMUM_VALUE_INTERVALS + 1e-9
         {
             return Err(super::LayoutError::InvalidGeometry(
-                "chart axis.value.step divides the value range into more than 100 intervals",
+                "the step of a chart axis divides its range into more than 100 intervals",
             ));
         }
         Ok(self)

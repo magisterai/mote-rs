@@ -50,8 +50,10 @@ stand outside. Its axes have no titles.
 A `scatter` chart draws points that have a place along each of two value axes. A series
 has the array `x` beside its `values`, one place for each value; without it the points
 stand at 1, 2 and so on. Points for which one of the two is missing are not drawn.
-The chart has no categories: `axis.category` names or hides its horizontal axis, whose
-range is always automatic. Its gridlines run from both axes, and where an automatic range
+The chart has no categories: `axis.category` names or hides its horizontal axis, and
+states its `minimum`, `maximum` and `step` under the rules of the value axis. A point beyond
+either range is not drawn. A series with `kind = "line"` has its points joined by straight
+lines in their order. Its gridlines run from both axes, and where an automatic range
 leaves out zero it extends a twentieth of the span beyond the data on both sides. A data
 label stands to the right of its point unless its position is another of `left`, `top`,
 `bottom` and `center`.
@@ -62,11 +64,19 @@ label stands to the right of its point unless its position is another of `left`,
 }}, axis = {category = {title = "Height"}, value = {title = "Weight"}})
 ```
 
+```mote
+#chart(kind = "scatter", data = {series = {
+  {name = "Measured", x = {1, 2.5, 4}, values = {3, 5, 4}},
+  {name = "Trend", kind = "line", x = {1, 4}, values = {3, 5}}
+}}, axis = {category = {minimum = 0, maximum = 5, step = 1}})
+```
+
 A series of a column, line or area chart, stacked or not, may state `kind = "line"`,
 which draws it as a line over the others, and `axis = "secondary"`, which measures it by
 a second value axis at the right of the plot. The lines do not take part in the stacking
-of the others. The range of the second axis is automatic, and the arguments of
-`axis.value` belong to the first; where every series is on the second axis, the chart
+of the others. The arguments of `axis.value` belong to the first axis, and `axis.secondary`
+takes the same ones for the second: `title`, `minimum`, `maximum`, `step` and `visible`. A
+second axis that is not visible still measures its series; where every series is on the second axis, the chart
 has that axis alone at its usual place. The first axis of a percentage-stacked chart
 measures shares, so that a line there without the second axis is an error of output.
 
@@ -75,6 +85,14 @@ measures shares, so that a line there without the second axis is an error of out
   {name = "Sales", values = {30, 52}},
   {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
 }})
+```
+
+```mote
+#chart(kind = "column", data = {categories = {"North", "South"}, series = {
+  {name = "Sales", values = {30, 52}},
+  {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
+}}, axis = {value = {title = "Tonnes"},
+            secondary = {title = "Percent", minimum = 0, maximum = 20, step = 5}})
 ```
 
 An omitted kind remains absent in the evaluated model and selects `column` when
@@ -144,7 +162,7 @@ by 3.5 inches.
 
 `colors` accepts an array of colors or a property table of colors. Every member
 is normalized, including additional property-table keys. `axis` accepts a property
-table and retains its contents unchanged, apart from `visible` and the range of the value axis
+table and retains its contents unchanged, apart from `visible` and the ranges
 defined below. `style` accepts a string and is retained;
 its presence does not establish a formatting effect. Arrays choose colors in
 order. Property tables use consecutive `series1`, `series2`, and so on, stopping
@@ -305,8 +323,8 @@ lines.
 As with other content directives, named arguments are type-checked before
 `properties` overrides are merged. The resulting designated formatting fields
 are then normalized. `data` must be supplied as a named argument even when a
-`properties` table also contains it. Data contents, and axis contents other than `visible` and the range of
-the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.
+`properties` table also contains it. Data contents, and axis contents other than `visible` and the ranges
+of the axes, remain unchanged by normalization. An override can therefore retain values that output cannot use.
 
 With Lua enabled, `document.chart` constructs the same element from a property
 table. It accepts no body arguments. Its data can use previously loaded JSON

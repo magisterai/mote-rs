@@ -63,7 +63,7 @@ pub(crate) fn warnings(
             ][..],
         ),
         ("plot_area", &["background", "fill", "color", "border"][..]),
-        ("axis", &["category", "value"][..]),
+        ("axis", &["category", "value", "secondary"][..]),
         ("text", &["size"][..]),
     ] {
         if let Some(properties) = crate::properties::object(attributes, name) {
@@ -81,11 +81,12 @@ pub(crate) fn warnings(
         );
     }
     if let Some(axis) = crate::properties::object(attributes, "axis") {
-        for name in ["category", "value"] {
+        let kind = crate::properties::text(attributes, "kind");
+        for name in ["category", "value", "secondary"] {
             if let Some(properties) = crate::properties::object(axis, name) {
                 unknown(
                     properties,
-                    if name == "value" {
+                    if name != "category" || kind == "scatter" {
                         &["title", "name", "visible", "minimum", "maximum", "step"]
                     } else {
                         &["title", "name", "visible"]
@@ -95,7 +96,11 @@ pub(crate) fn warnings(
                 );
             }
         }
-        let kind = crate::properties::text(attributes, "kind");
+        if axis.contains_key("secondary") && !super::mixed::has_two_axes(attributes) {
+            warnings.insert(format!(
+                "{path}.axis.secondary has no effect unless some series of a column, line or area chart, and not all, have axis = \"secondary\""
+            ));
+        }
         if kind.contains("percent_stacked") || matches!(kind.as_str(), "pie" | "doughnut") {
             for name in ["minimum", "maximum", "step"] {
                 if crate::properties::object(axis, "value")

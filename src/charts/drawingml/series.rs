@@ -25,9 +25,9 @@ pub(super) fn write(
     );
     match kind {
         Kind::Bar | Kind::Area => output.push_str(&format!(r#"<c:spPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>"#)),
-        Kind::Line | Kind::Radar => output.push_str(&format!(r#"<c:spPr><a:ln w="25400"><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:ln></c:spPr>"#)),
-        // The points alone are shown.
-        Kind::Scatter => output.push_str("<c:spPr><a:ln><a:noFill/></a:ln></c:spPr>"),
+        // The points alone are shown unless a line joins them.
+        Kind::Scatter if !series.is_line => output.push_str("<c:spPr><a:ln><a:noFill/></a:ln></c:spPr>"),
+        Kind::Line | Kind::Radar | Kind::Scatter => output.push_str(&format!(r#"<c:spPr><a:ln w="25400"><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:ln></c:spPr>"#)),
         Kind::Pie => {},
     }
     if kind == Kind::Bar {

@@ -10,6 +10,22 @@ pub(super) fn may_mix(kind: &str) -> bool {
     kind.contains("column") || kind.contains("area") || kind.contains("line")
 }
 
+/// Whether two value axes measure the series of a chart.
+pub(super) fn has_two_axes(attributes: &Properties) -> bool {
+    let kind = text(attributes, "kind");
+    let Some(Value::Array(series)) = object(attributes, "data").and_then(|data| data.get("series"))
+    else {
+        return false;
+    };
+    let is_secondary = |series: &Value| match series {
+        Value::Object(fields) => text(fields, "axis") == "secondary",
+        _ => false,
+    };
+    (kind.is_empty() || may_mix(&kind))
+        && series.iter().any(is_secondary)
+        && !series.iter().all(is_secondary)
+}
+
 /// The kinds and the axes that series state without effect.
 pub(crate) fn warnings(attributes: &Properties, path: &str) -> Vec<String> {
     let kind = text(attributes, "kind");
@@ -29,7 +45,8 @@ pub(crate) fn warnings(attributes: &Properties, path: &str) -> Vec<String> {
                 continue;
             }
             let path = format!("{path}.data.series entry {} {name}", index + 1);
-            if !may_mix(kind) {
+            let is_joined = kind == "scatter" && name == "kind";
+            if !may_mix(kind) && !is_joined {
                 warnings.push(format!("{path} has no effect on {kind} charts"));
             } else if stated != known {
                 warnings.push(format!("{path} has no effect unless it is {known:?}"));
@@ -41,9 +58,11 @@ pub(crate) fn warnings(attributes: &Properties, path: &str) -> Vec<String> {
 
 impl Chart {
     pub fn is_mixed(&self) -> bool {
-        self.series
-            .iter()
-            .any(|series| series.is_line || series.is_secondary)
+        !self.is_scatter()
+            && self
+                .series
+                .iter()
+                .any(|series| series.is_line || series.is_secondary)
     }
 
     /// Leaves out what the kind of the chart does not know. A chart measures by its
@@ -51,9 +70,9 @@ impl Chart {
     pub(super) fn settle_mixture(&mut self) -> Result<(), Error> {
         let mixes = may_mix(&self.kind);
         let all_secondary = self.series.iter().all(|series| series.is_secondary);
-        let is_line = self.is_line();
+        let (is_line, is_scatter) = (self.is_line(), self.is_scatter());
         for series in &mut self.series {
-            series.is_line &= mixes && !is_line;
+            series.is_line &= mixes && !is_line || is_scatter;
             series.is_secondary &= mixes && !all_secondary;
         }
         let measured = |series: &super::Series| series.is_line && !series.is_secondary;
@@ -90,9 +109,9 @@ impl Chart {
             series.is_secondary = false;
         }
         if secondary {
-            (part.value_minimum, part.value_maximum, part.value_step) = (None, None, None);
+            part.value_range = self.secondary_range;
         }
-        if part.series.iter().all(|series| series.is_line) {
+        if !self.is_scatter() && part.series.iter().all(|series| series.is_line) {
             part.into_lines()
         } else {
             part

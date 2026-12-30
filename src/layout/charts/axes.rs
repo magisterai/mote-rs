@@ -259,26 +259,7 @@ impl ChartPlanner<'_, '_> {
                 category_style.axis_title_size(),
                 0.0,
             )?;
-            self.title(
-                Rectangle::new(
-                    layout.chart.left
-                        + title_distance(23.25, AXIS_TITLE_MIDDLE, value_style.axis_title_size())
-                        + if chart.legend.enabled && super::legend::position(chart) == "left" {
-                            layout.legend.width + 6.0
-                        } else {
-                            0.0
-                        }
-                        - plot.height / 2.0,
-                    plot.top + plot.height / 2.0 - 14.0 * value_scale
-                        + rotated_title_drop(value_style.axis_title_size()),
-                    plot.height,
-                    28.0 * value_scale,
-                ),
-                &chart.value_title,
-                value_style,
-                value_style.axis_title_size(),
-                -90.0,
-            )?;
+            self.side_title(chart, layout, false)?;
         }
         let (background, foreground) = std::mem::take(&mut self.page.operations)
             .into_iter()
@@ -293,6 +274,47 @@ impl ChartPlanner<'_, '_> {
             });
         self.page.operations = background;
         Ok(foreground)
+    }
+    /// The title of an upright value axis, turned along the edge of the chart at the left, or
+    /// at the right for the second axis.
+    pub(super) fn side_title(
+        &mut self,
+        chart: &Chart,
+        layout: &ChartLayout,
+        is_secondary: bool,
+    ) -> Result<(), LayoutError> {
+        let (title, style, side) = if is_secondary {
+            (
+                &chart.secondary_title,
+                &chart.secondary_title_style,
+                "right",
+            )
+        } else {
+            (&chart.value_title, &chart.value_title_style, "left")
+        };
+        let plot = layout.plot;
+        let (size, title_scale) = (style.axis_title_size(), style.axis_title_scale());
+        let mut inset = title_distance(23.25, AXIS_TITLE_MIDDLE, size);
+        if chart.legend.enabled && super::legend::position(chart) == side {
+            inset += layout.legend.width + 6.0;
+        }
+        let middle = if is_secondary {
+            layout.chart.left + layout.chart.width - inset
+        } else {
+            layout.chart.left + inset
+        };
+        self.title(
+            Rectangle::new(
+                middle - plot.height / 2.0,
+                plot.top + plot.height / 2.0 - 14.0 * title_scale + rotated_title_drop(size),
+                plot.height,
+                28.0 * title_scale,
+            ),
+            title,
+            style,
+            size,
+            -90.0,
+        )
     }
 }
 

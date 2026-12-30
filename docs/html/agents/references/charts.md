@@ -45,6 +45,9 @@ has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3,
 A series of a column, line or area chart may state `kind = "line"`, to run as a line
 over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
 `{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
+The `axis.secondary` table gives that axis its `title`, `minimum`, `maximum`, `step` and
+`visible`. In a `scatter` chart, `kind = "line"` joins the points of a series, and
+`axis.category` takes a `minimum`, a `maximum` and a `step`.
 
 ## Size
 

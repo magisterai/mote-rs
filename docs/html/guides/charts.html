@@ -113,11 +113,13 @@ its first series.</p>
 and <code>percent</code>, with a <code>position</code>.</li>
 <li><code>axis.value</code> takes <code>minimum</code>, <code>maximum</code> and <code>step</code>; without them the range
 follows Office's automatic rules.</li>
+<li><code>axis.secondary</code> takes the same for a second axis at the right, by which the
+series with <code>axis = "secondary"</code> are measured.</li>
 <li><code>text.size</code> sets the size of the axis labels, the legend and the data labels.</li>
 </ul>
 <div class="callout callout-note"><div class="callout-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div><div class="callout-body"><p class="callout-title">Note</p>
-<p>Scatter, bubble, radar, stock, combination and three-dimensional charts are
-not available, nor are secondary axes and trendlines.</p>
+<p>Bubble, stock and three-dimensional charts are not available, nor are
+trendlines.</p>
 </div></div>
 <h2 id="a-gallery-of-kinds">A gallery of kinds<a class="anchor" href="#a-gallery-of-kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#let</span>(<span class="token-property">data</span> = { <span class="token-property">categories</span> = { <span class="token-string">&quot;Q1&quot;</span>, <span class="token-string">&quot;Q2&quot;</span>, <span class="token-string">&quot;Q3&quot;</span>, <span class="token-string">&quot;Q4&quot;</span> }, <span class="token-property">series</span> = {
@@ -271,11 +273,13 @@ its first series.
   and `percent`, with a `position`.
 - `axis.value` takes `minimum`, `maximum` and `step`; without them the range
   follows Office's automatic rules.
+- `axis.secondary` takes the same for a second axis at the right, by which the
+  series with `axis = "secondary"` are measured.
 - `text.size` sets the size of the axis labels, the legend and the data labels.
 
 > [!NOTE]
-> Scatter, bubble, radar, stock, combination and three-dimensional charts are
-> not available, nor are secondary axes and trendlines.
+> Bubble, stock and three-dimensional charts are not available, nor are
+> trendlines.
 
 ## A gallery of kinds
 

@@ -82,25 +82,37 @@ stand outside. Its axes have no titles.</p>
 <p>A <code>scatter</code> chart draws points that have a place along each of two value axes. A series
 has the array <code>x</code> beside its <code>values</code>, one place for each value; without it the points
 stand at 1, 2 and so on. Points for which one of the two is missing are not drawn.
-The chart has no categories: <code>axis.category</code> names or hides its horizontal axis, whose
-range is always automatic. Its gridlines run from both axes, and where an automatic range
+The chart has no categories: <code>axis.category</code> names or hides its horizontal axis, and
+states its <code>minimum</code>, <code>maximum</code> and <code>step</code> under the rules of the value axis. A point beyond
+either range is not drawn. A series with <code>kind = "line"</code> has its points joined by straight
+lines in their order. Its gridlines run from both axes, and where an automatic range
 leaves out zero it extends a twentieth of the span beyond the data on both sides. A data
 label stands to the right of its point unless its position is another of <code>left</code>, <code>top</code>,
 <code>bottom</code> and <code>center</code>.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;scatter&quot;</span>, <span class="token-property">data</span> = {<span class="token-property">series</span> = {
   {name = &quot;Sample&quot;, x = {152, 160, 171, 183}, values = {52, 61, 70, 83}}
 }}, axis = {category = {title = &quot;Height&quot;}, value = {title = &quot;Weight&quot;}})</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;scatter&quot;</span>, <span class="token-property">data</span> = {<span class="token-property">series</span> = {
+  {name = &quot;Measured&quot;, x = {1, 2.5, 4}, values = {3, 5, 4}},
+  {name = &quot;Trend&quot;, kind = &quot;line&quot;, x = {1, 4}, values = {3, 5}}
+}}, axis = {category = {minimum = 0, maximum = 5, step = 1}})</code></pre></div>
 <p>A series of a column, line or area chart, stacked or not, may state <code>kind = "line"</code>,
 which draws it as a line over the others, and <code>axis = "secondary"</code>, which measures it by
 a second value axis at the right of the plot. The lines do not take part in the stacking
-of the others. The range of the second axis is automatic, and the arguments of
-<code>axis.value</code> belong to the first; where every series is on the second axis, the chart
+of the others. The arguments of <code>axis.value</code> belong to the first axis, and <code>axis.secondary</code>
+takes the same ones for the second: <code>title</code>, <code>minimum</code>, <code>maximum</code>, <code>step</code> and <code>visible</code>. A
+second axis that is not visible still measures its series; where every series is on the second axis, the chart
 has that axis alone at its usual place. The first axis of a percentage-stacked chart
 measures shares, so that a line there without the second axis is an error of output.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data</span> = {<span class="token-property">categories</span> = {<span class="token-string">&quot;North&quot;</span>, <span class="token-string">&quot;South&quot;</span>}, <span class="token-property">series</span> = {
   {name = &quot;Sales&quot;, values = {30, 52}},
   {name = &quot;Share&quot;, kind = &quot;line&quot;, axis = &quot;secondary&quot;, values = {12.5, 14}}
 }})</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#chart</span>(<span class="token-property">kind</span> = <span class="token-string">&quot;column&quot;</span>, <span class="token-property">data</span> = {<span class="token-property">categories</span> = {<span class="token-string">&quot;North&quot;</span>, <span class="token-string">&quot;South&quot;</span>}, <span class="token-property">series</span> = {
+  {name = &quot;Sales&quot;, values = {30, 52}},
+  {name = &quot;Share&quot;, kind = &quot;line&quot;, axis = &quot;secondary&quot;, values = {12.5, 14}}
+}}, axis = {value = {title = &quot;Tonnes&quot;},
+            secondary = {title = &quot;Percent&quot;, minimum = 0, maximum = 20, step = 5}})</code></pre></div>
 <p>An omitted kind remains absent in the evaluated model and selects <code>column</code> when
 resolved for output. Data interpretation is separate from argument normalization.</p>
 <h2 id="resolving-data">Resolving data<a class="anchor" href="#resolving-data" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
@@ -154,7 +166,7 @@ by 3.5 inches.
 <code>background</code> accepts a hex color.</p>
 <p><code>colors</code> accepts an array of colors or a property table of colors. Every member
 is normalized, including additional property-table keys. <code>axis</code> accepts a property
-table and retains its contents unchanged, apart from <code>visible</code> and the range of the value axis
+table and retains its contents unchanged, apart from <code>visible</code> and the ranges
 defined below. <code>style</code> accepts a string and is retained;
 its presence does not establish a formatting effect. Arrays choose colors in
 order. Property tables use consecutive <code>series1</code>, <code>series2</code>, and so on, stopping
@@ -288,8 +300,8 @@ lines.</p>
 <p>As with other content directives, named arguments are type-checked before
 <code>properties</code> overrides are merged. The resulting designated formatting fields
 are then normalized. <code>data</code> must be supplied as a named argument even when a
-<code>properties</code> table also contains it. Data contents, and axis contents other than <code>visible</code> and the range of
-the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.</p>
+<code>properties</code> table also contains it. Data contents, and axis contents other than <code>visible</code> and the ranges
+of the axes, remain unchanged by normalization. An override can therefore retain values that output cannot use.</p>
 <p>With Lua enabled, <code>document.chart</code> constructs the same element from a property
 table. It accepts no body arguments. Its data can use previously loaded JSON
 objects without a second parsing or conversion rule.</p>
@@ -357,8 +369,10 @@ stand outside. Its axes have no titles.
 A `scatter` chart draws points that have a place along each of two value axes. A series
 has the array `x` beside its `values`, one place for each value; without it the points
 stand at 1, 2 and so on. Points for which one of the two is missing are not drawn.
-The chart has no categories: `axis.category` names or hides its horizontal axis, whose
-range is always automatic. Its gridlines run from both axes, and where an automatic range
+The chart has no categories: `axis.category` names or hides its horizontal axis, and
+states its `minimum`, `maximum` and `step` under the rules of the value axis. A point beyond
+either range is not drawn. A series with `kind = "line"` has its points joined by straight
+lines in their order. Its gridlines run from both axes, and where an automatic range
 leaves out zero it extends a twentieth of the span beyond the data on both sides. A data
 label stands to the right of its point unless its position is another of `left`, `top`,
 `bottom` and `center`.
@@ -369,11 +383,19 @@ label stands to the right of its point unless its position is another of `left`,
 }}, axis = {category = {title = "Height"}, value = {title = "Weight"}})
 ```
 
+```mote
+#chart(kind = "scatter", data = {series = {
+  {name = "Measured", x = {1, 2.5, 4}, values = {3, 5, 4}},
+  {name = "Trend", kind = "line", x = {1, 4}, values = {3, 5}}
+}}, axis = {category = {minimum = 0, maximum = 5, step = 1}})
+```
+
 A series of a column, line or area chart, stacked or not, may state `kind = "line"`,
 which draws it as a line over the others, and `axis = "secondary"`, which measures it by
 a second value axis at the right of the plot. The lines do not take part in the stacking
-of the others. The range of the second axis is automatic, and the arguments of
-`axis.value` belong to the first; where every series is on the second axis, the chart
+of the others. The arguments of `axis.value` belong to the first axis, and `axis.secondary`
+takes the same ones for the second: `title`, `minimum`, `maximum`, `step` and `visible`. A
+second axis that is not visible still measures its series; where every series is on the second axis, the chart
 has that axis alone at its usual place. The first axis of a percentage-stacked chart
 measures shares, so that a line there without the second axis is an error of output.
 
@@ -382,6 +404,14 @@ measures shares, so that a line there without the second axis is an error of out
   {name = "Sales", values = {30, 52}},
   {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
 }})
+```
+
+```mote
+#chart(kind = "column", data = {categories = {"North", "South"}, series = {
+  {name = "Sales", values = {30, 52}},
+  {name = "Share", kind = "line", axis = "secondary", values = {12.5, 14}}
+}}, axis = {value = {title = "Tonnes"},
+            secondary = {title = "Percent", minimum = 0, maximum = 20, step = 5}})
 ```
 
 An omitted kind remains absent in the evaluated model and selects `column` when
@@ -451,7 +481,7 @@ by 3.5 inches.
 
 `colors` accepts an array of colors or a property table of colors. Every member
 is normalized, including additional property-table keys. `axis` accepts a property
-table and retains its contents unchanged, apart from `visible` and the range of the value axis
+table and retains its contents unchanged, apart from `visible` and the ranges
 defined below. `style` accepts a string and is retained;
 its presence does not establish a formatting effect. Arrays choose colors in
 order. Property tables use consecutive `series1`, `series2`, and so on, stopping
@@ -612,8 +642,8 @@ lines.
 As with other content directives, named arguments are type-checked before
 `properties` overrides are merged. The resulting designated formatting fields
 are then normalized. `data` must be supplied as a named argument even when a
-`properties` table also contains it. Data contents, and axis contents other than `visible` and the range of
-the value axis, remain unchanged by normalization. An override can therefore retain values that output cannot use.
+`properties` table also contains it. Data contents, and axis contents other than `visible` and the ranges
+of the axes, remain unchanged by normalization. An override can therefore retain values that output cannot use.
 
 With Lua enabled, `document.chart` constructs the same element from a property
 table. It accepts no body arguments. Its data can use previously loaded JSON

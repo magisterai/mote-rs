@@ -1,5 +1,5 @@
 use super::super::{
-    DEFAULT_AXIS_TITLE_SIZE, DEFAULT_LABEL_SIZE, DEFAULT_TITLE_SIZE, RULE_COLOR, RULE_WIDTH,
+    DEFAULT_AXIS_TITLE_SIZE, DEFAULT_LABEL_SIZE, DEFAULT_TITLE_SIZE, RULE_COLOR, RULE_WIDTH, Range,
     TitleStyle,
     appearance::{Border, DataLabels, Gridlines, ShapeProperties},
 };
@@ -156,9 +156,10 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
     let title = axis_title(&chart.category_title, &chart.category_title_style, options)?;
     let hidden = u8::from(!chart.category_visible);
     let position = chart.category_label_position();
+    let (place_ends, place_step) = stated_range(chart.place_range);
     let mut output = if chart.is_scatter() {
         format!(
-            r#"<c:valAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="{hidden}"/><c:axPos val="b"/>{}{title}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:spPr><a:noFill/>{category_line}</c:spPr>{labels}<c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:crossBetween val="midCat"/></c:valAx>"#,
+            r#"<c:valAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/>{place_ends}</c:scaling><c:delete val="{hidden}"/><c:axPos val="b"/>{}{title}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:spPr><a:noFill/>{category_line}</c:spPr>{labels}<c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:crossBetween val="midCat"/>{place_step}</c:valAx>"#,
             gridlines(&chart.gridlines)?
         )
     } else {
@@ -179,25 +180,42 @@ pub(super) fn axes(chart: &Chart, options: &Options) -> Result<String, Error> {
         (false, true) => (false, "none"),
         (is_visible, _) => (!is_visible, value_position),
     };
+    let (range, major_unit) = stated_range(chart.value_range);
+    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{value_position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="{crossing}"/>{major_unit}</c:valAx>"#, u8::from(is_deleted), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
+    Ok(output)
+}
+/// The elements that hold the ends of an axis, and the one that holds its step.
+fn stated_range(range: Range) -> (String, String) {
     // The schema places the maximum before the minimum.
-    let range: String = [("max", chart.value_maximum), ("min", chart.value_minimum)]
+    let ends = [("max", range.maximum), ("min", range.minimum)]
         .into_iter()
         .filter_map(|(name, bound)| bound.map(|bound| format!(r#"<c:{name} val="{bound}"/>"#)))
         .collect();
-    let major_unit = chart
-        .value_step
+    let step = range
+        .step
         .map(|step| format!(r#"<c:majorUnit val="{step}"/>"#))
         .unwrap_or_default();
-    output.push_str(&format!(r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="{}"/><c:axPos val="l"/>{}{}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{value_position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="autoZero"/><c:crossBetween val="{crossing}"/>{major_unit}</c:valAx>"#, u8::from(is_deleted), gridlines(&chart.gridlines)?, axis_title(&chart.value_title, &chart.value_title_style, options)?));
-    Ok(output)
+    (ends, step)
 }
 /// The second value axis at the right, and the categories that belong to it, which are
 /// not shown again.
 pub(super) fn secondary_axes(chart: &Chart, options: &Options) -> Result<String, Error> {
     let [category, value] = options.axes(true);
     let labels = label_text(chart, &options.axis_label_color)?;
+    let (range, major_unit) = stated_range(chart.secondary_range);
+    let title = axis_title(
+        &chart.secondary_title,
+        &chart.secondary_title_style,
+        options,
+    )?;
+    // An axis that were deleted would leave its series to the first one.
+    let position = if chart.secondary_visible {
+        "nextTo"
+    } else {
+        "none"
+    };
     Ok(format!(
-        r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="r"/><c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx><c:catAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>"#
+        r#"<c:valAx><c:axId val="{value}"/><c:scaling><c:orientation val="minMax"/>{range}</c:scaling><c:delete val="0"/><c:axPos val="r"/>{title}<c:numFmt formatCode="General" sourceLinked="1"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="{position}"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{labels}<c:crossAx val="{category}"/><c:crosses val="max"/><c:crossBetween val="between"/>{major_unit}</c:valAx><c:catAx><c:axId val="{category}"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="{value}"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>"#
     ))
 }
 fn gridlines(gridlines: &Gridlines) -> Result<String, Error> {

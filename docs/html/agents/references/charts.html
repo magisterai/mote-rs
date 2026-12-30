@@ -81,7 +81,10 @@ and joins the values of each series. A <code>scatter</code> chart takes no categ
 has its places beside its values: <code>{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }</code>.</p>
 <p>A series of a column, line or area chart may state <code>kind = "line"</code>, to run as a line
 over the columns, and <code>axis = "secondary"</code>, to have a value axis of its own at the right:
-<code>{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }</code>.</p>
+<code>{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }</code>.
+The <code>axis.secondary</code> table gives that axis its <code>title</code>, <code>minimum</code>, <code>maximum</code>, <code>step</code> and
+<code>visible</code>. In a <code>scatter</code> chart, <code>kind = "line"</code> joins the points of a series, and
+<code>axis.category</code> takes a <code>minimum</code>, a <code>maximum</code> and a <code>step</code>.</p>
 <h2 id="size">Size<a class="anchor" href="#size" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The default size is 6 by 3.5 inches. A chart wider than the text column of a
 document is reduced to fit, with its proportions kept. The <code>width</code> and <code>height</code>
@@ -230,6 +233,9 @@ has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3,
 A series of a column, line or area chart may state `kind = "line"`, to run as a line
 over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
 `{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
+The `axis.secondary` table gives that axis its `title`, `minimum`, `maximum`, `step` and
+`visible`. In a `scatter` chart, `kind = "line"` joins the points of a series, and
+`axis.category` takes a `minimum`, a `maximum` and a `step`.
 
 ## Size
 
