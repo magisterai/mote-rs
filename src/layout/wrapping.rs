@@ -526,7 +526,7 @@ fn alignment(
     let Some(stops) = options.tab_stops.as_ref().filter(|_| count > 0) else {
         return Ok(None);
     };
-    let stop = super::placement::stop_after(stops, column);
+    let stop = super::placement::stop_after(stops, options.tab_interval, column);
     if stop.alignment != super::TabAlignment::Right {
         return Ok(None);
     }

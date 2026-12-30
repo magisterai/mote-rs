@@ -23,6 +23,9 @@
 - [x] `default_font`: literal typeface or declared font alias, including script mappings
   and a Latin fallback for a script-only alias.
 - [x] `default_size`: document text size, with unitless values in points.
+- [x] `default_tab`: positive length; the distance between the usual tab stops, half an inch if
+  omitted. DOCX writes `w:defaultTabStop`, and PPTX the `defTabSz` of the master and the
+  presentation ([tests](../../tests/tabs.rs)).
 - [x] `language`: default text language; empty values leave the output language unset.
 - [x] Document defaults remain separate from explicit styles and direct attributes.
   Other `default_*` fields are not automatically supported formatting.

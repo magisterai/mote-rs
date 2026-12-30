@@ -70,9 +70,10 @@ is underlined, #highlight(fill = "#fef08a")[this] highlighted, and
 ## Breaks and tabs
 
 The field `#line_break()` begins a new line within the same paragraph, and
-`#tab()` advances to the next tab stop. The `tabs` argument of a paragraph sets
-the stops, each with a `position`, an `alignment` of `left`, `center`, `right` or
-`decimal`, and an optional `leader` such as `dot`.
+`#tab()` advances to the next tab stop, of which there is one every half inch unless
+`#document(default_tab = inch(1))` states another distance. The `tabs` argument of a
+paragraph sets the stops, each with a `position`, an `alignment` of `left`, `center`,
+`right` or `decimal`, and an optional `leader` such as `dot`.
 
 ```mote
 #paragraph(tabs = { { position = inch(6.5), alignment = "right", leader = "dot" } })[Introduction#tab()1]

@@ -88,6 +88,7 @@ pub fn plan_text(
             narrowed: options.word_exact_baseline,
             tab_stops: options.tab_stops.as_deref(),
             tab_origin: options.tab_origin,
+            tab_interval: options.tab_interval,
         };
         let (x, width, placed) = placement::place(&wrapped.runs, &frame, measurer)?;
         let mut ordinary_size = base_style.measurement.size_points;

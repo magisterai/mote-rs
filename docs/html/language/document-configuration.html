@@ -127,10 +127,11 @@ column layout. An omitted gap selects the half inch of Word. No output supports
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">columns</span> = { <span class="token-property">widths</span> = { cm(<span class="token-number">5</span>), cm(<span class="token-number">10</span>) } })</code></pre></div>
 <p>Column configuration itself introduces no break or section boundary.</p>
 <h2 id="document-text-defaults">Document text defaults<a class="anchor" href="#document-text-defaults" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
-<p><code>default_font</code>, <code>default_size</code>, and <code>language</code> provide inherited text defaults.
+<p><code>default_font</code>, <code>default_size</code>, <code>default_tab</code>, and <code>language</code> provide inherited text defaults.
 They are document-wide, and later declarations replace the same argument. They
 remain in both the authored <code>document</code> object and the <code>defaults</code> object. Unlike
-page geometry, these arguments are retained without value normalization.</p>
+page geometry, these arguments are retained without value normalization, apart from
+<code>default_tab</code>.</p>
 <p><code>default_font</code> is a literal typeface string or a declared font alias, using the
 font rules from <a href="styles-and-fonts.html">Styles and fonts</a>. Omission or an empty
 string selects Helvetica. A declared alias supplies its script mappings; when
@@ -144,11 +145,15 @@ round directly to half-points. Point strings and other typed lengths first round
 to twips, then half-points. Other unit strings are not accepted for DOCX default
 sizes; use the corresponding helper. Invalid values remain inspectable in JSON
 but fail DOCX emission.</p>
+<p><code>default_tab</code> is the distance between the usual tab stops, a positive length. Omission
+selects half an inch. A tab leads to the next stop that its paragraph or its style states,
+and beyond the last of them to the next multiple of this distance from the edge of the
+text.</p>
 <p><code>language</code> is a string language tag for the default text, such as <code>"en-GB"</code>.
 Omission or an empty string leaves it unset. It does not translate text or select
 font files. Language tags are retained rather than validated against a registry.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#font</span>(<span class="token-property">name</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">latin</span> = <span class="token-string">&quot;Aptos&quot;</span>, <span class="token-property">east_asian</span> = <span class="token-string">&quot;Yu Gothic&quot;</span>, <span class="token-property">complex_script</span> = <span class="token-string">&quot;Arial&quot;</span>)
-<span class="token-directive">#document</span>(<span class="token-property">default_font</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">default_size</span> = pt(<span class="token-number">12</span>), <span class="token-property">language</span> = <span class="token-string">&quot;en-GB&quot;</span>)
+<span class="token-directive">#document</span>(<span class="token-property">default_font</span> = <span class="token-string">&quot;body&quot;</span>, <span class="token-property">default_size</span> = pt(<span class="token-number">12</span>), <span class="token-property">default_tab</span> = inch(<span class="token-number">1</span>), <span class="token-property">language</span> = <span class="token-string">&quot;en-GB&quot;</span>)
 
 <span class="token-directive">#paragraph</span>[Default text and <span class="token-directive">#span</span>(<span class="token-property">size</span> = pt(<span class="token-number">14</span>))[a direct size override].]</code></pre></div>
 <p>Defaults are not copied into each content node. Explicit styles and direct
@@ -306,10 +311,11 @@ Column configuration itself introduces no break or section boundary.
 
 ## Document text defaults
 
-`default_font`, `default_size`, and `language` provide inherited text defaults.
+`default_font`, `default_size`, `default_tab`, and `language` provide inherited text defaults.
 They are document-wide, and later declarations replace the same argument. They
 remain in both the authored `document` object and the `defaults` object. Unlike
-page geometry, these arguments are retained without value normalization.
+page geometry, these arguments are retained without value normalization, apart from
+`default_tab`.
 
 `default_font` is a literal typeface string or a declared font alias, using the
 font rules from [Styles and fonts](styles-and-fonts.md). Omission or an empty
@@ -326,13 +332,18 @@ to twips, then half-points. Other unit strings are not accepted for DOCX default
 sizes; use the corresponding helper. Invalid values remain inspectable in JSON
 but fail DOCX emission.
 
+`default_tab` is the distance between the usual tab stops, a positive length. Omission
+selects half an inch. A tab leads to the next stop that its paragraph or its style states,
+and beyond the last of them to the next multiple of this distance from the edge of the
+text.
+
 `language` is a string language tag for the default text, such as `"en-GB"`.
 Omission or an empty string leaves it unset. It does not translate text or select
 font files. Language tags are retained rather than validated against a registry.
 
 ```mote
 #font(name = "body", latin = "Aptos", east_asian = "Yu Gothic", complex_script = "Arial")
-#document(default_font = "body", default_size = pt(12), language = "en-GB")
+#document(default_font = "body", default_size = pt(12), default_tab = inch(1), language = "en-GB")
 
 #paragraph[Default text and #span(size = pt(14))[a direct size override].]
 ```

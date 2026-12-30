@@ -51,8 +51,8 @@ pub(crate) mod styles;
 pub(crate) use dividers::Divider;
 pub use inline::resolve_inline;
 pub(crate) use slide_lines::share_above as slide_share_above;
-pub(crate) use styles::SLIDE_LINE_HEIGHT;
 pub use styles::{BorderSide, LayoutStyleResolver, ParagraphBorders, ParagraphStyle};
+pub(crate) use styles::{SLIDE_LINE_HEIGHT, tab_interval};
 pub(crate) use tables::column_widths as table_column_widths;
 mod painting;
 mod paragraphs;
@@ -309,6 +309,8 @@ pub struct LineOptions {
     pub tab_stops: Option<Vec<TabStop>>,
     /// The left indent: the line frame's offset from the text column.
     pub tab_origin: f64,
+    /// The distance between the tab stops behind the stated ones.
+    pub tab_interval: f64,
     /// Places an exact line's baseline as Word does rather than as PowerPoint does.
     pub word_exact_baseline: bool,
     /// Places a baseline a whole number of points below its line, as PowerPoint does.
@@ -331,6 +333,7 @@ impl Default for LineOptions {
             no_wrap: false,
             tab_stops: None,
             tab_origin: 0.0,
+            tab_interval: styles::TAB_INTERVAL,
             word_exact_baseline: false,
             whole_point_baseline: false,
             mark_font: None,

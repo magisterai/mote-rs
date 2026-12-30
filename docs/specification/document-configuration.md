@@ -135,10 +135,11 @@ Column configuration itself introduces no break or section boundary.
 
 ## Document text defaults
 
-`default_font`, `default_size`, and `language` provide inherited text defaults.
+`default_font`, `default_size`, `default_tab`, and `language` provide inherited text defaults.
 They are document-wide, and later declarations replace the same argument. They
 remain in both the authored `document` object and the `defaults` object. Unlike
-page geometry, these arguments are retained without value normalization.
+page geometry, these arguments are retained without value normalization, apart from
+`default_tab`.
 
 `default_font` is a literal typeface string or a declared font alias, using the
 font rules from [Styles and fonts](styles-and-fonts.md). Omission or an empty
@@ -155,13 +156,18 @@ to twips, then half-points. Other unit strings are not accepted for DOCX default
 sizes; use the corresponding helper. Invalid values remain inspectable in JSON
 but fail DOCX emission.
 
+`default_tab` is the distance between the usual tab stops, a positive length. Omission
+selects half an inch. A tab leads to the next stop that its paragraph or its style states,
+and beyond the last of them to the next multiple of this distance from the edge of the
+text.
+
 `language` is a string language tag for the default text, such as `"en-GB"`.
 Omission or an empty string leaves it unset. It does not translate text or select
 font files. Language tags are retained rather than validated against a registry.
 
 ```mote
 #font(name = "body", latin = "Aptos", east_asian = "Yu Gothic", complex_script = "Arial")
-#document(default_font = "body", default_size = pt(12), language = "en-GB")
+#document(default_font = "body", default_size = pt(12), default_tab = inch(1), language = "en-GB")
 
 #paragraph[Default text and #span(size = pt(14))[a direct size override].]
 ```

@@ -247,7 +247,7 @@
 </p:sldLayoutIdLst>
 <p:txStyles>
 <p:titleStyle>
-<a:lvl1pPr algn="ctr" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl1pPr algn="ctr" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="0"/>
 </a:spcBef>
@@ -263,7 +263,7 @@
 </a:lvl1pPr>
 </p:titleStyle>
 <p:bodyStyle>
-<a:lvl1pPr marL="342900" indent="-342900" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl1pPr marL="342900" indent="-342900" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -278,7 +278,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl1pPr>
-<a:lvl2pPr marL="742950" indent="-285750" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl2pPr marL="742950" indent="-285750" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -293,7 +293,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl2pPr>
-<a:lvl3pPr marL="1143000" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl3pPr marL="1143000" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -308,7 +308,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl3pPr>
-<a:lvl4pPr marL="1600200" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl4pPr marL="1600200" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -323,7 +323,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl4pPr>
-<a:lvl5pPr marL="2057400" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl5pPr marL="2057400" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -338,7 +338,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl5pPr>
-<a:lvl6pPr marL="2514600" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl6pPr marL="2514600" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -353,7 +353,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl6pPr>
-<a:lvl7pPr marL="2971800" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl7pPr marL="2971800" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -368,7 +368,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl7pPr>
-<a:lvl8pPr marL="3429000" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl8pPr marL="3429000" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -383,7 +383,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl8pPr>
-<a:lvl9pPr marL="3886200" indent="-228600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl9pPr marL="3886200" indent="-228600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:spcBef>
 <a:spcPct val="20000"/>
 </a:spcBef>
@@ -403,7 +403,7 @@
 <a:defPPr>
 <a:defRPr lang="en-US"/>
 </a:defPPr>
-<a:lvl1pPr marL="0" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl1pPr marL="0" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -413,7 +413,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl1pPr>
-<a:lvl2pPr marL="457200" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl2pPr marL="457200" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -423,7 +423,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl2pPr>
-<a:lvl3pPr marL="914400" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl3pPr marL="914400" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -433,7 +433,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl3pPr>
-<a:lvl4pPr marL="1371600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl4pPr marL="1371600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -443,7 +443,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl4pPr>
-<a:lvl5pPr marL="1828800" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl5pPr marL="1828800" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -453,7 +453,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl5pPr>
-<a:lvl6pPr marL="2286000" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl6pPr marL="2286000" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -463,7 +463,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl6pPr>
-<a:lvl7pPr marL="2743200" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl7pPr marL="2743200" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -473,7 +473,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl7pPr>
-<a:lvl8pPr marL="3200400" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl8pPr marL="3200400" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>
@@ -483,7 +483,7 @@
 <a:cs typeface="+mn-cs"/>
 </a:defRPr>
 </a:lvl8pPr>
-<a:lvl9pPr marL="3657600" algn="l" defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lvl9pPr marL="3657600" algn="l" defTabSz="{{default_tab}}" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
 <a:defRPr sz="1800" kern="1200">
 <a:solidFill>
 <a:schemeClr val="tx1"/>

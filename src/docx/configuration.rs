@@ -94,7 +94,7 @@ pub(super) fn section_geometry(
 pub(super) fn document_defaults(document: &Document) -> Result<String, Error> {
     check_attributes(
         &document.defaults,
-        &["default_font", "default_size", "language"],
+        &["default_font", "default_size", "default_tab", "language"],
         "document",
     );
     let size = document

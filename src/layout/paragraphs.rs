@@ -127,6 +127,7 @@ pub(super) fn plan_resolved_paragraph(
         },
         tab_stops: Some(style.tab_stops.clone()),
         tab_origin: origin,
+        tab_interval: style.tab_interval,
         word_exact_baseline: style.word_exact_baseline,
         whole_point_baseline: style.whole_point_baseline,
         mark_font: style.mark_font.clone(),

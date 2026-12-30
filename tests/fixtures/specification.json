@@ -5516,87 +5516,9 @@
       ]
     },
     "document-defaults": {
-      "document": {
-        "default_font": "body",
-        "default_size": {
-          "text": "12pt",
-          "unit": "pt",
-          "value": 12.0
-        },
-        "language": "en-GB"
-      },
-      "defaults": {
-        "default_font": "body",
-        "default_size": {
-          "text": "12pt",
-          "unit": "pt",
-          "value": 12.0
-        },
-        "language": "en-GB"
-      },
-      "page": {},
-      "margin": {},
       "columns": {},
-      "fonts": [
-        {
-          "name": "body",
-          "latin": "Aptos",
-          "east_asian": "Yu Gothic",
-          "complex_script": "Arial",
-          "properties": {
-            "complex_script": "Arial",
-            "east_asian": "Yu Gothic",
-            "latin": "Aptos"
-          }
-        }
-      ],
-      "sections": [
-        {
-          "section_properties": {},
-          "page_numbering": {},
-          "page": {},
-          "margin": {},
-          "columns": {},
-          "header_properties": {},
-          "footer_properties": {},
-          "content": [
-            {
-              "kind": "paragraph",
-              "category": "block",
-              "children": [
-                {
-                  "kind": "text",
-                  "text": "Default text and "
-                },
-                {
-                  "kind": "span",
-                  "category": "inline",
-                  "attributes": {
-                    "size": {
-                      "text": "14pt",
-                      "unit": "pt",
-                      "value": 14.0
-                    }
-                  },
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "a direct size override"
-                    }
-                  ]
-                },
-                {
-                  "kind": "text",
-                  "text": "."
-                }
-              ]
-            }
-          ]
-        }
-      ],
       "content": [
         {
-          "kind": "paragraph",
           "category": "block",
           "children": [
             {
@@ -5604,8 +5526,6 @@
               "text": "Default text and "
             },
             {
-              "kind": "span",
-              "category": "inline",
               "attributes": {
                 "size": {
                   "text": "14pt",
@@ -5613,18 +5533,108 @@
                   "value": 14.0
                 }
               },
+              "category": "inline",
               "children": [
                 {
                   "kind": "text",
                   "text": "a direct size override"
                 }
-              ]
+              ],
+              "kind": "span"
             },
             {
               "kind": "text",
               "text": "."
             }
-          ]
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "defaults": {
+        "default_font": "body",
+        "default_size": {
+          "text": "12pt",
+          "unit": "pt",
+          "value": 12.0
+        },
+        "default_tab": {
+          "text": "1in",
+          "unit": "in",
+          "value": 1.0
+        },
+        "language": "en-GB"
+      },
+      "document": {
+        "default_font": "body",
+        "default_size": {
+          "text": "12pt",
+          "unit": "pt",
+          "value": 12.0
+        },
+        "default_tab": {
+          "text": "1in",
+          "unit": "in",
+          "value": 1.0
+        },
+        "language": "en-GB"
+      },
+      "fonts": [
+        {
+          "complex_script": "Arial",
+          "east_asian": "Yu Gothic",
+          "latin": "Aptos",
+          "name": "body",
+          "properties": {
+            "complex_script": "Arial",
+            "east_asian": "Yu Gothic",
+            "latin": "Aptos"
+          }
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Default text and "
+                },
+                {
+                  "attributes": {
+                    "size": {
+                      "text": "14pt",
+                      "unit": "pt",
+                      "value": 14.0
+                    }
+                  },
+                  "category": "inline",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "a direct size override"
+                    }
+                  ],
+                  "kind": "span"
+                },
+                {
+                  "kind": "text",
+                  "text": "."
+                }
+              ],
+              "kind": "paragraph"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
         }
       ]
     },

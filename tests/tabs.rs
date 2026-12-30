@@ -173,3 +173,60 @@ fn the_stops_of_a_style_replace_those_beneath_it() {
     assert!(parts["word/document.xml"].contains(&clear(4000)));
     assert_eq!(cleared("word/document.xml"), 1);
 }
+
+#[test]
+fn the_document_states_the_distance_between_the_usual_stops() {
+    let places = |setting: &str| {
+        let fragments = native_fragments(&format!(
+            "#document({setting})\n#paragraph[A#tab()one#tab()two]\n\n#paragraph(tabs = {{ {{ position = pt(100) }} }})[B#tab()three#tab()four]"
+        ));
+        // The text begins an inch from the edge of the page.
+        ["one", "two", "three", "four"].map(|text| (fragment(&fragments, text).0 - 72.0).round())
+    };
+    assert_eq!(places("body = true"), [36.0, 72.0, 100.0, 144.0]);
+    assert_eq!(places("default_tab = inch(1)"), [72.0, 144.0, 100.0, 144.0]);
+    assert_eq!(places("default_tab = pt(50)"), [50.0, 100.0, 100.0, 150.0]);
+    for (value, message) in [
+        ("0", "default_tab must be positive"),
+        ("inch(-1)", "default_tab"),
+        ("\"wide\"", "default_tab"),
+    ] {
+        let error = compile(&format!("#document(default_tab = {value})")).unwrap_err();
+        assert!(
+            error.message.contains(message),
+            "{value}: {}",
+            error.message
+        );
+    }
+}
+
+#[test]
+fn packages_state_the_distance_between_the_usual_stops() {
+    use std::io::{Cursor, Read};
+    let part = |package: Vec<u8>, name: &str| {
+        let mut archive = zip::ZipArchive::new(Cursor::new(package)).unwrap();
+        let mut text = String::new();
+        archive
+            .by_name(name)
+            .unwrap()
+            .read_to_string(&mut text)
+            .unwrap();
+        text
+    };
+    for (setting, twips, units) in [
+        ("", "720", "457200"),
+        ("default_tab = pt(50)", "1000", "635000"),
+    ] {
+        let document = compile(&format!("#document({setting})\nA#tab()B")).unwrap();
+        let settings = part(mote::docx::emit(&document).unwrap(), "word/settings.xml");
+        assert!(
+            settings.contains(&format!("<w:defaultTabStop w:val=\"{twips}\"/>")),
+            "{settings}"
+        );
+        let package = mote::pptx::emit(&document).unwrap();
+        for name in ["ppt/presentation.xml", "ppt/slideMasters/slideMaster1.xml"] {
+            let text = part(package.clone(), name);
+            assert!(text.contains(&format!("defTabSz=\"{units}\"")), "{name}");
+        }
+    }
+}

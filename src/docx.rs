@@ -196,7 +196,7 @@ pub fn emit_with_options(
     notes::write_parts(&styles, &mut state)?;
     comments::write_part(&styles, &mut state)?;
     let bytes = package::write(
-        &document.metadata,
+        document,
         &body,
         &styles_xml,
         &font_table,

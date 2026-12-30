@@ -49,6 +49,16 @@ pub(super) fn apply(
                 apply_columns(&mut document.columns, argument.value.clone(), location)?;
             }
             "body" => argument.value = normalize_boolean(argument.value, location, "body")?,
+            "default_tab" => {
+                argument.value = normalize_measure(argument.value, location, "default_tab")?;
+                let is_zero = match argument.value {
+                    Value::Length { value, .. } | Value::Number(value) => value == 0.0,
+                    _ => false,
+                };
+                if is_zero {
+                    return Err(Diagnostic::new(location, "default_tab must be positive"));
+                }
+            }
             "background" => {
                 argument.value = super::presentation::background(argument.value, location)?;
                 document.background_source_name = document.source_name().map(ToOwned::to_owned);

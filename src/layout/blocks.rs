@@ -456,7 +456,7 @@ impl BlockBuilder<'_, '_, '_> {
             separator.synthetic_tab = true;
             separator.preserve_space = true;
             let marker_end = style.indent_left + style.first_line + width;
-            let start = item_start(&style.tab_stops, marker_end, style.indent_left);
+            let start = item_start(&style, marker_end);
             separator.fixed_advance = Some(start - marker_end);
             runs.splice(0..0, [marker, separator]);
         }
@@ -652,8 +652,7 @@ impl BlockBuilder<'_, '_, '_> {
                 };
                 if let Some(marker) = text.as_ref().filter(|_| unit_index == 0) {
                     let marker_end = style.indent_left - item_geometry.hanging + marker.width;
-                    style.first_line = item_start(&style.tab_stops, marker_end, style.indent_left)
-                        - style.indent_left;
+                    style.first_line = item_start(&style, marker_end) - style.indent_left;
                 }
                 let font_size = if marker_look.measurement.size_points > 0.0 {
                     marker_look.measurement.size_points

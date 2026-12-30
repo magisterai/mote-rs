@@ -134,12 +134,14 @@ pub(super) fn write(
         "ppt/slideLayouts/_rels/slideLayout1.xml.rels".into(),
         relationships(&[relation("slideMaster", "../slideMasters/slideMaster1.xml")])?,
     );
+    let default_tab = (crate::layout::tab_interval(document) * 12700.0).round() as i64;
     let master_values = [
         ("content_width", (deck.width - 914400).max(0)),
         ("body_height", (deck.height - 2332037).max(0)),
         ("footer_y", (deck.height - 501650).max(0)),
         ("footer_center", ((deck.width - 2895600) / 2).max(0)),
         ("slide_number_x", (deck.width - 2590800).max(0)),
+        ("default_tab", default_tab),
     ]
     .map(|(name, value)| (name, value.to_string()));
     let master = render_template(include_str!("templates/slide-master.xml"), &master_values)?;
@@ -433,6 +435,7 @@ pub(super) fn write(
         include_str!("templates/presentation.xml"),
         &[
             ("slide_ids", slide_ids),
+            ("default_tab", default_tab.to_string()),
             (
                 "embeds_fonts",
                 if fonts.is_empty() {

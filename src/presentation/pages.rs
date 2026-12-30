@@ -20,6 +20,7 @@ pub(crate) fn document_arguments(document: &Document) -> Vec<&'static str> {
         "columns",
         "default_font",
         "default_size",
+        "default_tab",
         "language",
         "body",
         "background",

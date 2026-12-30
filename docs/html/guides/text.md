@@ -88,7 +88,8 @@ below the letters, as it does in Word.
 ## Breaks and tabs
 
 `#line_break()` begins a new line within a paragraph, and `#tab()` advances to the
-next tab stop. The `tabs` argument sets the stops of a paragraph:
+next tab stop. The stops stand half an inch apart, or as far as
+`#document(default_tab = inch(1))` states. The `tabs` argument sets those of a paragraph:
 
 ```mote
 #paragraph(tabs = { { position = inch(6), alignment = "right", leader = "dot" } })[Introduction#tab()1]

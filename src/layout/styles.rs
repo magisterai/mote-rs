@@ -52,6 +52,8 @@ pub struct ParagraphStyle {
     pub first_line: f64,
     pub fill: Option<String>,
     pub tab_stops: Vec<TabStop>,
+    /// The distance between the stops behind the stated ones.
+    pub tab_interval: f64,
     /// Word places the baseline of an exact line at four fifths of its height.
     pub word_exact_baseline: bool,
     /// PowerPoint places a baseline a whole number of points below its line.
@@ -59,6 +61,15 @@ pub struct ParagraphStyle {
     /// The font of the paragraph mark on a slide.
     pub mark_font: Option<String>,
 }
+/// The distance between the usual tab stops of a document that states none.
+pub(super) const TAB_INTERVAL: f64 = 36.0;
+
+/// The distance between the usual tab stops of a document, in points.
+pub(crate) fn tab_interval(document: &Document) -> f64 {
+    let stated = document.defaults.get("default_tab");
+    stated.and_then(values::points).unwrap_or(TAB_INTERVAL)
+}
+
 impl Default for ParagraphStyle {
     fn default() -> Self {
         Self {
@@ -78,6 +89,7 @@ impl Default for ParagraphStyle {
             first_line: 0.0,
             fill: None,
             tab_stops: Vec::new(),
+            tab_interval: TAB_INTERVAL,
             word_exact_baseline: false,
             whole_point_baseline: false,
             mark_font: None,
@@ -259,6 +271,7 @@ impl<'document> LayoutStyleResolver<'document> {
             text: self.default_text().into(),
             word_exact_baseline: self.word_document,
             whole_point_baseline: !self.word_document,
+            tab_interval: tab_interval(self.document),
             ..Default::default()
         };
         let explicit = values::text(&element.attributes, "style");
@@ -303,6 +316,7 @@ impl<'document> LayoutStyleResolver<'document> {
             line_spacing: LineSpacing::Multiple(1.0),
             line_multiplier: 1.0,
             whole_point_baseline: !self.word_document,
+            tab_interval: tab_interval(self.document),
             ..Default::default()
         };
         let explicit = values::text(properties, "style");

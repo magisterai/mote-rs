@@ -1,4 +1,6 @@
-use super::{Alignment, LayoutError, LineBreak, TabAlignment, TabStop, TextRun, wrapping};
+use super::{
+    Alignment, LayoutError, LineBreak, ParagraphStyle, TabAlignment, TabStop, TextRun, wrapping,
+};
 use crate::measurement::TextMeasurer;
 use unicode_script::{Script, UnicodeScript};
 
@@ -21,6 +23,8 @@ pub(super) struct LineFrame<'a> {
     pub narrowed: bool,
     pub tab_stops: Option<&'a [TabStop]>,
     pub tab_origin: f64,
+    /// The distance between the stops behind the stated ones.
+    pub tab_interval: f64,
 }
 
 /// Fragments of runs, each marked when justification may stretch the gap after it.
@@ -127,14 +131,11 @@ pub(super) fn place(
     Ok((origin + offset, total, placed))
 }
 
-/// Word's default stop interval.
-const DEFAULT_TAB_INTERVAL: f64 = 36.0;
-
 /// The tab stop to which a tab at a place of the column leads.
-pub(super) fn stop_after(tab_stops: &[TabStop], column: f64) -> TabStop {
+pub(super) fn stop_after(tab_stops: &[TabStop], interval: f64, column: f64) -> TabStop {
     let next = tab_stops.iter().find(|stop| stop.position > column + 0.01);
     next.cloned().unwrap_or(TabStop {
-        position: ((column / DEFAULT_TAB_INTERVAL).floor() + 1.0) * DEFAULT_TAB_INTERVAL,
+        position: ((column / interval).floor() + 1.0) * interval,
         alignment: TabAlignment::Left,
         leader: None,
     })
@@ -143,14 +144,15 @@ pub(super) fn stop_after(tab_stops: &[TabStop], column: f64) -> TabStop {
 /// The place of the column at which an item begins, behind a marker that ends at
 /// the stated place. Its indent is a tab stop beside those of its paragraph, and
 /// the default ones follow only where the marker reaches beyond them all.
-pub(super) fn item_start(tab_stops: &[TabStop], marker_end: f64, indent: f64) -> f64 {
-    tab_stops
+pub(super) fn item_start(style: &ParagraphStyle, marker_end: f64) -> f64 {
+    style
+        .tab_stops
         .iter()
         .map(|stop| stop.position)
-        .chain([indent])
+        .chain([style.indent_left])
         .filter(|position| *position > marker_end + 0.01)
         .min_by(f64::total_cmp)
-        .unwrap_or_else(|| stop_after(&[], marker_end).position)
+        .unwrap_or_else(|| stop_after(&[], style.tab_interval, marker_end).position)
 }
 
 /// Right, centre and decimal stops align the text that follows, up to the next tab.
@@ -165,6 +167,7 @@ fn resolve_tabs(
         origin,
         kerning,
         tab_origin,
+        tab_interval,
         ..
     } = frame;
     // A tab in preserved space stands for the four spaces that replace it.
@@ -189,7 +192,7 @@ fn resolve_tabs(
             continue;
         }
         let column = cursor + tab_origin;
-        let stop = stop_after(tab_stops, column);
+        let stop = stop_after(tab_stops, tab_interval, column);
         let mut aligned = 0.0;
         for (following, width) in fragments[index + 1..].iter().zip(&widths[index + 1..]) {
             if is_tab(&following.0) {

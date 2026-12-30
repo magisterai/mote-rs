@@ -3,7 +3,7 @@ use std::io::{Cursor, Write};
 use zip::{ZipWriter, write::SimpleFileOptions};
 
 pub(super) fn write(
-    metadata: &crate::model::Properties,
+    source: &crate::model::Document,
     document: &str,
     styles: &str,
     font_table: &super::fonts::FontTable,
@@ -23,8 +23,8 @@ pub(super) fn write(
         now.minute(),
         now.second()
     );
-    let title = super::xml::escape(&crate::properties::text(metadata, "title"))?;
-    let author = crate::properties::text(metadata, "author");
+    let title = super::xml::escape(&crate::properties::text(&source.metadata, "title"))?;
+    let author = crate::properties::text(&source.metadata, "author");
     let author = super::xml::escape(if author.is_empty() { "Mote" } else { &author })?;
     let core_properties = format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -108,6 +108,13 @@ pub(super) fn write(
             archive.write_all(bytes)?;
         }
     }
+    let twips = (crate::layout::tab_interval(source) * 20.0)
+        .round()
+        .max(1.0);
+    settings = settings.replace(
+        r#"<w:defaultTabStop w:val="720"/>"#,
+        &format!(r#"<w:defaultTabStop w:val="{twips}"/>"#),
+    );
     for (name, contents) in [
         ("[Content_Types].xml", content_types.as_str()),
         ("_rels/.rels", ROOT_RELATIONSHIPS),
