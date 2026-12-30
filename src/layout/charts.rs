@@ -4,6 +4,7 @@ mod bars;
 mod category_labels;
 mod clipping;
 mod curves;
+mod divided_pie;
 mod geometry;
 mod legend;
 mod line_labels;
@@ -14,6 +15,8 @@ mod radar;
 mod radial_labels;
 mod scale;
 mod scatter;
+mod smooth;
+mod stock;
 mod text;
 use super::{
     HighlightRectangle, LayoutError, LayoutStyleResolver, PageOperation, Rule, RuleRole, TextPage,
@@ -148,30 +151,6 @@ fn plan_chart(
     slide: bool,
     measurer: &mut TextMeasurer<'_>,
 ) -> Result<PlannedChart, LayoutError> {
-    if !matches!(
-        chart.kind.as_str(),
-        "column"
-            | "bar"
-            | "stacked_column"
-            | "stacked_bar"
-            | "percent_stacked_column"
-            | "percent_stacked_bar"
-            | "line"
-            | "stacked_line"
-            | "percent_stacked_line"
-            | "area"
-            | "stacked_area"
-            | "percent_stacked_area"
-            | "pie"
-            | "doughnut"
-            | "radar"
-            | "scatter"
-    ) {
-        return Err(LayoutError::Unsupported(format!(
-            "native {} charts are not yet supported",
-            chart.kind
-        )));
-    }
     // Word and PowerPoint show the categories of the longest series alone.
     let longest = chart.series.iter().map(|series| series.values.len()).max();
     chart.categories.truncate(longest.unwrap_or_default());
@@ -200,8 +179,10 @@ fn plan_chart(
     }
     match chart.kind.as_str() {
         _ if chart.is_mixed() => planner.mixed_chart(chart, &layout)?,
-        "scatter" => planner.scatter_chart(chart, &layout)?,
-        "radar" => planner.radar_chart(chart, &layout)?,
+        "scatter" | "bubble" => planner.scatter_chart(chart, &layout)?,
+        "radar" | "filled_radar" => planner.radar_chart(chart, &layout)?,
+        "stock" => planner.stock_chart(chart, &layout)?,
+        "pie_of_pie" | "bar_of_pie" => planner.divided_pie(chart, &layout)?,
         _ if chart.is_line() => planner.line_chart(chart, &layout)?,
         "pie" | "doughnut" => planner.pie_chart(chart, &layout)?,
         "area" | "stacked_area" | "percent_stacked_area" => planner.area_chart(chart, &layout)?,
@@ -307,10 +288,10 @@ fn valid_color(color: &str) -> Option<&str> {
     (color.len() == 6 && color.bytes().all(|byte| byte.is_ascii_hexdigit())).then_some(color)
 }
 fn circular(chart: &Chart) -> bool {
-    matches!(chart.kind.as_str(), "pie" | "doughnut")
+    chart.is_circular()
 }
 fn radar(chart: &Chart) -> bool {
-    chart.kind == "radar"
+    chart.is_radar()
 }
 fn horizontal(chart: &Chart) -> bool {
     matches!(

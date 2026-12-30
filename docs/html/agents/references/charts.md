@@ -35,15 +35,20 @@ sequence of values, one for each category.
 ## Kinds
 
 The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
-`doughnut`, `radar` and `scatter`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+`doughnut`, `pie_of_pie`, `bar_of_pie`, `radar`, `filled_radar`, `scatter`, `bubble` and
+`stock`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
 only the first series. A `radar` chart sets three or more categories about a centre
 and joins the values of each series. A `scatter` chart takes no categories; each series
 has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }`.
+A `bubble` chart adds `sizes`. A `stock` chart has the series high, low and close, or open,
+high, low and close, in this order. In a `pie_of_pie` or `bar_of_pie`, `split = 3` sets the
+last three parts apart. The arguments `smooth = true` and `markers = false` concern the
+lines of a chart, or of one series that states them.
 
-A series of a column, line or area chart may state `kind = "line"`, to run as a line
-over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
+A series of a column, line or area chart may state `kind = "line"`, `"column"` or
+`"area"`, to have another form than the others, and `axis = "secondary"`, to have a value axis of its own at the right:
 `{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
 The `axis.secondary` table gives that axis its `title`, `minimum`, `maximum`, `step` and
 `visible`. In a `scatter` chart, `kind = "line"` joins the points of a series, and
@@ -138,7 +143,7 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Bubble, stock and 3D charts are not available, nor
+- Surface and 3D charts are not available, nor
   are trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in

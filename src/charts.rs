@@ -24,6 +24,11 @@ fn is_line(kind: &str) -> bool {
     )
 }
 
+/// Whether a chart shows the parts of one series as sectors, and has no axes.
+fn is_circular(kind: &str) -> bool {
+    matches!(kind, "pie" | "doughnut" | "pie_of_pie" | "bar_of_pie")
+}
+
 #[derive(Debug)]
 pub(crate) enum Error {
     InvalidValue(String),
@@ -58,6 +63,26 @@ impl From<zip::result::ZipError> for Error {
     }
 }
 
+/// What a series is drawn as in a chart of another kind, in the order in which Office draws
+/// them.
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Form {
+    Area,
+    Column,
+    Line,
+}
+impl Form {
+    pub const ALL: [(Self, &str); 3] = [
+        (Self::Area, "area"),
+        (Self::Column, "column"),
+        (Self::Line, "line"),
+    ];
+    fn named(name: &str) -> Option<Self> {
+        let known = Self::ALL.iter().find(|(_, known)| *known == name);
+        known.map(|(form, _)| *form)
+    }
+}
+
 #[derive(Clone, Default)]
 pub(crate) struct Series {
     /// The place of the series among those of the chart.
@@ -66,10 +91,26 @@ pub(crate) struct Series {
     pub values: Vec<f64>,
     /// The places along the horizontal axis of a scatter chart.
     pub places: Vec<f64>,
-    /// Whether the series is a line in a chart of another kind, or its points are joined
-    /// in a scatter chart.
-    pub is_line: bool,
+    /// The sizes of the bubbles of a bubble chart.
+    pub sizes: Vec<f64>,
+    /// Another form than that of the chart. The points of a scatter chart are joined where it
+    /// is a line.
+    pub form: Option<Form>,
+    pub is_smooth: Option<bool>,
+    pub has_markers: Option<bool>,
     pub is_secondary: bool,
+}
+impl Series {
+    pub fn is_line(&self) -> bool {
+        self.form == Some(Form::Line)
+    }
+    /// Whether the line of the series is a curve through its points.
+    pub fn is_smooth(&self) -> bool {
+        self.is_smooth == Some(true)
+    }
+    pub fn has_markers(&self) -> bool {
+        self.has_markers != Some(false)
+    }
 }
 #[derive(Clone, Default)]
 pub(crate) struct TitleStyle {
@@ -148,12 +189,23 @@ pub(crate) struct Chart {
     pub label_size: f64,
     pub gap_width: Option<i64>,
     pub overlap: Option<i64>,
+    /// How many of the last parts of a pie stand in the plot beside it.
+    pub split: Option<usize>,
     pub width: i64,
     pub height: i64,
 }
 impl Chart {
     pub fn is_scatter(&self) -> bool {
-        self.kind == "scatter"
+        matches!(self.kind.as_str(), "scatter" | "bubble")
+    }
+    pub fn is_bubble(&self) -> bool {
+        self.kind == "bubble"
+    }
+    pub fn is_radar(&self) -> bool {
+        matches!(self.kind.as_str(), "radar" | "filled_radar")
+    }
+    pub fn is_circular(&self) -> bool {
+        is_circular(&self.kind)
     }
     /// Whether the values are points that lines join.
     pub fn is_line(&self) -> bool {
@@ -162,8 +214,26 @@ impl Chart {
     pub fn from_element(element: &Element) -> Result<Self, Error> {
         let attributes = &element.attributes;
         let kind = text_or(attributes.get("kind"), "column");
-        let (mut categories, series) = data::resolve(object(attributes, "data"))?;
-        if kind == "scatter" {
+        let (mut categories, mut series) = data::resolve(object(attributes, "data"))?;
+        for (name, member) in [("smooth", 0), ("markers", 1)] {
+            let Some(stated) = attributes.get(name).map(|value| boolean(Some(value))) else {
+                continue;
+            };
+            for series in &mut series {
+                let own = match member {
+                    0 => &mut series.is_smooth,
+                    _ => &mut series.has_markers,
+                };
+                own.get_or_insert(stated);
+            }
+        }
+        if kind == "stock" && !matches!(series.len(), 3 | 4) {
+            return Err(Error::InvalidValue(
+                "a stock chart has the series high, low and close, or open, high, low and close"
+                    .into(),
+            ));
+        }
+        if matches!(kind.as_str(), "scatter" | "bubble") {
             categories.clear();
         }
         let axis = object(attributes, "axis");
@@ -175,7 +245,7 @@ impl Chart {
         };
         let axis_title = |name| {
             axis_table(name)
-                .filter(|_| axis_visible(name) && kind != "radar")
+                .filter(|_| axis_visible(name) && !kind.contains("radar"))
                 .map(|axis| {
                     let title = match axis.get("title") {
                         Some(Value::Object(fields)) => text(fields.get("text")),
@@ -192,8 +262,7 @@ impl Chart {
         let axis_title_style =
             |name| TitleStyle::from_value(axis_table(name).and_then(|axis| axis.get("title")));
         // A percentage scale and a chart without axes have no free value range.
-        let ranged =
-            !kind.contains("percent_stacked") && !matches!(kind.as_str(), "pie" | "doughnut");
+        let ranged = !kind.contains("percent_stacked") && !is_circular(&kind);
         let range = |name| Range::from_axis(axis_table(name));
         let mut chart = Self {
             category_visible: axis_visible("category"),
@@ -232,6 +301,9 @@ impl Chart {
                 .unwrap_or(DEFAULT_LABEL_SIZE),
             gap_width: integer(attributes.get("gap_width")),
             overlap: integer(attributes.get("overlap")),
+            split: integer(attributes.get("split"))
+                .and_then(|count| usize::try_from(count).ok())
+                .filter(|count| *count > 0),
             width: drawing_units(attributes.get("width")).unwrap_or(5486400),
             height: drawing_units(attributes.get("height")).unwrap_or(3200400),
             legend: Legend::from_value(attributes.get("legend"), &kind, series.len()),
@@ -309,6 +381,11 @@ pub(crate) fn title_distance(measured: f64, points_per_point: f64, size: f64) ->
 /// default chart style, which tints black text to 15% luminance offset by 85%.
 pub(crate) const RULE_COLOR: &str = "D9D9D9";
 pub(crate) const RULE_WIDTH: i64 = 9525;
+/// The colours of a stock chart: the lines, and the bars of a price that rose and of one that
+/// fell.
+pub(crate) const STOCK_LINE: &str = "595959";
+pub(crate) const STOCK_RISE: &str = "FFFFFF";
+pub(crate) const STOCK_FALL: &str = "595959";
 /// A stated step that divides the value range into more intervals than these is
 /// rejected, since its labels and gridlines could not be told apart.
 pub(crate) const MAXIMUM_VALUE_INTERVALS: f64 = 100.0;

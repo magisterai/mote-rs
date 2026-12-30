@@ -45,10 +45,15 @@ impl ChartPlanner<'_, '_> {
                     })
                     .collect();
                 let color = chart.color(series_index);
-                let visible_parts = if scale.clips {
-                    super::clipping::clip_line(&points, plot.top, plot.top + plot.height)
+                let course = if series.is_smooth() {
+                    super::smooth::through(&points)
                 } else {
-                    vec![points.clone()]
+                    points.clone()
+                };
+                let visible_parts = if scale.clips {
+                    super::clipping::clip_line(&course, plot.top, plot.top + plot.height)
+                } else {
+                    vec![course]
                 };
                 for part in visible_parts {
                     self.path(part, false, None, Some((color, 2.0)));
@@ -58,7 +63,9 @@ impl ChartPlanner<'_, '_> {
                     if !scale.shows(level, level) {
                         continue;
                     }
-                    self.ellipse([point[0], point[1]], [5.0, 5.0], 24, color);
+                    if series.has_markers() {
+                        self.ellipse([point[0], point[1]], [5.0, 5.0], 24, color);
+                    }
                     if chart.data_labels.enabled {
                         labels.push(super::line_labels::LineLabel {
                             point: *point,

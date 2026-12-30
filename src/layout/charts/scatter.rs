@@ -7,6 +7,12 @@ use super::{
 };
 use crate::layout::RuleRole;
 
+/// The width of the mark of a point.
+const MARKER: f64 = 5.0;
+
+/// The width of the largest bubble as a share of the shorter side of the plot.
+const BUBBLE_SHARE: f64 = 0.25;
+
 /// The distance from a point to the text of its label, as PowerPoint has it.
 const LABEL_GAP: f64 = 8.0;
 
@@ -137,16 +143,24 @@ impl ChartPlanner<'_, '_> {
                 )?;
             }
         }
+        let sizes = chart.series.iter().flat_map(|series| &series.sizes);
+        let most = sizes.copied().fold(0.0, f64::max).max(f64::MIN_POSITIVE);
+        let greatest = plot.width.min(plot.height) * BUBBLE_SHARE;
         let mut labels = Vec::new();
         for (series_index, series) in chart.series.iter().enumerate() {
             let color = chart.color(series_index).to_owned();
             let up = |value: f64| plot.top + plot.height * (1.0 - values.ratio(value));
             let points = series.places.iter().zip(&series.values);
-            if series.is_line {
+            if series.is_line() {
                 let points: Vec<_> = points
                     .clone()
                     .map(|(&place, &value)| [across(place), up(value)])
                     .collect();
+                let points = if series.is_smooth() {
+                    super::smooth::through(&points)
+                } else {
+                    points
+                };
                 for part in within(points, plot, [places.clips, values.clips]) {
                     self.path(part, false, None, Some((&color, 2.0)));
                 }
@@ -156,26 +170,51 @@ impl ChartPlanner<'_, '_> {
                     continue;
                 }
                 let point = [across(place), up(value)];
-                self.ellipse(point, [5.0, 5.0], 24, &color);
+                let size = if chart.is_bubble() {
+                    // The area of a bubble tells its size.
+                    let size = series.sizes.get(index).copied().unwrap_or_default();
+                    greatest * (size.max(0.0) / most).sqrt()
+                } else {
+                    MARKER
+                };
+                let is_shown = series.has_markers() || !series.is_line() || chart.is_bubble();
+                if is_shown && size > 0.0 {
+                    let steps = crate::drawings::curves::of_arc(size / 2.0, std::f64::consts::TAU);
+                    self.ellipse(point, [size, size], steps.max(24), &color);
+                }
                 if chart.data_labels.enabled {
-                    labels.push((point, super::bars::label(chart, series_index, index)));
+                    let text = super::bars::label(chart, series_index, index);
+                    labels.push((point, size / 2.0, text));
                 }
             }
         }
-        for (point, text) in labels {
-            let width = self.measurement.text_width(&text, chart.label_size)? + 2.0;
-            let height = self.measurement.line_height(chart.label_size)?;
-            let [left, top] = match chart.data_labels.position.as_str() {
-                "ctr" => [-width / 2.0, -height / 2.0],
-                "l" => [-LABEL_GAP - width + 1.0, -height / 2.0],
-                "t" => [-width / 2.0, -LABEL_GAP / 2.0 - height],
-                "b" => [-width / 2.0, LABEL_GAP / 2.0],
-                _ => [LABEL_GAP - 1.0, -height / 2.0],
-            };
-            let bounds = Rectangle::new(point[0] + left, point[1] + top, width, height + 0.01);
-            self.label(LabelKind::Data, bounds, &text, chart.label_size, "center")?;
+        for (point, reach, text) in labels {
+            // A bubble stands between its middle and its label.
+            let reach = if chart.is_bubble() { reach + 0.9 } else { 0.0 };
+            self.point_label(chart, point, reach, &text)?;
         }
         self.page.operations.extend(foreground);
         Ok(())
+    }
+
+    /// Sets a label beside a point, beyond the mark that reaches out from it.
+    pub(super) fn point_label(
+        &mut self,
+        chart: &Chart,
+        point: [f64; 2],
+        reach: f64,
+        text: &str,
+    ) -> Result<(), LayoutError> {
+        let width = self.measurement.text_width(text, chart.label_size)? + 2.0;
+        let height = self.measurement.line_height(chart.label_size)?;
+        let [left, top] = match chart.data_labels.position.as_str() {
+            "ctr" => [-width / 2.0, -height / 2.0],
+            "l" => [-LABEL_GAP - reach - width + 1.0, -height / 2.0],
+            "t" => [-width / 2.0, -LABEL_GAP / 2.0 - reach - height],
+            "b" => [-width / 2.0, LABEL_GAP / 2.0 + reach],
+            _ => [LABEL_GAP + reach - 1.0, -height / 2.0],
+        };
+        let bounds = Rectangle::new(point[0] + left, point[1] + top, width, height + 0.01);
+        self.label(LabelKind::Data, bounds, text, chart.label_size, "center")
     }
 }

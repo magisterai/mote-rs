@@ -73,14 +73,19 @@ a warning, as does a <code>values</code> or <code>categories</code> member that 
 </ul>
 <h2 id="kinds">Kinds<a class="anchor" href="#kinds" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>The <code>kind</code> argument is one of <code>column</code>, <code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code>,
-<code>doughnut</code>, <code>radar</code> and <code>scatter</code>, or one of the stacked forms <code>stacked_column</code>, <code>stacked_bar</code>,
+<code>doughnut</code>, <code>pie_of_pie</code>, <code>bar_of_pie</code>, <code>radar</code>, <code>filled_radar</code>, <code>scatter</code>, <code>bubble</code> and
+<code>stock</code>, or one of the stacked forms <code>stacked_column</code>, <code>stacked_bar</code>,
 <code>stacked_line</code>, <code>stacked_area</code>, <code>percent_stacked_column</code>, <code>percent_stacked_bar</code>,
 <code>percent_stacked_line</code> and <code>percent_stacked_area</code>. The default is <code>column</code>. A pie or doughnut chart plots
 only the first series. A <code>radar</code> chart sets three or more categories about a centre
 and joins the values of each series. A <code>scatter</code> chart takes no categories; each series
-has its places beside its values: <code>{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }</code>.</p>
-<p>A series of a column, line or area chart may state <code>kind = "line"</code>, to run as a line
-over the columns, and <code>axis = "secondary"</code>, to have a value axis of its own at the right:
+has its places beside its values: <code>{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }</code>.
+A <code>bubble</code> chart adds <code>sizes</code>. A <code>stock</code> chart has the series high, low and close, or open,
+high, low and close, in this order. In a <code>pie_of_pie</code> or <code>bar_of_pie</code>, <code>split = 3</code> sets the
+last three parts apart. The arguments <code>smooth = true</code> and <code>markers = false</code> concern the
+lines of a chart, or of one series that states them.</p>
+<p>A series of a column, line or area chart may state <code>kind = "line"</code>, <code>"column"</code> or
+<code>"area"</code>, to have another form than the others, and <code>axis = "secondary"</code>, to have a value axis of its own at the right:
 <code>{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }</code>.
 The <code>axis.secondary</code> table gives that axis its <code>title</code>, <code>minimum</code>, <code>maximum</code>, <code>step</code> and
 <code>visible</code>. In a <code>scatter</code> chart, <code>kind = "line"</code> joins the points of a series, and
@@ -167,7 +172,7 @@ warning. A shorter label, a wider chart or a smaller <code>text.size</code> avoi
 </ul>
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>Bubble, stock and 3D charts are not available, nor
+<li>Surface and 3D charts are not available, nor
 are trendlines, error bars or colors for individual points.</li>
 <li>An area chart shows no data labels in PDF and PNG output.</li>
 <li>In PDF and PNG output, a chart inside a table cell becomes text, and a chart in
@@ -223,15 +228,20 @@ sequence of values, one for each category.
 ## Kinds
 
 The `kind` argument is one of `column`, `bar`, `line`, `area`, `pie`,
-`doughnut`, `radar` and `scatter`, or one of the stacked forms `stacked_column`, `stacked_bar`,
+`doughnut`, `pie_of_pie`, `bar_of_pie`, `radar`, `filled_radar`, `scatter`, `bubble` and
+`stock`, or one of the stacked forms `stacked_column`, `stacked_bar`,
 `stacked_line`, `stacked_area`, `percent_stacked_column`, `percent_stacked_bar`,
 `percent_stacked_line` and `percent_stacked_area`. The default is `column`. A pie or doughnut chart plots
 only the first series. A `radar` chart sets three or more categories about a centre
 and joins the values of each series. A `scatter` chart takes no categories; each series
 has its places beside its values: `{ name = "One", x = { 1, 2.5 }, values = { 3, 5 } }`.
+A `bubble` chart adds `sizes`. A `stock` chart has the series high, low and close, or open,
+high, low and close, in this order. In a `pie_of_pie` or `bar_of_pie`, `split = 3` sets the
+last three parts apart. The arguments `smooth = true` and `markers = false` concern the
+lines of a chart, or of one series that states them.
 
-A series of a column, line or area chart may state `kind = "line"`, to run as a line
-over the columns, and `axis = "secondary"`, to have a value axis of its own at the right:
+A series of a column, line or area chart may state `kind = "line"`, `"column"` or
+`"area"`, to have another form than the others, and `axis = "secondary"`, to have a value axis of its own at the right:
 `{ name = "Share", kind = "line", axis = "secondary", values = { 12.5, 14 } }`.
 The `axis.secondary` table gives that axis its `title`, `minimum`, `maximum`, `step` and
 `visible`. In a `scatter` chart, `kind = "line"` joins the points of a series, and
@@ -326,7 +336,7 @@ Office; a stated `minimum = 0` forces zero.
 
 ## Limits
 
-- Bubble, stock and 3D charts are not available, nor
+- Surface and 3D charts are not available, nor
   are trendlines, error bars or colors for individual points.
 - An area chart shows no data labels in PDF and PNG output.
 - In PDF and PNG output, a chart inside a table cell becomes text, and a chart in

@@ -1,7 +1,7 @@
 //! Office chart XML, independent of the containing document or presentation.
 mod formatting;
 mod series;
-use super::{Chart, Error};
+use super::{Chart, Error, STOCK_FALL, STOCK_LINE, STOCK_RISE};
 use crate::xml::{HEADER, escape};
 use formatting::{chart_title, data_labels, label_text, shape_properties};
 
@@ -34,8 +34,11 @@ pub(crate) fn write(chart: &Chart, options: &Options) -> Result<String, Error> {
     );
     match chart.kind.as_str() {
         "pie" | "doughnut" => output.push_str(&write_pie(chart)?),
+        "pie_of_pie" | "bar_of_pie" => output.push_str(&write_divided_pie(chart)?),
         "scatter" => output.push_str(&write_scatter(chart, options)?),
-        "radar" => output.push_str(&write_radar(chart, options)?),
+        "bubble" => output.push_str(&write_bubbles(chart, options)?),
+        "stock" => output.push_str(&write_stock(chart, options)?),
+        "radar" | "filled_radar" => output.push_str(&write_radar(chart, options)?),
         _ => output.push_str(&write_cartesian(chart, options)?),
     }
     if let Some(properties) = &chart.plot_area {
@@ -154,11 +157,62 @@ fn write_scatter(chart: &Chart, options: &Options) -> Result<String, Error> {
     output.push_str(&formatting::axes(chart, options)?);
     Ok(output)
 }
-fn write_radar(chart: &Chart, options: &Options) -> Result<String, Error> {
-    let mut output =
-        String::from(r#"<c:radarChart><c:radarStyle val="marker"/><c:varyColors val="0"/>"#);
+fn write_bubbles(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let mut output = String::from(r#"<c:bubbleChart><c:varyColors val="0"/>"#);
     for (index, series) in chart.series.iter().enumerate() {
-        output.push_str(&series::write(index, series, chart, series::Kind::Radar)?);
+        output.push_str(&series::write(index, series, chart, series::Kind::Bubble)?);
+    }
+    output.push_str(&data_labels(chart)?);
+    output.push_str(&format!(
+        r#"<c:bubbleScale val="100"/><c:showNegBubbles val="0"/><c:axId val="{}"/><c:axId val="{}"/></c:bubbleChart>"#,
+        options.category_axis(),
+        options.value_axis()
+    ));
+    output.push_str(&formatting::axes(chart, options)?);
+    Ok(output)
+}
+/// The prices of each day, which a line joins from the highest to the lowest, and a bar from
+/// the first to the last where the first is stated.
+fn write_stock(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let mut output = String::from("<c:stockChart>");
+    for (index, series) in chart.series.iter().enumerate() {
+        output.push_str(&series::write(index, series, chart, series::Kind::Stock)?);
+    }
+    output.push_str(&data_labels(chart)?);
+    let line = format!(
+        r#"<a:ln w="9525"><a:solidFill><a:srgbClr val="{STOCK_LINE}"/></a:solidFill></a:ln>"#
+    );
+    output.push_str(&format!(
+        "<c:hiLowLines><c:spPr>{line}</c:spPr></c:hiLowLines>"
+    ));
+    if chart.series.len() == 4 {
+        let gap = chart.gap_width.unwrap_or(150).clamp(0, 500);
+        output.push_str(&format!(r#"<c:upDownBars><c:gapWidth val="{gap}"/>"#));
+        for (name, color) in [("upBars", STOCK_RISE), ("downBars", STOCK_FALL)] {
+            output.push_str(&format!(
+                r#"<c:{name}><c:spPr><a:solidFill><a:srgbClr val="{color}"/></a:solidFill>{line}</c:spPr></c:{name}>"#
+            ));
+        }
+        output.push_str("</c:upDownBars>");
+    }
+    output.push_str(&format!(
+        r#"<c:axId val="{}"/><c:axId val="{}"/></c:stockChart>"#,
+        options.category_axis(),
+        options.value_axis()
+    ));
+    output.push_str(&formatting::axes(chart, options)?);
+    Ok(output)
+}
+fn write_radar(chart: &Chart, options: &Options) -> Result<String, Error> {
+    let (style, kind) = if chart.kind == "filled_radar" {
+        ("filled", series::Kind::FilledRadar)
+    } else {
+        ("marker", series::Kind::Radar)
+    };
+    let mut output =
+        format!(r#"<c:radarChart><c:radarStyle val="{style}"/><c:varyColors val="0"/>"#);
+    for (index, series) in chart.series.iter().enumerate() {
+        output.push_str(&series::write(index, series, chart, kind)?);
     }
     output.push_str(&data_labels(chart)?);
     output.push_str(&format!(
@@ -168,6 +222,30 @@ fn write_radar(chart: &Chart, options: &Options) -> Result<String, Error> {
     ));
     output.push_str(&formatting::axes(chart, options)?);
     Ok(output)
+}
+/// A pie whose last parts stand in a second plot beside it.
+fn write_divided_pie(chart: &Chart) -> Result<String, Error> {
+    let fallback = super::Series {
+        name: "Series 1".into(),
+        ..Default::default()
+    };
+    let series = chart.series.first().unwrap_or(&fallback);
+    let kind = if chart.kind == "bar_of_pie" {
+        "bar"
+    } else {
+        "pie"
+    };
+    let gap = chart.gap_width.unwrap_or(100).clamp(0, 500);
+    let split = chart
+        .split
+        .map(|count| format!(r#"<c:splitType val="pos"/><c:splitPos val="{count}"/>"#));
+    Ok(format!(
+        r#"<c:ofPieChart><c:ofPieType val="{kind}"/><c:varyColors val="1"/>{}{}<c:gapWidth val="{gap}"/>{}<c:secondPieSize val="75"/><c:serLines><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="{}"/></a:solidFill></a:ln></c:spPr></c:serLines></c:ofPieChart>"#,
+        series::write(0, series, chart, series::Kind::Pie)?,
+        data_labels(chart)?,
+        split.unwrap_or_default(),
+        super::RULE_COLOR
+    ))
 }
 fn write_pie(chart: &Chart) -> Result<String, Error> {
     let tag = if chart.kind == "doughnut" {

@@ -21,7 +21,12 @@ const KINDS: &[&str] = &[
     "stacked_area",
     "percent_stacked_area",
     "radar",
+    "filled_radar",
     "scatter",
+    "bubble",
+    "stock",
+    "pie_of_pie",
+    "bar_of_pie",
 ];
 const LEGEND_POSITIONS: &[(&str, &str)] =
     &[("right", "r"), ("left", "l"), ("top", "t"), ("bottom", "b")];
@@ -58,6 +63,8 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         "border" => border(value, span),
         "plot_area" | "gridlines" | "data_labels" => appearance(name, value, span),
         "gap_width" | "overlap" => integer(value, span, name),
+        "split" => split(value, span),
+        "smooth" | "markers" => normalize_boolean(value, span, name),
         "text" => text(value, span),
         _ => Ok(value),
     }
@@ -104,6 +111,13 @@ fn integer(value: Value, span: Span, name: &str) -> Result<Value, Diagnostic> {
     number
         .map(Value::Number)
         .ok_or_else(|| Diagnostic::new(span, format!("{name} must be an integer")))
+}
+
+fn split(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    match integer(value, span, "split")? {
+        Value::Number(count) if count >= 1.0 => Ok(Value::Number(count)),
+        _ => Err(Diagnostic::new(span, "split must be a positive integer")),
+    }
 }
 
 fn title(value: Value, span: Span) -> Result<Value, Diagnostic> {

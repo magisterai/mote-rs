@@ -17,7 +17,7 @@ impl Legend {
         };
         match value {
             None => Self {
-                enabled: matches!(kind, "pie" | "doughnut") || count > 1,
+                enabled: super::is_circular(kind) || count > 1,
                 position: position.into(),
             },
             Some(Value::Boolean(enabled)) => Self {

@@ -153,7 +153,7 @@ impl ChartPlanner<'_, '_> {
     }
 }
 
-fn sector_points(center: [f64; 2], radius: f64, start: f64, end: f64) -> Vec<[f64; 2]> {
+pub(super) fn sector_points(center: [f64; 2], radius: f64, start: f64, end: f64) -> Vec<[f64; 2]> {
     let steps = crate::drawings::curves::of_arc(radius, end - start);
     let mut points = Vec::with_capacity(steps + 2);
     points.push(center);
@@ -198,7 +198,7 @@ fn label_radius(chart: &Chart, radius: f64, angle: f64, width: f64, height: f64)
     }
 }
 
-fn maximum_label_radius(radius: f64, angle: f64, width: f64, height: f64) -> f64 {
+pub(super) fn maximum_label_radius(radius: f64, angle: f64, width: f64, height: f64) -> f64 {
     let inner_radius = (radius - 3.0).max(0.0);
     let half_width = width.max(0.0) / 2.0;
     let half_height = height.max(0.0) / 2.0;

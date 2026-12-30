@@ -24,7 +24,7 @@ pub(super) fn position(chart: &Chart) -> &'static str {
 }
 /// The entries of a chart keep one distance, which a line needs where it has one.
 fn has_line_keys(chart: &Chart) -> bool {
-    chart.is_line() || chart.series.iter().any(|series| series.is_line)
+    chart.is_line() || chart.series.iter().any(|series| series.is_line())
 }
 pub(super) fn key_width(chart: &Chart) -> f64 {
     // Office keeps the length of a line key under small labels.
@@ -45,6 +45,16 @@ fn color_index(chart: &Chart, index: usize) -> usize {
     let is_reversed = chart.is_line()
         && chart.kind.contains("stacked")
         && matches!(position(chart), "left" | "right");
+    if chart.is_mixed() {
+        // Office names the series by their forms, in the order in which it draws them.
+        let mut order: Vec<usize> = Vec::new();
+        for is_secondary in [false, true] {
+            for part in chart.of_axis(is_secondary).kinds() {
+                order.extend(part.series.iter().map(|series| series.index));
+            }
+        }
+        return order.get(index).copied().unwrap_or(index);
+    }
     if chart.kind == "bar" || is_reversed {
         chart.series.len() - 1 - index
     } else {
@@ -52,7 +62,7 @@ fn color_index(chart: &Chart, index: usize) -> usize {
     }
 }
 pub(super) fn labels(chart: &Chart) -> Vec<&str> {
-    if matches!(chart.kind.as_str(), "pie" | "doughnut") {
+    if chart.is_circular() {
         chart.categories.iter().map(String::as_str).collect()
     } else {
         (0..chart.series.len())
@@ -189,7 +199,7 @@ impl ChartPlanner<'_, '_> {
         let is_line = chart
             .series
             .get(series)
-            .is_some_and(|series| series.is_line);
+            .is_some_and(|series| series.is_line());
         if chart.is_line() || is_line {
             self.rule(
                 [left, middle],
@@ -198,13 +208,21 @@ impl ChartPlanner<'_, '_> {
                 color,
                 crate::layout::RuleRole::Generic,
             );
-            self.ellipse(
-                [left + key_width(chart) / 2.0, middle],
-                [5.0, 5.0],
-                16,
-                color,
-            );
-        } else if chart.is_scatter() {
+            if chart
+                .series
+                .get(series)
+                .is_none_or(|series| series.has_markers())
+            {
+                self.ellipse(
+                    [left + key_width(chart) / 2.0, middle],
+                    [5.0, 5.0],
+                    16,
+                    color,
+                );
+            }
+        } else if chart.kind == "stock" && (chart.series.len() != 3 || series != 2) {
+            // The prices that lines and bars join have no mark.
+        } else if chart.is_scatter() || chart.kind == "stock" {
             let middle = [left + key_width(chart) / 2.0, middle];
             self.ellipse(middle, [5.0, 5.0], 16, color);
         } else {

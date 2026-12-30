@@ -598,26 +598,42 @@
     },
     {
       "example": "charts/5",
-      "model": "charts-mixed"
+      "model": "bubble_chart"
     },
     {
       "example": "charts/6",
-      "model": "chart_second_axis"
+      "model": "stock_chart"
     },
     {
       "example": "charts/7",
-      "model": "chart-title-object"
+      "model": "divided_pie"
     },
     {
       "example": "charts/8",
-      "model": "charts-hidden-axis"
+      "model": "smooth_lines"
     },
     {
       "example": "charts/9",
-      "model": "charts-2"
+      "model": "charts-mixed"
     },
     {
       "example": "charts/10",
+      "model": "chart_second_axis"
+    },
+    {
+      "example": "charts/11",
+      "model": "chart-title-object"
+    },
+    {
+      "example": "charts/12",
+      "model": "charts-hidden-axis"
+    },
+    {
+      "example": "charts/13",
+      "model": "charts-2"
+    },
+    {
+      "example": "charts/14",
       "model": "charts-3"
     },
     {
@@ -15509,6 +15525,326 @@
                   ]
                 },
                 "kind": "column"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "bubble_chart": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "series": [
+                {
+                  "name": "Markets",
+                  "sizes": [
+                    10.0,
+                    40.0,
+                    20.0
+                  ],
+                  "values": [
+                    3.0,
+                    5.0,
+                    4.0
+                  ],
+                  "x": [
+                    10.0,
+                    20.0,
+                    35.0
+                  ]
+                }
+              ]
+            },
+            "kind": "bubble"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "series": [
+                    {
+                      "name": "Markets",
+                      "sizes": [
+                        10.0,
+                        40.0,
+                        20.0
+                      ],
+                      "values": [
+                        3.0,
+                        5.0,
+                        4.0
+                      ],
+                      "x": [
+                        10.0,
+                        20.0,
+                        35.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "bubble"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "stock_chart": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Mon",
+                "Tue"
+              ],
+              "series": [
+                {
+                  "name": "Open",
+                  "values": [
+                    38.0,
+                    42.0
+                  ]
+                },
+                {
+                  "name": "High",
+                  "values": [
+                    44.0,
+                    48.0
+                  ]
+                },
+                {
+                  "name": "Low",
+                  "values": [
+                    36.0,
+                    40.0
+                  ]
+                },
+                {
+                  "name": "Close",
+                  "values": [
+                    42.0,
+                    41.0
+                  ]
+                }
+              ]
+            },
+            "kind": "stock"
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Mon",
+                    "Tue"
+                  ],
+                  "series": [
+                    {
+                      "name": "Open",
+                      "values": [
+                        38.0,
+                        42.0
+                      ]
+                    },
+                    {
+                      "name": "High",
+                      "values": [
+                        44.0,
+                        48.0
+                      ]
+                    },
+                    {
+                      "name": "Low",
+                      "values": [
+                        36.0,
+                        40.0
+                      ]
+                    },
+                    {
+                      "name": "Close",
+                      "values": [
+                        42.0,
+                        41.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "stock"
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "divided_pie": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Rent",
+                "Wages",
+                "Food",
+                "Other"
+              ],
+              "values": [
+                40.0,
+                35.0,
+                15.0,
+                10.0
+              ]
+            },
+            "kind": "bar_of_pie",
+            "split": 2.0
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Rent",
+                    "Wages",
+                    "Food",
+                    "Other"
+                  ],
+                  "values": [
+                    40.0,
+                    35.0,
+                    15.0,
+                    10.0
+                  ]
+                },
+                "kind": "bar_of_pie",
+                "split": 2.0
+              },
+              "category": "block",
+              "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "smooth_lines": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "data": {
+              "categories": [
+                "Q1",
+                "Q2",
+                "Q3"
+              ],
+              "series": [
+                {
+                  "name": "North",
+                  "values": [
+                    3.0,
+                    7.0,
+                    2.0
+                  ]
+                }
+              ]
+            },
+            "kind": "line",
+            "markers": false,
+            "smooth": true
+          },
+          "category": "block",
+          "kind": "chart"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "data": {
+                  "categories": [
+                    "Q1",
+                    "Q2",
+                    "Q3"
+                  ],
+                  "series": [
+                    {
+                      "name": "North",
+                      "values": [
+                        3.0,
+                        7.0,
+                        2.0
+                      ]
+                    }
+                  ]
+                },
+                "kind": "line",
+                "markers": false,
+                "smooth": true
               },
               "category": "block",
               "kind": "chart"

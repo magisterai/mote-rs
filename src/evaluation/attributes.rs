@@ -249,7 +249,8 @@ fn validate_named_argument(
             Chart => match name {
                 "kind" | "style" => Some(ArgumentType::String),
                 "title" => Some(ArgumentType::NumberOrStringOrObject),
-                "gap_width" | "overlap" => Some(ArgumentType::NumberOrString),
+                "gap_width" | "overlap" | "split" => Some(ArgumentType::NumberOrString),
+                "smooth" | "markers" => Some(ArgumentType::Boolean),
                 "data" | "axis" | "text" => Some(ArgumentType::Object),
                 "width" | "height" => Some(ArgumentType::Length),
                 "legend" => Some(ArgumentType::BooleanOrStringOrObject),

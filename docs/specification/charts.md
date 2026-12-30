@@ -31,14 +31,16 @@ retained. Model acceptance alone does not validate that data can be plotted.
 The kinds are `column`, `bar`, `line`, `stacked_line`, `percent_stacked_line`, `pie`,
 `doughnut`, `stacked_column`,
 `stacked_bar`, `percent_stacked_column`, `percent_stacked_bar`, `area`,
-`stacked_area`, `percent_stacked_area`, `radar`, and `scatter`. Kind names are case-sensitive.
+`stacked_area`, `percent_stacked_area`, `radar`, `filled_radar`, `scatter`, `bubble`, `stock`,
+`pie_of_pie`, and `bar_of_pie`. Kind names are case-sensitive.
 The lines of `stacked_line` add the values of the series before them, negative values
 included, and those of `percent_stacked_line` add their shares of the category.
 A `radar` chart places the categories about a centre, clockwise from the top, and
 measures the values from there. Its gridlines join the categories, the line of a series
 returns to its first value unless the series is shorter than the categories, and the
 labels of the categories, of which each has at most a quarter of the width of the plot,
-stand outside. Its axes have no titles.
+stand outside. Its axes have no titles. A `filled_radar` chart fills the area within the
+line of each series, a later one over the earlier ones.
 
 ```mote
 #chart(kind = "radar", data = {
@@ -71,14 +73,61 @@ label stands to the right of its point unless its position is another of `left`,
 }}, axis = {category = {minimum = 0, maximum = 5, step = 1}})
 ```
 
+A `bubble` chart is a scatter chart whose series have the array `sizes` as well. The area
+of a bubble is in proportion to its size, and the largest of the chart has a quarter of
+the shorter side of the plot as its width. A size that is not positive draws nothing.
+
+```mote
+#chart(kind = "bubble", data = {series = {
+  {name = "Markets", x = {10, 20, 35}, values = {3, 5, 4}, sizes = {10, 40, 20}}
+}})
+```
+
+A `stock` chart shows prices by day. Its series are, in this order, the highest, the lowest
+and the closing price, or the opening, the highest, the lowest and the closing one; another
+number of series is an error of output. A line joins the highest and the lowest price of
+each day. A mark stands at the closing price, or a bar from the opening price to it, which
+is white where the price rose and dark where it fell.
+
+```mote
+#chart(kind = "stock", data = {categories = {"Mon", "Tue"}, series = {
+  {name = "Open", values = {38, 42}}, {name = "High", values = {44, 48}},
+  {name = "Low", values = {36, 40}}, {name = "Close", values = {42, 41}}
+}})
+```
+
+A `pie_of_pie` or a `bar_of_pie` takes the last parts out of a pie and shows them in a
+smaller pie or in a bar beside it. A sector named `Other` stands for them in the pie. The
+argument `split` states how many parts they are; without it they are the last third,
+rounded up.
+
+```mote
+#chart(kind = "bar_of_pie", split = 2, data = {
+  categories = {"Rent", "Wages", "Food", "Other"}, values = {40, 35, 15, 10}
+})
+```
+
+`smooth = true` draws the lines of a chart as curves through their points, and
+`markers = false` leaves out the marks of the points. A series may state either for itself,
+which goes before what the chart states. Both concern the lines of any chart, those of a
+scatter chart included.
+
+```mote
+#chart(kind = "line", smooth = true, markers = false, data = {
+  categories = {"Q1", "Q2", "Q3"}, series = {{name = "North", values = {3, 7, 2}}}
+})
+```
+
 A series of a column, line or area chart, stacked or not, may state `kind = "line"`,
-which draws it as a line over the others, and `axis = "secondary"`, which measures it by
-a second value axis at the right of the plot. The lines do not take part in the stacking
+`"column"` or `"area"`, which draws it in that form with the others. Areas lie beneath
+columns, and columns beneath lines, and the legend names them in this order. A series may
+also state `axis = "secondary"`, which measures it by
+a second value axis at the right of the plot. The series of another form do not take part in the stacking
 of the others. The arguments of `axis.value` belong to the first axis, and `axis.secondary`
 takes the same ones for the second: `title`, `minimum`, `maximum`, `step` and `visible`. A
 second axis that is not visible still measures its series; where every series is on the second axis, the chart
 has that axis alone at its usual place. The first axis of a percentage-stacked chart
-measures shares, so that a line there without the second axis is an error of output.
+measures shares, so that a series of another form there without the second axis is an error of output.
 
 ```mote
 #chart(kind = "column", data = {categories = {"North", "South"}, series = {

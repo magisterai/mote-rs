@@ -41,7 +41,7 @@ pub(crate) fn write(chart: &Chart) -> Result<Vec<u8>, Error> {
 }
 fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
     let columns = if chart.is_scatter() {
-        chart.series.len() * 2
+        chart.series.len() * columns_of_points(chart)
     } else {
         chart.series.len() + 1
     };
@@ -85,7 +85,13 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
             if let Some(place) = series.places.get(index).filter(|_| chart.is_scatter()) {
                 output.push_str(&format!(
                     r#"<c r="{}{row}" s="1"><v>{place}</v></c>"#,
-                    column_name(place_column(series_index))
+                    column_name(place_column(chart, series_index))
+                ));
+            }
+            if let Some(size) = series.sizes.get(index).filter(|_| chart.is_bubble()) {
+                output.push_str(&format!(
+                    r#"<c r="{}{row}" s="1"><v>{size}</v></c>"#,
+                    column_name(value_column(chart, series_index) + 1)
                 ));
             }
             let Some(value) = series.values.get(index) else {
@@ -105,13 +111,17 @@ fn write_worksheet(chart: &Chart, strings: &SharedStrings<'_>) -> String {
 /// places of each series the one before its values.
 pub(super) fn value_column(chart: &Chart, series: usize) -> usize {
     if chart.is_scatter() {
-        series * 2 + 2
+        place_column(chart, series) + 1
     } else {
         series + 2
     }
 }
-pub(super) fn place_column(series: usize) -> usize {
-    series * 2 + 1
+/// The places of the points, their values, and the sizes that bubbles have.
+fn columns_of_points(chart: &Chart) -> usize {
+    if chart.is_bubble() { 3 } else { 2 }
+}
+pub(super) fn place_column(chart: &Chart, series: usize) -> usize {
+    series * columns_of_points(chart) + 1
 }
 struct SharedStrings<'chart> {
     values: Vec<&'chart str>,

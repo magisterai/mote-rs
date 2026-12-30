@@ -35,6 +35,9 @@ pub(crate) fn warnings(
         "text",
         "gap_width",
         "overlap",
+        "split",
+        "smooth",
+        "markers",
         "name",
     ];
     if let Some(data) = crate::properties::object(attributes, "data") {
@@ -86,7 +89,7 @@ pub(crate) fn warnings(
             if let Some(properties) = crate::properties::object(axis, name) {
                 unknown(
                     properties,
-                    if name != "category" || kind == "scatter" {
+                    if name != "category" || matches!(kind.as_str(), "scatter" | "bubble") {
                         &["title", "name", "visible", "minimum", "maximum", "step"]
                     } else {
                         &["title", "name", "visible"]
@@ -101,7 +104,7 @@ pub(crate) fn warnings(
                 "{path}.axis.secondary has no effect unless some series of a column, line or area chart, and not all, have axis = \"secondary\""
             ));
         }
-        if kind.contains("percent_stacked") || matches!(kind.as_str(), "pie" | "doughnut") {
+        if kind.contains("percent_stacked") || super::is_circular(&kind) {
             for name in ["minimum", "maximum", "step"] {
                 if crate::properties::object(axis, "value")
                     .is_some_and(|value| value.contains_key(name))
@@ -113,7 +116,7 @@ pub(crate) fn warnings(
             }
         }
     }
-    if crate::properties::text(attributes, "kind") == "radar" {
+    if crate::properties::text(attributes, "kind").contains("radar") {
         for name in ["category", "value"] {
             let axis = crate::properties::object(attributes, "axis")
                 .and_then(|axis| crate::properties::object(axis, name));
@@ -124,18 +127,34 @@ pub(crate) fn warnings(
             }
         }
     }
-    if crate::properties::text(attributes, "kind") == "scatter" {
+    let kind = crate::properties::text(attributes, "kind");
+    let is_divided = matches!(kind.as_str(), "pie_of_pie" | "bar_of_pie");
+    if attributes.contains_key("split") && !is_divided {
+        warnings.insert(format!(
+            "{path}.split has an effect only on a pie_of_pie or a bar_of_pie"
+        ));
+    }
+    let has_lines =
+        kind == "scatter" || super::is_line(&kind) || super::mixed::has_lines(attributes);
+    for name in ["smooth", "markers"] {
+        if attributes.contains_key(name) && !has_lines {
+            warnings.insert(format!(
+                "{path}.{name} has no effect on a chart without lines"
+            ));
+        }
+    }
+    if matches!(kind.as_str(), "scatter" | "bubble") {
         let labels =
             crate::charts::appearance::DataLabels::from_value(attributes.get("data_labels"));
         if !matches!(labels.position.as_str(), "" | "ctr" | "l" | "r" | "t" | "b") {
             warnings.insert(format!(
-                "{path}.data_labels.position of a scatter chart is center, left, right, top or bottom; the labels stand to the right"
+                "{path}.data_labels.position of a {kind} chart is center, left, right, top or bottom; the labels stand to the right"
             ));
         }
         let data = crate::properties::object(attributes, "data");
         if data.is_some_and(|data| data.contains_key("categories") || data.contains_key("labels")) {
             warnings.insert(format!(
-                "{path}.data.categories have no effect on scatter charts"
+                "{path}.data.categories have no effect on {kind} charts"
             ));
         }
     }
@@ -154,7 +173,7 @@ fn kind_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<Stri
             "{path}.data_labels are omitted from native area charts"
         ));
     }
-    if matches!(kind, "pie" | "doughnut") {
+    if super::is_circular(kind) {
         if labels.enabled && !labels.position.is_empty() {
             warnings.insert(format!("{path}.data_labels.position uses automatic radial placement in native {kind} charts"));
         }
@@ -173,7 +192,14 @@ fn kind_limits(attributes: &Properties, path: &str, warnings: &mut BTreeSet<Stri
     }
     if matches!(
         kind,
-        "area" | "stacked_area" | "percent_stacked_area" | "pie" | "doughnut" | "scatter"
+        "area"
+            | "stacked_area"
+            | "percent_stacked_area"
+            | "pie"
+            | "doughnut"
+            | "scatter"
+            | "bubble"
+            | "filled_radar"
     ) || super::is_line(kind)
     {
         for name in ["gap_width", "overlap"] {

@@ -139,9 +139,16 @@ impl ChartPlanner<'_, '_> {
             };
             let points: Vec<_> = (0..shown).map(|index| at(index, distance(index))).collect();
             let closed = shown == count && count > 2;
-            self.path(points.clone(), closed, None, Some((&color, 2.0)));
+            let is_filled = chart.kind == "filled_radar";
+            if is_filled {
+                self.path(points.clone(), true, Some(&color), None);
+            } else {
+                self.path(points.clone(), closed, None, Some((&color, 2.0)));
+            }
             for (index, point) in points.into_iter().enumerate() {
-                self.ellipse(point, [5.0, 5.0], 24, &color);
+                if !is_filled && series.has_markers() {
+                    self.ellipse(point, [5.0, 5.0], 24, &color);
+                }
                 if chart.data_labels.enabled {
                     data_labels.push((
                         at(index, distance(index) + DATA_LABEL_SHARE * radius),

@@ -530,11 +530,10 @@ fn a_kind_or_an_axis_without_effect_is_reported() {
             .any(|warning| warning.contains("entry 3 axis has no effect on bar charts")),
         "{warnings:?}"
     );
-    let warnings = drawn(&mixed("column", "kind = \"area\"")).warnings;
+    let warnings = drawn(&mixed("column", "kind = \"pie\"")).warnings;
     assert!(
-        warnings
-            .iter()
-            .any(|warning| warning.contains("entry 3 kind has no effect unless it is \"line\"")),
+        warnings.iter().any(|warning| warning
+            .contains("entry 3 kind has no effect unless it is one of line, column, area")),
         "{warnings:?}"
     );
 }

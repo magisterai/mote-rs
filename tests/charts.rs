@@ -86,7 +86,7 @@ fn invalid_chart_signatures_and_formatting_are_rejected_before_output() {
         "#chart(data={1,2})",
         "#chart({values={1}})",
         "#chart(data={values={1}})[body]",
-        "#chart(data={values={1}},kind='bubble')",
+        "#chart(data={values={1}},kind='surface')",
         "#chart(data={values={1}},title=true)",
         "#chart(data={values={1}},width=pt(-1))",
         "#chart(data={values={1}},legend='r')",

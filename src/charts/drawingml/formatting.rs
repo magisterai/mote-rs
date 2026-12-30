@@ -125,8 +125,8 @@ pub(super) fn data_labels(chart: &Chart) -> Result<String, Error> {
     // Office repairs these charts with an explicit label position, or with one that
     // belongs to a bar.
     let fits = match kind {
-        "doughnut" | "radar" => false,
-        "scatter" => matches!(labels.position.as_str(), "ctr" | "l" | "r" | "t" | "b"),
+        "doughnut" | "radar" | "filled_radar" => false,
+        "scatter" | "bubble" => matches!(labels.position.as_str(), "ctr" | "l" | "r" | "t" | "b"),
         _ => true,
     };
     if !labels.position.is_empty() && fits {

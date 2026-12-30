@@ -14,7 +14,8 @@ and [value-domain](attributes/values.md) inventories.
   arguments. Shared `properties` overrides and retained unknown metadata.
 - [x] `kind`: column, bar, line, stacked_line, percent_stacked_line, pie, doughnut, stacked_column, stacked_bar,
   percent_stacked_column, percent_stacked_bar, area, stacked_area,
-  percent_stacked_area, radar, scatter. Omitted kind stays absent in the model and resolves to column.
+  percent_stacked_area, radar, filled_radar, scatter, bubble, stock, pie_of_pie,
+  bar_of_pie. Omitted kind stays absent in the model and resolves to column.
 - [x] `title`: string or number normalized to text, or an object with `text`,
   `size`, `bold`, `italic`, `color` and `font`; an untitled chart deletes the
   automatic title and reserves no native title space.
@@ -180,11 +181,10 @@ A radar chart is written with the style `marker`. Its radius, its scale, whose e
 not padded, its labels and the lines into which they break lie within a point of the
 exports of PowerPoint for charts of 150 to 250 points height and labels of 9 to 14
 points ([tests](../../tests/chart_kinds.rs)). Its data labels stand a fifth of the
-radius beyond their points, as in Office. The filled style and the style without markers
-have no kind, and a value below a stated minimum is drawn at the centre, which is not
+radius beyond their points, as in Office. A value below a stated minimum is drawn at the centre, which is not
 compared with Office.
 
-- [x] `data.series` entries `kind`: line, and `axis`: secondary, in column, line and area
+- [x] `data.series` entries `kind`, and `axis`: secondary, in column, line and area
   charts and their stacked forms; a warning elsewhere. Editable output writes one chart
   for each kind and axis. A hidden first axis beside a second one is written with no
   labels instead of `delete`, since Office measures all series by the axis that remains.
@@ -202,15 +202,22 @@ compared with Office.
 - [x] `axis.category` entries `minimum`, `maximum` and `step` of a scatter chart, and
   `data.series` entry `kind`: line, which joins the points of a series; both agree with the
   exports of PowerPoint and Word ([tests](../../tests/chart_kinds.rs)).
-- [ ] Smooth curves between the points of a scatter chart, and lines without markers, have no
-  argument.
+- [x] `smooth` and `markers`: booleans of a chart or of a series; the curves of lines, and
+  their marks. `data.series` entry `kind`: column and area as well as line. `data.series`
+  entry `sizes` of a bubble chart. `split`: positive integer; the parts beside a divided pie,
+  written as `splitType` pos ([tests](../../tests/chart_forms.rs)).
+
+The bubbles, the bars and lines of a stock chart, the two plots of a divided pie, the areas
+of a filled radar chart and the curves lie within a point of the exports of PowerPoint for
+labels of 9 points. The prices of a stock chart, whose colours have no argument, are white
+and dark. The labels of a second pie are not compared with Office.
 
 The points of a scatter chart are joined where a series asks for it. The ranges and steps
 of both its axes, its plot, its legend and its data labels lie within a point and a half of
 the exports of PowerPoint for labels of 9 points ([tests](../../tests/chart_kinds.rs)).
 
 Unsupported standard families remain in the linked inventories: 3D charts, other
-combinations of charts, bubble/stock/surface charts, chart drawings, arbitrary formulas
+combinations of charts, surface charts, chart drawings, arbitrary formulas
 and external data, trendlines, error bars, date axes, per-point overrides,
 manual layouts, legend-entry overrides, rich label formatting, modern extended
 chart families and Microsoft chart styling extensions. No new authoring names are

@@ -1,4 +1,4 @@
-use super::{Error, Series, text, text_or};
+use super::{Error, Form, Series, boolean, text, text_or};
 use crate::model::{Properties, Value};
 
 pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Series>), Error> {
@@ -23,9 +23,11 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
                 array(fields.get("values")).map(|values| {
                     let name = text_or(fields.get("name"), &format!("Series {}", index + 1));
                     Ok::<_, Error>(Series {
-                        is_line: text(fields.get("kind")) == "line",
+                        form: Form::named(&text(fields.get("kind"))),
+                        is_smooth: fields.get("smooth").map(|value| boolean(Some(value))),
+                        has_markers: fields.get("markers").map(|value| boolean(Some(value))),
                         is_secondary: text(fields.get("axis")) == "secondary",
-                        ..resolve_series(name, values, array(fields.get("x")))?
+                        ..resolve_series(name, values, fields)?
                     })
                 })
             })
@@ -34,7 +36,7 @@ pub(super) fn resolve(data: Option<&Properties>) -> Result<(Vec<String>, Vec<Ser
         vec![resolve_series(
             text_or(data.get("name"), "Series 1"),
             values,
-            array(data.get("x")),
+            data,
         )?]
     } else {
         Vec::new()
@@ -79,7 +81,9 @@ pub(crate) fn warnings(data: &Properties, path: &str) -> Vec<String> {
                             fields.get("values"),
                             &mut warnings,
                         );
-                        places_warnings(&format!("{path} x"), fields, &mut warnings);
+                        for name in ["x", "sizes"] {
+                            places_warnings(&path, name, fields, &mut warnings);
+                        }
                     }
                     _ => warnings.push(format!(
                         "{path} is not a table with a values array and gives the chart no series"
@@ -105,14 +109,21 @@ fn stated<'value>(fields: &'value Properties, name: &str) -> Option<&'value Valu
     fields.get(name).filter(|value| **value != Value::Nil)
 }
 
-/// The points of a scatter chart have a place and a value each.
-fn places_warnings(path: &str, series: &Properties, warnings: &mut Vec<String>) {
-    let Some(places) = stated(series, "x") else {
+/// The points of a scatter chart have a place and a value each, and those of a bubble chart a
+/// size.
+fn places_warnings(path: &str, name: &str, series: &Properties, warnings: &mut Vec<String>) {
+    let Some(places) = stated(series, name) else {
         return;
     };
+    let path = format!("{path} {name}");
     let Value::Array(places) = places else {
         warnings.push(format!(
-            "{path} is not an array; the points stand at 1, 2 and so on"
+            "{path} is not an array; {}",
+            if name == "x" {
+                "the points stand at 1, 2 and so on"
+            } else {
+                "all bubbles have one size"
+            }
         ));
         return;
     };
@@ -166,11 +177,7 @@ fn array(value: Option<&Value>) -> Option<&[Value]> {
     }
 }
 /// Points whose places are not stated stand at 1, 2 and so on.
-fn resolve_series(
-    name: String,
-    values: &[Value],
-    places: Option<&[Value]>,
-) -> Result<Series, Error> {
+fn resolve_series(name: String, values: &[Value], fields: &Properties) -> Result<Series, Error> {
     let finite = |values: &[Value], member: &str| {
         values
             .iter()
@@ -189,7 +196,11 @@ fn resolve_series(
             .collect::<Result<Vec<_>, _>>()
     };
     let values = finite(values, "value")?;
-    let places = match places {
+    let sizes = match array(fields.get("sizes")) {
+        Some(sizes) => finite(sizes, "size")?,
+        None => vec![1.0; values.len()],
+    };
+    let places = match array(fields.get("x")) {
         Some(places) => finite(places, "x")?,
         None => (1..=values.len()).map(|index| index as f64).collect(),
     };
@@ -197,6 +208,7 @@ fn resolve_series(
         name,
         values,
         places,
+        sizes,
         ..Series::default()
     })
 }
