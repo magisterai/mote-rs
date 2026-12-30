@@ -550,30 +550,34 @@
     },
     {
       "example": "drawings/3",
-      "model": "drawings-adjustments"
+      "model": "teardrop_point"
     },
     {
       "example": "drawings/4",
-      "model": "drawings-outlines"
+      "model": "drawings-adjustments"
     },
     {
       "example": "drawings/5",
-      "model": "drawings-2"
+      "model": "drawings-outlines"
     },
     {
       "example": "drawings/6",
-      "model": "drawings-3"
+      "model": "drawings-2"
     },
     {
       "example": "drawings/7",
-      "model": "drawings-connection"
+      "model": "drawings-3"
     },
     {
       "example": "drawings/8",
-      "model": "drawings-route"
+      "model": "drawings-connection"
     },
     {
       "example": "drawings/9",
+      "model": "drawings-route"
+    },
+    {
+      "example": "drawings/10",
       "model": "drawings-gradients"
     },
     {
@@ -15196,6 +15200,90 @@
               },
               "category": "block",
               "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "teardrop_point": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "fill": "#28734f",
+            "kind": "teardrop",
+            "point": 150.0,
+            "position": {
+              "height": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "width": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "x": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              },
+              "y": {
+                "text": "1in",
+                "unit": "in",
+                "value": 1.0
+              }
+            },
+            "rotation": "-45"
+          },
+          "category": "block",
+          "kind": "shape"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "fill": "#28734f",
+                "kind": "teardrop",
+                "point": 150.0,
+                "position": {
+                  "height": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "width": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "x": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  },
+                  "y": {
+                    "text": "1in",
+                    "unit": "in",
+                    "value": 1.0
+                  }
+                },
+                "rotation": "-45"
+              },
+              "category": "block",
+              "kind": "shape"
             }
           ],
           "footer_properties": {},

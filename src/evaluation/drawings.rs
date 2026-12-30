@@ -28,6 +28,7 @@ pub(super) fn normalize(
         "tail" if kind == ElementKind::Shape => attributes::normalize_length_map(value, span, name),
         "angles" if kind == ElementKind::Shape => angles(value, span),
         "head" if kind == ElementKind::Shape => head(value, span),
+        "point" if kind == ElementKind::Shape => drop_point(value, span),
         "outline" if kind == ElementKind::Shape => outline(value, span, "shape"),
         "arrow" if kind == ElementKind::Line => arrows(value, span),
         "cap" if kind == ElementKind::Line => {
@@ -277,6 +278,16 @@ fn head(value: Value, span: Span) -> Result<Value, Diagnostic> {
         fields.insert("angle".into(), Value::Number(angle));
     }
     Ok(Value::Object(fields))
+}
+/// How far the point of a drop reaches, in percent of the way to the corner of its frame.
+fn drop_point(value: Value, span: Span) -> Result<Value, Diagnostic> {
+    let text = value.to_text();
+    let percent = text.trim().trim_end_matches('%').trim().parse::<f64>();
+    percent
+        .ok()
+        .filter(|percent| (0.0..=200.0).contains(percent))
+        .map(Value::Number)
+        .ok_or_else(|| Diagnostic::new(span, "point must be a percentage from 0 to 200"))
 }
 fn angles(value: Value, span: Span) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, "angles")?;

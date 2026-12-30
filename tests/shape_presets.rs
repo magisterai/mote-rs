@@ -124,7 +124,8 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
 #shape(kind = "donut", position = { x = pt(320), y = pt(10), width = pt(60), height = pt(40) }, thickness = pt(10))
 #shape(kind = "frame", position = { x = pt(320), y = pt(100), width = pt(60), height = pt(40) }, thickness = pt(100))
 #shape(kind = "cube", position = { x = pt(320), y = pt(200), width = pt(60), height = pt(60) })
-#shape(kind = "circular_arrow", position = { x = pt(100), y = pt(200), width = pt(80), height = pt(60) }, thickness = pt(6), head = { width = pt(15), angle = "6deg" })"##,
+#shape(kind = "circular_arrow", position = { x = pt(100), y = pt(200), width = pt(80), height = pt(60) }, thickness = pt(6), head = { width = pt(15), angle = "6deg" })
+#shape(kind = "teardrop", position = { x = pt(200), y = pt(200), width = pt(80), height = pt(60) }, point = "150%")"##,
     );
     let guide = |name: &str, value: i64| format!("<a:gd name=\"{name}\" fmla=\"val {value}\"/>");
     assert_eq!(
@@ -170,6 +171,10 @@ fn the_arguments_of_a_kind_adjust_its_preset() {
                 guide("adj4", 10800000),
                 guide("adj5", 12500)
             ),
+            format!(
+                "prst=\"teardrop\"><a:avLst>{}</a:avLst>",
+                guide("adj", 150000)
+            ),
         ]
     );
     assert_eq!(planned(&document).warnings, Vec::<String>::new());
@@ -197,6 +202,37 @@ fn a_teardrop_runs_to_the_corner_of_its_frame() {
     assert!(near(180.0, 50.0) < 0.001);
     assert!(near(100.0, 80.0) < 0.001);
     assert!(near(100.0, 50.0) > 10.0);
+}
+
+#[test]
+fn the_point_of_a_teardrop_reaches_a_percentage_of_the_way_to_the_corner() {
+    let drop = |point: &str| {
+        let source = format!(
+            "#shape(kind = \"teardrop\", fill = \"#336699\", position = {{ x = pt(100), y = pt(50), width = pt(80), height = pt(60) }}, point = {point})"
+        );
+        let paths = paths(&deck(&source));
+        // The point lies farthest toward the upper right.
+        let reach = |point: &[f64; 2]| point[0] - point[1];
+        let mut points = paths[0].points.iter();
+        let first = *points.next().unwrap();
+        let farthest = points.fold(first, |most, point| {
+            if reach(point) > reach(&most) {
+                *point
+            } else {
+                most
+            }
+        });
+        farthest.map(f64::round)
+    };
+    assert_eq!(drop("100"), [180.0, 50.0]);
+    assert_eq!(drop("150"), [200.0, 35.0]);
+    let refused = mote::compile(
+        "#shape(kind = \"teardrop\", position = { width = pt(60), height = pt(60) }, point = 201)",
+    );
+    assert_eq!(
+        refused.unwrap_err().message,
+        "point must be a percentage from 0 to 200"
+    );
 }
 
 #[test]

@@ -79,10 +79,18 @@ const ADJUSTMENTS: &[(&str, &str, &[&str])] = &[
     ("circular_arrow", "head", &["adj5", "adj2"]),
     ("donut", "thickness", &["adj"]),
     ("frame", "thickness", &["adj1"]),
+    ("teardrop", "point", &["adj"]),
 ];
 
 /// The arguments of a shape that adjust its preset.
-pub(crate) const ADJUSTING: [&str; 5] = ["corner_radius", "tail", "angles", "thickness", "head"];
+pub(crate) const ADJUSTING: [&str; 6] = [
+    "corner_radius",
+    "tail",
+    "angles",
+    "thickness",
+    "head",
+    "point",
+];
 
 /// The fields of the adjusting arguments that are tables.
 pub(crate) const ADJUSTING_FIELDS: [(&str, &[&str]); 3] = [
@@ -222,6 +230,11 @@ pub(crate) fn adjustments(attributes: &Properties, size: [i64; 2]) -> Vec<(&'sta
                 fields
                     .and_then(|fields| number(fields, "angle"))
                     .map(|degrees| (degrees * 60000.0).round() as i64),
+            ],
+            // The preset holds a percentage in thousandths.
+            "point" => [
+                number(attributes, "point").map(|percent| (percent * 1000.0).round() as i64),
+                None,
             ],
             // A corner radius or a thickness is a share of the shorter side,
             // in hundred thousandths and at most a half.

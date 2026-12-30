@@ -94,7 +94,7 @@ or number and becomes text.</p>
 <tr><td>Symbols</td><td><code>star4</code>, <code>star5</code>, <code>heart</code>, <code>lightning_bolt</code>, <code>teardrop</code></td></tr>
 </tbody></table>
 </div>
-<p>Five arguments adjust the preset of a kind. On a shape of another kind each is
+<p>Six arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.</p>
 <p><code>corner_radius</code> is a nonnegative length: the radius of each corner of a
 <code>round_rect</code> shape. The radius is at most half the shorter side of the shape,
@@ -126,6 +126,11 @@ the head across the arc, at most half the shorter side of the shape, and <code>a
 number of degrees from the <code>end</code> of the arc to the point of the head, which may be text
 with a <code>deg</code> suffix. A field that is omitted keeps the default of the preset, whose head
 is a quarter of the shorter side wide. An arc is at most as thick as its head is wide.</p>
+<p><code>point</code> states how far the point of a <code>teardrop</code> reaches from the centre of the frame, as
+a percentage of the way to the upper right corner. The value is from 0 to 200, and may be
+text with a percent sign; the default is 100. Beyond that the point leaves the frame.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
+       kind = &quot;teardrop&quot;, point = 150, rotation = -45, fill = &quot;#28734f&quot;)</code></pre></div>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
        kind = &quot;rect_callout&quot;, tail = {x = inch(<span class="token-number">3.5</span>), y = inch(<span class="token-number">2.5</span>)})[Note]
 <span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">4</span>), <span class="token-property">y</span> = inch(<span class="token-number">1</span>), <span class="token-property">width</span> = inch(<span class="token-number">1</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
@@ -368,7 +373,7 @@ or number and becomes text.
 | Braces | `left_brace`, `right_brace` |
 | Symbols | `star4`, `star5`, `heart`, `lightning_bolt`, `teardrop` |
 
-Five arguments adjust the preset of a kind. On a shape of another kind each is
+Six arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.
 
 `corner_radius` is a nonnegative length: the radius of each corner of a
@@ -408,6 +413,15 @@ the head across the arc, at most half the shorter side of the shape, and `angle`
 number of degrees from the `end` of the arc to the point of the head, which may be text
 with a `deg` suffix. A field that is omitted keeps the default of the preset, whose head
 is a quarter of the shorter side wide. An arc is at most as thick as its head is wide.
+
+`point` states how far the point of a `teardrop` reaches from the centre of the frame, as
+a percentage of the way to the upper right corner. The value is from 0 to 200, and may be
+text with a percent sign; the default is 100. Beyond that the point leaves the frame.
+
+```mote
+#shape(position = {x = inch(1), y = inch(1), width = inch(1), height = inch(1)},
+       kind = "teardrop", point = 150, rotation = -45, fill = "#28734f")
+```
 
 ```mote
 #shape(position = {x = inch(1), y = inch(1), width = inch(2), height = inch(1)},

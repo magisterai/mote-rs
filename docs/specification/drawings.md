@@ -59,7 +59,7 @@ or number and becomes text.
 | Braces | `left_brace`, `right_brace` |
 | Symbols | `star4`, `star5`, `heart`, `lightning_bolt`, `teardrop` |
 
-Five arguments adjust the preset of a kind. On a shape of another kind each is
+Six arguments adjust the preset of a kind. On a shape of another kind each is
 retained without effect, and output reports a warning.
 
 `corner_radius` is a nonnegative length: the radius of each corner of a
@@ -99,6 +99,15 @@ the head across the arc, at most half the shorter side of the shape, and `angle`
 number of degrees from the `end` of the arc to the point of the head, which may be text
 with a `deg` suffix. A field that is omitted keeps the default of the preset, whose head
 is a quarter of the shorter side wide. An arc is at most as thick as its head is wide.
+
+`point` states how far the point of a `teardrop` reaches from the centre of the frame, as
+a percentage of the way to the upper right corner. The value is from 0 to 200, and may be
+text with a percent sign; the default is 100. Beyond that the point leaves the frame.
+
+```mote
+#shape(position = {x = inch(1), y = inch(1), width = inch(1), height = inch(1)},
+       kind = "teardrop", point = 150, rotation = -45, fill = "#28734f")
+```
 
 ```mote
 #shape(position = {x = inch(1), y = inch(1), width = inch(2), height = inch(1)},

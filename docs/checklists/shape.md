@@ -51,7 +51,8 @@ property has no implied Mote argument or output support.
 - [x] `head`: `width`, a length, and `angle`, degrees; the head of a circular_arrow; a
   warning on another kind. PowerPoint's export of thin and thick arrows, and of a
   teardrop, agrees with native output.
-- [ ] How far the point of a teardrop reaches, which the guide `adj` of the preset holds.
+- [x] `point`: a percentage from 0 to 200; how far the point of a teardrop reaches; a
+  warning on another kind ([tests](../../tests/shape_presets.rs)).
 - [x] `outline`: the path notation of SVG with the commands M, L, H, V, Q, C and Z
   in capitals, whose coordinates are shares of the frame. DOCX and PPTX write a
   `custGeom` with one path, the whole frame as its text rectangle, and a

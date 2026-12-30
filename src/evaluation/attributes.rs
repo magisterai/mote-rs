@@ -261,7 +261,7 @@ fn validate_named_argument(
             },
             Shape => match name {
                 "animate" => Some(ArgumentType::Collection),
-                "name" | "rotation" | "opacity" => Some(ArgumentType::NumberOrString),
+                "name" | "rotation" | "opacity" | "point" => Some(ArgumentType::NumberOrString),
                 "kind" | "outline" | "alignment" | "vertical_alignment" | "wrap" => {
                     Some(ArgumentType::String)
                 }

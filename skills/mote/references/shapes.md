@@ -58,7 +58,7 @@ one drawing.
 - Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
   `lightning_bolt` and `teardrop`.
 
-Four arguments adjust particular kinds, and warn on any other kind.
+Five arguments adjust particular kinds, and warn on any other kind.
 
 - The `tail` argument, `{ x, y }`, is the point at which the tail of a callout
   ends, measured as the `x` and `y` of the position are.
@@ -71,6 +71,8 @@ Four arguments adjust particular kinds, and warn on any other kind.
 - The `head` argument, `{ width, angle }`, is the head of a `circular_arrow`: its
   width across the arc, and the degrees from the `end` to its point, as in
   `thickness = pt(6), head = { width = pt(14), angle = 6 }`.
+- The `point` argument is a percentage from 0 to 200: how far the point of a
+  `teardrop` reaches toward the corner of its frame, by default 100.
 
 ```mote
 #document(body = false, page = { size = "16:9" })

@@ -100,7 +100,7 @@ with a point) and <code>circular_arrow</code>.</li>
 <li>Braces and symbols: <code>left_brace</code>, <code>right_brace</code>, <code>star4</code>, <code>star5</code>, <code>heart</code>,
 <code>lightning_bolt</code> and <code>teardrop</code>.</li>
 </ul>
-<p>Four arguments adjust particular kinds, and warn on any other kind.</p>
+<p>Five arguments adjust particular kinds, and warn on any other kind.</p>
 <ul>
 <li>The <code>tail</code> argument, <code>{ x, y }</code>, is the point at which the tail of a callout
 ends, measured as the <code>x</code> and <code>y</code> of the position are.</li>
@@ -113,6 +113,8 @@ the band of a <code>frame</code>, or of the arc of a <code>block_arc</code> or a
 <li>The <code>head</code> argument, <code>{ width, angle }</code>, is the head of a <code>circular_arrow</code>: its
 width across the arc, and the degrees from the <code>end</code> to its point, as in
 <code>thickness = pt(6), head = { width = pt(14), angle = 6 }</code>.</li>
+<li>The <code>point</code> argument is a percentage from 0 to 200: how far the point of a
+<code>teardrop</code> reaches toward the corner of its frame, by default 100.</li>
 </ul>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#document</span>(<span class="token-property">body</span> = <span class="token-constant">false</span>, <span class="token-property">page</span> = { <span class="token-property">size</span> = <span class="token-string">&quot;16:9&quot;</span> })
 
@@ -314,7 +316,7 @@ one drawing.
 - Braces and symbols: `left_brace`, `right_brace`, `star4`, `star5`, `heart`,
   `lightning_bolt` and `teardrop`.
 
-Four arguments adjust particular kinds, and warn on any other kind.
+Five arguments adjust particular kinds, and warn on any other kind.
 
 - The `tail` argument, `{ x, y }`, is the point at which the tail of a callout
   ends, measured as the `x` and `y` of the position are.
@@ -327,6 +329,8 @@ Four arguments adjust particular kinds, and warn on any other kind.
 - The `head` argument, `{ width, angle }`, is the head of a `circular_arrow`: its
   width across the arc, and the degrees from the `end` to its point, as in
   `thickness = pt(6), head = { width = pt(14), angle = 6 }`.
+- The `point` argument is a percentage from 0 to 200: how far the point of a
+  `teardrop` reaches toward the corner of its frame, by default 100.
 
 ```mote
 #document(body = false, page = { size = "16:9" })
