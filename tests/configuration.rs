@@ -1,4 +1,8 @@
-use mote::{compile, json::to_json, model::Value};
+use mote::{
+    compile,
+    json::to_json,
+    model::{Content, Value},
+};
 use serde_json::json;
 
 #[test]
@@ -151,5 +155,31 @@ fn integer_column_strings_remain_exact_before_output_range_validation() {
         "\"0\"",
     ] {
         assert!(compile(&format!("#document(columns = {{ count = {count} }})")).is_err());
+    }
+}
+
+#[test]
+fn a_setting_between_two_lines_of_text_ends_the_paragraph() {
+    for setting in [
+        "#document(page = { orientation = \"landscape\" })",
+        "#metadata(title = \"Title\")",
+        "#font(name = \"Inter\", bold = true)",
+        "#style \"Lead\" (run = { bold = true })",
+        "#set paragraph(alignment = \"center\")",
+    ] {
+        let document = compile(&format!("One\n{setting}\nTwo\n")).unwrap();
+        let texts: Vec<_> = document
+            .content
+            .iter()
+            .map(|content| match content {
+                Content::Element(element) => format!("{:?} {:?}", element.kind, element.children),
+                Content::Text(text) => text.clone(),
+            })
+            .collect();
+        assert_eq!(
+            texts,
+            ["Paragraph [Text(\"One\")]", "Paragraph [Text(\"Two\")]"],
+            "{setting}"
+        );
     }
 }

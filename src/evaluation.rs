@@ -447,6 +447,15 @@ fn evaluate_nodes(
             continue;
         }
         skip_declaration_trivia = false;
+        if mode.is_block()
+            && let NodeKind::Call(call) = &node.kind
+            && matches!(
+                call.name.as_str(),
+                "document" | "metadata" | "font" | "style" | "layout"
+            )
+        {
+            flush_paragraph(&mut paragraph, &mut result, &document.bindings);
+        }
         if let NodeKind::Call(call) = &node.kind
             && call.name == "layout"
         {

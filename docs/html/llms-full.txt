@@ -7094,7 +7094,9 @@ has is replaced by `?`, of which a warning tells.
 `document` sets document-wide properties. It accepts named arguments and no body,
 returns no visible content, and does not split the content into sections. Put it
 near the start so the page setup is easy to find. It also takes effect when called
-later or inside an evaluated body, as with font and style declarations.
+later or inside an evaluated body, as with font and style declarations. Between two
+lines of text it ends the paragraph above it, and the line below begins another, as
+it does for `metadata`, `font`, `style`, `layout`, and `set`.
 
 `page` and `margin` are property objects. Omitted values remain omitted in the
 model. Repeated declarations merge their fields: a later field replaces the same
