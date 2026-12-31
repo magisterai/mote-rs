@@ -258,3 +258,30 @@ fn two_adjacent_tables_are_parted_by_an_empty_paragraph() {
         &support::package(&format!("{}{}", table("First"), table("Second")))["word/document.xml"];
     assert!(document.contains("</w:tbl><w:p/><w:tbl>"));
 }
+
+#[test]
+fn a_blank_line_is_as_high_as_the_text_that_its_span_would_hold() {
+    let resolver = mote::source::FileAssetResolver::new(".").unwrap();
+    let step = |line: &str| {
+        let source = format!("Above.\n\n{line}\n\nBelow.\n");
+        let document = mote::compile(&source).unwrap();
+        let planned = mote::render::plan(&document, &resolver, None).unwrap();
+        let lines = &planned.output.pages[0].lines;
+        lines.last().unwrap().top - lines[0].top
+    };
+    let near = |first: f64, second: f64| assert!((first - second).abs() < 0.01, "{first} {second}");
+    near(step("#paragraph[]"), step("x"));
+    for size in [4, 20, 40] {
+        let span = |text: &str| format!("#paragraph[#span(size = pt({size}))[{text}]]");
+        near(step(&span("")), step(&span("x")));
+    }
+
+    let source = "Above.\n\n#paragraph[#span(size = pt(20))[]]\n\nBelow.\n";
+    let package = mote::docx::emit(&mote::compile(source).unwrap()).unwrap();
+    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(package)).unwrap();
+    let mut xml = String::new();
+    let mut part = archive.by_name("word/document.xml").unwrap();
+    std::io::Read::read_to_string(&mut part, &mut xml).unwrap();
+    let mark = r#"<w:p><w:pPr><w:rPr><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:pPr></w:p>"#;
+    assert!(xml.contains(mark), "{xml}");
+}

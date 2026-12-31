@@ -346,6 +346,18 @@ impl<'document> LayoutStyleResolver<'document> {
         }
         style
     }
+    /// Gives a paragraph that holds an empty span alone the height of the text that the span
+    /// would hold.
+    pub(crate) fn hold_empty_span(
+        &self,
+        style: &mut ParagraphStyle,
+        content: &[crate::model::Content],
+    ) {
+        if let Some(span) = crate::formatting::lone_empty_span(content) {
+            style.text = self.inline(span, &style.text);
+            style.line_height = style.line_spacing.height(&style.text);
+        }
+    }
     pub fn inline(&self, element: &Element, inherited: &Shared<TextStyle>) -> Shared<TextStyle> {
         let mut style = inherited.clone();
         let (mut bold, mut italic) = emphasis(style.measurement.variant);

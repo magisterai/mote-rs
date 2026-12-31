@@ -397,7 +397,8 @@ impl BlockBuilder<'_, '_, '_> {
         if element.kind == ElementKind::Paragraph {
             display_lone_equation(&mut element);
         }
-        let style = self.styles.paragraph(&element);
+        let mut style = self.styles.paragraph(&element);
+        self.styles.hold_empty_span(&mut style, &element.children);
         let mut runs = resolve_inline(&element.children, &style.text, self.styles);
         super::images::load_line_pictures(&mut runs, self.images, self.width)?;
         if element.kind == ElementKind::Raw

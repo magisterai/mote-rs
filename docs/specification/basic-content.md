@@ -65,6 +65,10 @@ An explicit empty body still creates a paragraph block with no inline children:
 #paragraph[]
 ```
 
+An empty paragraph is a blank line, as high as the text that it would hold. An empty span
+within it states the format of that text: `#paragraph[#span(size = pt(20))[]]`, or the span
+alone on its line, is a blank line for text of 20 points.
+
 ## 3. Headings
 
 `heading` produces one heading block. A level expresses position in a hierarchy:

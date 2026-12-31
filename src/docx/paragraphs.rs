@@ -63,7 +63,10 @@ fn write_content(
             &resources.active_text,
             styles,
         )?),
-        None => is_empty.then(|| resources.active_text.clone()),
+        None if is_empty => Some(resources.active_text.clone()),
+        None => crate::formatting::lone_empty_span(children)
+            .map(|span| resources.active_text.for_element(span, styles))
+            .transpose()?,
     };
     let mut paragraph = opening(
         &attributes,

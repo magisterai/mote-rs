@@ -53,9 +53,8 @@ image child, and is contain where omitted: the whole image is shown in its
 proportion, centred in the box. A `width` or `height` of the image itself has
 no effect in a box. Rotation and flip metadata are not box geometry controls.
 
-An empty paragraph and an empty line after a line break are as high as the text that
-they would hold. `#paragraph[#span(size = pt(20))[]]` is an empty line for text of 20
-points.
+An empty line after a line break, like an empty paragraph, is as high as the text that it
+would hold.
 
 `text.fit` normalizes none to clip, autofit to shrink, and resize to resize_shape.
 A box whose text falls below its frame, because `text.fit` is clip or absent or

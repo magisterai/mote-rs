@@ -1,6 +1,6 @@
 //! Declared-style resolution, independent of output defaults and font measurement.
 
-use crate::model::{Document, Element, ElementKind, Properties, StyleDeclaration, Value};
+use crate::model::{Content, Document, Element, ElementKind, Properties, StyleDeclaration, Value};
 use std::collections::BTreeSet;
 
 const RUN_PROPERTIES: &[&str] = &[
@@ -228,6 +228,13 @@ impl<'document> StyleResolver<'document> {
     }
 }
 
+/// The span that a paragraph without text holds alone, whose format is that of the empty line.
+pub(crate) fn lone_empty_span(content: &[Content]) -> Option<&Element> {
+    let [Content::Element(span)] = content else {
+        return None;
+    };
+    (span.kind == ElementKind::Span && span.children.is_empty()).then_some(span)
+}
 fn string_property<'properties>(
     properties: &'properties Properties,
     name: &str,

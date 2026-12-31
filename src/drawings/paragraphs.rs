@@ -161,14 +161,7 @@ fn paragraph(
 ) -> DrawingParagraph {
     let mut style = styles.drawing_paragraph(base, attributes, implicit);
     let runs = resolve_runs(content, &style.text, styles);
-    // An empty paragraph has the height of the text that its span would hold.
-    if runs.is_empty()
-        && let [Content::Element(span)] = content
-        && span.kind == ElementKind::Span
-    {
-        style.text = styles.inline(span, &style.text);
-        style.line_height = style.line_spacing.height(&style.text);
-    }
+    styles.hold_empty_span(&mut style, content);
     // The smallest text bears on the lines of a slide. Word measures each line by what it holds.
     let smallest = runs
         .iter()
