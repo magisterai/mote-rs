@@ -6,7 +6,10 @@
 
 An image is a block containing external raster media. `#image("diagram.png")`
 produces an `image` element with `src = "diagram.png"` and no children. Unlike
-inline text, an image starts its own flow block. `src` is a required nonempty
+inline text, an image starts its own flow block. An image written within a paragraph
+therefore divides it: the words before the image, the image and the words after it are
+three blocks. An image cannot stand within a line of text, as a picture that Word places
+"in line with text" does. `src` is a required nonempty
 string, positional or named; supplying both is invalid. The directive accepts
 no content body. A positional source overrides `properties.src`.
 

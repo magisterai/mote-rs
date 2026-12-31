@@ -18,6 +18,9 @@ a network address is not fetched.
   inch. With one of them, the other follows the image's proportions; with both,
   the image is stretched to that frame. An image wider than the text column is
   reduced to fit.
+- An image is always a block of its own. It cannot stand within a line of text; one
+  written within a sentence divides the paragraph. An icon beside words belongs in a
+  table cell next to the cell of the words.
 - The `alignment` argument is `left`, `center` or `right`.
 - The `alt` argument is the alternative text read by assistive software.
 - The `crop` table gives `left`, `top`, `right` and `bottom` percentages, and

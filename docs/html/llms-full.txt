@@ -1261,6 +1261,9 @@ adds size, alignment and transforms:
   inch. With one of them, the other follows the proportions of the image.
 - An image wider than the text column is reduced to fit.
 - `alt` is the text read by assistive software, and is kept in every output.
+- An image always has a place of its own between paragraphs. It cannot sit within a
+  line of text, as it can in Word: an image written in the middle of a sentence
+  divides the paragraph in two.
 
 ## Crop, rotation and opacity
 
@@ -2330,7 +2333,10 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 
 ## In a document
 
-A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
+A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. It
+cannot sit within a line of text, as it can in Word: a shape written in the middle
+of a sentence divides the paragraph in two. It begins at the left edge; a group with
+an `alignment` puts it in the middle or at the right. A shape **with** `x` and `y` is fixed on the page and
 takes no room; the text does not wrap around it. It lies in front of all text of
 its page, or behind it with `wrap = "behind"`:
 
@@ -3626,6 +3632,9 @@ a network address is not fetched.
   inch. With one of them, the other follows the image's proportions; with both,
   the image is stretched to that frame. An image wider than the text column is
   reduced to fit.
+- An image is always a block of its own. It cannot stand within a line of text; one
+  written within a sentence divides the paragraph. An icon beside words belongs in a
+  table cell next to the cell of the words.
 - The `alignment` argument is `left`, `center` or `right`.
 - The `alt` argument is the alternative text read by assistive software.
 - The `crop` table gives `left`, `top`, `right` and `bottom` percentages, and
@@ -4101,7 +4110,9 @@ and `1 1` its lower right corner.
 
 In a document, a shape or a group **without** `x` and `y` stands in the text: it
 takes the room of its frame between the paragraphs about it, and moves with
-them.
+them. It never stands within a line of text: one written within a sentence
+divides the paragraph. Such a shape begins at the left edge, and a group with
+an `alignment`, as below, puts it in the middle or at the right.
 
 ```mote
 The plan has two stages.
@@ -7393,7 +7404,10 @@ the visual text. Format-specific details are tracked in the output tests.
 
 An image is a block containing external raster media. `#image("diagram.png")`
 produces an `image` element with `src = "diagram.png"` and no children. Unlike
-inline text, an image starts its own flow block. `src` is a required nonempty
+inline text, an image starts its own flow block. An image written within a paragraph
+therefore divides it: the words before the image, the image and the words after it are
+three blocks. An image cannot stand within a line of text, as a picture that Word places
+"in line with text" does. `src` is a required nonempty
 string, positional or named; supplying both is invalid. The directive accepts
 no content body. A positional source overrides `properties.src`.
 
@@ -8586,6 +8600,12 @@ container. Elsewhere the place decides how the object stands:
 - an object without a place is **set in the text**: it stands between the blocks
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.
+
+An object set in the text is a block of its own and never a part of a line. One that is
+written within a paragraph divides it, and the words before and after it are separate
+paragraphs. Word can hold a shape within a line of text; Mote has no such form. A shape
+set in the text begins at the left edge of its column, since its `alignment` is that of its
+own text; a group that states an `alignment` places the shapes that it holds.
 
 On a page without a body, `wrap` states in the same way whether an object lies in
 front of the other content of its page or behind it.

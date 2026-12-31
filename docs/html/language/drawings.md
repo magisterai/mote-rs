@@ -29,6 +29,12 @@ container. Elsewhere the place decides how the object stands:
   before and after it and takes the room of its frame, or of the smallest
   upright rectangle about its frame if the object is turned.
 
+An object set in the text is a block of its own and never a part of a line. One that is
+written within a paragraph divides it, and the words before and after it are separate
+paragraphs. Word can hold a shape within a line of text; Mote has no such form. A shape
+set in the text begins at the left edge of its column, since its `alignment` is that of its
+own text; a group that states an `alignment` places the shapes that it holds.
+
 On a page without a body, `wrap` states in the same way whether an object lies in
 front of the other content of its page or behind it.
 

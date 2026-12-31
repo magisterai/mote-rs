@@ -22,6 +22,9 @@ adds size, alignment and transforms:
   inch. With one of them, the other follows the proportions of the image.
 - An image wider than the text column is reduced to fit.
 - `alt` is the text read by assistive software, and is kept in every output.
+- An image always has a place of its own between paragraphs. It cannot sit within a
+  line of text, as it can in Word: an image written in the middle of a sentence
+  divides the paragraph in two.
 
 ## Crop, rotation and opacity
 

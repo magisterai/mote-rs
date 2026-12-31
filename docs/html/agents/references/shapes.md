@@ -139,7 +139,9 @@ and `1 1` its lower right corner.
 
 In a document, a shape or a group **without** `x` and `y` stands in the text: it
 takes the room of its frame between the paragraphs about it, and moves with
-them.
+them. It never stands within a line of text: one written within a sentence
+divides the paragraph. Such a shape begins at the left edge, and a group with
+an `alignment`, as below, puts it in the middle or at the right.
 
 ```mote
 The plan has two stages.

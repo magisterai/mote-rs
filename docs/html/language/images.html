@@ -48,7 +48,10 @@
 <p><a href="index.html">Specification</a> · <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/image.md">Checklist</a></p>
 <p>An image is a block containing external raster media. <code>#image("diagram.png")</code>
 produces an <code>image</code> element with <code>src = "diagram.png"</code> and no children. Unlike
-inline text, an image starts its own flow block. <code>src</code> is a required nonempty
+inline text, an image starts its own flow block. An image written within a paragraph
+therefore divides it: the words before the image, the image and the words after it are
+three blocks. An image cannot stand within a line of text, as a picture that Word places
+"in line with text" does. <code>src</code> is a required nonempty
 string, positional or named; supplying both is invalid. The directive accepts
 no content body. A positional source overrides <code>properties.src</code>.</p>
 <p><code>![Diagram](diagram.png "Overview")</code> produces an image with <code>src</code>, <code>alt = "Diagram"</code>, and <code>title = "Overview"</code>. The alternative text is the evaluated
@@ -180,7 +183,10 @@ unspecified. Prefer positive dimensions when sizing an image.</p>
 
 An image is a block containing external raster media. `#image("diagram.png")`
 produces an `image` element with `src = "diagram.png"` and no children. Unlike
-inline text, an image starts its own flow block. `src` is a required nonempty
+inline text, an image starts its own flow block. An image written within a paragraph
+therefore divides it: the words before the image, the image and the words after it are
+three blocks. An image cannot stand within a line of text, as a picture that Word places
+"in line with text" does. `src` is a required nonempty
 string, positional or named; supplying both is invalid. The directive accepts
 no content body. A positional source overrides `properties.src`.
 

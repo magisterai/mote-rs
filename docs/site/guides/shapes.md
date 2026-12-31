@@ -29,7 +29,10 @@ shapes and lines into one drawing that Word and PowerPoint move as a unit.
 
 ## In a document
 
-A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. A shape **with** `x` and `y` is fixed on the page and
+A shape **without** `x` and `y` sits in the text flow between the surrounding paragraphs and moves with them. It
+cannot sit within a line of text, as it can in Word: a shape written in the middle
+of a sentence divides the paragraph in two. It begins at the left edge; a group with
+an `alignment` puts it in the middle or at the right. A shape **with** `x` and `y` is fixed on the page and
 takes no room; the text does not wrap around it. It lies in front of all text of
 its page, or behind it with `wrap = "behind"`:
 
