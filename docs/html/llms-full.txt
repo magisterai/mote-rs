@@ -9448,7 +9448,9 @@ its frame.
 A table on a slide that states no borders, neither itself nor its style or a cell, has the
 look that PowerPoint gives a new table: its cells have a tint of the first accent, and the
 first and last rows and columns that its style names have the accent, with bold white
-letters. What the document states takes the place of that. With
+letters. The other cells have dark letters. A color that the style `Normal` states is meant for
+the ground of the slide, and does not apply upon these fills. What the box, the table, its style
+or a cell states takes the place of that look. With
 `borders = { all = { style = "none" } }` a table has no look but its own.
 
 ```mote

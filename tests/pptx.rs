@@ -560,6 +560,50 @@ fn the_bands_of_a_table_begin_behind_its_first_row() {
 }
 
 #[test]
+fn the_text_of_a_table_has_the_color_that_belongs_to_its_fill() {
+    let colors = |table: &str, cells: &str| {
+        let source = format!(
+            "#document(body = false)\n\n#style(name = \"Normal\", run = {{ color = \"#e8ecf6\" }})\n\n#section[\n#table({table})[#row[#cell[A]] #row[{cells}]]\n]\n"
+        );
+        let slide = first_slide(&source);
+        let slide = roxmltree::Document::parse(&slide).unwrap();
+        let named = |node: &roxmltree::Node<'_, '_>, name: &str| node.tag_name().name() == name;
+        let written: Vec<_> = slide
+            .descendants()
+            .filter(|node| named(node, "rPr"))
+            .filter_map(|run| {
+                let color = run.descendants().find(|node| named(node, "srgbClr"))?;
+                color.attribute("val").map(str::to_owned)
+            })
+            .collect();
+        let document = mote::compile(&source).unwrap();
+        let resolver = mote::source::FileAssetResolver::new(".").unwrap();
+        let planned = mote::render::plan(&document, &resolver, None).unwrap();
+        let drawn: Vec<_> = planned.output.pages[0]
+            .lines
+            .iter()
+            .map(|placed| placed.line.fragments[0].style.color.to_uppercase())
+            .collect();
+        assert_eq!(written, drawn, "{table} {cells}");
+        written
+    };
+    assert_eq!(colors("", "#cell[B]"), ["111827", "111827"]);
+    assert_eq!(
+        colors(
+            "first_row = { vertical_alignment = \"middle\" }",
+            "#cell[B]"
+        ),
+        ["FFFFFF", "111827"]
+    );
+    let filled = "#cell(fill = \"#102040\")[B]";
+    assert_eq!(colors("", filled), ["111827", "E8ECF6"]);
+    let colored = "#cell[#span(color = \"#cc0000\")[B]]";
+    assert_eq!(colors("", colored), ["111827", "CC0000"]);
+    let plain = "borders = { all = { style = \"none\" } }";
+    assert_eq!(colors(plain, "#cell[B]"), ["E8ECF6", "E8ECF6"]);
+}
+
+#[test]
 fn the_fill_of_a_cell_may_show_what_lies_behind_it() {
     let source = concat!(
         "#document(body = false)\n\n#section[\n#table(cell = { fill = \"#336699\", opacity = 40 })[\n",

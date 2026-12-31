@@ -3,7 +3,8 @@ mod formatting;
 mod own_style;
 use super::units;
 use crate::{
-    model::{Content, Document, Element, ElementKind, Properties},
+    formatting::StyleResolver,
+    model::{Content, Document, Element, ElementKind, Properties, Value},
     properties::{object, text},
     tables::{self, GridCell, TableGrid},
 };
@@ -26,6 +27,7 @@ pub(crate) struct SlideTable {
     pub style_identifier: String,
     pub neutral_style: bool,
     pub regions: Regions,
+    normal_states_color: bool,
     /// The format that the document states for each cell.
     pub authored: Vec<Vec<Option<CellFormat>>>,
     /// The format with which each cell is drawn, which has what the style of PowerPoint adds.
@@ -109,13 +111,15 @@ impl SlideTable {
             .unwrap_or_default();
         let neutral_style = authored && explicit.is_empty() || explicit == NEUTRAL_STYLE;
         let regions = Regions::of(&properties);
+        let normal = StyleResolver::new(document).resolve_style("Normal");
+        let normal_states_color = normal.run.contains_key("color");
         let size = [grid.rows.len(), grid.column_count];
         let drawn = |cell: &Option<GridCell>, format: &Option<CellFormat>| {
             let format = format.as_ref()?;
             Some(match cell {
-                Some(cell) if !neutral_style => {
-                    regions.format(document, theme, cell, size).beneath(format)
-                }
+                Some(cell) if !neutral_style => regions
+                    .format(theme, cell, size, format, normal_states_color)
+                    .beneath(format),
                 _ => format.clone(),
             })
         };
@@ -147,6 +151,7 @@ impl SlideTable {
             style_identifier,
             neutral_style,
             regions,
+            normal_states_color,
             authored: formats,
             formats: drawn,
         })
@@ -155,6 +160,12 @@ impl SlideTable {
     pub fn is_bold(&self, cell: &GridCell) -> bool {
         let (rows, columns) = (self.grid.rows.len(), self.grid.column_count);
         !self.neutral_style && self.regions.is_outer(cell, rows, columns)
+    }
+    /// The color that is stated for the text of a cell lest the one of `Normal` be.
+    pub fn color_above_normal(&self, row: usize, column: usize) -> Option<&Value> {
+        let format = self.formats[row][column].as_ref()?;
+        let color = format.text.get("color");
+        color.filter(|_| self.normal_states_color)
     }
     /// The line that the style of PowerPoint draws at a side of a cell which states none.
     pub fn own_border(&self, cell: &GridCell, side: &str) -> Option<Properties> {

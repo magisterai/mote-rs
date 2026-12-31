@@ -64,6 +64,11 @@ pub(super) fn write(
                         .entry("bold".into())
                         .or_insert(Value::Boolean(true));
                 }
+                if let Some(color) = resolved.color_above_normal(row_index, column) {
+                    attributes
+                        .entry("color".into())
+                        .or_insert_with(|| color.clone());
+                }
                 output.push_str(&super::text::write(
                     document,
                     &cell.element.children,

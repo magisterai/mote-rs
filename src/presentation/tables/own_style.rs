@@ -2,8 +2,7 @@
 //! have a tint of the first accent, and its outer rows and columns the accent itself.
 use super::{CellFormat, option_enabled};
 use crate::{
-    formatting::StyleResolver,
-    model::{Document, Properties, Unit, Value},
+    model::{Properties, Unit, Value},
     presentation::Theme,
     properties::object,
     tables::GridCell,
@@ -58,30 +57,42 @@ impl Regions {
             || self.banded_columns && is_odd(cell.origin_column, self.first_column)
     }
 
-    /// The format of a cell beneath the one that the document states.
+    /// The format of a cell beneath the one that the document states. If the style `Normal`
+    /// states a color, which is meant for the ground of the slide, the text upon a fill of
+    /// this style takes the color that belongs to the fill.
     pub(super) fn format(
         &self,
-        document: &Document,
         theme: &Theme,
         cell: &GridCell,
         [rows, columns]: [usize; 2],
+        stated: &CellFormat,
+        normal_states_color: bool,
     ) -> CellFormat {
         let accent = &theme.colors[ACCENT];
         let mut format = CellFormat::default();
-        let fill = if self.is_outer(cell, rows, columns) {
+        let is_outer = self.is_outer(cell, rows, columns);
+        let fill = if is_outer {
             format.text.insert("bold".into(), Value::Boolean(true));
-            // The writer states the color of a declared style on each text.
-            let normal = StyleResolver::new(document).resolve_style("Normal");
-            if !normal.run.contains_key("color") {
-                let color = Value::String(theme.colors[1].clone());
-                format.text.insert("color".into(), color);
-            }
             accent.clone()
         } else if self.is_banded(cell) {
             tinted(accent, BAND_TINT)
         } else {
             tinted(accent, TINT)
         };
+        let has_own_color = if normal_states_color {
+            !stated.cell.contains_key("fill")
+        } else {
+            is_outer
+        };
+        if has_own_color {
+            let color = if is_outer {
+                &theme.colors[1]
+            } else {
+                &theme.ink
+            };
+            let color = Value::String(color.clone());
+            format.text.insert("color".into(), color);
+        }
         format.cell.insert("fill".into(), Value::String(fill));
         format
     }

@@ -356,6 +356,8 @@ pub(crate) fn font_name(document: &Document, name: &str) -> String {
 }
 pub(crate) struct Theme {
     pub colors: [String; 12],
+    /// The color of text where no style of the document states one.
+    pub ink: String,
     pub heading: String,
     pub body: String,
     /// The size of text where a style of the document states one, in points.
@@ -375,6 +377,7 @@ impl Theme {
             theme.heading.clone_from(&theme.body);
             theme.colors[0] = "000000".into();
         }
+        theme.ink.clone_from(&theme.colors[0]);
         let states_size = ["default_size", "size"]
             .iter()
             .any(|name| document.defaults.contains_key(*name));
@@ -427,6 +430,7 @@ impl Theme {
                 "7C3AED", "0891B2", "2563EB", "7C3AED",
             ]
             .map(str::to_owned),
+            ink: String::new(),
             heading: "Aptos Display".into(),
             body: BODY_FONT.into(),
             size: None,
