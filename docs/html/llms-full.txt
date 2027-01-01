@@ -7708,6 +7708,9 @@ support. A continuous section's following implicit section also starts continuou
 A start value supplies the section's first displayed page number. A page's
 physical position and displayed number are distinct.
 
+A document that holds a header or a footer and no other content has one page, with these
+upon it.
+
 `#header[content]` and `#footer[content]` each require one block body. Their named
 `height` and `distance` arguments are nonnegative lengths. `height` reserves space;
 `distance` supplies the distance from the page edge. These values can also be

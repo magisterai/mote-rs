@@ -112,9 +112,30 @@ fn section_and_story_validation_is_explicit() {
 fn story_declarations_and_empty_sections_do_not_duplicate_body_content() {
     let document = mote::compile("#header[Unused] #footer[Unused]").unwrap();
     assert!(document.content.is_empty());
-    assert!(document.sections.is_empty());
+    // The page that shows the story holds no content of its own.
+    assert_eq!(document.sections.len(), 1);
+    assert!(document.sections[0].content.is_empty() && document.content.is_empty());
     let document = mote::compile("#section[]").unwrap();
     assert_eq!(document.sections.len(), 1);
     assert!(document.sections[0].explicit);
     assert!(document.content.is_empty());
+}
+
+#[test]
+fn a_document_of_a_header_and_a_footer_alone_has_a_page_with_both() {
+    let source = "#document(page = { orientation = \"landscape\" })\n\n#header[Top]\n\n#footer[#page_number()]\n";
+    let document = mote::compile(source).unwrap();
+    let [section] = &document.sections[..] else {
+        panic!("{:?}", document.sections);
+    };
+    assert!(section.content.is_empty() && document.content.is_empty());
+    assert_eq!(section.page, document.page);
+    assert!(!section.header.content.is_empty() && !section.footer.content.is_empty());
+    // Settings alone make no section.
+    assert!(
+        mote::compile("#document(page = { size = \"a4\" })\n")
+            .unwrap()
+            .sections
+            .is_empty()
+    );
 }

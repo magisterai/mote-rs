@@ -156,6 +156,17 @@ impl EvaluationState<'_> {
                 );
             }
             end_sections(&mut self.document);
+            if self.document.sections.is_empty() {
+                // A document that holds nothing else has one page, with its header and its footer.
+                self.document.sections.push(Section {
+                    page: self.document.page.clone(),
+                    margin: self.document.margin.clone(),
+                    columns: self.document.columns.clone(),
+                    header: Declared::default().resolve(&mut self.inherited.header),
+                    footer: Declared::default().resolve(&mut self.inherited.footer),
+                    ..Default::default()
+                });
+            }
             self.document.sections.iter_mut().for_each(share_pages);
         } else {
             self.document.sections.clear();
