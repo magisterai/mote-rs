@@ -39,8 +39,9 @@ made of every review case and probe, and measures how far the native pages diffe
 | [Chart](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md): kind, data, size, colors, legend, titles, axes, labels, gap/overlap, chart/plot styling, label text size | [Charts](https://github.com/magisterai/mote-rs/blob/master/tests/charts.rs), [chart rendering](https://github.com/magisterai/mote-rs/blob/master/tests/chart_rendering.rs), audit `document-objects`, `slide-positioned-charts` | Editable charts retain workbooks. A chart title defaults to 14 pt, an axis title to 10 pt and a label to 9 pt, the sizes of the chart style Office gives a new chart. Native painting supports the documented twelve kinds. Zero-valued bars paint no area but retain labels. Signed percentage stacks normalize by total magnitude. Numeric ticks use interval-based precision and suppress colliding text while retaining gridlines. Radial labels move into separated side columns when needed; doughnut centers paint before text. Label frames and their reserved space scale with `text.size`. Extreme density can still require small text or leave data labels in collision. |
 
 The text of a document runs about a shape, a group, a picture or a table that states a `wrap`. The
-probes `text-around-*` hold every line, shape and shading to Word's, over 91 pages; where a line is
-filled to within a tenth of a point of its end, Word may take one word more or less. The [wrapping
+probes `text-around-*` hold every line, shape and shading to Word's, over 153 pages; where a line is
+filled to within a tenth of a point of its end, Word may take one word more or less. Where several
+objects lie upon one another, Word may set the text between them otherwise. The [wrapping
 tests](https://github.com/magisterai/mote-rs/blob/master/tests/text_around_objects.rs) lay out random documents, in which no word may be lost or
 lie upon an object.
 

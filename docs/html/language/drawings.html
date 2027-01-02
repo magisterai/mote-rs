@@ -90,8 +90,21 @@ front of the other content of its page or behind it.</p>
 the block after it, and moves with that block. The side is the <code>alignment</code> of a group, an image
 or a table, which is the left one unless stated. A shape has none, and floats on the right within
 a group. An object that does not fit above the lower margin goes to the next page together with
-the text beside it. An object that states a place is fixed there, and the text of its page gives
-way to it, whether the source states that text before the object or after it.</p>
+the text beside it.</p>
+<p>An object that states a place, by the <code>x</code> and <code>y</code> of its <code>position</code>, stands there. The <code>anchor</code> of
+the position states from where they are measured:</p>
+<div class="table-wrap"><table><thead><tr><th><code>anchor</code></th><th><code>x</code></th><th><code>y</code></th><th>The object</th></tr></thead><tbody>
+<tr><td><code>"page"</code>, if none is stated</td><td>from the left edge of the page</td><td>from its upper edge</td><td>is fixed to the page</td></tr>
+<tr><td><code>"paragraph"</code></td><td>from the left edge of the column</td><td>from the top of the block after the object</td><td>moves with that block</td></tr>
+</tbody></table>
+</div>
+<p>The text of its page gives way to an object that is fixed, whether the source states that text before
+the object or after it. An object that moves with its paragraph may stand beside any part of it, and
+below it; where it stands higher than its paragraph, the text before gives way to it as well. One that
+the text runs about is kept between the sides of the page and between its margins, and goes to the next
+page together with its paragraph if it does not fit below the top of that. An
+<code>anchor</code> is stated of a shape, a group, an <a href="images.html">image</a> or a <a href="tables.html">table</a>, with any <code>wrap</code>
+or none.</p>
 <p>A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
 object, and nothing above and below it. The room beside an object is filled from a quarter of an
 inch on, if the next word fits into it; no word is divided there. An indent is measured from the
@@ -105,8 +118,8 @@ beside an object where there is room for the whole of it, and below the object e
 The text of this paragraph runs along the circle on its right, and is as wide as the
 column again below it.</code></pre></div>
 <p>Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
-footer, and on a page without a body, these three values have no effect, of which a warning is
-given.</p>
+footer, and on a page without a body, these three values and the anchor <code>"paragraph"</code> have no effect,
+of which a warning is given.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
        kind = &quot;rounded&quot;, fill = &quot;<span class="token-directive">#e6f2ed</span>&quot;,
        border = {width = pt(<span class="token-number">1</span>), color = &quot;#28734f&quot;})[
@@ -414,8 +427,23 @@ An object that states no place then **floats**: it stands at a side of its colum
 the block after it, and moves with that block. The side is the `alignment` of a group, an image
 or a table, which is the left one unless stated. A shape has none, and floats on the right within
 a group. An object that does not fit above the lower margin goes to the next page together with
-the text beside it. An object that states a place is fixed there, and the text of its page gives
-way to it, whether the source states that text before the object or after it.
+the text beside it.
+
+An object that states a place, by the `x` and `y` of its `position`, stands there. The `anchor` of
+the position states from where they are measured:
+
+| `anchor` | `x` | `y` | The object |
+| --- | --- | --- | --- |
+| `"page"`, if none is stated | from the left edge of the page | from its upper edge | is fixed to the page |
+| `"paragraph"` | from the left edge of the column | from the top of the block after the object | moves with that block |
+
+The text of its page gives way to an object that is fixed, whether the source states that text before
+the object or after it. An object that moves with its paragraph may stand beside any part of it, and
+below it; where it stands higher than its paragraph, the text before gives way to it as well. One that
+the text runs about is kept between the sides of the page and between its margins, and goes to the next
+page together with its paragraph if it does not fit below the top of that. An
+`anchor` is stated of a shape, a group, an [image](images.md) or a [table](tables.md), with any `wrap`
+or none.
 
 A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
 object, and nothing above and below it. The room beside an object is filled from a quarter of an
@@ -434,8 +462,8 @@ column again below it.
 ```
 
 Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
-footer, and on a page without a body, these three values have no effect, of which a warning is
-given.
+footer, and on a page without a body, these three values and the anchor `"paragraph"` have no effect,
+of which a warning is given.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},

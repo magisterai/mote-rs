@@ -28,6 +28,7 @@ pub(super) fn normalize(
         (ElementKind::Row, "height_rule") => {
             normalize_enum(value, span, name, &["auto", "at_least", "exact"])
         }
+        (ElementKind::Table, "position") => super::drawings::place_of("table", value, span),
         // Word lets a text run about the rectangle of a table alone.
         (ElementKind::Table, "wrap") => normalize_enum(value, span, name, &["square"]),
         (ElementKind::Row, _) => Ok(value),

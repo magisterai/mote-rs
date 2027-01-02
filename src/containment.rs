@@ -3,8 +3,8 @@
 //! a document for what stands where.
 use crate::{
     drawings::wrap::around,
-    model::{Content, Document, Element, ElementKind, Properties},
-    properties::text,
+    model::{Content, Document, Element, ElementKind, Properties, Value},
+    properties::{object, text},
 };
 use std::{borrow::Cow, collections::BTreeSet};
 
@@ -87,15 +87,15 @@ impl Place {
 /// cannot hold, and a warning for each.
 pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<String>) {
     let (mut document, mut warnings) = simplified(document);
-    if parts(&document).any(|(content, holds)| has_idle_wrap(content, holds)) {
+    if parts(&document).any(|(content, holds)| has_idle_statement(content, holds)) {
         let document = document.to_mut();
         let body = document.body();
-        drop_idle_wraps(&mut document.content, body, &mut warnings);
+        drop_idle_statements(&mut document.content, body, &mut warnings);
         for section in &mut document.sections {
             let holds = section.body.unwrap_or(body);
-            drop_idle_wraps(&mut section.content, holds, &mut warnings);
+            drop_idle_statements(&mut section.content, holds, &mut warnings);
             for content in section.story_contents_mut() {
-                drop_idle_wraps(content, false, &mut warnings);
+                drop_idle_statements(content, false, &mut warnings);
             }
         }
     }
@@ -113,34 +113,51 @@ fn parts(document: &Document) -> impl Iterator<Item = (&[Content], bool)> {
     }))
 }
 
-/// Whether an object is stated to part a text that does not run about one: that of a cell, a
-/// shape, a note, a header or a page without a body.
-fn has_idle_wrap(content: &[Content], holds: bool) -> bool {
+/// What an object states of the text of its document, although it stands in a cell, a shape, a note,
+/// a header or upon a page without a body: that the text runs about it, or that it moves with it.
+fn idle_statements(element: &Element) -> [bool; 2] {
+    let position = object(&element.attributes, "position");
+    let is_kept = position.is_some_and(|position| text(position, "anchor") == "paragraph");
+    [around(&element.attributes).is_some(), is_kept]
+}
+
+fn has_idle_statement(content: &[Content], holds: bool) -> bool {
     elements(content).any(|element| {
-        !holds && around(&element.attributes).is_some() || has_idle_wrap(&element.children, false)
+        !holds && idle_statements(element).contains(&true)
+            || has_idle_statement(&element.children, false)
     })
 }
 
-fn drop_idle_wraps(content: &mut [Content], holds: bool, warnings: &mut BTreeSet<String>) {
-    if !has_idle_wrap(content, holds) {
+fn drop_idle_statements(content: &mut [Content], holds: bool, warnings: &mut BTreeSet<String>) {
+    if !has_idle_statement(content, holds) {
         return;
     }
     for node in content {
         let Content::Element(element) = node else {
             continue;
         };
-        if !holds && around(&element.attributes).is_some() {
-            element.attributes.remove("wrap");
+        if !holds {
+            let [parts_text, is_kept] = idle_statements(element);
             let location = element.source_location.as_ref();
             let location = location
                 .map(|location| format!(" ({})", location.describe()))
                 .unwrap_or_default();
-            warnings.insert(format!(
-                "{}.wrap has no effect here, since only the text of a document runs about an object{location}",
-                element.kind.as_text(),
-            ));
+            let kind = element.kind.as_text();
+            if parts_text {
+                element.attributes.remove("wrap");
+                warnings.insert(format!(
+                    "{kind}.wrap has no effect here, since only the text of a document runs about an object{location}"
+                ));
+            }
+            if is_kept && let Some(Value::Object(position)) = element.attributes.get_mut("position")
+            {
+                position.remove("anchor");
+                warnings.insert(format!(
+                    "{kind}.position.anchor has no effect here, since an object moves only with the text of a document{location}"
+                ));
+            }
         }
-        drop_idle_wraps(&mut element.children, false, warnings);
+        drop_idle_statements(&mut element.children, false, warnings);
     }
 }
 

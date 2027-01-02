@@ -3,7 +3,7 @@ mod shadow;
 pub(crate) mod text;
 use super::{LayoutError, PageOperation, TextPage, around::Obstacle};
 use crate::{
-    drawings::wrap::{self, Around, Silhouette},
+    drawings::wrap::{self, Around, Silhouette, Standing},
     model::{Content, Element, ElementKind},
 };
 
@@ -22,6 +22,7 @@ pub(super) struct Drawing {
     pub flow: Option<Flow>,
     /// How the text runs about the drawing.
     pub wrapping: Option<Wrapping>,
+    standing: Standing,
     /// The height that the paragraph which holds the drawing takes in the text.
     pub anchor_height: f64,
 }
@@ -32,8 +33,6 @@ pub(super) struct Wrapping {
     /// The corner of the room from that of the frame, and the size of the room.
     corner: [f64; 2],
     size: [f64; 2],
-    /// The side of the column at which a drawing without a place stands.
-    side: Option<&'static str>,
 }
 impl Wrapping {
     fn of(
@@ -41,13 +40,14 @@ impl Wrapping {
         [left, top, right, bottom]: [f64; 4],
         outline: Silhouette,
     ) -> Option<Self> {
-        let around = wrap::around(&element.attributes)?;
+        // A text runs about any table that is no block of it.
+        let around = wrap::around(&element.attributes)
+            .or((element.kind == ElementKind::Table).then_some(Around::Square))?;
         Some(Self {
             around,
             outline: (around == Around::Tight).then_some(outline),
             corner: [left, top],
             size: [right - left, bottom - top],
-            side: wrap::floats(element).then(|| wrap::side(element)),
         })
     }
 }
@@ -114,9 +114,7 @@ impl Drawing {
         let room = crate::drawings::room(element);
         let [left, top, right, bottom] = room;
         let wrapping = Wrapping::of(element, room, Silhouette::of_drawing(element));
-        let floats = wrapping
-            .as_ref()
-            .is_some_and(|wrapping| wrapping.side.is_some());
+        let standing = Standing::of(element);
         Ok(Self {
             content,
             cut_off_text,
@@ -124,8 +122,9 @@ impl Drawing {
             origin,
             lies_behind: crate::drawings::lies_behind(element),
             wrapping,
+            standing: standing.unwrap_or(Standing::Page),
             anchor_height: super::document::DRAWING_HEIGHT,
-            flow: (crate::drawings::flows(element) && !floats).then(|| Flow {
+            flow: (crate::drawings::flows(element) && standing.is_none()).then(|| Flow {
                 width: right - left,
                 height: bottom - top,
                 inset: [-left, -top],
@@ -140,7 +139,7 @@ impl Drawing {
             }),
         })
     }
-    /// A picture with a place of its own on its page.
+    /// A picture that is no block of the text.
     pub fn picture(
         mut image: super::images::ImageBlock,
         element: &Element,
@@ -160,6 +159,7 @@ impl Drawing {
             lies_behind: crate::drawings::lies_behind(element),
             flow: None,
             wrapping: Wrapping::of(element, room, outline),
+            standing: Standing::of(element).unwrap_or(Standing::Page),
             anchor_height: super::document::DRAWING_HEIGHT,
         })
     }
@@ -167,13 +167,17 @@ impl Drawing {
     pub fn table(table: &super::tables::TablePlan, element: &Element) -> Result<Self, LayoutError> {
         let size = [table.width(), table.top_border() + table.height()];
         let [width, height] = size;
+        let origin = crate::drawings::place(&element.attributes).unwrap_or_default();
+        let mut content = TextPage::default();
+        content.append_content_at(super::tables::flow::whole(table)?, origin);
         Ok(Self {
-            content: super::tables::flow::whole(table)?,
+            content,
             cut_off_text: Vec::new(),
             anchors: table.anchors.clone(),
-            origin: [0.0; 2],
+            origin,
             lies_behind: false,
             flow: None,
+            standing: Standing::of(element).unwrap_or(Standing::Page),
             wrapping: Wrapping::of(
                 element,
                 [0.0, 0.0, width, height],
@@ -183,20 +187,35 @@ impl Drawing {
             anchor_height: 0.0,
         })
     }
-    /// The height of the room of a drawing that floats, and nothing for any other.
+    /// The height that a drawing needs below the top of its paragraph, with which it goes to the next
+    /// page, and nothing for one that stays upon the page.
     pub fn floating_height(&self) -> f64 {
-        let wrapping = self
-            .wrapping
-            .as_ref()
-            .filter(|wrapping| wrapping.side.is_some());
-        wrapping.map_or(0.0, |wrapping| wrapping.size[1])
+        match (self.standing, &self.wrapping) {
+            (Standing::Side(_), Some(wrapping)) => wrapping.size[1],
+            // One that would pass the margin is moved up, but not above its paragraph. A table is not.
+            (Standing::Paragraph, Some(wrapping)) => {
+                let below = self.origin[1] + wrapping.corner[1];
+                let below = if self.is_table() {
+                    below
+                } else {
+                    below.min(0.0)
+                };
+                (below + wrapping.size[1]).max(0.0)
+            }
+            _ => 0.0,
+        }
     }
-    /// The corner at which a drawing that floats stands on its page, if its paragraph is at the
-    /// height `top`, or nothing where the drawing has a place.
+    /// The corner from which a drawing that floats is painted on its page, if its paragraph is at the
+    /// height `top`, or nothing where the page decides its place.
     pub fn floating_corner(&self, [left, right]: [f64; 2], top: f64) -> Option<[f64; 2]> {
+        let side = match self.standing {
+            Standing::Page => return None,
+            Standing::Paragraph => return Some([left, top]),
+            Standing::Side(side) => side,
+        };
         let wrapping = self.wrapping.as_ref()?;
         let free = right - left - wrapping.size[0];
-        let across = match wrapping.side? {
+        let across = match side {
             "center" => free / 2.0,
             "right" => free,
             _ => 0.0,
@@ -205,6 +224,29 @@ impl Drawing {
             left + across - wrapping.corner[0] - self.origin[0],
             top - wrapping.corner[1] - self.origin[1],
         ])
+    }
+    /// Word keeps a table that floats with the paragraph after it, without one of its own.
+    fn is_table(&self) -> bool {
+        self.anchor_height == 0.0
+    }
+    /// How far a drawing goes that would leave the room in which Word keeps what moves with its
+    /// paragraph and has the text run about it: the page from side to side, and from top to bottom
+    /// the area of its text.
+    pub fn way_back(
+        &self,
+        [left, top, width, height]: [f64; 4],
+        [right, upper, lower]: [f64; 3],
+    ) -> [f64; 2] {
+        if self.standing != Standing::Paragraph {
+            return [0.0; 2];
+        }
+        let across = if self.is_table() {
+            0.0
+        } else {
+            (right - width - left).min(0.0).max(-left)
+        };
+        let down = (lower - height - top).min(0.0).max(upper - top);
+        [across, down]
     }
     /// What the drawing takes of the page whose text runs about it, if it is painted from a
     /// corner.
@@ -218,8 +260,14 @@ impl Drawing {
             room: [left, top, width, height],
             around: wrapping.around,
             outline: wrapping.outline.clone(),
-            reaches_back: wrapping.side.is_none(),
-            has_place: wrapping.side.is_none(),
+            // The text above its paragraph gives way to one that stands higher than that.
+            reaches_back: match self.standing {
+                Standing::Page => true,
+                Standing::Paragraph => top < corner[1],
+                Standing::Side(_) => false,
+            },
+            has_place: self.standing == Standing::Page,
+            is_above: self.standing == Standing::Paragraph && top < corner[1],
         })
     }
     /// Paints a fixed drawing at the place that its source states, measured from a

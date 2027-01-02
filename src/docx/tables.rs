@@ -56,11 +56,26 @@ pub(super) fn write(
             xml::escape(identifier)?
         ));
     }
-    if drawings::wrap::floats(table) {
+    if let Some(standing) = drawings::wrap::Standing::of(table) {
         let beside = (drawings::wrap::DISTANCE * 20.0) as i64;
+        let [across, down] = drawings::place(attributes)
+            .unwrap_or_default()
+            .map(|points| (points * 20.0).round() as i64);
+        // A place of zero is none to Word.
+        let [across, down] = [across, down].map(|twips| if twips == 0 { 1 } else { twips });
+        let place = match standing {
+            drawings::wrap::Standing::Side(side) => {
+                format!("w:vertAnchor=\"text\" w:tblpXSpec=\"{side}\" w:tblpY=\"1\"")
+            }
+            drawings::wrap::Standing::Paragraph => format!(
+                "w:vertAnchor=\"text\" w:horzAnchor=\"text\" w:tblpX=\"{across}\" w:tblpY=\"{down}\""
+            ),
+            drawings::wrap::Standing::Page => format!(
+                "w:vertAnchor=\"page\" w:horzAnchor=\"page\" w:tblpX=\"{across}\" w:tblpY=\"{down}\""
+            ),
+        };
         output.push_str(&format!(
-            "<w:tblpPr w:leftFromText=\"{beside}\" w:rightFromText=\"{beside}\" w:vertAnchor=\"text\" w:tblpXSpec=\"{}\" w:tblpY=\"1\"/>",
-            drawings::wrap::side(table)
+            "<w:tblpPr w:leftFromText=\"{beside}\" w:rightFromText=\"{beside}\" {place}/>"
         ));
     }
     if let Some(width) = width {

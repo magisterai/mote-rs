@@ -32,14 +32,9 @@ pub(super) fn write(
             );
         }
     };
-    let place = if wrap::floats(element) {
-        Some(Standing::InText)
-    } else {
-        crate::drawings::picture_place(attributes).map(Standing::OnPage)
-    };
-    if let Some(place) = place {
+    if let Some(standing) = wrap::Standing::of(element) {
         let (bookmarks, identifiers) = super::references::start_pending(resources)?;
-        let picture = write_drawing(element, resources, Some(place))?.unwrap_or_default();
+        let picture = write_drawing(element, resources, Some(standing))?.unwrap_or_default();
         let ends = super::references::end_pending(&identifiers);
         return Ok(super::shapes::collapsed_paragraph(&format!(
             "{bookmarks}{picture}{ends}"
@@ -65,17 +60,11 @@ pub(super) fn write_run(
 ) -> Result<Option<String>, Error> {
     write_drawing(element, resources, None)
 }
-/// Where a picture stands that is not set in a line.
-#[derive(Clone, Copy)]
-enum Standing {
-    OnPage([f64; 2]),
-    InText,
-}
 /// Writes a picture in its line, or beside the text.
 fn write_drawing(
     element: &Element,
     resources: &mut Resources,
-    place: Option<Standing>,
+    standing: Option<wrap::Standing>,
 ) -> Result<Option<String>, Error> {
     let attributes = &element.attributes;
     let placement = media::object(attributes, "placement");
@@ -138,7 +127,7 @@ fn write_drawing(
         // An anchored drawing states its room in any case.
         if wrap::around(attributes).is_some() {
             r#"<wp:effectExtent l="0" t="0" r="0" b="0"/>"#.into()
-        } else if place.is_some() {
+        } else if standing.is_some() {
             crate::drawings::effect_extent([width, height], 0.0, [0.0; 4])
         } else {
             String::new()
@@ -152,20 +141,27 @@ fn write_drawing(
         let room = [edge(0, -1.0), edge(1, -1.0), edge(0, 1.0), edge(1, 1.0)];
         crate::drawings::effect_extent([width, height], rotation, room)
     };
-    let (opening, wrapping, closing) = match place {
-        Some(place) => {
-            let place = match place {
-                Standing::InText => {
+    let (opening, wrapping, closing) = match standing {
+        Some(standing) => {
+            let place = match standing {
+                wrap::Standing::Side(side) => {
                     let size = [width, height].map(|length| length as f64);
                     let room = crate::drawings::turned_size(frame, own_rotation);
                     let below = (room[1] - size[1]) / 2.0 + border * 12700.0;
-                    super::shapes::Place::InText(wrap::side(element), below.round() as i64)
+                    super::shapes::Place::Side(side, below.round() as i64)
                 }
                 // The picture about the frame has its centre in common with it.
-                Standing::OnPage(place) => super::shapes::Place::OnPage([0, 1].map(|axis| {
-                    let size = [width, height][axis] as f64;
-                    (place[axis] * 12700.0 + (frame[axis] - size) / 2.0).round() as i64
-                })),
+                _ => {
+                    let place = crate::drawings::place(attributes).unwrap_or_default();
+                    let place = [0, 1].map(|axis| {
+                        let size = [width, height][axis] as f64;
+                        (place[axis] * 12700.0 + (frame[axis] - size) / 2.0).round() as i64
+                    });
+                    match standing {
+                        wrap::Standing::Page => super::shapes::Place::OnPage(place),
+                        _ => super::shapes::Place::FromParagraph(place),
+                    }
+                }
             };
             let around = wrap::around(attributes);
             let outline = || {

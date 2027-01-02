@@ -440,7 +440,7 @@ fn placed_picture(node: &Content, measures: &Measures<'_, '_>) -> Option<Content
         return None;
     };
     let place = (picture.kind == ElementKind::Image)
-        .then(|| crate::drawings::picture_place(&picture.attributes))??;
+        .then(|| crate::drawings::place(&picture.attributes))??;
     let [left, top] = place.map(units);
     let [width, height] = picture_frame(&picture.attributes, measures.picture_size(picture));
     let node = std::slice::from_ref(node);

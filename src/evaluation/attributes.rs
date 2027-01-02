@@ -402,7 +402,7 @@ fn validate_named_argument(
             Table => match name {
                 "style" | "layout" | "alignment" | "wrap" => Some(ArgumentType::String),
                 "width" | "indent" | "cell_spacing" => Some(ArgumentType::Length),
-                "cell" | "borders" => Some(ArgumentType::Object),
+                "cell" | "borders" | "position" => Some(ArgumentType::Object),
                 _ => None,
             },
             Row => match name {

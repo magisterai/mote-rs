@@ -33,20 +33,46 @@ pub(crate) fn around(attributes: &Properties) -> Option<Around> {
     })
 }
 
-/// Whether a place on the page is stated for an object.
-pub(crate) fn has_place(attributes: &Properties) -> bool {
-    object(attributes, "position")
-        .is_some_and(|position| position.contains_key("x") || position.contains_key("y"))
+/// The places from which the position of an object is measured.
+pub(crate) const ANCHORS: [&str; 2] = ["page", "paragraph"];
+
+/// Where an object stands that takes no room as a block of the text.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Standing {
+    /// At a place of its page.
+    Page,
+    /// At a side of its column, level with the block after it, and it moves with that.
+    Side(&'static str),
+    /// At a distance from the left edge of its column and the top of the block after it, with
+    /// which it moves.
+    Paragraph,
 }
 
-/// Whether an object stands beside the text at which it is stated, and moves with that.
+impl Standing {
+    /// None for a block of the text.
+    pub fn of(element: &Element) -> Option<Self> {
+        let attributes = &element.attributes;
+        let position = object(attributes, "position");
+        let states = |name: &str| position.is_some_and(|position| position.contains_key(name));
+        if states("x") || states("y") {
+            let is_kept = position.is_some_and(|position| text(position, "anchor") == "paragraph");
+            return Some(if is_kept { Self::Paragraph } else { Self::Page });
+        }
+        around(attributes).map(|_| Self::Side(side(element)))
+    }
+    pub fn moves_with_text(self) -> bool {
+        self != Self::Page
+    }
+}
+
+/// Whether an object moves with the block after it and takes no room as a block itself.
 pub(crate) fn floats(element: &Element) -> bool {
-    around(&element.attributes).is_some() && !has_place(&element.attributes)
+    Standing::of(element).is_some_and(Standing::moves_with_text)
 }
 
-/// The side of its column at which an object that floats stands. The alignment of a shape is that
-/// of its text.
-pub(crate) fn side(element: &Element) -> &'static str {
+/// The side of its column at which an object without a place stands. The alignment of a shape is
+/// that of its text.
+fn side(element: &Element) -> &'static str {
     let alignment = match element.kind {
         ElementKind::Shape => String::new(),
         ElementKind::Image => crate::media::image_alignment(&element.attributes),

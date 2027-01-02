@@ -207,8 +207,26 @@ pub(super) fn place_blocks(
                     }
                     _ => cursor.page_number,
                 };
-                let corner = floating.unwrap_or_default();
+                let mut page = page;
+                let mut corner = floating.unwrap_or_default();
                 if let Some(mut obstacle) = drawing.obstacle(page, corner) {
+                    let sheet = geometry.on_page(page);
+                    let edges = [sheet.width, sheet.margin_top, sheet.content_bottom()];
+                    let way = drawing.way_back(obstacle.room, edges);
+                    if way != [0.0; 2] {
+                        for axis in 0..2 {
+                            corner[axis] += way[axis];
+                            obstacle.room[axis] += way[axis];
+                        }
+                    }
+                    if obstacle.is_above
+                        && let Some(held) = obstacles.held(cursor.page_number)
+                    {
+                        page = held.page;
+                        corner =
+                            [0, 1].map(|axis| corner[axis] + held.room[axis] - obstacle.room[axis]);
+                        obstacle = held.clone();
+                    }
                     let [left, _] = column(geometry, cursor);
                     obstacle.reaches_back |= cursor.column_index > 0 && obstacle.room[0] < left;
                     obstacles.add(obstacle);

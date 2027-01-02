@@ -36,6 +36,8 @@ pub(super) struct Obstacle {
     /// or that reaches from its column into the one before.
     pub reaches_back: bool,
     pub has_place: bool,
+    /// Whether the object stands higher than its paragraph, and moves with that.
+    pub is_above: bool,
 }
 
 impl Obstacle {
@@ -97,8 +99,23 @@ impl Obstacles {
     pub fn reaching_back(self) -> Vec<Obstacle> {
         let is_bound = self.is_bound;
         let met = self.met.into_iter();
-        met.filter(|obstacle| obstacle.has_place || obstacle.reaches_back && !is_bound)
-            .collect()
+        // The first pass knows of none that is fixed, and so not yet where the paragraphs stand.
+        let knows_all =
+            !self.expected.is_empty() || !met.clone().any(|obstacle| obstacle.has_place);
+        met.filter(|obstacle| {
+            obstacle.has_place
+                || obstacle.is_above && knows_all
+                || obstacle.reaches_back && !obstacle.is_above && !is_bound
+        })
+        .collect()
+    }
+    /// Where the next object that stands higher than its paragraph was before the text there gave
+    /// way to it. As in Word it stays at that height, although its paragraph then goes down. It is
+    /// never on a page after the one on which its paragraph is met.
+    pub fn held(&self, met: usize) -> Option<&Obstacle> {
+        let index = self.met.iter().filter(|obstacle| obstacle.is_above).count();
+        let mut held = self.expected.iter().filter(|obstacle| obstacle.is_above);
+        held.nth(index).filter(|held| held.page <= met)
     }
     pub fn add(&mut self, obstacle: Obstacle) {
         self.met.push(obstacle);

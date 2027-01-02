@@ -95,7 +95,7 @@ fn the_place_of_a_picture_holds_on_a_page_without_a_body_and_in_a_cell() {
 fn a_position_of_a_picture_holds_its_place_alone() {
     let error = mote::compile("#image(\"a.png\", position = { x = pt(1), width = pt(5) })");
     let message = error.unwrap_err().to_string();
-    assert!(message.contains("image.position takes x and y alone; state width beside it"));
+    assert!(message.contains("image.position takes x, y and anchor alone; state width beside it"));
 }
 
 #[test]

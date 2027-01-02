@@ -849,7 +849,8 @@ of the column that the obstacles leave at its height, and the pieces of a row ar
 line, so that pagination, widow control and notes know nothing of them. Since the height of a
 row follows from those above it, a paragraph is set until its rows stand where they were set for.
 An object with a place parts the text before it as well, which the next pass over the document
-knows of. The module `layout::around` holds these rules, and `drawings::wrap` the outlines, which
+knows of. So does one that stands above its own paragraph, which is held at the height at which the
+pass before has met it. The module `layout::around` holds these rules, and `drawings::wrap` the outlines, which
 DOCX states as the polygon of its anchor.
 
 ## Presentations

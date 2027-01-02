@@ -277,6 +277,111 @@ fn a_picture_that_is_cut_goes_with_its_outline() {
 }
 
 #[test]
+fn an_object_keeps_its_distance_from_its_paragraph() {
+    let text = SENTENCE.repeat(6);
+    let of = |position: &str| {
+        format!(
+            "#shape(position = {{ width = pt(100), height = pt(50), {position} }}, fill = \"#{COLOR}\", wrap = \"square\")"
+        )
+    };
+    let shape = of("x = pt(120), y = pt(40), anchor = \"paragraph\"");
+    let higher = plan(&letter(&format!("{shape}\n\n{text}")));
+    let [left, top, ..] = objects(&higher, 0)[0];
+    near(left, 72.0 + 120.0);
+    near(top, 72.0 + 40.0);
+    // The paragraph goes down, and the object with it. One upon the page stays.
+    let lower = plan(&letter(&format!("One.\n\nTwo.\n\n{shape}\n\n{text}")));
+    let way = objects(&lower, 0)[0][1] - top;
+    let first = |plan: &DocumentTextPlan, word: &str| {
+        let lines = plan.pages[0].lines.iter();
+        let mut starts = lines.filter(|placed| placed.line.fragments[0].text.starts_with(word));
+        starts.next().unwrap().top
+    };
+    near(way, first(&lower, "The") - first(&higher, "The"));
+    assert!(way > 20.0, "{way}");
+    let fixed = of("x = pt(192), y = pt(112)");
+    let fixed = plan(&letter(&format!("One.\n\nTwo.\n\n{fixed}\n\n{text}")));
+    near(objects(&fixed, 0)[0][1], 112.0);
+    // The first two lines are whole, and the next are parted.
+    let parted = pieces(&higher, 0);
+    assert!(
+        parted[0][1] > 480.0 && parted[2][1] < 192.0 - 8.0,
+        "{parted:?}"
+    );
+}
+
+#[test]
+fn an_object_that_moves_with_the_text_is_kept_on_its_page() {
+    let at = |x: f64, y: f64, wrap: &str, lead: usize| {
+        let text = SENTENCE.repeat(lead);
+        let shape = format!(
+            "#shape(position = {{ x = pt({x}), y = pt({y}), width = pt(120), height = pt(70), anchor = \"paragraph\" }}, fill = \"#{COLOR}\", wrap = \"{wrap}\")"
+        );
+        let plan = plan(&letter(&format!(
+            "{text}\n\n{shape}\n\n{}",
+            SENTENCE.repeat(3)
+        )));
+        let found =
+            (0..plan.pages.len()).find_map(|page| Some((page, *objects(&plan, page).first()?)));
+        let (page, [left, top, ..]) = found.unwrap();
+        (page, left, top)
+    };
+    // A letter is 612 points wide, and its text ends at 720.
+    assert_eq!(at(450.0, 20.0, "square", 2).1, 612.0 - 120.0);
+    assert_eq!(at(-100.0, 20.0, "square", 2).1, 0.0);
+    assert_eq!(at(450.0, 20.0, "in_front", 2).1, 72.0 + 450.0);
+    assert_eq!(
+        at(150.0, 140.0, "square", 33),
+        (0, 72.0 + 150.0, 720.0 - 70.0)
+    );
+    assert_eq!(at(150.0, -400.0, "square", 2), (0, 72.0 + 150.0, 72.0));
+    // It is not moved above its paragraph, but both go to the next page.
+    let (page, _, top) = at(150.0, 10.0, "square", 37);
+    assert_eq!((page, top), (1, 72.0 + 10.0));
+}
+
+#[test]
+fn a_picture_and_a_table_keep_their_distance_as_well() {
+    let place = "position = { x = pt(60), y = pt(30), anchor = \"paragraph\" }, wrap = \"square\"";
+    for source in [
+        format!("#image(\"pattern.png\", width = pt(80), height = pt(40), {place})"),
+        format!("#table(width = pt(80), {place})[ #row[ #cell[#span(color = \"#{COLOR}\")[A]] ] ]"),
+    ] {
+        let plan = plan(&letter(&format!("{source}\n\n{}", SENTENCE.repeat(4))));
+        let parted = pieces(&plan, 0);
+        let beside = |piece: &&[f64; 3]| piece[0] > 72.0 + 60.0 + 80.0;
+        assert!(
+            parted.iter().filter(beside).count() >= 2,
+            "{source}: {parted:?}"
+        );
+        assert!(parted[0][1] > 480.0, "{source}: {parted:?}");
+    }
+}
+
+#[test]
+fn an_anchor_needs_a_place_and_the_text_of_a_document() {
+    for source in [
+        "#shape(position = { width = pt(9), height = pt(9), anchor = \"paragraph\" })",
+        "#image(\"pattern.png\", position = { x = pt(1), anchor = \"margin\" })",
+        "#table(position = { x = pt(1), width = pt(9) })[ #row[ #cell[A] ] ]",
+    ] {
+        assert!(mote::compile(source).is_err(), "{source}");
+    }
+    let kept = "#shape(position = { x = pt(9), y = pt(9), width = pt(9), height = pt(9), anchor = \"paragraph\" })";
+    let told = |source: &str| {
+        let document = mote::compile(source).unwrap();
+        let resolver = FileAssetResolver::new(".").unwrap();
+        let warnings = render::plan(&document, &resolver, None).unwrap().warnings;
+        warnings
+            .iter()
+            .any(|warning| warning.contains("position.anchor has no effect here"))
+    };
+    assert!(!told(&format!("{kept}\n\nText")));
+    assert!(told(&format!("#document(body = false)\n\n{kept}")));
+    assert!(told(&format!("#table[ #row[ #cell[{kept}] ] ]")));
+}
+
+#[test]
 fn a_wrap_that_has_no_effect_is_told() {
     for source in [
         "#table[ #row[ #cell[#shape(position = { width = pt(9), height = pt(9) }, wrap = \"square\")] ] ]",
@@ -349,7 +454,7 @@ fn document(numbers: &mut Numbers) -> String {
         let side = numbers.one(&["left", "center", "right"]);
         let turned = numbers.one(&["", "", ", rotation = 30", ", rotation = 80"]);
         let size_of = format!("width = pt({}), height = pt({})", size[0], size[1]);
-        source += &match numbers.below(14) {
+        source += &match numbers.below(16) {
             0..=3 => format!(
                 "#group(alignment = \"{side}\", wrap = \"{wrap}\"{turned})[\n#shape(position = {{ x = pt(0), y = pt(0), {size_of} }}, kind = \"{kind}\", fill = \"#{COLOR}\")\n]"
             ),
@@ -377,7 +482,12 @@ fn document(numbers: &mut Numbers) -> String {
                 text(numbers, 90)
             ),
             9 => "+++".into(),
-            10 => format!("{}\\\n{}", text(numbers, 20), text(numbers, 20)),
+            10 | 11 => format!(
+                "#shape(position = {{ x = pt({}), y = pt({}), {size_of}, anchor = \"paragraph\" }}, kind = \"{kind}\", fill = \"#{COLOR}\", wrap = \"{wrap}\"{turned})",
+                numbers.below(300),
+                numbers.below(230) as i64 - 80
+            ),
+            12 => format!("{}\\\n{}", text(numbers, 20), text(numbers, 20)),
             _ => text(numbers, 160),
         };
         source += "\n\n";

@@ -40,7 +40,8 @@ its source in brackets. Placement metadata does not create floating layout, whic
 rules for the [place](drawings.md) of a shape: the corner of its frame is measured from
 the origin of the page, the image takes no room in the text, and it lies in front of the
 text, or behind it if `wrap` is `"behind"`. The `wrap` of an image may also let the [text
-run about it](drawings.md#text-about-an-object), with a place or without. A position holds `x` and `y` alone, of which
+run about it](drawings.md#text-about-an-object), with a place or without, and its `position` may have an
+`anchor`, by which it moves with the text. A position holds `x` and `y` alone, of which
 an omitted one is zero; `width` and `height` stand beside it. An image without `x` and
 `y` is set in the text.
 

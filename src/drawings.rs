@@ -46,8 +46,8 @@ pub(crate) fn flows(element: &Element) -> bool {
             .is_none_or(|position| !position.contains_key("x") && !position.contains_key("y"))
 }
 
-/// The place on its page that a picture states, in points.
-pub(crate) fn picture_place(attributes: &Properties) -> Option<[f64; 2]> {
+/// The place that an object states, in points from its page or its paragraph.
+pub(crate) fn place(attributes: &Properties) -> Option<[f64; 2]> {
     let position = object(attributes, "position")?;
     let coordinate = |name| {
         position

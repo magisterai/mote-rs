@@ -55,8 +55,23 @@ An object that states no place then **floats**: it stands at a side of its colum
 the block after it, and moves with that block. The side is the `alignment` of a group, an image
 or a table, which is the left one unless stated. A shape has none, and floats on the right within
 a group. An object that does not fit above the lower margin goes to the next page together with
-the text beside it. An object that states a place is fixed there, and the text of its page gives
-way to it, whether the source states that text before the object or after it.
+the text beside it.
+
+An object that states a place, by the `x` and `y` of its `position`, stands there. The `anchor` of
+the position states from where they are measured:
+
+| `anchor` | `x` | `y` | The object |
+| --- | --- | --- | --- |
+| `"page"`, if none is stated | from the left edge of the page | from its upper edge | is fixed to the page |
+| `"paragraph"` | from the left edge of the column | from the top of the block after the object | moves with that block |
+
+The text of its page gives way to an object that is fixed, whether the source states that text before
+the object or after it. An object that moves with its paragraph may stand beside any part of it, and
+below it; where it stands higher than its paragraph, the text before gives way to it as well. One that
+the text runs about is kept between the sides of the page and between its margins, and goes to the next
+page together with its paragraph if it does not fit below the top of that. An
+`anchor` is stated of a shape, a group, an [image](images.md) or a [table](tables.md), with any `wrap`
+or none.
 
 A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
 object, and nothing above and below it. The room beside an object is filled from a quarter of an
@@ -75,8 +90,8 @@ column again below it.
 ```
 
 Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
-footer, and on a page without a body, these three values have no effect, of which a warning is
-given.
+footer, and on a page without a body, these three values and the anchor `"paragraph"` have no effect,
+of which a warning is given.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},

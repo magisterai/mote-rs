@@ -300,8 +300,8 @@ impl BlockBuilder<'_, '_, '_> {
             ElementKind::Image => {
                 match super::images::ImageBlock::prepare(element, self.images, self.width) {
                     Ok(image) if wrap::floats(element) => {
-                        let mut drawing =
-                            super::drawings::Drawing::picture(image, element, [0.0; 2])?;
+                        let place = crate::drawings::place(&element.attributes).unwrap_or_default();
+                        let mut drawing = super::drawings::Drawing::picture(image, element, place)?;
                         drawing.anchors = std::mem::take(&mut self.pending_anchors);
                         self.blocks.push(Block::Drawing(drawing.into()));
                     }
@@ -314,20 +314,18 @@ impl BlockBuilder<'_, '_, '_> {
                         if !explicit_spacing(&element.attributes, "after") {
                             image.after = plain.spacing_after;
                         }
-                        let is_placed =
-                            crate::drawings::picture_place(&element.attributes).is_some();
+                        let is_placed = crate::drawings::place(&element.attributes).is_some();
                         if !self.in_cell && !is_placed && image.width > self.width + FIT_TOLERANCE {
                             self.measurer.warn(super::overflow::picture(element));
                         }
-                        self.blocks.push(
-                            match crate::drawings::picture_place(&element.attributes) {
+                        self.blocks
+                            .push(match crate::drawings::place(&element.attributes) {
                                 Some(place) => Block::Drawing(
                                     super::drawings::Drawing::picture(image, element, place)?
                                         .into(),
                                 ),
                                 None => Block::Image(Box::new(image)),
-                            },
-                        );
+                            });
                     }
                     Err(_) => self.paragraph(&super::images::fallback(element))?,
                 }
@@ -343,7 +341,7 @@ impl BlockBuilder<'_, '_, '_> {
                     self.numbers,
                 )?;
                 table.anchors = std::mem::take(&mut self.pending_anchors);
-                if wrap::floats(element) && !self.in_cell {
+                if wrap::Standing::of(element).is_some() && !self.in_cell {
                     let drawing = super::drawings::Drawing::table(&table, element)?;
                     self.blocks.push(Block::Drawing(drawing.into()));
                 } else {

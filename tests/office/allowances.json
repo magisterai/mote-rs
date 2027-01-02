@@ -1709,6 +1709,24 @@
     "unmatched": 0,
     "vertical": 0.1
   },
+  "probes/text-around-anchors": {
+    "divided": 0,
+    "horizontal": 0.5,
+    "marks": 0,
+    "median": 0.1,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
+  "probes/text-around-anchors-in-columns": {
+    "divided": 0,
+    "horizontal": 0.2,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.3
+  },
   "probes/text-around-blocks": {
     "divided": 0,
     "horizontal": 0.1,
@@ -1735,6 +1753,15 @@
     "page_moves": 0,
     "unmatched": 0,
     "vertical": 0.3
+  },
+  "probes/text-around-edges": {
+    "divided": 0,
+    "horizontal": 0.3,
+    "marks": 0,
+    "median": 0.2,
+    "page_moves": 0,
+    "unmatched": 0,
+    "vertical": 0.4
   },
   "probes/text-around-mixed": {
     "divided": 0,

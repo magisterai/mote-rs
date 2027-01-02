@@ -106,8 +106,8 @@ pub(super) fn write(
     let graphic = format!(
         r#"<wp:docPr id="{identifier}" name="{name}"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData{declaration} uri="{uri}">{graphic}</a:graphicData></a:graphic>"#
     );
-    let floats = wrap::floats(element);
-    if drawings::flows(element) && !floats {
+    let standing = wrap::Standing::of(element);
+    if drawings::flows(element) && standing.is_none() {
         let mut paragraph = Properties::new();
         // The alignment of a shape is that of its text.
         let alignment = text(attributes, "alignment");
@@ -125,11 +125,13 @@ pub(super) fn write(
             r#"<w:p><w:pPr>{paragraph}</w:pPr>{bookmarks}{column_break}<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">{described}{graphic}</wp:inline></w:drawing></w:r>{bookmark_ends}</w:p>"#
         ));
     }
-    let place = if floats {
-        let [_, above, ..] = drawings::room(element);
-        Place::InText(wrap::side(element), (-above * 12700.0).round() as i64)
-    } else {
-        Place::OnPage([horizontal, vertical])
+    let place = match standing {
+        Some(wrap::Standing::Side(side)) => {
+            let [_, above, ..] = drawings::room(element);
+            Place::Side(side, (-above * 12700.0).round() as i64)
+        }
+        Some(wrap::Standing::Paragraph) => Place::FromParagraph([horizontal, vertical]),
+        _ => Place::OnPage([horizontal, vertical]),
     };
     let anchor = anchor(place, drawings::lies_behind(element), around);
     let wrapping = wrapping(around, [width, height], || {
@@ -144,8 +146,10 @@ pub(super) fn write(
 pub(super) enum Place {
     /// At a place of its page, in drawing units.
     OnPage([i64; 2]),
+    /// From the left edge of the column and the top of the paragraph after it.
+    FromParagraph([i64; 2]),
     /// Beside the paragraph after it, at a side of the column and a height below its top.
-    InText(&'static str, i64),
+    Side(&'static str, i64),
 }
 
 /// Opens the anchor of a drawing.
@@ -161,7 +165,12 @@ pub(super) fn anchor(place: Place, behind: bool, around: Option<Around>) -> Stri
             format!("<wp:posOffset>{horizontal}</wp:posOffset>"),
             vertical,
         ),
-        Place::InText(side, below) => (
+        Place::FromParagraph([horizontal, vertical]) => (
+            ["column", "paragraph"],
+            format!("<wp:posOffset>{horizontal}</wp:posOffset>"),
+            vertical,
+        ),
+        Place::Side(side, below) => (
             ["column", "paragraph"],
             format!("<wp:align>{side}</wp:align>"),
             below,

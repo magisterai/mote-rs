@@ -372,6 +372,7 @@ fn content(
                 "cell",
                 "borders",
                 "wrap",
+                "position",
             ]),
             ElementKind::Row => {
                 allowed.extend(["repeat_header", "cant_split", "height", "height_rule"])
@@ -469,7 +470,7 @@ fn content(
             image_properties(attributes, &path, warnings);
         } else if element.kind == ElementKind::Shape {
             for (group, fields) in [
-                ("position", &["x", "y", "width", "height"][..]),
+                ("position", &["x", "y", "width", "height", "anchor"][..]),
                 ("border", &["width", "color", "style", "opacity"][..]),
                 (
                     "shadow",

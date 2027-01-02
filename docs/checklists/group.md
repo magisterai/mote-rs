@@ -8,6 +8,8 @@ A group gathers positioned objects into one object, on a slide or in a document.
 [model tests](../../tests/presentations.rs), and its output by
 [slide rendering tests](../../tests/presentation_rendering.rs).
 
+- [x] `position.anchor`: page, or paragraph, by which the object moves with the block after it. DOCX measures
+  such a place from the column and from the paragraph that holds the anchor.
 - [x] `wrap`: in_front (the default) or behind the text of the page, for an object
   with a place.
 - [x] `wrap`: square, tight or top_and_bottom, about which the text of a document runs. DOCX

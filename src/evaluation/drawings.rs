@@ -167,8 +167,16 @@ fn place(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
     Ok(())
 }
 fn corner(fields: &mut Properties, span: Span) -> Result<(), Diagnostic> {
+    let anchor = fields.remove("anchor");
     if !fields.contains_key("x") && !fields.contains_key("y") {
-        return Ok(());
+        return match anchor {
+            Some(_) => Err(Diagnostic::new(span, "position.anchor requires x or y")),
+            None => Ok(()),
+        };
+    }
+    if let Some(anchor) = anchor {
+        let anchor = normalize_enum(anchor, span, "position.anchor", &wrap::ANCHORS)?;
+        fields.insert("anchor".into(), anchor);
     }
     for name in ["x", "y"] {
         let value = match fields.remove(name) {
@@ -188,16 +196,16 @@ pub(super) fn group_position(value: Value, span: Span) -> Result<Value, Diagnost
     place(&mut fields, span)?;
     Ok(Value::Object(fields))
 }
-/// Normalizes the place of a picture, which states its size beside it.
-pub(super) fn picture_position(value: Value, span: Span) -> Result<Value, Diagnostic> {
+/// Normalizes the place of a picture or a table, which states its size beside it.
+pub(super) fn place_of(owner: &str, value: Value, span: Span) -> Result<Value, Diagnostic> {
     let mut fields = require_object(value, span, "position")?;
     if let Some(name) = fields
         .keys()
-        .find(|name| !matches!(name.as_str(), "x" | "y"))
+        .find(|name| !matches!(name.as_str(), "x" | "y" | "anchor"))
     {
         return Err(Diagnostic::new(
             span,
-            format!("image.position takes x and y alone; state {name} beside it"),
+            format!("{owner}.position takes x, y and anchor alone; state {name} beside it"),
         ));
     }
     corner(&mut fields, span)?;
