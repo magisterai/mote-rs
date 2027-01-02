@@ -30,6 +30,7 @@ pub(super) enum Block {
 #[derive(Clone)]
 pub(super) struct PreparedParagraph {
     pub text: Shared<ParagraphText>,
+    pub meaning: super::Meaning,
     pub anchors: Vec<String>,
     pub marker: Option<PreparedMarker>,
     pub clear_fill_before: bool,
@@ -266,7 +267,7 @@ impl BlockBuilder<'_, '_, '_> {
             }
             ElementKind::List | ElementKind::OrderedList => {
                 self.pending_anchors.clear();
-                self.list(element, 0, true)?;
+                self.list(element, 0, 0)?;
                 self.flow_start = false;
             }
             ElementKind::Chart => {
@@ -494,6 +495,7 @@ impl BlockBuilder<'_, '_, '_> {
                     anchors
                 },
                 text: paragraph.into(),
+                meaning: super::Meaning::of(&element),
                 marker: None,
                 clear_fill_before: values::boolean(&element.attributes, super::captions::BEFORE),
                 clear_fill_after: values::boolean(&element.attributes, super::captions::AFTER),
@@ -507,13 +509,14 @@ impl BlockBuilder<'_, '_, '_> {
         &mut self,
         list: &Element,
         fallback_level: usize,
-        top_level: bool,
+        depth: usize,
     ) -> Result<(), LayoutError> {
         let start_index = self.blocks.len();
         let level = super::lists::level(&list.attributes, fallback_level);
         let geometry = ListGeometry::default().apply(&list.attributes);
         let ordered = list.kind == ElementKind::OrderedList;
         let mut cursor = ListCursor::new(list, level, geometry);
+        let mut begins_list = true;
         for child in &list.children {
             let Content::Element(item) = child else {
                 continue;
@@ -544,7 +547,7 @@ impl BlockBuilder<'_, '_, '_> {
                 let (unit_attributes, children) = match unit {
                     ListItemUnit::Paragraph(attributes, children) => (attributes, children),
                     ListItemUnit::Nested(nested) => {
-                        self.list(nested, item_level.saturating_add(1), false)?;
+                        self.list(nested, item_level.saturating_add(1), depth + 1)?;
                         continue;
                     }
                 };
@@ -691,6 +694,12 @@ impl BlockBuilder<'_, '_, '_> {
                             anchors
                         },
                         text: paragraph.into(),
+                        meaning: super::Meaning::item(super::ItemPlace {
+                            depth,
+                            is_ordered: ordered,
+                            begins_list: std::mem::take(&mut begins_list),
+                            begins_item: unit_index == 0,
+                        }),
                         marker: (unit_index == 0).then_some(PreparedMarker {
                             hanging: item_geometry.hanging,
                             marker: ListMarker {
@@ -711,7 +720,7 @@ impl BlockBuilder<'_, '_, '_> {
                 unit_index += 1;
             }
         }
-        if top_level {
+        if depth == 0 {
             if let Some(Block::Paragraph(paragraph)) = self.blocks.get_mut(start_index) {
                 paragraph.clear_fill_before = true;
             }

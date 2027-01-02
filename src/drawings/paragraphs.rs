@@ -1,7 +1,8 @@
 //! Resolves drawing paragraph, inline, and list semantics before measurement.
 use crate::{
     layout::{
-        LayoutStyleResolver, LineSpacing, ParagraphStyle, TextRun, TextStyle, lists::ListGeometry,
+        ItemPlace, LayoutStyleResolver, LineSpacing, Meaning, ParagraphStyle, Role, TextRun,
+        TextStyle, lists::ListGeometry,
     },
     measurement::FontVariant,
     model::{Content, Element, ElementKind, Properties, Unit, Value},
@@ -12,10 +13,29 @@ use crate::{
 
 #[derive(Clone)]
 pub(crate) struct DrawingParagraph {
+    pub role: Role,
     pub style: ParagraphStyle,
     pub runs: Vec<TextRun>,
     pub task: Option<bool>,
     pub marker: Option<DrawingListMarker>,
+}
+impl DrawingParagraph {
+    /// What the paragraph is, if the one above it stands at a place in the lists.
+    pub fn meaning(&self, above: Option<ItemPlace>) -> Meaning {
+        let item = self.marker.as_ref().map(|marker| ItemPlace {
+            depth: marker.level,
+            is_ordered: marker.ordered,
+            begins_list: above.is_none_or(|above| {
+                above.depth < marker.level
+                    || above.depth == marker.level && above.is_ordered != marker.ordered
+            }),
+            begins_item: true,
+        });
+        Meaning {
+            role: self.role.clone(),
+            item,
+        }
+    }
 }
 #[derive(Clone)]
 pub(crate) struct DrawingListMarker {
@@ -181,6 +201,7 @@ fn paragraph(
         style.line_height = style.line_spacing.height(&style.text);
     }
     DrawingParagraph {
+        role: Role::Paragraph,
         style,
         runs,
         task: None,
@@ -255,6 +276,7 @@ pub(crate) fn resolve(
             }
             Content::Element(element) => element,
         };
+        let begun = output.len();
         let attributes = inherited(defaults, &element.attributes);
         if styles.shape_of_document
             && let Some(style) = implicit_style(element)
@@ -267,6 +289,7 @@ pub(crate) fn resolve(
                 &style,
                 styles,
             ));
+            output[begun].role = Meaning::of(element).role;
             continue;
         }
         match element.kind {
@@ -321,6 +344,7 @@ pub(crate) fn resolve(
                         style.text.color = base.color.clone();
                     }
                     DrawingParagraph {
+                        role: Role::Code,
                         runs: resolve_runs(&element.children, &style.text, styles),
                         style,
                         task: None,
@@ -395,6 +419,9 @@ pub(crate) fn resolve(
                 styles,
             )),
             _ => {}
+        }
+        if let [only] = &mut output[begun..] {
+            only.role = Meaning::of(element).role;
         }
     }
     output

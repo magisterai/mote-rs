@@ -107,6 +107,8 @@ fn paint_operations(page: &mote::layout::TextPage) -> Value {
     let mut operations = Vec::new();
     for operation in &page.operations {
         match operation {
+            // What a part is to a reader is no matter of its geometry.
+            PageOperation::BeginPart(_) | PageOperation::EndPart => {}
             PageOperation::PushRotation {degrees,center} => operations.push(json!({"kind":"push_rotation","degrees":degrees,"center":center})),
             PageOperation::PopRotation => operations.push(json!({"kind":"pop_rotation"})),
             PageOperation::PushLayer {matrix,opacity} => operations.push(json!({"kind":"push_layer","matrix":matrix,"opacity":opacity})),

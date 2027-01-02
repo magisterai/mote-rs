@@ -10,6 +10,7 @@ pub fn projection(plan: &DocumentTextPlan) -> Value {
         for operation in &page.operations {
             match operation {
                 PageOperation::PushClip(bounds) => clips.push(*bounds),
+                PageOperation::BeginPart(_) | PageOperation::EndPart => {}
                 PageOperation::PopClip => { clips.pop().unwrap(); },
                 PageOperation::PushRotation { degrees, center } => rotations.push(json!({"degrees":degrees,"center":center})),
                 PageOperation::PopRotation => { rotations.pop().unwrap(); },

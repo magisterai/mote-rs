@@ -68,7 +68,8 @@ pub(super) fn place(
                     fragment.anchors.clear();
                 }
             }
-            page.append_content(laid);
+            let decoration = super::Part::of(super::Role::Decoration);
+            page.within(&[decoration], |page| page.append_content(laid));
         }
         // Word paints the header and the footer first, so that a drawing of the
         // page covers them, even one that lies behind the text.

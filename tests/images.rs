@@ -409,9 +409,12 @@ fn image_painters_reject_corrupt_pixel_buffers_in_a_modified_plan() {
         .unwrap()
         .output;
     for (width, height) in [(2, 2), (u32::MAX, u32::MAX), (0, 1)] {
-        let PageOperation::Image(image) = &mut plan.pages[0].operations[0] else {
-            panic!()
-        };
+        let mut operations = plan.pages[0].operations.iter_mut();
+        let image = operations.find_map(|operation| match operation {
+            PageOperation::Image(image) => Some(image),
+            _ => None,
+        });
+        let image = image.unwrap();
         let raster = &mut Arc::make_mut(&mut image.image).raster;
         raster.width = width;
         raster.height = height;

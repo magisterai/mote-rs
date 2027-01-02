@@ -87,6 +87,25 @@ made of every review case and probe, and measures how far the native pages diffe
 <tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/set.md">Scoped defaults</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/import.md">imports</a>, bindings, functions, control flow, JSON and CSV</td><td><a href="https://github.com/magisterai/mote-rs/blob/master/tests/scoped_defaults.rs">Defaults</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/imports.rs">imports</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/function_captures.rs">functions</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/control_rendering.rs">control flow</a>, <a href="https://github.com/magisterai/mote-rs/blob/master/tests/csv.rs">CSV</a></td><td>These produce the same model consumed by the renderers. Source-relative resources, evaluation scope and constructor defaults have separate regression captures; they do not grant additional output properties.</td></tr>
 </tbody></table>
 </div>
+<h2 id="assistive-software">Assistive software<a class="anchor" href="#assistive-software" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>A PDF states the structure of its document, by which a screen reader reads it: headings,
+paragraphs, quotations, code, captions, lists with their labels, tables with their heads and
+spans, links, equations, notes and figures. A part that pages divide is one part. The
+structure follows the order of the source, and on a page without a body that of its objects.</p>
+<div class="table-wrap"><table><thead><tr><th>Content</th><th>What is read</th></tr></thead><tbody>
+<tr><td>An image</td><td>Its <code>description</code>, <code>alt</code> or <code>title</code>; a warning counts the figures that have none</td></tr>
+<tr><td>A chart</td><td>Its <code>description</code> or <code>alt</code>, or else its kind, its title and its values, of which it names no more than sixty</td></tr>
+<tr><td>A shape</td><td>Its text, or its <code>description</code>, <code>alt</code>, <code>title</code> or <code>name</code> where it holds none</td></tr>
+<tr><td>Borders, fills, rules, separators, backgrounds, headers, footers and the repeated rows of a table</td><td>Nothing</td></tr>
+</tbody></table>
+</div>
+<p>The <code>language</code> of <code>#document</code> and the <code>title</code> of <code>#metadata</code> are those of the file; a
+document without a title is known by its first heading. A warning is given where no language
+is stated. The file claims conformance with PDF/UA-1 only if it has a language, a title and
+words for every figure, holds all of its fonts, for which <code>--embed-fonts</code> is needed where a
+text is set in Helvetica, Times or Courier, and has no link in a header or a footer. The
+<a href="https://github.com/magisterai/mote-rs/blob/master/xtask/src/accessibility.rs">structure tests</a> read the files through an independent parser,
+those of every review case and probe among them.</p>
 <h2 id="equations-controls-and-annotations">Equations, controls and annotations<a class="anchor" href="#equations-controls-and-annotations" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="table-wrap"><table><thead><tr><th>Contracts</th><th>Output evidence</th><th>Current boundary</th></tr></thead><tbody>
 <tr><td><a href="https://github.com/magisterai/mote-rs/blob/master/docs/checklists/math.md">Math</a></td><td><a href="https://github.com/magisterai/mote-rs/blob/master/tests/mathematics.rs">Math captures and validation</a></td><td>Editable OMML in DOCX/PPTX; native typesetting with the OpenType MATH table, or italic source text with a warning when no math font is available. Raw XML is validated before package insertion.</td></tr>
@@ -109,7 +128,7 @@ with source locations from unsupported or invalid inputs that still fail.</p>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="../language/annotations.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Controls, fields, comments and metadata</span></a><a class="pager-next" href="implementation.html"><span class="pager-label">Next</span><span class="pager-title">Implementation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/rendering-coverage.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#document-flow-and-text">Document flow and text</a></li><li class="toc-level-2"><a href="#tables-and-drawings">Tables and drawings</a></li><li class="toc-level-2"><a href="#presentation-composition-and-evaluated-content">Presentation composition and evaluated content</a></li><li class="toc-level-2"><a href="#equations-controls-and-annotations">Equations, controls and annotations</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#document-flow-and-text">Document flow and text</a></li><li class="toc-level-2"><a href="#tables-and-drawings">Tables and drawings</a></li><li class="toc-level-2"><a href="#presentation-composition-and-evaluated-content">Presentation composition and evaluated content</a></li><li class="toc-level-2"><a href="#assistive-software">Assistive software</a></li><li class="toc-level-2"><a href="#equations-controls-and-annotations">Equations, controls and annotations</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -167,6 +186,28 @@ made of every review case and probe, and measures how far the native pages diffe
 | [Animation](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/slide.md#animation): effects, start, duration, easing, the time of rendering, group offset and rotation | [Slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), [command line](https://github.com/magisterai/mote-rs/blob/master/tests/cli.rs), [scripting](https://github.com/magisterai/mote-rs/blob/master/tests/scripting.rs) | PPTX writes the effects as a timing tree, each starting with the slide after its delay. Native PDF and PNG draw the slide as authored, or as it stands at a stated time; a faint, enlarged or turned object is one layer, which PNG resamples. A value computed from `time` does not play in PowerPoint. |
 | [Layout](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/layout.md): built-ins, inheritance, typed slots, order, overrides, removal and required content | [Named layouts](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_layouts.rs), audit `slide-layouts` | Slot resolution precedes shared editable/native layout. Local overrides do not mutate the declaration or sibling slides. |
 | [Scoped defaults](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/set.md), [imports](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/import.md), bindings, functions, control flow, JSON and CSV | [Defaults](https://github.com/magisterai/mote-rs/blob/master/tests/scoped_defaults.rs), [imports](https://github.com/magisterai/mote-rs/blob/master/tests/imports.rs), [functions](https://github.com/magisterai/mote-rs/blob/master/tests/function_captures.rs), [control flow](https://github.com/magisterai/mote-rs/blob/master/tests/control_rendering.rs), [CSV](https://github.com/magisterai/mote-rs/blob/master/tests/csv.rs) | These produce the same model consumed by the renderers. Source-relative resources, evaluation scope and constructor defaults have separate regression captures; they do not grant additional output properties. |
+
+## Assistive software
+
+A PDF states the structure of its document, by which a screen reader reads it: headings,
+paragraphs, quotations, code, captions, lists with their labels, tables with their heads and
+spans, links, equations, notes and figures. A part that pages divide is one part. The
+structure follows the order of the source, and on a page without a body that of its objects.
+
+| Content | What is read |
+| --- | --- |
+| An image | Its `description`, `alt` or `title`; a warning counts the figures that have none |
+| A chart | Its `description` or `alt`, or else its kind, its title and its values, of which it names no more than sixty |
+| A shape | Its text, or its `description`, `alt`, `title` or `name` where it holds none |
+| Borders, fills, rules, separators, backgrounds, headers, footers and the repeated rows of a table | Nothing |
+
+The `language` of `#document` and the `title` of `#metadata` are those of the file; a
+document without a title is known by its first heading. A warning is given where no language
+is stated. The file claims conformance with PDF/UA-1 only if it has a language, a title and
+words for every figure, holds all of its fonts, for which `--embed-fonts` is needed where a
+text is set in Helvetica, Times or Courier, and has no link in a header or a footer. The
+[structure tests](https://github.com/magisterai/mote-rs/blob/master/xtask/src/accessibility.rs) read the files through an independent parser,
+those of every review case and probe among them.
 
 ## Equations, controls and annotations
 

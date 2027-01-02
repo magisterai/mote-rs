@@ -66,6 +66,16 @@ pub(super) struct CellPlan {
     borders: [borders::Candidate; 4],
 }
 impl TablePlan {
+    pub fn parts(&self) -> super::TableParts {
+        super::TableParts::new(self.rows.iter().map(|row| {
+            let roles = row.cells.iter().map(|cell| super::Role::Cell {
+                is_header: row.repeat_header,
+                column: cell.column,
+                spans: [cell.column_span, cell.row_span],
+            });
+            roles.collect()
+        }))
+    }
     pub fn width(&self) -> f64 {
         self.widths.iter().sum()
     }

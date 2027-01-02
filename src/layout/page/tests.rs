@@ -151,6 +151,7 @@ fn repeated_content_keeps_local_line_identity_and_page_state() {
         geometry,
         pages: vec![page],
         warnings: Vec::new(),
+        ..DocumentTextPlan::default()
     };
     assert!(render::paint_pdf(&plan).unwrap().starts_with(b"%PDF-"));
     assert_eq!(
@@ -176,6 +177,7 @@ fn translating_content_preserves_pixels_with_clipping_rotation_and_images() {
         geometry,
         pages: vec![content, translated],
         warnings: Vec::new(),
+        ..DocumentTextPlan::default()
     };
     let rendered = render::paint_png(&plan, &Default::default()).unwrap();
     let pixels: Vec<_> = rendered

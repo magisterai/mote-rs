@@ -67,6 +67,8 @@ fn selection<'a>(selections: &'a mut Vec<Selection>, font: &FontSelection) -> &'
 }
 pub(super) struct Fonts {
     pub entries: Vec<Font>,
+    /// Whether the file holds every font.
+    pub are_embedded: bool,
 }
 impl Fonts {
     pub fn find(&self, selection: &FontSelection) -> Result<&Font, RenderError> {
@@ -107,6 +109,7 @@ impl Fonts {
             }
         }
         let mut entries = Vec::new();
+        let mut are_embedded = true;
         for (index, entry) in selections.into_iter().enumerate() {
             let reference = objects.allocate();
             let embeds_core = options.embed_core_fonts && entry.selection.bytes.is_none();
@@ -122,6 +125,7 @@ impl Fonts {
             }
             let own = entry.selection.bytes.as_ref().map(|bytes| (bytes, 0));
             let file = own.or(core.as_ref().map(|font| (&font.bytes, font.face_index)));
+            are_embedded &= file.is_some();
             let (codes, glyph_codes) = if let Some((bytes, face_index)) = file {
                 embed_font(
                     document, objects, reference, bytes, face_index, &entry, index,
@@ -157,7 +161,10 @@ impl Fonts {
                 glyph_codes,
             });
         }
-        Ok(Self { entries })
+        Ok(Self {
+            entries,
+            are_embedded,
+        })
     }
 }
 /// The characters of a font's text and the glyphs its equations address.

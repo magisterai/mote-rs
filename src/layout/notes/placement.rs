@@ -1,7 +1,8 @@
 //! Paint note stories into the same ordered page plan as body content.
 use super::{NoteLayout, NoteLine};
 use crate::layout::{
-    FlowCursor, LayoutError, PageGeometry, PageOperation, PlacedTextLine, Rule, RuleRole, TextPage,
+    FlowCursor, LayoutError, PageGeometry, PageOperation, Part, PlacedTextLine, Role, Rule,
+    RuleRole, TextPage,
 };
 use crate::layout::{
     columns::ColumnSeparators,
@@ -47,15 +48,14 @@ impl NoteLayout {
                 let note = &self.footnotes[number - 1];
                 top += after.map_or(0.0, |after| collapsed_spacing(after, note.before));
                 after = Some(note.after);
+                let parts = note_parts();
                 for NoteLine { line, gap } in &note.lines {
                     top += gap;
                     let mut line = line.clone();
                     line.translate(note.left, top);
                     top += line.height;
-                    page.push_line(PlacedTextLine {
-                        top: top - line.height,
-                        line,
-                    });
+                    let top = top - line.height;
+                    page.within(&parts, |page| page.push_line(PlacedTextLine { top, line }));
                 }
             }
         }
@@ -105,6 +105,7 @@ impl NoteLayout {
             } else {
                 collapsed_spacing(self.endnotes[index - 1].after, note.before)
             };
+            let parts = note_parts();
             for NoteLine { line, gap } in &note.lines {
                 leading += gap;
                 let ordinary_bottom = if continuation {
@@ -140,15 +141,19 @@ impl NoteLayout {
                 leading = 0.0;
                 let mut line = line.clone();
                 line.translate(geometry.margin_left, cursor.y);
-                pages[cursor.page_number - 1].push_line(PlacedTextLine {
+                let placed = PlacedTextLine {
                     top: cursor.y,
                     line: line.clone(),
-                });
+                };
+                pages[cursor.page_number - 1].within(&parts, |page| page.push_line(placed));
                 pass_block(cursor, columns, geometry, line.height);
             }
         }
         Ok(())
     }
+}
+fn note_parts() -> [std::sync::Arc<Part>; 2] {
+    [Role::Note, Role::Paragraph].map(Part::of)
 }
 fn separator(page: &mut TextPage, left: f64, top: f64, width: f64) {
     page.operations.push(PageOperation::Rule(Rule {

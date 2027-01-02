@@ -102,14 +102,17 @@ fn plan(
         }
         page.operations.push(PageOperation::PushClip(whole));
         if let Some(image) = &slide.background.image {
+            let mut backdrop = Vec::new();
             images::place(
                 &slide.background.container(slide.size[0], slide.size[1]),
                 image,
                 images::ImageContainer::Background,
                 images,
-                &mut page.operations,
+                &mut backdrop,
                 &mut deck.warnings,
             )?;
+            let decoration = super::Part::of(super::Role::Decoration);
+            page.within(&[decoration], |page| page.operations.extend(backdrop));
         }
         let slide_path = format!("page[{index}].content");
         place(
@@ -134,6 +137,7 @@ fn plan(
         geometry: geometry([deck.width, deck.height]),
         pages,
         warnings: deck.warnings,
+        ..Default::default()
     })
 }
 

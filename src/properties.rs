@@ -149,3 +149,13 @@ impl UnderlineStyle {
         }
     }
 }
+
+/// Alias lookup for text properties whose empty spelling means "unspecified".
+pub(crate) fn first_text(properties: &Properties, names: &[&str]) -> Option<String> {
+    names.iter().find_map(|name| {
+        properties
+            .get(*name)
+            .map(Value::to_text)
+            .filter(|text| !text.is_empty())
+    })
+}

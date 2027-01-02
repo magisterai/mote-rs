@@ -37,6 +37,7 @@ use text::ChartMeasurement;
 #[derive(Clone)]
 pub(super) struct ChartBlock {
     content: PlannedChart,
+    description: String,
     name: String,
     pub width: f64,
     pub height: f64,
@@ -62,6 +63,7 @@ impl ChartBlock {
         if width <= 0.0 || height <= 0.0 {
             return Ok(Self {
                 content: PlannedChart::default(),
+                description: String::new(),
                 name: String::new(),
                 width: 0.0,
                 height: 0.0,
@@ -70,6 +72,7 @@ impl ChartBlock {
                 anchors: Vec::new(),
             });
         }
+        let description = description(element, &chart);
         let content = plan_chart(
             chart,
             [0.0, 0.0, round_coordinate(width), round_coordinate(height)],
@@ -82,6 +85,7 @@ impl ChartBlock {
         let paragraph = styles.plain_paragraph();
         Ok(Self {
             content,
+            description,
             name: crate::properties::text(&element.attributes, "name"),
             width,
             height,
@@ -92,10 +96,13 @@ impl ChartBlock {
     }
     pub fn place(&self, page: &mut TextPage, left: f64, top: f64) {
         page.place_anchors(&self.anchors, [left, top]);
-        page.append_content_at(
-            self.content.page.clone(),
-            [round_coordinate(left), round_coordinate(top)],
-        );
+        let figure = super::Part::described(super::Role::Figure, self.description.clone());
+        page.within(&[figure], |page| {
+            page.append_content_at(
+                self.content.page.clone(),
+                [round_coordinate(left), round_coordinate(top)],
+            );
+        });
     }
     /// The warnings for labels that did not fit, naming the chart by its name,
     /// where it has one, and by the page on which it is placed.
@@ -109,6 +116,48 @@ impl ChartBlock {
             .label_warnings(&format!("{chart} on page {page_number}"))
     }
 }
+/// The numbers of a chart that a description takes, beyond which it would tire its hearer.
+const DESCRIBED_VALUES: usize = 60;
+
+/// What a chart shows in words: those of its source, or else its kind, its title and its values.
+fn description(element: &Element, chart: &Chart) -> String {
+    let stated =
+        ["description", "alt"].map(|name| crate::properties::text(&element.attributes, name));
+    if let Some(stated) = stated.into_iter().find(|text| !text.is_empty()) {
+        return stated;
+    }
+    let mut words = format!("{} chart", chart.kind.replace('_', " "));
+    if !chart.title.is_empty() {
+        words.push_str(&format!(": {}", chart.title));
+    }
+    let count: usize = chart.series.iter().map(|series| series.values.len()).sum();
+    if count > DESCRIBED_VALUES {
+        let names: Vec<_> = chart
+            .series
+            .iter()
+            .map(|series| series.name.as_str())
+            .collect();
+        return format!("{words}. {count} values of {}", names.join(", "));
+    }
+    for series in &chart.series {
+        let values: Vec<_> = series
+            .values
+            .iter()
+            .enumerate()
+            .map(|(index, value)| {
+                let place = series.places.get(index).map(f64::to_string);
+                match chart.categories.get(index).or(place.as_ref()) {
+                    Some(name) if !name.is_empty() => format!("{name} {value}"),
+                    _ => value.to_string(),
+                }
+            })
+            .collect();
+        let name = Some(&series.name).filter(|name| !name.is_empty());
+        let name = name.map(|name| format!("{name}: ")).unwrap_or_default();
+        words.push_str(&format!(". {name}{}", values.join(", ")));
+    }
+    words
+}
 pub(crate) fn plan_slide(
     document: &crate::model::Document,
     container: &Element,
@@ -118,6 +167,7 @@ pub(crate) fn plan_slide(
 ) -> Result<PlannedChart, LayoutError> {
     let mut chart = Chart::from_element(element)
         .map_err(|error| LayoutError::Unsupported(error.to_string()))?;
+    let described = description(element, &chart);
     theme.apply_chart_palette(&mut chart);
     let bounds = crate::presentation::box_bounds(&container.attributes)
         .map_err(LayoutError::Unsupported)?
@@ -126,7 +176,7 @@ pub(crate) fn plan_slide(
         return Ok(PlannedChart::default());
     }
     let font = presentation_font(document, theme);
-    plan_chart(
+    let mut planned = plan_chart(
         chart,
         bounds,
         font,
@@ -134,7 +184,13 @@ pub(crate) fn plan_slide(
         &theme.colors[1],
         true,
         measurer,
-    )
+    )?;
+    let figure = super::Part::described(super::Role::Figure, described);
+    let content = std::mem::take(&mut planned.page);
+    planned
+        .page
+        .within(&[figure], |page| page.append_content(content));
+    Ok(planned)
 }
 pub(crate) fn presentation_font<'theme>(
     document: &crate::model::Document,

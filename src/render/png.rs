@@ -153,6 +153,7 @@ pub fn paint_png(
                     PageOperation::Path(path) => paths::draw(pixels, path, scale, clip)?,
                     PageOperation::PushClip(bounds) => clips.push(*bounds, scale),
                     PageOperation::PopClip => clips.pop(),
+                    PageOperation::BeginPart(_) | PageOperation::EndPart => {}
                     PageOperation::Stroke {
                         rule,
                         dash,

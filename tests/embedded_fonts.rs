@@ -45,11 +45,13 @@ fn core_fonts_are_named_unless_the_options_embed_them() {
     };
     let embedded = render::paint_pdf_with_options(&plan, &options).unwrap();
     let files = count(&embedded.output, "/FontFile2");
-    assert_eq!(files + embedded.warnings.len(), 12);
-    assert_eq!(
-        count(&embedded.output, "/Subtype /Type1"),
-        embedded.warnings.len()
-    );
+    let absent = embedded
+        .warnings
+        .iter()
+        .filter(|text| text.contains("font"));
+    let absent = absent.count();
+    assert_eq!(files + absent, 12);
+    assert_eq!(count(&embedded.output, "/Subtype /Type1"), absent);
     if cfg!(target_os = "macos") {
         assert_eq!(files, 12, "{:?}", embedded.warnings);
     }

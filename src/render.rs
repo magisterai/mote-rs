@@ -166,6 +166,9 @@ fn plan_filled(
         }
         (numbers, total) = (planned, output.pages.len());
     };
+    let stated = |properties, name| crate::properties::first_text(properties, &[name]);
+    output.title = stated(&document.metadata, "title");
+    output.language = stated(&document.defaults, "language");
     let painted = lay_backgrounds(
         document,
         sections,
@@ -352,6 +355,7 @@ fn validate_plan(plan: &DocumentTextPlan) -> Result<(), RenderError> {
         let mut seen = vec![false; page.lines.len()];
         let mut clip_depth = 0usize;
         let mut rotation_clips = Vec::new();
+        let mut part_depth = 0usize;
         for operation in &page.operations {
             match operation {
                 crate::layout::PageOperation::PushRotation { degrees, center } => {
@@ -380,6 +384,12 @@ fn validate_plan(plan: &DocumentTextPlan) -> Result<(), RenderError> {
                         ));
                     }
                     rotation_clips.push(clip_depth);
+                }
+                crate::layout::PageOperation::BeginPart(_) => part_depth += 1,
+                crate::layout::PageOperation::EndPart => {
+                    part_depth = part_depth
+                        .checked_sub(1)
+                        .ok_or_else(|| RenderError::Invalid("unbalanced parts of a page".into()))?;
                 }
                 crate::layout::PageOperation::PopLayer => {
                     if rotation_clips.pop() != Some(clip_depth) {

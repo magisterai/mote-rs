@@ -69,9 +69,6 @@ pub(super) fn warnings(document: &Document) -> BTreeSet<String> {
     if document.columns.properties.contains_key("widths") {
         warnings.insert(format!("document.columns.widths {EQUAL_COLUMNS}"));
     }
-    if document.defaults.contains_key("language") {
-        warnings.insert("document.language is retained; native text uses character metrics without language-specific shaping".into());
-    }
     for (name, font) in &document.fonts {
         unknown(
             &font.properties,

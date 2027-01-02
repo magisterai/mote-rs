@@ -1,17 +1,20 @@
 mod fonts;
 mod images;
 mod paths;
+mod properties;
+mod structure;
 use super::{RenderError, Rendered, color, fonts::RasterFonts, shadows, validate_plan};
 use crate::{
     layout::{
         DocumentTextPlan, HighlightRectangle, ListMarker, ListMarkerKind, PageOperation, Rule,
-        TextLine,
+        TextFragment, TextLine,
     },
     measurement::glyphs,
 };
 use flate2::{Compression, write::ZlibEncoder};
 use pdf_writer::{Content, Filter, Name, Pdf, Rect, Ref, Str, TextStr};
 use std::io::Write;
+use structure::{Marking, Painted, Structure};
 
 #[derive(Debug, Clone, Default)]
 pub struct PdfOptions {
@@ -36,11 +39,11 @@ pub fn paint_pdf_with_options(
     let mut outlines = RasterFonts::default();
     let catalog = objects.allocate();
     let page_tree = objects.allocate();
-    document.catalog(catalog).pages(page_tree);
     let fonts = fonts::Fonts::write(plan, &mut document, &mut objects, options, &mut warnings)?;
     let page_ids: Vec<_> = (0..plan.pages.len().max(1))
         .map(|_| objects.allocate())
         .collect();
+    let mut structure = Structure::default();
     let destinations = crate::layout::references::destinations(&plan.pages);
     // An empty source still produces a useful, valid one-page PDF.
     for page_index in 0..plan.pages.len().max(1) {
@@ -53,15 +56,37 @@ pub fn paint_pdf_with_options(
         let content_id = objects.allocate();
 
         let mut content = Content::new();
+        let mut marking = Marking::new(&mut structure, page_index);
         let mut page_images: Vec<(String, Ref)> = Vec::new();
         let mut paints = paths::Paints::default();
         // A layer of full opacity is a transformation of the content about
         // it. A fainter one is a transparency group, so that its parts fade
         // together and do not show through one another.
-        let mut layers: Vec<Option<(Content, [f32; 6], f64)>> = Vec::new();
+        let mut layers: Vec<Option<FaintLayer>> = Vec::new();
         if let Some(page) = plan.pages.get(page_index) {
-            for operation in &page.operations {
+            for (place, operation) in page.operations.iter().enumerate() {
                 match operation {
+                    PageOperation::BeginPart(_) | PageOperation::EndPart => {}
+                    // A mark neither begins nor ends within a state of the page.
+                    PageOperation::PushRotation { .. }
+                    | PageOperation::PopRotation
+                    | PageOperation::PushLayer { .. }
+                    | PageOperation::PopLayer
+                    | PageOperation::PushClip(_)
+                    | PageOperation::PopClip => marking.close(&mut content),
+                    PageOperation::Image(image) => {
+                        if image.link.is_some() {
+                            marking.picture_link(place);
+                        }
+                        marking.mark(&mut content, Painted::Content);
+                    }
+                    PageOperation::ListMarker(_) => marking.mark(&mut content, Painted::Content),
+                    // The shadow of a text and its ground are no part of it.
+                    _ => marking.mark(&mut content, Painted::Area),
+                }
+                match operation {
+                    PageOperation::BeginPart(part) => marking.begin_part(part),
+                    PageOperation::EndPart => marking.end_part(),
                     PageOperation::PushLayer { matrix, opacity } => {
                         let [first, second, third, fourth, horizontal, vertical] = *matrix;
                         let height = geometry.height;
@@ -78,11 +103,14 @@ pub fn paint_pdf_with_options(
                             content.save_state().transform(matrix);
                             layers.push(None);
                         } else {
-                            layers.push(Some((
-                                std::mem::replace(&mut content, Content::new()),
+                            let reference = objects.allocate();
+                            marking.begin_stream(&mut content, reference);
+                            layers.push(Some(FaintLayer {
+                                parent: std::mem::replace(&mut content, Content::new()),
                                 matrix,
-                                *opacity,
-                            )));
+                                opacity: *opacity,
+                                reference,
+                            }));
                         }
                     }
                     PageOperation::PopLayer => {
@@ -90,9 +118,14 @@ pub fn paint_pdf_with_options(
                             None => {
                                 content.restore_state();
                             }
-                            Some((parent, matrix, opacity)) => {
+                            Some(FaintLayer {
+                                parent,
+                                matrix,
+                                opacity,
+                                reference,
+                            }) => {
+                                let key = marking.end_stream(&mut content);
                                 let layer = std::mem::replace(&mut content, parent);
-                                let reference = objects.allocate();
                                 let bytes = compress(&layer.finish())?;
                                 let mut form = document.form_xobject(reference, &bytes);
                                 form.filter(Filter::FlateDecode);
@@ -102,6 +135,7 @@ pub fn paint_pdf_with_options(
                                     geometry.width as f32,
                                     geometry.height as f32,
                                 ));
+                                form.struct_parents(key);
                                 form.group().transparency();
                                 let mut resources = form.resources();
                                 if !page_images.is_empty() {
@@ -245,7 +279,8 @@ pub fn paint_pdf_with_options(
                         }
                         paint_line(
                             &mut content,
-                            line,
+                            (*index, line),
+                            &mut marking,
                             geometry.height,
                             &fonts,
                             "",
@@ -259,6 +294,7 @@ pub fn paint_pdf_with_options(
                     PageOperation::ListMarker(marker) => paint_marker(
                         &mut content,
                         marker,
+                        &mut marking,
                         geometry.height,
                         &fonts,
                         &mut |alpha| paints.name(alpha, alpha, &mut document, &mut objects),
@@ -266,6 +302,8 @@ pub fn paint_pdf_with_options(
                 }
             }
         }
+        let links = std::mem::take(&mut marking.links);
+        let key = marking.end_stream(&mut content);
         let content_bytes = compress(&content.finish())?;
         document
             .stream(content_id, &content_bytes)
@@ -273,7 +311,7 @@ pub fn paint_pdf_with_options(
         let mut annotations = Vec::new();
         if let Some(page) = plan.pages.get(page_index) {
             let mut rotations = Vec::new();
-            for operation in &page.operations {
+            for (place, operation) in page.operations.iter().enumerate() {
                 match operation {
                     PageOperation::PushRotation { degrees, center } => {
                         rotations.push((*degrees, *center))
@@ -296,15 +334,23 @@ pub fn paint_pdf_with_options(
                             geometry.height,
                             &rotations,
                         ))
-                        .border(0.0, 0.0, 0.0, None);
+                        .border(0.0, 0.0, 0.0, None)
+                        .contents(TextStr(target));
+                    if let Some(link) = links.get(&(usize::MAX, place)) {
+                        let key = structure.annotation(*link, page_index, reference);
+                        annotation.struct_parent(key);
+                    }
                     annotation
                         .action()
                         .action_type(pdf_writer::types::ActionType::Uri)
                         .uri(Str(target.as_bytes()));
                 }
             }
-            for placed in &page.lines {
-                for fragment in &placed.line.fragments {
+            for (line, placed) in page.lines.iter().enumerate() {
+                let mut link = None;
+                for (index, fragment) in placed.line.fragments.iter().enumerate() {
+                    // The fragments of a link follow each other.
+                    link = links.get(&(line, index)).copied().or(link);
                     if let Some(target) =
                         fragment.link.as_ref().or(fragment.internal_target.as_ref())
                     {
@@ -323,8 +369,14 @@ pub fn paint_pdf_with_options(
                                 rounded(geometry.height - placed.top),
                             ))
                             .border(0.0, 0.0, 0.0, None);
-                        if let Some(tooltip) = &fragment.tooltip {
-                            annotation.contents(pdf_writer::TextStr(tooltip));
+                        // Assistive software says what the link is.
+                        let words = fragment.tooltip.as_ref().unwrap_or(target);
+                        annotation.contents(TextStr(words));
+                        if let Some(link) = link {
+                            let key = structure.annotation(link, page_index, reference);
+                            annotation.struct_parent(key);
+                        } else {
+                            structure.has_loose_links = true;
                         }
                         if fragment.internal_target.is_some() {
                             if let Some((destination_page, position)) = destinations.get(target) {
@@ -353,7 +405,9 @@ pub fn paint_pdf_with_options(
         if !annotations.is_empty() {
             page.annotations(annotations);
         }
-        page.parent(page_tree)
+        page.struct_parents(key)
+            .tab_order(pdf_writer::types::TabOrder::StructureOrder)
+            .parent(page_tree)
             .media_box(Rect::new(
                 0.0,
                 0.0,
@@ -377,7 +431,20 @@ pub fn paint_pdf_with_options(
     document
         .pages(page_tree)
         .count(page_ids.len() as i32)
-        .kids(page_ids);
+        .kids(page_ids.iter().copied());
+    properties::write(
+        plan,
+        structure,
+        properties::Written {
+            catalog,
+            page_tree,
+            pages: &page_ids,
+            is_embedded: fonts.are_embedded,
+        },
+        &mut document,
+        &mut objects,
+        &mut warnings,
+    );
     Ok(Rendered {
         output: document.finish(),
         warnings,
@@ -385,41 +452,122 @@ pub fn paint_pdf_with_options(
 }
 fn paint_line(
     content: &mut Content,
-    line: &TextLine,
+    (index, line): (usize, &TextLine),
+    marking: &mut Marking,
     page_height: f64,
     fonts: &fonts::Fonts,
     actual_text_suffix: &str,
     opacity: &mut dyn FnMut(u8) -> String,
 ) -> Result<(), RenderError> {
+    if !line.highlights.is_empty() {
+        marking.mark(content, Painted::Area);
+    }
     for rectangle in &line.highlights {
         paint_rectangle(content, rectangle, page_height)?;
     }
-    let mut actual_text = String::new();
-    let mut previous: Option<&crate::layout::TextFragment> = None;
-    for fragment in &line.fragments {
+    let mut start = 0;
+    for fragments in line.fragments.chunk_by(|first, second| {
+        target(first) == target(second) && first.formula.is_none() && second.formula.is_none()
+    }) {
+        let first = &fragments[0];
+        let own = if first.formula.is_some() {
+            marking.formula(&first.text)
+        } else if target(first).is_some() {
+            marking.link(index, start)
+        } else {
+            None
+        };
+        match own {
+            Some(element) => marking.mark_as(content, Some(element)),
+            None => marking.mark(content, Painted::Content),
+        }
+        let above = start.checked_sub(1).map(|above| &line.fragments[above]);
+        start += fragments.len();
+        let ending = if start == line.fragments.len() {
+            actual_text_suffix
+        } else {
+            ""
+        };
+        let spoken = actual_text(above, fragments) + ending;
+        paint_fragments(content, fragments, &spoken, page_height, fonts, opacity)?;
+    }
+    if !line.decorations.is_empty() {
+        marking.mark(content, Painted::Area);
+    }
+    for stroke in &line.decorations {
+        let mut points = stroke.wave_points();
+        if points.is_empty() {
+            points = vec![[stroke.start, stroke.y], [stroke.end, stroke.y]];
+        }
+        let [red, green, blue] = color(&stroke.color)?
+            .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
+        if stroke.alpha < 255 {
+            let state = opacity(stroke.alpha);
+            content.save_state().set_parameters(Name(state.as_bytes()));
+        }
+        content.set_dash_pattern(stroke.dash.iter().map(|value| rounded(*value)), 0.0);
+        content
+            .set_stroke_rgb(red, green, blue)
+            .set_line_width(rounded(stroke.width))
+            .move_to(rounded(points[0][0]), rounded(page_height - points[0][1]));
+        for point in &points[1..] {
+            content.line_to(rounded(point[0]), rounded(page_height - point[1]));
+        }
+        content.stroke();
+        content.set_dash_pattern([], 0.0);
+        if stroke.alpha < 255 {
+            content.restore_state();
+        }
+    }
+    Ok(())
+}
+/// A layer that is drawn as one picture, and the content about it.
+struct FaintLayer {
+    parent: Content,
+    matrix: [f32; 6],
+    opacity: f64,
+    reference: Ref,
+}
+/// Where a fragment leads.
+fn target(fragment: &TextFragment) -> Option<&String> {
+    fragment.link.as_ref().or(fragment.internal_target.as_ref())
+}
+/// The text of some fragments with the spaces between them, where `above` is the one before them.
+fn actual_text(above: Option<&TextFragment>, fragments: &[TextFragment]) -> String {
+    let mut text = String::new();
+    let mut previous = above;
+    for fragment in fragments {
         if let Some(previous) = previous
             && !previous.text.ends_with(char::is_whitespace)
             && !fragment.text.starts_with(char::is_whitespace)
             && fragment.x - previous.x - previous.width > 0.5
         {
-            actual_text.push(' ');
+            text.push(' ');
         }
-        actual_text.extend(fragment.text.chars().map(crate::numbering::plain_sign));
+        text.extend(fragment.text.chars().map(crate::numbering::plain_sign));
         previous = Some(fragment);
     }
-    actual_text.push_str(actual_text_suffix);
+    text
+}
+fn paint_fragments(
+    content: &mut Content,
+    fragments: &[TextFragment],
+    actual_text: &str,
+    page_height: f64,
+    fonts: &fonts::Fonts,
+    opacity: &mut dyn FnMut(u8) -> String,
+) -> Result<(), RenderError> {
     let preserve_actual_text = !actual_text.is_empty()
-        && line
-            .fragments
+        && fragments
             .iter()
             .any(|fragment| fragment.font.bytes.is_some());
     if preserve_actual_text {
         content
             .begin_marked_content_with_properties(Name(b"Span"))
             .properties()
-            .actual_text(TextStr(&actual_text));
+            .actual_text(TextStr(actual_text));
     }
-    for fragment in &line.fragments {
+    for fragment in fragments {
         if let Some(formula) = &fragment.formula {
             paint_formula(content, fragment, formula, page_height, fonts)?;
             continue;
@@ -542,36 +690,11 @@ fn paint_line(
     if preserve_actual_text {
         content.end_marked_content();
     }
-    for stroke in &line.decorations {
-        let mut points = stroke.wave_points();
-        if points.is_empty() {
-            points = vec![[stroke.start, stroke.y], [stroke.end, stroke.y]];
-        }
-        let [red, green, blue] = color(&stroke.color)?
-            .map(|channel| ((f64::from(channel) / 255.0 * 1000.0).round() / 1000.0) as f32);
-        if stroke.alpha < 255 {
-            let state = opacity(stroke.alpha);
-            content.save_state().set_parameters(Name(state.as_bytes()));
-        }
-        content.set_dash_pattern(stroke.dash.iter().map(|value| rounded(*value)), 0.0);
-        content
-            .set_stroke_rgb(red, green, blue)
-            .set_line_width(rounded(stroke.width))
-            .move_to(rounded(points[0][0]), rounded(page_height - points[0][1]));
-        for point in &points[1..] {
-            content.line_to(rounded(point[0]), rounded(page_height - point[1]));
-        }
-        content.stroke();
-        content.set_dash_pattern([], 0.0);
-        if stroke.alpha < 255 {
-            content.restore_state();
-        }
-    }
     Ok(())
 }
 fn paint_formula(
     content: &mut Content,
-    fragment: &crate::layout::TextFragment,
+    fragment: &TextFragment,
     formula: &crate::layout::Formula,
     page_height: f64,
     fonts: &fonts::Fonts,
@@ -672,6 +795,7 @@ fn paint_rule(content: &mut Content, rule: &Rule, page_height: f64) -> Result<()
 fn paint_marker(
     content: &mut Content,
     marker: &ListMarker,
+    marking: &mut Marking,
     page_height: f64,
     fonts: &fonts::Fonts,
     opacity: &mut dyn FnMut(u8) -> String,
@@ -682,12 +806,28 @@ fn paint_marker(
     match marker.kind {
         ListMarkerKind::Ordered => {
             if let Some(line) = &marker.text {
-                paint_line(content, line, page_height, fonts, " ", opacity)?;
+                paint_line(
+                    content,
+                    (usize::MAX, line),
+                    marking,
+                    page_height,
+                    fonts,
+                    " ",
+                    opacity,
+                )?;
             }
         }
         ListMarkerKind::Bullet if marker.glyph_bullet() => {
             if let Some(line) = &marker.text {
-                paint_line(content, line, page_height, fonts, " ", opacity)?;
+                paint_line(
+                    content,
+                    (usize::MAX, line),
+                    marking,
+                    page_height,
+                    fonts,
+                    " ",
+                    opacity,
+                )?;
             }
         }
         ListMarkerKind::Bullet => {
@@ -695,6 +835,11 @@ fn paint_marker(
             circle(content, center_x, page_height - center_y, radius);
         }
         ListMarkerKind::Task => {
+            let spoken = if marker.checked { "☒" } else { "☐" };
+            content
+                .begin_marked_content_with_properties(Name(b"Span"))
+                .properties()
+                .actual_text(TextStr(spoken));
             for contour in marker.task_contours() {
                 let [x, y] = contour[0];
                 content.move_to(rounded(x), rounded(page_height - y));
@@ -704,6 +849,7 @@ fn paint_marker(
                 content.close_path();
             }
             content.fill_even_odd();
+            content.end_marked_content();
         }
     }
     Ok(())

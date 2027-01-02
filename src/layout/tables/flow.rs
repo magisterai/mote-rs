@@ -1,5 +1,6 @@
 use super::super::{
-    FlowCursor, LineFrame, LinePlacement, PageGeometry, PageOperation, TextPage,
+    FlowCursor, LineFrame, LinePlacement, PageGeometry, PageOperation, Part, Role, TableParts,
+    TextPage,
     document::{
         LeadingSpace, ensure_space, full_height, next_area, page_content_bottom, pass_block,
         place_leading,
@@ -14,8 +15,10 @@ use super::{
     *,
 };
 
-struct RowPlacement {
+struct RowPlacement<'parts> {
     origin: [f64; 2],
+    /// The parts of the table, or nothing where its rows are repeated.
+    parts: Option<&'parts TableParts>,
     paint_rowspans: bool,
     outer_clip: Option<[f64; 4]>,
 }
@@ -82,6 +85,7 @@ pub(in crate::layout) fn place(
     );
     cursor.y += border;
     warn_of_cut_off_rows(table, cursor.page_number, false, warnings);
+    let parts = table.parts();
     let mut collector = borders::Collector::default();
     let mut start = 0;
     let mut anchored = false;
@@ -172,13 +176,10 @@ pub(in crate::layout) fn place(
                 for span in &slice.spans {
                     let cell = &table.rows[span.row].cells[span.cell];
                     let bounds = cell_bounds(table, cell, left, cursor.y, span.height);
-                    place_cell(
-                        cell,
-                        bounds,
-                        span.window,
-                        None,
-                        &mut pages[cursor.page_number - 1],
-                    )?;
+                    pages[cursor.page_number - 1]
+                        .within(&parts.cell(span.row, span.cell), |page| {
+                            place_cell(cell, bounds, span.window, None, page)
+                        })?;
                     collector.cell(
                         cursor.page_number - 1,
                         bounds,
@@ -194,13 +195,10 @@ pub(in crate::layout) fn place(
                     .filter(|(_, cell)| cell.row_span == 1)
                 {
                     let bounds = cell_bounds(table, cell, left, cursor.y, slice.height);
-                    place_cell(
-                        cell,
-                        bounds,
-                        slice.cells[index],
-                        None,
-                        &mut pages[cursor.page_number - 1],
-                    )?;
+                    pages[cursor.page_number - 1]
+                        .within(&parts.cell(slice.row, index), |page| {
+                            place_cell(cell, bounds, slice.cells[index], None, page)
+                        })?;
                     collector.cell(
                         cursor.page_number - 1,
                         bounds,
@@ -266,6 +264,7 @@ pub(in crate::layout) fn place(
                     row,
                     RowPlacement {
                         origin: [left, cursor.y],
+                        parts: Some(&parts),
                         paint_rowspans: !degrade_rowspans,
                         outer_clip: None,
                     },
@@ -423,6 +422,7 @@ impl<'plan> HeaderRows<'plan> {
                     row,
                     RowPlacement {
                         origin: [left_edge(self.table, geometry, cursor), cursor.y],
+                        parts: None,
                         paint_rowspans: true,
                         outer_clip: None,
                     },
@@ -441,14 +441,14 @@ impl<'plan> HeaderRows<'plan> {
 fn place_row<'plan>(
     table: &'plan TablePlan,
     row: usize,
-    placement: RowPlacement,
+    placement: RowPlacement<'_>,
     page: &mut TextPage,
     collector: &mut borders::Collector,
     page_index: usize,
 ) -> Result<Vec<PlacedDrawing<'plan>>, LayoutError> {
     let [left, top] = placement.origin;
     let mut drawings = Vec::new();
-    for cell in &table.rows[row].cells {
+    for (index, cell) in table.rows[row].cells.iter().enumerate() {
         let horizontal = left + table.widths[..cell.column].iter().sum::<f64>();
         let width = table.widths[cell.column..cell.column + cell.column_span]
             .iter()
@@ -462,17 +462,23 @@ fn place_row<'plan>(
             .iter()
             .map(|row| row.height)
             .sum();
-        drawings.extend(place_cell(
-            cell,
-            [horizontal, top, width, height],
-            pagination::Window {
-                height,
-                alignment: height,
-                ..Default::default()
-            },
-            placement.outer_clip,
-            page,
-        )?);
+        let about = match placement.parts {
+            Some(parts) => parts.cell(row, index).to_vec(),
+            None => vec![Part::of(Role::Decoration)],
+        };
+        drawings.extend(page.within(&about, |page| {
+            place_cell(
+                cell,
+                [horizontal, top, width, height],
+                pagination::Window {
+                    height,
+                    alignment: height,
+                    ..Default::default()
+                },
+                placement.outer_clip,
+                page,
+            )
+        })?);
         collector.cell(
             page_index,
             [horizontal, top, width, height],
@@ -618,6 +624,7 @@ fn place_cell<'plan>(
             }
             Block::Table(table) => {
                 let nested_left = table.left(object_left, object_width);
+                let parts = table.parts();
                 let mut borders = borders::Collector::default();
                 for row in 0..table.rows.len() {
                     drawings.extend(place_row(
@@ -625,6 +632,7 @@ fn place_cell<'plan>(
                         row,
                         RowPlacement {
                             origin: [nested_left, block_top],
+                            parts: Some(&parts),
                             paint_rowspans: true,
                             outer_clip: Some(content_clip),
                         },

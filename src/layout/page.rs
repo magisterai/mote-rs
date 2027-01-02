@@ -165,6 +165,9 @@ impl TextPage {
 pub struct DocumentTextPlan {
     pub geometry: PageGeometry,
     pub pages: Vec<TextPage>,
+    /// The title that the document states, and the tag of its language.
+    pub title: Option<String>,
+    pub language: Option<String>,
     /// Observable layout fallbacks shared by every painter.
     pub warnings: Vec<String>,
 }

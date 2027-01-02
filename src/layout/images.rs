@@ -22,6 +22,7 @@ pub struct PositionedImage {
 #[derive(Clone)]
 pub(super) struct ImageBlock {
     pub anchors: Vec<String>,
+    description: String,
     pub image: Arc<PreparedImage>,
     pub width: f64,
     pub height: f64,
@@ -93,6 +94,7 @@ impl ImageBlock {
             .filter(|value| !value.is_empty());
         Ok(Self {
             anchors: Vec::new(),
+            description: super::structure::description(attributes),
             image,
             width,
             height,
@@ -189,6 +191,9 @@ impl ImageBlock {
             );
             operations.push(PageOperation::PopRotation);
         }
+        let figure = super::Part::described(super::Role::Figure, self.description.clone());
+        operations.insert(0, PageOperation::BeginPart(figure));
+        operations.push(PageOperation::EndPart);
         Ok(operations)
     }
 }

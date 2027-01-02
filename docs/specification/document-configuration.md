@@ -163,7 +163,8 @@ selects half an inch. A tab leads to the next stop that its paragraph or its sty
 and beyond the last of them to the next multiple of this distance from the edge of the
 text.
 
-`language` is a string language tag for the default text, such as `"en-GB"`.
+`language` is a string language tag for the default text, such as `"en-GB"`. A screen
+reader pronounces the text by it.
 Omission or an empty string leaves it unset. It does not translate text or select
 font files. Language tags are retained rather than validated against a registry.
 

@@ -1,7 +1,7 @@
 //! Fixed slide grids share formatting with editable DrawingML tables.
 pub(crate) mod borders;
 use crate::{
-    layout::{LayoutError, PageOperation, TextPage, drawing_text, overflow},
+    layout::{LayoutError, PageOperation, Part, Role, TextPage, drawing_text, overflow},
     measurement::TextMeasurer,
     model::{Document, Element, Properties},
     presentation::{Theme, color, tables::SlideTable, text::TextDefaults, units},
@@ -147,7 +147,9 @@ pub(crate) fn place(
         table.bounds[0] as f64 / 12700.0,
         table.bounds[1] as f64 / 12700.0,
     ];
+    let whole = Part::of(Role::Table);
     for (row_index, row) in table.grid.rows.iter().enumerate() {
+        let part = Part::of(Role::Row);
         for (column, cell) in row.iter().enumerate() {
             let Some(cell) = cell
                 .as_ref()
@@ -158,6 +160,12 @@ pub(crate) fn place(
             let format = table.formats[row_index][column]
                 .as_ref()
                 .expect("origin format");
+            let role = Role::Cell {
+                is_header: table.regions.first_row && row_index == 0,
+                column,
+                spans: [cell.column_span, cell.row_span],
+            };
+            let parts = [whole.clone(), part.clone(), Part::of(role)];
             let bounds = [
                 origin[0] + columns[column],
                 origin[1] + rows[row_index],
@@ -212,7 +220,7 @@ pub(crate) fn place(
                     center,
                 });
             }
-            page.append_content(fitted.page);
+            page.within(&parts, |page| page.append_content(fitted.page));
             if rotation != 0.0 {
                 page.operations.push(PageOperation::PopRotation);
             }

@@ -148,6 +148,7 @@ pub(crate) fn within_frame(
                 .for_each(|run| space_on_slide(&mut run.style));
         }
         output.push(DrawingParagraph {
+            role: paragraph.role.clone(),
             style,
             runs,
             marker,
@@ -347,7 +348,17 @@ pub(crate) fn fit_with_frame(
     ]));
     let origin = top;
     let mut lowest_outline = f64::NEG_INFINITY;
+    let mut outline = super::Outline::default();
+    let mut above = None;
     for (paragraph, original) in planned.into_iter().zip(paragraphs) {
+        let meaning = original.meaning(above);
+        outline.begin(&meaning);
+        above = meaning.item;
+        let parts = if original.runs.iter().all(|run| run.text.trim().is_empty()) {
+            Vec::new()
+        } else {
+            outline.paragraph()
+        };
         // PowerPoint sets every baseline a whole number of points below the
         // top of the text.
         let whole_points =
@@ -356,21 +367,21 @@ pub(crate) fn fit_with_frame(
         if let Some(checked) = original.task
             && let Some(line) = paragraph.lines.first()
         {
-            page.operations
-                .push(PageOperation::ListMarker(Box::new(ListMarker {
-                    kind: ListMarkerKind::Task,
-                    checked,
-                    slot: [
-                        content[0] + paragraph.first_frame.x,
-                        top,
-                        paragraph.style.text.measurement.size_points,
-                        line.height,
-                    ],
-                    baseline: top + line.baseline,
-                    font_size: paragraph.style.text.measurement.size_points,
-                    color: paragraph.style.text.color.clone(),
-                    text: None,
-                })));
+            let marker = PageOperation::ListMarker(Box::new(ListMarker {
+                kind: ListMarkerKind::Task,
+                checked,
+                slot: [
+                    content[0] + paragraph.first_frame.x,
+                    top,
+                    paragraph.style.text.measurement.size_points,
+                    line.height,
+                ],
+                baseline: top + line.baseline,
+                font_size: paragraph.style.text.measurement.size_points,
+                color: paragraph.style.text.color.clone(),
+                text: None,
+            }));
+            page.within(&outline.label(), |page| page.operations.push(marker));
         }
         for mut line in paragraph.lines {
             let height = line.height;
@@ -387,7 +398,9 @@ pub(crate) fn fit_with_frame(
                     }
                 }
             }
-            page.push_line(PlacedTextLine { top, line });
+            page.within(&parts, |page| {
+                page.push_line(PlacedTextLine { top, line });
+            });
             top += height;
         }
         top += paragraph.style.spacing_after;

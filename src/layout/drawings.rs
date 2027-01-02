@@ -126,7 +126,7 @@ impl Drawing {
         let origin = [0, 1].map(|axis| self.origin[axis] + corner[axis]);
         page.place_anchors(&self.anchors, origin);
         let mut content = TextPage::default();
-        content.append_content_at(self.content.clone(), corner);
+        content.append_content_at(self.content.clone().with_own_parts(), corner);
         if self.lies_behind {
             page.behind.push(content);
         } else {
@@ -148,7 +148,7 @@ impl Drawing {
             top + flow.inset[1],
         ];
         page.place_anchors(&self.anchors, corner);
-        page.append_content_at(self.content.clone(), corner);
+        page.append_content_at(self.content.clone().with_own_parts(), corner);
     }
 }
 
@@ -202,11 +202,7 @@ fn paint(
                     fit: super::overflow::text_fit(element),
                 });
             }
-            page.operations.extend(
-                geometry::shape(&element.attributes)
-                    .into_iter()
-                    .map(PageOperation::Path),
-            );
+            super::structure::paint_shape(element, page, geometry::shape(&element.attributes));
             rotate(
                 page,
                 [bounds[0] + bounds[2] / 2.0, bounds[1] + bounds[3] / 2.0],

@@ -10,6 +10,8 @@ pub fn projection(plan: &DocumentTextPlan) -> Value {
             let clip = (clips.len() > 1).then(|| clips.last().unwrap());
             let previous_count = operations.len();
             match operation {
+            // What a part is to a reader is no matter of its geometry.
+            PageOperation::BeginPart(_) | PageOperation::EndPart => {}
                 PageOperation::PushRotation { degrees, center } => rotations.push(json!({"degrees":degrees,"center":center})),
                 PageOperation::PopRotation => { rotations.pop().unwrap(); },
                 PageOperation::PushLayer { matrix, opacity } => operations.push(json!({"kind":"push_layer","matrix":matrix,"opacity":opacity})),

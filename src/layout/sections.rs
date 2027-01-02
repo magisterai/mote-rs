@@ -574,6 +574,7 @@ fn plan_pass(
                 .unwrap_or(previous_geometry),
             pages,
             warnings,
+            ..Default::default()
         },
         fields,
         reference_pages,

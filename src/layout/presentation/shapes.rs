@@ -40,11 +40,7 @@ pub(super) fn place(
     if bounds[2] <= 0.0 || bounds[3] <= 0.0 {
         return Ok(false);
     }
-    page.operations.extend(
-        geometry::shape(&element.attributes)
-            .into_iter()
-            .map(PageOperation::Path),
-    );
+    crate::layout::structure::paint_shape(element, page, geometry::shape(&element.attributes));
     let fitted = fit(document, element, theme, measurer)?;
     let rotation =
         (number(&element.attributes, "rotation").unwrap_or(0.0) * 60000.0).round() / 60000.0;

@@ -60,6 +60,9 @@ pub enum PageOperation {
     Rectangle(HighlightRectangle),
     Rule(Rule),
     ListMarker(Box<ListMarker>),
+    /// What follows up to the matching `EndPart` is the content of a part of the document.
+    BeginPart(std::sync::Arc<super::Part>),
+    EndPart,
 }
 
 impl PageOperation {
@@ -182,7 +185,12 @@ impl PageOperation {
                     text.translate(horizontal, vertical);
                 }
             }
-            Self::Text(_) | Self::PopClip | Self::PopRotation | Self::PopLayer => {}
+            Self::Text(_)
+            | Self::PopClip
+            | Self::PopRotation
+            | Self::PopLayer
+            | Self::BeginPart(_)
+            | Self::EndPart => {}
         }
     }
 }
@@ -382,6 +390,7 @@ pub(super) struct ParagraphPainting {
     /// The page, the column and the bottom of the last line placed, and the
     /// space after its paragraph.
     previous_line: Option<(usize, usize, f64, f64)>,
+    outline: super::Outline,
 }
 impl ParagraphPainting {
     pub fn clear_fill(&mut self) {
@@ -395,6 +404,9 @@ impl ParagraphPainting {
         placement: super::LinePlacement,
     ) {
         let paragraph = &prepared.text;
+        if placement.line_index == 0 || !self.outline.is_begun() {
+            self.outline.begin(&prepared.meaning);
+        }
         if placement.line_index == 0 {
             page.place_anchors(&prepared.anchors, [placement.frame.x, placement.top]);
         }
@@ -507,13 +519,20 @@ impl ParagraphPainting {
                 };
                 text.translate(horizontal - text.x, line.baseline - text.baseline);
             }
-            page.operations
-                .push(PageOperation::ListMarker(Box::new(marker)));
+            page.within(&self.outline.label(), |page| {
+                let marker = PageOperation::ListMarker(Box::new(marker));
+                page.operations.push(marker);
+            });
         }
-        page.push_line(super::PlacedTextLine {
+        let line = super::PlacedTextLine {
             top: placement.top,
             line,
-        });
+        };
+        if paragraph.is_empty {
+            page.push_line(line);
+        } else {
+            page.within(&self.outline.paragraph(), |page| page.push_line(line));
+        }
     }
 }
 

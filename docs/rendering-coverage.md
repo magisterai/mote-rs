@@ -50,6 +50,28 @@ made of every review case and probe, and measures how far the native pages diffe
 | [Layout](checklists/layout.md): built-ins, inheritance, typed slots, order, overrides, removal and required content | [Named layouts](../tests/presentation_layouts.rs), audit `slide-layouts` | Slot resolution precedes shared editable/native layout. Local overrides do not mutate the declaration or sibling slides. |
 | [Scoped defaults](checklists/set.md), [imports](checklists/import.md), bindings, functions, control flow, JSON and CSV | [Defaults](../tests/scoped_defaults.rs), [imports](../tests/imports.rs), [functions](../tests/function_captures.rs), [control flow](../tests/control_rendering.rs), [CSV](../tests/csv.rs) | These produce the same model consumed by the renderers. Source-relative resources, evaluation scope and constructor defaults have separate regression captures; they do not grant additional output properties. |
 
+## Assistive software
+
+A PDF states the structure of its document, by which a screen reader reads it: headings,
+paragraphs, quotations, code, captions, lists with their labels, tables with their heads and
+spans, links, equations, notes and figures. A part that pages divide is one part. The
+structure follows the order of the source, and on a page without a body that of its objects.
+
+| Content | What is read |
+| --- | --- |
+| An image | Its `description`, `alt` or `title`; a warning counts the figures that have none |
+| A chart | Its `description` or `alt`, or else its kind, its title and its values, of which it names no more than sixty |
+| A shape | Its text, or its `description`, `alt`, `title` or `name` where it holds none |
+| Borders, fills, rules, separators, backgrounds, headers, footers and the repeated rows of a table | Nothing |
+
+The `language` of `#document` and the `title` of `#metadata` are those of the file; a
+document without a title is known by its first heading. A warning is given where no language
+is stated. The file claims conformance with PDF/UA-1 only if it has a language, a title and
+words for every figure, holds all of its fonts, for which `--embed-fonts` is needed where a
+text is set in Helvetica, Times or Courier, and has no link in a header or a footer. The
+[structure tests](../xtask/src/accessibility.rs) read the files through an independent parser,
+those of every review case and probe among them.
+
 ## Equations, controls and annotations
 
 | Contracts | Output evidence | Current boundary |
