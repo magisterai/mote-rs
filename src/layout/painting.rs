@@ -173,6 +173,7 @@ impl PageOperation {
             Self::Image(image) => {
                 move_bounds(&mut image.bounds);
                 move_bounds(&mut image.clip);
+                image.contours.iter_mut().flatten().for_each(move_point);
             }
             Self::Rectangle(rectangle) => {
                 rectangle.x += horizontal;
@@ -386,7 +387,9 @@ impl ListMarker {
 
 #[derive(Default)]
 pub(super) struct ParagraphPainting {
-    pending_fill: Option<(usize, usize, HighlightRectangle, f64)>,
+    /// The page, the column and the shading of the last line, the space after its paragraph, and
+    /// how far the line reaches.
+    pending_fill: Option<(usize, usize, HighlightRectangle, f64, RowSpans)>,
     /// The page, the column and the bottom of the last line placed, and the
     /// space after its paragraph.
     previous_line: Option<(usize, usize, f64, f64)>,
@@ -442,52 +445,70 @@ impl ParagraphPainting {
             // it only to a paragraph with which it shares its borders.
             if (paragraph.style.fill.is_some() || joined_top.is_some())
                 && !prepared.separate_above
-                && let Some((previous_page, previous_column, previous, spacing_after)) =
+                && let Some((previous_page, previous_column, previous, spacing_after, spans)) =
                     self.pending_fill.take()
                 && previous_page == placement.page_number
                 && previous_column == placement.column_index
             {
                 let gap = placement.top - previous.top - previous.height;
                 if gap > 0.001 && spacing_after > 0.0 {
-                    page.operations
-                        .push(PageOperation::Rectangle(HighlightRectangle {
-                            top: previous.top + previous.height,
-                            height: gap.min(spacing_after),
-                            ..previous
-                        }));
+                    let edges = [previous.x, previous.x + previous.width];
+                    for [left, right] in spans.within(edges) {
+                        page.operations
+                            .push(PageOperation::Rectangle(HighlightRectangle {
+                                x: left,
+                                width: right - left,
+                                top: previous.top + previous.height,
+                                height: gap.min(spacing_after),
+                                ..previous.clone()
+                            }));
+                    }
                 }
             }
             self.pending_fill = None;
+            let spans = RowSpans::of(paragraph, placement.line_index, horizontal);
             if let Some(color) = &paragraph.style.fill {
                 let box_frame = paragraph.box_frame();
                 let [left, right] = shading_reach(&paragraph.borders);
-                let rectangle = HighlightRectangle {
-                    x: horizontal + box_frame.x - left,
-                    top: placement.top,
-                    width: box_frame.width + left + right,
-                    height: placement.height,
+                let edges = [
+                    horizontal + box_frame.x - left,
+                    horizontal + box_frame.x + box_frame.width + right,
+                ];
+                let whole = HighlightRectangle {
+                    x: edges[0],
+                    top: placement.top + spans.skip,
+                    width: edges[1] - edges[0],
+                    height: placement.height - spans.skip,
                     color: color.clone(),
                 };
                 // The space before a joined paragraph that exceeds the space
                 // after the paragraph above it takes the lower shading.
-                if let Some(top) = shaded_from.filter(|top| placement.top - top > 0.001) {
-                    page.operations
-                        .push(PageOperation::Rectangle(HighlightRectangle {
-                            top,
-                            height: placement.top - top,
-                            ..rectangle.clone()
-                        }));
+                let above = shaded_from.filter(|top| placement.top - top > 0.001);
+                for [left, right] in spans.within(edges) {
+                    let rectangle = HighlightRectangle {
+                        x: left,
+                        width: right - left,
+                        ..whole.clone()
+                    };
+                    if let Some(top) = above {
+                        page.operations
+                            .push(PageOperation::Rectangle(HighlightRectangle {
+                                top,
+                                height: placement.top - top,
+                                ..rectangle.clone()
+                            }));
+                    }
+                    page.operations.push(PageOperation::Rectangle(rectangle));
                 }
-                page.operations
-                    .push(PageOperation::Rectangle(rectangle.clone()));
                 self.pending_fill = Some((
                     placement.page_number,
                     placement.column_index,
-                    rectangle,
+                    whole,
                     paragraph.style.spacing_after,
+                    spans.clone(),
                 ));
             }
-            paint_borders(page, paragraph, &placement, horizontal, joined_top);
+            paint_borders(page, paragraph, &placement, horizontal, joined_top, &spans);
         } else {
             self.pending_fill = None;
             self.previous_line = None;
@@ -504,7 +525,8 @@ impl ParagraphPainting {
             } else {
                 prepared_marker.hanging
             };
-            let slot_left = horizontal + paragraph.continuation_frame.x - prepared_marker.hanging;
+            let slot_left = horizontal + paragraph.marker_shift + paragraph.continuation_frame.x
+                - prepared_marker.hanging;
             marker.slot = if marker.kind == ListMarkerKind::Task {
                 [line.x, placement.top, marker.font_size, placement.height]
             } else {
@@ -533,6 +555,57 @@ impl ParagraphPainting {
         } else {
             page.within(&self.outline.paragraph(), |page| page.push_line(line));
         }
+    }
+}
+
+/// How far a row of a paragraph reaches across its column, beside the objects there.
+#[derive(Clone, Default)]
+struct RowSpans {
+    skip: f64,
+    /// The ends of the pieces on the page, with nothing where the row is that of the paragraph.
+    pieces: Vec<[Option<f64>; 2]>,
+}
+impl RowSpans {
+    fn of(paragraph: &super::ParagraphText, index: usize, horizontal: f64) -> Self {
+        let Some(row) = paragraph.rows.get(index) else {
+            return Self::default();
+        };
+        let frame = paragraph.continuation_frame;
+        let end = frame.x + frame.width + paragraph.style.indent_right;
+        let pieces = row.pieces.iter().map(|[left, right]| {
+            let is_cut = [*left > 0.0, *right < end - 0.01];
+            // The box stands off the text of a piece as at the edges of a column.
+            [
+                is_cut[0].then_some(horizontal + left - SIDE_RULE_CLEARANCE),
+                is_cut[1].then_some(horizontal + right + SIDE_RULE_CLEARANCE),
+            ]
+        });
+        Self {
+            skip: row.skip,
+            pieces: pieces.collect(),
+        }
+    }
+    /// What the row takes of the room between two edges.
+    fn within(&self, [left, right]: [f64; 2]) -> Vec<[f64; 2]> {
+        if self.pieces.is_empty() {
+            return vec![[left, right]];
+        }
+        let pieces = self.pieces.iter().map(|[first, last]| {
+            [
+                first.unwrap_or(left).max(left),
+                last.unwrap_or(right).min(right),
+            ]
+        });
+        pieces.filter(|[first, last]| first < last).collect()
+    }
+    /// Whether an edge of the paragraph is that of the row as well.
+    fn reaches(&self, side: usize) -> bool {
+        let outermost = if side == 0 {
+            self.pieces.first()
+        } else {
+            self.pieces.last()
+        };
+        outermost.is_none_or(|piece| piece[side].is_none())
     }
 }
 
@@ -577,6 +650,7 @@ fn paint_borders(
     placement: &super::LinePlacement,
     horizontal: f64,
     joined_top: Option<f64>,
+    spans: &RowSpans,
 ) {
     let borders = &paragraph.borders;
     let first = placement.line_index == 0;
@@ -584,7 +658,7 @@ fn paint_borders(
     let box_frame = paragraph.box_frame();
     let left = horizontal + box_frame.x;
     let right = left + box_frame.width;
-    let top = placement.top;
+    let top = placement.top + spans.skip;
     let bottom = placement.top + placement.height;
     let reach = |side: &Option<crate::layout::BorderSide>| {
         SIDE_RULE_CLEARANCE + side.as_ref().map_or(0.0, crate::layout::BorderSide::outset)
@@ -593,9 +667,9 @@ fn paint_borders(
     let right_edge = right + reach(&borders.right);
     let side_top = joined_top.unwrap_or(top);
     let edges = [
-        borders.left.as_ref(),
+        borders.left.as_ref().filter(|_| spans.reaches(0)),
         borders.top.as_ref().filter(|_| first),
-        borders.right.as_ref(),
+        borders.right.as_ref().filter(|_| spans.reaches(1)),
         borders.bottom.as_ref().filter(|_| last),
     ];
     // The lines of a border of several meet those of the next side one by one,
@@ -628,15 +702,25 @@ fn paint_borders(
                     [right_edge - inset(2, line), y],
                 )
             };
-            super::border_lines::BorderLine {
-                role: crate::layout::RuleRole::Generic,
-                style: &side.style,
-                width: side.width,
-                color: &side.color,
-                start,
-                end,
+            let parts = if index % 2 == 0 {
+                vec![(start, end)]
+            } else {
+                let parts = spans.within([start[0], end[0]]).into_iter();
+                parts
+                    .map(|[left, right]| ([left, start[1]], [right, end[1]]))
+                    .collect()
+            };
+            for (start, end) in parts {
+                super::border_lines::BorderLine {
+                    role: crate::layout::RuleRole::Generic,
+                    style: &side.style,
+                    width: side.width,
+                    color: &side.color,
+                    start,
+                    end,
+                }
+                .paint(&mut page.operations);
             }
-            .paint(&mut page.operations);
         }
     }
 }

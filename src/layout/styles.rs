@@ -106,6 +106,8 @@ pub struct LayoutStyleResolver<'document> {
     /// Whether the text lies in a shape of a Word document, whose lists have the
     /// places of those in the text of the document.
     pub(crate) shape_of_document: bool,
+    /// Whether the text of the document runs about some of its objects.
+    pub(super) runs_about_objects: bool,
     /// The color that the theme of a deck gives the links of its slides.
     pub(crate) slide_link: Option<String>,
     /// Single line heights of the named font files, as multiples of the size.
@@ -121,6 +123,7 @@ impl<'document> LayoutStyleResolver<'document> {
             declarations: StyleResolver::new(document),
             word_document: true,
             shape_of_document: false,
+            runs_about_objects: false,
             slide_link: None,
             font_line_heights: Default::default(),
             anchors: crate::references::Catalog::build(document),

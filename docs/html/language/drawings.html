@@ -76,6 +76,37 @@ set in the text begins at the left edge of its column, since its <code>alignment
 own text; a group that states an <code>alignment</code> places the shapes that it holds.</p>
 <p>On a page without a body, <code>wrap</code> states in the same way whether an object lies in
 front of the other content of its page or behind it.</p>
+<h3 id="text-about-an-object">Text about an object<a class="anchor" href="#text-about-an-object" aria-label="Link to this section"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>The text of a document can give way to an object. The <code>wrap</code> of a shape, a group or an
+<a href="images.html">image</a> then states how:</p>
+<div class="table-wrap"><table><thead><tr><th><code>wrap</code></th><th>The text</th></tr></thead><tbody>
+<tr><td><code>"square"</code></td><td>runs beside the smallest upright rectangle about the object</td></tr>
+<tr><td><code>"tight"</code></td><td>runs along the outline of the object, which is as wide at each height as the object there</td></tr>
+<tr><td><code>"top_and_bottom"</code></td><td>stops above the object and goes on below it</td></tr>
+</tbody></table>
+</div>
+<p>The <code>wrap</code> of a <a href="tables.html">table</a> is <code>"square"</code> or is not stated.</p>
+<p>An object that states no place then <strong>floats</strong>: it stands at a side of its column, level with
+the block after it, and moves with that block. The side is the <code>alignment</code> of a group, an image
+or a table, which is the left one unless stated. A shape has none, and floats on the right within
+a group. An object that does not fit above the lower margin goes to the next page together with
+the text beside it. An object that states a place is fixed there, and the text of its page gives
+way to it, whether the source states that text before the object or after it.</p>
+<p>A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
+object, and nothing above and below it. The room beside an object is filled from a quarter of an
+inch on, if the next word fits into it; no word is divided there. An indent is measured from the
+column, and so has no effect where the object reaches beyond it. The shading and the borders of a
+paragraph leave the object free. A block that is no text, such as a chart or a table, stands
+beside an object where there is room for the whole of it, and below the object elsewhere.</p>
+<div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#group</span>(<span class="token-property">alignment</span> = <span class="token-string">&quot;right&quot;</span>, <span class="token-property">wrap</span> = <span class="token-string">&quot;tight&quot;</span>)[
+  <span class="token-directive">#shape</span>(<span class="token-property">position</span> = { <span class="token-property">width</span> = inch(<span class="token-number">2</span>), <span class="token-property">height</span> = inch(<span class="token-number">2</span>) }, <span class="token-property">kind</span> = <span class="token-string">&quot;ellipse&quot;</span>, <span class="token-property">fill</span> = <span class="token-string">&quot;#dbeafe&quot;</span>)
+]
+
+The text of this paragraph runs along the circle on its right, and is as wide as the
+column again below it.</code></pre></div>
+<p>Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
+footer, and on a page without a body, these three values have no effect, of which a warning is
+given.</p>
 <div class="code-block"><div class="code-header"><span class="code-language">Mote</span><button class="copy-code" type="button" aria-label="Copy code"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div><pre><code class="language-mote"><span class="token-directive">#shape</span>(<span class="token-property">position</span> = {<span class="token-property">x</span> = inch(<span class="token-number">1</span>), <span class="token-property">y</span> = inch(<span class="token-number">2</span>), <span class="token-property">width</span> = inch(<span class="token-number">3</span>), <span class="token-property">height</span> = inch(<span class="token-number">1</span>)},
        kind = &quot;rounded&quot;, fill = &quot;<span class="token-directive">#e6f2ed</span>&quot;,
        border = {width = pt(<span class="token-number">1</span>), color = &quot;#28734f&quot;})[
@@ -318,7 +349,7 @@ mixes two alone more brightly than PDF viewers do.</p>
 <nav class="pager" aria-label="Pages"><a class="pager-previous" href="document-constructors.html"><span class="pager-label">Previous</span><span class="pager-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Document constructors in Lua</span></a><a class="pager-next" href="charts.html"><span class="pager-label">Next</span><span class="pager-title">Charts<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></nav>
 <footer class="page-footer"><span>Mote documentation</span><a href="https://github.com/magisterai/mote-rs/blob/master/docs/specification/drawings.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Edit this page</a></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#shapes">Shapes</a></li><li class="toc-level-3"><a href="#outlines">Outlines</a></li><li class="toc-level-3"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-connector-ends">Lines and connector ends</a></li><li class="toc-level-2"><a href="#gradients">Gradients</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>On this page</p><ul><li class="toc-level-2"><a href="#shapes">Shapes</a></li><li class="toc-level-3"><a href="#text-about-an-object">Text about an object</a></li><li class="toc-level-3"><a href="#outlines">Outlines</a></li><li class="toc-level-3"><a href="#appearance">Appearance</a></li><li class="toc-level-2"><a href="#shape-text">Shape text</a></li><li class="toc-level-2"><a href="#lines-and-connector-ends">Lines and connector ends</a></li><li class="toc-level-2"><a href="#gradients">Gradients</a></li></ul></aside>
 </div>
 <div class="search-dialog" hidden>
 <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
@@ -365,6 +396,46 @@ own text; a group that states an `alignment` places the shapes that it holds.
 
 On a page without a body, `wrap` states in the same way whether an object lies in
 front of the other content of its page or behind it.
+
+### Text about an object
+
+The text of a document can give way to an object. The `wrap` of a shape, a group or an
+[image](images.md) then states how:
+
+| `wrap` | The text |
+| --- | --- |
+| `"square"` | runs beside the smallest upright rectangle about the object |
+| `"tight"` | runs along the outline of the object, which is as wide at each height as the object there |
+| `"top_and_bottom"` | stops above the object and goes on below it |
+
+The `wrap` of a [table](tables.md) is `"square"` or is not stated.
+
+An object that states no place then **floats**: it stands at a side of its column, level with
+the block after it, and moves with that block. The side is the `alignment` of a group, an image
+or a table, which is the left one unless stated. A shape has none, and floats on the right within
+a group. An object that does not fit above the lower margin goes to the next page together with
+the text beside it. An object that states a place is fixed there, and the text of its page gives
+way to it, whether the source states that text before the object or after it.
+
+A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
+object, and nothing above and below it. The room beside an object is filled from a quarter of an
+inch on, if the next word fits into it; no word is divided there. An indent is measured from the
+column, and so has no effect where the object reaches beyond it. The shading and the borders of a
+paragraph leave the object free. A block that is no text, such as a chart or a table, stands
+beside an object where there is room for the whole of it, and below the object elsewhere.
+
+```mote
+#group(alignment = "right", wrap = "tight")[
+  #shape(position = { width = inch(2), height = inch(2) }, kind = "ellipse", fill = "#dbeafe")
+]
+
+The text of this paragraph runs along the circle on its right, and is as wide as the
+column again below it.
+```
+
+Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
+footer, and on a page without a body, these three values have no effect, of which a warning is
+given.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},

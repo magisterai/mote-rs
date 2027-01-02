@@ -11,6 +11,8 @@
 - [x] `style`: named table style, including inherited and conditional-region defaults.
 - [x] `width`, `indent`, `cell_spacing`: nonnegative lengths.
 - [x] `layout`: auto, autofit, fixed; `alignment`: left, center, right, justify.
+- [x] `wrap`: square. The table floats at the side of its `alignment`, and the text runs beside it. A
+  table that is higher than a page is not divided.
 - [x] `cell`: default margin, fill, alignment, vertical_alignment, text_direction, no_wrap and borders.
 - [x] `borders`: top/right/bottom/left/inside_h/inside_v with style, size/width and color.
 - [x] `properties`: flattened overrides; retained unknown fields do not imply output support.

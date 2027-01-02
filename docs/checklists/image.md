@@ -12,6 +12,8 @@
 - [x] `width`, `height`: normalized lengths; natural 96-DPI dimensions and aspect-ratio inference.
 - [x] `alignment`: left, center, right, justify; `spacing.before` and `spacing.after`.
 - [x] `placement`: width/height, align; horizontal alignment and relative-to column fallback.
+- [x] `wrap`: in_front, behind, square, tight or top_and_bottom. The text of a document runs about
+  the room of a picture with its border, or along the shape to which it is cut.
 - [x] Retained placement fields: x/y, margin, type, float, wrap, anchor, allow_overlap, behind_text, layout_in_cell, locked, relative_height; axis offset, relative_to, alignment.
 - [x] `crop`: left/top/right/bottom percentage values.
 - [x] `content`: `scale`, `width`, `height`, `x` and `y` percentages and
@@ -47,7 +49,7 @@
 ## Limits
 
 The linked inventory contains every reachable picture/placement property and
-value domain. Floating anchors, wrapping exclusion, additional blip effects,
+value domain. The anchors of `placement`, additional blip effects,
 geometry presets and three-dimensional transforms are not enabled merely by
 retaining their metadata. DrawingML cannot state both a crop and a gap: where
 `content` leaves a gap beside a cropped edge, DOCX and PPTX show the cropped part

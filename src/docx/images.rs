@@ -1,6 +1,6 @@
 use super::{Error, paragraphs, resources::Resources, styles::Styles, values, xml};
 use crate::{
-    drawings::{content::ContentPlacement, pictures::Cut},
+    drawings::{content::ContentPlacement, pictures::Cut, wrap},
     media,
     model::{Content, Element, Properties, Unit, Value},
 };
@@ -32,7 +32,12 @@ pub(super) fn write(
             );
         }
     };
-    if let Some(place) = crate::drawings::picture_place(attributes) {
+    let place = if wrap::floats(element) {
+        Some(Standing::InText)
+    } else {
+        crate::drawings::picture_place(attributes).map(Standing::OnPage)
+    };
+    if let Some(place) = place {
         let (bookmarks, identifiers) = super::references::start_pending(resources)?;
         let picture = write_drawing(element, resources, Some(place))?.unwrap_or_default();
         let ends = super::references::end_pending(&identifiers);
@@ -60,11 +65,17 @@ pub(super) fn write_run(
 ) -> Result<Option<String>, Error> {
     write_drawing(element, resources, None)
 }
-/// Writes a picture in its line, or at a place of its page.
+/// Where a picture stands that is not set in a line.
+#[derive(Clone, Copy)]
+enum Standing {
+    OnPage([f64; 2]),
+    InText,
+}
+/// Writes a picture in its line, or beside the text.
 fn write_drawing(
     element: &Element,
     resources: &mut Resources,
-    place: Option<[f64; 2]>,
+    place: Option<Standing>,
 ) -> Result<Option<String>, Error> {
     let attributes = &element.attributes;
     let placement = media::object(attributes, "placement");
@@ -125,7 +136,9 @@ fn write_drawing(
     let border = border_width(attributes, length_in_drawing_units)? as f64 / 12700.0;
     let effect_extent = if rotation == 0.0 && border == 0.0 {
         // An anchored drawing states its room in any case.
-        if place.is_some() {
+        if wrap::around(attributes).is_some() {
+            r#"<wp:effectExtent l="0" t="0" r="0" b="0"/>"#.into()
+        } else if place.is_some() {
             crate::drawings::effect_extent([width, height], 0.0, [0.0; 4])
         } else {
             String::new()
@@ -141,18 +154,33 @@ fn write_drawing(
     };
     let (opening, wrapping, closing) = match place {
         Some(place) => {
-            // The picture about the frame has its centre in common with it.
-            let corner = [0, 1].map(|axis| {
-                let size = [width, height][axis] as f64;
-                (place[axis] * 12700.0 + (frame[axis] - size) / 2.0).round() as i64
-            });
+            let place = match place {
+                Standing::InText => {
+                    let size = [width, height].map(|length| length as f64);
+                    let room = crate::drawings::turned_size(frame, own_rotation);
+                    let below = (room[1] - size[1]) / 2.0 + border * 12700.0;
+                    super::shapes::Place::InText(wrap::side(element), below.round() as i64)
+                }
+                // The picture about the frame has its centre in common with it.
+                Standing::OnPage(place) => super::shapes::Place::OnPage([0, 1].map(|axis| {
+                    let size = [width, height][axis] as f64;
+                    (place[axis] * 12700.0 + (frame[axis] - size) / 2.0).round() as i64
+                })),
+            };
+            let around = wrap::around(attributes);
+            let outline = || {
+                let size = frame.map(|length| length / 12700.0);
+                let contours = crate::drawings::pictures::is_cut(attributes)
+                    .then(|| crate::drawings::pictures::contours(attributes, size));
+                wrap::Silhouette::upright_picture(size, contours.unwrap_or_default())
+            };
             (
-                super::shapes::anchor(corner, crate::drawings::lies_behind(element)),
-                "<wp:wrapNone/>",
+                super::shapes::anchor(place, crate::drawings::lies_behind(element), around),
+                super::shapes::wrapping(around, [width, height], outline),
                 "</wp:anchor>",
             )
         }
-        None => ("<wp:inline>".into(), "", "</wp:inline>"),
+        None => ("<wp:inline>".into(), String::new(), "</wp:inline>"),
     };
     let edges = framed.as_ref().map_or(cropped(attributes), |framed| {
         framed.edges(cropped(attributes))

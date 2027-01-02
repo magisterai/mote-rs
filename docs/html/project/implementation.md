@@ -843,6 +843,17 @@ Native table-cell charts use a visible `[chart]` or `[chart: title]` fallback
 with a diagnostic. Positioned presentation charts use
 the same geometry with the font and the text color of the styles.
 
+### Text about objects
+
+The flow places blocks one after another, and an object about which the text runs leaves an
+obstacle on its page. A paragraph that meets one is set anew: each of its rows takes the pieces
+of the column that the obstacles leave at its height, and the pieces of a row are joined to one
+line, so that pagination, widow control and notes know nothing of them. Since the height of a
+row follows from those above it, a paragraph is set until its rows stand where they were set for.
+An object with a place parts the text before it as well, which the next pass over the document
+knows of. The module `layout::around` holds these rules, and `drawings::wrap` the outlines, which
+DOCX states as the polygon of its anchor.
+
 ## Presentations
 
 `pptx::emit_with_assets` generates editable slides with positioned text, pictures,

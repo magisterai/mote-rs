@@ -1,8 +1,11 @@
 pub(crate) mod geometry;
 mod shadow;
 pub(crate) mod text;
-use super::{LayoutError, PageOperation, TextPage};
-use crate::model::{Content, Element, ElementKind};
+use super::{LayoutError, PageOperation, TextPage, around::Obstacle};
+use crate::{
+    drawings::wrap::{self, Around, Silhouette},
+    model::{Content, Element, ElementKind},
+};
 
 /// A shape or a group of a document, painted about the corner of its frame.
 #[derive(Clone)]
@@ -17,6 +20,36 @@ pub(super) struct Drawing {
     /// The room that the drawing takes in the text, or nothing where the
     /// drawing is fixed on its page.
     pub flow: Option<Flow>,
+    /// How the text runs about the drawing.
+    pub wrapping: Option<Wrapping>,
+    /// The height that the paragraph which holds the drawing takes in the text.
+    pub anchor_height: f64,
+}
+#[derive(Clone)]
+pub(super) struct Wrapping {
+    around: Around,
+    outline: Option<Silhouette>,
+    /// The corner of the room from that of the frame, and the size of the room.
+    corner: [f64; 2],
+    size: [f64; 2],
+    /// The side of the column at which a drawing without a place stands.
+    side: Option<&'static str>,
+}
+impl Wrapping {
+    fn of(
+        element: &Element,
+        [left, top, right, bottom]: [f64; 4],
+        outline: Silhouette,
+    ) -> Option<Self> {
+        let around = wrap::around(&element.attributes)?;
+        Some(Self {
+            around,
+            outline: (around == Around::Tight).then_some(outline),
+            corner: [left, top],
+            size: [right - left, bottom - top],
+            side: wrap::floats(element).then(|| wrap::side(element)),
+        })
+    }
 }
 #[derive(Clone)]
 pub(super) struct Flow {
@@ -78,14 +111,21 @@ impl Drawing {
             attributes: Default::default(),
             children: Vec::new(),
         });
-        let [left, top, right, bottom] = crate::drawings::room(element);
+        let room = crate::drawings::room(element);
+        let [left, top, right, bottom] = room;
+        let wrapping = Wrapping::of(element, room, Silhouette::of_drawing(element));
+        let floats = wrapping
+            .as_ref()
+            .is_some_and(|wrapping| wrapping.side.is_some());
         Ok(Self {
             content,
             cut_off_text,
             anchors: Vec::new(),
             origin,
             lies_behind: crate::drawings::lies_behind(element),
-            flow: crate::drawings::flows(element).then(|| Flow {
+            wrapping,
+            anchor_height: super::document::DRAWING_HEIGHT,
+            flow: (crate::drawings::flows(element) && !floats).then(|| Flow {
                 width: right - left,
                 height: bottom - top,
                 inset: [-left, -top],
@@ -108,6 +148,7 @@ impl Drawing {
     ) -> Result<Self, LayoutError> {
         image.alignment.clear();
         let [left, top] = origin;
+        let (room, outline) = image.outline();
         Ok(Self {
             content: TextPage {
                 operations: image.place_frame(left, top)?,
@@ -118,6 +159,67 @@ impl Drawing {
             origin,
             lies_behind: crate::drawings::lies_behind(element),
             flow: None,
+            wrapping: Wrapping::of(element, room, outline),
+            anchor_height: super::document::DRAWING_HEIGHT,
+        })
+    }
+    /// A table beside which the text runs on.
+    pub fn table(table: &super::tables::TablePlan, element: &Element) -> Result<Self, LayoutError> {
+        let size = [table.width(), table.top_border() + table.height()];
+        let [width, height] = size;
+        Ok(Self {
+            content: super::tables::flow::whole(table)?,
+            cut_off_text: Vec::new(),
+            anchors: table.anchors.clone(),
+            origin: [0.0; 2],
+            lies_behind: false,
+            flow: None,
+            wrapping: Wrapping::of(
+                element,
+                [0.0, 0.0, width, height],
+                Silhouette::upright_picture(size, Vec::new()),
+            ),
+            // Word keeps a table that floats with the paragraph after it.
+            anchor_height: 0.0,
+        })
+    }
+    /// The height of the room of a drawing that floats, and nothing for any other.
+    pub fn floating_height(&self) -> f64 {
+        let wrapping = self
+            .wrapping
+            .as_ref()
+            .filter(|wrapping| wrapping.side.is_some());
+        wrapping.map_or(0.0, |wrapping| wrapping.size[1])
+    }
+    /// The corner at which a drawing that floats stands on its page, if its paragraph is at the
+    /// height `top`, or nothing where the drawing has a place.
+    pub fn floating_corner(&self, [left, right]: [f64; 2], top: f64) -> Option<[f64; 2]> {
+        let wrapping = self.wrapping.as_ref()?;
+        let free = right - left - wrapping.size[0];
+        let across = match wrapping.side? {
+            "center" => free / 2.0,
+            "right" => free,
+            _ => 0.0,
+        };
+        Some([
+            left + across - wrapping.corner[0] - self.origin[0],
+            top - wrapping.corner[1] - self.origin[1],
+        ])
+    }
+    /// What the drawing takes of the page whose text runs about it, if it is painted from a
+    /// corner.
+    pub fn obstacle(&self, page: usize, corner: [f64; 2]) -> Option<Obstacle> {
+        let wrapping = self.wrapping.as_ref()?;
+        let [left, top] =
+            [0, 1].map(|axis| corner[axis] + self.origin[axis] + wrapping.corner[axis]);
+        let [width, height] = wrapping.size;
+        Some(Obstacle {
+            page,
+            room: [left, top, width, height],
+            around: wrapping.around,
+            outline: wrapping.outline.clone(),
+            reaches_back: wrapping.side.is_none(),
+            has_place: wrapping.side.is_none(),
         })
     }
     /// Paints a fixed drawing at the place that its source states, measured from a

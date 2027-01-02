@@ -20,7 +20,7 @@ pub(super) fn normalize(name: &str, value: Value, span: Span) -> Result<Value, D
         "position" => super::drawings::picture_position(value, span),
         "kind" => super::drawings::preset_kind(value, span),
         "outline" => super::drawings::outline(value, span, "image"),
-        "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
+        "wrap" => normalize_enum(value, span, name, &crate::drawings::wrap::WRAPS),
         "placement" => placement(value, span),
         "content" => content(value, span),
         "crop" | "effects" | "border" => {

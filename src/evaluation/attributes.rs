@@ -400,7 +400,7 @@ fn validate_named_argument(
                 _ => None,
             },
             Table => match name {
-                "style" | "layout" | "alignment" => Some(ArgumentType::String),
+                "style" | "layout" | "alignment" | "wrap" => Some(ArgumentType::String),
                 "width" | "indent" | "cell_spacing" => Some(ArgumentType::Length),
                 "cell" | "borders" => Some(ArgumentType::Object),
                 _ => None,
@@ -479,7 +479,7 @@ pub(super) fn normalize_attribute(
             "animate" => super::presentation::animation(value, span),
             "position" => super::drawings::group_position(value, span),
             "alignment" => normalize_enum(value, span, name, &["left", "center", "right"]),
-            "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
+            "wrap" => normalize_enum(value, span, name, &crate::drawings::wrap::WRAPS),
             "rotation" => value
                 .to_text()
                 .trim()

@@ -10,6 +10,7 @@ use super::{
     values, xml,
 };
 use crate::{
+    drawings,
     model::{Content, Element, ElementKind, Properties, Unit, Value},
     properties as property_values, tables,
 };
@@ -53,6 +54,13 @@ pub(super) fn write(
         output.push_str(&format!(
             "<w:tblStyle w:val=\"{}\"/>",
             xml::escape(identifier)?
+        ));
+    }
+    if drawings::wrap::floats(table) {
+        let beside = (drawings::wrap::DISTANCE * 20.0) as i64;
+        output.push_str(&format!(
+            "<w:tblpPr w:leftFromText=\"{beside}\" w:rightFromText=\"{beside}\" w:vertAnchor=\"text\" w:tblpXSpec=\"{}\" w:tblpY=\"1\"/>",
+            drawings::wrap::side(table)
         ));
     }
     if let Some(width) = width {

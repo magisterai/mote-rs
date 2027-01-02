@@ -108,7 +108,8 @@ pub(super) fn write_blocks(
                 | ElementKind::Raw
                 | ElementKind::Divider
                 | ElementKind::DefinitionList
-        ) || crate::drawings::flows(element);
+        ) || crate::drawings::flows(element)
+            && !crate::drawings::wrap::floats(element);
         if leading_column_break && !begins_with_break {
             body.push_str(break_paragraph("column")?);
         }

@@ -43,6 +43,22 @@ pub struct ParagraphText {
     pub continuation_frame: LineFrame,
     /// Line geometry is paragraph-relative; vertical positions are not stacked.
     pub lines: Vec<TextLine>,
+    /// How far the bullet or the number of the paragraph stands to the right of its place, beside
+    /// an object.
+    pub(super) marker_shift: f64,
+    /// The first rows, where objects beside them part or move them.
+    pub(super) rows: Vec<RowBox>,
+    /// The first page and column in which each of the first lines may stand.
+    pub(super) not_before: Vec<(usize, usize)>,
+}
+
+/// What the shading and the borders of a paragraph follow in a row beside an object.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct RowBox {
+    /// The height above the row, in which an object lies.
+    pub skip: f64,
+    /// The ends of the pieces that hold text, from the container.
+    pub pieces: Vec<[f64; 2]>,
 }
 
 impl ParagraphText {
@@ -55,6 +71,17 @@ impl ParagraphText {
         LineFrame {
             x: left,
             width: self.continuation_frame.x + self.continuation_frame.width - left,
+        }
+    }
+    /// Gives the first and the last line the room of the borders above and below.
+    pub(super) fn add_border_room(&mut self) {
+        let top = self.borders.top_outset();
+        if let Some(first) = self.lines.first_mut() {
+            first.translate(0.0, top);
+            first.height += top;
+        }
+        if let Some(last) = self.lines.last_mut() {
+            last.height += self.borders.bottom_outset();
         }
     }
     /// Returns the frame of a line of the paragraph, relative to its
@@ -111,14 +138,36 @@ pub(super) fn plan_resolved_paragraph(
         first: first_frame,
         continuation: continuation_frame,
     } = LineFrames::within(&style, container_width);
-    let LineFrame { x: origin, width } = continuation_frame;
-    let options = LineOptions {
+    let mut options = line_options(&style, container_width);
+    options.layout_kerning = layout_kerning;
+    let mut lines = plan_text(runs, &options, measurer)?;
+    for line in &mut lines {
+        line.translate(continuation_frame.x, 0.0);
+    }
+    let mut text = ParagraphText {
+        borders,
+        is_empty: runs.is_empty(),
+        style,
+        first_frame,
+        continuation_frame,
+        lines,
+        marker_shift: 0.0,
+        rows: Vec::new(),
+        not_before: Vec::new(),
+    };
+    text.add_border_room();
+    Ok(text)
+}
+
+/// How the lines of a paragraph are set in a container of the given width.
+pub(super) fn line_options(style: &ParagraphStyle, container_width: f64) -> LineOptions {
+    let LineFrame { x: origin, width } = LineFrames::within(style, container_width).continuation;
+    LineOptions {
         width,
         first_indent: style.first_line,
         base_style: style.text.clone(),
         base_line_height: Some(style.line_height),
         spacing: style.line_spacing,
-        layout_kerning,
         alignment: match style.alignment.as_str() {
             "center" => Alignment::Center,
             "right" => Alignment::Right,
@@ -132,25 +181,5 @@ pub(super) fn plan_resolved_paragraph(
         whole_point_baseline: style.whole_point_baseline,
         mark_font: style.mark_font.clone(),
         ..Default::default()
-    };
-    let mut lines = plan_text(runs, &options, measurer)?;
-    for line in &mut lines {
-        line.translate(origin, 0.0);
     }
-    let top = borders.top_outset();
-    if let Some(first) = lines.first_mut() {
-        first.translate(0.0, top);
-        first.height += top;
-    }
-    if let Some(last) = lines.last_mut() {
-        last.height += borders.bottom_outset();
-    }
-    Ok(ParagraphText {
-        borders,
-        is_empty: runs.is_empty(),
-        style,
-        first_frame,
-        continuation_frame,
-        lines,
-    })
 }

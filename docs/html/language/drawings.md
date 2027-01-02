@@ -38,6 +38,46 @@ own text; a group that states an `alignment` places the shapes that it holds.
 On a page without a body, `wrap` states in the same way whether an object lies in
 front of the other content of its page or behind it.
 
+### Text about an object
+
+The text of a document can give way to an object. The `wrap` of a shape, a group or an
+[image](images.md) then states how:
+
+| `wrap` | The text |
+| --- | --- |
+| `"square"` | runs beside the smallest upright rectangle about the object |
+| `"tight"` | runs along the outline of the object, which is as wide at each height as the object there |
+| `"top_and_bottom"` | stops above the object and goes on below it |
+
+The `wrap` of a [table](tables.md) is `"square"` or is not stated.
+
+An object that states no place then **floats**: it stands at a side of its column, level with
+the block after it, and moves with that block. The side is the `alignment` of a group, an image
+or a table, which is the left one unless stated. A shape has none, and floats on the right within
+a group. An object that does not fit above the lower margin goes to the next page together with
+the text beside it. An object that states a place is fixed there, and the text of its page gives
+way to it, whether the source states that text before the object or after it.
+
+A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
+object, and nothing above and below it. The room beside an object is filled from a quarter of an
+inch on, if the next word fits into it; no word is divided there. An indent is measured from the
+column, and so has no effect where the object reaches beyond it. The shading and the borders of a
+paragraph leave the object free. A block that is no text, such as a chart or a table, stands
+beside an object where there is room for the whole of it, and below the object elsewhere.
+
+```mote
+#group(alignment = "right", wrap = "tight")[
+  #shape(position = { width = inch(2), height = inch(2) }, kind = "ellipse", fill = "#dbeafe")
+]
+
+The text of this paragraph runs along the circle on its right, and is as wide as the
+column again below it.
+```
+
+Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
+footer, and on a page without a body, these three values have no effect, of which a warning is
+given.
+
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},
        kind = "rounded", fill = "#e6f2ed",

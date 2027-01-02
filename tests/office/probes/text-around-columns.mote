@@ -1,0 +1,53 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" })
+
+TEXT AROUND COLUMNS: an object stands within its column, and footnotes keep their place beside it.
+
++++
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(150), height = pt(100) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. Claim#footnote[The first note.] and The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. more#footnote[The second note.].
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(150), height = pt(100) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. late#footnote[A late note.].
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on.

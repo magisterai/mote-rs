@@ -36,7 +36,9 @@ states no width. So does every column where none states a width. A cell of sever
 columns that states its width decides the column that the others leave open. A column that states a width gives way only once the others are as
 narrow as their longest words. A fixed
 table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
-or justify; justify uses left table placement. `style` names a table style as
+or justify; justify uses left table placement. `wrap = "square"` lets the
+[text run about](drawings.md#text-about-an-object) a table at that side of its column; such a table
+is never divided between pages. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object
 supplies defaults for margin, fill, alignment, vertical_alignment,
 text_direction, no_wrap and borders. Individual cells override those defaults.

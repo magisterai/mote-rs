@@ -11,6 +11,7 @@ use super::{
     tolerances::FIT_TOLERANCE,
 };
 use crate::{
+    drawings::wrap,
     measurement::TextMeasurer,
     model::{Content, Element, ElementKind, Properties, Value},
     shared::Shared,
@@ -30,6 +31,8 @@ pub(super) enum Block {
 #[derive(Clone)]
 pub(super) struct PreparedParagraph {
     pub text: Shared<ParagraphText>,
+    /// What the text was set from, where it may have to be set about an object.
+    pub source: Option<Shared<super::around::Source>>,
     pub meaning: super::Meaning,
     pub anchors: Vec<String>,
     pub marker: Option<PreparedMarker>,
@@ -218,6 +221,7 @@ impl BlockBuilder<'_, '_, '_> {
         let laid = memory::Laid::Element(element);
         let key = memory::key(laid, self.width, self.styles, self.images, |state| {
             (self.in_cell, self.flow_start, &self.pending_anchors).hash(state);
+            self.styles.runs_about_objects.hash(state);
         });
         let Some(key) = key else {
             return self.element(element);
@@ -295,6 +299,12 @@ impl BlockBuilder<'_, '_, '_> {
             }
             ElementKind::Image => {
                 match super::images::ImageBlock::prepare(element, self.images, self.width) {
+                    Ok(image) if wrap::floats(element) => {
+                        let mut drawing =
+                            super::drawings::Drawing::picture(image, element, [0.0; 2])?;
+                        drawing.anchors = std::mem::take(&mut self.pending_anchors);
+                        self.blocks.push(Block::Drawing(drawing.into()));
+                    }
                     Ok(mut image) => {
                         image.anchors = std::mem::take(&mut self.pending_anchors);
                         let plain = self.styles.plain_paragraph();
@@ -333,7 +343,12 @@ impl BlockBuilder<'_, '_, '_> {
                     self.numbers,
                 )?;
                 table.anchors = std::mem::take(&mut self.pending_anchors);
-                self.blocks.push(Block::Table(table.into()));
+                if wrap::floats(element) && !self.in_cell {
+                    let drawing = super::drawings::Drawing::table(&table, element)?;
+                    self.blocks.push(Block::Drawing(drawing.into()));
+                } else {
+                    self.blocks.push(Block::Table(table.into()));
+                }
                 self.flow_start = false;
             }
             ElementKind::Break => {
@@ -372,6 +387,22 @@ impl BlockBuilder<'_, '_, '_> {
             }
         }
         Ok(())
+    }
+    fn source(
+        &self,
+        runs: Vec<TextRun>,
+        marker: Option<[f64; 2]>,
+    ) -> Option<Shared<super::around::Source>> {
+        let is_kept = self.styles.runs_about_objects && !self.in_cell;
+        is_kept.then(|| {
+            let width = self.width;
+            super::around::Source {
+                runs,
+                width,
+                marker,
+            }
+            .into()
+        })
     }
     fn paragraph(&mut self, original: &Element) -> Result<(), LayoutError> {
         let mut element = original.clone();
@@ -495,6 +526,7 @@ impl BlockBuilder<'_, '_, '_> {
                     anchors
                 },
                 text: paragraph.into(),
+                source: self.source(runs, None),
                 meaning: super::Meaning::of(&element),
                 marker: None,
                 clear_fill_before: values::boolean(&element.attributes, super::captions::BEFORE),
@@ -658,6 +690,10 @@ impl BlockBuilder<'_, '_, '_> {
                     let marker_end = style.indent_left - item_geometry.hanging + marker.width;
                     style.first_line = item_start(&style, marker_end) - style.indent_left;
                 }
+                let marker_room = text
+                    .as_ref()
+                    .filter(|_| unit_index == 0)
+                    .map(|marker| [item_geometry.hanging, marker.width]);
                 let font_size = if marker_look.measurement.size_points > 0.0 {
                     marker_look.measurement.size_points
                 } else {
@@ -694,6 +730,7 @@ impl BlockBuilder<'_, '_, '_> {
                             anchors
                         },
                         text: paragraph.into(),
+                        source: self.source(runs, marker_room),
                         meaning: super::Meaning::item(super::ItemPlace {
                             depth,
                             is_ordered: ordered,

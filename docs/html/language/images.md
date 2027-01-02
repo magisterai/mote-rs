@@ -36,12 +36,13 @@ omitted direct dimensions; direct alignment wins over `placement.align`, then
 at most as wide as its column or its cell, in every output. A stated size holds
 even where it exceeds the column, of which native output warns, and widens the column
 of a table that is not fixed. An image that cannot be read leaves its `alt` text or
-its source in brackets. Placement metadata does not create floating layout.
+its source in brackets. Placement metadata does not create floating layout, which `wrap` states.
 
 `position = { x = pt(300), y = pt(80) }` gives an image a place of its own, under the
 rules for the [place](drawings.md) of a shape: the corner of its frame is measured from
 the origin of the page, the image takes no room in the text, and it lies in front of the
-text, or behind it if `wrap` is `"behind"`. A position holds `x` and `y` alone, of which
+text, or behind it if `wrap` is `"behind"`. The `wrap` of an image may also let the [text
+run about it](drawings.md#text-about-an-object), with a place or without. A position holds `x` and `y` alone, of which
 an omitted one is zero; `width` and `height` stand beside it. An image without `x` and
 `y` is set in the text.
 

@@ -1,0 +1,469 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" })
+
+TEXT AROUND NARROW GAPS: a gap beside an object is filled from a quarter of an inch on, if the next word fits into it. A word that does not fit goes on to the next gap.
+
++++
+
+Gap 12. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(447), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 15. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(444), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 18. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(441), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 19. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(440), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 20. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(439), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 24. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(435), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 28. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(431), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 30. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(429), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 36. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(423), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 45. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(414), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 50. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(409), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 55. Text.
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(404), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
++++
+
+Gap 12. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(447), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 15. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(444), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 18. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(441), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 19. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(440), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 20. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(439), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 24. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(435), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 28. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(431), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 30. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(429), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 36. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(423), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 45. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(414), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 50. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(409), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+Gap 55. Text.
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(404), height = pt(30) }, fill = "#dbeafe")
+]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on.
+
++++
+
+#shape(position = { x = pt(99), y = pt(90), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(105), y = pt(165), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(121), y = pt(240), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(141), y = pt(315), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(152), y = pt(390), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(153), y = pt(465), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(154), y = pt(540), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+#shape(position = { x = pt(171), y = pt(615), width = pt(200), height = pt(30) }, fill = "#dbeafe", wrap = "square")
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on.
+
++++
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(457), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(454), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(451), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(447), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(444), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(441), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(440), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(439), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(435), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(432), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(429), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
++++
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(457), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(454), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(451), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(447), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(444), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(441), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(440), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(439), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(435), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(432), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(429), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[The quick fox.]
+
++++
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(454), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(452), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(449), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(445), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(439), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(429), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]
+
+#paragraph(spacing = { after = pt(0) })[Mark.]
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(399), height = pt(40) }, fill = "#dbeafe")
+]
+
+#paragraph(spacing = { after = pt(0) })[A incomprehensibilities end.]

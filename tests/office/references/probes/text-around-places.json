@@ -1,0 +1,848 @@
+{
+  "package_sha256": "f491f19624103007816c541c71e38035c8406ef2a9a493d4a873b262cf3f70c3",
+  "pages": [
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "TEXT AROUND PLACES: an object with a place parts the text before it as well. One without a",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "place goes to the next page with its text if it does not fit above the margin.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "river runs on. The quick brown",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "fox jumps over the lazy dog",
+          "x": 399.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "while the sun sets behind the",
+          "x": 72.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "hills and the river runs on.",
+          "x": 399.0
+        },
+        {
+          "baseline": 143.28,
+          "text": "The quick brown fox jumps",
+          "x": 72.0
+        },
+        {
+          "baseline": 143.28,
+          "text": "over the lazy dog while the",
+          "x": 399.0
+        },
+        {
+          "baseline": 158.4,
+          "text": "sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 158.4,
+          "text": "the river runs on.",
+          "x": 399.0
+        },
+        {
+          "baseline": 181.68,
+          "text": "The quick brown fox jumps",
+          "x": 72.0
+        },
+        {
+          "baseline": 181.68,
+          "text": "over the lazy dog while the",
+          "x": 399.0
+        },
+        {
+          "baseline": 196.8,
+          "text": "sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 196.8,
+          "text": "the river runs on. The quick",
+          "x": 399.0
+        },
+        {
+          "baseline": 212.16,
+          "text": "brown fox jumps over the lazy",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.16,
+          "text": "dog while the sun sets",
+          "x": 399.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 227.28,
+          "text": "runs on. The quick brown",
+          "x": 399.0
+        },
+        {
+          "baseline": 242.4,
+          "text": "fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick",
+          "x": 72.0
+        },
+        {
+          "baseline": 257.52,
+          "text": "brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 281.76,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 297.12,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 312.24,
+          "text": "river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills",
+          "x": 72.0
+        },
+        {
+          "baseline": 327.36,
+          "text": "and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind",
+          "x": 72.0
+        },
+        {
+          "baseline": 342.48,
+          "text": "the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 357.84,
+          "text": "behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the",
+          "x": 72.0
+        },
+        {
+          "baseline": 372.96,
+          "text": "sun sets behind the hills and the river runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 397.2,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 490.56,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 505.68,
+          "text": "river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills",
+          "x": 72.0
+        },
+        {
+          "baseline": 521.04,
+          "text": "and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind",
+          "x": 72.0
+        },
+        {
+          "baseline": 536.16,
+          "text": "the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 551.28,
+          "text": "behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the",
+          "x": 72.0
+        },
+        {
+          "baseline": 566.4,
+          "text": "sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog",
+          "x": 72.0
+        },
+        {
+          "baseline": 581.76,
+          "text": "while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the",
+          "x": 72.0
+        },
+        {
+          "baseline": 596.88,
+          "text": "lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps",
+          "x": 72.0
+        },
+        {
+          "baseline": 612.0,
+          "text": "over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox",
+          "x": 72.0
+        },
+        {
+          "baseline": 627.36,
+          "text": "jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick",
+          "x": 72.0
+        },
+        {
+          "baseline": 642.48,
+          "text": "brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The",
+          "x": 72.0
+        },
+        {
+          "baseline": 657.6,
+          "text": "quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs",
+          "x": 72.0
+        },
+        {
+          "baseline": 672.72,
+          "text": "on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 90.35
+        },
+        {
+          "baseline": 688.08,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 703.2,
+          "text": "river runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 113.04,
+          "text": "river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills",
+          "x": 72.0
+        },
+        {
+          "baseline": 128.16,
+          "text": "and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind",
+          "x": 72.0
+        },
+        {
+          "baseline": 143.28,
+          "text": "the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 158.4,
+          "text": "behind the hills and the river runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 174.48,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 197.76,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.88,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 236.16,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 251.28,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 274.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 289.68,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 312.72,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 328.08,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 351.12,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 366.48,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 389.52,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 404.88,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 427.92,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 443.04,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 466.32,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 481.44,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 504.72,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 519.84,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 543.12,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 558.24,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 581.52,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 596.64,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 619.92,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 635.04,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 658.32,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 673.44,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 696.48,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 711.84,
+          "text": "runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 83.52,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 98.64,
+          "text": "behind the hills and the river runs on. The quick brown fox",
+          "x": 72.0
+        },
+        {
+          "baseline": 114.0,
+          "text": "jumps over the lazy dog while the sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 129.12,
+          "text": "the river runs on. The quick brown fox jumps over the lazy dog",
+          "x": 72.0
+        },
+        {
+          "baseline": 144.24,
+          "text": "while the sun sets behind the hills and the river runs on. The",
+          "x": 72.0
+        },
+        {
+          "baseline": 159.6,
+          "text": "quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 174.72,
+          "text": "behind the hills and the river runs on. The quick brown fox",
+          "x": 72.0
+        },
+        {
+          "baseline": 189.84,
+          "text": "jumps over the lazy dog while the sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 204.96,
+          "text": "the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the",
+          "x": 72.0
+        },
+        {
+          "baseline": 220.32,
+          "text": "hills and the river runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 243.36,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 258.72,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 273.84,
+          "text": "river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills",
+          "x": 72.0
+        },
+        {
+          "baseline": 288.96,
+          "text": "and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind",
+          "x": 72.0
+        },
+        {
+          "baseline": 304.32,
+          "text": "the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 319.44,
+          "text": "behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the",
+          "x": 72.0
+        },
+        {
+          "baseline": 334.56,
+          "text": "sun sets behind the hills and the river runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 120.96,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 136.08,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 159.36,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 174.48,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 197.76,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 212.88,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 236.16,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 251.28,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 274.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 289.68,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 312.72,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 328.08,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 351.12,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 366.48,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 389.52,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 404.88,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 427.92,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 443.04,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 466.32,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 481.44,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 504.72,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 519.84,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 543.12,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 558.24,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 581.52,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 596.64,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 619.92,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 635.04,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 658.32,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 673.44,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 696.48,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 711.84,
+          "text": "runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    },
+    {
+      "height": 792.0,
+      "lines": [
+        {
+          "baseline": 82.56,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 97.68,
+          "text": "runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 121.92,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 137.04,
+          "text": "behind the hills and the river runs on. The quick brown fox",
+          "x": 72.0
+        },
+        {
+          "baseline": 152.4,
+          "text": "jumps over the lazy dog while the sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 167.52,
+          "text": "the river runs on. The quick brown fox jumps over the lazy dog",
+          "x": 72.0
+        },
+        {
+          "baseline": 182.64,
+          "text": "while the sun sets behind the hills and the river runs on. The",
+          "x": 72.0
+        },
+        {
+          "baseline": 198.0,
+          "text": "quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 213.12,
+          "text": "behind the hills and the river runs on. The quick brown fox",
+          "x": 72.0
+        },
+        {
+          "baseline": 228.24,
+          "text": "jumps over the lazy dog while the sun sets behind the hills and",
+          "x": 72.0
+        },
+        {
+          "baseline": 243.36,
+          "text": "the river runs on. The quick brown fox jumps over the lazy dog",
+          "x": 72.0
+        },
+        {
+          "baseline": 258.72,
+          "text": "while the sun sets behind the hills and the river runs on. The",
+          "x": 72.0
+        },
+        {
+          "baseline": 273.84,
+          "text": "quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 288.96,
+          "text": "behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the",
+          "x": 72.0
+        },
+        {
+          "baseline": 304.32,
+          "text": "sun sets behind the hills and the river runs on.",
+          "x": 72.0
+        },
+        {
+          "baseline": 327.36,
+          "text": "The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river",
+          "x": 72.0
+        },
+        {
+          "baseline": 342.48,
+          "text": "runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the",
+          "x": 72.0
+        },
+        {
+          "baseline": 357.84,
+          "text": "river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills",
+          "x": 72.0
+        },
+        {
+          "baseline": 372.96,
+          "text": "and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind",
+          "x": 72.0
+        },
+        {
+          "baseline": 388.08,
+          "text": "the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets",
+          "x": 72.0
+        },
+        {
+          "baseline": 403.44,
+          "text": "behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the",
+          "x": 72.0
+        },
+        {
+          "baseline": 418.56,
+          "text": "sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog",
+          "x": 72.0
+        },
+        {
+          "baseline": 433.68,
+          "text": "while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the",
+          "x": 72.0
+        },
+        {
+          "baseline": 448.8,
+          "text": "lazy dog while the sun sets behind the hills and the river runs on.",
+          "x": 72.0
+        }
+      ],
+      "width": 612.0
+    }
+  ],
+  "renderer": "Microsoft Word 16.109.1"
+}

@@ -235,6 +235,8 @@ impl StoryLayout<'_, '_, '_> {
         place_blocks(
             &prepared.blocks,
             PlacementContext {
+                measurer: self.measurer,
+                obstacles: &mut Default::default(),
                 geometry: PageGeometry {
                     height: UNBOUNDED,
                     margin_top: 0.0,

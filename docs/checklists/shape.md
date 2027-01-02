@@ -13,6 +13,9 @@ property has no implied Mote argument or output support.
 
 - [x] `wrap`: in_front (the default) or behind the text of the page, for an object
   with a place.
+- [x] `wrap`: square, tight or top_and_bottom, about which the text of a document runs. DOCX
+  anchors the object in the paragraph before that text, and states a tight outline by the
+  width of the object at 49 heights.
 - [x] Named arguments only; optional block body; no positional arguments.
 - [x] `position` required: `width`, `height`; optional `x`, `y`, of which one
   stated alone takes zero inches for the other. All coordinates and dimensions

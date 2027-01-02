@@ -371,6 +371,7 @@ fn content(
                 "indent",
                 "cell",
                 "borders",
+                "wrap",
             ]),
             ElementKind::Row => {
                 allowed.extend(["repeat_header", "cant_split", "height", "height_rule"])

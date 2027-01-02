@@ -1,0 +1,159 @@
+#document(default_font = "Helvetica", default_size = pt(9), page = { size = "letter" })
+
+TEXT AROUND MIXED: objects of all kinds among headings, lists, tables and shaded paragraphs, as chance has put them.
+
++++
+
+brown runs The hills dog the lazy the hills the the hills sets on jumps lazy on jumps and sets The brown over river quick while The dog hills runs sets behind sets river the jumps sun fox quick jumps hills the dog behind on while behind and sets river sun the river behind river lazy the The dog runs over the the river river fox on the on river dog while fox brown hills on hills brown sun brown behind jumps The while behind behind fox quick runs runs quick sets river the the dog and lazy quick while The brown fox runs the quick the behind while runs dog jumps quick the the sun jumps sets sets the and sets on runs the fox runs and dog behind on lazy while behind dog and while the the The behind river the The sets runs river on jumps
+
+runs dog hills The river quick The sun dog on the while river runs the over sun over the sun runs dog while sets fox The river jumps while and lazy on dog lazy the over behind on fox fox runs the the lazy the over brown the on the river the dog lazy fox quick and the the river over dog the on brown runs sun river jumps behind while and dog the sun on behind while behind river behind quick behind jumps the The hills runs and behind the
+
+and while the the lazy brown river while fox lazy quick quick and the behind river quick The hills fox over and while lazy The and the behind quick runs fox the jumps dog the hills quick sun lazy the fox the fox over lazy dog jumps The hills on river sets quick dog lazy dog runs and and behind quick hills the The quick jumps quick fox quick brown hills quick brown and and hills the over the brown sun sets on sets river while sun dog the the behind fox jumps the The sets brown river over quick sun the runs on the sets on quick runs behind quick sun on hills the behind behind the The lazy the the dog river brown behind lazy behind jumps The the sun the dog fox the fox and sets fox the river the fox river The hills jumps lazy sets quick and brown river fox sets over The the fox The fox hills while river while brown quick river and
+
+the the river over brown lazy over on lazy the runs sets dog sun runs sets
+
+#paragraph(alignment = "left", fill = "#fde68a", indent = { left = pt(15), first_line = pt(12) })[over behind river river and hills jumps on sets jumps over fox hills hills and the river over jumps dog the jumps river and the lazy the while behind runs river river dog the while The dog hills sets the over river sun lazy the hills jumps behind hills runs the the river]
+
+sets quick the lazy lazy on brown the dog lazy the dog jumps over runs quick dog over quick
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(100), height = pt(54) }, kind = "triangle", fill = "#dbeafe")
+]
+
+#table[ #row[ #cell(width = pt(114))[the The The] #cell(width = pt(82))[behind sets] ] ]
+
+#paragraph(alignment = "center", fill = "#fde68a", indent = { left = pt(34), first_line = pt(12) })[fox dog brown behind fox the and dog fox and sun sun the while on dog fox the river the and fox hills and sun quick while river over on on on jumps over sun on the fox fox the jumps]
+
+the hills while over brown fox over the the river sets sun fox dog dog sets quick jumps quick hills and dog lazy and sun the sets the the brown sun hills fox jumps dog river fox fox river fox over the river behind sets jumps river runs
+
+the dog sun while The the behind sets the the river while on hills and while hills The runs the on The fox lazy hills over and on the the the and the quick and on the fox river while jumps jumps the brown runs quick
+
++++
+
+#group(alignment = "center", wrap = "top_and_bottom")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(216), height = pt(11) }, kind = "ellipse", fill = "#dbeafe")
+]
+
+#group(alignment = "center", wrap = "top_and_bottom")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(239), height = pt(73) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+the over the sun and hills and fox on fox runs river sun behind sun the over runs the brown brown sets river brown and on jumps quick the over brown river lazy behind the the behind hills runs and on hills the quick hills while over quick behind sets on the The hills lazy behind runs river sun brown jumps fox brown lazy over on jumps lazy jumps sun the over on river runs the and the sun while sun hills hills the the behind the sets sun and fox dog behind the The river runs lazy river The over runs dog and fox dog river quick quick and over quick dog over runs the brown fox behind runs on jumps the sun jumps dog brown river brown river the the on over brown brown runs The the over and lazy dog brown brown fox while The the runs while sun while dog dog quick over dog behind quick
+
+jumps the hills quick lazy hills the sun and quick while the the while jumps sun behind brown lazy quick on fox jumps river sets and The jumps jumps brown on the while the quick brown sun fox fox the runs quick fox hills quick brown brown the brown hills over sets runs dog over sets sun the fox quick brown while and the the the over brown and sets fox the brown runs on lazy sets over jumps and the while hills behind the brown the sets jumps while lazy sun over over behind quick the hills lazy the the dog behind runs the sun quick the sun on hills quick and The fox fox the sets dog runs jumps on The sun behind behind dog the quick brown behind hills the lazy quick the dog sets The behind The brown the the brown quick The fox quick hills quick river fox fox on
+
+hills river behind and jumps runs river over and runs quick dog The sets behind quick and sun jumps fox hills the dog The quick dog river the the the dog sun behind river the quick and fox river fox over lazy runs the the and quick jumps while jumps the river and dog dog behind on hills fox the the the runs the sun The jumps behind runs The lazy sun while fox sets sun runs the The fox on river brown quick runs behind hills river river the river jumps The the over river The runs the on the the sun
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(94), height = pt(66) }, kind = "diamond", fill = "#dbeafe")
+]
+
+river brown the hills behind river dog the the while dog lazy sets The the over dog quick runs river sets the the runs The brown brown fox fox runs hills sun brown hills brown hills lazy runs sun on dog over the the jumps over over the lazy behind the lazy the river brown dog fox the sets behind hills on hills river river The on while while the on lazy lazy The fox lazy quick sets runs brown jumps fox behind behind quick the and and sets jumps runs lazy fox the lazy the the jumps on brown the on dog brown and hills jumps fox river runs the sun river the the river brown sets jumps the the sets over the on the jumps the the the the brown sets brown the over hills sun lazy lazy over and dog and sun hills runs quick the brown
+
+quick fox jumps fox quick quick and lazy while while over The while quick runs lazy river dog behind jumps the sun the over while behind runs river brown while lazy jumps sun on sun hills runs lazy the jumps sets the sets behind dog sets quick fox quick the river runs brown on the the lazy over the brown and the fox The lazy behind hills the while the sun brown The brown and while the over The runs while The and the dog dog while the river dog fox dog fox sun lazy hills runs river sun brown quick the sets the brown sets The over The sets hills the brown the runs the over sun on sets over and the the on brown the lazy and the sets jumps The over the the sun and sets
+
+#paragraph(alignment = "right", fill = "#fde68a", indent = { left = pt(1), first_line = pt(12) })[and The and lazy brown runs runs the hills the dog]
+
+over sun the the the behind jumps river the and jumps behind on jumps runs and hills the behind the river hills jumps dog over behind The sets The and dog runs behind jumps jumps while on the hills dog the over quick brown the over the The behind river the over jumps jumps sun the fox while runs lazy the dog the over dog while sets dog the runs the The the over brown sets dog dog behind the hills sun sets while sets behind while jumps the the sun lazy lazy the sun runs lazy quick the over and while quick over hills behind the The the on the river behind brown
+
+#group(alignment = "left", wrap = "tight")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(90), height = pt(45) }, kind = "diamond", fill = "#dbeafe")
+]
+
+lazy the the the jumps the hills on the on the behind hills sun jumps river runs on fox and sun runs on while quick runs dog the dog the jumps the sets fox brown runs the the lazy The jumps brown lazy and sets fox sun on the
+
+behind quick fox the the behind the the river dog on lazy fox fox over quick fox sets fox fox sun the over and river river the The the jumps quick fox river runs the jumps the the runs the the the sun over and the while runs while behind over fox the brown brown the and over the
+
+and dog brown runs quick the quick sun fox quick and sun hills jumps hills sun dog while brown on the sets The river hills the sun over fox river dog hills lazy The on jumps runs
+
++++
+
+- sets sets
+  - jumps brown the The and lazy The brown over runs and sets on sun the brown sets The lazy river dog
+- river fox dog on the fox runs
+
+- brown jumps lazy the fox The behind and while over and on over hills on the and
+  - the and the brown The on fox hills hills dog hills dog river dog over
+- over and while
+
+## Runs while and sets
+
+## And jumps over
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(95), height = pt(143) }, kind = "diamond", fill = "#dbeafe")
+]
+
+on the quick the The jumps runs hills runs sun dog the and jumps jumps sets and brown the The the behind river hills The jumps behind brown sets lazy while while runs The the the The hills the on fox sun hills hills river over fox lazy the hills sets fox the the hills fox fox sets fox over over and sun The river over sun and the while the runs sun jumps river lazy the runs runs jumps jumps the fox runs lazy the on and jumps the over while behind the while The behind while The sets dog
+
+#paragraph(alignment = "left", fill = "#fde68a", indent = { left = pt(49), first_line = pt(12) })[the brown hills brown lazy quick the on the runs the river The jumps fox hills runs dog The the brown sun over and the the hills on the behind brown the brown over The runs runs The brown fox the on over while The runs the sun the sets the quick the and The on on fox runs behind]
+
+- fox sets behind
+  - jumps and river sun sun behind brown quick runs runs over hills The sun over the on the sets over and over
+- sun on lazy the dog The The on brown
+
+runs jumps jumps runs jumps lazy brown on fox the the quick lazy quick and quick the and behind fox and lazy dog over dog fox the over The the sun hills over quick lazy lazy runs runs jumps the sun the runs the the river and river the brown lazy hills the runs while sets river hills the on The fox the quick
+
+while fox hills on behind over jumps over brown The while behind sets lazy the the quick jumps and quick fox hills over the fox The runs the runs dog sun over behind brown over behind dog sets while while the the sun jumps brown while behind lazy jumps quick on fox behind the on sets the over the sets the on on fox behind behind hills brown sets sets hills dog behind sun sets lazy while the fox fox and sets behind The The the hills brown and behind over quick sets the fox quick sun over hills the and runs the behind The sets the hills hills behind brown jumps jumps runs brown on quick on brown lazy the river fox The behind hills the the lazy brown the and on fox sun sets lazy and the the lazy lazy sets sun sun dog fox
+
+dog behind quick behind brown while The brown the river the the runs while The hills brown on jumps while the The The on while the brown on brown the jumps fox runs river hills while sun dog runs behind fox behind river the hills jumps behind sets while brown the the hills dog the sets lazy while runs the The the while runs quick The behind sun jumps the the fox dog on on dog and over sun brown over over on sets the runs on while sun dog brown runs The the the on on lazy dog The the on dog hills dog runs on The The fox hills sets the jumps river over jumps and river the quick dog over behind hills The sun quick the fox dog quick the dog fox the
+
+the on the brown
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(102), height = pt(153) }, kind = "ellipse", fill = "#dbeafe")
+]
+
+#group(alignment = "left", wrap = "tight")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(71), height = pt(39) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+lazy while quick sets the on and hills sun the and lazy hills quick behind jumps the dog the fox the while the fox fox over the and runs hills jumps lazy behind sets sets the The river and the over behind quick the river brown behind jumps quick while on the on fox river sets quick quick and the over river on jumps runs over while dog jumps The the on The the jumps the the brown river sun lazy the the river the sets over hills sun on while the while The The the hills on fox the while fox lazy lazy sets fox the and sets dog behind sets hills river sun while hills fox river and jumps brown brown on dog over the The and hills sets fox the runs hills The behind The while lazy runs the and behind river and the the sets on sun dog over quick hills sets river hills sun the behind lazy sun while fox
+
+sun dog behind fox the on the over sun The lazy fox the the on runs jumps The sets the and river while dog quick fox quick the sets sun river quick the over jumps jumps brown dog dog and sun the the hills quick runs over The sun the hills while the jumps The runs dog the quick river runs runs jumps river brown and jumps over lazy while the dog lazy while while dog brown the sets and the the brown behind fox jumps hills jumps behind river jumps brown brown sun the over hills lazy hills the hills river jumps jumps the runs sets the the jumps the the quick river and brown jumps lazy The over sets quick sun behind lazy runs behind quick lazy hills the and over the sun the on the sets jumps the the while jumps jumps
+
++++
+
+#paragraph(alignment = "right", fill = "#fde68a", indent = { left = pt(4), first_line = pt(12) })[while the fox river and jumps fox dog sun runs The jumps and brown quick sun dog the quick sets over river on while while sets the the the the the over runs jumps river sets the behind lazy lazy fox river brown the dog behind fox river while the over sets the the brown]
+
+#group(alignment = "center", wrap = "tight")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(153), height = pt(129) }, kind = "triangle", fill = "#dbeafe")
+]
+
+- brown while and fox river and while behind lazy behind
+  - while the sun runs the brown brown quick the behind the over over behind the hills sun dog The runs on dog and the quick over dog fox
+- dog brown the the jumps dog on jumps the
+
+#group(alignment = "right", wrap = "top_and_bottom")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(258), height = pt(54) }, kind = "diamond", fill = "#dbeafe")
+]
+
+dog the the runs river the the The behind the runs hills on sets over jumps brown sets sets and while over and the the the behind river while the dog the runs fox
+
+dog The fox the hills hills the while lazy the and sun fox the the while sun on quick the while over sets and the quick The brown fox
+
+behind runs quick over the sets fox on the on while over quick lazy and behind sun the the fox the sets over lazy the brown the lazy quick The dog sun lazy the and while sun the over the while river the dog river and runs the sun the lazy brown quick jumps lazy sun sun hills behind fox the the hills over dog jumps brown
+
+the runs jumps dog sets fox sun hills the dog and brown fox sets the river on fox over river on brown sun runs while The The on The while dog dog quick the hills over jumps the the runs jumps and river jumps sets on dog the while the the brown sets while river on the fox fox brown while jumps hills and hills The river quick sun dog sets brown The the fox the The behind runs the behind fox fox brown on hills
+
+brown the
+
+#paragraph(alignment = "left", fill = "#fde68a", indent = { left = pt(50), first_line = pt(12) })[behind runs the jumps lazy quick the fox behind and jumps the lazy hills the fox hills The fox sun brown on sets the behind sets the river lazy]
+
+dog fox sets hills behind and while the quick sun sun on while lazy behind sets and sun the the hills the sets dog over lazy over fox sun lazy runs over jumps while over jumps runs river river the sets The the on hills on dog the the sun while while sets the river runs over fox lazy hills the and sets dog sets dog on sun over brown over The jumps runs and and The behind lazy runs hills lazy quick and while runs the on on brown lazy dog The lazy sun behind behind behind while the hills runs brown sets sun the the over fox river hills the brown quick while hills runs the while on the on the the dog river sets over behind brown the the over the quick sun the the dog over behind and jumps The hills quick hills behind The behind the dog The the The the sun brown runs jumps the behind lazy and river the sets
+
+river while while and hills sets brown while river the over on the and the behind sun fox river over jumps quick jumps runs quick The jumps the and on sun over the the the over on hills and the lazy lazy while behind sets The hills the jumps dog lazy sets brown the the jumps The on on hills on lazy the fox over runs runs while brown sun behind behind hills the behind fox the and dog sets the lazy quick fox lazy sun The sets sun on fox brown on jumps the river brown the river over the The dog
+
+#group(alignment = "center", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(245), height = pt(82) }, kind = "triangle", fill = "#dbeafe")
+]
+
+the the the fox the river runs the over on runs brown the The lazy runs on hills hills and quick fox the the the jumps behind over the the hills the and lazy the fox brown the sets on behind the the the river over the brown quick The fox the the while and river jumps the behind sets the fox on quick jumps sun brown sets fox brown river river river the sets the fox jumps fox behind the hills lazy sets the the dog sets dog brown fox quick dog sun quick sun hills hills runs the sets while behind over and lazy river the the over fox fox sets over over runs on behind
+
+- jumps quick the on fox lazy fox
+  - quick quick dog sun behind lazy The quick runs jumps runs brown lazy and sun
+- on the the
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(214), height = pt(120) }, kind = "ellipse", fill = "#dbeafe")
+]

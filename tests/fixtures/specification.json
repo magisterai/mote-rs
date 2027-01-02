@@ -542,42 +542,46 @@
     },
     {
       "example": "drawings/1",
-      "model": "drawings-1"
+      "model": "drawings-wrap"
     },
     {
       "example": "drawings/2",
-      "model": "drawings-corner-radius"
+      "model": "drawings-1"
     },
     {
       "example": "drawings/3",
-      "model": "teardrop_point"
+      "model": "drawings-corner-radius"
     },
     {
       "example": "drawings/4",
-      "model": "drawings-adjustments"
+      "model": "teardrop_point"
     },
     {
       "example": "drawings/5",
-      "model": "drawings-outlines"
+      "model": "drawings-adjustments"
     },
     {
       "example": "drawings/6",
-      "model": "drawings-2"
+      "model": "drawings-outlines"
     },
     {
       "example": "drawings/7",
-      "model": "drawings-3"
+      "model": "drawings-2"
     },
     {
       "example": "drawings/8",
-      "model": "drawings-connection"
+      "model": "drawings-3"
     },
     {
       "example": "drawings/9",
-      "model": "drawings-route"
+      "model": "drawings-connection"
     },
     {
       "example": "drawings/10",
+      "model": "drawings-route"
+    },
+    {
+      "example": "drawings/11",
       "model": "drawings-gradients"
     },
     {
@@ -16388,6 +16392,122 @@
               },
               "category": "block",
               "kind": "chart"
+            }
+          ],
+          "footer_properties": {},
+          "header_properties": {},
+          "margin": {},
+          "page": {},
+          "page_numbering": {},
+          "section_properties": {}
+        }
+      ]
+    },
+    "drawings-wrap": {
+      "columns": {},
+      "content": [
+        {
+          "attributes": {
+            "alignment": "right",
+            "wrap": "tight"
+          },
+          "category": "block",
+          "children": [
+            {
+              "attributes": {
+                "fill": "#dbeafe",
+                "kind": "ellipse",
+                "position": {
+                  "height": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  },
+                  "width": {
+                    "text": "2in",
+                    "unit": "in",
+                    "value": 2.0
+                  }
+                }
+              },
+              "category": "block",
+              "kind": "shape"
+            }
+          ],
+          "kind": "group"
+        },
+        {
+          "category": "block",
+          "children": [
+            {
+              "kind": "text",
+              "text": "The text of this paragraph runs along the circle on its right, and is as wide as the"
+            },
+            {
+              "kind": "text",
+              "text": " "
+            },
+            {
+              "kind": "text",
+              "text": "column again below it."
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "margin": {},
+      "page": {},
+      "sections": [
+        {
+          "columns": {},
+          "content": [
+            {
+              "attributes": {
+                "alignment": "right",
+                "wrap": "tight"
+              },
+              "category": "block",
+              "children": [
+                {
+                  "attributes": {
+                    "fill": "#dbeafe",
+                    "kind": "ellipse",
+                    "position": {
+                      "height": {
+                        "text": "2in",
+                        "unit": "in",
+                        "value": 2.0
+                      },
+                      "width": {
+                        "text": "2in",
+                        "unit": "in",
+                        "value": 2.0
+                      }
+                    }
+                  },
+                  "category": "block",
+                  "kind": "shape"
+                }
+              ],
+              "kind": "group"
+            },
+            {
+              "category": "block",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "The text of this paragraph runs along the circle on its right, and is as wide as the"
+                },
+                {
+                  "kind": "text",
+                  "text": " "
+                },
+                {
+                  "kind": "text",
+                  "text": "column again below it."
+                }
+              ],
+              "kind": "paragraph"
             }
           ],
           "footer_properties": {},

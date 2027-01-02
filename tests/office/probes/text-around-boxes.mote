@@ -1,0 +1,45 @@
+#document(default_font = "Helvetica", default_size = pt(11), page = { size = "letter" })
+
+TEXT AROUND BOXES: the shading and the borders of a paragraph leave an object free, and a side without text has neither.
+
++++
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+#group(alignment = "left", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(150), height = pt(110) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+#paragraph(fill = "#fde68a")[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+#paragraph(border = { all = { width = pt(1), color = "#cc3333", space = pt(4) } })[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
++++
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+#group(alignment = "right", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(150), height = pt(110) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+#paragraph(fill = "#fde68a")[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+#paragraph(border = { all = { width = pt(1), color = "#cc3333", space = pt(4) } })[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
++++
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. 
+
+#group(alignment = "center", wrap = "square")[
+#shape(position = { x = pt(0), y = pt(0), width = pt(150), height = pt(110) }, kind = "rectangle", fill = "#dbeafe")
+]
+
+#paragraph(fill = "#fde68a")[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+#paragraph(border = { all = { width = pt(1), color = "#cc3333", space = pt(4) } })[The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on. ]
+
+The quick brown fox jumps over the lazy dog while the sun sets behind the hills and the river runs on.

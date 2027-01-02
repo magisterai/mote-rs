@@ -54,6 +54,8 @@ pub struct FlowOptions {
     pub trailing_spaces: Vec<f64>,
     /// The space after the paragraph, which only an area above footnotes must hold.
     pub space_after: f64,
+    /// The first page and column in which each of the first lines may stand.
+    pub not_before: Vec<(usize, usize)>,
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct LinePlacement {
@@ -163,6 +165,11 @@ pub fn plan_paragraph_flow(
         let mut index = 0;
         let mut empty_advances = 0;
         while index < heights.len() {
+            let earliest = options.not_before.get(index).copied().unwrap_or_default();
+            while (planner.cursor.page_number, planner.cursor.column_index) < earliest {
+                planner.advance_next()?;
+                at_start = planner.at_start()?;
+            }
             let area = planner.area()?;
             let count = if options.widow_control {
                 widows::line_count(
@@ -188,6 +195,11 @@ pub fn plan_paragraph_flow(
                 continue;
             }
             empty_advances = 0;
+            let present = (planner.cursor.page_number, planner.cursor.column_index);
+            let mut later = options.not_before.iter().skip(index + 1);
+            let count = later
+                .position(|earliest| *earliest > present)
+                .map_or(count, |lines| count.min(lines + 1));
             let end = (index + count).min(heights.len());
             while index < end {
                 if !options.widow_control {

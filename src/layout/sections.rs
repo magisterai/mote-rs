@@ -4,6 +4,7 @@ use super::{
     TextPage,
 };
 use super::{
+    around::Obstacles,
     blocks::{BlockNumbers, prepare_content},
     columns::ColumnSeparators,
     document::{
@@ -43,6 +44,7 @@ struct Placement<'plan> {
     cursor: &'plan mut FlowCursor,
     pending_spacing: &'plan mut f64,
     warnings: &'plan mut Vec<String>,
+    obstacles: &'plan mut Obstacles,
 }
 struct Snapshot {
     page_count: usize,
@@ -50,6 +52,7 @@ struct Snapshot {
     cursor: FlowCursor,
     pending_spacing: f64,
     warning_count: usize,
+    obstacle_count: usize,
 }
 impl Placement<'_> {
     fn snapshot(&self) -> Snapshot {
@@ -59,6 +62,7 @@ impl Placement<'_> {
             cursor: *self.cursor,
             pending_spacing: *self.pending_spacing,
             warning_count: self.warnings.len(),
+            obstacle_count: self.obstacles.count(),
         }
     }
     fn restore(&mut self, snapshot: &Snapshot) {
@@ -69,6 +73,7 @@ impl Placement<'_> {
         *self.cursor = snapshot.cursor;
         *self.pending_spacing = snapshot.pending_spacing;
         self.warnings.truncate(snapshot.warning_count);
+        self.obstacles.truncate(snapshot.obstacle_count);
     }
 }
 /// The blocks of a section and what surrounds them.
@@ -93,6 +98,7 @@ struct PassResult {
     reference_pages: BTreeMap<String, usize>,
     /// Whether each page has drawings behind or in front of its text.
     layered: Vec<bool>,
+    obstacles: Vec<super::around::Obstacle>,
 }
 /// What a pass finds out about the pages, and the next is told.
 #[derive(Clone, Default)]
@@ -100,6 +106,9 @@ pub(super) struct Found {
     fields: BTreeMap<usize, usize>,
     reference_pages: BTreeMap<String, usize>,
     total: usize,
+    /// The objects with a place, about which the text before them runs as well.
+    obstacles: Vec<super::around::Obstacle>,
+    binds_objects: bool,
 }
 
 fn states_run_attributes(element: &Element) -> bool {
@@ -156,20 +165,32 @@ pub(super) fn plan(
     }
     let mut inputs = std::mem::take(&mut measurer.memory.found);
     inputs.total = inputs.total.max(1);
+    // A text may settle about its objects in more than one way, and always does in that of the
+    // first layout.
+    inputs.obstacles.clear();
+    inputs.binds_objects = false;
     let mut styles = LayoutStyleResolver::new(document);
     styles.measure_font_line_heights(measurer);
-    for pass in 0..6 {
+    let is_around =
+        |element: &Element| crate::drawings::wrap::around(&element.attributes).is_some();
+    styles.runs_about_objects = sections
+        .iter()
+        .flat_map(|section| &section.content)
+        .any(|node| matches!(node, Content::Element(element) if is_around(element)));
+    // An object may move the next one to another page, and so each needs a pass.
+    let passes = if styles.runs_about_objects { 12 } else { 6 };
+    for pass in 0..passes {
         styles.reference_pages.clone_from(&inputs.reference_pages);
         let mut result = plan_pass(&styles, &sections, planned, measurer, images, &inputs)?;
         let stabilized = inputs.fields == result.fields
             && inputs.reference_pages == result.reference_pages
-            && inputs.total == result.plan.pages.len().max(1);
-        if stabilized || pass == 5 {
+            && inputs.total == result.plan.pages.len().max(1)
+            && inputs.obstacles == result.obstacles;
+        if stabilized || pass + 1 == passes {
             if !stabilized {
-                result
-                    .plan
-                    .warnings
-                    .push("document page fields did not stabilize after 6 layout passes".into());
+                result.plan.warnings.push(format!(
+                    "document page fields did not stabilize after {passes} layout passes"
+                ));
             }
             styles.reference_pages = result.reference_pages;
             let mut stories = StoryLayout {
@@ -185,6 +206,8 @@ pub(super) fn plan(
         inputs.total = result.plan.pages.len().max(1);
         inputs.fields = result.fields;
         inputs.reference_pages = result.reference_pages;
+        inputs.obstacles = result.obstacles;
+        inputs.binds_objects = pass >= 3;
     }
     unreachable!()
 }
@@ -194,6 +217,7 @@ impl SectionBlocks<'_> {
         &self,
         boundary: Option<FlowBoundary>,
         notes: &mut super::notes::NoteLayout,
+        measurer: &mut TextMeasurer<'_>,
         placement: &mut Placement<'_>,
     ) -> Result<PlacedColumns, LayoutError> {
         let geometry = self.geometry;
@@ -202,6 +226,8 @@ impl SectionBlocks<'_> {
         let left_columns = place_blocks(
             &self.prepared.blocks,
             PlacementContext {
+                measurer,
+                obstacles: placement.obstacles,
                 kept_with_next: &self.prepared.kept_with_next,
                 geometry,
                 boundary,
@@ -265,10 +291,11 @@ impl SectionBlocks<'_> {
     fn place_balanced(
         &self,
         notes: &mut super::notes::NoteLayout,
+        measurer: &mut TextMeasurer<'_>,
         placement: &mut Placement<'_>,
     ) -> Result<PlacedColumns, LayoutError> {
         let start = placement.snapshot();
-        let unbalanced = self.place(None, notes, placement)?;
+        let unbalanced = self.place(None, notes, measurer, placement)?;
         let end = unbalanced.end;
         let page = end.page_number;
         let top = if page == start.cursor.page_number {
@@ -294,7 +321,7 @@ impl SectionBlocks<'_> {
                 page,
                 bottom: top + height,
             });
-            self.place(boundary, notes, placement)
+            self.place(boundary, notes, measurer, placement)
         };
         let mut placed = place(height, placement)?;
         if placed.last_page <= page {
@@ -342,6 +369,7 @@ fn plan_pass(
         super::notes::NoteLayout::prepare(&mut sections, inputs.total, styles, measurer, images)?;
     let mut reference_pages = BTreeMap::new();
     let mut numbers = BlockNumbers::default();
+    let mut obstacles = Obstacles::expecting(&inputs.obstacles, inputs.binds_objects);
     let mut pages: Vec<TextPage> = Vec::new();
     let mut cursor = FlowCursor::default();
     let mut pending_spacing = 0.0;
@@ -490,15 +518,16 @@ fn plan_pass(
             cursor: &mut cursor,
             pending_spacing: &mut pending_spacing,
             warnings: &mut warnings,
+            obstacles: &mut obstacles,
         };
         let PlacedColumns {
             separators: mut columns,
             reaches,
             ..
         } = if is_balanced(section, geometry, next) {
-            blocks.place_balanced(&mut notes, &mut placement)?
+            blocks.place_balanced(&mut notes, measurer, &mut placement)?
         } else {
-            blocks.place(None, &mut notes, &mut placement)?
+            blocks.place(None, &mut notes, measurer, &mut placement)?
         };
         if Some(section_index) == last_text {
             notes.place_endnotes(
@@ -579,6 +608,7 @@ fn plan_pass(
         fields,
         reference_pages,
         layered,
+        obstacles: obstacles.reaching_back(),
     })
 }
 /// Whether a page of the number begins a section with the stated start.

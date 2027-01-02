@@ -10,6 +10,9 @@ A group gathers positioned objects into one object, on a slide or in a document.
 
 - [x] `wrap`: in_front (the default) or behind the text of the page, for an object
   with a place.
+- [x] `wrap`: square, tight or top_and_bottom, about which the text of a document runs. DOCX
+  anchors the object in the paragraph before that text, and states a tight outline by the
+  width of the object at 49 heights.
 - [x] Named arguments only; block body required.
 - [x] `name`: string or number, normalized to a string.
 - [x] Body: boxes, shapes, lines and groups only; other content is rejected.

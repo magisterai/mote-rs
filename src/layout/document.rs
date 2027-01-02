@@ -1,8 +1,9 @@
 use super::{
     DocumentTextPlan, FlowArea, FlowCursor, FlowOptions, FlowStep, LayoutError, PageGeometry,
-    TextLine, TextPage, plan_paragraph_flow, widows::minimum_start_line_count,
+    ParagraphText, TextLine, TextPage, plan_paragraph_flow, widows::minimum_start_line_count,
 };
 use super::{
+    around::{self, Obstacles},
     blocks::{Block, PreparedParagraph},
     columns::ColumnSeparators,
     spacing::collapsed_spacing,
@@ -58,7 +59,10 @@ pub(crate) fn plan_document_with_images(
 /// cannot hold it.
 const BREAK_LINE_HEIGHT: f64 = 1.0;
 
-pub(super) struct PlacementContext<'scope> {
+pub(super) struct PlacementContext<'scope, 'assets> {
+    pub measurer: &'scope mut TextMeasurer<'assets>,
+    /// The objects about which the text runs.
+    pub obstacles: &'scope mut Obstacles,
     pub geometry: PageGeometry,
     pub boundary: Option<super::sections::FlowBoundary>,
     pub notes: &'scope mut super::notes::NoteLayout,
@@ -71,7 +75,7 @@ pub(super) struct PlacementContext<'scope> {
 /// last block.
 pub(super) fn place_blocks(
     blocks: &[Block],
-    context: PlacementContext<'_>,
+    context: PlacementContext<'_, '_>,
     pages: &mut Vec<TextPage>,
     cursor: &mut FlowCursor,
     columns: &mut ColumnSeparators,
@@ -79,6 +83,8 @@ pub(super) fn place_blocks(
     warnings: &mut Vec<String>,
 ) -> Result<BTreeMap<usize, f64>, LayoutError> {
     let PlacementContext {
+        measurer,
+        obstacles,
         geometry,
         boundary,
         notes,
@@ -124,11 +130,14 @@ pub(super) fn place_blocks(
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
+                let size = [0.0, divider.height()];
+                let [left, right] =
+                    seek_beside(cursor, pages, columns, geometry, boundary, obstacles, size);
                 divider.place(
                     &mut pages[cursor.page_number - 1],
-                    geometry.column_left(cursor.column_index),
+                    left,
                     cursor.y,
-                    geometry.column_width(),
+                    right - left,
                 );
                 pass_block(cursor, columns, geometry, divider.height());
                 *pending_spacing = divider.after;
@@ -144,11 +153,10 @@ pub(super) fn place_blocks(
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
-                chart.place(
-                    &mut pages[cursor.page_number - 1],
-                    geometry.column_left(cursor.column_index),
-                    cursor.y,
-                );
+                let size = [chart.width, chart.height];
+                let [left, _] =
+                    seek_beside(cursor, pages, columns, geometry, boundary, obstacles, size);
+                chart.place(&mut pages[cursor.page_number - 1], left, cursor.y);
                 warnings.extend(chart.label_warnings(cursor.page_number));
                 pass_block(cursor, columns, geometry, chart.height);
                 *pending_spacing = chart.after;
@@ -162,11 +170,14 @@ pub(super) fn place_blocks(
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
+                let size = [flow.width, flow.height];
+                let [left, right] =
+                    seek_beside(cursor, pages, columns, geometry, boundary, obstacles, size);
                 drawing.place_in_flow(
                     flow,
                     &mut pages[cursor.page_number - 1],
-                    geometry.column_left(cursor.column_index),
-                    geometry.column_width(),
+                    left,
+                    right - left,
                     cursor.y,
                 );
                 warnings.extend(
@@ -181,18 +192,41 @@ pub(super) fn place_blocks(
             Block::Drawing(drawing) => {
                 painting.clear_fill();
                 let leading = std::mem::take(pending_spacing);
-                let required = DRAWING_HEIGHT.max(kept_height(leading));
+                // One that floats goes to the next page if it does not fit above the margin.
+                let required = drawing
+                    .floating_height()
+                    .max(drawing.anchor_height)
+                    .max(kept_height(leading));
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
-                drawing.place(&mut pages[cursor.page_number - 1], [0.0; 2]);
+                let floating = drawing.floating_corner(column(geometry, cursor), cursor.y);
+                let page = match floating {
+                    None if drawing.wrapping.is_some() => {
+                        obstacles.page_of_next(cursor.page_number)
+                    }
+                    _ => cursor.page_number,
+                };
+                let corner = floating.unwrap_or_default();
+                if let Some(mut obstacle) = drawing.obstacle(page, corner) {
+                    let [left, _] = column(geometry, cursor);
+                    obstacle.reaches_back |= cursor.column_index > 0 && obstacle.room[0] < left;
+                    obstacles.add(obstacle);
+                }
+                drawing.place(&mut pages[page - 1], corner);
+                // The paragraph that holds the drawing gives way to it as well.
+                if drawing.anchor_height > 0.0 {
+                    let (page, height) = (cursor.page_number, drawing.anchor_height);
+                    let column = column(geometry, cursor);
+                    cursor.y = obstacles.line_top(page, cursor.y, height, column);
+                }
                 warnings.extend(
                     drawing
                         .cut_off_text
                         .iter()
                         .map(|cut_off| cut_off.warning(cursor.page_number)),
                 );
-                pass_block(cursor, columns, geometry, DRAWING_HEIGHT);
+                pass_block(cursor, columns, geometry, drawing.anchor_height);
             }
 
             Block::Break(kind) => {
@@ -238,15 +272,13 @@ pub(super) fn place_blocks(
                 seek_room_below_leading(
                     cursor, pages, columns, geometry, boundary, leading, required,
                 );
-                pages[cursor.page_number - 1].place_anchors(
-                    &image.anchors,
-                    [geometry.column_left(cursor.column_index), cursor.y],
-                );
-                pages[cursor.page_number - 1].operations.extend(image.place(
-                    geometry.column_left(cursor.column_index),
-                    geometry.column_width(),
-                    cursor.y,
-                )?);
+                let size = [image.room()[0], image.height()];
+                let [left, right] =
+                    seek_beside(cursor, pages, columns, geometry, boundary, obstacles, size);
+                let page = &mut pages[cursor.page_number - 1];
+                page.place_anchors(&image.anchors, [left, cursor.y]);
+                page.operations
+                    .extend(image.place(left, right - left, cursor.y)?);
                 pass_block(cursor, columns, geometry, image.height());
                 *pending_spacing = image.after;
             }
@@ -281,6 +313,7 @@ pub(super) fn place_blocks(
                         warnings,
                     },
                     super::tables::flow::Beside {
+                        obstacles,
                         pending: *pending_spacing,
                         following: match blocks.get(index + 1) {
                             Some(Block::Paragraph(next)) => {
@@ -323,6 +356,76 @@ pub(super) fn place_blocks(
                 let leading = collapsed_spacing(*pending_spacing, before);
                 let minimum = keep_height(&blocks[index..], full_height, above_notes)
                     .max(kept_height(leading));
+                let flow_of = |paragraph: &ParagraphText| {
+                    let heights: Vec<_> = paragraph.lines.iter().map(|line| line.height).collect();
+                    let frames: Vec<_> = (0..heights.len())
+                        .map(|index| paragraph.line_frame(index))
+                        .collect();
+                    plan_paragraph_flow(
+                        *cursor,
+                        &heights,
+                        &frames,
+                        &FlowOptions {
+                            leading_space: leading,
+                            minimum_start_space: minimum,
+                            keep_together: paragraph.style.keep_together,
+                            widow_control: paragraph.style.widow_control,
+                            trailing_spaces: paragraph
+                                .lines
+                                .iter()
+                                .map(|line| line.trailing_space)
+                                .collect(),
+                            space_after: paragraph.style.spacing_after,
+                            not_before: paragraph.not_before.clone(),
+                        },
+                        |page_number| {
+                            let geometry = geometry.on_page(page_number);
+                            let mut area = FlowArea::from(geometry);
+                            area.content_bottom =
+                                page_content_bottom(pages, geometry, boundary, page_number);
+                            area.above_notes = has_notes(pages, page_number);
+                            area.whole_lines = boundary.is_some_and(|boundary| {
+                                boundary.page == page_number
+                                    && boundary.bottom < geometry.content_bottom()
+                            });
+                            if page_number == cursor.page_number {
+                                // A section that begins at the foot of a full page
+                                // leaves no room there, so its first line moves on.
+                                let top = cursor
+                                    .current_top
+                                    .min(area.content_bottom - LEAST_AREA_HEIGHT);
+                                area.content_top = top;
+                                area.page_start = top;
+                            }
+                            area
+                        },
+                    )
+                };
+                let around = match &prepared.source {
+                    Some(source) if obstacles.is_ahead(cursor.page_number) => around::set(
+                        paragraph,
+                        source,
+                        obstacles,
+                        |column| geometry.column_left(column),
+                        measurer,
+                        |paragraph| {
+                            let steps = flow_of(paragraph)?.steps.into_iter();
+                            Ok(steps
+                                .filter_map(|step| match step {
+                                    FlowStep::Line(placement) => Some(placement),
+                                    FlowStep::Advance(_) => None,
+                                })
+                                .collect())
+                        },
+                    )?,
+                    _ => None,
+                };
+                let around = around.map(|text| PreparedParagraph {
+                    text: text.into(),
+                    ..PreparedParagraph::clone(prepared)
+                });
+                let prepared = around.as_ref().unwrap_or(prepared);
+                let paragraph = &prepared.text;
                 if paragraph
                     .lines
                     .iter()
@@ -349,48 +452,7 @@ pub(super) fn place_blocks(
                     }
                     continue;
                 }
-                let heights: Vec<_> = paragraph.lines.iter().map(|line| line.height).collect();
-                let frames: Vec<_> = (0..heights.len())
-                    .map(|index| paragraph.line_frame(index))
-                    .collect();
-                let flow = plan_paragraph_flow(
-                    *cursor,
-                    &heights,
-                    &frames,
-                    &FlowOptions {
-                        leading_space: leading,
-                        minimum_start_space: minimum,
-                        keep_together: paragraph.style.keep_together,
-                        widow_control: paragraph.style.widow_control,
-                        trailing_spaces: paragraph
-                            .lines
-                            .iter()
-                            .map(|line| line.trailing_space)
-                            .collect(),
-                        space_after: paragraph.style.spacing_after,
-                    },
-                    |page_number| {
-                        let geometry = geometry.on_page(page_number);
-                        let mut area = FlowArea::from(geometry);
-                        area.content_bottom =
-                            page_content_bottom(pages, geometry, boundary, page_number);
-                        area.above_notes = has_notes(pages, page_number);
-                        area.whole_lines = boundary.is_some_and(|boundary| {
-                            boundary.page == page_number
-                                && boundary.bottom < geometry.content_bottom()
-                        });
-                        if page_number == cursor.page_number {
-                            // A section that begins at the foot of a full page
-                            // leaves no room there, so its first line moves on.
-                            let top = cursor
-                                .current_top
-                                .min(area.content_bottom - LEAST_AREA_HEIGHT);
-                            area.content_top = top;
-                            area.page_start = top;
-                        }
-                        area
-                    },
-                )?;
+                let flow = flow_of(paragraph)?;
                 for step in flow.steps {
                     if let FlowStep::Line(placement) = step {
                         if (placement.page_number, placement.column_index)
@@ -448,6 +510,35 @@ impl LeftColumns {
             self.note(before.0.page_number, before.0.y + before.1);
         }
     }
+}
+/// The ends of the column in which a flow stands.
+fn column(geometry: PageGeometry, cursor: &FlowCursor) -> [f64; 2] {
+    let left = geometry.column_left(cursor.column_index);
+    [left, left + geometry.column_width()]
+}
+/// Moves the cursor to where a block of a size stands beside the objects of its page, and returns
+/// the ends of the room that it has there.
+fn seek_beside(
+    cursor: &mut FlowCursor,
+    pages: &mut Vec<TextPage>,
+    columns: &mut ColumnSeparators,
+    geometry: PageGeometry,
+    boundary: Option<super::sections::FlowBoundary>,
+    obstacles: &Obstacles,
+    size: [f64; 2],
+) -> [f64; 2] {
+    // The next area has objects of its own.
+    for _ in 0..=geometry.column_count {
+        let column = column(geometry, cursor);
+        let (top, room) = obstacles.room_for(cursor.page_number, cursor.y, size, column);
+        let previous = *cursor;
+        cursor.y = top;
+        ensure_space(cursor, pages, columns, geometry, boundary, size[1]);
+        if cursor.is_in_area_of(&previous) {
+            return room;
+        }
+    }
+    column(geometry, cursor)
 }
 fn new_page(
     cursor: &mut FlowCursor,
@@ -679,7 +770,7 @@ fn kept_blocks_height(
             Block::Chart(chart) => (chart.height, chart.before, chart.after),
             Block::Drawing(drawing) => match &drawing.flow {
                 Some(flow) => (flow.height, flow.before, flow.after),
-                None => (DRAWING_HEIGHT, 0.0, 0.0),
+                None => (drawing.anchor_height, 0.0, 0.0),
             },
             Block::Image(image) => (image.height(), image.before, image.after),
             Block::Table(table) => (

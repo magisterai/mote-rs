@@ -7437,12 +7437,13 @@ omitted direct dimensions; direct alignment wins over `placement.align`, then
 at most as wide as its column or its cell, in every output. A stated size holds
 even where it exceeds the column, of which native output warns, and widens the column
 of a table that is not fixed. An image that cannot be read leaves its `alt` text or
-its source in brackets. Placement metadata does not create floating layout.
+its source in brackets. Placement metadata does not create floating layout, which `wrap` states.
 
 `position = { x = pt(300), y = pt(80) }` gives an image a place of its own, under the
 rules for the [place](drawings.md) of a shape: the corner of its frame is measured from
 the origin of the page, the image takes no room in the text, and it lies in front of the
-text, or behind it if `wrap` is `"behind"`. A position holds `x` and `y` alone, of which
+text, or behind it if `wrap` is `"behind"`. The `wrap` of an image may also let the [text
+run about it](drawings.md#text-about-an-object), with a place or without. A position holds `x` and `y` alone, of which
 an omitted one is zero; `width` and `height` stand beside it. An image without `x` and
 `y` is set in the text.
 
@@ -7591,7 +7592,9 @@ states no width. So does every column where none states a width. A cell of sever
 columns that states its width decides the column that the others leave open. A column that states a width gives way only once the others are as
 narrow as their longest words. A fixed
 table, and any table on a slide, keeps the stated widths. `alignment` accepts left, center, right,
-or justify; justify uses left table placement. `style` names a table style as
+or justify; justify uses left table placement. `wrap = "square"` lets the
+[text run about](drawings.md#text-about-an-object) a table at that side of its column; such a table
+is never divided between pages. `style` names a table style as
 defined in [Styles and fonts](styles-and-fonts.md). A table's `cell` object
 supplies defaults for margin, fill, alignment, vertical_alignment,
 text_direction, no_wrap and borders. Individual cells override those defaults.
@@ -8615,6 +8618,46 @@ own text; a group that states an `alignment` places the shapes that it holds.
 
 On a page without a body, `wrap` states in the same way whether an object lies in
 front of the other content of its page or behind it.
+
+### Text about an object
+
+The text of a document can give way to an object. The `wrap` of a shape, a group or an
+[image](images.md) then states how:
+
+| `wrap` | The text |
+| --- | --- |
+| `"square"` | runs beside the smallest upright rectangle about the object |
+| `"tight"` | runs along the outline of the object, which is as wide at each height as the object there |
+| `"top_and_bottom"` | stops above the object and goes on below it |
+
+The `wrap` of a [table](tables.md) is `"square"` or is not stated.
+
+An object that states no place then **floats**: it stands at a side of its column, level with
+the block after it, and moves with that block. The side is the `alignment` of a group, an image
+or a table, which is the left one unless stated. A shape has none, and floats on the right within
+a group. An object that does not fit above the lower margin goes to the next page together with
+the text beside it. An object that states a place is fixed there, and the text of its page gives
+way to it, whether the source states that text before the object or after it.
+
+A line runs on beyond an object in its middle. Nine points are kept free on both sides of an
+object, and nothing above and below it. The room beside an object is filled from a quarter of an
+inch on, if the next word fits into it; no word is divided there. An indent is measured from the
+column, and so has no effect where the object reaches beyond it. The shading and the borders of a
+paragraph leave the object free. A block that is no text, such as a chart or a table, stands
+beside an object where there is room for the whole of it, and below the object elsewhere.
+
+```mote
+#group(alignment = "right", wrap = "tight")[
+  #shape(position = { width = inch(2), height = inch(2) }, kind = "ellipse", fill = "#dbeafe")
+]
+
+The text of this paragraph runs along the circle on its right, and is as wide as the
+column again below it.
+```
+
+Only the text of a document runs about an object. In a cell, a shape, a note, a header or a
+footer, and on a page without a body, these three values have no effect, of which a warning is
+given.
 
 ```mote
 #shape(position = {x = inch(1), y = inch(2), width = inch(3), height = inch(1)},
@@ -10434,10 +10477,16 @@ made of every review case and probe, and measures how far the native pages diffe
 | Contracts and attributes | Output evidence | Current boundary |
 | --- | --- | --- |
 | [Table](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/table.md), [row](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/row.md), [cell](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/cell.md): width/alignment, styles, margins, fills, merges, borders, header repetition and splitting | [Tables](https://github.com/magisterai/mote-rs/blob/master/tests/tables.rs), [table rendering](https://github.com/magisterai/mote-rs/blob/master/tests/table_rendering.rs), audit `document-table-flow`, `document-table-edges`, `slide-table` | Document and slide table engines have distinct height, direction and no-wrap rules. A slide row is never lower than its text and takes what it needs from the slack of the other rows; a document row of exact height that cuts off its content is reported, as is a slide table that passes its box ([overflow](https://github.com/magisterai/mote-rs/blob/master/tests/text_overflow.rs)). Native document indent, cell spacing, layout and column style regions remain limited as described in their checklists. |
-| [Image](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/image.md): asset resolution, dimensions, alignment, crop, rotation, flips, effects, opacity, border and link | [Images](https://github.com/magisterai/mote-rs/blob/master/tests/images.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit `document-objects`, `slide-media-edges` | Floating wrap exclusion is not implemented. Native document image borders are solid/opaque; slide picture borders support patterns and opacity. Slide contain/cover fits the cropped aspect ratio in editable and native output. |
+| [Image](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/image.md): asset resolution, dimensions, alignment, crop, rotation, flips, effects, opacity, border and link | [Images](https://github.com/magisterai/mote-rs/blob/master/tests/images.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit `document-objects`, `slide-media-edges` | Native document image borders are solid/opaque; slide picture borders support patterns and opacity. Slide contain/cover fits the cropped aspect ratio in editable and native output. |
 | [Figure](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/figure.md), [caption](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/caption.md): alignment, position, labels, sequences and numbering | [Captions](https://github.com/magisterai/mote-rs/blob/master/tests/caption_rendering.rs), [figure pagination](https://github.com/magisterai/mote-rs/blob/master/tests/figure_pagination.rs), audit `document-objects` | Native flow honors caption position; editable ordering follows authored content. The blocks of a figure share a page in both outputs unless a page cannot hold them; a figure in a table cell is not kept together natively. Nested caption counters and flattened content have documented limits. |
 | [Shape](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/shape.md), [line](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/line.md), [group](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/group.md): preset geometry, corner radius, transforms, fill/opacity, stroke, shadows, connectors, arrows and text bounds | [Shape geometry](https://github.com/magisterai/mote-rs/blob/master/tests/shape_geometry.rs), [shape text](https://github.com/magisterai/mote-rs/blob/master/tests/shape_text.rs), [slide rendering](https://github.com/magisterai/mote-rs/blob/master/tests/presentation_rendering.rs), audit `slide-text`, `slide-media-edges` | Preset-specific text bounds and fitting are measured, and text that the frame cuts off is reported. Unsupported presets, effects and marker combinations report their limits. Exact canvas-edge clipping remains visible in the fixtures. |
 | [Chart](https://github.com/magisterai/mote-rs/blob/master/docs/checklists/chart.md): kind, data, size, colors, legend, titles, axes, labels, gap/overlap, chart/plot styling, label text size | [Charts](https://github.com/magisterai/mote-rs/blob/master/tests/charts.rs), [chart rendering](https://github.com/magisterai/mote-rs/blob/master/tests/chart_rendering.rs), audit `document-objects`, `slide-positioned-charts` | Editable charts retain workbooks. A chart title defaults to 14 pt, an axis title to 10 pt and a label to 9 pt, the sizes of the chart style Office gives a new chart. Native painting supports the documented twelve kinds. Zero-valued bars paint no area but retain labels. Signed percentage stacks normalize by total magnitude. Numeric ticks use interval-based precision and suppress colliding text while retaining gridlines. Radial labels move into separated side columns when needed; doughnut centers paint before text. Label frames and their reserved space scale with `text.size`. Extreme density can still require small text or leave data labels in collision. |
+
+The text of a document runs about a shape, a group, a picture or a table that states a `wrap`. The
+probes `text-around-*` hold every line, shape and shading to Word's, over 91 pages; where a line is
+filled to within a tenth of a point of its end, Word may take one word more or less. The [wrapping
+tests](https://github.com/magisterai/mote-rs/blob/master/tests/text_around_objects.rs) lay out random documents, in which no word may be lost or
+lie upon an object.
 
 ## Presentation composition and evaluated content
 
@@ -11341,6 +11390,17 @@ lengths retain the limits recorded in the [chart checklist](https://github.com/m
 Native table-cell charts use a visible `[chart]` or `[chart: title]` fallback
 with a diagnostic. Positioned presentation charts use
 the same geometry with the font and the text color of the styles.
+
+### Text about objects
+
+The flow places blocks one after another, and an object about which the text runs leaves an
+obstacle on its page. A paragraph that meets one is set anew: each of its rows takes the pieces
+of the column that the obstacles leave at its height, and the pieces of a row are joined to one
+line, so that pagination, widow control and notes know nothing of them. Since the height of a
+row follows from those above it, a paragraph is set until its rows stand where they were set for.
+An object with a place parts the text before it as well, which the next pass over the document
+knows of. The module `layout::around` holds these rules, and `drawings::wrap` the outlines, which
+DOCX states as the polygon of its anchor.
 
 ## Presentations
 

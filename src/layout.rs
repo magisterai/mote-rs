@@ -1,5 +1,6 @@
 //! Native text geometry shared by output painters.
 
+mod around;
 mod blocks;
 pub(crate) mod border_lines;
 mod captions;
@@ -68,6 +69,7 @@ mod placement;
 mod wrapping;
 
 pub use crate::drawings::line_course;
+pub use crate::drawings::wrap::outline;
 pub use crate::math::typesetting::{Formula, FormulaGlyph, FormulaRule};
 use crate::{
     measurement::{FontSelection, FontVariant, MeasurementError, MeasurementStyle, Spacing},
@@ -321,6 +323,22 @@ pub struct LineOptions {
     /// The font of the mark that ends a line of a slide. It has the size of the
     /// text before it, and shares in the height of the line.
     pub mark_font: Option<String>,
+    /// The frames of the first lines, where objects beside the text narrow them. Each is measured
+    /// from the left indent.
+    pub pieces: Vec<LineFrame>,
+}
+
+impl LineOptions {
+    /// The frame of a line, measured from the left indent.
+    pub(crate) fn frame(&self, line: usize) -> LineFrame {
+        self.pieces.get(line).copied().unwrap_or_else(|| {
+            let x = if line == 0 { self.first_indent } else { 0.0 };
+            LineFrame {
+                x,
+                width: (self.width - x).max(1.0),
+            }
+        })
+    }
 }
 
 impl Default for LineOptions {
@@ -340,6 +358,7 @@ impl Default for LineOptions {
             word_exact_baseline: false,
             whole_point_baseline: false,
             mark_font: None,
+            pieces: Vec::new(),
         }
     }
 }
@@ -441,10 +460,16 @@ pub struct TextLine {
     pub width: f64,
     pub line_break: LineBreak,
     pub fragments: Vec<TextFragment>,
+    /// Where the text goes on beyond each object that parts the line.
+    pub further_pieces: Vec<f64>,
     pub highlights: Vec<HighlightRectangle>,
     pub decorations: Vec<TextDecoration>,
 }
 impl TextLine {
+    /// Whether the line holds nothing that is seen or clicked.
+    pub(crate) fn is_blank(&self) -> bool {
+        self.fragments.is_empty()
+    }
     pub(crate) fn translate(&mut self, horizontal: f64, vertical: f64) {
         self.x += horizontal;
         self.baseline += vertical;
@@ -452,6 +477,9 @@ impl TextLine {
             fragment.x += horizontal;
             fragment.baseline += vertical;
             fragment.top += vertical;
+        }
+        for start in &mut self.further_pieces {
+            *start += horizontal;
         }
         for highlight in &mut self.highlights {
             highlight.x += horizontal;

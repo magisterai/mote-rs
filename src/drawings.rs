@@ -10,6 +10,7 @@ pub(crate) mod paragraphs;
 pub(crate) mod pictures;
 pub(crate) mod presets;
 pub(crate) mod sites;
+pub(crate) mod wrap;
 use crate::{
     model::{Content, Element, ElementKind, Properties, Value},
     properties::object,
@@ -29,9 +30,6 @@ pub(crate) fn ungrouped(content: &[Content]) -> Vec<Content> {
     }
     output
 }
-
-/// How the text of a page and an object with a place pass each other.
-pub(crate) const WRAPS: [&str; 2] = ["in_front", "behind"];
 
 /// Reports whether an object lies behind the text of its page, and not in front
 /// of it.

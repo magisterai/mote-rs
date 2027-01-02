@@ -73,15 +73,10 @@ pub fn plan_text(
     let wrapped = wrapping::wrap(&runs, options, measurer)?;
     let mut lines = Vec::new();
     for (index, wrapped) in wrapped.into_iter().enumerate() {
-        let origin = if index == 0 {
-            options.first_indent
-        } else {
-            0.0
-        };
-        let width = (options.width - origin).max(1.0);
+        let own = options.frame(index);
         let frame = placement::LineFrame {
-            width,
-            origin,
+            width: own.width,
+            origin: own.x,
             alignment: options.alignment,
             line_break: wrapped.line_break,
             kerning: options.layout_kerning,
@@ -420,6 +415,7 @@ pub fn plan_text(
             width,
             line_break: wrapped.line_break,
             fragments,
+            further_pieces: Vec::new(),
             highlights,
             decorations,
         });

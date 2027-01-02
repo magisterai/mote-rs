@@ -1,7 +1,10 @@
 //! Absolute Word shapes with editable text and DrawingML visual properties.
 use super::{Error, document::DocumentState, paragraphs, run_properties, styles::Styles, xml};
 use crate::{
-    drawings,
+    drawings::{
+        self,
+        wrap::{self, Around},
+    },
     formatting::StyleResolver,
     model::{Content, Document, Element, ElementKind, Properties, Unit, Value},
     properties::{self, object, text},
@@ -82,7 +85,8 @@ pub(super) fn write(
     };
     let bookmark_ends = super::references::end_pending(&bookmark_identifiers);
     // A fixed drawing takes no room in the text, and Word does not cut it off.
-    let effect_extent = if drawings::flows(element) {
+    let around = wrap::around(attributes);
+    let effect_extent = if drawings::flows(element) || around.is_some() {
         drawings::effect_extent(
             [width, height],
             drawings::rotation(attributes),
@@ -102,7 +106,8 @@ pub(super) fn write(
     let graphic = format!(
         r#"<wp:docPr id="{identifier}" name="{name}"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData{declaration} uri="{uri}">{graphic}</a:graphicData></a:graphic>"#
     );
-    if drawings::flows(element) {
+    let floats = wrap::floats(element);
+    if drawings::flows(element) && !floats {
         let mut paragraph = Properties::new();
         // The alignment of a shape is that of its text.
         let alignment = text(attributes, "alignment");
@@ -120,18 +125,82 @@ pub(super) fn write(
             r#"<w:p><w:pPr>{paragraph}</w:pPr>{bookmarks}{column_break}<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">{described}{graphic}</wp:inline></w:drawing></w:r>{bookmark_ends}</w:p>"#
         ));
     }
-    let anchor = anchor([horizontal, vertical], drawings::lies_behind(element));
+    let place = if floats {
+        let [_, above, ..] = drawings::room(element);
+        Place::InText(wrap::side(element), (-above * 12700.0).round() as i64)
+    } else {
+        Place::OnPage([horizontal, vertical])
+    };
+    let anchor = anchor(place, drawings::lies_behind(element), around);
+    let wrapping = wrapping(around, [width, height], || {
+        wrap::Silhouette::upright(element)
+    });
     Ok(collapsed_paragraph(&format!(
-        "{bookmarks}<w:r><w:drawing>{anchor}{described}<wp:wrapNone/>{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}"
+        "{bookmarks}<w:r><w:drawing>{anchor}{described}{wrapping}{graphic}</wp:anchor></w:drawing></w:r>{bookmark_ends}"
     )))
 }
 
-/// Opens the anchor of a drawing at a place of its page, in drawing units.
-pub(super) fn anchor([horizontal, vertical]: [i64; 2], behind: bool) -> String {
+/// Where a drawing that takes no room in the text stands.
+pub(super) enum Place {
+    /// At a place of its page, in drawing units.
+    OnPage([i64; 2]),
+    /// Beside the paragraph after it, at a side of the column and a height below its top.
+    InText(&'static str, i64),
+}
+
+/// Opens the anchor of a drawing.
+pub(super) fn anchor(place: Place, behind: bool, around: Option<Around>) -> String {
     let behind = u8::from(behind);
+    let beside = match around {
+        Some(Around::Square | Around::Tight) => (wrap::DISTANCE * 12700.0) as i64,
+        _ => 0,
+    };
+    let (origins, horizontal, vertical) = match place {
+        Place::OnPage([horizontal, vertical]) => (
+            ["page"; 2],
+            format!("<wp:posOffset>{horizontal}</wp:posOffset>"),
+            vertical,
+        ),
+        Place::InText(side, below) => (
+            ["column", "paragraph"],
+            format!("<wp:align>{side}</wp:align>"),
+            below,
+        ),
+    };
+    let [across, down] = origins;
     format!(
-        r#"<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>{horizontal}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>"#
+        r#"<wp:anchor distT="0" distB="0" distL="{beside}" distR="{beside}" simplePos="0" relativeHeight="251658240" behindDoc="{behind}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="{across}">{horizontal}</wp:positionH><wp:positionV relativeFrom="{down}"><wp:posOffset>{vertical}</wp:posOffset></wp:positionV>"#
     )
+}
+
+/// States how the text runs about a drawing whose frame has the stated size.
+pub(super) fn wrapping(
+    around: Option<Around>,
+    size: [i64; 2],
+    outline: impl FnOnce() -> wrap::Silhouette,
+) -> String {
+    match around {
+        None => "<wp:wrapNone/>".into(),
+        Some(Around::Square) => r#"<wp:wrapSquare wrapText="bothSides"/>"#.into(),
+        Some(Around::TopAndBottom) => "<wp:wrapTopAndBottom/>".into(),
+        Some(Around::Tight) => {
+            // The corners are measured in shares of the frame, of which each side has 21600.
+            let outline = outline();
+            let share = |point: [f64; 2]| {
+                [0, 1].map(|axis| {
+                    (point[axis] * 12700.0 * 21600.0 / size[axis].max(1) as f64).round() as i64
+                })
+            };
+            let mut corners = outline.corners().iter().copied().map(share);
+            let [x, y] = corners.next().unwrap_or_default();
+            let further: String = corners
+                .map(|[x, y]| format!(r#"<wp:lineTo x="{x}" y="{y}"/>"#))
+                .collect();
+            format!(
+                r#"<wp:wrapTight wrapText="bothSides"><wp:wrapPolygon edited="0"><wp:start x="{x}" y="{y}"/>{further}<wp:lineTo x="{x}" y="{y}"/></wp:wrapPolygon></wp:wrapTight>"#
+            )
+        }
+    }
 }
 
 /// A paragraph of a negligible height, which holds the anchor of a drawing.

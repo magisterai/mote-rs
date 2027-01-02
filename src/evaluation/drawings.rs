@@ -2,7 +2,7 @@
 use super::{attributes, declarations, images, values::*};
 use crate::{
     diagnostics::{Diagnostic, Span},
-    drawings::{LINE_SPACING_REDUCTION, SCALE, outline::Outline},
+    drawings::{LINE_SPACING_REDUCTION, SCALE, outline::Outline, wrap},
     model::{Content, Element, ElementKind, Properties, Unit, Value},
     shared::Shared,
 };
@@ -20,7 +20,9 @@ pub(super) fn normalize(
         "name" => normalize_identifier(value, span, name).map(Value::String),
         "animate" => super::presentation::animation(value, span),
         "border" => images::normalize(name, value, span),
-        "wrap" => normalize_enum(value, span, name, &crate::drawings::WRAPS),
+        // A line has no room about which a text could run.
+        "wrap" if kind == ElementKind::Line => normalize_enum(value, span, name, &wrap::LAYERS),
+        "wrap" => normalize_enum(value, span, name, &wrap::WRAPS),
         "opacity" => Ok(percent(value)),
         "corner_radius" | "thickness" if kind == ElementKind::Shape => {
             normalize_measure(value, span, name)

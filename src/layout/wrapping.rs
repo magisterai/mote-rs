@@ -407,13 +407,8 @@ pub(super) fn wrap(
             }
             let mut tab = group[0].with_text("    ");
             tab.synthetic_tab = true;
-            let indent = if lines.is_empty() {
-                options.first_indent
-            } else {
-                0.0
-            };
             let column = options.tab_origin
-                + indent
+                + options.frame(lines.len()).x
                 + measure(&current.runs, measurer, options.layout_kerning)?;
             let count = aligned_groups(&groups);
             match alignment(&groups, count, column, options, measurer)? {
@@ -438,13 +433,7 @@ pub(super) fn wrap(
             continue;
         }
         while !group.is_empty() {
-            let width = (options.width
-                - if lines.is_empty() {
-                    options.first_indent
-                } else {
-                    0.0
-                })
-            .max(1.0);
+            let width = options.frame(lines.len()).width;
             let text = join(&group);
             let whitespace = text.trim().is_empty();
             let preserved = group.iter().any(|run| run.preserve_space);
@@ -469,6 +458,14 @@ pub(super) fn wrap(
             if (!whitespace || preserved)
                 && measure(&group, measurer, options.layout_kerning)? > width
             {
+                // A word is not divided beside an object, and is taken to the next piece.
+                if lines.len() < options.pieces.len()
+                    && current.is_blank()
+                    && measure(&trim(group.clone()), measurer, options.layout_kerning)? > width
+                {
+                    flush(&mut current, &mut lines, LineBreak::Soft, true);
+                    continue;
+                }
                 let mut end = 0;
                 for (offset, cluster) in text.grapheme_indices(true) {
                     let next = offset + cluster.len();

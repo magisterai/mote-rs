@@ -83,6 +83,10 @@ impl NoteLayout {
         }
         let last = paragraph.lines.len() - 1;
         for (index, line) in paragraph.lines.iter().enumerate() {
+            let earliest = paragraph.not_before.get(index).copied().unwrap_or_default();
+            while (cursor.page_number, cursor.column_index) < earliest {
+                next_area(cursor, pages, columns, geometry);
+            }
             // Word holds the whole line above the notes of a page, and the space
             // after the last line of a paragraph.
             let height_above_notes = line.height

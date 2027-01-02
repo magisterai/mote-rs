@@ -1,6 +1,6 @@
 use super::{LayoutError, PageOperation, PaintedPath, PathStroke, style_values};
 use crate::{
-    drawings::content::ContentPlacement,
+    drawings::{content::ContentPlacement, wrap::Silhouette},
     media::{self, ImageCatalog, PreparedImage},
     model::{Element, Properties},
 };
@@ -112,7 +112,7 @@ impl ImageBlock {
     }
     /// The size of the room that the picture takes with its border, once it is
     /// turned.
-    fn room(&self) -> [f64; 2] {
+    pub fn room(&self) -> [f64; 2] {
         let border = self.border.as_ref().map_or(0.0, |stroke| stroke.width);
         let [.., width, height] = about([0.0, 0.0, self.width, self.height], border);
         crate::drawings::turned_size([width, height], self.rotation)
@@ -135,6 +135,19 @@ impl ImageBlock {
             .into_iter()
             .map(|contour| contour.into_iter().map(place).collect())
             .collect()
+    }
+    /// The edges of the room of the picture from the corner of its frame, and its outline there.
+    pub fn outline(&self) -> ([f64; 4], Silhouette) {
+        let [width, height] = self.room();
+        let [left, top] = [(self.width - width) / 2.0, (self.height - height) / 2.0];
+        let size = [self.width, self.height];
+        let outline = if self.border.is_some() {
+            Silhouette::upright_picture([width, height], Vec::new())
+        } else {
+            let contours = self.contours([0.0, 0.0, size[0], size[1]]);
+            Silhouette::upright_picture(size, contours).turned(size, self.rotation, [left, top])
+        };
+        ([left, top, left + width, top + height], outline)
     }
     /// Places the picture with the corner of its frame, before that is turned, at
     /// a point of the page.

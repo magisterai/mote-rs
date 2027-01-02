@@ -1,6 +1,7 @@
 use super::super::{
     FlowCursor, LineFrame, LinePlacement, PageGeometry, PageOperation, Part, Role, TableParts,
     TextPage,
+    around::Obstacles,
     document::{
         LeadingSpace, ensure_space, full_height, next_area, page_content_bottom, pass_block,
         place_leading,
@@ -24,17 +25,25 @@ struct RowPlacement<'parts> {
 }
 
 /// What a table stands between.
-pub(in crate::layout) struct Beside {
+pub(in crate::layout) struct Beside<'scope> {
     /// The space above it.
     pub pending: f64,
     /// The height by which the paragraph after it begins.
     pub following: f64,
+    /// The objects about which the text runs.
+    pub obstacles: &'scope Obstacles,
 }
+/// The ends of the room in which a table stands beside an object, and the area of its first row.
+type Room = (FlowCursor, [f64; 2]);
 pub(in crate::layout) fn place(
     table: &TablePlan,
     notes: &mut NoteLayout,
     context: FlowContext<'_>,
-    Beside { pending, following }: Beside,
+    Beside {
+        pending,
+        following,
+        obstacles,
+    }: Beside<'_>,
 ) -> Result<(), LayoutError> {
     let FlowContext {
         pages,
@@ -83,6 +92,19 @@ pub(in crate::layout) fn place(
                     .min(full_height(geometry, cursor.page_number) - border - closing),
         },
     );
+    // The whole table stands where its first row has room.
+    let column = {
+        let left = geometry.column_left(cursor.column_index);
+        [left, left + geometry.column_width()]
+    };
+    let size = [table.width(), table.rows[0].height];
+    let (top, room) = obstacles.room_for(cursor.page_number, cursor.y, size, column);
+    if top > cursor.y {
+        cursor.y = top;
+        let height = border + closing + table.rows[0].height;
+        ensure_space(cursor, pages, columns, geometry, boundary, height);
+    }
+    let room: Room = (*cursor, room);
     cursor.y += border;
     warn_of_cut_off_rows(table, cursor.page_number, false, warnings);
     let parts = table.parts();
@@ -168,7 +190,7 @@ pub(in crate::layout) fn place(
                         &mut collector,
                     )?;
                 }
-                let left = left_edge(table, geometry, cursor);
+                let left = left_edge(table, geometry, cursor, Some(&room));
                 if !anchored {
                     pages[cursor.page_number - 1].place_anchors(&table.anchors, [left, cursor.y]);
                     anchored = true;
@@ -254,7 +276,7 @@ pub(in crate::layout) fn place(
                         )?;
                     }
                 }
-                let left = left_edge(table, geometry, cursor);
+                let left = left_edge(table, geometry, cursor, Some(&room));
                 if !anchored {
                     pages[cursor.page_number - 1].place_anchors(&table.anchors, [left, cursor.y]);
                     anchored = true;
@@ -285,7 +307,15 @@ pub(in crate::layout) fn place(
     cursor.body_started = true;
     Ok(())
 }
-fn left_edge(table: &TablePlan, geometry: PageGeometry, cursor: &FlowCursor) -> f64 {
+fn left_edge(
+    table: &TablePlan,
+    geometry: PageGeometry,
+    cursor: &FlowCursor,
+    room: Option<&Room>,
+) -> f64 {
+    if let Some((_, [left, right])) = room.filter(|(first, _)| cursor.is_in_area_of(first)) {
+        return table.left(*left, right - left);
+    }
     table.left(
         geometry.column_left(cursor.column_index),
         geometry.column_width(),
@@ -421,7 +451,7 @@ impl<'plan> HeaderRows<'plan> {
                     self.table,
                     row,
                     RowPlacement {
-                        origin: [left_edge(self.table, geometry, cursor), cursor.y],
+                        origin: [left_edge(self.table, geometry, cursor, None), cursor.y],
                         parts: None,
                         paint_rowspans: true,
                         outer_clip: None,
@@ -435,6 +465,32 @@ impl<'plan> HeaderRows<'plan> {
         }
         Ok(())
     }
+}
+/// Paints all rows of a table below each other, from a corner of zero.
+pub(in crate::layout) fn whole(table: &TablePlan) -> Result<TextPage, LayoutError> {
+    let mut page = TextPage::default();
+    let mut collector = borders::Collector::default();
+    let parts = table.parts();
+    let mut top = table.top_border();
+    for row in 0..table.rows.len() {
+        place_row(
+            table,
+            row,
+            RowPlacement {
+                origin: [0.0, top],
+                parts: Some(&parts),
+                paint_rowspans: true,
+                outer_clip: None,
+            },
+            &mut page,
+            &mut collector,
+            0,
+        )?;
+        top += table.rows[row].height;
+    }
+    collector.append(std::slice::from_mut(&mut page));
+    page.compose();
+    Ok(page)
 }
 /// Places a row and returns the drawings of a nested table's cells, which the
 /// enclosing cell places once its clip is lifted.

@@ -2,6 +2,7 @@
 //! cannot hold. Every output writes the same in its place, so that none refuses
 //! a document for what stands where.
 use crate::{
+    drawings::wrap::around,
     model::{Content, Document, Element, ElementKind, Properties},
     properties::text,
 };
@@ -85,6 +86,66 @@ impl Place {
 /// Returns the document with simpler content in the place of what its holder
 /// cannot hold, and a warning for each.
 pub(crate) fn contained(document: &Document) -> (Cow<'_, Document>, BTreeSet<String>) {
+    let (mut document, mut warnings) = simplified(document);
+    if parts(&document).any(|(content, holds)| has_idle_wrap(content, holds)) {
+        let document = document.to_mut();
+        let body = document.body();
+        drop_idle_wraps(&mut document.content, body, &mut warnings);
+        for section in &mut document.sections {
+            let holds = section.body.unwrap_or(body);
+            drop_idle_wraps(&mut section.content, holds, &mut warnings);
+            for content in section.story_contents_mut() {
+                drop_idle_wraps(content, false, &mut warnings);
+            }
+        }
+    }
+    (document, warnings)
+}
+
+/// The contents of a document, and whether each is its text, which runs about an object.
+fn parts(document: &Document) -> impl Iterator<Item = (&[Content], bool)> {
+    let body = document.body();
+    let whole = std::iter::once((&document.content[..], body));
+    whole.chain(document.sections.iter().flat_map(move |section| {
+        let own = (&section.content[..], section.body.unwrap_or(body));
+        let stories = section.stories().map(|story| (&story.content[..], false));
+        std::iter::once(own).chain(stories)
+    }))
+}
+
+/// Whether an object is stated to part a text that does not run about one: that of a cell, a
+/// shape, a note, a header or a page without a body.
+fn has_idle_wrap(content: &[Content], holds: bool) -> bool {
+    elements(content).any(|element| {
+        !holds && around(&element.attributes).is_some() || has_idle_wrap(&element.children, false)
+    })
+}
+
+fn drop_idle_wraps(content: &mut [Content], holds: bool, warnings: &mut BTreeSet<String>) {
+    if !has_idle_wrap(content, holds) {
+        return;
+    }
+    for node in content {
+        let Content::Element(element) = node else {
+            continue;
+        };
+        if !holds && around(&element.attributes).is_some() {
+            element.attributes.remove("wrap");
+            let location = element.source_location.as_ref();
+            let location = location
+                .map(|location| format!(" ({})", location.describe()))
+                .unwrap_or_default();
+            warnings.insert(format!(
+                "{}.wrap has no effect here, since only the text of a document runs about an object{location}",
+                element.kind.as_text(),
+            ));
+        }
+        drop_idle_wraps(&mut element.children, false, warnings);
+    }
+}
+
+/// The same with regard to what is too much for its holder.
+fn simplified(document: &Document) -> (Cow<'_, Document>, BTreeSet<String>) {
     let mut warnings = BTreeSet::new();
     let slide = !document.body();
     let is_slide = |body: Option<bool>| body.map_or(slide, |body| !body);
